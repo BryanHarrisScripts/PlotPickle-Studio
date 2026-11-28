@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.0.62
+
+- Added a shot continuity resolver and guidance for source-linked character and world references.
+- Versioned PlotPickle.com and Studio surfaces at 2.0.62 while retaining the existing 2.0.61 MCP connection.
+- The shot-continuity tool referenced by the updated skills is unavailable on MCP 2.0.61. Ordinary Chat image delivery and lock readback are pending post-install testing.
+
 ## 2.0.61
 
 - Added the read-only `/systemhealth` report grouped by Chat, Web and Work/Codex.

@@ -1,9 +1,9 @@
-# PlotPickle Studio 2.0.61
+# PlotPickle Studio 2.0.62
 
-## Animation & Motion Intelligence V1
+The plugin package includes updated guidance for character and shot continuity. The repository includes the deterministic continuity resolver and its focused tests.
 
-Elara can use twelve motion and storytelling knowledge modules for provider-independent planning, emotional direction and continuity review. The six conversational triggers are Animation, MotionBrief, MotionReview, Emotion, Continuity and Director. The animation supplement accompanies the existing Studio curriculum. Motion planning keeps creator approval and the existing Save → Lock workflow.
+The website and Studio surfaces use version 2.0.62. The existing MCP connection stays on 2.0.61 and does not expose the staged shot-continuity tool. The owner requested post-install acceptance for exact approved-reference delivery to ChatGPT Images and persistence of Save → Lock in ordinary Chat. Local tests covered the resolver, the image preflight and postflight guard, and Save → Lock with independent readback on a Studio working-copy fixture.
 
-The owner plugin has both manifests at 2.0.61. The read-only `/systemhealth` report groups Chat, Web and Work/Codex surfaces and identifies PlotPickle Studio Space separately from ChatGPT Space. The hosted source is tracked in the existing Sites project at commit `d7d18e9ee005c630099ffdfd1a6944762ec5d0ad`. Independent ZIP installation and signed-in Chat command acceptance remain open.
+The previous GitHub release is [v2.0.61](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/tag/v2.0.61). The hosted rollback point is Sites version 36, source commit `d7d18e9ee005c630099ffdfd1a6944762ec5d0ad`.
 
 See [third-party notices](THIRD-PARTY-NOTICES.md) for attribution and the MIT licence.
