@@ -25,6 +25,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Test derived story version identifiers
+        run: python3 skills/plotpickle-studio/scripts/test_story_version.py
       - name: Verify the connection and build the ZIP
         run: |
           if [[ "$GITHUB_REF_TYPE" == "tag" ]]; then
