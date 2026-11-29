@@ -59,7 +59,7 @@ function renderDailyReport({date,selection,channelStatus={},contract}={}){
  const topics=c.technologyTopics.map(t=>cleanText(t,65)).join(", ");
  lines.push(`**${i+1}. [${cleanText(c.title,100)}](${c.sourceUrl})** — ${cleanText(c.channel,20)} · ${topics}`,`- Evidence: ${cleanText(c.evidence)}`,`- Studio impact: ${cleanText(c.creativeValue)}`,`- Rights: ${cleanText(c.rightsLabel,100)} (${c.rightsStatus}); human review required.`,`- Next: ${cleanText(c.nextStep)}`,"");
  }
- lines.push("Research only. No automatic adoption, curriculum import, or production changes.");
+ lines.push("Research only. Responsible Adoption requires documented rights and human approval. No automatic adoption, curriculum import, or production changes.");
  return lines.join("\n");
 }
 
