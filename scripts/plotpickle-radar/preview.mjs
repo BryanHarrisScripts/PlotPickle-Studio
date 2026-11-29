@@ -14,6 +14,7 @@ const {selection,channelStatus,diagnostics,ossDiagnostics,externalDiagnostics}=a
 const body=renderDailyReport({date,selection,channelStatus,contract,diagnostics});
 await writeFile("plotpickle-radar-preview.md",body+"\n");
 await writeFile("plotpickle-radar-preview.json",JSON.stringify({date,previewOnly:true,discoveryAllocation:contract.discoveryAllocation,channelStatus,ossDiagnostics,externalDiagnostics,diagnostics,historySupplied:Boolean(process.env.RADAR_PREVIEW_HISTORY),selection},null,2)+"\n");
+console.log("RADAR SELECTION "+JSON.stringify({count:selection.selectedCount,oss:selection.ossCount,supplemental:selection.supplementalCount,headings:{...Object.fromEntries(Object.entries(selection.selected).map(([p,v])=>[p,v.length])),technology:selection.technology.length}}));
 console.log("RADAR EVALUATION "+JSON.stringify({count:selection.evaluationCount,headings:selection.evaluation.reduce((a,x)=>(a[x.heading]=(a[x.heading]||0)+1,a),{})}));
 console.log("RADAR CHANNEL DIAGNOSTICS "+JSON.stringify({oss:ossDiagnostics,...externalDiagnostics}));
 console.log("Preview generated; no issue, schedule, state, or production writes. Channels: "+JSON.stringify(channelStatus));
