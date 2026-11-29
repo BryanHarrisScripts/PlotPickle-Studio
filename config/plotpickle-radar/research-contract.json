@@ -109,7 +109,7 @@
     "pluginFeature": false
   },
   "technologyWatch": {
-    "label": "AI & Plugin Evolution",
+    "label": "AI EVOLUTION",
     "topics": [
       "Emerging AI concepts and models",
       "ChatGPT plugin and app architecture",
@@ -119,7 +119,17 @@
       "Generative UI and interaction",
       "Multimodal creative workflows",
       "Security, privacy and reliability",
-      "Developer tooling and release automation"
+      "Developer tooling and release automation",
+      "Generative AI assistants and chatbots",
+      "Large language models and foundation models",
+      "Multimodal understanding and generation",
+      "Multi-model systems, routing and interoperability",
+      "Agent harnesses and execution environments",
+      "Agent skills and reusable procedures",
+      "Autonomous and human-directed agents",
+      "Reasoning, planning and evaluation",
+      "Retrieval, grounding and tool-augmented generation",
+      "Model inference and generation methods"
     ],
     "scoreWeights": {
       "strategicStudioRelevance": 35,
@@ -131,6 +141,15 @@
     "sourcePolicy": "Approved structured sources; official platform documentation, changelogs and release feeds preferred for platform changes. No private user data or credentials.",
     "minimumScore": 60,
     "maxFindings": 3,
-    "protectedSlots": true
+    "protectedSlots": true,
+    "subtitle": "Emerging AI concepts, multi-model capabilities and plugin architecture",
+    "conceptFramework": {
+      "product": "User-facing AI assistants, chatbots, apps and creative workspaces",
+      "engine": "LLMs, foundation models and specialized multimodal models",
+      "capabilities": "Multimodal input/output and multi-model orchestration; distinguish native model capabilities from product-level integrations",
+      "runtime": "Harnesses, agents, skills, tools, MCP, context, memory, orchestration, permissions and evaluations",
+      "architecture": "Plugin/app architecture, generative UI, distribution, security and reliability"
+    },
+    "discoveryPrinciple": "Track emerging concepts and documented architectural patterns as well as product releases. Explain what each concept is, where it fits (product, engine, capabilities, runtime or architecture), and what it could improve in PlotPickle. Do not require a recent release when a materially relevant concept is newly discovered. Distinguish native multimodality from multi-model orchestration and distinguish available features from announced or experimental capabilities."
   }
 }
