@@ -1,0 +1,23 @@
+import { readFile, writeFile } from "node:fs/promises";
+import { runOssChannel } from "../../lib/verification/plotpickle-radar/oss-channel.mjs";
+import { runExternalChannel } from "../../lib/verification/plotpickle-radar/external-channels.mjs";
+import { selectDailyFindings, renderDailyReport } from "./daily-report.mjs";
+
+const contract=JSON.parse(await readFile(new URL("../../config/plotpickle-radar/research-contract.json",import.meta.url),"utf8"));
+if(contract.schedule.productionEnabled || contract.channels.some(c=>c.enabledInProduction)) throw Error("Preview runner cannot execute with production enabled.");
+const now=new Date();
+const date=new Intl.DateTimeFormat("en-CA",{timeZone:contract.schedule.timezone,year:"numeric",month:"2-digit",day:"2-digit"}).format(now);
+const previous=process.env.RADAR_PREVIEW_HISTORY ? JSON.parse(await readFile(process.env.RADAR_PREVIEW_HISTORY,"utf8")) : [];
+if(!Array.isArray(previous))throw Error("History must be an array of normalized prior findings.");
+const oss=await runOssChannel({contract,token:process.env.GITHUB_TOKEN,now});
+const external={};
+for(const channel of contract.channels.filter(c=>c.id!=="oss"))external[channel.id]=channel.enabledInPreview?await runExternalChannel(channel.id,{now}):{status:"disabled",candidates:[]};
+const channelStatus={oss:oss.status,...Object.fromEntries(Object.entries(external).map(([k,v])=>[k,v.status]))};
+const selection=selectDailyFindings({candidates:[...oss.candidates,...Object.values(external).flatMap(v=>v.candidates)],previous,contract,evaluationLimit:true});
+const body=renderDailyReport({date,selection,channelStatus,contract});
+await writeFile("plotpickle-radar-preview.md",body+"\n");
+await writeFile("plotpickle-radar-preview.json",JSON.stringify({date,previewOnly:true,discoveryAllocation:contract.discoveryAllocation,channelStatus,ossDiagnostics:oss.diagnostics??{reason:oss.reason},externalDiagnostics:Object.fromEntries(Object.entries(external).map(([k,v])=>[k,v.diagnostics??{}])),historySupplied:Boolean(process.env.RADAR_PREVIEW_HISTORY),selection},null,2)+"\n");
+console.log("RADAR EVALUATION "+JSON.stringify({count:selection.evaluationCount,headings:selection.evaluation.reduce((a,x)=>(a[x.heading]=(a[x.heading]||0)+1,a),{})}));
+console.log("RADAR CHANNEL DIAGNOSTICS "+JSON.stringify({oss:oss.diagnostics??{reason:oss.reason},...Object.fromEntries(Object.entries(external).map(([k,v])=>[k,v.diagnostics??{}]))}));
+console.log("Preview generated; no issue, schedule, state, or production writes. Channels: "+JSON.stringify(channelStatus));
+if(Object.values(channelStatus).every(s=>s==="unavailable"||s==="disabled"))process.exitCode=1;

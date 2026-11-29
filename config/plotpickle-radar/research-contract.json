@@ -1,0 +1,283 @@
+{
+  "schemaVersion": 1,
+  "name": "PlotPickle Radar",
+  "status": "staged-contract",
+  "schedule": {
+    "timezone": "America/Toronto",
+    "localTime": "04:24",
+    "productionEnabled": false,
+    "singlePublisher": true
+  },
+  "channels": [
+    {
+      "id": "oss",
+      "label": "OSS",
+      "focus": "Software & AI",
+      "candidateSource": "GitHub",
+      "enabledInProduction": false,
+      "enabledInPreview": true
+    },
+    {
+      "id": "oer",
+      "label": "OER",
+      "focus": "Open education",
+      "candidateSource": "OERSI",
+      "enabledInProduction": false,
+      "enabledInPreview": true,
+      "sourceDocumentation": "https://oersi.gitlab.io/oersi-pages/en/docs/integrate/metadata-search/",
+      "previewMode": "bounded public metadata only"
+    },
+    {
+      "id": "literature",
+      "label": "Literature",
+      "focus": "Storytelling knowledge",
+      "candidateSource": "Project Gutenberg catalogue via Gutendex",
+      "enabledInProduction": false,
+      "enabledInPreview": true,
+      "sourceDocumentation": "https://gutendex.com/",
+      "previewMode": "bounded public metadata only",
+      "fallbackSource": "Open Library search API",
+      "fallbackDocumentation": "https://openlibrary.org/dev/docs/api/search",
+      "fallbackPolicy": "Only on primary unavailability; public-readable catalogue metadata, reference only; no downloads or assumed reuse rights"
+    },
+    {
+      "id": "research",
+      "label": "Research",
+      "focus": "Science & creativity",
+      "candidateSource": "OpenAlex",
+      "enabledInProduction": false,
+      "enabledInPreview": true,
+      "sourceDocumentation": "https://help.openalex.org/api/authentication/",
+      "previewMode": "bounded public metadata only"
+    }
+  ],
+  "journey": {
+    "learn": [
+      "Story craft",
+      "Film language",
+      "Creative exercises",
+      "Story analysis",
+      "Mentorship",
+      "Creative criticism"
+    ],
+    "create": [
+      "Ideas",
+      "Stories",
+      "Characters",
+      "Worlds",
+      "Screenplays",
+      "Pitch decks"
+    ],
+    "produce": [
+      "Storyboards",
+      "Cinematography",
+      "Previsualization",
+      "Editing",
+      "Sound & music",
+      "Presentation"
+    ]
+  },
+  "researchAreas": [
+    "Stories",
+    "Characters",
+    "Worlds",
+    "Ideas & Development",
+    "Pitch & Presentation",
+    "Visual Storytelling",
+    "AI & Technology"
+  ],
+  "attentionPercent": {
+    "learn": 25,
+    "create": 25,
+    "produce": 25,
+    "technology": 25
+  },
+  "scoreWeights": {
+    "educationalCreativeRelevance": 40,
+    "actionableLearningValue": 25,
+    "studioFit": 15,
+    "evidenceQuality": 10,
+    "maintenanceLicenseFeasibility": 10
+  },
+  "report": {
+    "monthlyIssuePrefix": "[PLOTPICKLE RADAR]",
+    "maxDailyFindings": 12,
+    "maxPerPillar": 3,
+    "pillars": [
+      "learn",
+      "create",
+      "produce"
+    ],
+    "neverPad": true,
+    "diagnostics": "artifact-only",
+    "minimumScore": 60,
+    "maxCreativeFindings": 9,
+    "technologyWatch": "separate-protected-section",
+    "sourcePolicy": {
+      "minimumOssPercent": 70,
+      "maxSupplementalFindings": 3,
+      "maxSupplementalPerHeading": 1,
+      "requiresKnownOssLicenceSignal": true,
+      "unknownGithubRights": "artifact-only",
+      "neverBackfillOssWithExternal": true
+    }
+  },
+  "policy": {
+    "unknownRights": "reference-only",
+    "humanAdoptionRequired": true,
+    "automaticImplementation": false,
+    "automaticCurriculumImport": false,
+    "privateSourceTransferRequiresApproval": true,
+    "pluginFeature": false,
+    "adoptionTerminology": "Responsible Adoption",
+    "adoptionStages": [
+      "Discover",
+      "Learn",
+      "Verify",
+      "Adapt",
+      "Adopt"
+    ],
+    "adoptionRequires": [
+      "source and version",
+      "licence and scope evidence",
+      "compatibility and permissions review",
+      "required attribution and notices",
+      "human approval"
+    ],
+    "externalPreview": "metadata-only; no paid access, credentials, full-text downloads or content import"
+  },
+  "technologyWatch": {
+    "label": "AI EVOLUTION",
+    "topics": [
+      "Emerging AI concepts and models",
+      "ChatGPT plugin and app architecture",
+      "MCP and tool protocols",
+      "Agent skills and orchestration",
+      "Context, memory and knowledge graphs",
+      "Generative UI and interaction",
+      "Multimodal creative workflows",
+      "Security, privacy and reliability",
+      "Developer tooling and release automation",
+      "Generative AI assistants and chatbots",
+      "Large language models and foundation models",
+      "Multimodal understanding and generation",
+      "Multi-model systems, routing and interoperability",
+      "Agent harnesses and execution environments",
+      "Agent skills and reusable procedures",
+      "Autonomous and human-directed agents",
+      "Reasoning, planning and evaluation",
+      "Retrieval, grounding and tool-augmented generation",
+      "Model inference and generation methods"
+    ],
+    "scoreWeights": {
+      "strategicStudioRelevance": 35,
+      "practicalBenefit": 25,
+      "noveltyOrMaterialChange": 15,
+      "evidenceQuality": 15,
+      "compatibilityAndRisk": 10
+    },
+    "sourcePolicy": "Approved structured sources; official platform documentation, changelogs and release feeds preferred for platform changes. No private user data or credentials.",
+    "minimumScore": 60,
+    "maxFindings": 3,
+    "protectedSlots": true,
+    "subtitle": "Emerging AI concepts, multi-model capabilities and plugin architecture",
+    "conceptFramework": {
+      "product": "User-facing AI assistants, chatbots, apps and creative workspaces",
+      "engine": "LLMs, foundation models and specialized multimodal models",
+      "capabilities": "Multimodal input/output and multi-model orchestration; distinguish native model capabilities from product-level integrations",
+      "runtime": "Harnesses, agents, skills, tools, MCP, context, memory, orchestration, permissions and evaluations",
+      "architecture": "Plugin/app architecture, generative UI, distribution, security and reliability"
+    },
+    "discoveryPrinciple": "Track emerging concepts and documented architectural patterns as well as product releases. Explain what each concept is, where it fits (product, engine, capabilities, runtime or architecture), and what it could improve in PlotPickle. Do not require a recent release when a materially relevant concept is newly discovered. Distinguish native multimodality from multi-model orchestration and distinguish available features from announced or experimental capabilities."
+  },
+  "sourceAttentionPercent": {
+    "oss": 70,
+    "oer": 10,
+    "literature": 10,
+    "research": 10
+  },
+  "discoveryAllocation": {
+    "unit": "planned raw candidate pointers (not findings or API request count)",
+    "totalPointers": 100,
+    "sourcePointers": {
+      "oss": 70,
+      "oer": 10,
+      "literature": 10,
+      "research": 10
+    },
+    "headingPointers": {
+      "learn": 25,
+      "create": 25,
+      "produce": 25,
+      "technology": 25
+    },
+    "rotation": "alternate parity by UTC day; rotate query families within each heading; all configured topics remain active over time",
+    "ossHeadingPointersByParity": [
+      {
+        "learn": 17,
+        "create": 18,
+        "produce": 17,
+        "technology": 18
+      },
+      {
+        "learn": 18,
+        "create": 17,
+        "produce": 18,
+        "technology": 17
+      }
+    ],
+    "externalHeadingPointersByParity": [
+      {
+        "oer": {
+          "learn": 2,
+          "create": 2,
+          "produce": 4,
+          "technology": 2
+        },
+        "literature": {
+          "learn": 5,
+          "create": 3,
+          "produce": 2,
+          "technology": 0
+        },
+        "research": {
+          "learn": 1,
+          "create": 2,
+          "produce": 2,
+          "technology": 5
+        }
+      },
+      {
+        "oer": {
+          "learn": 2,
+          "create": 3,
+          "produce": 3,
+          "technology": 2
+        },
+        "literature": {
+          "learn": 4,
+          "create": 3,
+          "produce": 3,
+          "technology": 0
+        },
+        "research": {
+          "learn": 1,
+          "create": 2,
+          "produce": 1,
+          "technology": 6
+        }
+      }
+    ],
+    "failurePolicy": "No automatic redistribution of unused discovery capacity; report actual channel health and qualified findings."
+  },
+  "evaluation": {
+    "maxCandidates": 24,
+    "maxPerHeading": 6,
+    "ossEnrichmentMax": 16,
+    "ossEnrichmentPerHeading": 4,
+    "stage": "bounded OSS README enrichment and external metadata; unified preliminary evaluation shortlist before report selection",
+    "neverPad": true,
+    "reviewWindowDailyRuns": 7,
+    "sourcePriority": "known-OSS-first"
+  }
+}

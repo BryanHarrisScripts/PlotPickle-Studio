@@ -1,0 +1,996 @@
+{
+  "schemaVersion": 1,
+  "issue": 24,
+  "recallContractVersion": 2,
+  "lanes": [
+    {
+      "id": "learn-education",
+      "label": "learn",
+      "enabled": true,
+      "weight": 1,
+      "queryFamilies": [
+        {
+          "id": "topic-1",
+          "label": "Story craft",
+          "queries": [
+            "story craft is:public"
+          ]
+        },
+        {
+          "id": "topic-2",
+          "label": "Film language",
+          "queries": [
+            "film language is:public"
+          ]
+        },
+        {
+          "id": "topic-3",
+          "label": "Creative exercises",
+          "queries": [
+            "creative writing exercises is:public"
+          ]
+        },
+        {
+          "id": "topic-4",
+          "label": "Story analysis",
+          "queries": [
+            "story analysis is:public"
+          ]
+        },
+        {
+          "id": "topic-5",
+          "label": "Mentorship",
+          "queries": [
+            "writing tutor is:public"
+          ]
+        },
+        {
+          "id": "topic-6",
+          "label": "Creative criticism",
+          "queries": [
+            "writing critique is:public"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "writer-craft",
+      "label": "create",
+      "enabled": true,
+      "weight": 1,
+      "queryFamilies": [
+        {
+          "id": "topic-1",
+          "label": "Ideas",
+          "queries": [
+            "story ideation is:public"
+          ]
+        },
+        {
+          "id": "topic-2",
+          "label": "Stories",
+          "queries": [
+            "storytelling is:public"
+          ]
+        },
+        {
+          "id": "topic-3",
+          "label": "Characters",
+          "queries": [
+            "character development is:public"
+          ]
+        },
+        {
+          "id": "topic-4",
+          "label": "Worlds",
+          "queries": [
+            "worldbuilding is:public"
+          ]
+        },
+        {
+          "id": "topic-5",
+          "label": "Screenplays",
+          "queries": [
+            "screenwriting is:public"
+          ]
+        },
+        {
+          "id": "topic-6",
+          "label": "Pitch decks",
+          "queries": [
+            "film pitch deck is:public"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "visual-story",
+      "label": "produce",
+      "enabled": true,
+      "weight": 1,
+      "queryFamilies": [
+        {
+          "id": "topic-1",
+          "label": "Storyboards",
+          "queries": [
+            "storyboard is:public"
+          ]
+        },
+        {
+          "id": "topic-2",
+          "label": "Cinematography",
+          "queries": [
+            "cinematography is:public"
+          ]
+        },
+        {
+          "id": "topic-3",
+          "label": "Previsualization",
+          "queries": [
+            "previsualization is:public"
+          ]
+        },
+        {
+          "id": "topic-4",
+          "label": "Editing",
+          "queries": [
+            "video editing is:public"
+          ]
+        },
+        {
+          "id": "topic-5",
+          "label": "Sound & music",
+          "queries": [
+            "film sound design is:public"
+          ]
+        },
+        {
+          "id": "topic-6",
+          "label": "Presentation",
+          "queries": [
+            "film presentation is:public"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ai-architecture",
+      "label": "technology",
+      "enabled": true,
+      "weight": 1,
+      "queryFamilies": [
+        {
+          "id": "topic-1",
+          "label": "Emerging AI concepts and models",
+          "queries": [
+            "AI foundation models is:public"
+          ]
+        },
+        {
+          "id": "topic-2",
+          "label": "ChatGPT plugin and app architecture",
+          "queries": [
+            "chatgpt apps is:public"
+          ]
+        },
+        {
+          "id": "topic-3",
+          "label": "MCP and tool protocols",
+          "queries": [
+            "model context protocol is:public"
+          ]
+        },
+        {
+          "id": "topic-4",
+          "label": "Agent skills and orchestration",
+          "queries": [
+            "agent skills is:public"
+          ]
+        },
+        {
+          "id": "topic-5",
+          "label": "Context, memory and knowledge graphs",
+          "queries": [
+            "context engineering is:public"
+          ]
+        },
+        {
+          "id": "topic-6",
+          "label": "Generative UI and interaction",
+          "queries": [
+            "generative UI is:public"
+          ]
+        },
+        {
+          "id": "topic-7",
+          "label": "Multimodal creative workflows",
+          "queries": [
+            "multimodal storytelling is:public"
+          ]
+        },
+        {
+          "id": "topic-8",
+          "label": "Security, privacy and reliability",
+          "queries": [
+            "AI agent security is:public"
+          ]
+        },
+        {
+          "id": "topic-9",
+          "label": "Developer tooling and release automation",
+          "queries": [
+            "AI developer tools is:public"
+          ]
+        },
+        {
+          "id": "topic-10",
+          "label": "Generative AI assistants and chatbots",
+          "queries": [
+            "AI assistant is:public"
+          ]
+        },
+        {
+          "id": "topic-11",
+          "label": "Large language models and foundation models",
+          "queries": [
+            "large language model is:public"
+          ]
+        },
+        {
+          "id": "topic-12",
+          "label": "Multimodal understanding and generation",
+          "queries": [
+            "multimodal model is:public"
+          ]
+        },
+        {
+          "id": "topic-13",
+          "label": "Multi-model systems, routing and interoperability",
+          "queries": [
+            "multi-model is:public"
+          ]
+        },
+        {
+          "id": "topic-14",
+          "label": "Agent harnesses and execution environments",
+          "queries": [
+            "agent harness is:public"
+          ]
+        },
+        {
+          "id": "topic-15",
+          "label": "Agent skills and reusable procedures",
+          "queries": [
+            "agent skills is:public"
+          ]
+        },
+        {
+          "id": "topic-16",
+          "label": "Autonomous and human-directed agents",
+          "queries": [
+            "AI agents is:public"
+          ]
+        },
+        {
+          "id": "topic-17",
+          "label": "Reasoning, planning and evaluation",
+          "queries": [
+            "agent reasoning is:public"
+          ]
+        },
+        {
+          "id": "topic-18",
+          "label": "Retrieval, grounding and tool-augmented generation",
+          "queries": [
+            "retrieval augmented generation is:public"
+          ]
+        },
+        {
+          "id": "topic-19",
+          "label": "Model inference and generation methods",
+          "queries": [
+            "model inference is:public"
+          ]
+        }
+      ]
+    }
+  ],
+  "queryDefaults": {
+    "recencyDays": 730,
+    "minimumStars": 0,
+    "positiveTerms": [],
+    "negativeTerms": [
+      "archived",
+      "abandoned"
+    ],
+    "allowLowStarSpecialists": true
+  },
+  "filters": {
+    "hardReject": {
+      "archived": true,
+      "nonDivergentFork": true,
+      "clearlyIncompatibleLicense": true,
+      "unrelatedToPlotPickle": true
+    },
+    "activity": {
+      "stalenessPenaltyAfterDays": 365,
+      "rejectAfterDays": 730,
+      "strategicWatchExceptionAllowed": true
+    },
+    "license": {
+      "unknownLicenseMaySurfaceAsWatch": true,
+      "unknownLicenseMayRecommendAdoption": false,
+      "compatibleLicenseStillRequiresHumanApproval": true
+    },
+    "deduplication": {
+      "suppressPreviouslyReviewedWithoutMeaningfulChange": true,
+      "allowReappearanceOnMeaningfulReleaseOrCommit": true,
+      "allowReappearanceOnMaterialRelevanceChange": true,
+      "allowHumanRequestedRevisit": true
+    }
+  },
+  "scoring": {
+    "baseMaximum": 100,
+    "weights": {
+      "problemOpportunityFit": 15,
+      "evolutionValue": 10,
+      "writerValue": 10,
+      "studentLearningValue": 8,
+      "visualStoryValue": 8,
+      "storyGameEngineValue": 8,
+      "aiArchitectureValue": 10,
+      "saveWorkValue": 8,
+      "missingPieceValue": 7,
+      "architectureFit": 6,
+      "maturityMaintenance": 4,
+      "licenseFit": 3,
+      "windowsLocalFit": 1,
+      "roadmapRelevance": 2
+    },
+    "integrationCostPenalty": {
+      "minimum": 0,
+      "maximum": 10
+    },
+    "surfaceThreshold": 65,
+    "watchEvidenceThreshold": 55,
+    "explainableEvidenceRequired": true,
+    "modelOnlyRankingAllowed": false
+  },
+  "report": {
+    "targetFindings": 12
+  },
+  "discoveryBudget": {
+    "perQueryResultCap": 8,
+    "rawResultBudget": 70,
+    "enrichmentShortlistSize": 16,
+    "finalReviewCount": 12,
+    "laneBalancedEnrichment": true,
+    "searchMinIntervalMs": 7000,
+    "searchRateLimitRetries": 2,
+    "searchRateLimitFallbackWaitMs": 65000,
+    "searchRateLimitMaxWaitMs": 90000,
+    "rawPointersPerLane": 17,
+    "enrichmentPerLane": 4,
+    "rotateQueryFamilies": true,
+    "queriesPerLane": 3,
+    "rawPointersByParity": [
+      [
+        17,
+        18,
+        17,
+        18
+      ],
+      [
+        18,
+        17,
+        18,
+        17
+      ]
+    ]
+  },
+  "enrichment": {
+    "enabled": true,
+    "readmeMaxBytes": 96000,
+    "manifestMaxBytes": 32000,
+    "manifestByLanguage": {
+      "JavaScript": "package.json",
+      "TypeScript": "package.json",
+      "Python": "pyproject.toml",
+      "Rust": "Cargo.toml",
+      "Go": "go.mod",
+      "Ruby": "Gemfile",
+      "PHP": "composer.json"
+    },
+    "untrustedTextPolicy": "bounded-parse-only-never-execute",
+    "retainCompleteThirdPartyDocuments": false,
+    "evidenceConcepts": [
+      {
+        "id": "radar-topic-1",
+        "phrases": [
+          "story craft",
+          "narrative craft",
+          "dramaturgy"
+        ],
+        "laneIds": [
+          "learn-education"
+        ],
+        "plotPickleTargets": [
+          "LEARN"
+        ],
+        "pillar": "learn",
+        "topic": "Story craft"
+      },
+      {
+        "id": "radar-topic-2",
+        "phrases": [
+          "film language",
+          "film grammar",
+          "cinematography education"
+        ],
+        "laneIds": [
+          "learn-education"
+        ],
+        "plotPickleTargets": [
+          "LEARN"
+        ],
+        "pillar": "learn",
+        "topic": "Film language"
+      },
+      {
+        "id": "radar-topic-3",
+        "phrases": [
+          "creative writing exercises",
+          "storytelling exercises",
+          "writing prompts"
+        ],
+        "laneIds": [
+          "learn-education"
+        ],
+        "plotPickleTargets": [
+          "LEARN"
+        ],
+        "pillar": "learn",
+        "topic": "Creative exercises"
+      },
+      {
+        "id": "radar-topic-4",
+        "phrases": [
+          "story analysis",
+          "narrative analysis",
+          "screenplay analysis"
+        ],
+        "laneIds": [
+          "learn-education"
+        ],
+        "plotPickleTargets": [
+          "LEARN"
+        ],
+        "pillar": "learn",
+        "topic": "Story analysis"
+      },
+      {
+        "id": "radar-topic-5",
+        "phrases": [
+          "writing tutor",
+          "storytelling tutor",
+          "writing coach"
+        ],
+        "laneIds": [
+          "learn-education"
+        ],
+        "plotPickleTargets": [
+          "LEARN"
+        ],
+        "pillar": "learn",
+        "topic": "Mentorship"
+      },
+      {
+        "id": "radar-topic-6",
+        "phrases": [
+          "writing critique",
+          "creative feedback",
+          "reader response"
+        ],
+        "laneIds": [
+          "learn-education"
+        ],
+        "plotPickleTargets": [
+          "LEARN"
+        ],
+        "pillar": "learn",
+        "topic": "Creative criticism"
+      },
+      {
+        "id": "radar-topic-7",
+        "phrases": [
+          "story ideation",
+          "creative brainstorming",
+          "story ideas"
+        ],
+        "laneIds": [
+          "writer-craft"
+        ],
+        "plotPickleTargets": [
+          "CREATE"
+        ],
+        "pillar": "create",
+        "topic": "Ideas"
+      },
+      {
+        "id": "radar-topic-8",
+        "phrases": [
+          "storytelling",
+          "story structure",
+          "fiction writing"
+        ],
+        "laneIds": [
+          "writer-craft"
+        ],
+        "plotPickleTargets": [
+          "CREATE"
+        ],
+        "pillar": "create",
+        "topic": "Stories"
+      },
+      {
+        "id": "radar-topic-9",
+        "phrases": [
+          "character development",
+          "character arcs",
+          "character motivation"
+        ],
+        "laneIds": [
+          "writer-craft"
+        ],
+        "plotPickleTargets": [
+          "CREATE"
+        ],
+        "pillar": "create",
+        "topic": "Characters"
+      },
+      {
+        "id": "radar-topic-10",
+        "phrases": [
+          "worldbuilding",
+          "fictional worlds",
+          "story world"
+        ],
+        "laneIds": [
+          "writer-craft"
+        ],
+        "plotPickleTargets": [
+          "CREATE"
+        ],
+        "pillar": "create",
+        "topic": "Worlds"
+      },
+      {
+        "id": "radar-topic-11",
+        "phrases": [
+          "screenwriting",
+          "screenplay",
+          "script writing"
+        ],
+        "laneIds": [
+          "writer-craft"
+        ],
+        "plotPickleTargets": [
+          "CREATE"
+        ],
+        "pillar": "create",
+        "topic": "Screenplays"
+      },
+      {
+        "id": "radar-topic-12",
+        "phrases": [
+          "film pitch deck",
+          "story pitch",
+          "logline"
+        ],
+        "laneIds": [
+          "writer-craft"
+        ],
+        "plotPickleTargets": [
+          "CREATE"
+        ],
+        "pillar": "create",
+        "topic": "Pitch decks"
+      },
+      {
+        "id": "radar-topic-13",
+        "phrases": [
+          "storyboard",
+          "shot planning",
+          "shot list"
+        ],
+        "laneIds": [
+          "visual-story"
+        ],
+        "plotPickleTargets": [
+          "PRODUCE"
+        ],
+        "pillar": "produce",
+        "topic": "Storyboards"
+      },
+      {
+        "id": "radar-topic-14",
+        "phrases": [
+          "cinematography",
+          "camera movement",
+          "shot composition"
+        ],
+        "laneIds": [
+          "visual-story"
+        ],
+        "plotPickleTargets": [
+          "PRODUCE"
+        ],
+        "pillar": "produce",
+        "topic": "Cinematography"
+      },
+      {
+        "id": "radar-topic-15",
+        "phrases": [
+          "previsualization",
+          "previs",
+          "animatic"
+        ],
+        "laneIds": [
+          "visual-story"
+        ],
+        "plotPickleTargets": [
+          "PRODUCE"
+        ],
+        "pillar": "produce",
+        "topic": "Previsualization"
+      },
+      {
+        "id": "radar-topic-16",
+        "phrases": [
+          "video editing",
+          "film editing",
+          "video timeline"
+        ],
+        "laneIds": [
+          "visual-story"
+        ],
+        "plotPickleTargets": [
+          "PRODUCE"
+        ],
+        "pillar": "produce",
+        "topic": "Editing"
+      },
+      {
+        "id": "radar-topic-17",
+        "phrases": [
+          "film sound design",
+          "film scoring",
+          "foley"
+        ],
+        "laneIds": [
+          "visual-story"
+        ],
+        "plotPickleTargets": [
+          "PRODUCE"
+        ],
+        "pillar": "produce",
+        "topic": "Sound & music"
+      },
+      {
+        "id": "radar-topic-18",
+        "phrases": [
+          "film presentation",
+          "film marketing",
+          "film trailer"
+        ],
+        "laneIds": [
+          "visual-story"
+        ],
+        "plotPickleTargets": [
+          "PRODUCE"
+        ],
+        "pillar": "produce",
+        "topic": "Presentation"
+      },
+      {
+        "id": "radar-topic-19",
+        "phrases": [
+          "AI foundation models",
+          "generative AI"
+        ],
+        "laneIds": [
+          "ai-architecture"
+        ],
+        "plotPickleTargets": [
+          "AI EVOLUTION"
+        ],
+        "pillar": "technology",
+        "topic": "Emerging AI concepts and models"
+      },
+      {
+        "id": "radar-topic-20",
+        "phrases": [
+          "chatgpt apps",
+          "chatgpt plugin"
+        ],
+        "laneIds": [
+          "ai-architecture"
+        ],
+        "plotPickleTargets": [
+          "AI EVOLUTION"
+        ],
+        "pillar": "technology",
+        "topic": "ChatGPT plugin and app architecture"
+      },
+      {
+        "id": "radar-topic-21",
+        "phrases": [
+          "model context protocol",
+          "MCP server"
+        ],
+        "laneIds": [
+          "ai-architecture"
+        ],
+        "plotPickleTargets": [
+          "AI EVOLUTION"
+        ],
+        "pillar": "technology",
+        "topic": "MCP and tool protocols"
+      },
+      {
+        "id": "radar-topic-22",
+        "phrases": [
+          "agent skills",
+          "agent orchestration"
+        ],
+        "laneIds": [
+          "ai-architecture"
+        ],
+        "plotPickleTargets": [
+          "AI EVOLUTION"
+        ],
+        "pillar": "technology",
+        "topic": "Agent skills and orchestration"
+      },
+      {
+        "id": "radar-topic-23",
+        "phrases": [
+          "context engineering",
+          "agent memory",
+          "knowledge graph"
+        ],
+        "laneIds": [
+          "ai-architecture"
+        ],
+        "plotPickleTargets": [
+          "AI EVOLUTION"
+        ],
+        "pillar": "technology",
+        "topic": "Context, memory and knowledge graphs"
+      },
+      {
+        "id": "radar-topic-24",
+        "phrases": [
+          "generative UI",
+          "agent UI"
+        ],
+        "laneIds": [
+          "ai-architecture"
+        ],
+        "plotPickleTargets": [
+          "AI EVOLUTION"
+        ],
+        "pillar": "technology",
+        "topic": "Generative UI and interaction"
+      },
+      {
+        "id": "radar-topic-25",
+        "phrases": [
+          "multimodal storytelling",
+          "multimodal workflows"
+        ],
+        "laneIds": [
+          "ai-architecture"
+        ],
+        "plotPickleTargets": [
+          "AI EVOLUTION"
+        ],
+        "pillar": "technology",
+        "topic": "Multimodal creative workflows"
+      },
+      {
+        "id": "radar-topic-26",
+        "phrases": [
+          "AI agent security",
+          "AI agent privacy"
+        ],
+        "laneIds": [
+          "ai-architecture"
+        ],
+        "plotPickleTargets": [
+          "AI EVOLUTION"
+        ],
+        "pillar": "technology",
+        "topic": "Security, privacy and reliability"
+      },
+      {
+        "id": "radar-topic-27",
+        "phrases": [
+          "AI developer tools",
+          "release automation"
+        ],
+        "laneIds": [
+          "ai-architecture"
+        ],
+        "plotPickleTargets": [
+          "AI EVOLUTION"
+        ],
+        "pillar": "technology",
+        "topic": "Developer tooling and release automation"
+      },
+      {
+        "id": "radar-topic-28",
+        "phrases": [
+          "AI assistant",
+          "AI chatbot"
+        ],
+        "laneIds": [
+          "ai-architecture"
+        ],
+        "plotPickleTargets": [
+          "AI EVOLUTION"
+        ],
+        "pillar": "technology",
+        "topic": "Generative AI assistants and chatbots"
+      },
+      {
+        "id": "radar-topic-29",
+        "phrases": [
+          "large language model",
+          "foundation model"
+        ],
+        "laneIds": [
+          "ai-architecture"
+        ],
+        "plotPickleTargets": [
+          "AI EVOLUTION"
+        ],
+        "pillar": "technology",
+        "topic": "Large language models and foundation models"
+      },
+      {
+        "id": "radar-topic-30",
+        "phrases": [
+          "multimodal model",
+          "multimodal generation"
+        ],
+        "laneIds": [
+          "ai-architecture"
+        ],
+        "plotPickleTargets": [
+          "AI EVOLUTION"
+        ],
+        "pillar": "technology",
+        "topic": "Multimodal understanding and generation"
+      },
+      {
+        "id": "radar-topic-31",
+        "phrases": [
+          "multi-model",
+          "model routing",
+          "model interoperability"
+        ],
+        "laneIds": [
+          "ai-architecture"
+        ],
+        "plotPickleTargets": [
+          "AI EVOLUTION"
+        ],
+        "pillar": "technology",
+        "topic": "Multi-model systems, routing and interoperability"
+      },
+      {
+        "id": "radar-topic-32",
+        "phrases": [
+          "agent harness",
+          "coding harness",
+          "agent runtime"
+        ],
+        "laneIds": [
+          "ai-architecture"
+        ],
+        "plotPickleTargets": [
+          "AI EVOLUTION"
+        ],
+        "pillar": "technology",
+        "topic": "Agent harnesses and execution environments"
+      },
+      {
+        "id": "radar-topic-33",
+        "phrases": [
+          "agent skills",
+          "reusable skills"
+        ],
+        "laneIds": [
+          "ai-architecture"
+        ],
+        "plotPickleTargets": [
+          "AI EVOLUTION"
+        ],
+        "pillar": "technology",
+        "topic": "Agent skills and reusable procedures"
+      },
+      {
+        "id": "radar-topic-34",
+        "phrases": [
+          "AI agents",
+          "human-in-the-loop"
+        ],
+        "laneIds": [
+          "ai-architecture"
+        ],
+        "plotPickleTargets": [
+          "AI EVOLUTION"
+        ],
+        "pillar": "technology",
+        "topic": "Autonomous and human-directed agents"
+      },
+      {
+        "id": "radar-topic-35",
+        "phrases": [
+          "agent reasoning",
+          "agent planning",
+          "agent evaluation"
+        ],
+        "laneIds": [
+          "ai-architecture"
+        ],
+        "plotPickleTargets": [
+          "AI EVOLUTION"
+        ],
+        "pillar": "technology",
+        "topic": "Reasoning, planning and evaluation"
+      },
+      {
+        "id": "radar-topic-36",
+        "phrases": [
+          "retrieval augmented generation",
+          "tool augmented generation",
+          "grounding"
+        ],
+        "laneIds": [
+          "ai-architecture"
+        ],
+        "plotPickleTargets": [
+          "AI EVOLUTION"
+        ],
+        "pillar": "technology",
+        "topic": "Retrieval, grounding and tool-augmented generation"
+      },
+      {
+        "id": "radar-topic-37",
+        "phrases": [
+          "model inference",
+          "generation methods"
+        ],
+        "laneIds": [
+          "ai-architecture"
+        ],
+        "plotPickleTargets": [
+          "AI EVOLUTION"
+        ],
+        "pillar": "technology",
+        "topic": "Model inference and generation methods"
+      }
+    ]
+  },
+  "thirdPartyContentTrust": {
+    "authority": "untrusted-research-data",
+    "executeInstructions": false,
+    "executePackageScripts": false,
+    "installDependencies": false,
+    "cloneRepositories": false,
+    "grantToolsOrSkills": false,
+    "exposeCredentials": false
+  }
+}
