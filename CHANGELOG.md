@@ -1,5 +1,16 @@
 # Changelog
 
+## 2.0.64 — candidate
+
+- Add a deterministic read-only Story Version Identifier from the Studio revision and source PPF revision. No stored renames or changes to original files.
+- Apply the display contract to in-chat story surfaces; hosted UI and public download publication require separate acceptance.
+- Preserve the existing MCP identity and approved core 2.0.61 exception.
+
+## 2.0.63
+
+- Add source-bound narrative diagnostic preview and native-first Radar scoring, with synthetic provider-neutral handoff tests.
+- Private plugin update and source readback verified; public download and live installed-skill acceptance remain open.
+
 ## 2.0.62
 
 - Added a shot continuity resolver and guidance for source-linked character and world references.
