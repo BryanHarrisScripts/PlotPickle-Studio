@@ -1,0 +1,22 @@
+# PlotPickle Radar migration receipt — Phase 1
+
+Tracking #24 and draft PR #25. Owner authorized beginning migration. Source and destination share the AGPL-3.0 licence text. Only Radar discovery modules were reviewed and transferred; source blob provenance is embedded in each migrated file. No credentials, private report history, story assets, or Windows runner were transferred. Public-only search and explicit private-result exclusion are required.
+
+## Migrated modules
+- discover-github.mjs: original discovery, shortlist and pacing/retry logic; new configuration path, public-only guard and request timeout.
+- enrichment.mjs: bounded README/manifest evidence; request timeout and redirect rejection.
+- query-normalization.mjs and scoring.mjs: original normalization and preliminary discovery ranking.
+- oss-discovery.json: 37 public GitHub queries mapped to 18 creative and 19 technical topics; up to 296 initial pointers, 48 enrichments.
+- oss-channel.mjs: corroborated README/metadata research leads; preliminary keyword scoring is not validated educational value or actual integration fit.
+- preview.mjs: read-only report preview with three creative headings and protected AI EVOLUTION; external channels explicitly disabled. Optional supplied normalized history, no persistent history or issue publishing.
+- plotpickle-radar-verify.yml: PR verification and manual read-only preview, no production schedule.
+
+## Remaining gates
+1. Confirm exact-head Node regression results and run a live OSS preview; audit actual candidate quality and topic coverage. Preserve legacy retry, state and history behavior through parity tests.
+2. Implement the final declared creative and AI scoring dimensions and evidence/rights review; current keyword projection is preliminary. Current 37-query plan is coverage-first and does not yet implement a 70/15/15 research budget.
+3. Verify and integrate OER, Literature, Research and official AI platform feeds separately.
+4. Implement versioned state migration, same-date idempotency, monthly issue publisher, compact report, artifact retention, approved Project intake, and readback.
+5. Before cutover, verify public/private report and state boundary; never publish private history. Owner approves cutover only after parity and rollback proof. Retain original scheduled job until then. One daily schedule at 04:24 America/Toronto after cutover.
+6. No plugin version or deployment changes in this migration; obsolete user-facing Radar bridge removal is separate.
+
+Production is not activated. No original repository files have been modified. The presence of the workflow does not certify successful CI or a scheduled run.
