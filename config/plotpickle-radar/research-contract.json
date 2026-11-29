@@ -1,0 +1,102 @@
+{
+  "schemaVersion": 1,
+  "name": "PlotPickle Radar",
+  "status": "staged-contract",
+  "schedule": {
+    "timezone": "America/Toronto",
+    "localTime": "04:24",
+    "productionEnabled": false,
+    "singlePublisher": true
+  },
+  "channels": [
+    {
+      "id": "oss",
+      "label": "OSS",
+      "focus": "Software & AI",
+      "candidateSource": "GitHub",
+      "enabledInProduction": false
+    },
+    {
+      "id": "oer",
+      "label": "OER",
+      "focus": "Open education",
+      "candidateSource": "OER Commons or approved alternative",
+      "enabledInProduction": false
+    },
+    {
+      "id": "literature",
+      "label": "Literature",
+      "focus": "Storytelling knowledge",
+      "candidateSource": "Project Gutenberg or approved alternative",
+      "enabledInProduction": false
+    },
+    {
+      "id": "research",
+      "label": "Research",
+      "focus": "Science & creativity",
+      "candidateSource": "OpenAlex or approved alternative",
+      "enabledInProduction": false
+    }
+  ],
+  "journey": {
+    "learn": [
+      "Story craft",
+      "Film language",
+      "Creative exercises",
+      "Story analysis",
+      "Mentorship",
+      "Creative criticism"
+    ],
+    "create": [
+      "Ideas",
+      "Stories",
+      "Characters",
+      "Worlds",
+      "Screenplays",
+      "Pitch decks"
+    ],
+    "produce": [
+      "Storyboards",
+      "Cinematography",
+      "Previsualization",
+      "Editing",
+      "Sound & music",
+      "Presentation"
+    ]
+  },
+  "researchAreas": [
+    "Stories",
+    "Characters",
+    "Worlds",
+    "Ideas & Development",
+    "Pitch & Presentation",
+    "Visual Storytelling",
+    "AI & Technology"
+  ],
+  "attentionPercent": {
+    "creative": 70,
+    "visual": 15,
+    "technology": 15
+  },
+  "scoreWeights": {
+    "educationalCreativeRelevance": 40,
+    "actionableLearningValue": 25,
+    "studioFit": 15,
+    "evidenceQuality": 10,
+    "maintenanceLicenseFeasibility": 10
+  },
+  "report": {
+    "monthlyIssuePrefix": "[PLOTPICKLE RADAR]",
+    "maxFindingsPerArea": 3,
+    "editorialTop": 3,
+    "neverPad": true
+  },
+  "policy": {
+    "unknownRights": "reference-only",
+    "humanAdoptionRequired": true,
+    "automaticImplementation": false,
+    "automaticCurriculumImport": false,
+    "privateSourceTransferRequiresApproval": true,
+    "pluginFeature": false
+  }
+}
