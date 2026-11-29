@@ -30,3 +30,6 @@ description: Mandatory canonical filename assignment for every newly generated o
 `scripts/plotpickle_naming.py` provides deterministic `name` and non-destructive `reconcile` actions against a private, creator-supplied manifest and existing **actual file bytes**. `reconcile` reports matched versus missing/mismatch, supports `--apply` to make independently hashed canonical copies in a destination folder, and never removes the originals or mutates PPF/Studio/Space host records. It does not establish independent remote storage even if two local folders exist. `scripts/test_plotpickle_naming.py` checks naming, original preservation, hash comparisons, collisions and version safety.
 
 This packaged skill is a client-side workflow contract. It does **not** by itself alter a hosted Sites MCP server, add ChatGPT Space upload capability, rename already-saved Studio keys, or complete an unavailable remote byte transport. Current active host must verify these capabilities separately.
+
+## Story version metadata
+For newly requested project-level export copies only, follow `../plotpickle-studio/references/story-version-identifier.md` if compatible with the export contract. This does not replace the canonical per-asset names or rename existing source files.
