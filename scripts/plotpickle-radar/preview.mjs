@@ -16,7 +16,7 @@ const channelStatus={oss:oss.status,...Object.fromEntries(Object.entries(externa
 const selection=selectDailyFindings({candidates:[...oss.candidates,...Object.values(external).flatMap(v=>v.candidates)],previous,contract});
 const body=renderDailyReport({date,selection,channelStatus,contract});
 await writeFile("plotpickle-radar-preview.md",body+"\n");
-await writeFile("plotpickle-radar-preview.json",JSON.stringify({date,previewOnly:true,channelStatus,ossDiagnostics:oss.diagnostics??{reason:oss.reason},externalDiagnostics:Object.fromEntries(Object.entries(external).map(([k,v])=>[k,v.diagnostics??{}])),historySupplied:Boolean(process.env.RADAR_PREVIEW_HISTORY),selection},null,2)+"\n");
+await writeFile("plotpickle-radar-preview.json",JSON.stringify({date,previewOnly:true,discoveryAllocation:contract.discoveryAllocation,channelStatus,ossDiagnostics:oss.diagnostics??{reason:oss.reason},externalDiagnostics:Object.fromEntries(Object.entries(external).map(([k,v])=>[k,v.diagnostics??{}])),historySupplied:Boolean(process.env.RADAR_PREVIEW_HISTORY),selection},null,2)+"\n");
 console.log("RADAR CHANNEL DIAGNOSTICS "+JSON.stringify({oss:oss.diagnostics??{reason:oss.reason},...Object.fromEntries(Object.entries(external).map(([k,v])=>[k,v.diagnostics??{}]))}));
 console.log("Preview generated; no issue, schedule, state, or production writes. Channels: "+JSON.stringify(channelStatus));
 if(Object.values(channelStatus).every(s=>s==="unavailable"||s==="disabled"))process.exitCode=1;
