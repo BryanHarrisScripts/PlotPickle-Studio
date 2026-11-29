@@ -30,7 +30,7 @@ function selectDailyFindings({candidates=[],previous=[],contract,evaluationLimit
  const policy=contract.report.sourcePolicy;
  const headings=[...pillars,"technology"];
  const matches=(c,p)=>p==="technology"?c.technologyEligible:c.matches.includes(p);
- const score=(c,p)=>p==="technology"?c.technologyScore:c.score;
+ const score=(c,p)=>c.nativeAssessments?.[p]?.score??(p==="technology"?c.technologyScore:c.score);
  const ordered=(items,p)=>items.sort((a,b)=>score(b,p)-score(a,p)||a.id.localeCompare(b.id)||a.sourceUrl.localeCompare(b.sourceUrl));
  const evaluation=[];let reportPool=pool;
  if(evaluationLimit){
