@@ -31,12 +31,17 @@ jobs:
           node scripts/plotpickle-radar/daily-report.test.mjs
           node scripts/plotpickle-radar/oss-migration.test.mjs
       - name: Read-only OSS preview
-        if: ${{ github.event_name == 'workflow_dispatch' && inputs.live_preview }}
+        if: ${{ (github.event_name == 'workflow_dispatch' && inputs.live_preview) || (github.event_name == 'pull_request' && github.event.pull_request.number == 25 && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'development/plotpickle-radar-foundation') }}
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: node scripts/plotpickle-radar/preview.mjs
+      - name: Show compact preview evidence
+        if: ${{ (github.event_name == 'workflow_dispatch' && inputs.live_preview) || (github.event_name == 'pull_request' && github.event.pull_request.number == 25 && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'development/plotpickle-radar-foundation') }}
+        run: |
+          cat plotpickle-radar-preview.md >> "$GITHUB_STEP_SUMMARY"
+          sed 's/^/RADAR PREVIEW | /' plotpickle-radar-preview.md
       - name: Preview evidence
-        if: ${{ github.event_name == 'workflow_dispatch' && inputs.live_preview && always() }}
+        if: ${{ always() && ((github.event_name == 'workflow_dispatch' && inputs.live_preview) || (github.event_name == 'pull_request' && github.event.pull_request.number == 25 && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'development/plotpickle-radar-foundation')) }}
         uses: actions/upload-artifact@v4
         with:
           name: plotpickle-radar-preview
