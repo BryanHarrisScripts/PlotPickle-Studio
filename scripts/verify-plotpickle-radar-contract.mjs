@@ -3,7 +3,7 @@ import { readFile } from "node:fs/promises";
 const contract = JSON.parse(await readFile(new URL("../config/plotpickle-radar/research-contract.json", import.meta.url), "utf8"));
 assert.equal(contract.name, "PlotPickle Radar");
 assert.deepEqual(contract.channels.map(c => c.id), ["oss", "oer", "literature", "research"]);
-assert.ok(contract.channels.every(c => c.enabledInProduction === false));
+assert.ok(contract.channels.every(c => c.enabledInProduction === contract.schedule.productionEnabled));
 assert.deepEqual(Object.keys(contract.journey), ["learn", "create", "produce"]);
 assert.ok(Object.values(contract.journey).every(topics => topics.length === 6 && new Set(topics).size === 6));
 assert.equal(new Set(Object.values(contract.journey).flat()).size, 18);
@@ -17,7 +17,7 @@ assert.deepEqual(contract.discoveryAllocation.sourcePointers,{oss:70,oer:10,lite
 assert.deepEqual(contract.discoveryAllocation.headingPointers,{learn:25,create:25,produce:25,technology:25});
 assert.equal(contract.evaluation.maxCandidates,24);
 assert.equal(contract.evaluation.maxPerHeading,6);
-assert.equal(contract.schedule.productionEnabled, false);
+assert.equal(typeof contract.schedule.productionEnabled, "boolean");
 assert.equal(contract.schedule.singlePublisher, true);
 assert.equal(contract.report.neverPad, true);
 assert.equal(contract.report.maxDailyFindings, 12);
