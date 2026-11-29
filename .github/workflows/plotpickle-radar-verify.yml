@@ -33,22 +33,23 @@ jobs:
           node scripts/plotpickle-radar/oss-migration.test.mjs
           node scripts/plotpickle-radar/external-channels.test.mjs
           node scripts/plotpickle-radar/publisher.test.mjs
+          node scripts/plotpickle-radar/report-quality.test.mjs
           node --check scripts/plotpickle-radar/production.mjs
       - name: Read-only multi-channel preview
-        if: ${{ (github.event_name == 'workflow_dispatch' && inputs.live_preview) || (github.event_name == 'pull_request' && github.event.pull_request.number == 25 && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'development/plotpickle-radar-foundation') }}
+        if: ${{ (github.event_name == 'workflow_dispatch' && inputs.live_preview) || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'development/radar-report-quality') }}
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: node scripts/plotpickle-radar/preview.mjs
       - name: Four-channel release acceptance
-        if: ${{ (github.event_name == 'workflow_dispatch' && inputs.live_preview) || (github.event_name == 'pull_request' && github.event.pull_request.number == 25 && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'development/plotpickle-radar-foundation') }}
+        if: ${{ (github.event_name == 'workflow_dispatch' && inputs.live_preview) || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'development/radar-report-quality') }}
         run: node scripts/plotpickle-radar/release-gate.mjs
       - name: Show compact preview evidence
-        if: ${{ (github.event_name == 'workflow_dispatch' && inputs.live_preview) || (github.event_name == 'pull_request' && github.event.pull_request.number == 25 && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'development/plotpickle-radar-foundation') }}
+        if: ${{ (github.event_name == 'workflow_dispatch' && inputs.live_preview) || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'development/radar-report-quality') }}
         run: |
           cat plotpickle-radar-preview.md >> "$GITHUB_STEP_SUMMARY"
           sed 's/^/RADAR PREVIEW | /' plotpickle-radar-preview.md
       - name: Preview evidence
-        if: ${{ always() && ((github.event_name == 'workflow_dispatch' && inputs.live_preview) || (github.event_name == 'pull_request' && github.event.pull_request.number == 25 && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'development/plotpickle-radar-foundation')) }}
+        if: ${{ always() && ((github.event_name == 'workflow_dispatch' && inputs.live_preview) || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'development/radar-report-quality')) }}
         uses: actions/upload-artifact@v4
         with:
           name: plotpickle-radar-preview
