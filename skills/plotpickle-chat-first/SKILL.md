@@ -23,3 +23,6 @@ The supported in-chat Studio remains the normal experience. The source-only MCP 
 For The Third Bell, resume the private screenplay and first Mini-Block's 25 shot positions when actual authorized files are available; do not publish the story's private seed as part of this skill. For Brotherly Love, a past 131/131 media verification is historical context; rerun the check on current authorized files before claiming their current readiness.
 
 This skill orchestrates existing PlotPickle skills. It does not create a second story database, independently persist files across chats, write native Save/Lock or grant provider billing permission.
+
+## Saved Studio version label
+When the current authenticated Studio record is available, apply `../plotpickle-studio/references/story-version-identifier.md` to display the derived story version beside the title. Keep source-only and unverified entries distinct; no source freshness or saved status is implied by the label.
