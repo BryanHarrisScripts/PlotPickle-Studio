@@ -87,7 +87,7 @@
   },
   "report": {
     "monthlyIssuePrefix": "[PLOTPICKLE RADAR]",
-    "maxDailyFindings": 9,
+    "maxDailyFindings": 12,
     "maxPerPillar": 3,
     "pillars": [
       "learn",
@@ -96,7 +96,9 @@
     ],
     "neverPad": true,
     "diagnostics": "artifact-only",
-    "minimumScore": 60
+    "minimumScore": 60,
+    "maxCreativeFindings": 9,
+    "technologyWatch": "separate-protected-section"
   },
   "policy": {
     "unknownRights": "reference-only",
@@ -105,5 +107,30 @@
     "automaticCurriculumImport": false,
     "privateSourceTransferRequiresApproval": true,
     "pluginFeature": false
+  },
+  "technologyWatch": {
+    "label": "AI & Plugin Evolution",
+    "topics": [
+      "Emerging AI concepts and models",
+      "ChatGPT plugin and app architecture",
+      "MCP and tool protocols",
+      "Agent skills and orchestration",
+      "Context, memory and knowledge graphs",
+      "Generative UI and interaction",
+      "Multimodal creative workflows",
+      "Security, privacy and reliability",
+      "Developer tooling and release automation"
+    ],
+    "scoreWeights": {
+      "strategicStudioRelevance": 35,
+      "practicalBenefit": 25,
+      "noveltyOrMaterialChange": 15,
+      "evidenceQuality": 15,
+      "compatibilityAndRisk": 10
+    },
+    "sourcePolicy": "Approved structured sources; official platform documentation, changelogs and release feeds preferred for platform changes. No private user data or credentials.",
+    "minimumScore": 60,
+    "maxFindings": 3,
+    "protectedSlots": true
   }
 }
