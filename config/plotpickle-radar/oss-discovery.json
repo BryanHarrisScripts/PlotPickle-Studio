@@ -365,7 +365,7 @@
     "enrichmentShortlistSize": 48,
     "finalReviewCount": 12,
     "laneBalancedEnrichment": true,
-    "searchMinIntervalMs": 3500,
+    "searchMinIntervalMs": 7000,
     "searchRateLimitRetries": 2,
     "searchRateLimitFallbackWaitMs": 65000,
     "searchRateLimitMaxWaitMs": 90000,
