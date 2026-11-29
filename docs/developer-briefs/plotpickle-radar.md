@@ -20,7 +20,7 @@ The creative journey is iterative, with learning throughout:
 | Mentorship | Screenplays | Sound & music |
 | Creative criticism | Pitch decks | Presentation |
 
-Research areas: Stories; Characters; Worlds; Ideas & Development; Pitch & Presentation; Visual Storytelling; AI & Technology. Initial attention allocation 70/15/15 (creative/visual/technology); adaptive and evidence-led, not quotas. Education is cross-cutting. Report up to 3 complementary findings per area, plus an editorial Top 3, only when supported; no padding.
+Research areas: Stories; Characters; Worlds; Ideas & Development; Pitch & Presentation; Visual Storytelling; AI & Technology. Initial attention allocation 70/15/15 (creative/visual/technology); adaptive and evidence-led, not quotas. Education is cross-cutting. Research all seven areas and all 18 journey topics. Publish at most three distinct qualified findings per main pillar (Learn, Create, Produce), maximum nine total. All four channels may contribute to any pillar. No separate Top 3, AI list, OSS Rules list or duplicate digest in the human report. Never pad. Preserve full research telemetry and alternate candidates in bounded artifacts.
 
 ## 3. Channel adapters
 - OSS: reuse the original GitHub discovery, query pacing, enrichment, scoring and source evidence. Target writing pedagogy, character/world development, pitch, visual production, and AI/plugin progress. Avoid generic technology dominating.
@@ -39,7 +39,7 @@ Deduplicate across channels using stable IDs and canonical URLs; suppress unchan
 ## 6. Harvest and report
 Every recommendation answers: What can this teach a storyteller? How does it develop imagination? Can it become a lesson, exercise or creative technique? Can it improve Elara's mentorship? Does it improve an existing workflow?
 Map against the verified current curriculum and Studio features (81 lessons / 12 topics is the existing baseline; refresh before evaluation). Distinguish verified gap from hypothesis. Prefer independently authored examples, exercises, lessons and skills, with attribution and rights clearance. Human remains author and adoption authority.
-Monthly [PLOTPICKLE RADAR] issue with one idempotent dated report, channel health/counts, Learn/Create/Produce findings, creative Top 3, AI watch, OSS Rules, proposed learning/creative improvements, source links and concise X digest. Preserve legacy history with migration receipts; do not publish private historical content. Store machine state apart from human report; retain one compact state snapshot, bounded artifacts and rollback pointer. An unavailable channel never fabricates results or suppresses healthy channels. Approval -> linked development issue -> Project intake -> implementation/test -> LOCKED release. No automatic implementation issues, adoption or production changes.
+Monthly [PLOTPICKLE RADAR] issue with one idempotent dated report, a brief channel-health line and three main headings, each with at most three distinct findings. Each item provides source, documented relevance, rights status and a proposed next step. Keep detailed telemetry, AI watch, OSS Rules and optional public digest in evidence artifacts, not appended to the human report. Preserve legacy history with migration receipts; do not publish private historical content. Store machine state apart from human report; retain one compact state snapshot, bounded artifacts and rollback pointer. An unavailable channel never fabricates results or suppresses healthy channels. Approval -> linked development issue -> Project intake -> implementation/test -> LOCKED release. No automatic implementation issues, adoption or production changes.
 
 ## 7. Delivery sequence
 1. Inventory private modules, dependency/licence boundaries, old workflow health and state schema; verify Studio baseline.
@@ -53,7 +53,7 @@ Monthly [PLOTPICKLE RADAR] issue with one idempotent dated report, channel healt
 
 ## 8. Required acceptance tests
 - [ ] Four channels represented with explicit enabled/disabled/partial/unavailable status; disabled channels make no calls.
-- [ ] All 18 creative-journey topics are mapped; education/creative research dominates when adequate candidates exist; no weak-result padding.
+- [ ] All 18 creative-journey topics are mapped; no more than three findings per pillar and nine total; no duplicate source across pillars; education/creative research dominates when adequate candidates exist; no weak-result padding.
 - [ ] Positive/negative rights fixtures: missing licence, licence scoped only to code, CC BY attribution, NC/ND restrictions, incompatible share-alike, jurisdiction uncertainty.
 - [ ] GitHub legacy regression parity, bounded pacing/retries, stable IDs, duplicate suppression, material change, same-day rerun, monthly rollover, state round-trip.
 - [ ] Independent failures (403/429/timeouts/malformed payload) preserve healthy channels and explicit failure telemetry.
