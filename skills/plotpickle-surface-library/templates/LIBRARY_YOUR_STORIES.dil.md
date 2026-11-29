@@ -17,3 +17,5 @@ Display only registry entries labeled as unverified. Source references are not a
 ```
 
 For each real saved Studio project, its **Open** button must submit an exact project selection turn with project identity (from tool output), then Elara calls `studio_check_project`, rereads current revision, guarded `studio_open_project`, and independently verifies readback. The templates themselves never embed a user's project ID or hash.
+
+Hydrate each saved Studio row's title with its own derived Story Version Identifier per `../../plotpickle-studio/references/story-version-identifier.md`. Do not assign a Studio identifier to source-only entries. Keep the existing cards and Open action unchanged.
