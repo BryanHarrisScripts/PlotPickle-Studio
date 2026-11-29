@@ -38,3 +38,7 @@ For music or song briefs, follow `references/connected-services.md` and `data/cr
 
 For default initial-image Save/Lock from verified images use `../read-plotpickle-project/references/default-save-lock.md`: Save → independently reopen → Lock → verify; creators may unlock exceptions. Do not equate automatically accepted production images to an explicit human final sign-off. No paid provider call, account authentication, native application write, or finished film is established by this skill alone.
 
+
+
+## Native narrative diagnostics (development candidate)
+See `references/native-narrative-intelligence.md`. Use only exact saved source bytes and human-confirmed evidence annotations. Do not present a verified metric until the helper runs successfully; never alter PPF or approved assets. No external provider is required. This source prototype does not itself establish a live hosted tool.
