@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "name": "PlotPickle Radar",
-  "status": "production-enabled-first-publication-pending",
+  "status": "production",
   "schedule": {
     "timezone": "America/Toronto",
-    "localTime": "04:24",
+    "localTime": "04:20",
     "productionEnabled": true,
     "singlePublisher": true
   },
