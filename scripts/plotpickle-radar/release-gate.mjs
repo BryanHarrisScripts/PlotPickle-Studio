@@ -1,0 +1,11 @@
+import assert from "node:assert/strict";
+import {readFile} from "node:fs/promises";
+const p=JSON.parse(await readFile("plotpickle-radar-preview.json","utf8"));
+for(const c of ["oss","oer","literature","research"])assert.ok(["ok","partial"].includes(p.channelStatus[c]),c+" unavailable");
+assert.equal(p.ossDiagnostics.executedQueryCount,p.ossDiagnostics.queryCount);
+assert.ok(p.ossDiagnostics.executedQueryCount>0);
+for(const c of ["oer","literature","research"])assert.ok(p.externalDiagnostics[c]?.successes>0,c+" no successful request");
+assert.ok(p.selection.evaluationCount<=24);
+assert.ok(p.selection.selectedCount<=12);
+assert.equal(p.discoveryAllocation.totalPointers,100);
+console.log("Four-channel release acceptance passed.");
