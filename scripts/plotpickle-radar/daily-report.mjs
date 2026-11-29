@@ -2,6 +2,8 @@ function cleanText(v,max=240){return String(v??"").replace(/[\r\n\t]+/g," ").rep
 
 function sourceKey(v){const s=String(v??"").trim();if(!/^https:\/\/[a-z0-9.-]+(?::443)?(?:\/[^\s<>()\[\]\\]*)?$/i.test(s)||/[\u0000-\u001f\u007f]/.test(s))return null;const m=s.match(/^https:\/\/([^/]+)(.*)$/i);if(!m)return null;const host=m[1].toLowerCase().replace(/:443$/,"");let path=m[2].replace(/#.*$/,"").replace(/\/$/,"");if(host==="github.com")path=path.toLowerCase();return "https://"+host+path;}
 
+function isKnownOss(c){return c.channel==="oss" && c.ossLicenseSignal===true && c.rightsStatus!=="reference-only" && /^https:\/\/github\.com\/[a-z0-9_.-]+\/[a-z0-9_.-]+$/i.test(c.sourceUrl);}
+
 function selectDailyFindings({candidates=[],previous=[],contract,evaluationLimit=false}={}){
  const pillars=contract.report.pillars, cap=contract.report.maxPerPillar, limit=contract.report.maxDailyFindings, floor=contract.report.minimumScore;
  const allowed=new Set(contract.channels.map(c=>c.id)), history=new Map(previous.map(x=>[String(x.id),x.fingerprint])), historicalSources=new Map(previous.map(x=>[sourceKey(x.sourceUrl),x.fingerprint]).filter(x=>x[0]));
@@ -23,37 +25,55 @@ function selectDailyFindings({candidates=[],previous=[],contract,evaluationLimit
  pool.push({...c,id,fingerprint,sourceUrl:key,matches:creativeEligible?matches:[],technologyTopics:techTopics,technologyEligible});
  }
  pool.sort((a,b)=>(b.score??0)-(a.score??0)||a.id.localeCompare(b.id)||a.sourceUrl.localeCompare(b.sourceUrl));
- // The evaluation shortlist is distinct from the report, and does not assign one candidate twice.
+ // Source preference is independent of the discovery budget and relevance threshold.
+ const policy=contract.report.sourcePolicy;
+ const headings=[...pillars,"technology"];
+ const matches=(c,p)=>p==="technology"?c.technologyEligible:c.matches.includes(p);
+ const score=(c,p)=>p==="technology"?c.technologyScore:c.score;
+ const ordered=(items,p)=>items.sort((a,b)=>score(b,p)-score(a,p)||a.id.localeCompare(b.id)||a.sourceUrl.localeCompare(b.sourceUrl));
  const evaluation=[];let reportPool=pool;
  if(evaluationLimit){
-  const headings=[...pillars,"technology"],used=new Set(),urls=new Set(),max=contract.evaluation.maxPerHeading;
-  for(let round=0;round<max;round++)for(const p of headings){
-   const eligible=pool.filter(c=>!used.has(c.id)&&!urls.has(c.sourceUrl)&&(p==="technology"?c.technologyEligible:c.matches.includes(p)));
-   const ranked=eligible.sort((a,b)=>(p==="technology"?b.technologyScore-a.technologyScore:b.score-a.score)||a.id.localeCompare(b.id));
-   const candidate=ranked[0];if(candidate){used.add(candidate.id);urls.add(candidate.sourceUrl);evaluation.push({heading:p,candidate:{...candidate,matches:p==="technology"?[]:[p],technologyEligible:p==="technology"}});}
+  const used=new Set(),urls=new Set(),max=contract.evaluation.maxPerHeading;
+  const counts=Object.fromEntries(headings.map(p=>[p,0]));
+  // Reserve evaluation access for qualified licensed GitHub projects before supplemental sources.
+  for(const group of [pool.filter(isKnownOss),pool.filter(c=>!isKnownOss(c))]){
+   for(let round=0;round<max;round++)for(const p of ["technology",...pillars]){
+    if(counts[p]>=max)continue;
+    const candidate=ordered(group.filter(c=>!used.has(c.id)&&!urls.has(c.sourceUrl)&&matches(c,p)),p)[0];
+    if(candidate){used.add(candidate.id);urls.add(candidate.sourceUrl);counts[p]++;evaluation.push({heading:p,candidate:{...candidate,matches:p==="technology"?[]:[p],technologyEligible:p==="technology"}});}
+   }
   }
   reportPool=evaluation.map(x=>x.candidate);
  }
  const selected=Object.fromEntries(pillars.map(p=>[p,[]])), usedIds=new Set(),usedUrls=new Set();
  const technology=[];
- for(const c of reportPool.filter(c=>c.technologyEligible).sort((a,b)=>b.technologyScore-a.technologyScore||a.id.localeCompare(b.id)||a.sourceUrl.localeCompare(b.sourceUrl))){
- if(technology.length>=contract.technologyWatch.maxFindings||usedIds.size>=limit)break;
- if(usedIds.has(c.id)||usedUrls.has(c.sourceUrl))continue;
- technology.push(c);usedIds.add(c.id);usedUrls.add(c.sourceUrl);
+ const bucket=p=>p==="technology"?technology:selected[p];
+ const headingCap=p=>p==="technology"?contract.technologyWatch.maxFindings:cap;
+ function add(c,p){bucket(p).push(c);usedIds.add(c.id);usedUrls.add(c.sourceUrl);}
+ const unused=c=>!usedIds.has(c.id)&&!usedUrls.has(c.sourceUrl);
+ // Select qualified known-licence OSS first, reserving technical coverage.
+ for(let round=0;round<cap;round++)for(const p of ["technology",...pillars]){
+  if(usedIds.size>=limit||bucket(p).length>=headingCap(p))continue;
+  const c=ordered(reportPool.filter(c=>isKnownOss(c)&&unused(c)&&matches(c,p)),p)[0];if(c)add(c,p);
  }
- for(let round=0;round<cap;round++)for(const p of pillars){
- if(usedIds.size>=limit)break;
- const eligible=reportPool.filter(c=>c.matches.includes(p)&&!usedIds.has(c.id)&&!usedUrls.has(c.sourceUrl));
- const c=eligible.sort((a,b)=>b.score-a.score||a.matches.length-b.matches.length||a.id.localeCompare(b.id)||a.sourceUrl.localeCompare(b.sourceUrl))[0];
- if(c){selected[p].push(c);usedIds.add(c.id);usedUrls.add(c.sourceUrl);}
+ const ossCount=usedIds.size;
+ const supplementalLimit=Math.min(policy.maxSupplementalFindings,Math.floor(ossCount*(100-policy.minimumOssPercent)/policy.minimumOssPercent));
+ let supplementalCount=0;
+ for(const p of headings){
+  if(supplementalCount>=supplementalLimit||usedIds.size>=limit||bucket(p).length>=headingCap(p))continue;
+  for(let i=0;i<policy.maxSupplementalPerHeading&&supplementalCount<supplementalLimit&&usedIds.size<limit&&bucket(p).length<headingCap(p);i++){
+   const c=ordered(reportPool.filter(c=>c.channel!=="oss"&&unused(c)&&matches(c,p)),p)[0];if(!c)break;
+   add(c,p);supplementalCount++;
+  }
  }
- return {selected,technology,selectedCount:usedIds.size,creativeCount:usedIds.size-technology.length,rejected,eligibleCount:pool.length,evaluationCount:evaluationLimit?evaluation.length:null,evaluation:evaluationLimit?evaluation.map(x=>({heading:x.heading,id:x.candidate.id,channel:x.candidate.channel})):[]};
+ return {selected,technology,selectedCount:usedIds.size,creativeCount:usedIds.size-technology.length,ossCount,supplementalCount,rejected,eligibleCount:pool.length,evaluationCount:evaluationLimit?evaluation.length:null,evaluation:evaluationLimit?evaluation.map(x=>({heading:x.heading,id:x.candidate.id,channel:x.candidate.channel,knownOss:isKnownOss(x.candidate)})):[],supplementalOmitted:pool.filter(c=>!isKnownOss(c)&&unused(c)).length};
+
 }
 
 function renderDailyReport({date,selection,channelStatus={},contract}={}){
  if(!/^\d{4}-\d{2}-\d{2}$/.test(date))throw new Error("Invalid report date");
  const states=contract.channels.map(c=>`${c.label}: ${["ok","partial","unavailable","disabled"].includes(channelStatus[c.id])?channelStatus[c.id]:"unavailable"}`);
- const lines=[`<!-- PLOTPICKLE-RADAR-DAY:${date} -->`,`# PlotPickle Radar — ${date}`,"",`${selection.selectedCount}/${contract.report.maxDailyFindings} qualified research findings · ${states.join(" · ")}`,""];
+ const lines=[`<!-- PLOTPICKLE-RADAR-DAY:${date} -->`,`# PlotPickle Radar — ${date}`,"",`${selection.selectedCount}/${contract.report.maxDailyFindings} qualified research findings · ${selection.ossCount} OSS · ${selection.supplementalCount} supplemental · ${states.join(" · ")}`,""];
  for(const p of contract.report.pillars){
  lines.push(`## ${p.toUpperCase()}`,"");
  const items=selection.selected[p]??[];
@@ -70,6 +90,7 @@ function renderDailyReport({date,selection,channelStatus={},contract}={}){
  const topics=c.technologyTopics.map(t=>cleanText(t,65)).join(", ");
  lines.push(`**${i+1}. [${cleanText(c.title,100)}](${c.sourceUrl})** — ${cleanText(c.channel,20)} · ${topics}`,`- Evidence: ${cleanText(c.evidence)}`,`- Studio impact: ${cleanText(c.creativeValue)}`,`- Rights: ${cleanText(c.rightsLabel,100)} (${c.rightsStatus}); human review required.`,`- Next: ${cleanText(c.nextStep)}`,"");
  }
+ if(selection.supplementalOmitted>0)lines.push("Additional reference leads withheld from the main report to preserve its OSS focus.","");
  lines.push("Research only. Responsible Adoption requires documented rights and human approval. No automatic adoption, curriculum import, or production changes.");
  return lines.join("\n");
 }
