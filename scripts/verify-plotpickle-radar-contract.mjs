@@ -14,7 +14,12 @@ assert.ok(contract.attentionPercent.creative > contract.attentionPercent.visual 
 assert.equal(contract.schedule.productionEnabled, false);
 assert.equal(contract.schedule.singlePublisher, true);
 assert.equal(contract.report.neverPad, true);
-assert.equal(contract.report.maxDailyFindings, 9);
+assert.equal(contract.report.maxDailyFindings, 12);
+assert.equal(contract.report.maxCreativeFindings, 9);
+assert.equal(contract.technologyWatch.maxFindings, 3);
+assert.equal(contract.technologyWatch.protectedSlots, true);
+assert.equal(contract.report.technologyWatch, "separate-protected-section");
+assert.equal(Object.values(contract.technologyWatch.scoreWeights).reduce((a,b) => a+b,0),100);
 assert.equal(contract.report.maxPerPillar, 3);
 assert.deepEqual(contract.report.pillars, ["learn", "create", "produce"]);
 assert.equal(contract.report.diagnostics, "artifact-only");
