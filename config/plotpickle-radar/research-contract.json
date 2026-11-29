@@ -87,9 +87,16 @@
   },
   "report": {
     "monthlyIssuePrefix": "[PLOTPICKLE RADAR]",
-    "maxFindingsPerArea": 3,
-    "editorialTop": 3,
-    "neverPad": true
+    "maxDailyFindings": 9,
+    "maxPerPillar": 3,
+    "pillars": [
+      "learn",
+      "create",
+      "produce"
+    ],
+    "neverPad": true,
+    "diagnostics": "artifact-only",
+    "minimumScore": 60
   },
   "policy": {
     "unknownRights": "reference-only",
