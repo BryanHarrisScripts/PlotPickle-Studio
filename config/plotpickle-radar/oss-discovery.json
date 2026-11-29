@@ -361,7 +361,7 @@
   },
   "discoveryBudget": {
     "perQueryResultCap": 8,
-    "rawResultBudget": 192,
+    "rawResultBudget": 168,
     "enrichmentShortlistSize": 48,
     "finalReviewCount": 12,
     "laneBalancedEnrichment": true,
@@ -369,7 +369,7 @@
     "searchRateLimitRetries": 2,
     "searchRateLimitFallbackWaitMs": 65000,
     "searchRateLimitMaxWaitMs": 90000,
-    "rawPointersPerLane": 48,
+    "rawPointersPerLane": 42,
     "enrichmentPerLane": 12
   },
   "enrichment": {
