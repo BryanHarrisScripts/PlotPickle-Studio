@@ -1,5 +1,6 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { runOssChannel } from "../../lib/verification/plotpickle-radar/oss-channel.mjs";
+import { runExternalChannel } from "../../lib/verification/plotpickle-radar/external-channels.mjs";
 import { selectDailyFindings, renderDailyReport } from "./daily-report.mjs";
 
 const contract=JSON.parse(await readFile(new URL("../../config/plotpickle-radar/research-contract.json",import.meta.url),"utf8"));
@@ -9,10 +10,12 @@ const date=new Intl.DateTimeFormat("en-CA",{timeZone:contract.schedule.timezone,
 const previous=process.env.RADAR_PREVIEW_HISTORY ? JSON.parse(await readFile(process.env.RADAR_PREVIEW_HISTORY,"utf8")) : [];
 if(!Array.isArray(previous))throw Error("History must be an array of normalized prior findings.");
 const oss=await runOssChannel({contract,token:process.env.GITHUB_TOKEN,now});
-const channelStatus={oss:oss.status,oer:"disabled",literature:"disabled",research:"disabled"};
-const selection=selectDailyFindings({candidates:oss.candidates,previous,contract});
+const external={};
+for(const channel of contract.channels.filter(c=>c.id!=="oss"))external[channel.id]=channel.enabledInPreview?await runExternalChannel(channel.id,{now}):{status:"disabled",candidates:[]};
+const channelStatus={oss:oss.status,...Object.fromEntries(Object.entries(external).map(([k,v])=>[k,v.status]))};
+const selection=selectDailyFindings({candidates:[...oss.candidates,...Object.values(external).flatMap(v=>v.candidates)],previous,contract});
 const body=renderDailyReport({date,selection,channelStatus,contract});
 await writeFile("plotpickle-radar-preview.md",body+"\n");
-await writeFile("plotpickle-radar-preview.json",JSON.stringify({date,previewOnly:true,channelStatus,ossDiagnostics:oss.diagnostics??{reason:oss.reason},historySupplied:Boolean(process.env.RADAR_PREVIEW_HISTORY),selection},null,2)+"\n");
-console.log("Preview generated; no issue, schedule, state, or production writes. OSS: "+oss.status);
-if(oss.status==="unavailable")process.exitCode=1;
+await writeFile("plotpickle-radar-preview.json",JSON.stringify({date,previewOnly:true,channelStatus,ossDiagnostics:oss.diagnostics??{reason:oss.reason},externalDiagnostics:Object.fromEntries(Object.entries(external).map(([k,v])=>[k,v.diagnostics??{}])),historySupplied:Boolean(process.env.RADAR_PREVIEW_HISTORY),selection},null,2)+"\n");
+console.log("Preview generated; no issue, schedule, state, or production writes. Channels: "+JSON.stringify(channelStatus));
+if(Object.values(channelStatus).every(s=>s==="unavailable"||s==="disabled"))process.exitCode=1;
