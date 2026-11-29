@@ -42,3 +42,5 @@ For default initial-image Save/Lock from verified images use `../read-plotpickle
 
 ## Native narrative diagnostics (development candidate)
 See `references/native-narrative-intelligence.md`. Use only exact saved source bytes and human-confirmed evidence annotations. Do not present a verified metric until the helper runs successfully; never alter PPF or approved assets. No external provider is required. This source prototype does not itself establish a live hosted tool.
+
+For a read-only creative preview use the native helper's `--preview` mode with explicitly unconfirmed source-linked annotations. Present provisional measurements and passage IDs, not creator approval. Do not fabricate confirmation or expose private story data to another service. Confirmed metrics require actual user-confirmed annotations.
