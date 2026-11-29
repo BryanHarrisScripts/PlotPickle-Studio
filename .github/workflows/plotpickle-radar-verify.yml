@@ -10,7 +10,7 @@ on:
   workflow_dispatch:
     inputs:
       live_preview:
-        description: 'Run read-only OSS preview (no publication)'
+        description: 'Run read-only multi-channel preview (no publication)'
         type: boolean
         default: false
 permissions:
@@ -30,7 +30,8 @@ jobs:
           node scripts/verify-plotpickle-radar-contract.mjs
           node scripts/plotpickle-radar/daily-report.test.mjs
           node scripts/plotpickle-radar/oss-migration.test.mjs
-      - name: Read-only OSS preview
+          node scripts/plotpickle-radar/external-channels.test.mjs
+      - name: Read-only multi-channel preview
         if: ${{ (github.event_name == 'workflow_dispatch' && inputs.live_preview) || (github.event_name == 'pull_request' && github.event.pull_request.number == 25 && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'development/plotpickle-radar-foundation') }}
         env:
           GITHUB_TOKEN: ${{ github.token }}
