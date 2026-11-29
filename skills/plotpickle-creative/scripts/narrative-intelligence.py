@@ -75,3 +75,12 @@ def analyze(project_bytes, annotations):
         "characterProgression":changes,"coordinates":addresses,
         "informationEconomy":{"status":"unknown","reason":"Requires separately reviewed information-unit annotations; not inferred from text length."},
         "limits":["Source binding and human-confirmed labels do not prove semantic truth.","No universal quality score or automatic edits; noncausal and unresolved choices may be intentional.","Coordinates are nominal feature scaffold addresses, not timing mandates."]}
+
+if __name__=="__main__":
+    import argparse
+    from pathlib import Path
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--project",required=True)
+    p.add_argument("--annotations",required=True)
+    args=p.parse_args()
+    print(json.dumps(analyze(Path(args.project).read_bytes(),json.loads(Path(args.annotations).read_text(encoding="utf-8"))),indent=2))
