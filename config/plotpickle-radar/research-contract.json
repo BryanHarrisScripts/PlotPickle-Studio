@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "name": "PlotPickle Radar",
-  "status": "staged-contract",
+  "status": "production-enabled-first-publication-pending",
   "schedule": {
     "timezone": "America/Toronto",
     "localTime": "04:24",
-    "productionEnabled": false,
+    "productionEnabled": true,
     "singlePublisher": true
   },
   "channels": [
@@ -14,7 +14,7 @@
       "label": "OSS",
       "focus": "Software & AI",
       "candidateSource": "GitHub",
-      "enabledInProduction": false,
+      "enabledInProduction": true,
       "enabledInPreview": true
     },
     {
@@ -22,7 +22,7 @@
       "label": "OER",
       "focus": "Open education",
       "candidateSource": "OERSI",
-      "enabledInProduction": false,
+      "enabledInProduction": true,
       "enabledInPreview": true,
       "sourceDocumentation": "https://oersi.gitlab.io/oersi-pages/en/docs/integrate/metadata-search/",
       "previewMode": "bounded public metadata only"
@@ -32,7 +32,7 @@
       "label": "Literature",
       "focus": "Storytelling knowledge",
       "candidateSource": "Project Gutenberg catalogue via Gutendex",
-      "enabledInProduction": false,
+      "enabledInProduction": true,
       "enabledInPreview": true,
       "sourceDocumentation": "https://gutendex.com/",
       "previewMode": "bounded public metadata only",
@@ -45,7 +45,7 @@
       "label": "Research",
       "focus": "Science & creativity",
       "candidateSource": "OpenAlex",
-      "enabledInProduction": false,
+      "enabledInProduction": true,
       "enabledInPreview": true,
       "sourceDocumentation": "https://help.openalex.org/api/authentication/",
       "previewMode": "bounded public metadata only"
