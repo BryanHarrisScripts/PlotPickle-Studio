@@ -181,5 +181,50 @@
       "architecture": "Plugin/app architecture, generative UI, distribution, security and reliability"
     },
     "discoveryPrinciple": "Track emerging concepts and documented architectural patterns as well as product releases. Explain what each concept is, where it fits (product, engine, capabilities, runtime or architecture), and what it could improve in PlotPickle. Do not require a recent release when a materially relevant concept is newly discovered. Distinguish native multimodality from multi-model orchestration and distinguish available features from announced or experimental capabilities."
+  },
+  "sourceAttentionPercent": {
+    "oss": 70,
+    "oer": 10,
+    "literature": 10,
+    "research": 10
+  },
+  "discoveryAllocation": {
+    "unit": "planned raw candidate pointers (not findings or API request count)",
+    "totalPointers": 240,
+    "sourcePointers": {
+      "oss": 168,
+      "oer": 24,
+      "literature": 24,
+      "research": 24
+    },
+    "headingPointers": {
+      "learn": 60,
+      "create": 60,
+      "produce": 60,
+      "technology": 60
+    },
+    "ossPointersPerHeading": 42,
+    "ossEnrichmentPerHeading": 12,
+    "externalPointersByHeading": {
+      "oer": {
+        "learn": 5,
+        "create": 6,
+        "produce": 9,
+        "technology": 4
+      },
+      "literature": {
+        "learn": 10,
+        "create": 10,
+        "produce": 4,
+        "technology": 0
+      },
+      "research": {
+        "learn": 3,
+        "create": 2,
+        "produce": 5,
+        "technology": 14
+      }
+    },
+    "failurePolicy": "No automatic redistribution of unused capacity; report actual channel health and qualified findings."
   }
 }
