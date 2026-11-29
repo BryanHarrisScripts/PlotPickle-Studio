@@ -44,8 +44,9 @@ jobs:
         if: ${{ (github.event_name == 'workflow_dispatch' && inputs.live_preview) || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'development/radar-report-quality') }}
         run: node scripts/plotpickle-radar/release-gate.mjs
       - name: Show compact preview evidence
-        if: ${{ (github.event_name == 'workflow_dispatch' && inputs.live_preview) || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'development/radar-report-quality') }}
+        if: ${{ always() && ((github.event_name == 'workflow_dispatch' && inputs.live_preview) || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'development/radar-report-quality')) }}
         run: |
+          test -f plotpickle-radar-preview.md || exit 0
           cat plotpickle-radar-preview.md >> "$GITHUB_STEP_SUMMARY"
           sed 's/^/RADAR PREVIEW | /' plotpickle-radar-preview.md
       - name: Preview evidence
