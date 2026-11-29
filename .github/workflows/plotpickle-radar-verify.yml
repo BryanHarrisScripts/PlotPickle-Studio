@@ -3,6 +3,7 @@ on:
   pull_request:
     paths:
       - 'skills/plotpickle-creative/**'
+      - 'skills/plotpickle-assets/**'
       - 'config/plotpickle-radar/**'
       - 'lib/verification/plotpickle-radar/**'
       - 'scripts/plotpickle-radar/**'
@@ -37,6 +38,7 @@ jobs:
           node scripts/plotpickle-radar/report-quality.test.mjs
           node lib/verification/plotpickle-radar/native-ranking.test.mjs
           python3 skills/plotpickle-creative/scripts/test-narrative-intelligence.py
+          python3 skills/plotpickle-assets/scripts/test-neutral-handoff.py
           node --check scripts/plotpickle-radar/production.mjs
       - name: Read-only multi-channel preview
         if: ${{ (github.event_name == 'workflow_dispatch' && inputs.live_preview) || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'development/native-narrative-intelligence') }}
