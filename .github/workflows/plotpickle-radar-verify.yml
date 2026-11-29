@@ -2,6 +2,7 @@ name: PlotPickle Radar verification
 on:
   pull_request:
     paths:
+      - 'skills/plotpickle-creative/**'
       - 'config/plotpickle-radar/**'
       - 'lib/verification/plotpickle-radar/**'
       - 'scripts/plotpickle-radar/**'
@@ -34,23 +35,25 @@ jobs:
           node scripts/plotpickle-radar/external-channels.test.mjs
           node scripts/plotpickle-radar/publisher.test.mjs
           node scripts/plotpickle-radar/report-quality.test.mjs
+          node lib/verification/plotpickle-radar/native-ranking.test.mjs
+          python3 skills/plotpickle-creative/scripts/test-narrative-intelligence.py
           node --check scripts/plotpickle-radar/production.mjs
       - name: Read-only multi-channel preview
-        if: ${{ (github.event_name == 'workflow_dispatch' && inputs.live_preview) || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'development/radar-report-quality') }}
+        if: ${{ (github.event_name == 'workflow_dispatch' && inputs.live_preview) || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'development/native-narrative-intelligence') }}
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: node scripts/plotpickle-radar/preview.mjs
       - name: Four-channel release acceptance
-        if: ${{ (github.event_name == 'workflow_dispatch' && inputs.live_preview) || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'development/radar-report-quality') }}
+        if: ${{ (github.event_name == 'workflow_dispatch' && inputs.live_preview) || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'development/native-narrative-intelligence') }}
         run: node scripts/plotpickle-radar/release-gate.mjs
       - name: Show compact preview evidence
-        if: ${{ always() && ((github.event_name == 'workflow_dispatch' && inputs.live_preview) || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'development/radar-report-quality')) }}
+        if: ${{ always() && ((github.event_name == 'workflow_dispatch' && inputs.live_preview) || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'development/native-narrative-intelligence')) }}
         run: |
           test -f plotpickle-radar-preview.md || exit 0
           cat plotpickle-radar-preview.md >> "$GITHUB_STEP_SUMMARY"
           sed 's/^/RADAR PREVIEW | /' plotpickle-radar-preview.md
       - name: Preview evidence
-        if: ${{ always() && ((github.event_name == 'workflow_dispatch' && inputs.live_preview) || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'development/radar-report-quality')) }}
+        if: ${{ always() && ((github.event_name == 'workflow_dispatch' && inputs.live_preview) || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'development/native-narrative-intelligence')) }}
         uses: actions/upload-artifact@v4
         with:
           name: plotpickle-radar-preview
