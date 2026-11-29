@@ -361,16 +361,32 @@
   },
   "discoveryBudget": {
     "perQueryResultCap": 8,
-    "rawResultBudget": 168,
-    "enrichmentShortlistSize": 48,
+    "rawResultBudget": 70,
+    "enrichmentShortlistSize": 16,
     "finalReviewCount": 12,
     "laneBalancedEnrichment": true,
     "searchMinIntervalMs": 7000,
     "searchRateLimitRetries": 2,
     "searchRateLimitFallbackWaitMs": 65000,
     "searchRateLimitMaxWaitMs": 90000,
-    "rawPointersPerLane": 42,
-    "enrichmentPerLane": 12
+    "rawPointersPerLane": 17,
+    "enrichmentPerLane": 4,
+    "rotateQueryFamilies": true,
+    "queriesPerLane": 3,
+    "rawPointersByParity": [
+      [
+        17,
+        18,
+        17,
+        18
+      ],
+      [
+        18,
+        17,
+        18,
+        17
+      ]
+    ]
   },
   "enrichment": {
     "enabled": true,
