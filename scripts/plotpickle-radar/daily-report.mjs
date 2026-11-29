@@ -10,23 +10,33 @@ function selectDailyFindings({candidates=[],previous=[],contract}={}){
  const key=sourceKey(c?.sourceUrl), id=String(c?.id??"").trim(), fingerprint=String(c?.fingerprint??"").trim(), score=c?.score;
  const textOk=["title","evidence","creativeValue","nextStep","rightsLabel"].every(k=>typeof c?.[k]==="string"&&c[k].trim());
  const matches=pillars.filter(p=>Array.isArray(c?.topics?.[p])&&c.topics[p].some(t=>contract.journey[p].includes(t)));
+ const techTopics=Array.isArray(c?.technologyTopics)?c.technologyTopics.filter(t=>contract.technologyWatch.topics.includes(t)):[];
+ const techScore=c?.technologyScore;
+ const creativeEligible=matches.length>0&&Number.isFinite(score)&&score>=floor&&score<=100;
+ const technologyEligible=techTopics.length>0&&Number.isFinite(techScore)&&techScore>=contract.technologyWatch.minimumScore&&techScore<=100;
  let reason=null;
- if(!key||!id||!fingerprint||!allowed.has(c?.channel)||!textOk||!matches.length)reason="invalid-or-unmapped-evidence";
- else if(!Number.isFinite(score)||score<floor||score>100||c.evidenceVerified!==true)reason="below-threshold-or-unverified";
+ if(!key||!id||!fingerprint||!allowed.has(c?.channel)||!textOk||(!matches.length&&!techTopics.length))reason="invalid-or-unmapped-evidence";
+ else if((!creativeEligible&&!technologyEligible)||c.evidenceVerified!==true)reason="below-threshold-or-unverified";
  else if(!["verified","review-required","reference-only"].includes(c.rightsStatus))reason="rights-status-missing";
  else if(history.get(id)===fingerprint||historicalSources.get(key)===fingerprint)reason="unchanged-history";
  if(reason){rejected.push({id,reason});continue;}
- pool.push({...c,id,fingerprint,sourceUrl:key,matches});
+ pool.push({...c,id,fingerprint,sourceUrl:key,matches:creativeEligible?matches:[],technologyTopics:techTopics,technologyEligible});
  }
- pool.sort((a,b)=>b.score-a.score||a.id.localeCompare(b.id)||a.sourceUrl.localeCompare(b.sourceUrl));
+ pool.sort((a,b)=>(b.score??0)-(a.score??0)||a.id.localeCompare(b.id)||a.sourceUrl.localeCompare(b.sourceUrl));
  const selected=Object.fromEntries(pillars.map(p=>[p,[]])), usedIds=new Set(),usedUrls=new Set();
+ const technology=[];
+ for(const c of pool.filter(c=>c.technologyEligible).sort((a,b)=>b.technologyScore-a.technologyScore||a.id.localeCompare(b.id)||a.sourceUrl.localeCompare(b.sourceUrl))){
+ if(technology.length>=contract.technologyWatch.maxFindings||usedIds.size>=limit)break;
+ if(usedIds.has(c.id)||usedUrls.has(c.sourceUrl))continue;
+ technology.push(c);usedIds.add(c.id);usedUrls.add(c.sourceUrl);
+ }
  for(let round=0;round<cap;round++)for(const p of pillars){
  if(usedIds.size>=limit)break;
  const eligible=pool.filter(c=>c.matches.includes(p)&&!usedIds.has(c.id)&&!usedUrls.has(c.sourceUrl));
  const c=eligible.sort((a,b)=>b.score-a.score||a.matches.length-b.matches.length||a.id.localeCompare(b.id)||a.sourceUrl.localeCompare(b.sourceUrl))[0];
  if(c){selected[p].push(c);usedIds.add(c.id);usedUrls.add(c.sourceUrl);}
  }
- return {selected,selectedCount:usedIds.size,rejected,eligibleCount:pool.length};
+ return {selected,technology,selectedCount:usedIds.size,creativeCount:usedIds.size-technology.length,rejected,eligibleCount:pool.length};
 }
 
 function renderDailyReport({date,selection,channelStatus={},contract}={}){
@@ -41,6 +51,13 @@ function renderDailyReport({date,selection,channelStatus={},contract}={}){
  const topics=c.topics[p].filter(t=>contract.journey[p].includes(t)).map(t=>cleanText(t,50)).join(", ");
  lines.push(`**${i+1}. [${cleanText(c.title,100)}](${c.sourceUrl})** — ${cleanText(c.channel,20)} · ${topics}`,`- Evidence: ${cleanText(c.evidence)}`,`- Value: ${cleanText(c.creativeValue)}`,`- Rights: ${cleanText(c.rightsLabel,100)} (${c.rightsStatus}); human review required.`,`- Next: ${cleanText(c.nextStep)}`,"");
  }
+ }
+ lines.push("## AI & PLUGIN EVOLUTION","");
+ const tech=selection.technology??[];
+ if(!tech.length)lines.push("No qualified technology finding today.","");
+ for(const [i,c] of tech.entries()){
+ const topics=c.technologyTopics.map(t=>cleanText(t,65)).join(", ");
+ lines.push(`**${i+1}. [${cleanText(c.title,100)}](${c.sourceUrl})** — ${cleanText(c.channel,20)} · ${topics}`,`- Evidence: ${cleanText(c.evidence)}`,`- Studio impact: ${cleanText(c.creativeValue)}`,`- Rights: ${cleanText(c.rightsLabel,100)} (${c.rightsStatus}); human review required.`,`- Next: ${cleanText(c.nextStep)}`,"");
  }
  lines.push("Research only. No automatic adoption, curriculum import, or production changes.");
  return lines.join("\n");
