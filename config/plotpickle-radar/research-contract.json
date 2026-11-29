@@ -112,7 +112,15 @@
     "diagnostics": "artifact-only",
     "minimumScore": 60,
     "maxCreativeFindings": 9,
-    "technologyWatch": "separate-protected-section"
+    "technologyWatch": "separate-protected-section",
+    "sourcePolicy": {
+      "minimumOssPercent": 70,
+      "maxSupplementalFindings": 3,
+      "maxSupplementalPerHeading": 1,
+      "requiresKnownOssLicenceSignal": true,
+      "unknownGithubRights": "artifact-only",
+      "neverBackfillOssWithExternal": true
+    }
   },
   "policy": {
     "unknownRights": "reference-only",
@@ -269,6 +277,7 @@
     "ossEnrichmentPerHeading": 4,
     "stage": "bounded OSS README enrichment and external metadata; unified preliminary evaluation shortlist before report selection",
     "neverPad": true,
-    "reviewWindowDailyRuns": 7
+    "reviewWindowDailyRuns": 7,
+    "sourcePriority": "known-OSS-first"
   }
 }
