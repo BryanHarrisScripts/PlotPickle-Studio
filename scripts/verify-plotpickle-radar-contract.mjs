@@ -10,7 +10,7 @@ assert.equal(new Set(Object.values(contract.journey).flat()).size, 18);
 assert.equal(new Set(contract.researchAreas).size, 7);
 assert.equal(Object.values(contract.attentionPercent).reduce((a,b) => a+b, 0), 100);
 assert.equal(Object.values(contract.scoreWeights).reduce((a,b) => a+b, 0), 100);
-assert.ok(contract.attentionPercent.creative > contract.attentionPercent.visual + contract.attentionPercent.technology);
+assert.deepEqual(contract.attentionPercent, {learn:25,create:25,produce:25,technology:25});
 assert.equal(contract.schedule.productionEnabled, false);
 assert.equal(contract.schedule.singlePublisher, true);
 assert.equal(contract.report.neverPad, true);
