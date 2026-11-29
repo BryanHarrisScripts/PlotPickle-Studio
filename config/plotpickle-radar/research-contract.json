@@ -35,7 +35,10 @@
       "enabledInProduction": false,
       "enabledInPreview": true,
       "sourceDocumentation": "https://gutendex.com/",
-      "previewMode": "bounded public metadata only"
+      "previewMode": "bounded public metadata only",
+      "fallbackSource": "Open Library search API",
+      "fallbackDocumentation": "https://openlibrary.org/dev/docs/api/search",
+      "fallbackPolicy": "Only on primary unavailability; public-readable catalogue metadata, reference only; no downloads or assumed reuse rights"
     },
     {
       "id": "research",
