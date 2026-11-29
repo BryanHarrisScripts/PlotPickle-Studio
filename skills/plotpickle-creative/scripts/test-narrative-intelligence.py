@@ -21,4 +21,16 @@ class TestNative(unittest.TestCase):
  def test_unconfirmed(self):
   self.a["scenes"][0]["confirmed"]=False
   with self.assertRaises(ValueError):m.analyze(self.b,self.a)
+ def test_source_bound_preview(self):
+  data={"id":"synthetic","revision":1,"sourceEvidence":{"screenplay":{"passages":[{"id":"p1","text":"A","sceneNumber":1,"blockNumber":3,"miniBlockNumber":2},{"id":"p2","text":"B","sceneNumber":2,"blockNumber":3,"miniBlockNumber":3}]}}}
+  b=json.dumps(data).encode()
+  a={"project":{"id":"synthetic","revision":1,"sha256":hashlib.sha256(b).hexdigest()},"scenes":[{"id":"scene-1","passageIds":["p1"],"confirmed":False},{"id":"scene-2","passageIds":["p2"],"confirmed":False}],"transitions":[{"from":"scene-1","to":"scene-2","relation":"cause","passageIds":["p1","p2"],"confirmed":False}]}
+  r=m.analyze(b,a,preview=True)
+  self.assertEqual(r["approvalStatus"],"unconfirmed-preview")
+  self.assertEqual(r["coordinates"][0]["globalMiniBlock"],10)
+  self.assertEqual(r["coordinates"][0]["miniBlock"],2)
+  self.assertEqual(r,m.analyze(b,a,preview=True))
+  with self.assertRaises(ValueError):m.analyze(b,a)
+  a["scenes"][0]["passageIds"]=["p2"]
+  with self.assertRaises(ValueError):m.analyze(b,a,preview=True)
 if __name__=="__main__":unittest.main()
