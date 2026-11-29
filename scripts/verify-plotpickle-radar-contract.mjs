@@ -12,9 +12,11 @@ assert.equal(Object.values(contract.attentionPercent).reduce((a,b) => a+b, 0), 1
 assert.equal(Object.values(contract.scoreWeights).reduce((a,b) => a+b, 0), 100);
 assert.deepEqual(contract.attentionPercent, {learn:25,create:25,produce:25,technology:25});
 assert.deepEqual(contract.sourceAttentionPercent,{oss:70,oer:10,literature:10,research:10});
-assert.equal(contract.discoveryAllocation.totalPointers,240);
-assert.deepEqual(contract.discoveryAllocation.sourcePointers,{oss:168,oer:24,literature:24,research:24});
-assert.deepEqual(contract.discoveryAllocation.headingPointers,{learn:60,create:60,produce:60,technology:60});
+assert.equal(contract.discoveryAllocation.totalPointers,100);
+assert.deepEqual(contract.discoveryAllocation.sourcePointers,{oss:70,oer:10,literature:10,research:10});
+assert.deepEqual(contract.discoveryAllocation.headingPointers,{learn:25,create:25,produce:25,technology:25});
+assert.equal(contract.evaluation.maxCandidates,24);
+assert.equal(contract.evaluation.maxPerHeading,6);
 assert.equal(contract.schedule.productionEnabled, false);
 assert.equal(contract.schedule.singlePublisher, true);
 assert.equal(contract.report.neverPad, true);
