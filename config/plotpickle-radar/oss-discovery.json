@@ -13,42 +13,42 @@
           "id": "topic-1",
           "label": "Story craft",
           "queries": [
-            "story craft is:public"
+            "\"story structure\" is:public in:name,description,readme"
           ]
         },
         {
           "id": "topic-2",
           "label": "Film language",
           "queries": [
-            "film language is:public"
+            "\"film studies\" is:public in:name,description,readme"
           ]
         },
         {
           "id": "topic-3",
           "label": "Creative exercises",
           "queries": [
-            "creative writing exercises is:public"
+            "\"writing prompts\" is:public in:name,description,readme"
           ]
         },
         {
           "id": "topic-4",
           "label": "Story analysis",
           "queries": [
-            "story analysis is:public"
+            "\"screenplay analysis\" is:public in:name,description,readme"
           ]
         },
         {
           "id": "topic-5",
           "label": "Mentorship",
           "queries": [
-            "writing tutor is:public"
+            "\"writing coach\" is:public in:name,description,readme"
           ]
         },
         {
           "id": "topic-6",
           "label": "Creative criticism",
           "queries": [
-            "writing critique is:public"
+            "\"writing feedback\" is:public in:name,description,readme"
           ]
         }
       ]
@@ -63,42 +63,42 @@
           "id": "topic-1",
           "label": "Ideas",
           "queries": [
-            "story ideation is:public"
+            "\"story generator\" is:public in:name,description,readme"
           ]
         },
         {
           "id": "topic-2",
           "label": "Stories",
           "queries": [
-            "storytelling is:public"
+            "\"fiction writing\" is:public in:name,description,readme"
           ]
         },
         {
           "id": "topic-3",
           "label": "Characters",
           "queries": [
-            "character development is:public"
+            "\"character creator\" is:public in:name,description,readme"
           ]
         },
         {
           "id": "topic-4",
           "label": "Worlds",
           "queries": [
-            "worldbuilding is:public"
+            "\"worldbuilding\" is:public in:name,description,readme"
           ]
         },
         {
           "id": "topic-5",
           "label": "Screenplays",
           "queries": [
-            "screenwriting is:public"
+            "\"screenplay\" is:public in:name,description,readme"
           ]
         },
         {
           "id": "topic-6",
           "label": "Pitch decks",
           "queries": [
-            "film pitch deck is:public"
+            "\"pitch deck\" is:public in:name,description,readme"
           ]
         }
       ]
@@ -386,6 +386,10 @@
         18,
         17
       ]
+    ],
+    "refillLicenseQueries": [
+      "mit",
+      "apache-2.0"
     ]
   },
   "enrichment": {
@@ -409,7 +413,10 @@
         "phrases": [
           "story craft",
           "narrative craft",
-          "dramaturgy"
+          "dramaturgy",
+          "story structure",
+          "screenwriting tutorial",
+          "storytelling guide"
         ],
         "laneIds": [
           "learn-education"
@@ -425,7 +432,10 @@
         "phrases": [
           "film language",
           "film grammar",
-          "cinematography education"
+          "cinematography education",
+          "film studies",
+          "filmmaking tutorial",
+          "cinematography tutorial"
         ],
         "laneIds": [
           "learn-education"
@@ -441,7 +451,9 @@
         "phrases": [
           "creative writing exercises",
           "storytelling exercises",
-          "writing prompts"
+          "writing prompts",
+          "creative writing prompts",
+          "writing exercises"
         ],
         "laneIds": [
           "learn-education"
@@ -473,7 +485,8 @@
         "phrases": [
           "writing tutor",
           "storytelling tutor",
-          "writing coach"
+          "writing coach",
+          "writing assistant"
         ],
         "laneIds": [
           "learn-education"
@@ -489,7 +502,9 @@
         "phrases": [
           "writing critique",
           "creative feedback",
-          "reader response"
+          "reader response",
+          "writing feedback",
+          "story critique"
         ],
         "laneIds": [
           "learn-education"
@@ -505,7 +520,8 @@
         "phrases": [
           "story ideation",
           "creative brainstorming",
-          "story ideas"
+          "story ideas",
+          "story generator"
         ],
         "laneIds": [
           "writer-craft"
@@ -521,7 +537,8 @@
         "phrases": [
           "storytelling",
           "story structure",
-          "fiction writing"
+          "fiction writing",
+          "story editor"
         ],
         "laneIds": [
           "writer-craft"
@@ -537,7 +554,9 @@
         "phrases": [
           "character development",
           "character arcs",
-          "character motivation"
+          "character motivation",
+          "character creator",
+          "character sheets"
         ],
         "laneIds": [
           "writer-craft"
@@ -553,7 +572,9 @@
         "phrases": [
           "worldbuilding",
           "fictional worlds",
-          "story world"
+          "story world",
+          "world building",
+          "world builder"
         ],
         "laneIds": [
           "writer-craft"
@@ -569,7 +590,8 @@
         "phrases": [
           "screenwriting",
           "screenplay",
-          "script writing"
+          "script writing",
+          "fountain screenplay"
         ],
         "laneIds": [
           "writer-craft"
@@ -585,7 +607,8 @@
         "phrases": [
           "film pitch deck",
           "story pitch",
-          "logline"
+          "logline",
+          "pitch deck"
         ],
         "laneIds": [
           "writer-craft"

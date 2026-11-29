@@ -109,7 +109,7 @@
       "produce"
     ],
     "neverPad": true,
-    "diagnostics": "artifact-only",
+    "diagnostics": "report-and-artifact",
     "minimumScore": 60,
     "maxCreativeFindings": 9,
     "technologyWatch": "separate-protected-section",
@@ -120,7 +120,10 @@
       "requiresKnownOssLicenceSignal": true,
       "unknownGithubRights": "artifact-only",
       "neverBackfillOssWithExternal": true
-    }
+    },
+    "targetDailyFindings": 12,
+    "incompletePolicy": "fail-with-evidence-no-partial-publication",
+    "socialDraft": "X-ready long-form/thread, manual review and posting only"
   },
   "policy": {
     "unknownRights": "reference-only",
@@ -268,7 +271,14 @@
         }
       }
     ],
-    "failurePolicy": "No automatic redistribution of unused discovery capacity; report actual channel health and qualified findings."
+    "failurePolicy": "No automatic redistribution of unused discovery capacity; report actual channel health and qualified findings.",
+    "ossRefill": {
+      "maxAdditionalPasses": 2,
+      "maxAdditionalPointersPerPass": 70,
+      "maximumCombinedPointers": 240,
+      "trigger": "fewer than 12 qualified unique findings after initial selection; stop when full or source failure; never lower criteria",
+      "source": "OSS only"
+    }
   },
   "evaluation": {
     "maxCandidates": 24,

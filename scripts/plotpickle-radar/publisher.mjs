@@ -9,11 +9,12 @@ const titleFor=month=>prefix+" "+month;
 export function stateFor(selection,date){
  const candidates=[...Object.values(selection.selected).flat(),...selection.technology];
  if(candidates.length>12)throw Error("Report ceiling exceeded");
- return {version:1,date,findings:candidates.map(c=>({id:c.id,fingerprint:c.fingerprint,sourceUrl:c.sourceUrl}))};
+ return {version:1,date,findings:candidates.map(c=>({id:c.id,fingerprint:c.fingerprint,sourceUrl:c.sourceUrl})),observedOssIds:[...new Set(selection.observedOssIds??[])].filter(x=>/^github:\d+$/.test(x)).slice(0,210)};
 }
 function validateState(s){
  if(s?.version!==1||!validDate(s.date)||!Array.isArray(s.findings)||s.findings.length>12)throw Error("Invalid Radar state");
  for(const c of s.findings)if(typeof c.id!=="string"||!c.id||typeof c.fingerprint!=="string"||!c.fingerprint||typeof c.sourceUrl!=="string"||!c.sourceUrl.startsWith("https://"))throw Error("Invalid finding state");
+ if(s.observedOssIds!==undefined&&(!Array.isArray(s.observedOssIds)||s.observedOssIds.length>210||s.observedOssIds.some(x=>typeof x!=="string"||!/^github:\d+$/.test(x))))throw Error("Invalid observed OSS state");
  return s;
 }
 export function composeComment(report,state){
@@ -62,7 +63,7 @@ export async function loadPublishedState(api,date){
    states.set(s.date,s);
   }
  }
- return {issue:byMonth.get(month)??null,alreadyPublished:states.has(date),previous:[...states.values()].sort((a,b)=>a.date.localeCompare(b.date)).flatMap(s=>s.findings)};
+ return {issue:byMonth.get(month)??null,alreadyPublished:states.has(date),observed:Object.fromEntries([...states.values()].sort((a,b)=>a.date.localeCompare(b.date)).flatMap(s=>(s.observedOssIds??[]).map(id=>[id,s.date]))),previous:[...states.values()].sort((a,b)=>a.date.localeCompare(b.date)).flatMap(s=>s.findings)};
 }
 export async function publishDaily(api,{date,report,selection}){
  const loaded=await loadPublishedState(api,date);if(loaded.alreadyPublished)return {status:"already-published",issue:loaded.issue?.number};
