@@ -13,5 +13,5 @@ assert.equal(p.discoveryAllocation.totalPointers,100);
 assert.ok(p.selection.supplementalCount<=3);
 assert.ok(p.selection.ossCount*100>=p.selection.selectedCount*70);
 for(const items of [...Object.values(p.selection.selected),p.selection.technology])assert.ok(items.filter(c=>c.channel!=="oss").length<=1);
-for(const c of [...Object.values(p.selection.selected).flat(),...p.selection.technology])if(c.channel==="oss")assert.equal(c.ossLicenseSignal,true);
+for(const c of [...Object.values(p.selection.selected).flat(),...p.selection.technology])if(c.channel==="oss"){assert.equal(c.ossLicenseSignal,true);assert.ok(Object.values(c.nativeAssessments??{}).some(a=>a.eligible&&a.score>=60));}
 console.log("Four-channel release acceptance passed.");

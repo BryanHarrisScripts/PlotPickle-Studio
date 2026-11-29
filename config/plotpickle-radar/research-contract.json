@@ -123,7 +123,20 @@
     },
     "targetDailyFindings": 12,
     "incompletePolicy": "fail-with-evidence-no-partial-publication",
-    "socialDraft": "X-ready long-form/thread, manual review and posting only"
+    "socialDraft": "X-ready long-form/thread, manual review and posting only",
+    "nativeRanking": {
+      "version": 1,
+      "weights": {
+        "nativeRelevance": 30,
+        "creativeValue": 25,
+        "implementationEvidence": 20,
+        "independence": 15,
+        "verificationReadiness": 10
+      },
+      "scope": "Native story and platform-neutral architecture; vendor-centric integrations and media plugin handoffs deferred.",
+      "evidenceLimit": "Preliminary metadata and README/manifest evidence; no runtime or dependency attestation.",
+      "licenceGate": "known OSS signal; human review before reuse"
+    }
   },
   "policy": {
     "unknownRights": "reference-only",

@@ -2,10 +2,11 @@ function safe(v,max=250){return String(v??"").replace(/[\r\n\t\x00-\x1f\x7f]+/g,
 const show=v=>Number.isFinite(v)?String(Math.round(v*100)/100):"Not available";
 const list=v=>Array.isArray(v)&&v.length?v.map(x=>safe(x,120)).join(", "):"None evidenced";
 export function findingDetails(c,heading,contract){
- const score=heading==="technology"?c.technologyScore:c.score;
+ const score=c.nativeAssessments?.[heading]?.score??(heading==="technology"?c.technologyScore:c.score);
  const threshold=heading==="technology"?contract.technologyWatch.minimumScore:contract.report.minimumScore;
- const r=c.reviewDetails;
+ const r=c.reviewDetails; const native=c.nativeAssessments?.[heading];
  const lines=[...(c.description?["- Repository description: "+safe(c.description)]:[]),"- Review status: "+(Number.isFinite(score)&&score>=threshold?"Meets qualification threshold":"Threshold not established")+" ("+show(threshold)+"/100).","- Radar ranking score: "+show(score)+"/100 — "+safe(c.rankingBasis??"preliminary catalogue relevance",120)+"."];
+ if(native){lines.push("- Native evidence score: "+show(native.score)+"/100; "+safe(native.confidence),"- Native scoring dimensions: "+Object.entries(native.components).map(([k,v])=>safe(k)+": "+show(v)+"/"+show(native.weights[k])).join("; "),"- Native evidence signals: "+list(native.evidence.functionalSignals),"- Provider mentions: "+list(native.evidence.vendorSignals));}
  if(r){
   lines.push("- Discovery score: "+show(r.discoveryScore)+"/100.","- Enriched PlotPickle score: "+show(r.enrichedScore)+"/100 (migrated legacy scoring model; separate from Radar ranking).","- Evidence stage: "+safe(r.scoreStage??"not available")+"; README/manifest evidence, not implementation proof.","- Matched discovery queries: "+list(r.matchedQueries),"- README evidence concepts: "+list(r.matchedConcepts),"- Discovery lanes: "+list(r.matchedLanes),"- PlotPickle evidence targets: "+list(r.targets),"- Activity: "+show(r.activityAgeDays)+" days since last push/update; stars "+show(r.stars)+", forks "+show(r.forks),"- Licence: "+safe(r.license)+" ("+safe(r.licenseStatus)+"); verify scope before reuse.");
   if(r.scoreEvidence?.dimensions){const dimensions=Object.entries(r.scoreEvidence.dimensions).map(([name,v])=>safe(name)+": "+show(v.points)+"/"+show(v.weight));lines.push("- Score dimensions: "+dimensions.join("; "),"- Integration cost penalty: "+show(r.scoreEvidence.integrationCostPenalty),"- Score evidence: "+list(r.scoreEvidence.reasonCodes));}
