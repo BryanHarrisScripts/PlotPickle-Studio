@@ -74,9 +74,10 @@
     "AI & Technology"
   ],
   "attentionPercent": {
-    "creative": 70,
-    "visual": 15,
-    "technology": 15
+    "learn": 25,
+    "create": 25,
+    "produce": 25,
+    "technology": 25
   },
   "scoreWeights": {
     "educationalCreativeRelevance": 40,
