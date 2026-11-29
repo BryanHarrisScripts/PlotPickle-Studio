@@ -1,0 +1,47 @@
+name: PlotPickle Radar verification
+on:
+  pull_request:
+    paths:
+      - 'config/plotpickle-radar/**'
+      - 'lib/verification/plotpickle-radar/**'
+      - 'scripts/plotpickle-radar/**'
+      - 'scripts/verify-plotpickle-radar-contract.mjs'
+      - '.github/workflows/plotpickle-radar-verify.yml'
+  workflow_dispatch:
+    inputs:
+      live_preview:
+        description: 'Run read-only OSS preview (no publication)'
+        type: boolean
+        default: false
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.13.0'
+      - run: |
+          node scripts/verify-plotpickle-radar-contract.mjs
+          node scripts/plotpickle-radar/daily-report.test.mjs
+          node scripts/plotpickle-radar/oss-migration.test.mjs
+      - name: Read-only OSS preview
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.live_preview }}
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: node scripts/plotpickle-radar/preview.mjs
+      - name: Preview evidence
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.live_preview && always() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: plotpickle-radar-preview
+          path: |
+            plotpickle-radar-preview.md
+            plotpickle-radar-preview.json
+          retention-days: 7
+          if-no-files-found: warn
