@@ -39,6 +39,9 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: node scripts/plotpickle-radar/preview.mjs
+      - name: Four-channel release acceptance
+        if: ${{ (github.event_name == 'workflow_dispatch' && inputs.live_preview) || (github.event_name == 'pull_request' && github.event.pull_request.number == 25 && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'development/plotpickle-radar-foundation') }}
+        run: node scripts/plotpickle-radar/release-gate.mjs
       - name: Show compact preview evidence
         if: ${{ (github.event_name == 'workflow_dispatch' && inputs.live_preview) || (github.event_name == 'pull_request' && github.event.pull_request.number == 25 && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'development/plotpickle-radar-foundation') }}
         run: |
