@@ -27,3 +27,14 @@ for(const day of [new Date("2026-11-28T12:00:00Z"),new Date("2026-11-29T12:00:00
  assert.deepEqual(counts,parity?{learn:7,create:8,produce:7,technology:8}:{learn:8,create:7,produce:8,technology:7});
 }
 console.log("100-pointer rotating external discovery budgets passed.");
+
+// Unified shortlist and report ceilings across sources.
+const {readFile}=await import("node:fs/promises");
+const {selectDailyFindings}=await import("./daily-report.mjs");
+const contract=JSON.parse(await readFile(new URL("../../config/plotpickle-radar/research-contract.json",import.meta.url),"utf8"));
+const candidates=[];
+for(const p of ["learn","create","produce","technology"])for(let n=0;n<10;n++){const id=p+"-"+n;candidates.push({id,fingerprint:id,sourceUrl:"https://example.org/"+id,title:id,channel:n%2?"oss":"research",evidenceVerified:true,evidence:"fixture",creativeValue:"fixture",nextStep:"review",rightsLabel:"unknown",rightsStatus:"reference-only",score:75,technologyScore:75,topics:p==="technology"?{}:{[p]:[contract.journey[p][0]]},technologyTopics:p==="technology"?[contract.technologyWatch.topics[0]]:[]});}
+const selected=selectDailyFindings({candidates,contract,evaluationLimit:true});
+assert.equal(selected.evaluationCount,24);assert.equal(selected.selectedCount,12);
+for(const p of ["learn","create","produce","technology"])assert.equal(selected.evaluation.filter(x=>x.heading===p).length,6);
+console.log("Unified 24-evaluation / 12-report ceiling passed.");
