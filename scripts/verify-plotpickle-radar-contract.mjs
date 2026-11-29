@@ -14,6 +14,10 @@ assert.ok(contract.attentionPercent.creative > contract.attentionPercent.visual 
 assert.equal(contract.schedule.productionEnabled, false);
 assert.equal(contract.schedule.singlePublisher, true);
 assert.equal(contract.report.neverPad, true);
+assert.equal(contract.report.maxDailyFindings, 9);
+assert.equal(contract.report.maxPerPillar, 3);
+assert.deepEqual(contract.report.pillars, ["learn", "create", "produce"]);
+assert.equal(contract.report.diagnostics, "artifact-only");
 assert.equal(contract.policy.unknownRights, "reference-only");
 assert.equal(contract.policy.humanAdoptionRequired, true);
 assert.equal(contract.policy.automaticImplementation, false);
