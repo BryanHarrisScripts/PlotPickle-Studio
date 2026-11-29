@@ -13,6 +13,8 @@ on:
       - 'LICENSE'
       - 'scripts/package_studio_download.py'
   push:
+    branches: ['main']
+    paths: ['.github/workflows/plotpickle-studio-download.yml']
     tags:
       - 'v*.*.*'
   workflow_dispatch:
@@ -41,3 +43,63 @@ jobs:
             dist/PlotPickle-Studio-*.zip
             dist/SHA256SUMS.txt
           if-no-files-found: error
+
+  publish-2-0-64:
+    # Owner-approved one-time publication of the already accepted source/artifact.
+    # The predecessor pin prevents this from becoming a general auto-publisher.
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository == 'BryanHarrisScripts/PlotPickle-Studio' && github.event.before == '176f2cc31f69acdcc5de22d33e2ad1e83bdcb116'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
+    concurrency:
+      group: plotpickle-public-release-2-0-64
+      cancel-in-progress: false
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: BryanHarrisScripts/PlotPickle-Studio
+      TAG: v2.0.64
+      SOURCE: 176f2cc31f69acdcc5de22d33e2ad1e83bdcb116
+      EXPECTED_SHA256: 2599cfee03fde1532ce6647eeeb9ab1c92934d4a04ebc4021102297a4836f17b
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 176f2cc31f69acdcc5de22d33e2ad1e83bdcb116
+          persist-credentials: false
+      - name: Verify accepted artifact and publish without overwriting
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$SOURCE"
+          test "$(git rev-parse HEAD^{tree})" = "89ae156148e036955b568cb588a62cb717fff85d"
+          gh api "repos/$GH_REPO/actions/runs/46278360671" | jq -e '.conclusion == "success" and .head_sha == "3ee8a598f63ac00465365e4efa72c5bfb83c6e7f"'
+          gh run download 46278360671 --name plotpickle-studio-download --dir "$RUNNER_TEMP/approved"
+          cd "$RUNNER_TEMP/approved"
+          printf '%s  %s\n' "$EXPECTED_SHA256" 'PlotPickle-Studio-2.0.64.zip' | diff - SHA256SUMS.txt
+          sha256sum -c SHA256SUMS.txt
+          python3 -m zipfile -t PlotPickle-Studio-2.0.64.zip
+          # Never replace an existing tag or release; a failure leaves prior releases intact.
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Release already exists; refusing overwrite" >&2
+            exit 1
+          fi
+          if git ls-remote --exit-code --tags "https://github.com/$GH_REPO.git" "refs/tags/$TAG" >/dev/null; then
+            echo "Tag already exists; refusing overwrite" >&2
+            exit 1
+          else
+            test "$?" = 2
+          fi
+          gh release create "$TAG" --target "$SOURCE" --title "PlotPickle Studio 2.0.64" --draft --notes "Derived Story Version Identifier and native narrative preview. The private plugin is verified at 2.0.64. The existing hosted MCP core remains 2.0.61 by owner approval. Hosted UI and public installation acceptance are separate. Package built and tested in run 46278360671." PlotPickle-Studio-2.0.64.zip SHA256SUMS.txt
+          gh release view "$TAG" --json isDraft,targetCommitish,assets | jq -e --arg source "$SOURCE" '.isDraft and .targetCommitish == $source and ([.assets[].name] | sort) == ["PlotPickle-Studio-2.0.64.zip","SHA256SUMS.txt"]'
+          gh release download "$TAG" --dir "$RUNNER_TEMP/draft-check"
+          (cd "$RUNNER_TEMP/draft-check" && printf '%s  %s\n' "$EXPECTED_SHA256" 'PlotPickle-Studio-2.0.64.zip' | diff - SHA256SUMS.txt && sha256sum -c SHA256SUMS.txt)
+          gh release edit "$TAG" --draft=false --latest
+          gh release view "$TAG" --json isDraft,url,assets | jq -e '.isDraft == false and ([.assets[].name] | sort) == ["PlotPickle-Studio-2.0.64.zip","SHA256SUMS.txt"]'
+          test "$(gh api "repos/$GH_REPO/git/ref/tags/$TAG" --jq '.object.sha')" = "$SOURCE"
+          mkdir "$RUNNER_TEMP/public-check"
+          cd "$RUNNER_TEMP/public-check"
+          curl --fail --location --silent --show-error --retry 3 "https://github.com/$GH_REPO/releases/download/$TAG/PlotPickle-Studio-2.0.64.zip" -o PlotPickle-Studio-2.0.64.zip
+          curl --fail --location --silent --show-error --retry 3 "https://github.com/$GH_REPO/releases/download/$TAG/SHA256SUMS.txt" -o SHA256SUMS.txt
+          printf '%s  %s\n' "$EXPECTED_SHA256" 'PlotPickle-Studio-2.0.64.zip' | diff - SHA256SUMS.txt
+          sha256sum -c SHA256SUMS.txt
