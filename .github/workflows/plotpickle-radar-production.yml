@@ -1,0 +1,36 @@
+name: PlotPickle Radar production
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: plotpickle-radar-production
+  cancel-in-progress: false
+jobs:
+  radar:
+    if: github.repository == 'BryanHarrisScripts/PlotPickle-Studio' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.13.0'
+      - name: Production Radar
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          RADAR_PRODUCTION: 'true'
+        run: node scripts/plotpickle-radar/production.mjs
+      - name: Evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: plotpickle-radar-production
+          path: |
+            plotpickle-radar-production.md
+            plotpickle-radar-production.json
+          retention-days: 90
+          if-no-files-found: warn
