@@ -36,3 +36,10 @@ const raw={id:123,full_name:"example/private",name:"private",html_url:"https://g
 const res=await discoverGitHubRepositories({contract:one,token:"fixture",fetchImpl:async()=>({ok:true,json:async()=>({items:[raw]})}),enrich:false});
 assert.equal(res.candidates.length,0);
 console.log("OSS migration fixtures passed (37-topic query coverage, evidence projection, technical intake, private exclusion, failure).");
+
+let failCount=0;
+const partial=await discoverGitHubRepositories({contract:cfg,token:"fixture",fetchImpl:async()=>{failCount++;return failCount===1?{ok:true,json:async()=>({items:[]})}:{ok:false,status:401,json:async()=>({message:"test"})};},enrich:false});
+assert.equal(partial.executedQueryCount,1);
+assert.equal(partial.searchFailures[0].status,401);
+assert.equal(failCount,2);
+console.log("OSS failure preserves successful queries and stops on authentication failure.");
