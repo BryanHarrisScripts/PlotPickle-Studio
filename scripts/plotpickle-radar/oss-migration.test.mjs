@@ -7,8 +7,8 @@ const contract=JSON.parse(await readFile(new URL("../../config/plotpickle-radar/
 const cfg=await loadDiscoveryContract();
 assert.equal(configuredQueries(cfg).length,37);
 assert.ok(cfg.lanes.every(l=>l.weight===1));
-assert.equal(cfg.discoveryBudget.rawPointersPerLane,42);
-assert.equal(cfg.discoveryBudget.enrichmentPerLane,12);
+assert.equal(cfg.discoveryBudget.rawPointersPerLane,17);
+assert.equal(cfg.discoveryBudget.enrichmentPerLane,4);
 const capsByLane=new Map();
 const allQueries=configuredQueries(cfg);
 const budgetRun=await discoverGitHubRepositories({contract:cfg,token:"fixture",now:new Date("2026-11-28T12:00:00Z"),fetchImpl:async url=>{
@@ -18,8 +18,9 @@ const budgetRun=await discoverGitHubRepositories({contract:cfg,token:"fixture",n
  capsByLane.set(lane,(capsByLane.get(lane)||0)+Number(u.searchParams.get("per_page")));
  return {ok:true,json:async()=>({items:[]})};
 },enrich:false});
-assert.deepEqual([...capsByLane.values()],[42,42,42,42]);
-assert.equal(budgetRun.theoreticalMaxRawPointers,168);
+assert.deepEqual([...capsByLane.values()],cfg.discoveryBudget.rawPointersByParity[Math.floor(new Date("2026-11-28T12:00:00Z").getTime()/86400000)%2]);
+assert.equal(budgetRun.queryCount,12);
+assert.equal(budgetRun.theoreticalMaxRawPointers,70);
 assert.ok(configuredQueries(cfg).every(q=>q.query.includes("is:public")));
 assert.equal(new Set(cfg.enrichment.evidenceConcepts.map(x=>x.topic)).size,37);
 const def=cfg.enrichment.evidenceConcepts.find(x=>x.topic==="Agent harnesses and execution environments");
