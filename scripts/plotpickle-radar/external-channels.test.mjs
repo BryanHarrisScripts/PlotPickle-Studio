@@ -33,7 +33,7 @@ const {readFile}=await import("node:fs/promises");
 const {selectDailyFindings}=await import("./daily-report.mjs");
 const contract=JSON.parse(await readFile(new URL("../../config/plotpickle-radar/research-contract.json",import.meta.url),"utf8"));
 const candidates=[];
-for(const p of ["learn","create","produce","technology"])for(let n=0;n<10;n++){const id=p+"-"+n;candidates.push({id,fingerprint:id,sourceUrl:"https://example.org/"+id,title:id,channel:n%2?"oss":"research",evidenceVerified:true,evidence:"fixture",creativeValue:"fixture",nextStep:"review",rightsLabel:"unknown",rightsStatus:"reference-only",score:75,technologyScore:75,topics:p==="technology"?{}:{[p]:[contract.journey[p][0]]},technologyTopics:p==="technology"?[contract.technologyWatch.topics[0]]:[]});}
+for(const p of ["learn","create","produce","technology"])for(let n=0;n<10;n++){const id=p+"-"+n;candidates.push({id,fingerprint:id,sourceUrl:n%2?"https://github.com/example/"+id:"https://example.org/"+id,title:id,channel:n%2?"oss":"research",ossLicenseSignal:Boolean(n%2),evidenceVerified:true,evidence:"fixture",creativeValue:"fixture",nextStep:"review",rightsLabel:n%2?"MIT signal":"unknown",rightsStatus:n%2?"review-required":"reference-only",score:75,technologyScore:75,topics:p==="technology"?{}:{[p]:[contract.journey[p][0]]},technologyTopics:p==="technology"?[contract.technologyWatch.topics[0]]:[]});}
 const selected=selectDailyFindings({candidates,contract,evaluationLimit:true});
 assert.equal(selected.evaluationCount,24);assert.equal(selected.selectedCount,12);
 for(const p of ["learn","create","produce","technology"])assert.equal(selected.evaluation.filter(x=>x.heading===p).length,6);
