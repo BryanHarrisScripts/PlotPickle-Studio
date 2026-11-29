@@ -14,28 +14,38 @@
       "label": "OSS",
       "focus": "Software & AI",
       "candidateSource": "GitHub",
-      "enabledInProduction": false
+      "enabledInProduction": false,
+      "enabledInPreview": true
     },
     {
       "id": "oer",
       "label": "OER",
       "focus": "Open education",
-      "candidateSource": "OER Commons or approved alternative",
-      "enabledInProduction": false
+      "candidateSource": "OERSI",
+      "enabledInProduction": false,
+      "enabledInPreview": true,
+      "sourceDocumentation": "https://oersi.gitlab.io/oersi-pages/en/docs/integrate/metadata-search/",
+      "previewMode": "bounded public metadata only"
     },
     {
       "id": "literature",
       "label": "Literature",
       "focus": "Storytelling knowledge",
-      "candidateSource": "Project Gutenberg or approved alternative",
-      "enabledInProduction": false
+      "candidateSource": "Project Gutenberg catalogue via Gutendex",
+      "enabledInProduction": false,
+      "enabledInPreview": true,
+      "sourceDocumentation": "https://gutendex.com/",
+      "previewMode": "bounded public metadata only"
     },
     {
       "id": "research",
       "label": "Research",
       "focus": "Science & creativity",
-      "candidateSource": "OpenAlex or approved alternative",
-      "enabledInProduction": false
+      "candidateSource": "OpenAlex",
+      "enabledInProduction": false,
+      "enabledInPreview": true,
+      "sourceDocumentation": "https://help.openalex.org/api/authentication/",
+      "previewMode": "bounded public metadata only"
     }
   ],
   "journey": {
@@ -107,7 +117,23 @@
     "automaticImplementation": false,
     "automaticCurriculumImport": false,
     "privateSourceTransferRequiresApproval": true,
-    "pluginFeature": false
+    "pluginFeature": false,
+    "adoptionTerminology": "Responsible Adoption",
+    "adoptionStages": [
+      "Discover",
+      "Learn",
+      "Verify",
+      "Adapt",
+      "Adopt"
+    ],
+    "adoptionRequires": [
+      "source and version",
+      "licence and scope evidence",
+      "compatibility and permissions review",
+      "required attribution and notices",
+      "human approval"
+    ],
+    "externalPreview": "metadata-only; no paid access, credentials, full-text downloads or content import"
   },
   "technologyWatch": {
     "label": "AI EVOLUTION",
