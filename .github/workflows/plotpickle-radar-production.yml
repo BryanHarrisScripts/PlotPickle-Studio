@@ -1,10 +1,9 @@
 name: PlotPickle Radar production
 on:
+  schedule:
+    - cron: '20 4 * * *'
+      timezone: 'America/Toronto'
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - 'config/plotpickle-radar/research-contract.json'
 permissions:
   contents: read
   issues: write
