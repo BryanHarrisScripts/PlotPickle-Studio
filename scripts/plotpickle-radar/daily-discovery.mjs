@@ -9,7 +9,8 @@ export async function discoverDaily({contract,token,now=new Date(),date,previous
  const policy=contract.discoveryAllocation.ossRefill;
  for(let pass=1;selection.selectedCount<contract.report.targetDailyFindings&&pass<=policy.maxAdditionalPasses;pass++){
   if(passes.some(p=>p.status==="unavailable"||p.diagnostics?.searchFailures?.length||p.diagnostics?.executedQueryCount!==p.diagnostics?.queryCount))break;
-  const result=await runOss({contract,token,now,queryPass:pass});passes.push(result);selection=select();
+  const missingHeadings=[...Object.entries(selection.selected).filter(([,items])=>items.length<3).map(([p])=>p),...(selection.technology.length<3?["technology"]:[])];
+  const result=await runOss({contract,token,now,queryPass:pass,missingHeadings,excludeEnrichedIds:[...new Set(passes.flatMap(p=>p.enrichedIds??[]))]});passes.push(result);selection=select();
  }
  const observedOssIds=[...new Set(passes.flatMap(p=>p.observedOssIds??[]))].sort();
  selection.observedOssIds=observedOssIds;
