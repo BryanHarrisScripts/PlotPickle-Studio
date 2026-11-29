@@ -190,41 +190,85 @@
   },
   "discoveryAllocation": {
     "unit": "planned raw candidate pointers (not findings or API request count)",
-    "totalPointers": 240,
+    "totalPointers": 100,
     "sourcePointers": {
-      "oss": 168,
-      "oer": 24,
-      "literature": 24,
-      "research": 24
+      "oss": 70,
+      "oer": 10,
+      "literature": 10,
+      "research": 10
     },
     "headingPointers": {
-      "learn": 60,
-      "create": 60,
-      "produce": 60,
-      "technology": 60
+      "learn": 25,
+      "create": 25,
+      "produce": 25,
+      "technology": 25
     },
-    "ossPointersPerHeading": 42,
-    "ossEnrichmentPerHeading": 12,
-    "externalPointersByHeading": {
-      "oer": {
-        "learn": 5,
-        "create": 6,
-        "produce": 9,
-        "technology": 4
+    "rotation": "alternate parity by UTC day; rotate query families within each heading; all configured topics remain active over time",
+    "ossHeadingPointersByParity": [
+      {
+        "learn": 17,
+        "create": 18,
+        "produce": 17,
+        "technology": 18
       },
-      "literature": {
-        "learn": 10,
-        "create": 10,
-        "produce": 4,
-        "technology": 0
-      },
-      "research": {
-        "learn": 3,
-        "create": 2,
-        "produce": 5,
-        "technology": 14
+      {
+        "learn": 18,
+        "create": 17,
+        "produce": 18,
+        "technology": 17
       }
-    },
-    "failurePolicy": "No automatic redistribution of unused capacity; report actual channel health and qualified findings."
+    ],
+    "externalHeadingPointersByParity": [
+      {
+        "oer": {
+          "learn": 2,
+          "create": 2,
+          "produce": 4,
+          "technology": 2
+        },
+        "literature": {
+          "learn": 5,
+          "create": 3,
+          "produce": 2,
+          "technology": 0
+        },
+        "research": {
+          "learn": 1,
+          "create": 2,
+          "produce": 2,
+          "technology": 5
+        }
+      },
+      {
+        "oer": {
+          "learn": 2,
+          "create": 3,
+          "produce": 3,
+          "technology": 2
+        },
+        "literature": {
+          "learn": 4,
+          "create": 3,
+          "produce": 3,
+          "technology": 0
+        },
+        "research": {
+          "learn": 1,
+          "create": 2,
+          "produce": 1,
+          "technology": 6
+        }
+      }
+    ],
+    "failurePolicy": "No automatic redistribution of unused discovery capacity; report actual channel health and qualified findings."
+  },
+  "evaluation": {
+    "maxCandidates": 24,
+    "maxPerHeading": 6,
+    "ossEnrichmentMax": 16,
+    "ossEnrichmentPerHeading": 4,
+    "stage": "bounded OSS README enrichment and external metadata; unified preliminary evaluation shortlist before report selection",
+    "neverPad": true,
+    "reviewWindowDailyRuns": 7
   }
 }
