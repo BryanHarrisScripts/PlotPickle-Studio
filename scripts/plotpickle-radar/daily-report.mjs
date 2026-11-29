@@ -2,7 +2,7 @@ function cleanText(v,max=240){return String(v??"").replace(/[\r\n\t]+/g," ").rep
 
 function sourceKey(v){const s=String(v??"").trim();if(!/^https:\/\/[a-z0-9.-]+(?::443)?(?:\/[^\s<>()\[\]\\]*)?$/i.test(s)||/[\u0000-\u001f\u007f]/.test(s))return null;const m=s.match(/^https:\/\/([^/]+)(.*)$/i);if(!m)return null;const host=m[1].toLowerCase().replace(/:443$/,"");let path=m[2].replace(/#.*$/,"").replace(/\/$/,"");if(host==="github.com")path=path.toLowerCase();return "https://"+host+path;}
 
-function selectDailyFindings({candidates=[],previous=[],contract}={}){
+function selectDailyFindings({candidates=[],previous=[],contract,evaluationLimit=false}={}){
  const pillars=contract.report.pillars, cap=contract.report.maxPerPillar, limit=contract.report.maxDailyFindings, floor=contract.report.minimumScore;
  const allowed=new Set(contract.channels.map(c=>c.id)), history=new Map(previous.map(x=>[String(x.id),x.fingerprint])), historicalSources=new Map(previous.map(x=>[sourceKey(x.sourceUrl),x.fingerprint]).filter(x=>x[0]));
  const pool=[],rejected=[];
@@ -23,20 +23,31 @@ function selectDailyFindings({candidates=[],previous=[],contract}={}){
  pool.push({...c,id,fingerprint,sourceUrl:key,matches:creativeEligible?matches:[],technologyTopics:techTopics,technologyEligible});
  }
  pool.sort((a,b)=>(b.score??0)-(a.score??0)||a.id.localeCompare(b.id)||a.sourceUrl.localeCompare(b.sourceUrl));
+ // The evaluation shortlist is distinct from the report, and does not assign one candidate twice.
+ const evaluation=[];let reportPool=pool;
+ if(evaluationLimit){
+  const headings=[...pillars,"technology"],used=new Set(),urls=new Set(),max=contract.evaluation.maxPerHeading;
+  for(let round=0;round<max;round++)for(const p of headings){
+   const eligible=pool.filter(c=>!used.has(c.id)&&!urls.has(c.sourceUrl)&&(p==="technology"?c.technologyEligible:c.matches.includes(p)));
+   const ranked=eligible.sort((a,b)=>(p==="technology"?b.technologyScore-a.technologyScore:b.score-a.score)||a.id.localeCompare(b.id));
+   const candidate=ranked[0];if(candidate){used.add(candidate.id);urls.add(candidate.sourceUrl);evaluation.push({heading:p,candidate:{...candidate,matches:p==="technology"?[]:[p],technologyEligible:p==="technology"}});}
+  }
+  reportPool=evaluation.map(x=>x.candidate);
+ }
  const selected=Object.fromEntries(pillars.map(p=>[p,[]])), usedIds=new Set(),usedUrls=new Set();
  const technology=[];
- for(const c of pool.filter(c=>c.technologyEligible).sort((a,b)=>b.technologyScore-a.technologyScore||a.id.localeCompare(b.id)||a.sourceUrl.localeCompare(b.sourceUrl))){
+ for(const c of reportPool.filter(c=>c.technologyEligible).sort((a,b)=>b.technologyScore-a.technologyScore||a.id.localeCompare(b.id)||a.sourceUrl.localeCompare(b.sourceUrl))){
  if(technology.length>=contract.technologyWatch.maxFindings||usedIds.size>=limit)break;
  if(usedIds.has(c.id)||usedUrls.has(c.sourceUrl))continue;
  technology.push(c);usedIds.add(c.id);usedUrls.add(c.sourceUrl);
  }
  for(let round=0;round<cap;round++)for(const p of pillars){
  if(usedIds.size>=limit)break;
- const eligible=pool.filter(c=>c.matches.includes(p)&&!usedIds.has(c.id)&&!usedUrls.has(c.sourceUrl));
+ const eligible=reportPool.filter(c=>c.matches.includes(p)&&!usedIds.has(c.id)&&!usedUrls.has(c.sourceUrl));
  const c=eligible.sort((a,b)=>b.score-a.score||a.matches.length-b.matches.length||a.id.localeCompare(b.id)||a.sourceUrl.localeCompare(b.sourceUrl))[0];
  if(c){selected[p].push(c);usedIds.add(c.id);usedUrls.add(c.sourceUrl);}
  }
- return {selected,technology,selectedCount:usedIds.size,creativeCount:usedIds.size-technology.length,rejected,eligibleCount:pool.length};
+ return {selected,technology,selectedCount:usedIds.size,creativeCount:usedIds.size-technology.length,rejected,eligibleCount:pool.length,evaluationCount:evaluationLimit?evaluation.length:null,evaluation:evaluationLimit?evaluation.map(x=>({heading:x.heading,id:x.candidate.id,channel:x.candidate.channel})):[]};
 }
 
 function renderDailyReport({date,selection,channelStatus={},contract}={}){
