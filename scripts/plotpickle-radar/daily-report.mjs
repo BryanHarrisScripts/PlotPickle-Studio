@@ -52,7 +52,7 @@ function renderDailyReport({date,selection,channelStatus={},contract}={}){
  lines.push(`**${i+1}. [${cleanText(c.title,100)}](${c.sourceUrl})** — ${cleanText(c.channel,20)} · ${topics}`,`- Evidence: ${cleanText(c.evidence)}`,`- Value: ${cleanText(c.creativeValue)}`,`- Rights: ${cleanText(c.rightsLabel,100)} (${c.rightsStatus}); human review required.`,`- Next: ${cleanText(c.nextStep)}`,"");
  }
  }
- lines.push("## AI & PLUGIN EVOLUTION","");
+ lines.push(`## ${cleanText(contract.technologyWatch.label,60)}`,"",cleanText(contract.technologyWatch.subtitle,120),"");
  const tech=selection.technology??[];
  if(!tech.length)lines.push("No qualified technology finding today.","");
  for(const [i,c] of tech.entries()){
