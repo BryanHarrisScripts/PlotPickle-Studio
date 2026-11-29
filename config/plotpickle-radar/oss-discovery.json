@@ -7,7 +7,7 @@
       "id": "learn-education",
       "label": "learn",
       "enabled": true,
-      "weight": 2,
+      "weight": 1,
       "queryFamilies": [
         {
           "id": "topic-1",
@@ -57,7 +57,7 @@
       "id": "writer-craft",
       "label": "create",
       "enabled": true,
-      "weight": 2,
+      "weight": 1,
       "queryFamilies": [
         {
           "id": "topic-1",
@@ -361,14 +361,16 @@
   },
   "discoveryBudget": {
     "perQueryResultCap": 8,
-    "rawResultBudget": 400,
+    "rawResultBudget": 192,
     "enrichmentShortlistSize": 48,
     "finalReviewCount": 12,
     "laneBalancedEnrichment": true,
     "searchMinIntervalMs": 3500,
     "searchRateLimitRetries": 2,
     "searchRateLimitFallbackWaitMs": 65000,
-    "searchRateLimitMaxWaitMs": 90000
+    "searchRateLimitMaxWaitMs": 90000,
+    "rawPointersPerLane": 48,
+    "enrichmentPerLane": 12
   },
   "enrichment": {
     "enabled": true,
