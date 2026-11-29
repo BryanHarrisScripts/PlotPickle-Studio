@@ -2,7 +2,7 @@ function safe(v,max=250){return String(v??"").replace(/[\r\n\t\x00-\x1f\x7f]+/g,
 const show=v=>Number.isFinite(v)?String(Math.round(v*100)/100):"Not available";
 const list=v=>Array.isArray(v)&&v.length?v.map(x=>safe(x,120)).join(", "):"None evidenced";
 export function findingDetails(c,heading,contract){
- const score=heading==="technology"?c.technologyScore:c.score;
+ const score=c.nativeAssessments?.[heading]?.score??(heading==="technology"?c.technologyScore:c.score);
  const threshold=heading==="technology"?contract.technologyWatch.minimumScore:contract.report.minimumScore;
  const r=c.reviewDetails; const native=c.nativeAssessments?.[heading];
  const lines=[...(c.description?["- Repository description: "+safe(c.description)]:[]),"- Review status: "+(Number.isFinite(score)&&score>=threshold?"Meets qualification threshold":"Threshold not established")+" ("+show(threshold)+"/100).","- Radar ranking score: "+show(score)+"/100 — "+safe(c.rankingBasis??"preliminary catalogue relevance",120)+"."];
