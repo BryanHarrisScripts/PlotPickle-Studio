@@ -1,6 +1,10 @@
 name: PlotPickle Radar production
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'config/plotpickle-radar/research-contract.json'
 permissions:
   contents: read
   issues: write
@@ -19,13 +23,18 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22.13.0'
+      - name: Check activation flags
+        id: activation
+        run: |
+          node -e 'const c=require("./config/plotpickle-radar/research-contract.json"); console.log("enabled="+String(c.schedule.productionEnabled && c.channels.every(x=>x.enabledInProduction)))' >> "$GITHUB_OUTPUT"
       - name: Production Radar
+        if: steps.activation.outputs.enabled == 'true'
         env:
           GITHUB_TOKEN: ${{ github.token }}
           RADAR_PRODUCTION: 'true'
         run: node scripts/plotpickle-radar/production.mjs
       - name: Evidence
-        if: always()
+        if: always() && steps.activation.outputs.enabled == 'true'
         uses: actions/upload-artifact@v4
         with:
           name: plotpickle-radar-production
