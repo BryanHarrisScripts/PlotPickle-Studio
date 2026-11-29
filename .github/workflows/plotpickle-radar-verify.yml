@@ -7,6 +7,7 @@ on:
       - 'scripts/plotpickle-radar/**'
       - 'scripts/verify-plotpickle-radar-contract.mjs'
       - '.github/workflows/plotpickle-radar-verify.yml'
+      - '.github/workflows/plotpickle-radar-production.yml'
   workflow_dispatch:
     inputs:
       live_preview:
@@ -31,6 +32,8 @@ jobs:
           node scripts/plotpickle-radar/daily-report.test.mjs
           node scripts/plotpickle-radar/oss-migration.test.mjs
           node scripts/plotpickle-radar/external-channels.test.mjs
+          node scripts/plotpickle-radar/publisher.test.mjs
+          node --check scripts/plotpickle-radar/production.mjs
       - name: Read-only multi-channel preview
         if: ${{ (github.event_name == 'workflow_dispatch' && inputs.live_preview) || (github.event_name == 'pull_request' && github.event.pull_request.number == 25 && github.event.pull_request.head.repo.full_name == github.repository && github.head_ref == 'development/plotpickle-radar-foundation') }}
         env:
