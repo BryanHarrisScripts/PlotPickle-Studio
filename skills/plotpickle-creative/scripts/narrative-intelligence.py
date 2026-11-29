@@ -1,0 +1,77 @@
+"""Native, read-only narrative metrics over human-confirmed source annotations.
+No inference, external services, project writes, or universal quality grade.
+"""
+import hashlib
+import json
+import math
+
+FUNCTIONS = {"plot", "character", "theme", "world", "atmosphere", "setup", "payoff", "rhythm"}
+RELATIONS = {"cause", "obstruction", "sequence", "unknown"}
+def require(ok, message):
+    if not ok:
+        raise ValueError(message)
+def ratio(n, d):
+    return {"numerator": n, "denominator": d, "ratio": n/d if d else None}
+def analyze(project_bytes, annotations):
+    project = json.loads(project_bytes)
+    pin = {"id": project.get("id"), "revision": project.get("revision"), "sha256": hashlib.sha256(project_bytes).hexdigest()}
+    require(isinstance(pin["id"], str) and bool(pin["id"]) and pin["revision"] is not None, "Invalid project identity")
+    require(annotations.get("project") == pin, "Source revision/hash mismatch")
+    raw = project.get("sourceEvidence", {}).get("screenplay", {}).get("passages", [])
+    passages = {p["id"] for p in raw if isinstance(p,dict) and isinstance(p.get("id"),str) and isinstance(p.get("text"),str)}
+    require(len(passages)==len(raw) and bool(passages), "Missing or duplicate source passages")
+    scenes = annotations.get("scenes", [])
+    require(isinstance(scenes,list) and 0 < len(scenes) <= 2000, "Invalid scene list")
+    def evidence(row):
+        refs=row.get("passageIds")
+        require(isinstance(refs,list) and bool(refs) and all(isinstance(x,str) and x in passages for x in refs), "Unbound passage evidence")
+        require(row.get("confirmed") is True, "Human-confirmed annotation required")
+    byid={}
+    for s in scenes:
+        require(isinstance(s,dict) and isinstance(s.get("id"),str) and s["id"] and s["id"] not in byid, "Invalid/duplicate scene ID")
+        evidence(s)
+        f=s.get("functions")
+        require(f is None or isinstance(f,list) and all(isinstance(x,str) and x in FUNCTIONS for x in f), "Invalid scene function")
+        u=s.get("u")
+        require(u is None or type(u) in (int,float) and math.isfinite(u) and 0<=u<=1, "Invalid normalized time")
+        byid[s["id"]]=s
+    order={s["id"]:i for i,s in enumerate(scenes)}
+    addresses=[{"sceneId":s["id"],"block":min(24, math.floor(24*s["u"])+1),"miniBlock":min(96,math.floor(96*s["u"])+1)} for s in scenes if s.get("u") is not None]
+    edges={}
+    for e in annotations.get("transitions",[]):
+        evidence(e)
+        a,b=e.get("from"),e.get("to")
+        require(a in order and b in order and order[b]==order[a]+1 and (a,b) not in edges, "Invalid/duplicate adjacent transition")
+        require(e.get("relation") in RELATIONS,"Invalid relation")
+        edges[a,b]=e["relation"]
+    known=[r for r in edges.values() if r!="unknown"]
+    contribution=[s for s in scenes if s.get("functions") is not None]
+    setups={}
+    for row in annotations.get("setups",[]):
+        evidence(row); k=row.get("id")
+        require(isinstance(k,str) and k and k not in setups and row.get("sceneId") in byid,"Invalid setup")
+        setups[k]=row
+    paid=set()
+    for row in annotations.get("payoffs",[]):
+        evidence(row); k=row.get("setupId"); target=row.get("sceneId")
+        require(k in setups and target in order and order[target]>order[setups[k]["sceneId"]],"Invalid payoff reference")
+        paid.add(k)
+    states={}
+    for row in annotations.get("characterStates",[]):
+        evidence(row); k=row.get("characterId"); s=row.get("sceneId")
+        require(isinstance(k,str) and bool(k) and s in order and isinstance(row.get("state"),str) and bool(row["state"].strip()),"Invalid character state")
+        require(s not in states.setdefault(k,{}),"Duplicate character state")
+        states[k][s]=row["state"]
+    changes=[]
+    for k,rows in sorted(states.items()):
+        seq=sorted(rows,key=order.get)
+        changes.append({"characterId":k,"observedStates":len(seq),"changes":ratio(sum(rows[a]!=rows[b] for a,b in zip(seq,seq[1:])),max(0,len(seq)-1))})
+    return {"project":pin,"mode":"read-only","projectMutated":False,"profile":annotations.get("profile","author-selected"),
+        "causalBinding":ratio(sum(x in {"cause","obstruction"} for x in known),len(known)),
+        "transitionCoverage":ratio(len(known),max(0,len(scenes)-1)),
+        "sceneContribution":ratio(sum(bool(s["functions"]) for s in contribution),len(contribution)),
+        "contributionCoverage":ratio(len(contribution),len(scenes)),
+        "unresolvedSetupIds":sorted(set(setups)-paid),"observedSetupPayoff":ratio(len(paid),len(setups)),
+        "characterProgression":changes,"coordinates":addresses,
+        "informationEconomy":{"status":"unknown","reason":"Requires separately reviewed information-unit annotations; not inferred from text length."},
+        "limits":["Source binding and human-confirmed labels do not prove semantic truth.","No universal quality score or automatic edits; noncausal and unresolved choices may be intentional.","Coordinates are nominal feature scaffold addresses, not timing mandates."]}
