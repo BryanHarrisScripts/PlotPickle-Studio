@@ -1,0 +1,17 @@
+import assert from "node:assert/strict";
+import {gzipSync} from "node:zlib";
+import {loadLegacyHistory,ossPublicationKeys,wasPublishedOss,LEGACY_CHECKPOINT,LEGACY_LAST_DAY} from "./publication-history.mjs";
+const seed={version:1,checkpoint:LEGACY_CHECKPOINT,lastReportDate:LEGACY_LAST_DAY,reportCount:77,reviewIdentityCount:1182,publishedAliasCount:1205,ids:Array.from({length:1197},(_,i)=>String(i+1)),aliases:Array.from({length:1205},(_,i)=>"fixture/repo"+i)};
+const raw=JSON.stringify(seed);
+assert.equal(loadLegacyHistory(raw).coverage.stableIdCount,1197);
+assert.equal(loadLegacyHistory(gzipSync(raw).toString("base64")).coverage.aliasCount,1205);
+assert.throws(()=>loadLegacyHistory(""),/not configured/);
+assert.equal(loadLegacyHistory("",{required:false}),null);
+assert.throws(()=>loadLegacyHistory(JSON.stringify({...seed,ids:["1"]})),/invalid/);
+assert.throws(()=>loadLegacyHistory(JSON.stringify({...seed,aliases:[...seed.aliases.slice(0,-1),seed.aliases[0]]})),/invalid/);
+const keys=ossPublicationKeys([{id:"github:9999",sourceUrl:"https://github.com/example/old",fingerprint:"v1"}],loadLegacyHistory(raw));
+assert.ok(wasPublishedOss({id:"github:1",sourceUrl:"https://github.com/renamed/elsewhere"},keys));
+assert.ok(wasPublishedOss({id:"github:99999",sourceUrl:"https://GITHUB.COM/FIXTURE/REPO1204/"},keys));
+assert.ok(wasPublishedOss({id:"github:9999",sourceUrl:"https://github.com/new/alias"},keys));
+assert.equal(wasPublishedOss({id:"github:99999",sourceUrl:"https://github.com/new/never-published"},keys),false);
+console.log("Confidential lifetime membership validation, alias, rename and failure fixtures passed.");

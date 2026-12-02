@@ -11,6 +11,8 @@ const contract=JSON.parse(await readFile(new URL("../../config/plotpickle-radar/
 assertPublishableReport(p.selection,contract);
 assert.equal(p.legacyHistory?.status,"verified-seed","BLOCKED: confidential legacy history seed must be provisioned");
 assert.equal(p.legacyHistory.reportCount,77);
+assert.equal(p.legacyHistory.stableIdCount,1197);
+assert.equal(p.legacyHistory.aliasCount,1205);
 assert.equal(p.ossDiagnostics.complete,true);
 assert.ok(p.ossDiagnostics.passes<=3);
 assert.equal(p.discoveryAllocation.totalPointers,100);

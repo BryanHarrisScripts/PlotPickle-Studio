@@ -25,12 +25,13 @@ export function loadLegacyHistory(encoded,{required=true}={}){
   return null;
  }
  try{
-  if(typeof encoded!=="string"||encoded.length>48000||!/^[A-Za-z0-9+/=]+$/.test(encoded))throw Error("invalid");
-  const s=JSON.parse(gunzipSync(Buffer.from(encoded,"base64"),{maxOutputLength:262144}).toString("utf8"));
+  if(typeof encoded!=="string"||Buffer.byteLength(encoded)>48000)throw Error("invalid");
+  const raw=encoded.trim();
+  const s=JSON.parse(raw.startsWith("{")?raw:gunzipSync(Buffer.from(raw,"base64"),{maxOutputLength:262144}).toString("utf8"));
   if(s.version!==1||s.checkpoint!==LEGACY_CHECKPOINT||s.lastReportDate!==LEGACY_LAST_DAY||s.reportCount!==77||s.reviewIdentityCount!==1182||s.publishedAliasCount!==1205||!Array.isArray(s.ids)||!Array.isArray(s.aliases))throw Error("invalid");
   const ids=new Set(s.ids.map(id=>{if(typeof id!=="string"||!/^\d+$/.test(id))throw Error("invalid");return "github:"+id;}));
-  const urls=new Set(s.aliases.map(x=>{const u=githubRepositoryUrl(x);if(!u)throw Error("invalid");return u;}));
-  if(ids.size!==s.ids.length||urls.size!==s.aliases.length||ids.size<1182||ids.size>1205||urls.size!==1205)throw Error("invalid");
+  const urls=new Set(s.aliases.map(x=>{const u=githubRepositoryUrl(typeof x==="string"&&/^[a-z0-9_.-]+\/[a-z0-9_.-]+$/i.test(x)?"https://github.com/"+x:x);if(!u)throw Error("invalid");return u;}));
+  if(ids.size!==s.ids.length||urls.size!==s.aliases.length||ids.size!==1197||urls.size!==1205)throw Error("invalid");
   return {ids,urls,coverage:{status:"verified-seed",checkpoint:LEGACY_CHECKPOINT,reportCount:77,stableIdCount:ids.size,aliasCount:urls.size}};
  }catch{throw Error("BLOCKED: legacy exclusion seed is invalid or does not cover the audited checkpoint");}
 }

@@ -16,6 +16,8 @@ for(const s of ["Discovery score: 70.71","Enriched PlotPickle score: 72.61","Sco
 const social=renderSocialDraft({date,selection:r.selection});assert.equal(social.split("\n").filter(x=>/^https:\/\/github\.com\//.test(x)).length,12);
 let emptyCalls=0;const empty=await discoverDaily({contract,token:"fixture",date,runExternal,runOss:async()=>{emptyCalls++;return{status:"ok",candidates:[],diagnostics:{queryCount:12,executedQueryCount:12,searchFailures:[]}};}});
 assert.equal(emptyCalls,3);assert.throws(()=>assertFullReport(empty.selection,contract),/incomplete/);
+const legacyHistory={ids:new Set(["github:1"]),urls:new Set(["https://github.com/example/create0"]),coverage:{status:"fixture"}};
+let sawExclusion=false;const hist=await discoverDaily({contract,token:"fixture",date,legacyHistory,runExternal,runOss:async({excludePublishedIds,excludePublishedUrls,queryPass})=>{assert.ok(excludePublishedIds.includes("1"));assert.ok(excludePublishedUrls.includes("https://github.com/example/create0"));sawExclusion=true;return runOss({queryPass});}});assert.ok(sawExclusion);assert.ok(![...Object.values(hist.selection.selected).flat(),...hist.selection.technology].some(c=>c.id==="github:1"||c.sourceUrl==="https://github.com/example/create0"));
 const short={...r.selection,selected:{...r.selection.selected,learn:r.selection.selected.learn.slice(0,2)},selectedCount:11,ossCount:11};assertFullReport(short,contract);
 assert.match(renderDailyReport({date,contract,selection:short,channelStatus:r.channelStatus}),/Shortfall: 11\/12/);
 let stopCalls=0;await discoverDaily({contract,token:"fixture",date,runExternal,runOss:async()=>{stopCalls++;return{status:"unavailable",candidates:[]};}});assert.equal(stopCalls,1);
