@@ -63,9 +63,13 @@ The architecture includes two complementary feedback loops: the creator learns t
   <img src="assets/plotpickle-developer-architecture.svg" alt="PlotPickle developer architecture: creative core, host adapters, AI infrastructure, optional tools and two feedback loops for human learning and reviewed system evolution" width="100%">
 </p>
 
-## Released version 2.0.64
+## Private Studio and hosted service 2.0.68
 
-Download the [2.0.64 plugin ZIP](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/v2.0.64/PlotPickle-Studio-2.0.64.zip) and verify it against the [published SHA-256 checksum](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/v2.0.64/SHA256SUMS.txt). The hosted MCP core is on the approved 2.0.61 baseline. Ask for `/systemhealth` to check the installed plugin, hosted surfaces and public package independently. Signed-in acceptance is tracked in [the engineering queue](https://github.com/BryanHarrisScripts/PlotPickle-Studio/issues/37).
+The existing private plugin and hosted MCP report 2.0.68. The hosted LEARN catalogue includes 84 lessons across 13 topics. Screenplay Study and Elara’s six creative disciplines are included. See [PR #52](https://github.com/BryanHarrisScripts/PlotPickle-Studio/pull/52) for implementation evidence.
+
+## Public download 2.0.64
+
+Download the [2.0.64 plugin ZIP](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/v2.0.64/PlotPickle-Studio-2.0.64.zip) and verify it against the [published SHA-256 checksum](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/v2.0.64/SHA256SUMS.txt). The public download version is tracked independently. Browser-based launch and coordinated acceptance for a newer downloadable package are pending. Ask for `/systemhealth` to check the installed plugin, hosted surfaces and public package independently. Signed-in acceptance is tracked in [the engineering queue](https://github.com/BryanHarrisScripts/PlotPickle-Studio/issues/37).
 
 Start with `Home` in Chat. Ask for `Story Map`, `Shot Grid`, `Review`, `Editor`, or `Pitch Package` as you develop your story. Elara connects to the signed-in Studio working copy over MCP using ChatGPT OAuth. The workflow saves a candidate, reopens it to verify the saved record, then locks it with creator approval and verifies the lock.
 
