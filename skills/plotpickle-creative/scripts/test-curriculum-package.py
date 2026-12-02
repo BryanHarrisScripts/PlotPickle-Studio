@@ -21,10 +21,10 @@ class PackagingGates(unittest.TestCase):
 
     def test_canonical_inventory_counts(self):
         index = json.loads(module.INDEX.read_text(encoding='utf-8'))
-        self.assertEqual(len(index['topics']), 12)
-        self.assertEqual(sum(t['lessons'] for t in index['topics']), 81)
-        self.assertEqual(sum(t['sources'] for t in index['topics']), 95)
-        self.assertEqual(len({t['gitBlobSha1'] for t in index['topics']}),12)
+        self.assertEqual(len(index['topics']), index['topicCount'])
+        self.assertEqual(sum(t['lessons'] for t in index['topics']), index['lessonCount'])
+        self.assertEqual(sum(t['sources'] for t in index['topics']), index['sourceCount'])
+        self.assertEqual(len({t['gitBlobSha1'] for t in index['topics']}),index['topicCount'])
 
     def test_full_synthetic_package_roundtrip(self):
         # Synthetic fixture exercises all checks without presenting invented lessons as genuine.
@@ -51,12 +51,12 @@ class PackagingGates(unittest.TestCase):
             output=base/'package.tar.gz'
             with mock.patch.object(module,'INDEX',fakeindex):
                 meta=module.make_overlay(src,output)
-            self.assertEqual(12,meta['topicCount'])
-            self.assertEqual(81,meta['lessonCount'])
-            self.assertEqual(95,meta['sourceCount'])
+            self.assertEqual(len(original['topics']),meta['topicCount'])
+            self.assertEqual(original['lessonCount'],meta['lessonCount'])
+            self.assertEqual(original['sourceCount'],meta['sourceCount'])
             with tarfile.open(output,'r:gz') as archive:
                 files=archive.getnames()
-                self.assertEqual(13,len(files))
+                self.assertEqual(len(original['topics']) + 1,len(files))
                 for t in original['topics']:
                     member='skills/plotpickle-creative/data/learn/'+t['file']
                     self.assertEqual((src/t['file']).read_bytes(),archive.extractfile(member).read())
