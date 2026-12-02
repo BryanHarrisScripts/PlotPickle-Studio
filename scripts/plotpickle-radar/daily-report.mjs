@@ -6,10 +6,10 @@ function sourceKey(v){const s=String(v??"").trim();if(!/^https:\/\/[a-z0-9.-]+(?
 
 function isKnownOss(c){return c.channel==="oss" && c.ossLicenseSignal===true && c.rightsStatus!=="reference-only" && /^https:\/\/github\.com\/[a-z0-9_.-]+\/[a-z0-9_.-]+$/i.test(c.sourceUrl);}
 
-function selectDailyFindings({candidates=[],previous=[],contract,evaluationLimit=false}={}){
+function selectDailyFindings({candidates=[],previous=[],legacyHistory=null,contract,evaluationLimit=false}={}){
  const pillars=contract.report.pillars, cap=contract.report.maxPerPillar, limit=contract.report.maxDailyFindings, floor=contract.report.minimumScore;
  const allowed=new Set(contract.channels.map(c=>c.id)), history=new Map(previous.map(x=>[String(x.id),x.fingerprint])), historicalSources=new Map(previous.map(x=>[sourceKey(x.sourceUrl),x.fingerprint]).filter(x=>x[0]));
- const publishedOss=ossPublicationKeys(previous);
+ const publishedOss=ossPublicationKeys(previous,legacyHistory);
  const pool=[],rejected=[];
  for(const c of candidates){
  const key=sourceKey(c?.sourceUrl), id=String(c?.id??"").trim(), fingerprint=String(c?.fingerprint??"").trim(), score=c?.score;
@@ -78,6 +78,7 @@ function renderDailyReport({date,selection,channelStatus={},contract,diagnostics
  if(!/^\d{4}-\d{2}-\d{2}$/.test(date))throw new Error("Invalid report date");
  const states=contract.channels.map(c=>`${c.label}: ${["ok","partial","unavailable","disabled"].includes(channelStatus[c.id])?channelStatus[c.id]:"unavailable"}`);
  const lines=[`<!-- PLOTPICKLE-RADAR-DAY:${date} -->`,`# PlotPickle Radar — ${date}`,"",`${selection.selectedCount}/${contract.report.maxDailyFindings} qualified research findings · ${selection.ossCount} OSS · ${selection.supplementalCount} supplemental · ${states.join(" · ")}`,""];
+ if(selection.selectedCount<contract.report.targetDailyFindings)lines.push("Shortfall: "+selection.selectedCount+"/"+contract.report.targetDailyFindings+" qualified unseen findings after bounded discovery. No padding or repeated OSS; inspect channel health and evidence below.","");
  for(const p of contract.report.pillars){
  lines.push(`## ${p.toUpperCase()}`,"");
  const items=selection.selected[p]??[];

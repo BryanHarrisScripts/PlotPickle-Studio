@@ -18,6 +18,10 @@ const state=await loadPublishedState(api,"2027-05-01");assert.equal(state.previo
 const renamed={...selection,selected:{learn:[{...selection.selected.learn[0],fingerprint:"new",sourceUrl:"https://github.com/renamed/repo"}],create:[],produce:[]}};
 await assert.rejects(()=>publishDaily(api,{date:"2027-05-01",report:"<!-- PLOTPICKLE-RADAR-DAY:2027-05-01 -->\n# Radar",selection:renamed}),/Previously published OSS/);
 assert.equal(writes,2);
+comments.push({body:"<!-- PLOTPICKLE-RADAR-DAY:2026-11-29 -->",user:bot});await assert.rejects(()=>loadPublishedState(api,"2026-11-29"),/missing identity state/);comments.pop();
+const legacy={ids:new Set(["github:999"]),urls:new Set(["https://github.com/legacy/alias"])};
+const migrated={...selection,selected:{learn:[{id:"github:999",fingerprint:"new",sourceUrl:"https://github.com/new/alias"}],create:[],produce:[]}};
+await assert.rejects(()=>publishDaily(api,{date:"2027-05-01",report:"<!-- PLOTPICKLE-RADAR-DAY:2027-05-01 -->\n# Radar",selection:migrated,legacyHistory:legacy}),/Previously published OSS/);
 comments.push({...comments[0],user:{login:"other"}});assert.equal((await loadPublishedState(api,date)).alreadyPublished,true);
 comments.push(comments[0]);await assert.rejects(()=>loadPublishedState(api,date),/Duplicate published/);
 console.log("Radar publisher fixtures passed: same-day idempotency, public state, readback, duplicate rejection.");

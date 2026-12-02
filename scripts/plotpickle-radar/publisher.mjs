@@ -10,12 +10,12 @@ const titleFor=month=>prefix+" "+month;
 export function stateFor(selection,date){
  const candidates=[...Object.values(selection.selected).flat(),...selection.technology];
  if(candidates.length>12)throw Error("Report ceiling exceeded");
- return {version:1,date,findings:candidates.map(c=>({id:c.id,fingerprint:c.fingerprint,sourceUrl:c.sourceUrl})),observedOssIds:[...new Set(selection.observedOssIds??[])].filter(x=>/^github:\d+$/.test(x)).slice(0,210)};
+ return {version:1,date,findings:candidates.map(c=>({id:c.id,fingerprint:c.fingerprint,sourceUrl:c.sourceUrl})),observedOssIds:[...new Set(selection.observedOssIds??[])].filter(x=>/^github:\d+$/.test(x)).slice(0,700)};
 }
 function validateState(s){
  if(s?.version!==1||!validDate(s.date)||!Array.isArray(s.findings)||s.findings.length>12)throw Error("Invalid Radar state");
  for(const c of s.findings)if(typeof c.id!=="string"||!c.id||typeof c.fingerprint!=="string"||!c.fingerprint||typeof c.sourceUrl!=="string"||!c.sourceUrl.startsWith("https://"))throw Error("Invalid finding state");
- if(s.observedOssIds!==undefined&&(!Array.isArray(s.observedOssIds)||s.observedOssIds.length>210||s.observedOssIds.some(x=>typeof x!=="string"||!/^github:\d+$/.test(x))))throw Error("Invalid observed OSS state");
+ if(s.observedOssIds!==undefined&&(!Array.isArray(s.observedOssIds)||s.observedOssIds.length>700||s.observedOssIds.some(x=>typeof x!=="string"||!/^github:\d+$/.test(x))))throw Error("Invalid observed OSS state");
  return s;
 }
 export function composeComment(report,state){
@@ -25,7 +25,7 @@ export function composeComment(report,state){
  return report.trimEnd()+"\n\n<!-- PLOTPICKLE-RADAR-STATE:"+encoded+" -->";
 }
 export function parseComment(body){
- const m=String(body??"").match(stateMarker);if(!m)return null;
+ const m=String(body??"").match(stateMarker);if(!m){if(/^<!-- PLOTPICKLE-RADAR-DAY:\d{4}-\d{2}-\d{2} -->/.test(String(body??"")))throw Error("Published day missing identity state");return null;}
  const state=validateState(JSON.parse(Buffer.from(m[1],"base64").toString("utf8")));
  if(!body.startsWith(dayMarker(state.date)))throw Error("State/date mismatch");
  return state;
@@ -57,16 +57,16 @@ export async function loadPublishedState(api,date){
    if(comment.user?.login!=="github-actions[bot]")continue;
    const s=parseComment(comment.body);if(!s)continue;
    if(monthOf(s.date)!==m)throw Error("State/month mismatch");
-   if(s.date>date)continue;
+   if(s.date>date)throw Error("Unexpected future published Radar day");
    if(states.has(s.date))throw Error("Duplicate published Radar day");
    states.set(s.date,s);
   }
  }
  return {issue:byMonth.get(month)??null,alreadyPublished:states.has(date),observed:Object.fromEntries([...states.values()].sort((a,b)=>a.date.localeCompare(b.date)).flatMap(s=>(s.observedOssIds??[]).map(id=>[id,s.date]))),previous:[...states.values()].sort((a,b)=>a.date.localeCompare(b.date)).flatMap(s=>s.findings)};
 }
-export async function publishDaily(api,{date,report,selection}){
+export async function publishDaily(api,{date,report,selection,legacyHistory=null}){
  const loaded=await loadPublishedState(api,date);if(loaded.alreadyPublished)return {status:"already-published",issue:loaded.issue?.number};
- const publishedOss=ossPublicationKeys(loaded.previous);
+ const publishedOss=ossPublicationKeys(loaded.previous,legacyHistory);
  const proposed=[...Object.values(selection.selected).flat(),...selection.technology];
  if(proposed.some(c=>(c.channel==="oss"||/^github:\d+$/.test(c.id))&&wasPublishedOss(c,publishedOss)))throw Error("Previously published OSS cannot be published again");
  let issue=loaded.issue;
