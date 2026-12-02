@@ -1,6 +1,6 @@
 {
   "schema": "plotpickle.engineering.release-index.v1",
-  "currentVersion": "2.0.66",
+  "currentVersion": "2.0.68",
   "storagePolicy": {
     "customArchivesPerRelease": 0,
     "bundlePrivateProjectAssets": false,
@@ -161,6 +161,32 @@
       "deploymentVerified": false,
       "evidence": "Validated overlay, manifest metadata and five-card HOME order. Desktop display and live handoff pending.",
       "recordDigest": "4e62ae70cd853570d7ee8b0cd090836e6ea73e4ecfbe69c1608699c65ac7d7d1"
+    },
+    {
+      "version": "2.0.68",
+      "state": "TESTED",
+      "change": "Expand LEARN with Screenplay Study and add Elara’s six creative disciplines",
+      "surfaceLockRefs": [
+        "PP-SKIN-V2-HOME-LOCK-2026-11-13-01"
+      ],
+      "patternRefs": [
+        "skills/plotpickle-elara/SKILL.md",
+        "skills/plotpickle-creative/references/screenplay-study.md"
+      ],
+      "inventionRefs": [],
+      "patentFilingRefs": [],
+      "checks": {
+        "unit": true,
+        "integration": false,
+        "preservation": true
+      },
+      "sourceFingerprint": "aa01a038fcfb6f376bae93b04b00b15d6f3ae3cd2ddb3d42fb555d57815a90a0",
+      "hostedSourceCommit": "dbf25ddf5e4501e7e6a6e5047bbc5ef91156feea",
+      "ownerReleaseApproval": "Owner authorized applying the curriculum and six discipline changes through the existing plugin on 2026-12-02",
+      "rollbackRef": "Private release pluginrel_6b108ccc19b0819192e84ad003048d7c; hosted Site version 41",
+      "deploymentVerified": false,
+      "evidence": "Private plugin release read-back, curriculum integrity, hosted worker build and focused tests passed. Source fingerprint covers the verified plugin overlay. Fresh ChatGPT acceptance for the individual and combined disciplines remains open.",
+      "recordDigest": "cfa9d9f48af0e61c16c426042e367571da8b07560a338fd7069dc99eecf733b0"
     }
   ]
 }
