@@ -1,3 +1,4 @@
+import {ossPublicationKeys,wasPublishedOss} from "./publication-history.mjs";
 import {findingDetails,discoveryDetails,renderSocialDraft} from "./report-detail.mjs";
 function cleanText(v,max=240){return String(v??"").replace(/[\r\n\t]+/g," ").replace(/[\x00-\x1f\x7f]/g,"").trim().slice(0,max).replace(/[\\`*_{}\[\]()<>#!|~]/g,"\\$&");}
 
@@ -8,6 +9,7 @@ function isKnownOss(c){return c.channel==="oss" && c.ossLicenseSignal===true && 
 function selectDailyFindings({candidates=[],previous=[],contract,evaluationLimit=false}={}){
  const pillars=contract.report.pillars, cap=contract.report.maxPerPillar, limit=contract.report.maxDailyFindings, floor=contract.report.minimumScore;
  const allowed=new Set(contract.channels.map(c=>c.id)), history=new Map(previous.map(x=>[String(x.id),x.fingerprint])), historicalSources=new Map(previous.map(x=>[sourceKey(x.sourceUrl),x.fingerprint]).filter(x=>x[0]));
+ const publishedOss=ossPublicationKeys(previous);
  const pool=[],rejected=[];
  for(const c of candidates){
  const key=sourceKey(c?.sourceUrl), id=String(c?.id??"").trim(), fingerprint=String(c?.fingerprint??"").trim(), score=c?.score;
@@ -21,6 +23,7 @@ function selectDailyFindings({candidates=[],previous=[],contract,evaluationLimit
  if(!key||!id||!fingerprint||!allowed.has(c?.channel)||!textOk||(!matches.length&&!techTopics.length))reason="invalid-or-unmapped-evidence";
  else if((!creativeEligible&&!technologyEligible)||c.evidenceVerified!==true)reason="below-threshold-or-unverified";
  else if(!["verified","review-required","reference-only"].includes(c.rightsStatus))reason="rights-status-missing";
+ else if(c.channel==="oss"&&wasPublishedOss({id,sourceUrl:key},publishedOss))reason="previously-published-oss";
  else if(history.get(id)===fingerprint||historicalSources.get(key)===fingerprint)reason="unchanged-history";
  if(reason){rejected.push({id,reason});continue;}
  pool.push({...c,id,fingerprint,sourceUrl:key,matches:creativeEligible?matches:[],technologyTopics:techTopics,technologyEligible});

@@ -1,4 +1,5 @@
 import { createHash } from "node:crypto";
+import {ossPublicationKeys,wasPublishedOss} from "./publication-history.mjs";
 const prefix="[PLOTPICKLE RADAR]";
 const marker="<!-- PLOTPICKLE-RADAR-MONTH -->";
 const dayMarker=date=>"<!-- PLOTPICKLE-RADAR-DAY:"+date+" -->";
@@ -46,19 +47,17 @@ export function createApi({repository,token,fetchImpl=globalThis.fetch}){
 }
 export async function loadPublishedState(api,date){
  const month=monthOf(date);
- const earliest=new Date(date+"T00:00:00Z");earliest.setUTCDate(earliest.getUTCDate()-90);
- const cutoff=earliest.toISOString().slice(0,10);
- const since=cutoff.slice(0,7)+"-01T00:00:00Z";
- const issues=(await api.pages("/issues?state=all&since="+encodeURIComponent(since))).filter(i=>!i.pull_request&&typeof i.title==="string"&&/^\[PLOTPICKLE RADAR\] \d{4}-\d{2}$/.test(i.title)&&String(i.body??"").startsWith(marker)&&i.user?.login==="github-actions[bot]");
+ // Read every official monthly issue, not just a sliding lookback window.
+ const issues=(await api.pages("/issues?state=all")).filter(i=>!i.pull_request&&typeof i.title==="string"&&/^\[PLOTPICKLE RADAR\] \d{4}-\d{2}$/.test(i.title)&&String(i.body??"").startsWith(marker)&&i.user?.login==="github-actions[bot]");
  const byMonth=new Map(), states=new Map();
  for(const issue of issues){
-  const m=issue.title.slice(-7);if(m<cutoff.slice(0,7)||m>month)continue;
+  const m=issue.title.slice(-7);if(m>month)continue;
   if(byMonth.has(m))throw Error("Duplicate Radar monthly issue");byMonth.set(m,issue);
   for(const comment of await api.pages("/issues/"+issue.number+"/comments")){
    if(comment.user?.login!=="github-actions[bot]")continue;
    const s=parseComment(comment.body);if(!s)continue;
    if(monthOf(s.date)!==m)throw Error("State/month mismatch");
-   if(s.date<cutoff||s.date>date)continue;
+   if(s.date>date)continue;
    if(states.has(s.date))throw Error("Duplicate published Radar day");
    states.set(s.date,s);
   }
@@ -67,6 +66,9 @@ export async function loadPublishedState(api,date){
 }
 export async function publishDaily(api,{date,report,selection}){
  const loaded=await loadPublishedState(api,date);if(loaded.alreadyPublished)return {status:"already-published",issue:loaded.issue?.number};
+ const publishedOss=ossPublicationKeys(loaded.previous);
+ const proposed=[...Object.values(selection.selected).flat(),...selection.technology];
+ if(proposed.some(c=>(c.channel==="oss"||/^github:\d+$/.test(c.id))&&wasPublishedOss(c,publishedOss)))throw Error("Previously published OSS cannot be published again");
  let issue=loaded.issue;
  if(!issue)issue=await api.request("/issues","POST",{title:titleFor(monthOf(date)),body:marker+"\n\nDaily public research leads. Responsible Adoption requires documented rights and human approval. No automatic integration."});
  if(!Number.isInteger(issue.number))throw Error("Missing monthly issue identity");
