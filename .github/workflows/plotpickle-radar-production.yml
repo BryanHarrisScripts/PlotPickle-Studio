@@ -31,7 +31,6 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
           RADAR_PRODUCTION: 'true'
-          PLOTPICKLE_RADAR_LEGACY_HISTORY: ${{ secrets.PLOTPICKLE_RADAR_LEGACY_HISTORY }}
         run: node scripts/plotpickle-radar/production.mjs
       - name: Evidence
         if: always() && steps.activation.outputs.enabled == 'true'

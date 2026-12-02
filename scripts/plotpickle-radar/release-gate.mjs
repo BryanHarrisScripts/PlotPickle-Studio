@@ -9,10 +9,8 @@ for(const c of ["oer","literature","research"])assert.ok(p.externalDiagnostics[c
 assert.ok(p.selection.evaluationCount<=24);
 const contract=JSON.parse(await readFile(new URL("../../config/plotpickle-radar/research-contract.json",import.meta.url),"utf8"));
 assertPublishableReport(p.selection,contract);
-assert.equal(p.legacyHistory?.status,"verified-seed","BLOCKED: confidential legacy history seed must be provisioned");
-assert.equal(p.legacyHistory.reportCount,77);
-assert.equal(p.legacyHistory.stableIdCount,1197);
-assert.equal(p.legacyHistory.aliasCount,1205);
+assert.equal(p.studioPublicationHistory?.loaded,true);
+assert.equal(p.studioPublicationHistory.repeatCount,0,"Selected OSS overlaps PlotPickle Radar publication history");
 assert.equal(p.ossDiagnostics.complete,true);
 assert.ok(p.ossDiagnostics.passes<=3);
 assert.equal(p.discoveryAllocation.totalPointers,100);

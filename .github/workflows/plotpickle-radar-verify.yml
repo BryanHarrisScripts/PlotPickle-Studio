@@ -46,7 +46,6 @@ jobs:
         if: ${{ (github.event_name == 'workflow_dispatch' && inputs.live_preview) || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && (github.head_ref == 'development/native-narrative-intelligence' || github.head_ref == 'fix/radar-v2-discovery-scoring-deduplication')) }}
         env:
           GITHUB_TOKEN: ${{ github.token }}
-          PLOTPICKLE_RADAR_LEGACY_HISTORY: ${{ secrets.PLOTPICKLE_RADAR_LEGACY_HISTORY }}
         run: node scripts/plotpickle-radar/preview.mjs
       - name: Four-channel release acceptance
         if: ${{ (github.event_name == 'workflow_dispatch' && inputs.live_preview) || (github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository && (github.head_ref == 'development/native-narrative-intelligence' || github.head_ref == 'fix/radar-v2-discovery-scoring-deduplication')) }}
