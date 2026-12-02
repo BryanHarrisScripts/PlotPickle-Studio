@@ -4,7 +4,7 @@
 
 - Add Elara’s six creative disciplines and grow LEARN to 84 lessons across 13 topics, including Screenplay Study. See PR #52.
 - Host the expanded catalogue on the existing MCP endpoint. The MCP version reflects the catalogue implementation change.
-- Public download remains 2.0.64. Browser launch, supported installation and coordinated release acceptance are tracked in #21 and #37.
+- The public ZIP and checksum are tracked in GitHub Releases. Browser launch, supported installation and coordinated release acceptance are tracked in #21 and #37.
 
 ## 2.0.64
 
