@@ -19,7 +19,7 @@ Use one row per surface with columns for live version, candidate version, target
 | **Work/Codex** | |
 | Sites deployment | Live deployment, hosting revision and source commit. |
 | GitHub main and README | Both checked-in manifests, documented release and deployed source mapping. |
-| GitHub tag and Release | Exact source commit, published status, ZIP manifests and asset checksums. |
+| GitHub tag and Release | Exact source commit, published status, ZIP manifests and asset checksums. Follow the website download URL and compare the downloaded bytes with the checksum attached to that GitHub release. Record ZIP build artifacts separately from published assets. |
 
 Show shared connections and storage in **Connections and diagnostics**. List Studio MCP once and verify its configured endpoint, authenticated initialize version, Studio core version. Label the Studio working-copy storage row **PlotPickle Studio Space** and show its readback and data revision. Keep **ChatGPT Space** as its own connection row. List the two unused development tunnels with their last reported versions in diagnostics.
 
@@ -31,7 +31,7 @@ Use `plotpickle.com` for production web checks. The retired `studio.plotpickle.c
 
 List each Studio surface under Chat or Web according to its supported entry points. Check the rendered or signed-in surface using its normal entry point. The active release may be shown in a shared shell or footer. Avoid adding individual version constants to these views.
 
-- HOME (Skin V2), Meet Elara, Learn (12 topics and 81 baseline lessons, plus the animation supplement), Storyboard, REEL, ONCE, Library / Your Stories and Connected Services.
+- HOME (Skin V2), Meet Elara, Learn (read back the current published inventory when available and label historical counts as baseline evidence), Storyboard, REEL, ONCE, Library / Your Stories and Connected Services.
 - Story Map, Shot Grid, Review, six-track Editor, Pitch Edit, Reports, Pitch Package and System Records.
 - Report tool response, data readback and visible release separately when evidence differs.
 
