@@ -1,9 +1,9 @@
 # Changelog
 
-## 2.0.64 — candidate
+## 2.0.64
 
 - Add a deterministic read-only Story Version Identifier from the Studio revision and source PPF revision. No stored renames or changes to original files.
-- Apply the display contract to in-chat story surfaces; hosted UI and public download publication require separate acceptance.
+- Apply the display contract to in-chat story surfaces; the public GitHub ZIP is published. Signed-in hosted UI acceptance is tracked in [issue #37](https://github.com/BryanHarrisScripts/PlotPickle-Studio/issues/37).
 - Preserve the existing MCP identity and approved core 2.0.61 exception.
 
 ## 2.0.63
