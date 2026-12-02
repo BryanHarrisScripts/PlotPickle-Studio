@@ -14,12 +14,12 @@ class EmbeddedCurriculumAcceptance(unittest.TestCase):
     def setUp(self):
         self.index=bridge.load_manifest()
         self.base=ROOT/'data'/'learn'
-    def test_all_81_lessons_and_95_sources_have_real_content(self):
+    def test_all_declared_lessons_and_sources_have_real_content(self):
         rec=bridge.verified_library(self.index,self.base)
-        self.assertEqual(len(rec),12)
-        self.assertEqual(sum(len(b['lessons']) for _,b in rec),81)
-        self.assertEqual(sum(len(l['sources']) for _,b in rec for l in b['lessons']),95)
-    def test_all_twelve_files_match_recorded_sha256(self):
+        self.assertEqual(len(rec), len(self.index["topics"]))
+        self.assertEqual(sum(len(b['lessons']) for _,b in rec), self.index['lessonCount'])
+        self.assertEqual(sum(len(l['sources']) for _,b in rec for l in b['lessons']), self.index['sourceCount'])
+    def test_all_topic_files_match_recorded_sha256(self):
         manifest=json.loads((ROOT/'data'/'curriculum-package-manifest.json').read_text())
         for topic,item in manifest['sourceFiles'].items():
             blob=(self.base/item['file']).read_bytes()
