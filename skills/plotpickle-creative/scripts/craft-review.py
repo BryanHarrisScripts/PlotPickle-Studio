@@ -48,7 +48,9 @@ def evidence_review(project_bytes, review, catalog, inventory):
         passages[item['id']] = item
     lessons = {(r['topic'],r['id']):r for r in catalog['lessons']}
     topic_meta = {r['id']:r for r in inventory['topics']}
-    if len(lessons) != 81 or catalog['lessonCount'] != 81 or len(topic_meta) != 12:
+    if (len(lessons) != len(catalog['lessons']) or len(lessons) != inventory['lessonCount']
+            or catalog['lessonCount'] != inventory['lessonCount']
+            or len(topic_meta) != len(inventory['topics'])):
         raise ValueError('Incomplete curriculum catalogue; cannot bind lessons')
     actual_lessons = verified_lessons()
     findings = review.get('findings')
@@ -103,7 +105,7 @@ def evidence_review(project_bytes, review, catalog, inventory):
     return {'ok':True,'reviewId':review.get('reviewId'),'project':ident,
             'title':project.get('title'),'savedSourcePassageCount':len(passages),
             'mode':'read-only','projectMutated':False,'findings':out,
-            'curriculumSourceVerified':True,'canonicalLessonCount':81,'canonicalSourceCount':95,
+            'curriculumSourceVerified':True,'canonicalLessonCount':inventory['lessonCount'],'canonicalSourceCount':inventory['sourceCount'],
             'limits':['Verified bytes, section headings and evidence hashes do not prove interpretive correctness.',
                       'The binder does not prove that teaching claims follow from lesson text or that craft judgments are correct.',
                       'No proposal is adopted; no Save, Lock, or human approval is inferred.']}
