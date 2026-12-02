@@ -1,5 +1,5 @@
 # Elara Creative Skills & Film Language Intelligence
-**Date:** 2026-12-01 | **Status:** owner-directed research and development planning; implementation/release not authorized by this record.
+**Date:** 2026-12-01 | **Status:** 2.0.68 foundation delivered; AdA film-language pilot in research and acceptance design.
 **Radar origin:** [December 1 report](https://github.com/BryanHarrisScripts/PlotPickle-Studio/issues/42#issuecomment-7307016117).
 **Related:** #23 roadmap, #29 narrative diagnostics, #37 engineering queue, #40 audience intelligence, #41 story intelligence, #20–22 release gates.
 
@@ -81,3 +81,24 @@ E. Release: only after owner scope approval, normal GitHub/Plugin Creator/hosted
 
 ## 10. Scope limits and disposition
 Research and specification complete at public documentation/selected Studio source level, not exhaustive code, ontology-item, legal or runtime audit. DOI resource direct access blocked; alternate project documentation corroborates topic. No production changes, external code, data, training, new provider or runtime tests performed. Engineering starts only when authorized; queue #37 is the single execution record. Human remains author.
+
+## December 2 engineering update
+
+### Released foundation
+[PR #52](https://github.com/BryanHarrisScripts/PlotPickle-Studio/pull/52) added Elara's six coordinated disciplines to the existing private plugin at **2.0.68**. LEARN now publishes **84 lessons across 13 topics**, including Screenplay Study. The hosted Studio and its existing MCP also report 2.0.68. The old version table in section 8 records a planning proposal. The remaining AdA work has no assigned release number. Fresh ChatGPT acceptance of the six disciplines is still open.
+
+### Pinned AdA source and rights
+- [Upstream commit](https://github.com/ProjectAdA/public/tree/7e9182897d30d355df7a838e8cd8b3b923a88364), dated September 13, 2023. [Ontology README](https://github.com/ProjectAdA/public/blob/7e9182897d30d355df7a838e8cd8b3b923a88364/ontology/README.md) labels it final v1.9. The [pinned OWL](https://github.com/ProjectAdA/public/blob/7e9182897d30d355df7a838e8cd8b3b923a88364/ontology/ada_ontology.owl) still declares `owl:versionInfo 1.8`. Direct enumeration of named individuals in that exact file returns **8 levels, 78 types and 502 values**. Cite the commit and file rather than using a version string alone. The [project website](https://projectada.github.io/ontology/) gives 501 for its v1.8 snapshot.
+- OWL Git blob SHA-1 `5c2ca2d8da8bc3c93c08f5330ebed159b1073b69`. File SHA-256 `614c11ee54ad0752279126645a54a5fc566fdfe8ea5a4e0f03b2c115b7617063`.
+- The [pinned repository licence](https://github.com/ProjectAdA/public/blob/7e9182897d30d355df7a838e8cd8b3b923a88364/License), [repository README](https://github.com/ProjectAdA/public/blob/7e9182897d30d355df7a838e8cd8b3b923a88364/README.md) and [official vocabulary manual](https://www.ada.cinepoetics.fu-berlin.de/media/ada-toolkit/Ada_Filmontology_Eng_23_07_2021.pdf) establish CC BY-SA 3.0 for the released ontology material. Treat conference recording, film clips and other media as separate rights checks. The DOI resolver still did not yield readable item metadata. Upstream bytes were inspected for research and are excluded from the PlotPickle repository and plugin.
+
+### First acceptance slice
+Use one original two-shot scene and one original rewrite exercise across existing surfaces. PlotPickle authors the wording and examples, with a research citation to AdA. Use no imported ontology terms or assets in the first implementation.
+
+| Surface | Trial | Pass evidence |
+| --- | --- | --- |
+| LEARN | Teach shot scale and the timing of a reaction on the same story beat. Let learners propose two cuts and explain what each reveals. | A source citation, an original exercise, and a stable lesson ID in the growing catalogue. |
+| Storyboard | Compare a wide frame that establishes distance with a close frame that withholds geography until the next shot. | Both shot briefs cite the same passage. Each names its framing intent and what stays uncertain until rendered. |
+| Elara | Director and Cinematographer explain the tradeoff. Editor checks the order of the reveal. Reviewer separates observed evidence from possible audience effect. | One response from Elara with a source locator per observation, clear hypotheses, and zero project, approval or media changes. |
+
+Use the evidence labels **planned**, **observed** and **unverified**. With only a still, report what is visible and leave motion, sound and duration unverified. Any later packaged AdA mapping needs a pinned, separately attributed rights record and applicable share-alike treatment.
