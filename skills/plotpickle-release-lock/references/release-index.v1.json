@@ -1,6 +1,6 @@
 {
   "schema": "plotpickle.engineering.release-index.v1",
-  "currentVersion": "2.0.59",
+  "currentVersion": "2.0.66",
   "storagePolicy": {
     "customArchivesPerRelease": 0,
     "bundlePrivateProjectAssets": false,
@@ -136,6 +136,31 @@
       "deploymentVerified": false,
       "evidence": "Hosted build and local services checks passed. Current plugin archive and native visitor PPF writeback remain blocked.",
       "recordDigest": "c4feeb82050ab7589083b1fd1008a0610e850f3b6391d6f98441e76b795075df"
+    },
+    {
+      "version": "2.0.66",
+      "state": "TESTED",
+      "change": "Add optional plugin discovery and ChatGPT selection guidance to Connected Services",
+      "surfaceLockRefs": [
+        "PP-SKIN-V2-HOME-LOCK-2026-11-13-01"
+      ],
+      "patternRefs": [
+        "PP-ENG-UI-001",
+        "skills/plotpickle-surface-library/templates/HOME.dil.md"
+      ],
+      "inventionRefs": [],
+      "patentFilingRefs": [],
+      "checks": {
+        "unit": true,
+        "integration": false,
+        "preservation": true
+      },
+      "sourceFingerprint": "fea370fa11a86c5c90f0230bcb4ece94fdbc38a24f4441079150ffbd86a1e272",
+      "ownerReleaseApproval": "Owner authorized updating the existing private plugin and GitHub on 2026-12-02",
+      "rollbackRef": "Private plugin release 2.0.65",
+      "deploymentVerified": false,
+      "evidence": "Validated overlay, manifest metadata and five-card HOME order. Desktop display and live handoff pending.",
+      "recordDigest": "4e62ae70cd853570d7ee8b0cd090836e6ea73e4ecfbe69c1608699c65ac7d7d1"
     }
   ]
 }
