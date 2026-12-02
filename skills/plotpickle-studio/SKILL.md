@@ -29,7 +29,7 @@ For routine HOME requests in ChatGPT, use the branded chat HOME template in `../
 | Approve / Lock / Undo | revision-guarded `studio_apply_action`, independent readback | Native Library PPF never silently changed |
 | Editor / Render | `studio_get_state`, `studio_prepare_render`, `studio_get_render` | 6 lanes, 24 fps, real draft evidence only |
 | Image / motion / music | authorized provider calls only after current prices and explicit job consent | No spend from view navigation |
-| Connected Services | `studio_get_core`, actual provider status if connected | Render the [capability registry](references/curriculum-and-capabilities.md) with current conversation evidence |
+| Connected Services | `studio_get_core`, actual provider status if connected | Show the [capability registry and optional ChatGPT plugins](references/curriculum-and-capabilities.md) with current conversation evidence |
 
 ## Guardrails
 
