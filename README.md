@@ -63,11 +63,13 @@ The architecture includes two complementary feedback loops: the creator learns t
   <img src="assets/plotpickle-developer-architecture.svg" alt="PlotPickle developer architecture: creative core, host adapters, AI infrastructure, optional tools and two feedback loops for human learning and reviewed system evolution" width="100%">
 </p>
 
-## Version 2.0.62
+## Released version 2.0.64
 
-The 2.0.62 plugin package includes 37 skills, Animation & Motion Intelligence V1 and the read-only `/systemhealth` report. PlotPickle.com and the Studio surfaces are versioned at 2.0.62. Their existing hosted MCP connection stays at 2.0.61.
+Download the [2.0.64 plugin ZIP](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/v2.0.64/PlotPickle-Studio-2.0.64.zip) and verify it against the [published SHA-256 checksum](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/v2.0.64/SHA256SUMS.txt). The hosted MCP core is on the approved 2.0.61 baseline. Ask for `/systemhealth` to check the installed plugin, hosted surfaces and public package independently. Signed-in acceptance is tracked in [the engineering queue](https://github.com/BryanHarrisScripts/PlotPickle-Studio/issues/37).
 
-Start with `Home` in Chat. Ask for `Story Map`, `Shot Grid`, `Review`, `Editor`, or `Pitch Package` as you develop your story. Elara connects to the signed-in Studio working copy over MCP using ChatGPT OAuth. The workflow saves a candidate, reopens it to verify the saved record, then locks it with creator approval and verifies the lock. Studio Learn offers 81 lessons across 12 topics.
+Start with `Home` in Chat. Ask for `Story Map`, `Shot Grid`, `Review`, `Editor`, or `Pitch Package` as you develop your story. Elara connects to the signed-in Studio working copy over MCP using ChatGPT OAuth. The workflow saves a candidate, reopens it to verify the saved record, then locks it with creator approval and verifies the lock.
+
+The repository includes Batch 03 guidance for published LEARN inventory and the nine-capability registry. Its installed-plugin acceptance is tracked in [PR #49](https://github.com/BryanHarrisScripts/PlotPickle-Studio/pull/49).
 
 Ask Elara for `Animation`, `MotionBrief`, `MotionReview`, `Emotion`, `Continuity`, or `Director` guidance. The motion skill adds twelve knowledge modules, provider-independent planning, and a supplemental animation lesson. Read the [skill](skills/plotpickle-animation-motion-v1/SKILL.md) and [supplement](skills/plotpickle-animation-motion-v1/learn.md).
 
@@ -134,7 +136,7 @@ Download the latest published package from [GitHub Releases](https://github.com/
 
 The v2.0.57 and v2.0.58 releases are superseded by v2.0.59. The archived v2.0.55 ZIP uses a retired Studio connection and should not be used for new installations. For future updates, check [GitHub Releases](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/latest).
 
-The 2.0.62 package uses the existing Studio connection. Ordinary Chat verification of exact approved-reference delivery and Save → Lock is pending post-install testing. Connected Services lists PlotPickle Studio and ChatGPT Space; optional providers are managed through their own ChatGPT plugins. Save → Lock is designed to verify the exact PPF and original image in the private Studio working copy. Release notes report passing automated checks; signed-in production acceptance remains pending. Setup depends on account permissions and access to the Studio connection.
+The 2.0.64 package uses the existing Studio connection. Ordinary Chat verification of exact approved-reference delivery and Save → Lock is pending post-install testing. Connected Services lists PlotPickle Studio and ChatGPT Space; optional providers are managed through their own ChatGPT plugins. Save → Lock is designed to verify the exact PPF and original image in the private Studio working copy. Release notes report passing automated checks; signed-in production acceptance remains pending. Setup depends on account permissions and access to the Studio connection.
 
 [OpenAI’s plugin installation and setup instructions](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt)
 
