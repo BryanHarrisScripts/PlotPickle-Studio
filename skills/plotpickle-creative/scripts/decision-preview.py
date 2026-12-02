@@ -34,8 +34,7 @@ def build_preview(project_bytes, review, choices, catalog=None, inventory=None):
         inventory = json.loads((DATA / 'curriculum-index.json').read_text(encoding='utf-8'))
     topic_map={t['id']:t for t in inventory['topics']}
     lesson_map={(l['topic'],l['id']):l for l in catalog['lessons']}
-    if len(topic_map) != 12 or len(lesson_map) != 81:
-        raise ValueError('Incomplete canonical curriculum catalog')
+    bridge.validate_catalog(catalog, inventory)
     passages=project.get('sourceEvidence',{}).get('screenplay',{}).get('passages',[])
     source_map={p.get('id'):p for p in passages}
     if not passages or len(source_map) != len(passages):
