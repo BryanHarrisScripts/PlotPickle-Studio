@@ -1,8 +1,8 @@
 {
   "schemaVersion": "1.0",
-  "origin": "BryanHarrisScripts/PlotPickle canonical learn/*.json metadata at 2026-11-06; catalogue only, not full lesson text",
+  "origin": "PlotPickle Studio curriculum inventory; navigation metadata",
   "lessonTextEmbedded": false,
-  "lessonCount": 81,
+  "lessonCount": 84,
   "lessons": [
     {
       "topic": "foundations",
@@ -489,6 +489,24 @@
       "id": "working-together-scale",
       "number": 56,
       "title": "Protect Privacy and Scale the Review Queue"
+    },
+    {
+      "topic": "screenplay-study",
+      "id": "screenplay-visible-character",
+      "number": 82,
+      "title": "Introduce Character Through Action"
+    },
+    {
+      "topic": "screenplay-study",
+      "id": "screenplay-reveals-and-causality",
+      "number": 83,
+      "title": "Connect Scenes Through an Information Reveal"
+    },
+    {
+      "topic": "screenplay-study",
+      "id": "screenplay-dialogue-and-control",
+      "number": 84,
+      "title": "Change the Balance of Power Through Dialogue"
     }
   ]
 }

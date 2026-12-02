@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Build a verifiably complete, portable PlotPickle curriculum package from exact source bytes.
 
-No summaries substituted. Exits nonzero and emits no package unless all 12 canonical
-JSON files and all 81 lesson / 95 source records pass identity and integrity checks.
+Exits nonzero and emits no package unless all declared topic files, lessons and
+source records pass identity and integrity checks.
 This is a build utility, not a claim that the current plugin already bundles them.
 """
 import argparse
@@ -41,9 +41,9 @@ def manifest_for_directory(learn_dir):
             'curationStatus': item['completion'],
         }
     return {
-        'schemaVersion': '1.0', 'source': 'BryanHarrisScripts/PlotPickle',
-        'canonicalArchive': True, 'topicCount': len(records), 'lessonCount': 81,
-        'sourceCount': 95, 'sourceFiles': by_topic,
+        'schemaVersion': '1.0', 'source': inventory.get('catalogueOrigin', 'PlotPickle curriculum'),
+        'canonicalArchive': True, 'topicCount': len(records), 'lessonCount': inventory['lessonCount'],
+        'sourceCount': inventory['sourceCount'], 'sourceFiles': by_topic,
         'validation': 'canonical-Git-blob-plus-schema-count-ID-and-source-content',
         'declaration': 'Byte and structural integrity only, not automatic pedagogical quality certification',
     }
@@ -84,8 +84,8 @@ def main():
         if a.report:
             a.report.parent.mkdir(parents=True, exist_ok=True)
             a.report.write_text(json.dumps(report, indent=2, ensure_ascii=False) + '\n')
-        print(json.dumps({'ok': True, 'archive': str(a.out), 'topics': 12, 'lessons': 81,
-                          'sources': 95, 'completePackageVerified': True}, indent=2))
+        print(json.dumps({'ok': True, 'archive': str(a.out), 'topics': report['topicCount'], 'lessons': report['lessonCount'],
+                          'sources': report['sourceCount'], 'completePackageVerified': True}, indent=2))
     except (ValueError, OSError, KeyError, TypeError, json.JSONDecodeError) as exc:
         print(json.dumps({'ok': False, 'completePackageVerified': False,
                           'failClosed': True, 'error': str(exc)}))

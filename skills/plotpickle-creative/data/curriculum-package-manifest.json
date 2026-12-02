@@ -1,10 +1,10 @@
 {
   "schemaVersion": "1.0",
-  "source": "BryanHarrisScripts/PlotPickle",
+  "source": "BryanHarrisScripts/PlotPickle and PlotPickle Studio additions",
   "canonicalArchive": true,
-  "topicCount": 12,
-  "lessonCount": 81,
-  "sourceCount": 95,
+  "topicCount": 13,
+  "lessonCount": 84,
+  "sourceCount": 98,
   "sourceFiles": {
     "foundations": {
       "file": "foundations.json",
@@ -113,6 +113,15 @@
       "lessons": 12,
       "sources": 18,
       "curationStatus": "source-imported"
+    },
+    "screenplay-study": {
+      "file": "screenplay-study.json",
+      "sha256": "cf13cbb73301bbea4b7f6353de0d8e15958fbe30a35475af3babae0b292bb967",
+      "gitBlobSha1": "fbf3ca379533dbb20bb726c1665c2b0d8ba198b5",
+      "sizeBytes": 5866,
+      "lessons": 3,
+      "sources": 3,
+      "curationStatus": "complete"
     }
   },
   "validation": "canonical-Git-blob-plus-schema-count-ID-and-source-content",

@@ -13,14 +13,14 @@ spec.loader.exec_module(mod)
 class CurriculumBridgeTests(unittest.TestCase):
     def test_catalog_counts_and_topics(self):
         manifest = mod.load_manifest()
-        self.assertEqual(81, manifest["lessonCount"])
-        self.assertEqual(95, manifest["sourceCount"])
-        self.assertEqual(12, len(manifest["topics"]))
-        self.assertEqual(1, sum(x["completion"] == "complete" for x in manifest["topics"]))
+        self.assertGreater(manifest["lessonCount"], 81)
+        self.assertEqual(sum(t["sources"] for t in manifest["topics"]), manifest["sourceCount"])
+        self.assertGreater(len(manifest["topics"]), 12)
+        self.assertIn("screenplay-study", {t["id"] for t in manifest["topics"]})
 
 
     def test_complete_synthetic_global_numbered_archive(self):
-        """An exact 12-topic archive with non-contiguous per-topic lesson numbers is valid."""
+        """Every declared lesson and topic in an expanded archive is verified."""
         manifest = json.loads(json.dumps(mod.load_manifest()))
         next_number = 1
         with tempfile.TemporaryDirectory() as folder:
@@ -39,8 +39,8 @@ class CurriculumBridgeTests(unittest.TestCase):
                 Path(folder,topic['file']).write_bytes(raw)
                 topic['gitBlobSha1']=mod.git_blob_id(raw)
             verified=mod.verified_library(manifest,folder)
-            self.assertEqual(12,len(verified))
-            self.assertEqual(81,next_number-1)
+            self.assertEqual(len(manifest["topics"]),len(verified))
+            self.assertEqual(manifest["lessonCount"],next_number-1)
             # Even if a file is syntactically valid, byte changes must invalidate the identity.
             first=Path(folder,manifest['topics'][0]['file'])
             first.write_bytes(first.read_bytes()+b' ')
@@ -51,8 +51,8 @@ class CurriculumBridgeTests(unittest.TestCase):
         manifest=mod.load_manifest()
         catalogue=mod.embedded_catalog(manifest)
         self.assertFalse(catalogue['lessonTextEmbedded'])
-        self.assertEqual(81,len(catalogue['lessons']))
-        self.assertEqual(list(range(1,82)), sorted(l['number'] for l in catalogue['lessons']))
+        self.assertEqual(manifest['lessonCount'],len(catalogue['lessons']))
+        self.assertEqual(list(range(1, manifest["lessonCount"] + 1)), sorted(l['number'] for l in catalogue['lessons']))
 
     def test_git_blob_known_vector(self):
         self.assertEqual("e69de29bb2d1d6434b8b29ae775ad8c2e48c5391", mod.git_blob_id(b""))

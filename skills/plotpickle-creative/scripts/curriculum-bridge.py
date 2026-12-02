@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Fail-closed PlotPickle archived-curriculum verifier, searcher and lesson reader.
 
-Full archived source files become searchable only after all twelve are verified.
+Full archived source files become searchable only after all declared topics are verified.
 Use bundled topic files if complete, otherwise a user-supplied canonical directory.
 This script makes no network calls and edits no project files.
 """
@@ -32,8 +32,8 @@ def git_blob_id(contents):
 def load_manifest(path=INDEX):
     data = json.loads(Path(path).read_text(encoding="utf-8"))
     items = data.get("topics")
-    if not isinstance(items, list) or len(items) != 12:
-        raise ValueError("Expected exactly twelve topic inventory records")
+    if not isinstance(items, list) or not items or data.get("topicCount", len(items)) != len(items):
+        raise ValueError("Missing topic inventory or topic count mismatch")
     if sum(t["lessons"] for t in items) != data.get("lessonCount") or sum(t["sources"] for t in items) != data.get("sourceCount"):
         raise ValueError("Catalogue lesson/source count mismatch")
     if len({t["id"] for t in items}) != len(items) or len({t["file"] for t in items}) != len(items):
@@ -42,7 +42,7 @@ def load_manifest(path=INDEX):
 
 
 def verified_library(manifest, learn_dir):
-    """Require ALL twelve exact bytes before allowing any lesson output."""
+    """Require the pinned bytes for every declared topic before allowing any lesson output."""
     directory = Path(learn_dir).resolve()
     if not directory.is_dir():
         raise ValueError("Source directory is missing; the archive is NOT embedded")
@@ -85,7 +85,7 @@ def verified_library(manifest, learn_dir):
             if not isinstance(number, int) or number in numbers:
                 raise ValueError(f"Invalid or duplicate lesson number: {topic['file']}")
             numbers.add(number)
-            if number in global_numbers or number < 1 or number > 81:
+            if number in global_numbers or number < 1 or number > manifest["lessonCount"]:
                 raise ValueError(f"Duplicate/out-of-range global lesson number: {number}")
             global_numbers.add(number)
             canonical_id = f"{topic['id']}:{lesson['id']}"
@@ -95,8 +95,8 @@ def verified_library(manifest, learn_dir):
         if len(topic_sources) != topic["sources"]:
             raise ValueError(f"Source record count mismatch: {topic['file']}")
         records.append((topic, body))
-    if global_numbers != set(range(1, 82)):
-        raise ValueError("Global lesson numbers are not complete 1–81")
+    if global_numbers != set(range(1, manifest["lessonCount"] + 1)):
+        raise ValueError("Global lesson numbers do not cover the declared curriculum")
     if len(lesson_ids) != manifest["lessonCount"] or len(source_ids) != manifest["sourceCount"]:
         raise ValueError("Library-wide lesson/source count mismatch")
     return records
@@ -156,24 +156,29 @@ def ranked_lessons(records, query, top):
 def embedded_catalog(manifest):
     """Index-only metadata. Never confuse it with embedded lesson bodies."""
     catalog = json.loads((INDEX.parent / "lesson-catalog.json").read_text(encoding="utf-8"))
-    if catalog.get("lessonTextEmbedded") is not False or catalog.get("lessonCount") != 81:
+    validate_catalog(catalog, manifest)
+    return catalog
+
+
+def validate_catalog(catalog, manifest):
+    count = manifest["lessonCount"]
+    if catalog.get("lessonTextEmbedded") is not False or catalog.get("lessonCount") != count:
         raise ValueError("Untrusted lesson catalogue metadata")
-    if len(catalog.get("lessons", [])) != 81 or len({(l.get('topic'), l.get('id')) for l in catalog['lessons']}) != 81:
+    if len(catalog.get("lessons", [])) != count or len({(l.get('topic'), l.get('id')) for l in catalog['lessons']}) != count:
         raise ValueError("Duplicate or incomplete lesson catalogue")
     counts = Counter(l.get('topic') for l in catalog['lessons'])
-    if any(counts[t['id']] != t['lessons'] for t in manifest['topics']):
+    if counts != {t['id']: t['lessons'] for t in manifest['topics']}:
         raise ValueError("Lesson catalogue count/owner mismatch")
-    if sorted(l.get('number') for l in catalog['lessons']) != list(range(1,82)):
+    if sorted(l.get('number') for l in catalog['lessons']) != list(range(1, count + 1)):
         raise ValueError("Lesson numbering mismatch")
     if any(not isinstance(l.get('title'), str) or not l['title'].strip() for l in catalog['lessons']):
         raise ValueError("Missing lesson titles")
-    return catalog
 
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=("catalog", "discover", "verify", "search", "lesson"))
-    parser.add_argument("--learn-dir", help="Optional directory of 12 canonical topic files; defaults to embedded data/learn")
+    parser.add_argument("--learn-dir", help="Optional directory of pinned curriculum topic files; defaults to embedded data/learn")
     parser.add_argument("--query", help="Search terms; search requires the complete verified library")
     parser.add_argument("--topic", help="Canonical topic ID")
     parser.add_argument("--lesson-id", help="Exact lesson ID inside the topic")
@@ -189,8 +194,8 @@ def main(argv=None):
             return emit({"ok": True, "embeddedArchive": ready, "lessons": manifest["lessonCount"],
                          "sources": manifest["sourceCount"], "topics": manifest["topics"]})
         if args.action == "discover":
-            if not 1 <= args.limit <= 81:
-                raise ValueError("--limit must be 1 through 81")
+            if not 1 <= args.limit <= manifest["lessonCount"]:
+                raise ValueError(f'--limit must be 1 through {manifest["lessonCount"]}')
             # This mode is offline catalogue orientation, NOT content-grounded teaching.
             catalog = embedded_catalog(manifest)
             if args.query:
@@ -212,8 +217,8 @@ def main(argv=None):
         source_dir = args.learn_dir or EMBEDDED_LEARN_DIR
         records = verified_library(manifest, source_dir)
         if args.action == "verify":
-            return emit({"ok": True, "completeSnapshotVerified": True, "archivedLessons": 81,
-                         "bundledSources": 95, "topicFiles": 12,
+            return emit({"ok": True, "completeSnapshotVerified": True, "archivedLessons": manifest["lessonCount"],
+                         "bundledSources": manifest["sourceCount"], "topicFiles": len(records),
                          "limitation": "Byte identity and metadata verified; pedagogical quality and full lesson-citation accuracy are not certified"})
         if args.action == "search":
             if not args.query:

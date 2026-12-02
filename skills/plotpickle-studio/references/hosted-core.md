@@ -6,7 +6,7 @@
 
 - Home / Studio / Open Studio HOME: the SAME UI route, with the four Skin V1 HOME choices. `open_chat_home` returns only data and `studio_get_core` returns capabilities; successful calls are not proof of an interactive visual render.
 - My Stories: `studio_list_projects` for the private Studio catalog, `studio_get_state` for active context, `studio_check_project` before any requested project switch. No arbitrary Library folder scan or silent project load.
-- Learn: `studio_list_lessons` and `studio_get_lesson`; preserve the 81 lessons.
+- Learn: `studio_list_lessons` and `studio_get_lesson`; derive counts from the published inventory and preserve existing lesson IDs.
 - Shot / Editor: `studio_get_state`, `studio_get_image`, `studio_get_beat`, and revisioned `studio_apply_action` for explicit reviewed changes. Six tracks: video, dialogue, action, foley, ambience, music; 24 fps. Do not infer rendering or PPF persistence from view data.
 - Explicit legacy visual-editor request ONLY: use appropriate `open_studio_review_editor` or `open_studio_surface` if available, while labeling this a fallback; never auto-launch for Home or Studio.
 

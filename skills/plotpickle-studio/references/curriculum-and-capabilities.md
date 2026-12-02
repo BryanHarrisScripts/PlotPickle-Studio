@@ -8,8 +8,7 @@ complete, verified published inventory using stable lesson and topic identities.
 Count each lesson once. Use `studio_get_lesson` to read the selected lesson by its
 stable ID. Preserve its source and attribution. Keep drafts and proposals outside
 published totals. The original 81 lessons and 12 topics are historical counts.
-If a live read fails, label any verified packaged inventory with its version and
-scope. Show counts as unavailable if neither source provides a complete inventory.
+If the live catalogue is older than the verified packaged inventory or is unavailable, offer packaged lessons in chat and label the inventory scope. Show counts as unavailable if neither source provides a complete inventory. Screenplay Study is a learner topic and an Elara craft reference.
 
 ## Capability registry
 

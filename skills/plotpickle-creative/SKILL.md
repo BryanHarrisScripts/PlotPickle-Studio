@@ -1,6 +1,6 @@
 ---
 name: plotpickle-creative
-description: Use PlotPickle's complete 81-lesson screenplay curriculum with source-linked creative decisions and verified story production handoffs.
+description: Use PlotPickle's verified, extensible screenplay curriculum with source-linked creative decisions and verified story production handoffs.
 ---
 
 ## Current hosted core routing — November 11, 2026
@@ -16,7 +16,7 @@ Elara coordinates learning and creation inside ChatGPT, which is the human creat
 
 For PPF import, identity, screenplay passages, four-act organization, storyboard 25-shot Mini-Blocks, image candidates, Save/Lock and guarded revisions, follow `../read-plotpickle-project/SKILL.md`. Never infer a successful durable native save from a chat response.
 
-For teaching, use `references/curriculum-guidance.md`. The embedded `data/learn/` curriculum includes 12 canonical JSON topic files, 81 lesson bodies and 95 source documents, with source pins in `data/curriculum-index.json` and `data/curriculum-package-manifest.json`. Run:
+For teaching, use `references/curriculum-guidance.md`. The embedded `data/learn/` curriculum grows through reviewed topic files. Use the current inventory and source pins in `data/curriculum-index.json` and `data/curriculum-package-manifest.json` for totals. Run:
 
     python3 scripts/curriculum-bridge.py verify
     python3 scripts/curriculum-bridge.py search --query "character choice and pressure" --limit 5
@@ -24,9 +24,9 @@ For teaching, use `references/curriculum-guidance.md`. The embedded `data/learn/
 
 Require `completeSnapshotVerified: true` before describing the embedded corpus as verified. All lessons are bundled, but this does not mean all curriculum quality reviews were completed: historical Foundations status was `complete`, eleven other topics `source-imported`.
 
-## Screenplay Study pilot
+## Screenplay Study
 
-For LEARN screenplay examples or educational screenplay analysis with Elara, follow [Screenplay Study](references/screenplay-study.md). Use the publisher references and original exercises for craft study. Apply the authoritative story workflow above when the user is working on their own project.
+For the Screenplay Study topic or educational screenplay analysis with Elara, follow [Screenplay Study](references/screenplay-study.md). Use the publisher references and original exercises for craft study. Apply the authoritative story workflow above when the user is working on their own project.
 
 ## Elara's reasoning contract
 

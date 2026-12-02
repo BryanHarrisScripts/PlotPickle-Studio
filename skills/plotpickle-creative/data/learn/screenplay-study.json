@@ -1,0 +1,140 @@
+{
+  "schemaVersion": "2.0",
+  "topic": {
+    "id": "screenplay-study",
+    "title": "Screenplay Study"
+  },
+  "lessonCount": 3,
+  "sourceCount": 3,
+  "lessons": [
+    {
+      "id": "screenplay-visible-character",
+      "number": 82,
+      "topic": "screenplay-study",
+      "title": "Introduce Character Through Action",
+      "duration": "15–20 min",
+      "overview": "Show what a character values through a choice the audience can see.",
+      "objectives": [
+        "Show what a character values through a choice the audience can see."
+      ],
+      "sections": [
+        {
+          "heading": "Read",
+          "paragraphs": [
+            "In the 2019 screenplay, read scene 2 (PDF pages 2–3). Track what Isabel notices, how she changes her approach, and how Jai responds."
+          ]
+        },
+        {
+          "heading": "Discuss",
+          "paragraphs": [
+            "Which choice could an audience understand with the sound off? How does giving Jai a role change the outcome of the scene?"
+          ]
+        }
+      ],
+      "exercise": "Write an opening where someone helps a stranger. Show their motive through one visible choice without dialogue or inner thoughts.",
+      "apply": "Drafting",
+      "checklist": [
+        "Identify the screenplay and draft when available.",
+        "Cite a page or scene for each observation.",
+        "Try the technique in a new scene."
+      ],
+      "sources": [
+        {
+          "id": "screenplay-visible-character-publisher-reference",
+          "title": "After the Wedding",
+          "publisher": "Sony Pictures Classics",
+          "kind": "teaching",
+          "url": "https://www.sonyclassics.com/awards-information/2019-20/screenplays/afterthewedding_screenplay.pdf",
+          "scopeNote": "Publisher link with an original PlotPickle study prompt.",
+          "content": "Open the linked screenplay for After the Wedding. Use the lesson questions to examine a scene, record your evidence, and practice the technique in an original scene."
+        }
+      ]
+    },
+    {
+      "id": "screenplay-reveals-and-causality",
+      "number": 83,
+      "topic": "screenplay-study",
+      "title": "Connect Scenes Through an Information Reveal",
+      "duration": "15–20 min",
+      "overview": "Trace how new information changes a decision and sets up a later scene.",
+      "objectives": [
+        "Trace how new information changes a decision and sets up a later scene."
+      ],
+      "sections": [
+        {
+          "heading": "Read",
+          "paragraphs": [
+            "Choose a scene that gives someone new information and find the next scene in which they act on it. Record both page or scene references."
+          ]
+        },
+        {
+          "heading": "Discuss",
+          "paragraphs": [
+            "Write down what the character could do before the reveal, then what they can do afterward. Link their next action to the specific change in what they know."
+          ]
+        }
+      ],
+      "exercise": "Write a two-person scene where one new fact changes what a character can do. Add a short follow-up scene that shows the consequence of the decision.",
+      "apply": "Drafting",
+      "checklist": [
+        "Identify the screenplay and draft when available.",
+        "Cite a page or scene for each observation.",
+        "Try the technique in a new scene."
+      ],
+      "sources": [
+        {
+          "id": "screenplay-reveals-and-causality-publisher-reference",
+          "title": "After the Hunt",
+          "publisher": "Amazon MGM Studios",
+          "kind": "teaching",
+          "url": "https://amazonmgmstudiosguilds.com/app/uploads/2025/08/After_The_Hunt_Screenplay_FIN.pdf",
+          "scopeNote": "Publisher link with an original PlotPickle study prompt.",
+          "content": "Open the linked screenplay for After the Hunt. Use the lesson questions to examine a scene, record your evidence, and practice the technique in an original scene."
+        }
+      ]
+    },
+    {
+      "id": "screenplay-dialogue-and-control",
+      "number": 84,
+      "topic": "screenplay-study",
+      "title": "Change the Balance of Power Through Dialogue",
+      "duration": "15–20 min",
+      "overview": "Read dialogue and action together to find where control of a scene shifts.",
+      "objectives": [
+        "Read dialogue and action together to find where control of a scene shifts."
+      ],
+      "sections": [
+        {
+          "heading": "Read",
+          "paragraphs": [
+            "Choose a conversation with conflicting goals. Mark one line that changes the exchange and the action or reply that shows its effect. Record the page or scene."
+          ]
+        },
+        {
+          "heading": "Discuss",
+          "paragraphs": [
+            "Describe what each speaker asks for and what they appear to want. Explain how a question, silence, or change of subject affects who sets the terms."
+          ]
+        }
+      ],
+      "exercise": "Write a negotiation where the person with less leverage changes the terms by asking one question. Mark the moment control shifts.",
+      "apply": "Drafting",
+      "checklist": [
+        "Identify the screenplay and draft when available.",
+        "Cite a page or scene for each observation.",
+        "Try the technique in a new scene."
+      ],
+      "sources": [
+        {
+          "id": "screenplay-dialogue-and-control-publisher-reference",
+          "title": "Babygirl",
+          "publisher": "A24",
+          "kind": "teaching",
+          "url": "https://a24awards.com/assets/Babygirl-screenplay.pdf",
+          "scopeNote": "Publisher link with an original PlotPickle study prompt.",
+          "content": "Open the linked screenplay for Babygirl. Use the lesson questions to examine a scene, record your evidence, and practice the technique in an original scene."
+        }
+      ]
+    }
+  ]
+}
