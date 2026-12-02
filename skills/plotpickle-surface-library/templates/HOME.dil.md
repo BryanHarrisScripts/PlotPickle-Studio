@@ -36,7 +36,7 @@ Creative tools and integrations.</pressable>
     {:else if selected==="library"}
       <title size="md">Library / Your Stories</title><text size="sm">Read my authenticated private Studio catalogue. Do not switch projects.</text><button onClick={()=>GenUI.issueNewTurn("Elara, show my private Studio catalogue and separate source references without switching projects.")}>View stories</button>
     {:else}
-      <title size="md">Connected Services</title><text size="sm">Check supported connections without spending credits.</text><button onClick={()=>GenUI.issueNewTurn("Elara, check PlotPickle Connected Services, no media generation or charges.")}>Check services</button>
+      <title size="md">Connected Services</title><text size="sm">Check Studio connections and explore optional plugins.</text><button onClick={()=>GenUI.issueNewTurn("Elara, open Connected Services. Show verified plugins available in this chat and optional suggestions.")}>Check services</button><button onClick={()=>GenUI.issueNewTurn("Elara, show how to choose a compatible plugin using ChatGPT in this conversation.")}>Use another plugin</button>
     {/if}
   </box>
   <text size="xs" color="#aaa0b5">One conversation · One Elara · No automatic project switch</text>
