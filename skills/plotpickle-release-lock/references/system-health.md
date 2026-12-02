@@ -4,6 +4,8 @@ Show a read-only release and operational health report. Use the coordinated targ
 
 ## Production version register
 
+Read the installed manifest, installed ledger, GitHub ledger, hosted runtime and latest published ZIP independently. A bundled ledger can lag the installed manifest. If the advertised download returns an error or its checksum differs, mark public delivery **FAIL**. Treat a release tag and a source candidate as separate evidence. Verify the listing action in ordinary browser ChatGPT before reporting a browser launch or LOCKED acceptance.
+
 Use one row per surface with columns for live version, candidate version, target, evidence and next action. Use **Unverified** when access or version readback is missing. Record backend, rendered UI, Git revision and deployment state separately. Group the Surface column under **Chat**, **Web**, and **Work/Codex**, in that order.
 
 | Surface | Readback required |

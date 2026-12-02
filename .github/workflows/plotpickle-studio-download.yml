@@ -103,3 +103,76 @@ jobs:
           curl --fail --location --silent --show-error --retry 3 "https://github.com/$GH_REPO/releases/download/$TAG/SHA256SUMS.txt" -o SHA256SUMS.txt
           printf '%s  %s\n' "$EXPECTED_SHA256" 'PlotPickle-Studio-2.0.64.zip' | diff - SHA256SUMS.txt
           sha256sum -c SHA256SUMS.txt
+
+  publish-2-0-68:
+    # One-time owner-authorized public download sync. Source and bytes are pinned.
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository == 'BryanHarrisScripts/PlotPickle-Studio' && github.event.before == '1e2eb4e8fc5274110c2595bd48bdf85200174717'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
+    concurrency:
+      group: plotpickle-public-release-2-0-68
+      cancel-in-progress: false
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: BryanHarrisScripts/PlotPickle-Studio
+      TAG: v2.0.68
+      SOURCE: ${{ github.sha }}
+      FILE: PlotPickle-Studio-2.0.68.zip
+      APPROVED_PR: '53'
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: plotpickle-studio-download
+          path: ${{ runner.temp }}/current
+      - name: Verify and publish exact matching public download
+        shell: bash
+        run: |
+          set -euo pipefail
+          pr=$(gh api "repos/$GH_REPO/pulls/$APPROVED_PR")
+          approved_head=$(jq -er --arg source "$SOURCE" 'select(.merged and .merge_commit_sha == $source and .base.ref == "main") | .head.sha' <<< "$pr")
+          approved_run=$(gh api "repos/$GH_REPO/actions/workflows/plotpickle-studio-download.yml/runs?head_sha=$approved_head&event=pull_request&status=success&per_page=10" | jq -er --arg head "$approved_head" '[.workflow_runs[] | select(.head_sha == $head and .event == "pull_request" and .conclusion == "success")][0].id')
+          gh run download "$approved_run" --name plotpickle-studio-download --dir "$RUNNER_TEMP/approved"
+          cd "$RUNNER_TEMP/current"
+          cmp "$FILE" "$RUNNER_TEMP/approved/$FILE"
+          cmp SHA256SUMS.txt "$RUNNER_TEMP/approved/SHA256SUMS.txt"
+          sha256sum -c SHA256SUMS.txt
+          python3 -m zipfile -t "$FILE"
+          python3 - "$FILE" <<'PY'
+          import json, re, sys
+          from zipfile import ZipFile
+
+          with ZipFile(sys.argv[1]) as package:
+              names = package.namelist()
+              assert sum(bool(re.fullmatch(r"skills/[^/]+/SKILL\.md", name)) for name in names) == 44
+              assert all(not name.lower().endswith(".pdf") and not name.startswith("education/") for name in names)
+              for path in ("plugin.json", ".codex-plugin/plugin.json"):
+                  assert json.loads(package.read(path))["version"] == "2.0.68"
+              for path in ("mcp.json", ".mcp.json"):
+                  servers = json.loads(package.read(path))["mcpServers"]
+                  assert list(servers) == ["plotpickle-studio"]
+                  connection = servers["plotpickle-studio"]
+                  assert connection["url"] == "https://plotpickle.avairis.chatgpt.site/mcp"
+                  assert connection["extensions"]["com.openai"]["auth"]["type"] == "oauth"
+          PY
+          # Abort if the tag or release already exists, including a draft.
+          if gh release view "$TAG" >/dev/null 2>&1; then exit 1; fi
+          if git ls-remote --exit-code --tags "https://github.com/$GH_REPO.git" "refs/tags/$TAG" >/dev/null; then
+            exit 1
+          else
+            test "$?" = 2
+          fi
+          gh release create "$TAG" --target "$SOURCE" --title "PlotPickle Studio 2.0.68" --draft --notes "Public package synchronized with the existing private plugin and hosted Studio 2.0.68. Includes 44 skill entries, Elara’s six creative disciplines, and Screenplay Study. Browser launch acceptance and the coordinated LOCKED gate remain separate." "$FILE" SHA256SUMS.txt
+          gh release view "$TAG" --json isDraft,targetCommitish,assets | jq -e --arg source "$SOURCE" --arg file "$FILE" '.isDraft and .targetCommitish == $source and ([.assets[].name] | sort) == ([$file,"SHA256SUMS.txt"] | sort)'
+          gh release download "$TAG" --dir "$RUNNER_TEMP/draft-check"
+          cmp "$FILE" "$RUNNER_TEMP/draft-check/$FILE"
+          cmp SHA256SUMS.txt "$RUNNER_TEMP/draft-check/SHA256SUMS.txt"
+          gh release edit "$TAG" --draft=false --latest
+          test "$(gh api "repos/$GH_REPO/git/ref/tags/$TAG" --jq '.object.sha')" = "$SOURCE"
+          mkdir "$RUNNER_TEMP/public-check"
+          for asset in "$FILE" SHA256SUMS.txt; do
+            curl --fail --location --silent --show-error --retry 3 "https://github.com/$GH_REPO/releases/download/$TAG/$asset" -o "$RUNNER_TEMP/public-check/$asset"
+            cmp "$asset" "$RUNNER_TEMP/public-check/$asset"
+          done
