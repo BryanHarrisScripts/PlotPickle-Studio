@@ -33,3 +33,23 @@ Use available, disconnected, permission required, unsupported, or confirmed not
 installed only with evidence for that state. Otherwise show unknown. Scope
 evidence to this conversation. Optional capabilities require their own permission
 and the user's requested action before any writes, uploads or spending.
+
+## Optional ChatGPT plugins
+
+**Available in this chat.** List an optional plugin when ChatGPT exposes its
+relevant tool in this conversation or explicitly reports availability. Mark it
+connected only with current authorization evidence. If evidence is missing for a
+plugin the user names, show **Availability unverified**. The account-wide list
+of installed plugins is managed in ChatGPT.
+
+**Suggested plugins.** Modem is an optional example for product feedback, and
+BUZZ is an optional example for community collaboration. Show availability as
+unverified unless current evidence supports a stronger status. Keep suggestions
+outside the nine-entry registry and omit duplicates already shown as available.
+
+**Use another plugin.** Guide the user to ChatGPT’s `@` or `+` selector in the
+same conversation when supported. Elara can prepare a brief and check whether
+the selected plugin exposes the needed capability. Opening Connected Services
+or preparing a brief is read-only. A handoff requires an explicit request,
+a compatible tool and applicable authorization. Review any returned output
+before making a project change. Core Studio workflows require no optional plugin.
