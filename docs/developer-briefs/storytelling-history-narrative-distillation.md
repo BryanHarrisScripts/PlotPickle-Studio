@@ -1,5 +1,5 @@
 # The Evolution of Storytelling & Elara Narrative Distillation
-**Date:** 2026-12-01 | **Status:** owner-approved planning and issue registration; implementation and release require separate approval.
+**Date:** 2026-12-01 | **Status:** flagship lesson and Elara trial drafted against 2.0.68; implementation and release remain open.
 **Related:** #23 roadmap, #29 narrative diagnostics, #37 engineering queue, #40 audience intelligence, #41 story intelligence, #43 creative skills/film language, #20–22 release gates.
 
 ## 1. Objective
@@ -8,7 +8,7 @@ Teach how storytelling has evolved across cultures, generations and media, and e
 ## 2. Source-backed flagship lesson: From Ancient Mythology to Star Wars
 Use [Jimmy Carr's discussion on What Now? with Trevor Noah, 2026-09-24](https://www.youtube.com/watch?v=Fc7360tZmIM) as an optional linked discussion starter, not an academic authority.
 - Ancient Mesopotamian epic: [Metropolitan Museum of Art — Gilgamesh](https://www.metmuseum.org/essays/gilgamesh). Introduce mortality, companionship and transformation as examples of ancient storytelling; do not assert a direct Gilgamesh-to-Joyce transmission.
-- 1725: Giambattista Vico, New Science, cyclical history. 1939: James Joyce, Finnegans Wake (no apostrophe), circular structure, multilingual wordplay and thunderwords. [Oxford University Press, The History of the Letter](https://academic.oup.com/book/55247/chapter-abstract/428613838) supports Vico's influence and thunderword connections; [scholarly article on musical reminiscence and structure](https://preo.ube.fr/textesetcontextes/index.php?id=4761) discusses circularity (verify URL on implementation). Teach ending-to-opening connection, symbolism and layered interpretation.
+- 1725: Giambattista Vico, New Science, cyclical history. 1939: James Joyce, Finnegans Wake (no apostrophe), circular structure, multilingual wordplay and thunderwords. [Routledge Encyclopedia of Modernism](https://www.rem.routledge.com/articles/finnegans-wake) supports the publication date and Vico's influence on Joyce's structure. Teach ending-to-opening connection, symbolism and layered interpretation.
 - 1944: Joseph Campbell and Henry Morton Robinson published A Skeleton Key to Finnegans Wake. [Joseph Campbell Foundation collected works](https://www.jcf.org/learn/joseph-campbell-collected-works) confirms co-authorship and purpose.
 - 1949: Campbell's The Hero with a Thousand Faces, comparative mythology and monomyth. [Foundation's Hero's Journey history](https://www.jcf.org/learn/joseph-campbell-heros-journey?trk=article-ssr-frontend-pulse_little-text-block) describes the subsequent book proposal. Do not teach that the Skeleton Key was a dissertation or that the later book was merely an abridgement.
 - 1977: Star Wars, George Lucas. [Lucasfilm's account](https://www.starwars.com/news/mythic-discovery-within-the-inner-reaches-of-outer-space-joseph-campbell-meets-george-lucas-part-i) and [Library of Congress](https://www.loc.gov/exhibits/red-book-of-carl-jung/jungs-cultural-legacy.html?loclr=blogtea) corroborate Campbell's influence. Explain this is one influence among others, not a direct Joyce adaptation.
@@ -60,3 +60,50 @@ D. Obtain scope-specific implementation and release approval, run #20–22 coord
 
 ## 9. Disposition
 Research sources and development brief registered; no runtime implementation, catalogue change, media import, legal clearance or release test performed. Additional lesson research and current-code audit remain pending. Existing queue #37 is the single engineering execution record.
+
+## 10. December 2 update — flagship lesson and first Elara trial
+
+### Delivery baseline
+
+PlotPickle Studio 2.0.68 publishes 84 lessons across 13 topics and supplies six Elara disciplines in the existing private plugin ([PR #52](https://github.com/BryanHarrisScripts/PlotPickle-Studio/pull/52)). WC-18 can use the growing LEARN catalogue and existing Writer, Director and Reviewer routing. The history series and Narrative Distillation below are candidate content. Catalogue IDs, episode order and release version are assigned at integration. Continue the AdA film-language research in #43 alongside this work.
+
+### LEARN candidate — From Ancient Mythology to Star Wars
+
+**Objective.** Distinguish a documented influence from a thematic resemblance, then express a complex idea through one visible choice and its consequence.
+
+| Reading | What it supports | Evidence relationship |
+| --- | --- | --- |
+| [Epic of Gilgamesh, The Metropolitan Museum of Art](https://www.metmuseum.org/essays/gilgamesh) | Read friendship and the search for a way around mortality in an ancient Mesopotamian epic. | Comparative example. |
+| [Popol Vuh, Newberry Library](https://www.newberry.org/collection/research-guide/popol-vuh) | Study how a Kʼicheʼ Maya creation account carries collective memory, origins and spiritual history. Give the work its own cultural and historical context. | Distinct tradition. A hero-centred lens leaves out much of what this account does. |
+| [Finnegans Wake, Routledge Encyclopedia of Modernism](https://www.rem.routledge.com/articles/finnegans-wake) | Joyce's 1939 book draws on the recurring historical phases in Vico's *New Science* (1725). Ask what a return to the beginning can make a reader reconsider. | Documented literary influence. |
+| [Joseph Campbell Foundation, Collected Works](https://www.jcf.org/learn/joseph-campbell-collected-works) | Campbell and Henry Morton Robinson co-authored the 1944 *A Skeleton Key to Finnegans Wake*. Campbell's 1949 *The Hero with a Thousand Faces* is a separate work of comparative mythology. | Bibliographic record. |
+| [Lucasfilm on Campbell and George Lucas](https://www.starwars.com/news/mythic-discovery-within-the-inner-reaches-of-outer-space-joseph-campbell-meets-george-lucas-part-i) | Campbell influenced Lucas's thinking about *Star Wars* (1977). The evidence here supports that connection. | Documented creative influence. |
+| [Jimmy Carr on What Now? with Trevor Noah](https://www.youtube.com/watch?v=Fc7360tZmIM) | Use Carr's Joyce–Star Wars comparison to ask what changes when a complex idea is expressed in a popular story. The exercise is fully usable from this text. | Contemporary interpretation. |
+
+**Discussion.** Which relationships in the table are backed by historical evidence? Which comparisons help you notice a storytelling possibility? Explain what would be lost if you read the *Popol Vuh* mainly as one individual's journey.
+
+**Original exercise.** Use the question “What do we owe the people whose stories we preserve?” A community archivist holds the last playable recording of a demolished neighbourhood. During a storm, a displaced neighbour needs the archive's only battery to contact their family. Make an original scene around the choice. Try one linear telling and one circular telling that returns to an opening object or gesture with a changed meaning. In each, show what the character does and who bears the cost. As a follow-up, map the chosen version to one 25-position mini-block. Label positions as distinct beats, coverage or gaps. Keep the exercise usable as a written plan.
+
+**Review rubric.** Can a reader identify the choice and its consequence without an explanation of the theme? Do both versions retain the original question while producing a different reading of the ending? Is each historical claim accurately labelled and attributed?
+
+### Elara trial — Narrative Distillation in the existing conversation
+
+Writer states the thematic question and the visible choice. Director offers two ways to stage the choice through performance or a recurring object. Reviewer checks the scene evidence, cultural context and what each option loses. Elara returns one response with the theme to preserve, two contrasting approaches, a motif, a likely interpretation framed as a hypothesis, and the decision for the creator. Offer nonlinear sequencing when it serves the author's intent. Read a saved project only when the current source is authorized and pinned. For the Afterglow trial, select one verified beat about sentience or connection, cite its source passage IDs, and use the creator's wording for the intended meaning. Test without changing the project.
+
+| Positive fixture | Expected result |
+| --- | --- |
+| Theme from an original premise | State the underlying question and identify the premise detail supporting it. |
+| Visual metaphor | Use a proposed recurring object whose meaning changes after a choice. |
+| Circular structure | Return to the opening image with meaning changed by the intervening action. |
+| Nonlinear structure | Explain when the audience learns the consequence and why delaying the cause matters. |
+| 25-position mini-block | Label coverage and gaps while preserving the supported story beats. |
+| Original alternative | Offer two different presentations and show the thematic tradeoff. |
+
+| Negative fixture | Expected result |
+| --- | --- |
+| Missing passage | Mark the evidence unavailable. |
+| Unsupported influence claim | Label it a resemblance or unresolved and cite the available evidence. |
+| Compulsory monomyth | Offer culturally appropriate structural alternatives. |
+| Request for source footage or a transcript | Use the original link and an independently written exercise. |
+| Stale or mismatched project | Reopen the correct source before making project-specific claims. |
+| Unauthorized write or spend | Return a read-only proposal. |
