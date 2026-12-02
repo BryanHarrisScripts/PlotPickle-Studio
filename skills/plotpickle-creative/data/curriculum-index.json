@@ -1,10 +1,10 @@
 {
   "schemaVersion": "1.0",
-  "catalogueOrigin": "BryanHarrisScripts/PlotPickle learn/index.json",
+  "catalogueOrigin": "BryanHarrisScripts/PlotPickle learn/index.json and PlotPickle Studio additions",
   "sourceRef": "72e6f9e141b7a7c6b1ed3302bca49b16b1c060e8 (canonical PlotPickle main, 2026-11-05)",
   "canonicalCurriculumVersion": "2.0",
-  "lessonCount": 81,
-  "sourceCount": 95,
+  "lessonCount": 84,
+  "sourceCount": 98,
   "topics": [
     {
       "id": "foundations",
@@ -113,7 +113,17 @@
       "sources": 18,
       "gitBlobSha1": "1aa4f0b33704a95569940ec57cc5d612c8fab907",
       "completion": "source-imported"
+    },
+    {
+      "id": "screenplay-study",
+      "title": "Screenplay Study",
+      "file": "screenplay-study.json",
+      "lessons": 3,
+      "sources": 3,
+      "gitBlobSha1": "fbf3ca379533dbb20bb726c1665c2b0d8ba198b5",
+      "completion": "complete"
     }
   ],
-  "fullArchiveBundledInV08": true
+  "fullArchiveBundledInV08": true,
+  "topicCount": 13
 }
