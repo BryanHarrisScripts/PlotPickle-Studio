@@ -1,5 +1,5 @@
 import { readFile,writeFile } from "node:fs/promises";
-import {discoverDaily,assertFullReport} from "./daily-discovery.mjs";
+import {discoverDaily,assertPublishableReport} from "./daily-discovery.mjs";
 import {renderDailyReport} from "./daily-report.mjs";
 import { createApi,loadPublishedState,publishDaily } from "./publisher.mjs";
 const repository="BryanHarrisScripts/PlotPickle-Studio";
@@ -21,6 +21,6 @@ console.log("RADAR PRODUCTION HEALTH "+JSON.stringify(channelStatus));
 // Missing optional README/manifest evidence may be partial; no fabricated findings.
 if(Object.values(channelStatus).some(s=>!["ok","partial"].includes(s)))throw Error("Source unavailable; production publication withheld");
 if(!ossDiagnostics.complete)throw Error("OSS query coverage incomplete; production publication withheld");
-assertFullReport(selection,contract);
+assertPublishableReport(selection,contract);
 const published=await publishDaily(api,{date,report,selection});
 console.log("RADAR PUBLICATION "+JSON.stringify(published));

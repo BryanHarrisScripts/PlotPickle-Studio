@@ -122,21 +122,22 @@
       "neverBackfillOssWithExternal": true
     },
     "targetDailyFindings": 12,
-    "incompletePolicy": "fail-with-evidence-no-partial-publication",
+    "incompletePolicy": "publish-nonempty-qualified-shortfall-with-evidence-after-healthy-discovery",
     "socialDraft": "X-ready long-form/thread, manual review and posting only",
     "nativeRanking": {
-      "version": 1,
+      "version": 2,
       "weights": {
-        "nativeRelevance": 30,
-        "creativeValue": 25,
-        "implementationEvidence": 20,
-        "independence": 15,
-        "verificationReadiness": 10
+        "storytellingCreativeRelevance": 30,
+        "educationalValue": 25,
+        "practicalCreativeUsefulness": 20,
+        "newKnowledgeOrCapabilities": 15,
+        "documentedEvidenceQuality": 10
       },
-      "scope": "Native story and platform-neutral architecture; vendor-centric integrations and media plugin handoffs deferred.",
-      "evidenceLimit": "Preliminary metadata and README/manifest evidence; no runtime or dependency attestation.",
+      "scope": "Native story and platform-neutral architecture; provider-centric integrations and media handoffs deferred.",
+      "evidenceLimit": "Preliminary documented concept, teaching, method and example signals; no runtime, dependency or adoption attestation.",
       "licenceGate": "known OSS signal; human review before reuse"
-    }
+    },
+    "historyPolicy": "permanent-oss-identity-before-enrichment-selection-publication"
   },
   "policy": {
     "unknownRights": "reference-only",
@@ -213,7 +214,7 @@
     "research": 10
   },
   "discoveryAllocation": {
-    "unit": "planned raw candidate pointers (not findings or API request count)",
+    "unit": "curated new candidate target; raw OSS search budget is separate",
     "totalPointers": 100,
     "sourcePointers": {
       "oss": 70,
@@ -284,21 +285,22 @@
         }
       }
     ],
-    "failurePolicy": "No automatic redistribution of unused discovery capacity; report actual channel health and qualified findings.",
+    "failurePolicy": "Do not pad; report actual search health, exclusions and qualification shortfalls.",
     "ossRefill": {
       "maxAdditionalPasses": 2,
-      "maxAdditionalPointersPerPass": 70,
-      "maximumCombinedPointers": 240,
-      "trigger": "fewer than 12 qualified unique findings after initial selection; stop when full or source failure; never lower criteria",
+      "maxAdditionalPointersPerPass": 100,
+      "maximumCombinedPointers": 700,
+      "trigger": "fewer than 12 qualified unique findings; refill unseen candidates without lowering evidence or rights gates",
       "source": "OSS only"
-    }
+    },
+    "rawOssSearchBudget": 500
   },
   "evaluation": {
     "maxCandidates": 24,
     "maxPerHeading": 6,
-    "ossEnrichmentMax": 16,
-    "ossEnrichmentPerHeading": 4,
-    "stage": "bounded OSS README enrichment and external metadata; unified preliminary evaluation shortlist before report selection",
+    "ossEnrichmentMax": 32,
+    "ossEnrichmentPerHeading": 8,
+    "stage": "broad raw discovery, permanent history exclusion, balanced new candidate shortlist and documented evidence ranking",
     "neverPad": true,
     "reviewWindowDailyRuns": 7,
     "sourcePriority": "known-OSS-first"
