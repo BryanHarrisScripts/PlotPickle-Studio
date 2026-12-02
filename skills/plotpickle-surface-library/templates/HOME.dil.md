@@ -17,7 +17,7 @@ This is a **reference DIL template**, not a second hosted application or runtime
     <grid-item><pressable onClick={()=>setSelected("elara")} background="#241d31" padding={3} radius="lg"><bold>1 · Meet Elara</bold>
 Your creative partner for ideas and collaboration.</pressable></grid-item>
     <grid-item><pressable onClick={()=>setSelected("learn")} background="#241d31" padding={3} radius="lg"><bold>2 · Learn</bold>
-81 lessons in 12 topics.</pressable></grid-item>
+Explore the published storytelling curriculum.</pressable></grid-item>
     <grid-item><pressable onClick={()=>setSelected("storyboard")} background="#241d31" padding={3} radius="lg"><bold>3 · Storyboard</bold>
 REEL and ONCE storytelling.</pressable></grid-item>
     <grid-item><pressable onClick={()=>setSelected("library")} background="#241d31" padding={3} radius="lg"><bold>4 · Library / Your Stories</bold>
@@ -30,7 +30,7 @@ Creative tools and integrations.</pressable>
     {#if selected==="elara"}
       <title size="md">Meet Elara</title><text size="sm">Develop an idea together in this conversation.</text><button onClick={()=>GenUI.issueNewTurn("Elara, let's chat in PlotPickle Studio.")}>Chat with Elara</button>
     {:else if selected==="learn"}
-      <title size="md">Learn</title><text size="sm">Browse the canonical storytelling curriculum.</text><button onClick={()=>GenUI.issueNewTurn("Elara, show PlotPickle's 81 lessons grouped into 12 topics.")}>Explore lessons</button>
+      <title size="md">Learn</title><text size="sm">Browse the canonical storytelling curriculum.</text><button onClick={()=>GenUI.issueNewTurn("Elara, show PlotPickle's current published lessons grouped by topic.")}>Explore lessons</button>
     {:else if selected==="storyboard"}
       <title size="md">Storyboard</title><text size="sm">REEL for film, ONCE for life stories.</text><button onClick={()=>GenUI.issueNewTurn("Elara, open the in-chat Storyboard with REEL and ONCE.")}>Explore Storyboard</button>
     {:else if selected==="library"}
