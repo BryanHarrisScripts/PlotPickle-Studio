@@ -13,6 +13,8 @@ Read `references/locked-interface-agreement-v1.1.md` and `../plotpickle-skin-v2/
 
 **Skin V2 HOME has exactly five selectable cards, in order:** 1 Meet Elara; 2 Learn; 3 Storyboard; 4 **Library / Your Stories**; 5 Connected Services. Approved and locked 2026-11-13 under `PP-SKIN-V2-HOME-LOCK-2026-11-13-01`. Skin V1 child Storyboard/Image Review rules survive; Editor layout is documented draft, not visually locked.
 
+For Meet Elara and discipline requests, use [Elara Creative Intelligence](../plotpickle-elara/SKILL.md) in the same conversation. For Screenplay Study, use the Creative skill’s verified lesson inventory and the [Screenplay Study workflow](../plotpickle-creative/references/screenplay-study.md).
+
 Use host-supported real in-chat controls and local selections; project/review/edit actions require exact authorized tool calls, version/hash guards and readback. A successful tool response by itself does not verify a rendered UI. HOME entry is read-only.
 
 For routine HOME requests in ChatGPT, use the branded chat HOME template in `../plotpickle-surface-library/templates/HOME.dil.md` and accept a reply by number or name. The hosted Studio link is optional. Call `open_chat_home` only when the user explicitly requests interactive cards or the inline panel. Reserve `open_studio_home` for an explicitly requested sidebar. If the requested panel fails or its render is unconfirmed, keep the branded HOME available and describe the panel status accurately.
