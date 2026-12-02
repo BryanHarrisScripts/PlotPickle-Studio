@@ -11,7 +11,7 @@
 2. **Learn** — canonical 81 lessons / 12 topics; open source-backed lessons.
 3. **Storyboard** — REEL or ONCE, both feeding the SAME PPF story engine; source-backed map, 5×5 shot grid, image review, BEAT inspection and six-track editor where supported.
 4. **Library / Your Stories** — the signed-in account's **saved private Studio catalogue**; separately label unverified source references, and allow explicit user selection. This is the **fourth sitemap entry**, and makes **five total HOME selections**. `studio_list_projects` is the authoritative list of saved Studio entries; it is NOT an automatic scan of the ChatGPT Library. A quiet `Open ChatGPT Library` link may remain inside this surface. Never auto-open/switch projects.
-5. **Connected Services** — PlotPickle Studio, ChatGPT Library, fal, Suno, BUZZ, Modem, with real provider status checks as available and no automatic spending.
+5. **Connected Services** — PlotPickle Studio and ChatGPT Space connections. See the [capability registry](../../plotpickle-studio/references/curriculum-and-capabilities.md) for supported tools and availability.
 
 ## Nested surface map
 

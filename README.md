@@ -35,7 +35,7 @@ Choose **REEL** to develop a fictional story or **ONCE** to explore personal mem
 PLOTPICKLE STUDIO — in this ChatGPT conversation
 ├── HOME — Skin V2, five cards in this order
 │   ├── 1. MEET ELARA — creative collaboration in chat
-│   ├── 2. LEARN — 12 topics → 81 lessons
+│   ├── 2. LEARN — published topics and lessons
 │   ├── 3. STORYBOARD
 │   │   ├── REEL — film / screenplay route
 │   │   └── ONCE — personal story route

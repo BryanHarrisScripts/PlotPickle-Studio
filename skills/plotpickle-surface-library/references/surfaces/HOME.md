@@ -5,7 +5,7 @@
 Order: canonical approved brand logo + `HOME` → eyebrow `YOUR CREATIVE WORKSPACE` → heading `What will you create today?` → `Your story. Your decisions. Your cut.` → Elara in same ChatGPT conversation → exactly five selectable cards in this order:
 
 1. Meet Elara — ideas, stories, collaboration
-2. Learn — 81 lessons / 12 topics
+2. Learn — current published lessons and topics
 3. Storyboard — REEL / ONCE
 4. Library / Your Stories — saved private Studio catalogue
 5. Connected Services — integrations and status

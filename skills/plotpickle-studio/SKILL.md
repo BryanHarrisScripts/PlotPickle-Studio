@@ -24,12 +24,12 @@ For routine HOME requests in ChatGPT, use the branded chat HOME template in `../
 | HOME / Studio / aliases | Show the branded chat HOME; use `open_chat_home` on explicit request for embedded controls | No project switch or write |
 | Library / Your Stories | `studio_list_projects` + `studio_get_state` | Saved catalogue vs unverified references; no live Library-wide scan |
 | Explicit Open Film | `studio_check_project`, `studio_get_state`, guarded `studio_open_project` and readback | Selection must be explicit; exact source/revision |
-| Learn | `studio_list_lessons`, `studio_get_lesson` | Real 81 lessons / 12 topics, no invented progress |
+| Learn | `studio_list_lessons`, `studio_get_lesson` | Current published inventory; see [curriculum and capability checks](references/curriculum-and-capabilities.md) |
 | Storyboard / Review | `studio_get_state`, `studio_get_image`, `studio_get_beat` | Exact image + BEAT provenance; no fabricated media |
 | Approve / Lock / Undo | revision-guarded `studio_apply_action`, independent readback | Native Library PPF never silently changed |
 | Editor / Render | `studio_get_state`, `studio_prepare_render`, `studio_get_render` | 6 lanes, 24 fps, real draft evidence only |
 | Image / motion / music | authorized provider calls only after current prices and explicit job consent | No spend from view navigation |
-| Connected Services | `studio_get_core`, actual provider status if connected | Backend listing ≠ provider credit verification |
+| Connected Services | `studio_get_core`, actual provider status if connected | Render the [capability registry](references/curriculum-and-capabilities.md) with current conversation evidence |
 
 ## Guardrails
 
