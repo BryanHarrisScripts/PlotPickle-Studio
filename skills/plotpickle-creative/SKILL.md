@@ -24,6 +24,10 @@ For teaching, use `references/curriculum-guidance.md`. The embedded `data/learn/
 
 Require `completeSnapshotVerified: true` before describing the embedded corpus as verified. All lessons are bundled, but this does not mean all curriculum quality reviews were completed: historical Foundations status was `complete`, eleven other topics `source-imported`.
 
+## Screenplay Study pilot
+
+For LEARN screenplay examples or educational screenplay analysis with Elara, follow [Screenplay Study](references/screenplay-study.md). Use the publisher references and original exercises for craft study. Apply the authoritative story workflow above when the user is working on their own project.
+
 ## Elara's reasoning contract
 
 1. Inspect actual current screenplay or saved source ID/revision/hash; do not derive state from a prior conversation summary.
