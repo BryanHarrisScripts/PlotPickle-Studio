@@ -67,58 +67,9 @@ The architecture includes two complementary feedback loops: the creator learns t
 
 The existing private plugin and hosted MCP report 2.0.68. The hosted LEARN catalogue includes 84 lessons across 13 topics. Screenplay Study and Elara’s six creative disciplines are included. See [PR #52](https://github.com/BryanHarrisScripts/PlotPickle-Studio/pull/52) for implementation evidence.
 
-## Public download 2.0.64
+## Public downloads
 
-Download the [2.0.64 plugin ZIP](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/v2.0.64/PlotPickle-Studio-2.0.64.zip) and verify it against the [published SHA-256 checksum](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/v2.0.64/SHA256SUMS.txt). The public download version is tracked independently. Browser-based launch and coordinated acceptance for a newer downloadable package are pending. Ask for `/systemhealth` to check the installed plugin, hosted surfaces and public package independently. Signed-in acceptance is tracked in [the engineering queue](https://github.com/BryanHarrisScripts/PlotPickle-Studio/issues/37).
-
-Start with `Home` in Chat. Ask for `Story Map`, `Shot Grid`, `Review`, `Editor`, or `Pitch Package` as you develop your story. Elara connects to the signed-in Studio working copy over MCP using ChatGPT OAuth. The workflow saves a candidate, reopens it to verify the saved record, then locks it with creator approval and verifies the lock.
-
-The repository includes Batch 03 guidance for published LEARN inventory and the nine-capability registry. Its installed-plugin acceptance is tracked in [PR #49](https://github.com/BryanHarrisScripts/PlotPickle-Studio/pull/49).
-
-Ask Elara for `Animation`, `MotionBrief`, `MotionReview`, `Emotion`, `Continuity`, or `Director` guidance. The motion skill adds twelve knowledge modules, provider-independent planning, and a supplemental animation lesson. Read the [skill](skills/plotpickle-animation-motion-v1/SKILL.md) and [supplement](skills/plotpickle-animation-motion-v1/learn.md).
-
-<details>
-<summary>37 plugin skills</summary>
-
-- [plotpickle-animatic](skills/plotpickle-animatic/SKILL.md)
-- [plotpickle-animation-motion-v1](skills/plotpickle-animation-motion-v1/SKILL.md)
-- [plotpickle-approval](skills/plotpickle-approval/SKILL.md)
-- [plotpickle-approval-truth](skills/plotpickle-approval-truth/SKILL.md)
-- [plotpickle-assets](skills/plotpickle-assets/SKILL.md)
-- [plotpickle-chat-first](skills/plotpickle-chat-first/SKILL.md)
-- [plotpickle-community](skills/plotpickle-community/SKILL.md)
-- [plotpickle-creative](skills/plotpickle-creative/SKILL.md)
-- [plotpickle-design](skills/plotpickle-design/SKILL.md)
-- [plotpickle-editor](skills/plotpickle-editor/SKILL.md)
-- [plotpickle-fal-player](skills/plotpickle-fal-player/SKILL.md)
-- [plotpickle-fal-production](skills/plotpickle-fal-production/SKILL.md)
-- [plotpickle-graphic-novel](skills/plotpickle-graphic-novel/SKILL.md)
-- [plotpickle-image-production](skills/plotpickle-image-production/SKILL.md)
-- [plotpickle-interactive-storyboard](skills/plotpickle-interactive-storyboard/SKILL.md)
-- [plotpickle-naming](skills/plotpickle-naming/SKILL.md)
-- [plotpickle-navigator](skills/plotpickle-navigator/SKILL.md)
-- [plotpickle-official-reader](skills/plotpickle-official-reader/SKILL.md)
-- [plotpickle-oss-radar](skills/plotpickle-oss-radar/SKILL.md)
-- [plotpickle-pitch-deck](skills/plotpickle-pitch-deck/SKILL.md)
-- [plotpickle-posters](skills/plotpickle-posters/SKILL.md)
-- [plotpickle-produce](skills/plotpickle-produce/SKILL.md)
-- [plotpickle-release-lock](skills/plotpickle-release-lock/SKILL.md)
-- [plotpickle-reports](skills/plotpickle-reports/SKILL.md)
-- [plotpickle-review](skills/plotpickle-review/SKILL.md)
-- [plotpickle-site-retirement](skills/plotpickle-site-retirement/SKILL.md)
-- [plotpickle-skin-v1](skills/plotpickle-skin-v1/SKILL.md)
-- [plotpickle-skin-v2](skills/plotpickle-skin-v2/SKILL.md)
-- [plotpickle-story-flow](skills/plotpickle-story-flow/SKILL.md)
-- [plotpickle-story-workspace](skills/plotpickle-story-workspace/SKILL.md)
-- [plotpickle-studio](skills/plotpickle-studio/SKILL.md)
-- [plotpickle-surface-library](skills/plotpickle-surface-library/SKILL.md)
-- [plotpickle-transfer](skills/plotpickle-transfer/SKILL.md)
-- [plotpickle-truth-gate](skills/plotpickle-truth-gate/SKILL.md)
-- [plotpickle-unified-application](skills/plotpickle-unified-application/SKILL.md)
-- [plotpickle-welcome](skills/plotpickle-welcome/SKILL.md)
-- [read-plotpickle-project](skills/read-plotpickle-project/SKILL.md)
-
-</details>
+Download the ZIP and its matching SHA-256 checksum from [GitHub Releases](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/latest). Keep the public download tag separate from the private installed plugin and hosted runtime versions in `/systemhealth`. Browser launch and coordinated acceptance are tracked in the [engineering queue](https://github.com/BryanHarrisScripts/PlotPickle-Studio/issues/37).
 
 ## Install in ChatGPT
 
