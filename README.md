@@ -65,7 +65,7 @@ The architecture includes two complementary feedback loops: the creator learns t
 
 ## Private Studio and hosted service 2.0.69
 
-The existing private plugin and hosted MCP both report **2.0.69**. LEARN has **85 lessons across 14 topics**, including The Evolution of Storytelling and its flagship lesson, From Ancient Mythology to Star Wars. Screenplay Study and Elara’s six creative disciplines remain available. See [PR #54](https://github.com/BryanHarrisScripts/PlotPickle-Studio/pull/54). The verified public ZIP remains **2.0.68**; browser registration repair is tracked separately for **2.0.70**.
+The existing private plugin and hosted MCP both report **2.0.69**. LEARN has **85 lessons across 14 topics**, including The Evolution of Storytelling and its flagship lesson, From Ancient Mythology to Star Wars. Screenplay Study and Elara’s six creative disciplines remain available. See [PR #54](https://github.com/BryanHarrisScripts/PlotPickle-Studio/pull/54). The verified public ZIP is also **2.0.69**; browser registration repair is tracked separately for **2.0.70**.
 
 ## Public downloads
 

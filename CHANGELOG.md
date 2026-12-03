@@ -1,10 +1,10 @@
 # Changelog
 
-## 2.0.69 · Private plugin and hosted Studio
+## 2.0.69 · Private plugin, hosted Studio and public download
 
 - Add The Evolution of Storytelling as topic 14, with lesson 85, From Ancient Mythology to Star Wars ([PR #54](https://github.com/BryanHarrisScripts/PlotPickle-Studio/pull/54)).
 - Verify the same lesson and catalogue on the existing private plugin and hosted MCP, with unchanged connection and saved Studio state.
-- Leave the public ZIP at 2.0.68 and track browser registration separately for 2.0.70.
+- Publish the checksum-verified [public 2.0.69 ZIP](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/tag/v2.0.69) and update the website download. The plugin ZIP and tagged source archives omit screenplay PDFs. Browser registration remains separate for 2.0.70.
 
 ## 2.0.68 · Private plugin and hosted Studio
 
