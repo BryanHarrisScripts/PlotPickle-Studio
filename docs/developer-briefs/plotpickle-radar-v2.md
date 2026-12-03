@@ -38,6 +38,16 @@ Pipeline: broad discovery -> stable-ID/alias dedup and prior-publication exclusi
 
 Use heading-specific anchors and synonyms/concept evidence from README, not exact metadata terms alone. Keep provider-centric integrations deferred where they conflict with the native-first scope. Distinguish evidence of documentation from runtime, implementation or compatibility proof. Record dimension breakdown and matched evidence; avoid model-only ranking, inflated certainty, keyword-count bias or double-counting. Licensing, source identity, valid evidence, scope, privacy and permanent uniqueness are mandatory gates, not substitutes for creative relevance. Calibrate threshold on actual positive/negative fixtures and recent reports; initial proposed threshold remains 60 until evidence supports a change. Test attainable 100 and low-signal false positives. The human assesses adoption separately.
 
+### Mandatory Responsible Adoption review (owner-approved 2026-12-03)
+
+Every detailed Radar review must distinguish between **strategic fit**, **existing capability**, and **genuinely new value** as three separate assessments:
+
+- Strategic fit: relevance to PlotPickle's creative mission, education, production and Elara architecture.
+- Existing capability: compare against current Studio implementation, installed skills, original PlotPickle architecture, GitHub issues and the current roadmap. Distinguish verified live capability, implemented but unverified, planned, absent and unknown; cite evidence and version where available.
+- Genuinely new value: identify the specific incremental capability, improvement or learning opportunity after accounting for existing and planned coverage. Do not equate a high fit or newly discovered repository with a new PlotPickle capability.
+
+Record an explicit disposition: existing coverage/no action, supporting research for an existing workstream, targeted enhancement, new proposal, or insufficient evidence. Prefer consolidation into an existing issue; do not recommend duplicate intelligence layers or workstreams. If the baseline is unavailable, label the gap and incremental value unverified rather than assume absence. Source, licence, attribution, compatibility, and separate human implementation approval remain mandatory. Preliminary daily discovery ranking is not an adoption or gap assessment; apply this standard whenever a finding is reviewed for fit or adoption.
+
 ## 5. Publication and operational resilience
 
 Target 12; when healthy discovery/refill is exhausted and a nonempty report meets rights/source policy, publish the actual qualified count with shortfall reason. No repeat, padding or dilution. Distinguish partial evidence health from unavailable/failed search coverage; preserve existing fail-closed handling for unavailable channels/incomplete mandatory search coverage until a separately verified degraded-mode policy is approved. Zero eligible findings produces a truthful diagnostic, not a fabricated report. Evidence artifacts must survive failure, record raw/unique/new/excluded/enriched/evaluated/selected funnel by heading, scores, rejection causes, search coverage, publication membership status and source mix; no private membership lists in public artifacts. X-ready draft matches selected findings only, manual review.

@@ -42,3 +42,21 @@ parser remains off the production path. Automated refresh, broader indexing,
 remote PDF import, data-retention controls and deployed LEARN/Elara acceptance
 remain separate open acceptance work. Do not ship this candidate as a complete
 V1 or use it to change the browser registration, HOME, hosting or authentication.
+
+## Repository PDF discovery (metadata only)
+
+The GitHub inventory covers every regular PDF path in `education/screenplays`
+at a pinned source revision. It scans the Git tree, not the PDF bytes, and
+keeps separate records for separate paths. It does not import, copy, or move
+files; neither GitHub presence nor a link verifies Studio storage, rights,
+authorship, draft identity, or successful reading by Elara. Keep this inventory
+separate from the curated publisher links and original exercises. Present a
+labelled no-match state and preserve ambiguous matches instead of guessing.
+
+Regenerate and check the inventory on the same commit after adding repository files:
+
+    node scripts/screenplay-intelligence/build-pdf-inventory.mjs SOURCE_COMMIT skills/plotpickle-creative/data/educational-screenplay-inventory.v1.json
+    node scripts/screenplay-intelligence/build-pdf-inventory.mjs SOURCE_COMMIT skills/plotpickle-creative/data/educational-screenplay-inventory.v1.json --check
+    node --test scripts/screenplay-intelligence/pdf-inventory.test.mjs
+
+Windows plugin handoff and public release acceptance remain separate.
