@@ -4,6 +4,8 @@ Use the existing Studio LEARN → Screenplay Study route or Elara in the current
 
 ## LEARN
 
+The proposed repository inventory is a filename index, separate from the curated reference catalogue. An exact pinned GitHub file match is not proof the same PDF is in Studio Space, authorized for analysis, or read by Elara. Show all matching file records when there are multiple possible drafts; never invent credits or page citations from a filename. If no GitHub file matches, report that separately from any publisher link in the curated catalogue.
+
 - Browse or search references by title, writer or craft focus. Use the catalogue JSON directly in chat; where a local executor is already available, optionally use `python3 scripts/screenplay-references.py search --query "visual storytelling"` from the Creative skill directory. Never require a local executor for chat.
 - Show matching title, publisher link, craft focus and optionally the original exercise. Identify a linked lesson only if the catalogue entry has a lesson ID. Cite Scott Myers's directory as discovery credit, not as a rights grant. No match: say so, offer adjacent craft tags or link to the directory. Do not imply an unsupported title is available in Studio.
 - Give the publisher link on request so the learner can open it themselves. No programmatic script fetch, redirect following, crawling, or remote PDF import in this preview. Do not use PDFs from the public repo as analysis input.
