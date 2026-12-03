@@ -1,5 +1,7 @@
 # PlotPickle Studio — Capability Harvest & Engineering Handoff
 
+> **Release numbering, December 3, 2026:** [Roadmap #23](https://github.com/BryanHarrisScripts/PlotPickle-Studio/issues/23) is authoritative. 2.0.69 is the flagship LEARN update and 2.0.70 is the browser registration repair. Later capabilities retain their order under the revised numbers in #23. Version targets in the original brief below are historical.
+
 Owner-approved planning scope: 2026-11-29. Canonical roadmap #23, central execution queue #37, additional harvest #38. This is a public-safe implementation brief, not a release manifest or authorization to start paid work. Read authoritative current state before executing. Original plan 2.0.61–2.0.70; 2.0.64 story identifier inserted; three new harvests approved; final unified target 2.0.74.
 
 ## 1. Product and release invariants

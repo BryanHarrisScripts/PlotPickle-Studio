@@ -1,4 +1,6 @@
 # Elara Creative Skills & Film Language Intelligence
+
+> **Release numbering, December 3, 2026:** [Roadmap #23](https://github.com/BryanHarrisScripts/PlotPickle-Studio/issues/23) is authoritative. 2.0.69 is the flagship LEARN update and 2.0.70 is the browser registration repair. Later capabilities retain their order under the revised numbers in #23. Version targets in the original brief below are historical.
 **Date:** 2026-12-01 | **Status:** 2.0.68 foundation delivered; AdA film-language pilot in research and acceptance design.
 **Radar origin:** [December 1 report](https://github.com/BryanHarrisScripts/PlotPickle-Studio/issues/42#issuecomment-7307016117).
 **Related:** #23 roadmap, #29 narrative diagnostics, #37 engineering queue, #40 audience intelligence, #41 story intelligence, #20–22 release gates.
