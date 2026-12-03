@@ -69,9 +69,9 @@ The architecture includes two complementary feedback loops: the creator learns t
 | --- | --- | --- |
 | Private PlotPickle Studio plugin | **2.0.70** | Link-only Screenplay Study reference finder and original exercises in LEARN and Elara ([PR #55](https://github.com/BryanHarrisScripts/PlotPickle-Studio/pull/55)) |
 | Hosted PlotPickle Studio and MCP | **2.0.70** | Site revision 47; link-only Screenplay Study search and 85 lessons across 14 topics |
-| Public GitHub ZIP | **2.0.69** | [Published ZIP and checksum](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/tag/v2.0.69) |
+| Public GitHub ZIP | **2.0.70** | [Published ZIP and verified checksum](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/tag/v2.0.70) |
 
-The 2.0.70 private update retains the existing Studio connection and does not import third-party PDFs. The hosted finder passed a signed-in check. Windows in-chat plugin acceptance remains blocked; browser registration remains deferred. Educational screenplay files belong in `education/screenplays`, separate from the link-only Studio catalogue and downloadable plugin. See [Studio #47](https://github.com/BryanHarrisScripts/PlotPickle-Studio/issues/47).
+The 2.0.70 private update retains the existing Studio connection and does not import third-party PDFs. The hosted finder passed a signed-in check. Windows ChatGPT may still report “Couldn’t open app” for the installed plugin. This is a known limitation, not a passed check; use hosted Studio for the verified lookup. Browser registration remains deferred. Educational screenplay files belong in `education/screenplays`, separate from the link-only Studio catalogue and downloadable plugin. See [Studio #47](https://github.com/BryanHarrisScripts/PlotPickle-Studio/issues/47).
 
 ## Public downloads
 
