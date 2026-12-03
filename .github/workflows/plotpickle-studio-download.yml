@@ -12,6 +12,8 @@ on:
       - 'docs/pitch-edit-standard-v1.md'
       - 'LICENSE'
       - 'scripts/package_studio_download.py'
+      - 'scripts/screenplay-intelligence/**'
+      - 'education/screenplays/**'
   push:
     branches: ['main']
     paths: ['.github/workflows/plotpickle-studio-download.yml']
@@ -29,6 +31,15 @@ jobs:
       - uses: actions/checkout@v4
       - name: Test derived story version identifiers
         run: python3 skills/plotpickle-studio/scripts/test_story_version.py
+      - name: Verify plugin version ledger and screenplay file index
+        run: |
+          python3 skills/plotpickle-release-lock/scripts/release_lock.py validate
+          node --test scripts/screenplay-intelligence/*.test.mjs
+          if [[ "$GITHUB_REF_TYPE" != "tag" ]] && [[ -f skills/plotpickle-creative/data/educational-screenplay-inventory.v1.json ]]; then
+            index=skills/plotpickle-creative/data/educational-screenplay-inventory.v1.json
+            pin=$(node -p "require('./$index').revision")
+            node scripts/screenplay-intelligence/build-pdf-inventory.mjs "$pin" "$index" --check-current
+          fi
       - name: Verify the connection and build the ZIP
         run: |
           if [[ "$GITHUB_REF_TYPE" == "tag" ]]; then

@@ -1,0 +1,1010 @@
+{
+  "schemaVersion": 1,
+  "repository": "BryanHarrisScripts/PlotPickle-Studio",
+  "directory": "education/screenplays/",
+  "revision": "4635c65cfa1066466f111df56d7c29b3848bb2d2",
+  "count": 200,
+  "semantics": "GitHub tree presence only; filename titles are not verified credits or draft identifiers.",
+  "files": [
+    {
+      "path": "education/screenplays/A Complete Unknown [01d86b70].pdf",
+      "blob": "782ae0759123962ca79b1f5cb0b51f2481c9ec38",
+      "titleFromFilename": "A Complete Unknown"
+    },
+    {
+      "path": "education/screenplays/A Different Man [cc4d8351].pdf",
+      "blob": "541a495d48d6cff91e50da9b7f2f7c34a86ff853",
+      "titleFromFilename": "A Different Man"
+    },
+    {
+      "path": "education/screenplays/A Haunting in Venice [3622f558].pdf",
+      "blob": "861111713cb0ca2541e3330f5c2e9cc292d58fe8",
+      "titleFromFilename": "A Haunting in Venice"
+    },
+    {
+      "path": "education/screenplays/A Man Called Otto [64be1155].pdf",
+      "blob": "858715ea82e164d0fc3e44d4eff6b0c0742ce728",
+      "titleFromFilename": "A Man Called Otto"
+    },
+    {
+      "path": "education/screenplays/A Million Miles Away [d992c4e5].pdf",
+      "blob": "60d3861a7acadd80c5f9a2a9c6d83fc40a0e69d8",
+      "titleFromFilename": "A Million Miles Away"
+    },
+    {
+      "path": "education/screenplays/A Real Pain [b1ae9ce8].pdf",
+      "blob": "370c1e848ce2879c224469704f139c638a53d34e",
+      "titleFromFilename": "A Real Pain"
+    },
+    {
+      "path": "education/screenplays/After The Wedding [4bd9a040].pdf",
+      "blob": "3f30cc49214f0de228ae0e4d19d95052d1316dfe",
+      "titleFromFilename": "After The Wedding"
+    },
+    {
+      "path": "education/screenplays/After the Hunt [4ad05090].pdf",
+      "blob": "3eed49da6bc0af32b72e8c4ce3d35daabf783564",
+      "titleFromFilename": "After the Hunt"
+    },
+    {
+      "path": "education/screenplays/Aftersun [cca5d51c].pdf",
+      "blob": "161e09c4a2449d3567ece4bf1e875696ee99d4d1",
+      "titleFromFilename": "Aftersun"
+    },
+    {
+      "path": "education/screenplays/All Quiet on the Western Front [174d6b89].pdf",
+      "blob": "137dc08435c596c208e584fe3f4c4aa5f6c8342c",
+      "titleFromFilename": "All Quiet on the Western Front"
+    },
+    {
+      "path": "education/screenplays/All We Imagine as Light [a45d3fc2].pdf",
+      "blob": "118dfb86c295fa752fae137d859ddf340c2cedf9",
+      "titleFromFilename": "All We Imagine as Light"
+    },
+    {
+      "path": "education/screenplays/All of Us Strangers [82f4b157].pdf",
+      "blob": "e066125eff9995652060e6aa7e198b0e9721d46e",
+      "titleFromFilename": "All of Us Strangers"
+    },
+    {
+      "path": "education/screenplays/American Fiction [59d0e054].pdf",
+      "blob": "c36921db3ac3931c49ab056d79ac72cbbc5318a8",
+      "titleFromFilename": "American Fiction"
+    },
+    {
+      "path": "education/screenplays/Amsterdam [b1ece1cd].pdf",
+      "blob": "eb7bda2ec89c1f9408e7401f8fd5dc525e7470db",
+      "titleFromFilename": "Amsterdam"
+    },
+    {
+      "path": "education/screenplays/Annette [7997bc47].pdf",
+      "blob": "a8c5e9e81bc1a56da20a5773e6563623ac7e18f0",
+      "titleFromFilename": "Annette"
+    },
+    {
+      "path": "education/screenplays/Anora [4d1fccf7].pdf",
+      "blob": "a2b903e104c5994bbc2390ac047b13030c70bd7a",
+      "titleFromFilename": "Anora"
+    },
+    {
+      "path": "education/screenplays/Antelbellum [af3b6610].pdf",
+      "blob": "74d4637a02cece1a1f834106ea6d579c007dfd7e",
+      "titleFromFilename": "Antelbellum"
+    },
+    {
+      "path": "education/screenplays/Are You There, God. It’s Me, Margaret [2139371e].pdf",
+      "blob": "f7339cd7e4309c070b1ee0061a0e21019aa0f93c",
+      "titleFromFilename": "Are You There, God. It’s Me, Margaret"
+    },
+    {
+      "path": "education/screenplays/Asteroid City [96b9d8eb].pdf",
+      "blob": "6a4ba22f8b58d2615145366aa518dc0f8fbd39f7",
+      "titleFromFilename": "Asteroid City"
+    },
+    {
+      "path": "education/screenplays/Babygirl [934f8545].pdf",
+      "blob": "3ce96a2f27829c9485e9f0fb0fdef3c893a35147",
+      "titleFromFilename": "Babygirl"
+    },
+    {
+      "path": "education/screenplays/Babylon [19967075].pdf",
+      "blob": "cee841f14cffb163d8de2f1933d9007095a4ba59",
+      "titleFromFilename": "Babylon"
+    },
+    {
+      "path": "education/screenplays/Barb and Star Go to Vista Del Mar [a9b77d3a].pdf",
+      "blob": "280f7c9a6930044cceb0376b40bf4d329097c7b2",
+      "titleFromFilename": "Barb and Star Go to Vista Del Mar"
+    },
+    {
+      "path": "education/screenplays/Belén [1efb5fca].pdf",
+      "blob": "67e86ab62a8afb79b306e2e44f756830e05122b6",
+      "titleFromFilename": "Belén"
+    },
+    {
+      "path": "education/screenplays/Better Man [c901e05a].pdf",
+      "blob": "e0e01122fb305a089f82faa3db7d3b96aaa781df",
+      "titleFromFilename": "Better Man"
+    },
+    {
+      "path": "education/screenplays/Black Panther_ Wakanda Forever [ecfa32d2].pdf",
+      "blob": "889a8653b5a968f9454f583afeefc715c648fb1e",
+      "titleFromFilename": "Black Panther  Wakanda Forever"
+    },
+    {
+      "path": "education/screenplays/BlackBerry [f6773196].pdf",
+      "blob": "7d1c1dae2379e2dce0ddfc13a7fc033a5ecea4f5",
+      "titleFromFilename": "BlackBerry"
+    },
+    {
+      "path": "education/screenplays/Blitz [f3fbf168].pdf",
+      "blob": "320dae4037e6c0f1685a3bba139f7b2062edb2e1",
+      "titleFromFilename": "Blitz"
+    },
+    {
+      "path": "education/screenplays/Bones and All [d35e72aa].pdf",
+      "blob": "6d93187553deccaba11836999f7208c14ab42cb0",
+      "titleFromFilename": "Bones and All"
+    },
+    {
+      "path": "education/screenplays/Booksmart [e2d62f8d].pdf",
+      "blob": "1d0d90374721cd9754071eecf397794ef52beda4",
+      "titleFromFilename": "Booksmart"
+    },
+    {
+      "path": "education/screenplays/Borat_ Subsequent Movie Film [16349d40].pdf",
+      "blob": "9ca96aeedfc40cd913d675f82683f6be1efc747c",
+      "titleFromFilename": "Borat  Subsequent Movie Film"
+    },
+    {
+      "path": "education/screenplays/Bottoms [88162f21].pdf",
+      "blob": "11271ef29154302b9c8d258b87784ff2297069b2",
+      "titleFromFilename": "Bottoms"
+    },
+    {
+      "path": "education/screenplays/Bros [92413533].pdf",
+      "blob": "22d8f0658b544b07dba914b4d4aaa3a3e853d742",
+      "titleFromFilename": "Bros"
+    },
+    {
+      "path": "education/screenplays/Cassandro [3f4526c9].pdf",
+      "blob": "d1b9959d4f4d1cb6b5f75f3e7b4545b89b3f49f8",
+      "titleFromFilename": "Cassandro"
+    },
+    {
+      "path": "education/screenplays/Cha Cha Real Smooth [e9a6bec9].pdf",
+      "blob": "d7b9838332f608fedfa0b686784762655f05c0f7",
+      "titleFromFilename": "Cha Cha Real Smooth"
+    },
+    {
+      "path": "education/screenplays/Cherry [08288267].pdf",
+      "blob": "505b6d1dc01db5b01404ea29c7da68cc7ad54b0b",
+      "titleFromFilename": "Cherry"
+    },
+    {
+      "path": "education/screenplays/Civil War [8d247ec3].pdf",
+      "blob": "c0802b33e60ff6186699b7101362a8da2075b4ad",
+      "titleFromFilename": "Civil War"
+    },
+    {
+      "path": "education/screenplays/Conclave [a14428fe].pdf",
+      "blob": "51b022d11a61fe9220c53894a8489c106ea213b4",
+      "titleFromFilename": "Conclave"
+    },
+    {
+      "path": "education/screenplays/Crazy Rich Asians [66640a5d].pdf",
+      "blob": "c67df55af24abcccf9d42b8f3c1e3b71447c010f",
+      "titleFromFilename": "Crazy Rich Asians"
+    },
+    {
+      "path": "education/screenplays/Creed III [9673f04c].pdf",
+      "blob": "0d81a7fb0aa47e00c673efc5e910074f305045b9",
+      "titleFromFilename": "Creed III"
+    },
+    {
+      "path": "education/screenplays/Cyrano [80eab174].pdf",
+      "blob": "d8dafb83341c053bfea610e8bd7ab0b634567491",
+      "titleFromFilename": "Cyrano"
+    },
+    {
+      "path": "education/screenplays/C’mon C’mon [7cb204fa].pdf",
+      "blob": "050abc4616961a5291256e0b3a33d223f54e5f78",
+      "titleFromFilename": "C’mon C’mon"
+    },
+    {
+      "path": "education/screenplays/Da 5 Bloods [0eb7433c].pdf",
+      "blob": "ee7f695436628222c8f0bcba26494588cadb21bd",
+      "titleFromFilename": "Da 5 Bloods"
+    },
+    {
+      "path": "education/screenplays/Daddio [6d880fd4].pdf",
+      "blob": "1bf78655d73b7eb9ce7fb494828d89acbe103679",
+      "titleFromFilename": "Daddio"
+    },
+    {
+      "path": "education/screenplays/Day of the Fight [a576f201].pdf",
+      "blob": "14e2b1745f80a2dda6e02375d866214f1c27c8d5",
+      "titleFromFilename": "Day of the Fight"
+    },
+    {
+      "path": "education/screenplays/Deadpool & Wolverine [d7124383].pdf",
+      "blob": "7d68eb5b6cb53632aed4a73fb2b5dd9ada9b4288",
+      "titleFromFilename": "Deadpool & Wolverine"
+    },
+    {
+      "path": "education/screenplays/Didi [05a3f9cb].pdf",
+      "blob": "24608e9187032fc1f4dbc7b2917ba7280f0bc950",
+      "titleFromFilename": "Didi"
+    },
+    {
+      "path": "education/screenplays/Don’t Look Up [88f38586].pdf",
+      "blob": "d00a481175f835f55c3c414a99f83ff9068484cb",
+      "titleFromFilename": "Don’t Look Up"
+    },
+    {
+      "path": "education/screenplays/Dream Scenario [b2cfb0b8].pdf",
+      "blob": "8757f73777f9b97f79e0ae0509a04da959e33b53",
+      "titleFromFilename": "Dream Scenario"
+    },
+    {
+      "path": "education/screenplays/Dumb Money [9fca9f92].pdf",
+      "blob": "45fb6d4e1b787ea21c745dccc76a9eff7d54a344",
+      "titleFromFilename": "Dumb Money"
+    },
+    {
+      "path": "education/screenplays/Dune [b7779948].pdf",
+      "blob": "7107c8963a972c43c3415ddda6da0de5f796ee74",
+      "titleFromFilename": "Dune"
+    },
+    {
+      "path": "education/screenplays/Dune_ Part Two [1516e290].pdf",
+      "blob": "b4bfff221c2d15f43bf048d47e75ff67ef5e4bb5",
+      "titleFromFilename": "Dune  Part Two"
+    },
+    {
+      "path": "education/screenplays/Eileen [77a75cae].pdf",
+      "blob": "c1ee21d5a8982374fccbf04b58305cb4c8783b0b",
+      "titleFromFilename": "Eileen"
+    },
+    {
+      "path": "education/screenplays/Elizabeth Blue [dae9933e].pdf",
+      "blob": "c57fe08350cdea2c981ac2b4a1240feec3e5c1b7",
+      "titleFromFilename": "Elizabeth Blue"
+    },
+    {
+      "path": "education/screenplays/Elsinore [f097c0de].pdf",
+      "blob": "65ab4cdc8c22b1675bc127ec9c03b728fdb8594e",
+      "titleFromFilename": "Elsinore"
+    },
+    {
+      "path": "education/screenplays/Elvis [73ee9c85].pdf",
+      "blob": "7cdafc2fd18cc6591d4a0a0c587860931d550df3",
+      "titleFromFilename": "Elvis"
+    },
+    {
+      "path": "education/screenplays/Emilia Pérez [aedf8f37].pdf",
+      "blob": "934ab4ceee2a6581ee7a2a5dc08cbde9945df584",
+      "titleFromFilename": "Emilia Pérez"
+    },
+    {
+      "path": "education/screenplays/Encanto [8355ab77].pdf",
+      "blob": "c740c296a5a72401442090f4e6b62f919b956c0e",
+      "titleFromFilename": "Encanto"
+    },
+    {
+      "path": "education/screenplays/Fair Play [d22f9d6c].pdf",
+      "blob": "2ff7d99b9785987a3275c11013e3f4a49930dd49",
+      "titleFromFilename": "Fair Play"
+    },
+    {
+      "path": "education/screenplays/Ferrari [cbe8af0b].pdf",
+      "blob": "ef4334cb921b280baa622509ef0e0b1893590622",
+      "titleFromFilename": "Ferrari"
+    },
+    {
+      "path": "education/screenplays/Fingernails [52281133].pdf",
+      "blob": "b79c5fbc780d9486c4428cb82d1ca89aa1acd602",
+      "titleFromFilename": "Fingernails"
+    },
+    {
+      "path": "education/screenplays/First Cow [ad8f65f6].pdf",
+      "blob": "6abc4fddd0b981c49815dff9d8b39ad7ecf889eb",
+      "titleFromFilename": "First Cow"
+    },
+    {
+      "path": "education/screenplays/Flamin’ Hot [85a1106a].pdf",
+      "blob": "776ecdb2a08d42a05ed2514b4bfd5291653adc6c",
+      "titleFromFilename": "Flamin’ Hot"
+    },
+    {
+      "path": "education/screenplays/Flora and Son [e037462c].pdf",
+      "blob": "95d911d8d359119ccf6aa2bf0e78990c5de069f7",
+      "titleFromFilename": "Flora and Son"
+    },
+    {
+      "path": "education/screenplays/Foe [68c2b61c].pdf",
+      "blob": "3e20c54f41079ae4053f9448e4cbb698ba2e2433",
+      "titleFromFilename": "Foe"
+    },
+    {
+      "path": "education/screenplays/Frankie [6d919cdd].pdf",
+      "blob": "6012db9a22a8e70ba0809a3de9575a85b459f86a",
+      "titleFromFilename": "Frankie"
+    },
+    {
+      "path": "education/screenplays/French Exit [f9d89ffa].pdf",
+      "blob": "8ed1baa9809000feb4741ab15de9fa42fc4f12da",
+      "titleFromFilename": "French Exit"
+    },
+    {
+      "path": "education/screenplays/Freud’s Last Session [58775c20].pdf",
+      "blob": "9fc830c4652cff58df423a2c34e7364df7f90ff1",
+      "titleFromFilename": "Freud’s Last Session"
+    },
+    {
+      "path": "education/screenplays/Gladiator II [2d400507].pdf",
+      "blob": "397ada182da5322b07b9d9176fbce215607faadb",
+      "titleFromFilename": "Gladiator II"
+    },
+    {
+      "path": "education/screenplays/Glass Onion_ A Knives Out Mystery [2d4f1bdf].pdf",
+      "blob": "1dd0ce317410f344f5bd38ccd1cf95392b2bb687",
+      "titleFromFilename": "Glass Onion  A Knives Out Mystery"
+    },
+    {
+      "path": "education/screenplays/Hedda [fabf0d98].pdf",
+      "blob": "e6bc0410bcaf8c096540af6fde9501b799847167",
+      "titleFromFilename": "Hedda"
+    },
+    {
+      "path": "education/screenplays/Heretic [b4968de7].pdf",
+      "blob": "72b8dac1ae4e86f521fe679a5ff7f4b16e3ebd26",
+      "titleFromFilename": "Heretic"
+    },
+    {
+      "path": "education/screenplays/Herself [884df3b9].pdf",
+      "blob": "8001b72c898aabee32c266877b3070cb058f00f9",
+      "titleFromFilename": "Herself"
+    },
+    {
+      "path": "education/screenplays/Hustlers [892c25cf].pdf",
+      "blob": "82b24626a14e29deab249caeac019cae98ffaa9b",
+      "titleFromFilename": "Hustlers"
+    },
+    {
+      "path": "education/screenplays/I Carry You With Me [1ae0c9ec].pdf",
+      "blob": "2733b575deeb74982d45368e45f173e9787fdb2b",
+      "titleFromFilename": "I Carry You With Me"
+    },
+    {
+      "path": "education/screenplays/I Saw The TV Glow [92843e7b].pdf",
+      "blob": "b44fd8c5a5602021c88bfbf0010600f99748c68d",
+      "titleFromFilename": "I Saw The TV Glow"
+    },
+    {
+      "path": "education/screenplays/Inside Out 2 [48d1a445].pdf",
+      "blob": "e4f13e09adf17cb4e8b08f923bf0fd35485fcac8",
+      "titleFromFilename": "Inside Out 2"
+    },
+    {
+      "path": "education/screenplays/I’m Still Here [dd45716c].pdf",
+      "blob": "d02e92eae4a3cb381c2e3e19098f21a77462ec9c",
+      "titleFromFilename": "I’m Still Here"
+    },
+    {
+      "path": "education/screenplays/I’m Thinking of Ending Things [3585477f].pdf",
+      "blob": "19f5022533e18c748c05e445390de610b649e693",
+      "titleFromFilename": "I’m Thinking of Ending Things"
+    },
+    {
+      "path": "education/screenplays/I’m Your Woman [bb5b35be].pdf",
+      "blob": "5cc8bc13dd1ed8462ccf7ae333d4cf311c7ae42e",
+      "titleFromFilename": "I’m Your Woman"
+    },
+    {
+      "path": "education/screenplays/Jockey [b850a270].pdf",
+      "blob": "08c295fd01301f5af9bf207b7d9098fd940aaa00",
+      "titleFromFilename": "Jockey"
+    },
+    {
+      "path": "education/screenplays/John Wick_ Chapter 4 [72894407].pdf",
+      "blob": "b509882db2cef17b0ddbbf3acc39d3dd8af61be9",
+      "titleFromFilename": "John Wick  Chapter 4"
+    },
+    {
+      "path": "education/screenplays/Joker [b735bdcb].pdf",
+      "blob": "174218aac24042ebc54b5eae19e7a79514c2071f",
+      "titleFromFilename": "Joker"
+    },
+    {
+      "path": "education/screenplays/Juror #2 [19135086].pdf",
+      "blob": "2b7082209ec9d3b9105be339a7ae33c99f477782",
+      "titleFromFilename": "Juror #2"
+    },
+    {
+      "path": "education/screenplays/Just Mercy [ea54568a].pdf",
+      "blob": "696016c46e19a56c531192ae08246bba96788ff0",
+      "titleFromFilename": "Just Mercy"
+    },
+    {
+      "path": "education/screenplays/Killers of the Flower Moon [9a034a73].pdf",
+      "blob": "d2f286adb6aa134170f604d18c971fef69aab2bc",
+      "titleFromFilename": "Killers of the Flower Moon"
+    },
+    {
+      "path": "education/screenplays/Knives Out [1d77d786].pdf",
+      "blob": "868d509217ae4866c80be40ca9e0add3d27b3264",
+      "titleFromFilename": "Knives Out"
+    },
+    {
+      "path": "education/screenplays/La Bola Negra [8e68f1c6].pdf",
+      "blob": "88eeec019371f7e4f92e48e41ccf9e63bc8513f4",
+      "titleFromFilename": "La Bola Negra"
+    },
+    {
+      "path": "education/screenplays/Lady Chatterly’s Lover [b16c4601].pdf",
+      "blob": "e9d70f49f23220d670a13e5b1bc929e0969eda4c",
+      "titleFromFilename": "Lady Chatterly’s Lover"
+    },
+    {
+      "path": "education/screenplays/Landscape with Invisible Hand [a0742022].pdf",
+      "blob": "82e243218a770480c8ab7b76212ac16be5ef58ac",
+      "titleFromFilename": "Landscape with Invisible Hand"
+    },
+    {
+      "path": "education/screenplays/Living [51cadccc].pdf",
+      "blob": "52a58b75937e3efd36c9091e960718ee3621e203",
+      "titleFromFilename": "Living"
+    },
+    {
+      "path": "education/screenplays/Logan [633cb763].pdf",
+      "blob": "5e60990bd10157466bcc69102b18da54e88e54c1",
+      "titleFromFilename": "Logan"
+    },
+    {
+      "path": "education/screenplays/Luca [532d1a08].pdf",
+      "blob": "7a2c167e4e82d84b66f657daed70604b572c89a8",
+      "titleFromFilename": "Luca"
+    },
+    {
+      "path": "education/screenplays/Ma Rainey’s Black Bottom [86ed9fd0].pdf",
+      "blob": "4924e58a516b2ce53d25fa2c2389c8a205e9817f",
+      "titleFromFilename": "Ma Rainey’s Black Bottom"
+    },
+    {
+      "path": "education/screenplays/Maestro [91cf305d].pdf",
+      "blob": "c8d5d2e57652000d75eb571ee0c09bf613dedcab",
+      "titleFromFilename": "Maestro"
+    },
+    {
+      "path": "education/screenplays/Maria [a33a5723].pdf",
+      "blob": "161b8182319d0fb646ccfcb6cbe0a0d1e4c27905",
+      "titleFromFilename": "Maria"
+    },
+    {
+      "path": "education/screenplays/May December [e30d058d].pdf",
+      "blob": "2cccfb7caf487963dc3dece3e9382f8e79bc8257",
+      "titleFromFilename": "May December"
+    },
+    {
+      "path": "education/screenplays/Memoir of a Snail [f8b37469].pdf",
+      "blob": "2b9ca883e2256bf3c935ede7e57999b0fd945903",
+      "titleFromFilename": "Memoir of a Snail"
+    },
+    {
+      "path": "education/screenplays/Memory [df0a60e5].pdf",
+      "blob": "f929f1b6b7d7d9abba57a6052f610c28d2505a2f",
+      "titleFromFilename": "Memory"
+    },
+    {
+      "path": "education/screenplays/Minari [0ffe08a5].pdf",
+      "blob": "b598380472cfb265ba8b4a6662b7c1d810697805",
+      "titleFromFilename": "Minari"
+    },
+    {
+      "path": "education/screenplays/Moana 2 [fc9645ee].pdf",
+      "blob": "6745d07db766f6a31a11196649b19c9ce7d3fb9d",
+      "titleFromFilename": "Moana 2"
+    },
+    {
+      "path": "education/screenplays/Motherless Brooklyn [0659e035].pdf",
+      "blob": "16419796e6ec2af21c2b5987cc8d182fdb60257e",
+      "titleFromFilename": "Motherless Brooklyn"
+    },
+    {
+      "path": "education/screenplays/Napoleon [464f251c].pdf",
+      "blob": "d846e53d0af63ca55c0597f22723467c2ab8f86b",
+      "titleFromFilename": "Napoleon"
+    },
+    {
+      "path": "education/screenplays/Nightbitch [82b1c9bc].pdf",
+      "blob": "5497f50315186d261ece967559d6a1386cfe6b0c",
+      "titleFromFilename": "Nightbitch"
+    },
+    {
+      "path": "education/screenplays/Nightmare Alley [ac638dac].pdf",
+      "blob": "6258fc4ddbe716097de92919a09d9aea9697b2de",
+      "titleFromFilename": "Nightmare Alley"
+    },
+    {
+      "path": "education/screenplays/Nimona [70b7ee6c].pdf",
+      "blob": "eb2834f3c5cf61e7b525d3b9f964028be173b7e5",
+      "titleFromFilename": "Nimona"
+    },
+    {
+      "path": "education/screenplays/Nine Days [92bae03c].pdf",
+      "blob": "d95c0f35fd97731fcdceaac4e3afe4ed91da9616",
+      "titleFromFilename": "Nine Days"
+    },
+    {
+      "path": "education/screenplays/No Time to Die [c7e280e0].pdf",
+      "blob": "c99fe3dd50ec71db8eed67761a5a1ae2b38f9896",
+      "titleFromFilename": "No Time to Die"
+    },
+    {
+      "path": "education/screenplays/Nomadland [8b16513c].pdf",
+      "blob": "936e8faeaa4bfa368d167e8d69d5a15605961b0d",
+      "titleFromFilename": "Nomadland"
+    },
+    {
+      "path": "education/screenplays/Nope [4f75c4df].pdf",
+      "blob": "c1b3ce2d0a299d868e81217a1b7e512ec2a988a6",
+      "titleFromFilename": "Nope"
+    },
+    {
+      "path": "education/screenplays/Obsession [4ffbff28].pdf",
+      "blob": "7164cdb20ee9f2f0bfefe6b1f6287296adb07555",
+      "titleFromFilename": "Obsession"
+    },
+    {
+      "path": "education/screenplays/On the Rocks [c6b11c95].pdf",
+      "blob": "af0ebf69778919b0b7c3bbf8fbc99b581aa26c9c",
+      "titleFromFilename": "On the Rocks"
+    },
+    {
+      "path": "education/screenplays/One Night In Miami [c3ce750d].pdf",
+      "blob": "abbaba3d5ef8a32315c7946ccbe665ce4e372426",
+      "titleFromFilename": "One Night In Miami"
+    },
+    {
+      "path": "education/screenplays/Onward [6c635552].pdf",
+      "blob": "d19ce9a864bfda5d521f0dc0525727cf288d6c54",
+      "titleFromFilename": "Onward"
+    },
+    {
+      "path": "education/screenplays/Oppenheimer [51405e87].pdf",
+      "blob": "b23ea720e8050b1a80a02a59aa2a25de01fa1ac9",
+      "titleFromFilename": "Oppenheimer"
+    },
+    {
+      "path": "education/screenplays/Origin [ef8b92f6].pdf",
+      "blob": "9d69962fa143a5603e439631bfcf65261c8a7af4",
+      "titleFromFilename": "Origin"
+    },
+    {
+      "path": "education/screenplays/Over the Moon [ca7ef247].pdf",
+      "blob": "f302d2672a759f084a73914ad73a86cfb3bd7c84",
+      "titleFromFilename": "Over the Moon"
+    },
+    {
+      "path": "education/screenplays/Pain and Glory [0cf7e80f].pdf",
+      "blob": "8be4f87d47cbf8f3ccdbfc1a696294675f38960d",
+      "titleFromFilename": "Pain and Glory"
+    },
+    {
+      "path": "education/screenplays/Palm Springs [67746af6].pdf",
+      "blob": "114b2963ea1b39511b0d1447838f89d67e64890b",
+      "titleFromFilename": "Palm Springs"
+    },
+    {
+      "path": "education/screenplays/Parallel Mothers [0a2a9e7c].pdf",
+      "blob": "75633713555e6d466b46000e19c519fcf7e54e06",
+      "titleFromFilename": "Parallel Mothers"
+    },
+    {
+      "path": "education/screenplays/Past Lives [62be1979].pdf",
+      "blob": "56abde0ace578aff039332267052db13b54b4cfd",
+      "titleFromFilename": "Past Lives"
+    },
+    {
+      "path": "education/screenplays/Pinocchio [f78dd50e].pdf",
+      "blob": "ba2fe4b8a590bd76a1e14f51e804f1ad63dd3445",
+      "titleFromFilename": "Pinocchio"
+    },
+    {
+      "path": "education/screenplays/Poor Things [1ac138b9].pdf",
+      "blob": "687d9ce1ac49992bb556195565bc3bbcdc68dc31",
+      "titleFromFilename": "Poor Things"
+    },
+    {
+      "path": "education/screenplays/Priscilla [074cbcd5].pdf",
+      "blob": "6efb9cdca93b55716b5492776989db3bb5ce8438",
+      "titleFromFilename": "Priscilla"
+    },
+    {
+      "path": "education/screenplays/Promising Young Woman [3f1704d1].pdf",
+      "blob": "0b13b57b2b352bea9784adace98aa0385e87f3b0",
+      "titleFromFilename": "Promising Young Woman"
+    },
+    {
+      "path": "education/screenplays/Queer [1de3e21b].pdf",
+      "blob": "4c353a9843264db05354edb9a57443bac38bc889",
+      "titleFromFilename": "Queer"
+    },
+    {
+      "path": "education/screenplays/Raya and the Last Dragon [113a2dad].pdf",
+      "blob": "0286ceb59df6bec503da27a00ec60bbdac0be2a8",
+      "titleFromFilename": "Raya and the Last Dragon"
+    },
+    {
+      "path": "education/screenplays/Red Rocket [35413e2c].pdf",
+      "blob": "8f1c70a0fe508ae7673c8245b89c0d2ebc855b12",
+      "titleFromFilename": "Red Rocket"
+    },
+    {
+      "path": "education/screenplays/Respect [1e3333e6].pdf",
+      "blob": "13f068d1e2380afb4423e54576e3fbd75648bbeb",
+      "titleFromFilename": "Respect"
+    },
+    {
+      "path": "education/screenplays/Richard Jewel [42c88b99].pdf",
+      "blob": "5868be243cf883e844163ceee3b537c4c0cdc879",
+      "titleFromFilename": "Richard Jewel"
+    },
+    {
+      "path": "education/screenplays/Rustin [39a62027].pdf",
+      "blob": "c181b1050a20787f98d739fb4594fb4af15aeadc",
+      "titleFromFilename": "Rustin"
+    },
+    {
+      "path": "education/screenplays/Saltburn [036f60af].pdf",
+      "blob": "d4280244761ff6349f59f30bff1c2e97c383ef9e",
+      "titleFromFilename": "Saltburn"
+    },
+    {
+      "path": "education/screenplays/Saturday Night [c513adac].pdf",
+      "blob": "dec36b5004d9e3f9a9e5b5d04cd9359d3df703f9",
+      "titleFromFilename": "Saturday Night"
+    },
+    {
+      "path": "education/screenplays/September 5 [0202ac23].pdf",
+      "blob": "032ca1f1ee4299df46f599f275f74b3423590580",
+      "titleFromFilename": "September 5"
+    },
+    {
+      "path": "education/screenplays/Shayda [77d4c2ce].pdf",
+      "blob": "1ad3397dd78ebf846036bd841dc26c1f423146a9",
+      "titleFromFilename": "Shayda"
+    },
+    {
+      "path": "education/screenplays/She Said [6f1576d9].pdf",
+      "blob": "e17c4a9427ddbec94d76a2234ed36a29ff310561",
+      "titleFromFilename": "She Said"
+    },
+    {
+      "path": "education/screenplays/Shortcomings [a2b1777a].pdf",
+      "blob": "0484f76f231673cf4c2a2086da147df99eee22aa",
+      "titleFromFilename": "Shortcomings"
+    },
+    {
+      "path": "education/screenplays/Sing, Sing [600eeb74].pdf",
+      "blob": "d1489c8a96f2b33fd113bec140e408353c968b40",
+      "titleFromFilename": "Sing, Sing"
+    },
+    {
+      "path": "education/screenplays/Small Things Like These [f5840180].pdf",
+      "blob": "2c080683fb362cfadb16ee1e08ebb482ca86f9eb",
+      "titleFromFilename": "Small Things Like These"
+    },
+    {
+      "path": "education/screenplays/Soul [315c128e].pdf",
+      "blob": "2ac7ddb596492fc595583c17be38620c29b32801",
+      "titleFromFilename": "Soul"
+    },
+    {
+      "path": "education/screenplays/Sound of Metal [f7521605].pdf",
+      "blob": "11b1b01cac7e2b81b142e50ec8d4f800879a539e",
+      "titleFromFilename": "Sound of Metal"
+    },
+    {
+      "path": "education/screenplays/Spencer [9fa8956e].pdf",
+      "blob": "6a835efb60f886859a0c6b8e01226634e1f641d8",
+      "titleFromFilename": "Spencer"
+    },
+    {
+      "path": "education/screenplays/Spider-Man_ Across the Spider-Verse [d4b079a3].pdf",
+      "blob": "94df67985cddc4216aed40fa8dccb71e3658ed84",
+      "titleFromFilename": "Spider-Man  Across the Spider-Verse"
+    },
+    {
+      "path": "education/screenplays/Spider-Man_ No Way Home aka Serenity Now [f56625bb].pdf",
+      "blob": "1eab7f23354b32dbfeadf462af5dbfa4b4fe7a07",
+      "titleFromFilename": "Spider-Man  No Way Home aka Serenity Now"
+    },
+    {
+      "path": "education/screenplays/Spirit Untamed [6e4924dd].pdf",
+      "blob": "11d7972b17ce60b06d436079e39e94efcfbf3061",
+      "titleFromFilename": "Spirit Untamed"
+    },
+    {
+      "path": "education/screenplays/Stillwater [f47c7f1d].pdf",
+      "blob": "5758383000c48b886a3c88375d1711818a0fe73c",
+      "titleFromFilename": "Stillwater"
+    },
+    {
+      "path": "education/screenplays/Swan Song [e7a6f273].pdf",
+      "blob": "5c7abc8b3e3a0536bb1c65d9fd3243122e63b6ef",
+      "titleFromFilename": "Swan Song"
+    },
+    {
+      "path": "education/screenplays/Teenage Mutant Ninja Turtles_ Mutant Mayhem [3b598ca8].pdf",
+      "blob": "6a981f9b1b2194215e7d01413bc17eba282b28d4",
+      "titleFromFilename": "Teenage Mutant Ninja Turtles  Mutant Mayhem"
+    },
+    {
+      "path": "education/screenplays/The Apprentice [6487a0b7].pdf",
+      "blob": "4a2fff9c5f25c86675720cc76d3a3b5e5ac6459d",
+      "titleFromFilename": "The Apprentice"
+    },
+    {
+      "path": "education/screenplays/The Batman [4008136c].pdf",
+      "blob": "cc64585d4f81de87852c5616bd25d62288d3bee0",
+      "titleFromFilename": "The Batman"
+    },
+    {
+      "path": "education/screenplays/The Boss Baby_ Family Business [388480df].pdf",
+      "blob": "6e2a0ec0bae4bd710a41270954f4b7b54b7d5a52",
+      "titleFromFilename": "The Boss Baby  Family Business"
+    },
+    {
+      "path": "education/screenplays/The Brutalist [27630deb].pdf",
+      "blob": "e2ffcc1579fd93ee00ab10b3cf829a9808aa7e28",
+      "titleFromFilename": "The Brutalist"
+    },
+    {
+      "path": "education/screenplays/The Burial [dc202843].pdf",
+      "blob": "77b66aa7c51fb278e86c5c1b3a545ea5e455e0f6",
+      "titleFromFilename": "The Burial"
+    },
+    {
+      "path": "education/screenplays/The Card Counter [676894cd].pdf",
+      "blob": "344eb890f823b5a491e9a095b4069f7aae05f12c",
+      "titleFromFilename": "The Card Counter"
+    },
+    {
+      "path": "education/screenplays/The Climb [fa645502].pdf",
+      "blob": "9f5a19119de417e37ce667cabfbf97a2403178a7",
+      "titleFromFilename": "The Climb"
+    },
+    {
+      "path": "education/screenplays/The Color Purple [86e129b5].pdf",
+      "blob": "e5cd61ba74e3bb335ad06d4b0f4c5faf1001d574",
+      "titleFromFilename": "The Color Purple"
+    },
+    {
+      "path": "education/screenplays/The Fabelmans [583d81fb].pdf",
+      "blob": "336e183460bf76b74a4cdeda67bc048ba184c340",
+      "titleFromFilename": "The Fabelmans"
+    },
+    {
+      "path": "education/screenplays/The Father [3e8512d4].pdf",
+      "blob": "ee0a1912a0528e2eb7938aefcbe2e4779fedd189",
+      "titleFromFilename": "The Father"
+    },
+    {
+      "path": "education/screenplays/The Fire Inside [15265934].pdf",
+      "blob": "e758b7e881e1a604dc46b8756c449052acf7eaff",
+      "titleFromFilename": "The Fire Inside"
+    },
+    {
+      "path": "education/screenplays/The Good Nurse [d2b3fc98].pdf",
+      "blob": "75471be4b5416198a62ef6a6d88f9fd88c125893",
+      "titleFromFilename": "The Good Nurse"
+    },
+    {
+      "path": "education/screenplays/The Harder They Fall [fad3de39].pdf",
+      "blob": "6783b194dec36a1ba32628ee051dd8a0e4d39713",
+      "titleFromFilename": "The Harder They Fall"
+    },
+    {
+      "path": "education/screenplays/The Holdovers [e7e5c298].pdf",
+      "blob": "7c9c1d3d70b9fcbbeba5275bbf841eeac5b5d729",
+      "titleFromFilename": "The Holdovers"
+    },
+    {
+      "path": "education/screenplays/The Humans [579dabdd].pdf",
+      "blob": "bc11a5532926b2f789cde8f607f1c4fc04213245",
+      "titleFromFilename": "The Humans"
+    },
+    {
+      "path": "education/screenplays/The Iron Claw [cb92b387].pdf",
+      "blob": "b4f513ac7bb43c0b6244d7742c6788a3e7fcac69",
+      "titleFromFilename": "The Iron Claw"
+    },
+    {
+      "path": "education/screenplays/The King Of Staten Island [50bb34b3].pdf",
+      "blob": "d42da2448d70d6d20260e726748bf8c35b5babd7",
+      "titleFromFilename": "The King Of Staten Island"
+    },
+    {
+      "path": "education/screenplays/The Last Showgirl [5cdb20d4].pdf",
+      "blob": "d695b61f8bdec0d45d3fbd594e1111c076a1ef3c",
+      "titleFromFilename": "The Last Showgirl"
+    },
+    {
+      "path": "education/screenplays/The Lost Daughter [b5280911].pdf",
+      "blob": "a6e1f5fd7831c8be4923b77f5ac2b31ad25829bc",
+      "titleFromFilename": "The Lost Daughter"
+    },
+    {
+      "path": "education/screenplays/The Mauritanian [177aa453].pdf",
+      "blob": "a00f497ef526f396d0e1bca5e1bbd191b22320f7",
+      "titleFromFilename": "The Mauritanian"
+    },
+    {
+      "path": "education/screenplays/The Miracle Club [2956d1d6].pdf",
+      "blob": "f40a63cdc5f839f4873e04cf22c9e33663d96b8c",
+      "titleFromFilename": "The Miracle Club"
+    },
+    {
+      "path": "education/screenplays/The Mitchells vs. The Machines [c708bcc0].pdf",
+      "blob": "19343698269f9aa6d0653602ea6e18d53a8697c8",
+      "titleFromFilename": "The Mitchells vs. The Machines"
+    },
+    {
+      "path": "education/screenplays/The Northman [b2438b04].pdf",
+      "blob": "79982e681ce02ad8f7d6927d1fcb695fcde5e155",
+      "titleFromFilename": "The Northman"
+    },
+    {
+      "path": "education/screenplays/The Order [84d9e6f9].pdf",
+      "blob": "9b95bd0bc4a7519056c7ef573cbcebe1cd2f4674",
+      "titleFromFilename": "The Order"
+    },
+    {
+      "path": "education/screenplays/The Outrun [35909fec].pdf",
+      "blob": "a6a4c6cf08f7bca918e7c8a6cd092dbcbd399887",
+      "titleFromFilename": "The Outrun"
+    },
+    {
+      "path": "education/screenplays/The Persian Version [2fcd23dc].pdf",
+      "blob": "1c600d85b2af9ab9c28affb0e287569d07415ae2",
+      "titleFromFilename": "The Persian Version"
+    },
+    {
+      "path": "education/screenplays/The Room Next Door [a3693080].pdf",
+      "blob": "37e530d01bd0ea2aab0738ca12694ecc066d08eb",
+      "titleFromFilename": "The Room Next Door"
+    },
+    {
+      "path": "education/screenplays/The Seed of the Sacred Fig [d455da36].pdf",
+      "blob": "ce4ff26bcba509f9e03aafe10ec4b412250253f5",
+      "titleFromFilename": "The Seed of the Sacred Fig"
+    },
+    {
+      "path": "education/screenplays/The Son [6b1bd06c].pdf",
+      "blob": "b67496f3a07427a334b319f63eb3f340554dc6ba",
+      "titleFromFilename": "The Son"
+    },
+    {
+      "path": "education/screenplays/The Song of Names [757e73e0].pdf",
+      "blob": "77eebc6cd7ded203d6f8ee2fcc152cea88172dbe",
+      "titleFromFilename": "The Song of Names"
+    },
+    {
+      "path": "education/screenplays/The Substance [fec5770a].pdf",
+      "blob": "6340e490775e52b052a4afc21e7841a0ee017774",
+      "titleFromFilename": "The Substance"
+    },
+    {
+      "path": "education/screenplays/The Teacher’s Lounge [b5ef43d0].pdf",
+      "blob": "194764e9da0dc64dbdc4538a42bc5163eb0c9131",
+      "titleFromFilename": "The Teacher’s Lounge"
+    },
+    {
+      "path": "education/screenplays/The Tragedy of Macbeth [fce618a0].pdf",
+      "blob": "e9a2c16fe58d84da3241bb8347363e0a0bc4a09f",
+      "titleFromFilename": "The Tragedy of Macbeth"
+    },
+    {
+      "path": "education/screenplays/The Trial of the Chicago 7 [aa9feb56].pdf",
+      "blob": "004d181cafeb9f08b0031e481211698ec9906194",
+      "titleFromFilename": "The Trial of the Chicago 7"
+    },
+    {
+      "path": "education/screenplays/The United States vs Billie Holiday [7358750d].pdf",
+      "blob": "07ca3f0ed8cf276691ff9011a323352904b56434",
+      "titleFromFilename": "The United States vs Billie Holiday"
+    },
+    {
+      "path": "education/screenplays/The Whale [3f37e9f3].pdf",
+      "blob": "6b3425c169e9c830c08fdf3b26eec3e57c46c41a",
+      "titleFromFilename": "The Whale"
+    },
+    {
+      "path": "education/screenplays/The White Tiger [5bab1541].pdf",
+      "blob": "5ccf86a92a8c93a292befae6a3947e934bb6dd99",
+      "titleFromFilename": "The White Tiger"
+    },
+    {
+      "path": "education/screenplays/The Wild Robot [e18a5682].pdf",
+      "blob": "26faeb57657adbc0d27f55a4d6bc1f02959193ee",
+      "titleFromFilename": "The Wild Robot"
+    },
+    {
+      "path": "education/screenplays/The Woman King [ad2e7855].pdf",
+      "blob": "82582c4459fb64ef6f1d4432e3bed589812a23a7",
+      "titleFromFilename": "The Woman King"
+    },
+    {
+      "path": "education/screenplays/Thelma [93b75a2e].pdf",
+      "blob": "2400bb893b43cd4267b0305d1976f5ea54863d46",
+      "titleFromFilename": "Thelma"
+    },
+    {
+      "path": "education/screenplays/Three Thousand Years of Longing [9aa5e984].pdf",
+      "blob": "c6d5cd2190e45f1f52e9b3e60f286b872f488b6f",
+      "titleFromFilename": "Three Thousand Years of Longing"
+    },
+    {
+      "path": "education/screenplays/Till [694c2afc].pdf",
+      "blob": "c56b48ae2da4283e17bc97513ac3ac58020a0028",
+      "titleFromFilename": "Till"
+    },
+    {
+      "path": "education/screenplays/Transformers One [36fcecdc].pdf",
+      "blob": "efb3349f2e34b7af922a7bb979ddbe436c86c552",
+      "titleFromFilename": "Transformers One"
+    },
+    {
+      "path": "education/screenplays/Triangle of Sadness [3bc630ba].pdf",
+      "blob": "5755a00ff141da7e0d8895aa820f55f72d8fe177",
+      "titleFromFilename": "Triangle of Sadness"
+    },
+    {
+      "path": "education/screenplays/Unstoppable [ff2b232c].pdf",
+      "blob": "06fbd5ed51532409dfeeae220766bceaacede4a6",
+      "titleFromFilename": "Unstoppable"
+    },
+    {
+      "path": "education/screenplays/Wallace & Gromit_ Vengeance Most Fowl [533ecbb8].pdf",
+      "blob": "077a28610e5a7dbb51b5a17a1dff37b7b6bfbd6a",
+      "titleFromFilename": "Wallace & Gromit  Vengeance Most Fowl"
+    },
+    {
+      "path": "education/screenplays/White Noise [d2029264].pdf",
+      "blob": "e665cd4d6eabf8fc5c1d08724b623849a9f25192",
+      "titleFromFilename": "White Noise"
+    },
+    {
+      "path": "education/screenplays/Wicked [15eabdee].pdf",
+      "blob": "6b1c922f9974758b552ebb4d590f1c44f66698d5",
+      "titleFromFilename": "Wicked"
+    },
+    {
+      "path": "education/screenplays/Women Talking [86971034].pdf",
+      "blob": "fa1374aa06f415e1ef1149a8e1a2dbfadba77d4a",
+      "titleFromFilename": "Women Talking"
+    },
+    {
+      "path": "education/screenplays/Wonka [051054c1].pdf",
+      "blob": "d4c42c10895590b2ba3dd0d706062e8d438c6a3f",
+      "titleFromFilename": "Wonka"
+    },
+    {
+      "path": "education/screenplays/Young Woman And The Sea [71a6c72e].pdf",
+      "blob": "cee48adbc089678b43a7b31a75e65d89df928d71",
+      "titleFromFilename": "Young Woman And The Sea"
+    },
+    {
+      "path": "education/screenplays/Zola [1983556f].pdf",
+      "blob": "facd342e8b6059590a98e20f8516c766ded2789e",
+      "titleFromFilename": "Zola"
+    },
+    {
+      "path": "education/screenplays/tick, tick...BOOM! [761db3cb].pdf",
+      "blob": "70823dfc4dd9647652b9b6dd10af85c48556c2b7",
+      "titleFromFilename": "tick, tick...BOOM!"
+    }
+  ]
+}

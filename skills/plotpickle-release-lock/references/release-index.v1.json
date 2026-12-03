@@ -1,6 +1,6 @@
 {
   "schema": "plotpickle.engineering.release-index.v1",
-  "currentVersion": "2.0.70",
+  "currentVersion": "2.0.71",
   "storagePolicy": {
     "customArchivesPerRelease": 0,
     "bundlePrivateProjectAssets": false,
@@ -238,6 +238,31 @@
       "deploymentVerified": false,
       "evidence": "Exact package feature source PR #55 at 70c9bc937a704f11ecd4c7523db49019e94dcd84. Five reference tests and three parser tests passed; curriculum verified at 85 lessons/14 topics. Nine development hosted tests and local browser LEARN passed on separate Site candidate, not deployed in this Plugin Creator release. Both manifests compared to live; only version changed; no MCP, HOME templates, storage or project changes included. Installed Elara behavior is post-deploy verification, not claimed as complete.",
       "recordDigest": "ef7dd3f6c79bbfc0051d20f77ab1828be6a2a1b40d317f4e1f435379f3961a8b"
+    },
+    {
+      "version": "2.0.71",
+      "state": "LOCKED",
+      "change": "Provisional joint Radar review policy and metadata-only educational screenplay inventory (#56 and #57)",
+      "surfaceLockRefs": [
+        "PP-SKIN-V2-HOME-LOCK-2026-11-13-01"
+      ],
+      "patternRefs": [
+        "skills/plotpickle-oss-radar/SKILL.md",
+        "skills/plotpickle-creative/references/screenplay-study.md"
+      ],
+      "inventionRefs": [],
+      "patentFilingRefs": [],
+      "checks": {
+        "unit": true,
+        "integration": true,
+        "preservation": true
+      },
+      "sourceFingerprint": "095473bfd0c4f99eb438cd0a9f91762f50e1a32595991570690878105cd05ec6",
+      "rollbackRef": "Existing private plugin 2.0.70 pluginrel_6b10d6f12a2881918d5f3d89add48876; hosted Site revision 48; public v2.0.70 PDF-free tag retained.",
+      "deploymentVerified": false,
+      "evidence": "PR #58 candidate d2621c4886c89d6ac04dcc930ef811f290a87d0b passed Studio package, Production Design and Radar verification. Source tests, hosted metadata parity and manifest preservation verified. Only 200 linkable GitHub file records; no PDFs, storage writes, Radar runtime changes, or MCP registration edits. Windows app-open failure excluded from scoped acceptance.",
+      "recordDigest": "863e7646416fddbfbb26307223bc1f3ab8059bc3ac30de06b5031f277f2bbe1a",
+      "ownerReleaseApproval": "December 3, 2026 UTC: owner confirmed 2.0.71 for PRs #56 and #57 and updating the existing private plugin. Known Windows handoff remains deferred."
     }
   ]
 }
