@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.0.71 · Coordinated plugin, hosted Studio, and public ZIP
+
+- Add the Radar Responsible Adoption review standard: strategic fit, existing capability, and genuinely new value. No production schedule change.
+- Make 200 GitHub screenplay file paths searchable alongside curated Screenplay Study references. Return missing-file status separately; no PDF import or storage writes.
+- GitHub CI, Plugin Creator readback, live LEARN and the public download were verified. Windows “Couldn’t open app” remains a known limitation.
+
 ## 2.0.70 · Private plugin, hosted Studio, and public ZIP
 
 - Add a link-only Screenplay Study reference finder for LEARN and Elara, with four publisher links and original exercises ([PR #55](https://github.com/BryanHarrisScripts/PlotPickle-Studio/pull/55)).
