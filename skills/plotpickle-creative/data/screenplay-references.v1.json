@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "directory": {
+    "title": "Go Into The Story: Script Download Links",
+    "author": "Scott Myers",
+    "url": "https://gointothestory.blcklst.com/script-download-links/"
+  },
+  "policy": {
+    "access": "link-only",
+    "purpose": "education",
+    "permissions": "No broader reuse verified",
+    "automaticFetch": false,
+    "persistentScriptStorage": false,
+    "training": false,
+    "projectWrites": false
+  },
+  "verifiedDate": "2026-12-03",
+  "references": [
+    {
+      "id": "after-the-wedding",
+      "title": "After the Wedding",
+      "writer": "Bart Freundlich",
+      "draft": null,
+      "publisher": "Sony Pictures Classics",
+      "url": "https://www.sonyclassics.com/awards-information/2019-20/screenplays/afterthewedding_screenplay.pdf",
+      "tags": [
+        "character",
+        "visual storytelling",
+        "opening",
+        "visible action"
+      ],
+      "focus": "A choice the audience can understand without dialogue.",
+      "lessonId": "screenplay-visible-character",
+      "exercise": "Write an opening where someone helps a stranger. Show their motive through one visible choice without dialogue or inner thoughts."
+    },
+    {
+      "id": "after-the-hunt",
+      "title": "After the Hunt",
+      "writer": "Nora Garrett",
+      "draft": "2024-08-13",
+      "publisher": "Amazon MGM Studios",
+      "url": "https://amazonmgmstudiosguilds.com/app/uploads/2025/08/After_The_Hunt_Screenplay_FIN.pdf",
+      "tags": [
+        "structure",
+        "reveal",
+        "causality",
+        "pacing"
+      ],
+      "focus": "How a new fact changes the options available to a character.",
+      "lessonId": "screenplay-reveals-and-causality",
+      "exercise": "Write a two-person scene where one new fact changes what a character can do. Add a short follow-up scene that shows the consequence of the decision."
+    },
+    {
+      "id": "babygirl",
+      "title": "Babygirl",
+      "writer": "Halina Reijn",
+      "draft": "White Production Draft (2023-10-31)",
+      "publisher": "A24",
+      "url": "https://a24awards.com/assets/Babygirl-screenplay.pdf",
+      "tags": [
+        "dialogue",
+        "subtext",
+        "power",
+        "scene turns"
+      ],
+      "focus": "How an action changes who controls the scene.",
+      "lessonId": "screenplay-dialogue-and-control",
+      "exercise": "Write a negotiation where the person with less leverage changes the terms by asking one question. Mark the moment control shifts."
+    },
+    {
+      "id": "american-fiction",
+      "title": "American Fiction",
+      "writer": "Cord Jefferson",
+      "draft": null,
+      "publisher": "Amazon MGM Studios",
+      "url": "https://amazonmgmstudiosguilds.com/app/uploads/2023/09/AmericanFiction.pdf",
+      "tags": [
+        "genre",
+        "satire",
+        "adaptation",
+        "audience expectation"
+      ],
+      "focus": "How a satirical premise can set up competing expectations for the same action.",
+      "lessonId": null,
+      "exercise": "Write a pitch meeting in which one line is intended as a joke but heard as a promise. Mark the moment when the two readings diverge, then write a consequence in a later scene."
+    }
+  ]
+}

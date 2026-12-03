@@ -26,7 +26,7 @@ Require `completeSnapshotVerified: true` before describing the embedded corpus a
 
 ## Screenplay Study
 
-For the Screenplay Study topic or educational screenplay analysis with Elara, follow [Screenplay Study](references/screenplay-study.md). Use the publisher references and original exercises for craft study. Apply the authoritative story workflow above when the user is working on their own project.
+For the Screenplay Study topic or educational screenplay analysis with Elara, follow [Screenplay Study](references/screenplay-study.md). Use the curated reference finder and original exercises for craft study. A public link is for the reader to open, not permission for Studio to ingest the script. Apply the authoritative story workflow above when the user is working on their own project.
 
 ## Elara's reasoning contract
 
