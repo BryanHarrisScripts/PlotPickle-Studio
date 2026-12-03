@@ -165,3 +165,21 @@ Read [image operation contracts](references/image-operations.md) for artwork add
 ## Project-backed review data
 
 For storyboard review, read [review data contracts](references/storyboard-review.md) and run scripts/storyboard-review.py against a pinned saved project and available portable files. It returns all 25 positions with real record states, passage mappings, prompt provenance and file observations. Keep preview interactions separate from durable writes. GitHub is deferred; prefer the existing ChatGPT project and file workflow.
+
+## Story Knowledge Graph (when the installed Studio tool is available)
+
+For a graph request about the active saved Studio project, read the signed-in
+Studio catalogue and resolve the exact active project ID, source revision and PPF
+SHA-256. Confirm the title and any explicitly requested revision before calling
+`studio_read_story_graph` with that exact pin and a character or thread label.
+Do not activate, import, or switch a project to satisfy this query. If the host
+does not expose the graph tool, say the installed graph is unavailable; do not
+substitute the synthetic Story Graph QA app or a browser or offline result and
+call it an installed pass. If an explicit revision is stale, report that and do
+not silently substitute the current revision.
+
+Return saved scene and passage IDs, not invented citations. A screenplay cue does
+not prove physical presence or resolve alternate names. An inferred link,
+reported claim, and creator-confirmed annotation are distinct. A missing payoff
+means no payoff was evidenced by this graph in this revision, not that the story
+has a plot hole. No approval, Save/Lock, import, or authoring is needed to read.

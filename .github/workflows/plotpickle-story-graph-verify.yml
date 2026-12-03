@@ -1,0 +1,29 @@
+name: Verify PlotPickle story graph
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/plotpickle-story-graph-verify.yml'
+      - 'skills/read-plotpickle-project/**'
+      - 'docs/developer-briefs/story-graph-studio-integration/**'
+  push:
+    branches: ['feature/41-story-knowledge-graph', 'main']
+    paths:
+      - '.github/workflows/plotpickle-story-graph-verify.yml'
+      - 'skills/read-plotpickle-project/**'
+      - 'docs/developer-briefs/story-graph-studio-integration/**'
+permissions:
+  contents: read
+jobs:
+  synthetic-contract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Verify source pinning, evidence and QA boundary
+        run: |
+          node --test skills/read-plotpickle-project/scripts/test-story-knowledge-graph.mjs \
+            docs/developer-briefs/story-graph-studio-integration/test-story-graph-qa-worker.mjs

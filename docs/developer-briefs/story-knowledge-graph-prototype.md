@@ -57,3 +57,27 @@ same adapter, with only an immutable fixture and draft annotations. There is no
 project bucket, Library connection, deployment credential or private story in that
 harness. Do not substitute the harness for production Studio. Local MCP isolation
 checks use simulated principals; they do not certify two actual ChatGPT accounts.
+
+## Installed Chat acceptance, separate from public release
+
+Use the existing private PlotPickle Studio identity and its existing authenticated
+Studio MCP, not the owner-only Story Graph QA harness, a new plugin, or the
+Windows "Couldn't open app" route. Record the preflight private package release
+and hosted deploy pointers for rollback. Stage the coordinated package/backend
+candidate only after explicit approval; do not tag, publish a ZIP, or merge as
+part of this smoke test.
+
+1. In signed-in Chat, invoke the existing private plugin tagged in a fresh
+   conversation: “Find Ren in Afterglow r91 using the Story Knowledge Graph.
+   Return two exact scene and passage references. Do not switch or edit projects.”
+   Verify an actual `studio_read_story_graph` result, not a plausible generated
+   answer or a generic web citation. Record tool/host/package scope and source pin
+   privately.
+2. Ask for the same result explicitly at r90. Verify it is rejected or reported
+   stale, with no substitution of r91 results.
+3. Independently re-read the production catalogue and the source and approval
+   checkpoint. Compare source hash and revisions, approval counts and active
+   project against the preflight. Do not share private references in public CI.
+4. Restore the prior package and hosted deployment if this is test-only or if
+   acceptance fails. Verify both readbacks. Sign off or publish only on a
+   separate approval through the release ledger.
