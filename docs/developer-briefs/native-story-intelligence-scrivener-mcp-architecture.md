@@ -1,6 +1,6 @@
 # Native Story Intelligence — Scrivener MCP Architecture
 
-> **Release numbering, December 3, 2026:** [Roadmap #23](https://github.com/BryanHarrisScripts/PlotPickle-Studio/issues/23) is authoritative. 2.0.69 is the flagship LEARN update and 2.0.70 is the browser registration repair. Later capabilities retain their order under the revised numbers in #23. Version targets in the original brief below are historical.
+> **Release numbering, December 3, 2026:** [Roadmap #23](https://github.com/BryanHarrisScripts/PlotPickle-Studio/issues/23) is authoritative. 2.0.69 is the flagship LEARN update and 2.0.70 is the Screenplay Study release; browser registration is deferred. Later capabilities retain their order under the revised numbers in #23. Version targets in the original brief below are historical.
 
 **Date:** 2026-11-30  
 **Status:** Owner-approved research and planning; implementation and publication require separate authorization.  
