@@ -68,10 +68,10 @@ The architecture includes two complementary feedback loops: the creator learns t
 | Surface | Version | Scope |
 | --- | --- | --- |
 | Private PlotPickle Studio plugin | **2.0.70** | Link-only Screenplay Study reference finder and original exercises in LEARN and Elara ([PR #55](https://github.com/BryanHarrisScripts/PlotPickle-Studio/pull/55)) |
-| Hosted PlotPickle Studio and MCP | **2.0.69** | 85 lessons across 14 topics, including The Evolution of Storytelling ([PR #54](https://github.com/BryanHarrisScripts/PlotPickle-Studio/pull/54)) |
+| Hosted PlotPickle Studio and MCP | **2.0.70** | Site revision 47; link-only Screenplay Study search and 85 lessons across 14 topics |
 | Public GitHub ZIP | **2.0.69** | [Published ZIP and checksum](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/tag/v2.0.69) |
 
-The 2.0.70 private update retains the existing Studio connection and does not import third-party PDFs. The hosted finder passed development checks but is not deployed; browser registration remains deferred. See [Studio #47](https://github.com/BryanHarrisScripts/PlotPickle-Studio/issues/47).
+The 2.0.70 private update retains the existing Studio connection and does not import third-party PDFs. The hosted finder passed a signed-in check. Windows in-chat plugin acceptance remains blocked; browser registration remains deferred. Educational screenplay files belong in `education/screenplays`, separate from the link-only Studio catalogue and downloadable plugin. See [Studio #47](https://github.com/BryanHarrisScripts/PlotPickle-Studio/issues/47).
 
 ## Public downloads
 
