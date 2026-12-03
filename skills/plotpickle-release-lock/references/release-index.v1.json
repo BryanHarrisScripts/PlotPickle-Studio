@@ -1,6 +1,6 @@
 {
   "schema": "plotpickle.engineering.release-index.v1",
-  "currentVersion": "2.0.68",
+  "currentVersion": "2.0.69",
   "storagePolicy": {
     "customArchivesPerRelease": 0,
     "bundlePrivateProjectAssets": false,
@@ -187,6 +187,31 @@
       "deploymentVerified": false,
       "evidence": "Private plugin release read-back, curriculum integrity, hosted worker build and focused tests passed. Source fingerprint covers the verified plugin overlay. Fresh ChatGPT acceptance for the individual and combined disciplines remains open.",
       "recordDigest": "cfa9d9f48af0e61c16c426042e367571da8b07560a338fd7069dc99eecf733b0"
+    },
+    {
+      "version": "2.0.69",
+      "state": "TESTED",
+      "change": "Add The Evolution of Storytelling as LEARN topic 14, with flagship lesson 85",
+      "surfaceLockRefs": [
+        "PP-SKIN-V2-HOME-LOCK-2026-11-13-01"
+      ],
+      "patternRefs": [
+        "skills/plotpickle-studio/references/curriculum-and-capabilities.md",
+        "skills/plotpickle-creative/references/curriculum-guidance.md"
+      ],
+      "inventionRefs": [],
+      "patentFilingRefs": [],
+      "checks": {
+        "unit": true,
+        "integration": false,
+        "preservation": true
+      },
+      "sourceFingerprint": "bb1ab076351231e1bb2b24c387aed350546c0d89bacb0581dce3f8cb4704e4eb",
+      "ownerReleaseApproval": "Owner authorized the coordinated private-plugin and hosted LEARN release and approved 2.0.69 renumbering on December 3, 2026. The separate browser repair is 2.0.70.",
+      "rollbackRef": "Private plugin 2.0.68 release pluginrel_6b1090da18888191b32e0e796b305f57; production Site version 44 at a9227639279ef447ab333b521459c496e29c9859",
+      "deploymentVerified": false,
+      "evidence": "Curriculum tests and isolated hosted MCP catalogue checks passed. No production deployment or browser acceptance. No changes to the existing MCP binding, HOME layout, public download or saved projects.",
+      "recordDigest": "642bf9c107a1b02857bc149079108600f46238202886f152785376a792bde615"
     }
   ]
 }
