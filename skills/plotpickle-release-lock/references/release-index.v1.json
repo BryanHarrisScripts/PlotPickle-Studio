@@ -1,6 +1,6 @@
 {
   "schema": "plotpickle.engineering.release-index.v1",
-  "currentVersion": "2.0.68",
+  "currentVersion": "2.0.69",
   "storagePolicy": {
     "customArchivesPerRelease": 0,
     "bundlePrivateProjectAssets": false,
@@ -187,6 +187,32 @@
       "deploymentVerified": false,
       "evidence": "Private plugin release read-back, curriculum integrity, hosted worker build and focused tests passed. Source fingerprint covers the verified plugin overlay. Fresh ChatGPT acceptance for the individual and combined disciplines remains open.",
       "recordDigest": "cfa9d9f48af0e61c16c426042e367571da8b07560a338fd7069dc99eecf733b0"
+    },
+    {
+      "version": "2.0.69",
+      "state": "LOCKED",
+      "change": "Add The Evolution of Storytelling as LEARN topic 14, with flagship lesson 85",
+      "surfaceLockRefs": [
+        "PP-SKIN-V2-HOME-LOCK-2026-11-13-01"
+      ],
+      "patternRefs": [
+        "skills/plotpickle-studio/references/curriculum-and-capabilities.md",
+        "skills/plotpickle-creative/references/curriculum-guidance.md"
+      ],
+      "inventionRefs": [],
+      "patentFilingRefs": [],
+      "checks": {
+        "unit": true,
+        "integration": true,
+        "preservation": true
+      },
+      "sourceFingerprint": "bb1ab076351231e1bb2b24c387aed350546c0d89bacb0581dce3f8cb4704e4eb",
+      "ownerReleaseApproval": "December 3, 2026: owner authorized coordinated private-plugin and hosted LEARN publication, then explicitly directed implementation and synchronization of PR #54. Scope excludes browser-launch repair and public ZIP.",
+      "rollbackRef": "Private plugin 2.0.68 release pluginrel_6b1090da18888191b32e0e796b305f57; production Site version 44 at a9227639279ef447ab333b521459c496e29c9859",
+      "deploymentVerified": false,
+      "evidence": "Scoped LEARN release gate: PR #54 prior head 3f802e2766f1aa8dd3ca964a724d916e4f1c44ca passed required checks. Local hosted package authenticated catalogue fixture returned 85 lessons, 14 topics and exact lesson 85, with six hosted regressions green. Existing plugin manifests match the prior release except version, with no MCP files or protected HOME edits in the overlay. Rollback targets remain intact. Not full browser or public-install acceptance.",
+      "recordDigest": "768f0462b914bb3a5f8112a084b8e1dac247e95e9f5de04f42f7bd5ac2364477",
+      "hostedSourceCommit": "8161e130e239ae1eb8c4e414262cdfd4f7cbfbd8"
     }
   ]
 }

@@ -2,7 +2,7 @@
   "schemaVersion": "1.0",
   "origin": "PlotPickle Studio curriculum inventory; navigation metadata",
   "lessonTextEmbedded": false,
-  "lessonCount": 84,
+  "lessonCount": 85,
   "lessons": [
     {
       "topic": "foundations",
@@ -507,6 +507,12 @@
       "id": "screenplay-dialogue-and-control",
       "number": 84,
       "title": "Change the Balance of Power Through Dialogue"
+    },
+    {
+      "topic": "evolution-of-storytelling",
+      "id": "from-ancient-mythology-to-star-wars",
+      "number": 85,
+      "title": "From Ancient Mythology to Star Wars"
     }
   ]
 }

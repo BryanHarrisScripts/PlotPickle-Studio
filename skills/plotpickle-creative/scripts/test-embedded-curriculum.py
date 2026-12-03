@@ -37,6 +37,23 @@ class EmbeddedCurriculumAcceptance(unittest.TestCase):
         rec=bridge.verified_library(self.index,self.base)
         hits=bridge.ranked_lessons(rec,'character pressure choice agency',10)
         self.assertIn(('character','characters-choice-proof'), {(r['topic'],r['lessonId']) for r in hits})
+    def test_evolution_of_storytelling_flagship(self):
+        records = bridge.verified_library(self.index, self.base)
+        topic_id = 'evolution-of-storytelling'
+        lesson_id = 'from-ancient-mythology-to-star-wars'
+        _, topic = next(pair for pair in records if pair[0]['id'] == topic_id)
+        lesson = next(item for item in topic['lessons'] if item['id'] == lesson_id)
+        self.assertEqual(lesson['number'], 85)
+        catalogue = bridge.embedded_catalog(self.index)
+        entry = next(row for row in catalogue['lessons'] if (row['topic'], row['id']) == (topic_id, lesson_id))
+        self.assertEqual((entry['number'], entry['title']), (lesson['number'], lesson['title']))
+        hits = bridge.ranked_lessons(records, 'ancient mythology star wars', 5)
+        self.assertEqual((hits[0]['topic'], hits[0]['lessonId']), (topic_id, lesson_id))
+        self.assertTrue(any(s['heading'] == 'Review rubric' for s in lesson['sections']))
+        self.assertIn('circular', lesson['exercise'])
+        self.assertTrue(all(s['url'].startswith('https://') for s in lesson['sources']))
+        self.assertEqual({s['id'].removeprefix(topic_id + '-') for s in lesson['sources']},
+                         {'gilgamesh', 'popol-vuh', 'joyce-vico', 'joyce-archive', 'campbell', 'lucas', 'carr'})
     def test_partial_library_fail_closed(self):
         with tempfile.TemporaryDirectory() as tmp:
             d=Path(tmp)

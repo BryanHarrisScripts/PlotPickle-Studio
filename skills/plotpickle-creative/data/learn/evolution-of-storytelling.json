@@ -1,0 +1,133 @@
+{
+  "schemaVersion": "2.0",
+  "topic": {
+    "id": "evolution-of-storytelling",
+    "title": "The Evolution of Storytelling"
+  },
+  "lessonCount": 1,
+  "sourceCount": 7,
+  "lessons": [
+    {
+      "id": "from-ancient-mythology-to-star-wars",
+      "number": 85,
+      "topic": "evolution-of-storytelling",
+      "title": "From Ancient Mythology to Star Wars",
+      "duration": "30–40 min",
+      "overview": "Compare culturally distinct story traditions, distinguish documented influence from resemblance, and turn one complex idea into a visible choice.",
+      "objectives": [
+        "Distinguish documented influence, bibliographic fact, thematic resemblance and present-day interpretation.",
+        "Compare circular and linear structures without treating the Hero’s Journey as a universal rule.",
+        "Show a complex human question through an original decision and its consequences."
+      ],
+      "sections": [
+        {
+          "heading": "Two traditions, two ways of carrying meaning",
+          "paragraphs": [
+            "In the ancient Mesopotamian Epic of Gilgamesh, the loss of Enkidu changes what Gilgamesh wants: he searches for a way around mortality. The Met’s essay gives this story its own context; it is a comparison, not evidence that the epic directly shaped Joyce or Lucas.",
+            "Read the Popol Vuh in its Kʼicheʼ Maya context. Its creation and origins carry meaning for a people across generations. Ask what a lens focused on one hero misses about collective memory and relationships. These examples are not steps in a single worldwide progression."
+          ]
+        },
+        {
+          "heading": "From Vico to Joyce, and from Campbell to Lucas",
+          "paragraphs": [
+            "Vico’s New Science approached history through recurring phases. Joyce’s Finnegans Wake (1939) uses recurrence and an ending that connects back to the opening. Start with one question: what changes when you return to familiar words after reading what comes between them?",
+            "Joseph Campbell and Henry Morton Robinson co-authored A Skeleton Key to Finnegans Wake (1944). Campbell later published The Hero with a Thousand Faces (1949), a separate work in comparative mythology. Lucasfilm documents Campbell’s influence on George Lucas and Star Wars (1977). Those facts do not show that the film adapts Joyce."
+          ]
+        },
+        {
+          "heading": "Discussion: an analogy is a prompt, not evidence",
+          "paragraphs": [
+            "Jimmy Carr’s optional comparison of Joyce and Star Wars raises a craft question: what makes a layered idea easy to experience without making it shallow? You can discuss that question from this lesson without viewing the clip.",
+            "Label each connection in the lesson: comparison, documented influence, publication record or opinion. Then identify something the Hero’s Journey can help you notice and something it leaves out."
+          ]
+        },
+        {
+          "heading": "Original exercise: the archive’s last recording",
+          "paragraphs": [
+            "During a storm, a community archivist has the only battery that can play the last recording of a demolished neighbourhood. A displaced neighbour needs the battery to call their family. Decide what the archivist does and who bears the cost.",
+            "Tell the story twice. In the linear version, let the choice and its consequence arrive in order. In the circular version, return to an opening object or gesture after the choice, so the audience reads it differently. Neither needs dialogue explaining the theme. As an optional paper exercise, map the version you prefer to one 25-position Mini-Block and label each position as a new beat, coverage or a gap."
+          ]
+        },
+        {
+          "heading": "Review rubric",
+          "paragraphs": [
+            "Can a reader name the visible choice and its consequence without first being told the theme? Do both versions keep the same question while changing the way the ending feels? Does every historical claim have an appropriate source, and is each culture treated in its own context?"
+          ]
+        }
+      ],
+      "exercise": "Write the archive dilemma in a linear and a circular version. In each, show the choice and its cost. Optionally map one version to a 25-position Mini-Block on paper.",
+      "apply": "Story structure and visual storytelling",
+      "checklist": [
+        "Separate evidence from interpretation.",
+        "Keep the character’s decision visible.",
+        "Compare how the structures change the ending.",
+        "Attribute readings and make the activity work without external media."
+      ],
+      "sources": [
+        {
+          "id": "evolution-of-storytelling-gilgamesh",
+          "title": "Gilgamesh",
+          "publisher": "The Metropolitan Museum of Art",
+          "kind": "teaching",
+          "url": "https://www.metmuseum.org/essays/gilgamesh",
+          "scopeNote": "Museum essay and Mesopotamian context; comparative example.",
+          "content": "Use Ira Spar’s account to examine how Gilgamesh’s friendship with Enkidu and experience of loss bring mortality into the epic. No direct line of influence to Joyce or Lucas is asserted."
+        },
+        {
+          "id": "evolution-of-storytelling-popol-vuh",
+          "title": "Popol Vuh",
+          "publisher": "Newberry Library",
+          "kind": "teaching",
+          "url": "https://www.newberry.org/collection/research-guide/popol-vuh",
+          "scopeNote": "Library collection guide; Kʼicheʼ Maya context.",
+          "content": "The collection guide introduces a Kʼicheʼ Maya account of creation and origins. Read it as part of a living cultural tradition. A journey centred on one hero cannot account for everything the work does."
+        },
+        {
+          "id": "evolution-of-storytelling-joyce-vico",
+          "title": "The History of the Letter (FW 116.36–119.09)",
+          "publisher": "Oxford University Press",
+          "kind": "teaching",
+          "url": "https://academic.oup.com/book/55247/chapter-abstract/428613838",
+          "scopeNote": "Scholarly analysis of Vico and Joyce; full chapter may require access.",
+          "content": "Read the public abstract and catalogue terms for the Vico connection. In this lesson, use recurrence to ask how returning to the beginning changes a reader’s interpretation."
+        },
+        {
+          "id": "evolution-of-storytelling-joyce-archive",
+          "title": "James Joyce Digital Archive",
+          "publisher": "James Joyce Digital Archive",
+          "kind": "teaching",
+          "url": "https://jjda.ie/jjdahome.htm",
+          "scopeNote": "Archive records the 1939 printed edition of Finnegans Wake.",
+          "content": "The archive identifies the 1939 edition. Use the lesson’s own description of circular structure if the linked edition is not accessible; no text excerpt is required."
+        },
+        {
+          "id": "evolution-of-storytelling-campbell",
+          "title": "The Collected Works of Joseph Campbell",
+          "publisher": "Joseph Campbell Foundation",
+          "kind": "teaching",
+          "url": "https://www.jcf.org/learn/joseph-campbell-collected-works",
+          "scopeNote": "Bibliographic records for two distinct works.",
+          "content": "Campbell and Henry Morton Robinson published A Skeleton Key to Finnegans Wake in 1944. Treat Campbell’s The Hero with a Thousand Faces, first published in 1949, as a separate book on comparative mythology."
+        },
+        {
+          "id": "evolution-of-storytelling-lucas",
+          "title": "Joseph Campbell Meets George Lucas, Part 2",
+          "publisher": "Lucasfilm",
+          "kind": "teaching",
+          "url": "https://www.starwars.com/news/mythic-discovery-within-the-reaches-of-outer-space-joseph-campbell-meets-george-lucas-part-2",
+          "scopeNote": "Creator-side account of Campbell’s influence on Lucas.",
+          "content": "The account describes Campbell as one influence on Lucas’s filmmaking. It does not establish that Star Wars is an adaptation of Finnegans Wake."
+        },
+        {
+          "id": "evolution-of-storytelling-carr",
+          "title": "Jimmy Carr compares Star Wars and Finnegans Wake",
+          "publisher": "What Now? with Trevor Noah",
+          "kind": "teaching",
+          "url": "https://www.youtube.com/watch?v=Fc7360tZmIM",
+          "scopeNote": "Optional discussion clip; contemporary interpretation, not a historical authority.",
+          "content": "Carr’s comparison asks whether a popular film can express complex ideas in an accessible way. Discuss the comparison as an opinion. The exercise requires no video or transcript."
+        }
+      ]
+    }
+  ]
+}
