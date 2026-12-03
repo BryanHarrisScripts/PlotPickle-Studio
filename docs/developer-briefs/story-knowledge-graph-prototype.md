@@ -33,3 +33,27 @@ The fixture covers two scenes, evidence links, an accusation, a payoff removed i
 a later revision, exact-claim review binding, project/account denial before
 lookup, wrong bytes, missing source, ambiguous labels, and invalid passage links.
 Nothing from a saved private story belongs in this repository or its CI.
+
+## Isolated Studio integration
+
+The Studio adapter consumes only the existing signed-in account's active saved
+snapshot. It checks the supplied project, revision and byte hash and never accepts
+a tenant, draft annotations or a review receipt from the tool caller. The actual
+Studio route does not synthesize missing plot-thread annotations.
+
+Replay the worker patch against the hosted Studio 2.0.71 source baseline
+(Site source revision `2798a3ce94dbce24c8dc638284e855c1e4bd67e5`) in an isolated
+checkout only:
+
+1. Run `git apply --check` and then `git apply` with
+   `story-graph-studio-integration/worker.patch`.
+2. Copy `story-knowledge-graph.mjs` and `studio-story-graph-adapter.mjs` from
+   `skills/read-plotpickle-project/scripts/` to `worker/studio/`.
+3. Copy `story-graph-studio-integration/story-graph-worker.test.mjs` to `tests/`.
+   Run it with the hosted Studio connected-services and screenplay-reference suites.
+
+`story-graph-studio-integration/story-graph-qa-worker.mjs` is a distinct synthetic-only Chat harness. It uses the
+same adapter, with only an immutable fixture and draft annotations. There is no
+project bucket, Library connection, deployment credential or private story in that
+harness. Do not substitute the harness for production Studio. Local MCP isolation
+checks use simulated principals; they do not certify two actual ChatGPT accounts.

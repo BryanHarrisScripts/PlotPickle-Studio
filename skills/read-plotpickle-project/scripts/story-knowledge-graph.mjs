@@ -1,8 +1,10 @@
 // Experimental read-only projection. The host, not the prompt, supplies grants
 // and the resolver. This module has no persistence, I/O, or provider calls.
-import { createHash } from 'node:crypto';
-
-const hash = value => createHash('sha256').update(value).digest('hex');
+const encoder = new TextEncoder();
+const decoder = new TextDecoder('utf-8', {fatal:true});
+const hash = async value => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',
+  typeof value === 'string' ? encoder.encode(value) : value)),
+  b => b.toString(16).padStart(2,'0')).join('');
 const id = value => typeof value === 'string' && value.length <= 256 && value.trim() === value && value.length > 0;
 const positive = value => Number.isSafeInteger(value) && value > 0;
 const sceneLink = new Set(['setup', 'development', 'payoff']);
@@ -16,7 +18,7 @@ function require(ok, code) { if (!ok) throw new GraphError(code); }
 const normalize = text => text.normalize('NFC').trim().replace(/\s+/gu, ' ');
 const order = (a,b) => a.id < b.id ? -1 : Number(a.id > b.id);
 const samePin = (a,b) => a?.id === b.id && a?.revision === b.revision && a?.sha256 === b.sha256;
-const key = (kind, ...parts) => kind + ':' + hash(JSON.stringify(parts));
+const key = async (kind, ...parts) => kind + ':' + await hash(JSON.stringify(parts));
 function rowId(value) { require(id(value), 'INVALID_ANNOTATION'); return value; }
 
 export async function readStoryGraph({ projectId, revision, sha256, annotations },
@@ -29,10 +31,10 @@ export async function readStoryGraph({ projectId, revision, sha256, annotations 
   const pin = { id: projectId, revision, sha256 };
   const source = await resolveSource({ principal, projectId, revision });
   require(source?.principal === principal, 'NOT_AUTHORIZED');
-  require(Buffer.isBuffer(source.bytes), 'SOURCE_UNAVAILABLE');
-  require(hash(source.bytes) === sha256, 'STALE_SOURCE');
+  require(source.bytes instanceof Uint8Array, 'SOURCE_UNAVAILABLE');
+  require(await hash(source.bytes) === sha256, 'STALE_SOURCE');
   let pp;
-  try { pp = JSON.parse(source.bytes.toString('utf8')); } catch { throw new GraphError('INVALID_SOURCE'); }
+  try { pp = JSON.parse(decoder.decode(source.bytes)); } catch { throw new GraphError('INVALID_SOURCE'); }
   if (pp?.format === 'plotpickle-explicit-project-export' && pp.version === 1) pp = pp.project;
   require(pp?.format === '2.0-foundation', 'INVALID_SOURCE');
   require(pp?.id === projectId && pp.revision === revision, 'STALE_SOURCE');
@@ -48,7 +50,7 @@ export async function readStoryGraph({ projectId, revision, sha256, annotations 
     require(placed || (row.sceneId == null && [null, undefined, 0].includes(row.sceneNumber)), 'INVALID_SCENE');
     passages.set(row.id, placed ? row : null);
     if (!placed) { unplaced++; continue; }
-    const sid = key('scene', projectId, row.sceneId);
+    const sid = await key('scene', projectId, row.sceneId);
     require((scenes.get(sid)?.sceneNumber ?? row.sceneNumber) === row.sceneNumber &&
       (numbers.get(row.sceneNumber) ?? sid) === sid, 'AMBIGUOUS_SCENE');
     numbers.set(row.sceneNumber, sid);
@@ -58,9 +60,9 @@ export async function readStoryGraph({ projectId, revision, sha256, annotations 
     if (row.type !== 'character' || !normalize(row.text)) continue;
     // Exact cue identity; no automatic merging of aliases or distinct people.
     const label = normalize(row.text);
-    const cid = key('character-cue', projectId, label);
+    const cid = await key('character-cue', projectId, label);
     cues.set(cid, { id:cid, type:'character', basis:'screenplay-cue', label, identity:'unconfirmed' });
-    const eid = key('appears-in', cid, sid);
+    const eid = await key('appears-in', cid, sid);
     const link = appearances.get(eid) ?? { id:eid, type:'appears-in', from:cid, to:sid,
       status:'observed', scope:'character-cue-only', sceneId:row.sceneId, passageIds:[] };
     link.passageIds.push(row.id);
@@ -73,13 +75,13 @@ export async function readStoryGraph({ projectId, revision, sha256, annotations 
     require(Array.isArray(annotations.threads) && Array.isArray(annotations.links), 'INVALID_ANNOTATION');
     for (const row of annotations.threads) {
       require(id(row?.id) && id(row?.label) && !threads.has(row.id), 'INVALID_ANNOTATION');
-      threads.set(row.id, { id:key('thread', projectId, row.id), type:'thread', label:row.label, status:'draft' });
+      threads.set(row.id, { id:await key('thread', projectId, row.id), type:'thread', label:row.label, status:'draft' });
     }
     for (const row of annotations.links) {
       const annotationId = rowId(row?.id);
       require(!seen.has(annotationId), 'INVALID_ANNOTATION');
       seen.add(annotationId);
-      const sid = key('scene', projectId, rowId(row.sceneId));
+      const sid = await key('scene', projectId, rowId(row.sceneId));
       require(scenes.has(sid) && Array.isArray(row.passageIds) && row.passageIds.length > 0 &&
         new Set(row.passageIds).size === row.passageIds.length &&
         row.passageIds.every(p => passages.get(p)?.sceneId === row.sceneId && prose.has(passages.get(p)?.type)),
@@ -91,11 +93,11 @@ export async function readStoryGraph({ projectId, revision, sha256, annotations 
       require(from && to && from !== to && (threadLink || relationship.has(row.type)),
         'INVALID_ANNOTATION');
       // A review must be bound to the exact revision and claim, not a caller-supplied flag.
-      const reviewKey = key('review', principal, projectId, revision, sha256, annotationId,
+      const reviewKey = await key('review', principal, projectId, revision, sha256, annotationId,
         row.type, from, to, row.sceneId, evidence, threads.get(row.from)?.label ?? null);
       const hasNonSpeechEvidence = evidence.some(p => passages.get(p)?.type === 'action');
       const isClaim = row.type === 'accusation' || !hasNonSpeechEvidence;
-      links.push({ id:key('annotation', projectId, annotationId), type:row.type, from, to,
+      links.push({ id:await key('annotation', projectId, annotationId), type:row.type, from, to,
         sceneId:row.sceneId, passageIds:evidence, reviewKey,
         status:isClaim ? 'reported-claim' : verifiedReviews.has(reviewKey) ? 'creator-confirmed' : 'inferred' });
     }
