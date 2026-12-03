@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.0.69 · Private plugin and hosted Studio
+
+- Add The Evolution of Storytelling as topic 14, with lesson 85, From Ancient Mythology to Star Wars ([PR #54](https://github.com/BryanHarrisScripts/PlotPickle-Studio/pull/54)).
+- Verify the same lesson and catalogue on the existing private plugin and hosted MCP, with unchanged connection and saved Studio state.
+- Leave the public ZIP at 2.0.68 and track browser registration separately for 2.0.70.
+
 ## 2.0.68 · Private plugin and hosted Studio
 
 - Add Elara’s six creative disciplines and grow LEARN to 84 lessons across 13 topics, including Screenplay Study. See PR #52.
