@@ -67,11 +67,11 @@ The architecture includes two complementary feedback loops: the creator learns t
 
 | Surface | Version | Scope |
 | --- | --- | --- |
-| Private PlotPickle Studio plugin | **2.0.70** | Link-only Screenplay Study reference finder and original exercises in LEARN and Elara ([PR #55](https://github.com/BryanHarrisScripts/PlotPickle-Studio/pull/55)) |
-| Hosted PlotPickle Studio and MCP | **2.0.70** | Site revision 47; link-only Screenplay Study search and 85 lessons across 14 topics |
-| Public GitHub ZIP | **2.0.70** | [Published ZIP and verified checksum](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/tag/v2.0.70) |
+| Private PlotPickle Studio plugin | **2.0.71** | Radar review policy and repository screenplay index; [PR #58](https://github.com/BryanHarrisScripts/PlotPickle-Studio/pull/58) includes #56 and #57 |
+| Hosted PlotPickle Studio and MCP | **2.0.71** | Site revision 49; live LEARN matches the 200-file metadata index, separate from 85 lessons across 14 topics |
+| Public GitHub ZIP | **2.0.71** | [PDF-free release and verified checksum](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/tag/v2.0.71) |
 
-The 2.0.70 private update retains the existing Studio connection and does not import third-party PDFs. The hosted finder passed a signed-in check. Windows ChatGPT may still report “Couldn’t open app” for the installed plugin. This is a known limitation, not a passed check; use hosted Studio for the verified lookup. Browser registration remains deferred. Educational screenplay files belong in `education/screenplays`, separate from the link-only Studio catalogue and downloadable plugin. See [Studio #47](https://github.com/BryanHarrisScripts/PlotPickle-Studio/issues/47).
+The existing Studio connection and private plugin identity are unchanged. [Hosted LEARN](https://plotpickle.com/studio?surface=learn) distinguishes a pinned GitHub file match from a curated publisher reference and from a missing file. It does not import screenplay PDFs or verify permission to analyze them. Windows ChatGPT “Couldn’t open app” remains a known limitation. Story Knowledge Graph is next at 2.0.72 ([#41](https://github.com/BryanHarrisScripts/PlotPickle-Studio/issues/41)).
 
 ## Public downloads
 
