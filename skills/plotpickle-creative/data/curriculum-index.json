@@ -3,8 +3,8 @@
   "catalogueOrigin": "BryanHarrisScripts/PlotPickle learn/index.json and PlotPickle Studio additions",
   "sourceRef": "72e6f9e141b7a7c6b1ed3302bca49b16b1c060e8 (canonical PlotPickle main, 2026-11-05)",
   "canonicalCurriculumVersion": "2.0",
-  "lessonCount": 84,
-  "sourceCount": 98,
+  "lessonCount": 85,
+  "sourceCount": 105,
   "topics": [
     {
       "id": "foundations",
@@ -122,8 +122,17 @@
       "sources": 3,
       "gitBlobSha1": "fbf3ca379533dbb20bb726c1665c2b0d8ba198b5",
       "completion": "complete"
+    },
+    {
+      "id": "evolution-of-storytelling",
+      "title": "The Evolution of Storytelling",
+      "file": "evolution-of-storytelling.json",
+      "lessons": 1,
+      "sources": 7,
+      "gitBlobSha1": "723f89a3f22bd96294110c8a942fbe337f83294b",
+      "completion": "complete"
     }
   ],
   "fullArchiveBundledInV08": true,
-  "topicCount": 13
+  "topicCount": 14
 }

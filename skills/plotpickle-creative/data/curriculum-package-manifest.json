@@ -2,9 +2,9 @@
   "schemaVersion": "1.0",
   "source": "BryanHarrisScripts/PlotPickle and PlotPickle Studio additions",
   "canonicalArchive": true,
-  "topicCount": 13,
-  "lessonCount": 84,
-  "sourceCount": 98,
+  "topicCount": 14,
+  "lessonCount": 85,
+  "sourceCount": 105,
   "sourceFiles": {
     "foundations": {
       "file": "foundations.json",
@@ -121,6 +121,15 @@
       "sizeBytes": 5866,
       "lessons": 3,
       "sources": 3,
+      "curationStatus": "complete"
+    },
+    "evolution-of-storytelling": {
+      "file": "evolution-of-storytelling.json",
+      "sha256": "68f783f1c4c87931332a3d508d0315445cecfe032c61e72479d0eb637b6ccb16",
+      "gitBlobSha1": "723f89a3f22bd96294110c8a942fbe337f83294b",
+      "sizeBytes": 8803,
+      "lessons": 1,
+      "sources": 7,
       "curationStatus": "complete"
     }
   },
