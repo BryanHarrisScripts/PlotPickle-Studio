@@ -1,0 +1,67 @@
+name: Publish the verified public PlotPickle 2.0.70 download
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/plotpickle-public-2070.yml']
+permissions:
+  contents: read
+jobs:
+  publish-2-0-70:
+    if: github.repository == 'BryanHarrisScripts/PlotPickle-Studio' && github.event.before == '4635c65cfa1066466f111df56d7c29b3848bb2d2'
+    runs-on: ubuntu-latest
+    concurrency: plotpickle-public-release-2-0-70
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: BryanHarrisScripts/PlotPickle-Studio
+      TAG: v2.0.70
+      FILE: PlotPickle-Studio-2.0.70.zip
+      SOURCE: 61915cb8f037b0005978ec5da94a11d289881d5a
+      TREE: 6618b6a6836e3b72f6672a8e53f9c91cdd91e860
+      EXPECTED_SHA256: 8681cd4521e2484026199a46152be4f5035331f1d7cf63a3fe3cb36f377cf9c0
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 61915cb8f037b0005978ec5da94a11d289881d5a
+          persist-credentials: false
+      - name: Build exact accepted source and verify the public package
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$SOURCE"
+          test "$(git rev-parse HEAD^{tree})" = "$TREE"
+          test -z "$(git ls-files -- '*.[pP][dD][fF]' education/screenplays)"
+          python3 skills/plotpickle-release-lock/scripts/release_lock.py check --version 2.0.70
+          python3 skills/plotpickle-creative/scripts/test-embedded-curriculum.py
+          python3 scripts/package_studio_download.py --check-live --tag "$TAG"
+          cd dist
+          printf '%s  %s\n' "$EXPECTED_SHA256" "$FILE" | diff - SHA256SUMS.txt
+          sha256sum -c SHA256SUMS.txt
+          python3 -m zipfile -t "$FILE"
+          python3 - "$FILE" <<'PY'
+          import json, sys, zipfile
+          with zipfile.ZipFile(sys.argv[1]) as z:
+              assert all(not p.lower().endswith('.pdf') and not p.lower().startswith('education/') for p in z.namelist())
+              d = json.loads(z.read('skills/plotpickle-creative/data/curriculum-index.json'))
+              assert (d['lessonCount'], d['topicCount']) == (85, 14)
+          PY
+      - name: Publish once and independently verify the public download
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd dist
+          if gh release view "$TAG" >/dev/null 2>&1; then exit 1; fi
+          if git ls-remote --exit-code --tags "https://github.com/$GH_REPO.git" "refs/tags/$TAG" >/dev/null; then exit 1; else test "$?" = 2; fi
+          gh release create "$TAG" --target "$SOURCE" --title "PlotPickle Studio 2.0.70" --draft --notes "Screenplay Study adds four curated, link-only references and original exercises. The package retains the existing Studio connection. Hosted Studio 2.0.70 passed a signed-in catalogue lookup. Known Windows limitation: the installed plugin can show Could not open app from ChatGPT; this was not fixed by the release. Use hosted Studio for the verified lookup. Neither the ZIP nor the tagged source snapshot bundles educational screenplay PDFs. The broader 200-file index is separate work." "$FILE" SHA256SUMS.txt
+          gh release view "$TAG" --json isDraft,targetCommitish,assets | jq -e --arg source "$SOURCE" --arg file "$FILE" '.isDraft and .targetCommitish == $source and ([.assets[].name] | sort) == ([$file,"SHA256SUMS.txt"] | sort)'
+          gh release download "$TAG" --dir "$RUNNER_TEMP/draft-check"
+          cmp "$FILE" "$RUNNER_TEMP/draft-check/$FILE"
+          cmp SHA256SUMS.txt "$RUNNER_TEMP/draft-check/SHA256SUMS.txt"
+          gh release edit "$TAG" --draft=false --latest
+          test "$(gh api "repos/$GH_REPO/git/ref/tags/$TAG" --jq '.object.sha')" = "$SOURCE"
+          mkdir "$RUNNER_TEMP/public-check"
+          for asset in "$FILE" SHA256SUMS.txt; do
+            curl --fail --location --silent --show-error --retry 3 "https://github.com/$GH_REPO/releases/download/$TAG/$asset" -o "$RUNNER_TEMP/public-check/$asset"
+            cmp "$asset" "$RUNNER_TEMP/public-check/$asset"
+          done
