@@ -1,6 +1,6 @@
 {
   "schema": "plotpickle.engineering.release-index.v1",
-  "currentVersion": "2.0.69",
+  "currentVersion": "2.0.70",
   "storagePolicy": {
     "customArchivesPerRelease": 0,
     "bundlePrivateProjectAssets": false,
@@ -213,6 +213,31 @@
       "evidence": "Scoped LEARN release gate: PR #54 prior head 3f802e2766f1aa8dd3ca964a724d916e4f1c44ca passed required checks. Local hosted package authenticated catalogue fixture returned 85 lessons, 14 topics and exact lesson 85, with six hosted regressions green. Existing plugin manifests match the prior release except version, with no MCP files or protected HOME edits in the overlay. Rollback targets remain intact. Not full browser or public-install acceptance.",
       "recordDigest": "768f0462b914bb3a5f8112a084b8e1dac247e95e9f5de04f42f7bd5ac2364477",
       "hostedSourceCommit": "8161e130e239ae1eb8c4e414262cdfd4f7cbfbd8"
+    },
+    {
+      "version": "2.0.70",
+      "state": "LOCKED",
+      "change": "Private plugin: link-only Screenplay Study references and original exercises in LEARN and Elara (#47, PR #55)",
+      "surfaceLockRefs": [
+        "PP-SKIN-V2-HOME-LOCK-2026-11-13-01"
+      ],
+      "patternRefs": [
+        "skills/plotpickle-creative/references/screenplay-study.md",
+        "skills/plotpickle-studio/references/curriculum-and-capabilities.md"
+      ],
+      "inventionRefs": [],
+      "patentFilingRefs": [],
+      "checks": {
+        "unit": true,
+        "integration": true,
+        "preservation": true
+      },
+      "sourceFingerprint": "229f7d956b76d52a1ba7ade3befc31047af9d73d3252a7c2b97c07b7819f9976",
+      "ownerReleaseApproval": "December 3, 2026 UTC: owner explicitly authorized production 2.0.70 via Plugin Creator. Link-only scope excludes directory crawling, PDF import and browser registration.",
+      "rollbackRef": "Retained Plugin Creator release 2.0.69 (pluginrel_6b10cc3af2ac81918cb80409e386b2a1); unchanged hosted Studio and public download 2.0.69.",
+      "deploymentVerified": false,
+      "evidence": "Exact package feature source PR #55 at 70c9bc937a704f11ecd4c7523db49019e94dcd84. Five reference tests and three parser tests passed; curriculum verified at 85 lessons/14 topics. Nine development hosted tests and local browser LEARN passed on separate Site candidate, not deployed in this Plugin Creator release. Both manifests compared to live; only version changed; no MCP, HOME templates, storage or project changes included. Installed Elara behavior is post-deploy verification, not claimed as complete.",
+      "recordDigest": "ef7dd3f6c79bbfc0051d20f77ab1828be6a2a1b40d317f4e1f435379f3961a8b"
     }
   ]
 }

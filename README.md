@@ -63,9 +63,15 @@ The architecture includes two complementary feedback loops: the creator learns t
   <img src="assets/plotpickle-developer-architecture.svg" alt="PlotPickle developer architecture: creative core, host adapters, AI infrastructure, optional tools and two feedback loops for human learning and reviewed system evolution" width="100%">
 </p>
 
-## Private Studio and hosted service 2.0.69
+## Current release versions
 
-The existing private plugin and hosted MCP both report **2.0.69**. LEARN has **85 lessons across 14 topics**, including The Evolution of Storytelling and its flagship lesson, From Ancient Mythology to Star Wars. Screenplay Study and Elara’s six creative disciplines remain available. See [PR #54](https://github.com/BryanHarrisScripts/PlotPickle-Studio/pull/54). The verified public ZIP is also **2.0.69**; browser registration repair is tracked separately for **2.0.70**.
+| Surface | Version | Scope |
+| --- | --- | --- |
+| Private PlotPickle Studio plugin | **2.0.70** | Link-only Screenplay Study reference finder and original exercises in LEARN and Elara ([PR #55](https://github.com/BryanHarrisScripts/PlotPickle-Studio/pull/55)) |
+| Hosted PlotPickle Studio and MCP | **2.0.69** | 85 lessons across 14 topics, including The Evolution of Storytelling ([PR #54](https://github.com/BryanHarrisScripts/PlotPickle-Studio/pull/54)) |
+| Public GitHub ZIP | **2.0.69** | [Published ZIP and checksum](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/tag/v2.0.69) |
+
+The 2.0.70 private update retains the existing Studio connection and does not import third-party PDFs. The hosted finder passed development checks but is not deployed; browser registration remains deferred. See [Studio #47](https://github.com/BryanHarrisScripts/PlotPickle-Studio/issues/47).
 
 ## Public downloads
 
