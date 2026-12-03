@@ -1,10 +1,10 @@
 # Changelog
 
-## 2.0.70 · Private plugin only
+## 2.0.70 · Private plugin and hosted Studio
 
 - Add a link-only Screenplay Study reference finder for LEARN and Elara, with four publisher links and original exercises ([PR #55](https://github.com/BryanHarrisScripts/PlotPickle-Studio/pull/55)).
 - Plugin Creator published and read back both manifests and the exact study files. Installed Elara behavior is not independently verified.
-- Hosted Studio/MCP and public ZIP remain on 2.0.69. No broader indexing, PDF import, browser registration, or project changes.
+- Hosted Studio/MCP 2.0.70 deployed at Site revision 47. The hosted reference search uses the same curated JSON as the plugin; signed-in lookup passed. The public ZIP stays on 2.0.69 while Windows in-chat acceptance is blocked. No broader indexing, PDF import, browser registration, or project changes.
 
 ## 2.0.69 · Private plugin, hosted Studio and public download
 
