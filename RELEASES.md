@@ -4,6 +4,7 @@ This file is a human-readable ledger, not a deployment trigger.
 
 | Version | Plugin Creator release ID | Published | GitHub archive | Notes |
 |---|---|---|---|---|
+| 2.0.70 | pluginrel_6b10d6f12a2881918d5f3d89add48876 | 2026-12-02 (Toronto) | No public 2.0.70 ZIP | Private plugin only. Screenplay Study finder, [PR #55](https://github.com/BryanHarrisScripts/PlotPickle-Studio/pull/55). Installed Elara acceptance and hosted promotion are still open; public 2.0.69 is unchanged. |
 | 2.0.59 | Not independently reconciled | 2026-11-27 (Toronto) | [GitHub release](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/tag/v2.0.59) · [Tagged source](https://github.com/BryanHarrisScripts/PlotPickle-Studio/tree/v2.0.59) | Both repository manifests are 2.0.59. ZIP and checksum published; automated checks reported passed. Connected Services simplified; private Studio working-copy Save → Lock verification. Signed-in production acceptance and exact hosted-source parity not independently verified. |
 | 2.0.58 | Not independently reconciled | 2026-11-27 | [GitHub release](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/tag/v2.0.58) | Superseded by 2.0.59. Direct Studio MCP and ChatGPT OAuth. |
 | 2.0.55 | Private production plugin | 2026-11-26 | [Release files](releases/2.0.55/) | 36 production skills, Pitch Edit standard and approved artwork. The public package uses release branding and the hosted App reference. Independent installation and account isolation remain unverified. |

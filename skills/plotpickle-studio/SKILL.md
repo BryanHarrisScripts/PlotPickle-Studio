@@ -13,7 +13,7 @@ Read `references/locked-interface-agreement-v1.1.md` and `../plotpickle-skin-v2/
 
 **Skin V2 HOME has exactly five selectable cards, in order:** 1 Meet Elara; 2 Learn; 3 Storyboard; 4 **Library / Your Stories**; 5 Connected Services. Approved and locked 2026-11-13 under `PP-SKIN-V2-HOME-LOCK-2026-11-13-01`. Skin V1 child Storyboard/Image Review rules survive; Editor layout is documented draft, not visually locked.
 
-For Meet Elara and discipline requests, use [Elara Creative Intelligence](../plotpickle-elara/SKILL.md) in the same conversation. For Screenplay Study, use the Creative skill’s verified lesson inventory and the [Screenplay Study workflow](../plotpickle-creative/references/screenplay-study.md).
+For Meet Elara and discipline requests, use [Elara Creative Intelligence](../plotpickle-elara/SKILL.md) in the same conversation. For Screenplay Study, use the Creative skill’s verified lesson inventory and the [Screenplay Study workflow](../plotpickle-creative/references/screenplay-study.md). When asked to find references from LEARN, use the packaged reference catalogue within Screenplay Study; reference-only entries are not lessons and do not change curriculum counts.
 
 Use host-supported real in-chat controls and local selections; project/review/edit actions require exact authorized tool calls, version/hash guards and readback. A successful tool response by itself does not verify a rendered UI. HOME entry is read-only.
 

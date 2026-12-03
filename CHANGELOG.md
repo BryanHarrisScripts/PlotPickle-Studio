@@ -1,10 +1,16 @@
 # Changelog
 
+## 2.0.70 · Private plugin only
+
+- Add a link-only Screenplay Study reference finder for LEARN and Elara, with four publisher links and original exercises ([PR #55](https://github.com/BryanHarrisScripts/PlotPickle-Studio/pull/55)).
+- Plugin Creator published and read back both manifests and the exact study files. Installed Elara behavior is not independently verified.
+- Hosted Studio/MCP and public ZIP remain on 2.0.69. No broader indexing, PDF import, browser registration, or project changes.
+
 ## 2.0.69 · Private plugin, hosted Studio and public download
 
 - Add The Evolution of Storytelling as topic 14, with lesson 85, From Ancient Mythology to Star Wars ([PR #54](https://github.com/BryanHarrisScripts/PlotPickle-Studio/pull/54)).
 - Verify the same lesson and catalogue on the existing private plugin and hosted MCP, with unchanged connection and saved Studio state.
-- Publish the checksum-verified [public 2.0.69 ZIP](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/tag/v2.0.69) and update the website download. The plugin ZIP and tagged source archives omit screenplay PDFs. Browser registration remains separate for 2.0.70.
+- Publish the checksum-verified [public 2.0.69 ZIP](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/tag/v2.0.69) and update the website download. The plugin ZIP and tagged source archives omit screenplay PDFs. Browser registration is deferred.
 
 ## 2.0.68 · Private plugin and hosted Studio
 
