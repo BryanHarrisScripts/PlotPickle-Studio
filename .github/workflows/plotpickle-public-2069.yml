@@ -1,0 +1,67 @@
+name: Publish the verified public PlotPickle 2.0.69 download
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/plotpickle-public-2069.yml']
+permissions:
+  contents: read
+jobs:
+  publish-2-0-69:
+    if: github.repository == 'BryanHarrisScripts/PlotPickle-Studio' && github.event.before == 'db27f25764bdfbd108c4d26498a8223ca9f4b04a'
+    runs-on: ubuntu-latest
+    concurrency: plotpickle-public-release-2-0-69
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: BryanHarrisScripts/PlotPickle-Studio
+      TAG: v2.0.69
+      FILE: PlotPickle-Studio-2.0.69.zip
+      SOURCE: 96ec9b38051737fc54b747a87b907b8e3e370b98
+      TREE: d8eb15f35286db35425191f67fa1114ac88b5965
+      EXPECTED_SHA256: 8f894e3ac31f49c89750864d35b1f7ddfd6c7ffe9944648fa88cb5a6f61be9fc
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 96ec9b38051737fc54b747a87b907b8e3e370b98
+          persist-credentials: false
+      - name: Build exact accepted source and verify the public package
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$SOURCE"
+          test "$(git rev-parse HEAD^{tree})" = "$TREE"
+          test -z "$(git ls-files -- '*.[pP][dD][fF]' education/screenplays)"
+          python3 skills/plotpickle-release-lock/scripts/release_lock.py check --version 2.0.69
+          python3 skills/plotpickle-creative/scripts/test-embedded-curriculum.py
+          python3 scripts/package_studio_download.py --check-live --tag "$TAG"
+          cd dist
+          printf '%s  %s\n' "$EXPECTED_SHA256" "$FILE" | diff - SHA256SUMS.txt
+          sha256sum -c SHA256SUMS.txt
+          python3 -m zipfile -t "$FILE"
+          python3 - "$FILE" <<'PY'
+          import json, sys, zipfile
+          with zipfile.ZipFile(sys.argv[1]) as z:
+              assert all(not p.lower().endswith('.pdf') and not p.lower().startswith('education/') for p in z.namelist())
+              d = json.loads(z.read('skills/plotpickle-creative/data/curriculum-index.json'))
+              assert (d['lessonCount'], d['topicCount']) == (85, 14)
+          PY
+      - name: Publish once and independently verify the public download
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd dist
+          if gh release view "$TAG" >/dev/null 2>&1; then exit 1; fi
+          if git ls-remote --exit-code --tags "https://github.com/$GH_REPO.git" "refs/tags/$TAG" >/dev/null; then exit 1; else test "$?" = 2; fi
+          gh release create "$TAG" --target "$SOURCE" --title "PlotPickle Studio 2.0.69" --draft --notes "Public download synchronized with Studio 2.0.69. LEARN includes 85 lessons in 14 topics, including The Evolution of Storytelling. The package preserves the existing Studio connection. Browser-launch repair is tracked separately for 2.0.70. Both the plugin archive and the tagged source snapshot omit educational screenplay PDFs." "$FILE" SHA256SUMS.txt
+          gh release view "$TAG" --json isDraft,targetCommitish,assets | jq -e --arg source "$SOURCE" --arg file "$FILE" '.isDraft and .targetCommitish == $source and ([.assets[].name] | sort) == ([$file,"SHA256SUMS.txt"] | sort)'
+          gh release download "$TAG" --dir "$RUNNER_TEMP/draft-check"
+          cmp "$FILE" "$RUNNER_TEMP/draft-check/$FILE"
+          cmp SHA256SUMS.txt "$RUNNER_TEMP/draft-check/SHA256SUMS.txt"
+          gh release edit "$TAG" --draft=false --latest
+          test "$(gh api "repos/$GH_REPO/git/ref/tags/$TAG" --jq '.object.sha')" = "$SOURCE"
+          mkdir "$RUNNER_TEMP/public-check"
+          for asset in "$FILE" SHA256SUMS.txt; do
+            curl --fail --location --silent --show-error --retry 3 "https://github.com/$GH_REPO/releases/download/$TAG/$asset" -o "$RUNNER_TEMP/public-check/$asset"
+            cmp "$asset" "$RUNNER_TEMP/public-check/$asset"
+          done
