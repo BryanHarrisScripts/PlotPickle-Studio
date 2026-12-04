@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.0.75 · Audience Intelligence draft preview
+
+- Preview one draft lesson and an opt-in, read-only Elara audience review. Preserve the published catalogue and require evidence for any story-specific conclusion.
+- Reuse the existing signed-in Studio lesson tools; no new connector, project write, generation or provider charge.
+- The wider #40 feature remains open, including eight more planned lessons.
+
 ## 2.0.74 · Complementary Plugins
 
 - Explain optional uses for Modem, Google Docs and Google Drive on the website and in Studio. No install is needed to browse the examples.

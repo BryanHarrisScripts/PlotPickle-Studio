@@ -24,3 +24,5 @@ When the user asks how storytelling changed across cultures or media, or how a h
 
 ## Audience Experience review (pilot)
 For an explicit request such as “Review the audience experience of this excerpt,” follow [Audience Experience Review](references/audience-experience.md). For a request to try the lesson, use [A Question Worth Following](references/audience-pilot-lesson.md), clearly labeled as a draft preview, not a published Learn entry. Do not run this workflow automatically, and do not use Story Graph, access another project, or write or submit anything.
+
+In ordinary Chat, fetch this draft using the existing signed-in Studio lesson tool: `studio_get_lesson` with topic `audience-psychology` and lessonId `audience-information-gap`. The hosted response contains the lesson and review guidance, and is explicitly excluded from published LEARN totals. Use it for either pilot prompt when packaged references are not accessible. If neither approved source is accessible, disclose that the pilot was not loaded. A generic excerpt review does not prove the pilot loaded.

@@ -1,6 +1,6 @@
 {
   "schema": "plotpickle.engineering.release-index.v1",
-  "currentVersion": "2.0.74",
+  "currentVersion": "2.0.75",
   "storagePolicy": {
     "customArchivesPerRelease": 0,
     "bundlePrivateProjectAssets": false,
@@ -341,6 +341,32 @@
       "evidence": "Static public and Studio cards and local status-policy tests; no live optional provider run or actual transfer claimed. Hosted and package acceptance readback separate.",
       "ownerReleaseApproval": "2026-12-04 UTC: Bryan approved implementing and publishing the Complementary Plugins surface in the existing PlotPickle Studio release.",
       "recordDigest": "475eae1b4b4efd6dd6b9e8c1ed978dd7b5a883558b944c029ab6601cb30ac652"
+    },
+    {
+      "version": "2.0.75",
+      "state": "LOCKED",
+      "change": "Audience Intelligence read-only draft preview (#40) on existing plugin and hosted lesson tools.",
+      "surfaceLockRefs": [
+        "PP-SKIN-V2-HOME-LOCK-2026-11-13-01"
+      ],
+      "patternRefs": [
+        "skills/plotpickle-elara/references/audience-experience.md",
+        "skills/plotpickle-elara/references/audience-pilot-lesson.md",
+        "docs/developer-briefs/audience-intelligence-hosted-preview/README.md"
+      ],
+      "inventionRefs": [],
+      "patentFilingRefs": [],
+      "checks": {
+        "unit": true,
+        "integration": true,
+        "preservation": true
+      },
+      "sourceFingerprint": "53f2899f88b45687b59c67b9911ced5d9c995e38fc98651c05e45f0dc548b1aa",
+      "rollbackRef": "Private plugin and public ZIP 2.0.74; Sites revision 59. Existing OAuth identity and story data unchanged.",
+      "deploymentVerified": false,
+      "evidence": "Eight evidence tests, 13 isolated hosted regression tests, unchanged 85/14 publication inventory; exact live lesson and ordinary Chat post-deploy acceptance pending.",
+      "ownerReleaseApproval": "2026-12-04 UTC: Bryan Harris explicitly approved the #40 draft preview for production as 2.0.75.",
+      "recordDigest": "6661d5f124a3f22fa3cb63ce9975d6a09a54f1e91d4c2abd1df4901cddcac009"
     }
   ]
 }
