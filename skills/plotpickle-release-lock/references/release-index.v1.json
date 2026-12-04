@@ -1,6 +1,6 @@
 {
   "schema": "plotpickle.engineering.release-index.v1",
-  "currentVersion": "2.0.76",
+  "currentVersion": "2.0.77",
   "storagePolicy": {
     "customArchivesPerRelease": 0,
     "bundlePrivateProjectAssets": false,
@@ -393,6 +393,32 @@
       "evidence": "Eight embedded curriculum tests, seven bridge tests, four package tests, eight audience evidence tests, 13 isolated hosted tests and nine exact packaged/hosted records checked via the built router. No new OAuth binding.",
       "ownerReleaseApproval": "2026-12-04 UTC: Bryan asked to implement, test, and move all eight remaining Audience Psychology lessons to production.",
       "recordDigest": "06fe6b50ca57299b12afdc243965e4c2e139cef4245fb378ac7528014a9e4f0b"
+    },
+    {
+      "version": "2.0.77",
+      "state": "LOCKED",
+      "change": "Add the optional read-only 24-Block Audience Experience Story Map overlay from #40; keep all nine lessons and defer remaining integrations to #70.",
+      "surfaceLockRefs": [
+        "PP-SKIN-V2-HOME-LOCK-2026-11-13-01"
+      ],
+      "patternRefs": [
+        "skills/plotpickle-creative/data/learn/audience-psychology.json",
+        "skills/plotpickle-elara/references/audience-experience.md",
+        "docs/developer-briefs/audience-intelligence.md"
+      ],
+      "inventionRefs": [],
+      "patentFilingRefs": [],
+      "checks": {
+        "unit": true,
+        "integration": true,
+        "preservation": true
+      },
+      "sourceFingerprint": "a0d80e03c0e51c8ddf21548be4e169fb8937437475d203034cba7b7271fd848f",
+      "rollbackRef": "Prior private plugin and public package 2.0.76 plus published Site revision 62; story state was not migrated.",
+      "deploymentVerified": false,
+      "evidence": "Hosted candidate passed desktop and narrow embedded browser interaction with synthetic source; resolved lessons, Mini-Blocks, exact source, sparse gaps, and no writes. Rebuilt 2.0.77 Site source 56f182bfcc895edee84b46eea412607608a1a332 passed 9 hosted regression tests and built router, script syntax and catalogue checks. Private plugin identity and connection unchanged.",
+      "ownerReleaseApproval": "2026-12-04 UTC: Bryan requested the tested overlay and preceding work be wrapped into production 2.0.77.",
+      "recordDigest": "df15f50c6be6e41033471de05b034662e7035d53de06f0e08381fd06951d4d99"
     }
   ]
 }
