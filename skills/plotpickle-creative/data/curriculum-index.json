@@ -3,8 +3,8 @@
   "catalogueOrigin": "BryanHarrisScripts/PlotPickle learn/index.json and PlotPickle Studio additions",
   "sourceRef": "72e6f9e141b7a7c6b1ed3302bca49b16b1c060e8 (canonical PlotPickle main, 2026-11-05)",
   "canonicalCurriculumVersion": "2.0",
-  "lessonCount": 85,
-  "sourceCount": 105,
+  "lessonCount": 94,
+  "sourceCount": 119,
   "topics": [
     {
       "id": "foundations",
@@ -131,8 +131,17 @@
       "sources": 7,
       "gitBlobSha1": "723f89a3f22bd96294110c8a942fbe337f83294b",
       "completion": "complete"
+    },
+    {
+      "id": "audience-psychology",
+      "title": "Audience Psychology",
+      "file": "audience-psychology.json",
+      "lessons": 9,
+      "sources": 14,
+      "gitBlobSha1": "c0ba66bbed5c24819ab1271863e1b677f225654a",
+      "completion": "complete"
     }
   ],
   "fullArchiveBundledInV08": true,
-  "topicCount": 14
+  "topicCount": 15
 }

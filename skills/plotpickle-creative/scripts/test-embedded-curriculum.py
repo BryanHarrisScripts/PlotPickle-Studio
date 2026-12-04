@@ -54,6 +54,20 @@ class EmbeddedCurriculumAcceptance(unittest.TestCase):
         self.assertTrue(all(s['url'].startswith('https://') for s in lesson['sources']))
         self.assertEqual({s['id'].removeprefix(topic_id + '-') for s in lesson['sources']},
                          {'gilgamesh', 'popol-vuh', 'joyce-vico', 'joyce-archive', 'campbell', 'lucas', 'carr'})
+    def test_audience_psychology_is_complete_and_source_scoped(self):
+        records = bridge.verified_library(self.index, self.base)
+        lookup = {(topic['id'], lesson['id']): lesson for topic, data in records for lesson in data['lessons']}
+        audience = [lesson for (topic, _), lesson in lookup.items() if topic == 'audience-psychology']
+        self.assertEqual(self.index['lessonCount'], 94)
+        self.assertEqual(self.index['topicCount'], 15)
+        self.assertEqual([lesson['number'] for lesson in audience], list(range(86, 95)))
+        self.assertEqual(len(audience), 9)
+        self.assertEqual(lookup[('audience-psychology','audience-information-gap')]['title'], 'A Question Worth Following')
+        for lesson in audience:
+            self.assertTrue(lesson['exercise'] and lesson['reflection'])
+            self.assertEqual(len(lesson['reviewQuestions']), 2)
+            self.assertTrue(all(src['url'].startswith('https://') and src['evidenceLimit'] for src in lesson['sources']))
+            self.assertTrue(all((ref['topic'], ref['id']) in lookup for ref in lesson['relatedLessons']))
     def test_partial_library_fail_closed(self):
         with tempfile.TemporaryDirectory() as tmp:
             d=Path(tmp)

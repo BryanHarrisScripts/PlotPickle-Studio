@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.0.76 · Audience Psychology curriculum
+
+- Publish the eight new #40 lessons and promote the existing draft preview as lesson 88. The new topic contains nine lessons, with original exercises, reflection, review questions, and scoped sources.
+- Keep all prior lesson IDs and numbers: Learn now serves 94 lessons across 15 topics, with coordinated hosted, Chat, and packaged learning content.
+- Read-only teaching and review only; optional Story Map overlay and related workflow integrations remain open under #40.
+
 ## 2.0.75 · Audience Intelligence draft preview
 
 - Preview one draft lesson and an opt-in, read-only Elara audience review. Preserve the published catalogue and require evidence for any story-specific conclusion.

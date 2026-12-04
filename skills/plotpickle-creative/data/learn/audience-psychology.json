@@ -1,0 +1,736 @@
+{
+  "schemaVersion": "2.0",
+  "topic": {
+    "id": "audience-psychology",
+    "title": "Audience Psychology"
+  },
+  "lessonCount": 9,
+  "sourceCount": 14,
+  "lessons": [
+    {
+      "id": "audience-five-stages",
+      "number": 86,
+      "topic": "audience-psychology",
+      "title": "The Five Stages of Audience Engagement",
+      "duration": "12–15 min",
+      "overview": "Use five questions to see what a scene asks of its audience, without grading it or forcing a formula.",
+      "objectives": [
+        "Identify where a beat invites attention, curiosity, connection, resolution or resonance.",
+        "Change a weak transition without forcing every stage onto every scene."
+      ],
+      "sections": [
+        {
+          "heading": "The craft idea",
+          "paragraphs": [
+            "Stop asks what earns attention. Stay asks what makes continuing worthwhile. Feel asks whose choice carries a human cost. Finish asks what promise the ending fulfills or deliberately leaves open. Send asks what image, idea or feeling might linger. These lenses can overlap, repeat or go unused. Sharing is not a success criterion."
+          ]
+        },
+        {
+          "heading": "Original example",
+          "paragraphs": [
+            "During a village radio show, a clockmaker hears a caller recognize a ticking clock she has been told to silence. She must choose between cutting the broadcast and letting the caller hear one last chime. The chime resolves her immediate choice without identifying the caller."
+          ]
+        },
+        {
+          "heading": "Visual map",
+          "paragraphs": [
+            "Sound → question → choice → chime → echo"
+          ]
+        },
+        {
+          "heading": "Evidence limits",
+          "paragraphs": [
+            "Practitioner inspiration for the five-stage lens, not controlled evidence or a performance guarantee. No article material or visuals reproduced."
+          ]
+        }
+      ],
+      "exercise": "Mark one cue and one possible audience response for each applicable stage. Revise one transition only. Compare this scene with a longer version in which the same stages can recur.",
+      "apply": "Use a short excerpt or a deliberately invented example. Keep observations, possible readings and actual feedback separate. Do not change the saved story.",
+      "reflection": "Which beat needs more space rather than a sharper hook?",
+      "checklist": [
+        "Name the evidence for each craft observation.",
+        "Tag uncertainty and distinguish audience feedback from inference.",
+        "Keep any unapproved change optional."
+      ],
+      "reviewQuestions": [
+        "Can a scene fulfill one promise while leaving another open?",
+        "What can count as resonance if nobody shares the story?"
+      ],
+      "relatedLessons": [
+        {
+          "topic": "foundations",
+          "id": "essentials-experience",
+          "number": 73,
+          "title": "Build the Story Experience"
+        },
+        {
+          "topic": "theme",
+          "id": "essentials-theme",
+          "number": 76,
+          "title": "Make Theme a Dramatic Argument"
+        }
+      ],
+      "sources": [
+        {
+          "id": "audience-five-stages-source-1",
+          "title": "Short-form storytelling masterclass",
+          "publisher": "Tuan Le",
+          "url": "https://x.com/tuanle/status/2127094045239566601",
+          "content": "Tuan Le: Practitioner inspiration for the five-stage lens, not controlled evidence or a performance guarantee. No article material or visuals reproduced.",
+          "usage": "reference only; original PlotPickle paraphrase",
+          "evidenceLimit": "Practitioner inspiration for the five-stage lens, not controlled evidence or a performance guarantee. No article material or visuals reproduced."
+        }
+      ]
+    },
+    {
+      "id": "audience-expectation-surprise",
+      "number": 87,
+      "topic": "audience-psychology",
+      "title": "Familiarity, Expectation and Surprise",
+      "duration": "12–15 min",
+      "overview": "Make a turn surprising on first view and coherent on a second.",
+      "objectives": [
+        "Identify the cue that sets an expectation.",
+        "Design a change that alters stakes, choices or interpretation without random novelty."
+      ],
+      "sections": [
+        {
+          "heading": "The craft idea",
+          "paragraphs": [
+            "A familiar convention can offer a starting point, not a universal agreement about what happens next. Ask what is recognizable, what changes and why the change matters. These three questions are a craft aid, not a scoring model."
+          ]
+        },
+        {
+          "heading": "Original example",
+          "paragraphs": [
+            "A baker takes a dough-covered apron to lost-and-found. The clerk asks for the name sewn inside, then lifts an identical apron off her own chair. We can follow the routine while the matching object changes the ownership question."
+          ]
+        },
+        {
+          "heading": "Visual map",
+          "paragraphs": [
+            "Familiar cue → expectation → meaningful deviation → new implication"
+          ]
+        },
+        {
+          "heading": "Evidence limits",
+          "paragraphs": [
+            "Research on repeated exposure and attitudes to stimuli, not evidence that film conventions increase retention.",
+            "Narrative ordering and affect in specific examples, not a universal preference rule."
+          ]
+        }
+      ],
+      "exercise": "Write one beat three ways: meet the convention, overturn it with an earlier clue, and order it by association instead. Ask a reader what they expected and which detail changed their reading.",
+      "apply": "Use a short excerpt or a deliberately invented example. Keep observations, possible readings and actual feedback separate. Do not change the saved story.",
+      "reflection": "Could the expected result be more satisfying than the twist?",
+      "checklist": [
+        "Name the evidence for each craft observation.",
+        "Tag uncertainty and distinguish audience feedback from inference.",
+        "Keep any unapproved change optional."
+      ],
+      "reviewQuestions": [
+        "What makes a surprise meaningful rather than merely novel?",
+        "How can you support a twist without announcing it?"
+      ],
+      "relatedLessons": [
+        {
+          "topic": "theme",
+          "id": "mood-colour-visual-language",
+          "number": 16,
+          "title": "Mood, Colour and Visual Language"
+        },
+        {
+          "topic": "theme",
+          "id": "ai-revision-theme-motif-foreshadowing",
+          "number": 38,
+          "title": "Theme, motif and foreshadowing pass"
+        }
+      ],
+      "sources": [
+        {
+          "id": "audience-expectation-surprise-source-1",
+          "title": "Attitudinal Effects of Mere Exposure (1968)",
+          "publisher": "Robert B. Zajonc",
+          "url": "https://doi.org/10.1037/h0025848",
+          "content": "Robert B. Zajonc: Research on repeated exposure and attitudes to stimuli, not evidence that film conventions increase retention.",
+          "usage": "reference only; original PlotPickle paraphrase",
+          "evidenceLimit": "Research on repeated exposure and attitudes to stimuli, not evidence that film conventions increase retention."
+        },
+        {
+          "id": "audience-expectation-surprise-source-2",
+          "title": "Stories Are to Entertain (1982)",
+          "publisher": "William F. Brewer and Edward H. Lichtenstein",
+          "url": "https://www.sciencedirect.com/science/article/pii/0378216682900212",
+          "content": "William F. Brewer and Edward H. Lichtenstein: Narrative ordering and affect in specific examples, not a universal preference rule.",
+          "usage": "reference only; original PlotPickle paraphrase",
+          "evidenceLimit": "Narrative ordering and affect in specific examples, not a universal preference rule."
+        }
+      ]
+    },
+    {
+      "id": "audience-information-gap",
+      "number": 88,
+      "topic": "audience-psychology",
+      "title": "A Question Worth Following",
+      "duration": "10–15 min",
+      "overview": "Distinguish productive curiosity from confusion and place a clue without spoiling the intended ambiguity.",
+      "objectives": [
+        "Give the audience a specific question to follow.",
+        "Separate a missing answer from a missing immediate goal."
+      ],
+      "sections": [
+        {
+          "heading": "The craft idea",
+          "paragraphs": [
+            "A mystery offers something specific to wonder about. Confusion can arise when the audience cannot tell which detail matters or what the character wants. Make the immediate action clear while keeping the answer open."
+          ]
+        },
+        {
+          "heading": "Original example",
+          "paragraphs": [
+            "At the depot, June must hand in an unclaimed envelope before the final bus leaves. It is dated tomorrow. She pushes it through the locked dispatch office’s slot, and someone pushes it back. The final beat changes the question without explaining who is behind the door."
+          ]
+        },
+        {
+          "heading": "Visual map",
+          "paragraphs": [
+            "Clear goal → specific question → clue or payoff"
+          ]
+        },
+        {
+          "heading": "Evidence limits",
+          "paragraphs": [
+            "The paper proposes an information-gap account of curiosity. This scene exercise is an original application, not evidence of measured film audience response."
+          ]
+        }
+      ],
+      "exercise": "Choose three moments: what is known, what could prompt a question, and the next clue or payoff. Compare a version with a clearer early goal to a version with a later clue. Ask an optional reader what they wanted to know, and note their response separately.",
+      "apply": "Use a short excerpt or a deliberately invented example. Keep observations, possible readings and actual feedback separate. Do not change the saved story.",
+      "reflection": "Did the revision clarify what was happening or give away the mystery?",
+      "checklist": [
+        "Name the evidence for each craft observation.",
+        "Tag uncertainty and distinguish audience feedback from inference.",
+        "Keep any unapproved change optional."
+      ],
+      "reviewQuestions": [
+        "Which detail gives the audience something specific to wonder about?",
+        "Can they follow the action without knowing the answer?"
+      ],
+      "relatedLessons": [
+        {
+          "topic": "revision",
+          "id": "ai-revision-pacing-repetition",
+          "number": 36,
+          "title": "Pacing and repetition pass"
+        },
+        {
+          "topic": "foundations",
+          "id": "essentials-experience",
+          "number": 73,
+          "title": "Build the Story Experience"
+        }
+      ],
+      "sources": [
+        {
+          "id": "audience-information-gap-source-1",
+          "title": "The Psychology of Curiosity: A Review and Reinterpretation (1994)",
+          "publisher": "George Loewenstein",
+          "url": "https://www.cmu.edu/dietrich/sds/docs/loewenstein/PsychofCuriosity.pdf",
+          "content": "George Loewenstein: The paper proposes an information-gap account of curiosity. This scene exercise is an original application, not evidence of measured film audience response.",
+          "usage": "reference only; original PlotPickle paraphrase",
+          "evidenceLimit": "The paper proposes an information-gap account of curiosity. This scene exercise is an original application, not evidence of measured film audience response."
+        }
+      ]
+    },
+    {
+      "id": "audience-orientation-credibility",
+      "number": 89,
+      "topic": "audience-psychology",
+      "title": "Audience Orientation and Credibility",
+      "duration": "12–15 min",
+      "overview": "Orient the audience early without explaining the whole story or asking them to trust an unsupported claim.",
+      "objectives": [
+        "Show who acts, where, and toward what immediate goal.",
+        "Separate directly observed facts from memory, reconstruction, or inference."
+      ],
+      "sections": [
+        {
+          "heading": "The craft idea",
+          "paragraphs": [
+            "Make the actionable situation clear and withhold only what you intend to leave open. In fiction, credibility comes from how a cue fits established rules. In nonfiction, a confident speaker or polished image does not verify a fact; identify recollection and reconstruction as such."
+          ]
+        },
+        {
+          "heading": "Original example",
+          "paragraphs": [
+            "At an empty pool, Nia hears three knocks below a drain. A sign says the pool closes at six and she checks a key marked Pump Room. Her next action is legible without revealing the source of the noise. A documentary re-creation of the key shot would be labelled, not passed off as archival evidence."
+          ]
+        },
+        {
+          "heading": "Visual map",
+          "paragraphs": [
+            "Who / where / goal → observable cue → inference → deliberate unknown"
+          ]
+        },
+        {
+          "heading": "Evidence limits",
+          "paragraphs": [
+            "A model of how readers track events in narratives, not a universal screen checklist.",
+            "Studied source credibility and communication effects; an authority cue never establishes truth by itself."
+          ]
+        }
+      ],
+      "exercise": "Show a reader the first paragraph or twenty seconds. Ask what the protagonist wants, what the material verifies, and what they are guessing. Add the smallest cue that corrects a misunderstanding without exposing the mystery.",
+      "apply": "Use a short excerpt or a deliberately invented example. Keep observations, possible readings and actual feedback separate. Do not change the saved story.",
+      "reflection": "What can you cut after making the immediate goal clear?",
+      "checklist": [
+        "Name the evidence for each craft observation.",
+        "Tag uncertainty and distinguish audience feedback from inference.",
+        "Keep any unapproved change optional."
+      ],
+      "reviewQuestions": [
+        "What distinguishes purposeful disorientation from an accidentally missing cue?",
+        "How should an apparent archive image be labelled if it was reconstructed?"
+      ],
+      "relatedLessons": [
+        {
+          "topic": "foundations",
+          "id": "loglines-that-carry-the-movie",
+          "number": 15,
+          "title": "Loglines That Carry the Movie"
+        },
+        {
+          "topic": "revision",
+          "id": "ai-revision-pacing-repetition",
+          "number": 36,
+          "title": "Pacing and repetition pass"
+        }
+      ],
+      "sources": [
+        {
+          "id": "audience-orientation-credibility-source-1",
+          "title": "The Construction of Situation Models in Narrative Comprehension (1995)",
+          "publisher": "Rolf A. Zwaan, Mark C. Langston and Arthur C. Graesser",
+          "url": "https://doi.org/10.1111/j.1467-9280.1995.tb00513.x",
+          "content": "Rolf A. Zwaan, Mark C. Langston and Arthur C. Graesser: A model of how readers track events in narratives, not a universal screen checklist.",
+          "usage": "reference only; original PlotPickle paraphrase",
+          "evidenceLimit": "A model of how readers track events in narratives, not a universal screen checklist."
+        },
+        {
+          "id": "audience-orientation-credibility-source-2",
+          "title": "The Influence of Source Credibility on Communication Effectiveness (1951)",
+          "publisher": "Carl I. Hovland and Walter Weiss",
+          "url": "https://doi.org/10.1086/266350",
+          "content": "Carl I. Hovland and Walter Weiss: Studied source credibility and communication effects; an authority cue never establishes truth by itself.",
+          "usage": "reference only; original PlotPickle paraphrase",
+          "evidenceLimit": "Studied source credibility and communication effects; an authority cue never establishes truth by itself."
+        }
+      ]
+    },
+    {
+      "id": "audience-transportation-coupling",
+      "number": 90,
+      "topic": "audience-psychology",
+      "title": "Narrative Transportation and Neural Coupling",
+      "duration": "15–20 min",
+      "overview": "Revise narration for comprehension while keeping absorption and measured neural activity distinct.",
+      "objectives": [
+        "Describe the difference between understanding a story, reported absorption, and neural coupling.",
+        "Compare narration versions using actual listener paraphrases."
+      ],
+      "sections": [
+        {
+          "heading": "The craft idea",
+          "paragraphs": [
+            "Narrative transportation describes absorption in a story; it can be studied by asking people about their experience. Neural coupling refers here to relationships between measured speaker and listener activity in a particular spoken-story study. Neither is a viewer score, mind-reading method or proof a sensory rewrite caused synchronization."
+          ]
+        },
+        {
+          "heading": "Original example",
+          "paragraphs": [
+            "A ferry mechanic hears a bolt rattle in a mug as the pier engine quiets. Saying that Mara skipped the last safety check to catch the tide connects the sound to an action with a cost. Saying the arrangements were unusual signals trouble without clarifying the choice."
+          ]
+        },
+        {
+          "heading": "Visual map",
+          "paragraphs": [
+            "Concrete cue → listener paraphrase  |  reported absorption and brain measurements are separate evidence"
+          ]
+        },
+        {
+          "heading": "Evidence limits",
+          "paragraphs": [
+            "Experiments on written narratives; not a film retention test.",
+            "Specific fMRI spoken-story study, not a causal screenplay recipe or a way to read thoughts."
+          ]
+        }
+      ],
+      "exercise": "Write two ten-second narrations with the same event and stakes: one uses a relevant, concrete cue; one uses an abstract explanation. Ask a listener to paraphrase what happened and name the detail that helped. Compare their words with your guess.",
+      "apply": "Use a short excerpt or a deliberately invented example. Keep observations, possible readings and actual feedback separate. Do not change the saved story.",
+      "reflection": "When might an abstract phrase better serve the tone?",
+      "checklist": [
+        "Name the evidence for each craft observation.",
+        "Tag uncertainty and distinguish audience feedback from inference.",
+        "Keep any unapproved change optional."
+      ],
+      "reviewQuestions": [
+        "What can accurate paraphrase establish, and what can it not establish?",
+        "Why would it be misleading to say a rewrite synchronized viewers’ brains?"
+      ],
+      "relatedLessons": [
+        {
+          "topic": "structure",
+          "id": "24b-reflection",
+          "number": 26,
+          "title": "Setup, Payoff and the Closing Image"
+        },
+        {
+          "topic": "character",
+          "id": "characters-choice-proof",
+          "number": 58,
+          "title": "Prove Character Through Choice"
+        }
+      ],
+      "sources": [
+        {
+          "id": "audience-transportation-coupling-source-1",
+          "title": "The Role of Transportation in the Persuasiveness of Public Narratives (2000)",
+          "publisher": "Melanie C. Green and Timothy C. Brock",
+          "url": "https://doi.org/10.1037/0022-3514.79.5.701",
+          "content": "Melanie C. Green and Timothy C. Brock: Experiments on written narratives; not a film retention test.",
+          "usage": "reference only; original PlotPickle paraphrase",
+          "evidenceLimit": "Experiments on written narratives; not a film retention test."
+        },
+        {
+          "id": "audience-transportation-coupling-source-2",
+          "title": "Speaker–Listener Neural Coupling Underlies Successful Communication (2010)",
+          "publisher": "Greg J. Stephens, Lauren J. Silbert and Uri Hasson",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC2922522/",
+          "content": "Greg J. Stephens, Lauren J. Silbert and Uri Hasson: Specific fMRI spoken-story study, not a causal screenplay recipe or a way to read thoughts.",
+          "usage": "reference only; original PlotPickle paraphrase",
+          "evidenceLimit": "Specific fMRI spoken-story study, not a causal screenplay recipe or a way to read thoughts."
+        }
+      ]
+    },
+    {
+      "id": "audience-personal-meaning",
+      "number": 91,
+      "topic": "audience-psychology",
+      "title": "Personal Meaning and Emotional Investment",
+      "duration": "15–20 min",
+      "overview": "Let a visible choice and consequence carry a value rather than telling viewers how to feel.",
+      "objectives": [
+        "Name the action, practical result and possible value at stake separately.",
+        "Support an intended interpretation without closing off other plausible readings."
+      ],
+      "sections": [
+        {
+          "heading": "The craft idea",
+          "paragraphs": [
+            "A character’s goal names what they are trying to do. A possible value names why doing it might matter. Connect action, consequence and stakes as a writing lens, not an assessment of anyone’s private feelings."
+          ]
+        },
+        {
+          "heading": "Original example",
+          "paragraphs": [
+            "On the bakery’s last night, Lio takes the family’s brass rolling pin out of a keepsake box and leaves it beside the apprentice’s coat. The apprentice takes it to a new job. Earlier cues might make the gesture read as continuity, surrender, or both."
+          ]
+        },
+        {
+          "heading": "Visual map",
+          "paragraphs": [
+            "Visible choice → practical consequence → possible human value"
+          ]
+        },
+        {
+          "heading": "Evidence limits",
+          "paragraphs": [
+            "Consumer research relating attributes and values. The lesson borrows that distinction only as a creative analogy, not a model of audience response."
+          ]
+        }
+      ],
+      "exercise": "Pick one small action. Write down what it changes and two values it might suggest. Add an earlier cue for your preferred reading and one that keeps the other plausible. Read the versions aloud and separate observation from interpretation.",
+      "apply": "Use a short excerpt or a deliberately invented example. Keep observations, possible readings and actual feedback separate. Do not change the saved story.",
+      "reflection": "Does the choice earn the meaning, or does the narration have to announce it?",
+      "checklist": [
+        "Name the evidence for each craft observation.",
+        "Tag uncertainty and distinguish audience feedback from inference.",
+        "Keep any unapproved change optional."
+      ],
+      "reviewQuestions": [
+        "How does leaving work with a new rolling pin differ from what the gift might represent?",
+        "Which earlier beat could shift this gesture from passing on a tradition toward letting go?"
+      ],
+      "relatedLessons": [
+        {
+          "topic": "structure",
+          "id": "24b-principle-three",
+          "number": 23,
+          "title": "Promise, Progress, Pressure, Payoff"
+        },
+        {
+          "topic": "theme",
+          "id": "essentials-theme",
+          "number": 76,
+          "title": "Make Theme a Dramatic Argument"
+        }
+      ],
+      "sources": [
+        {
+          "id": "audience-personal-meaning-source-1",
+          "title": "A Means-End Chain Model Based on Consumer Categorization Processes (1982)",
+          "publisher": "Jonathan Gutman",
+          "url": "https://doi.org/10.1177/002224298204600207",
+          "content": "Jonathan Gutman: Consumer research relating attributes and values. The lesson borrows that distinction only as a creative analogy, not a model of audience response.",
+          "usage": "reference only; original PlotPickle paraphrase",
+          "evidenceLimit": "Consumer research relating attributes and values. The lesson borrows that distinction only as a creative analogy, not a model of audience response."
+        }
+      ]
+    },
+    {
+      "id": "audience-emotional-arcs",
+      "number": 92,
+      "topic": "audience-psychology",
+      "title": "The Six Emotional Story Arcs",
+      "duration": "20–25 min",
+      "overview": "Sketch the direction a series of beats might take without mistaking the sketch for plot or measured response.",
+      "objectives": [
+        "Distinguish emotional direction from activation.",
+        "Compare six reference shapes and justify a custom shape with visible cues."
+      ],
+      "sections": [
+        {
+          "heading": "The craft idea",
+          "paragraphs": [
+            "Six reference patterns: rise ↗; fall ↘; fall–rise ↘↗; rise–fall ↗↘; rise–fall–rise ↗↘↗; fall–rise–fall ↘↗↘. Left to right is story order. A chart expresses a possible trajectory, not a forecast. Different characters or viewers may read the same beat differently; flat or mixed lines are valid."
+          ]
+        },
+        {
+          "heading": "Original example",
+          "paragraphs": [
+            "Neighbors repair a rooftop greenhouse, lose the seedlings to frost, then carry an indoor tray to their first spring meal. The sequence could read rise–fall–rise, while the caretaker still worries the roof won’t hold."
+          ]
+        },
+        {
+          "heading": "Visual map",
+          "paragraphs": [
+            "Repair ↗ → frost ↘ → shared meal ↗; plot events and character feelings can diverge"
+          ]
+        },
+        {
+          "heading": "Evidence limits",
+          "paragraphs": [
+            "Patterns in estimated sentiment in an English-language Project Gutenberg corpus, not universal arcs or measured film audience feelings."
+          ]
+        }
+      ],
+      "exercise": "Choose five scenes. Sketch how the intended experience changes and annotate each turn with one observable cue. Separately note whether the moment is quiet or strongly activated. Redraw a late beat as a pause instead of forcing a reversal.",
+      "apply": "Use a short excerpt or a deliberately invented example. Keep observations, possible readings and actual feedback separate. Do not change the saved story.",
+      "reflection": "Could the same ending be hopeful for one character and unresolved for another?",
+      "checklist": [
+        "Name the evidence for each craft observation.",
+        "Tag uncertainty and distinguish audience feedback from inference.",
+        "Keep any unapproved change optional."
+      ],
+      "reviewQuestions": [
+        "Why isn’t an emotional arc a plot summary?",
+        "Which specific beat could support a rising turn, and whose experience might not rise?"
+      ],
+      "relatedLessons": [
+        {
+          "topic": "visual-storytelling",
+          "id": "ai-revision-visual-pageflow",
+          "number": 37,
+          "title": "Visual action and PageFlow pass"
+        },
+        {
+          "topic": "structure",
+          "id": "essentials-pacing",
+          "number": 74,
+          "title": "Control Pacing Through Change"
+        }
+      ],
+      "sources": [
+        {
+          "id": "audience-emotional-arcs-source-1",
+          "title": "The Emotional Arcs of Stories Are Dominated by Six Basic Shapes (2016)",
+          "publisher": "Andrew J. Reagan and colleagues",
+          "url": "https://doi.org/10.1140/epjds/s13688-016-0093-1",
+          "content": "Andrew J. Reagan and colleagues: Patterns in estimated sentiment in an English-language Project Gutenberg corpus, not universal arcs or measured film audience feelings.",
+          "usage": "reference only; original PlotPickle paraphrase",
+          "evidenceLimit": "Patterns in estimated sentiment in an English-language Project Gutenberg corpus, not universal arcs or measured film audience feelings."
+        }
+      ]
+    },
+    {
+      "id": "audience-arousal-social-currency",
+      "number": 93,
+      "topic": "audience-psychology",
+      "title": "Emotional Energy and Social Currency",
+      "duration": "15–20 min",
+      "overview": "Compare two levels of emotional activation and make a faithful one-sentence retelling without trying to predict sharing.",
+      "objectives": [
+        "Distinguish pleasantness from activation.",
+        "Identify a reason someone might retell a scene without treating sharing as success."
+      ],
+      "sections": [
+        {
+          "heading": "The craft idea",
+          "paragraphs": [
+            "Pleasantness and activation are different. A quiet, painful beat can be deeply meaningful without being highly activated. A retelling can express what matters to the teller, such as care for a place, rather than simply repeating the loudest moment."
+          ]
+        },
+        {
+          "heading": "Original example",
+          "paragraphs": [
+            "A depot cleaner leaves a worn lost-property bell beside a proposed bus stop on the last day of service. In one version, the cleaner runs after the last bus to reclaim it; in another, she waits for the route sign to come down. Both end with the same gesture."
+          ]
+        },
+        {
+          "heading": "Visual map",
+          "paragraphs": [
+            "Pleasant / unpleasant and quiet / activated are separate axes"
+          ]
+        },
+        {
+          "heading": "Evidence limits",
+          "paragraphs": [
+            "Distinguishes dimensions of affect; cannot diagnose how a viewer responds to a scene.",
+            "Studied online content and sharing in particular settings, not a formula for screenplay success.",
+            "Author’s practitioner framework for why people share; not a promise of sharing."
+          ]
+        }
+      ],
+      "exercise": "Write restrained and more activated versions of the same beat, keeping the outcome constant. Retell each in one true sentence. Name a reason someone might repeat it and one reason they might not.",
+      "apply": "Use a short excerpt or a deliberately invented example. Keep observations, possible readings and actual feedback separate. Do not change the saved story.",
+      "reflection": "Which energy serves the story even if nobody shares it?",
+      "checklist": [
+        "Name the evidence for each craft observation.",
+        "Tag uncertainty and distinguish audience feedback from inference.",
+        "Keep any unapproved change optional."
+      ],
+      "reviewQuestions": [
+        "What changes when activation rises without changing whether the feeling is pleasant?",
+        "How can a retelling preserve meaning without inflating the stakes?"
+      ],
+      "relatedLessons": [
+        {
+          "topic": "theme",
+          "id": "ai-revision-theme-motif-foreshadowing",
+          "number": 38,
+          "title": "Theme, motif and foreshadowing pass"
+        },
+        {
+          "topic": "theme",
+          "id": "essentials-theme",
+          "number": 76,
+          "title": "Make Theme a Dramatic Argument"
+        }
+      ],
+      "sources": [
+        {
+          "id": "audience-arousal-social-currency-source-1",
+          "title": "A Circumplex Model of Affect (1980)",
+          "publisher": "James A. Russell",
+          "url": "https://doi.org/10.1037/h0077714",
+          "content": "James A. Russell: Distinguishes dimensions of affect; cannot diagnose how a viewer responds to a scene.",
+          "usage": "reference only; original PlotPickle paraphrase",
+          "evidenceLimit": "Distinguishes dimensions of affect; cannot diagnose how a viewer responds to a scene."
+        },
+        {
+          "id": "audience-arousal-social-currency-source-2",
+          "title": "What Makes Online Content Viral? (2012)",
+          "publisher": "Jonah Berger and Katherine L. Milkman",
+          "url": "https://doi.org/10.1509/JMR.10.0353",
+          "content": "Jonah Berger and Katherine L. Milkman: Studied online content and sharing in particular settings, not a formula for screenplay success.",
+          "usage": "reference only; original PlotPickle paraphrase",
+          "evidenceLimit": "Studied online content and sharing in particular settings, not a formula for screenplay success."
+        },
+        {
+          "id": "audience-arousal-social-currency-source-3",
+          "title": "Social Currency",
+          "publisher": "Jonah Berger",
+          "url": "https://jonahberger.com/?mg_items=social-currency",
+          "content": "Jonah Berger: Author’s practitioner framework for why people share; not a promise of sharing.",
+          "usage": "reference only; original PlotPickle paraphrase",
+          "evidenceLimit": "Author’s practitioner framework for why people share; not a promise of sharing."
+        }
+      ]
+    },
+    {
+      "id": "audience-experience-audit",
+      "number": 94,
+      "topic": "audience-psychology",
+      "title": "The Audience Experience Audit",
+      "duration": "20–30 min",
+      "overview": "Turn one possible friction point into an evidence-linked revision experiment without changing the story.",
+      "objectives": [
+        "Separate textual observation, possible reading and unknown.",
+        "Prioritize one reversible option tied to the creator’s aim."
+      ],
+      "sections": [
+        {
+          "heading": "The craft idea",
+          "paragraphs": [
+            "Record where the issue appears, what the page shows, a possible interpretation, an optional adjustment and how to check it. Mark unsupported conclusions as unknown. For any authorized saved-story analysis, use the verified current source and exact passage; stop if it is missing or stale."
+          ]
+        },
+        {
+          "heading": "Original example",
+          "paragraphs": [
+            "A tailor unveils a repaired wedding coat at noon. An envelope under the counter rattles as the tailor moves it. At the ceremony the bride wears the coat inside out. The excerpt supports the public choice, not what is in the envelope or whether the bride planned the reveal."
+          ]
+        },
+        {
+          "heading": "Visual map",
+          "paragraphs": [
+            "Location → observed cue → possible effect → reversible option → reader check"
+          ]
+        },
+        {
+          "heading": "Evidence limits",
+          "paragraphs": [
+            "The curiosity reference informs the audit; the procedure itself is an original PlotPickle craft exercise, not a validated scale."
+          ]
+        }
+      ],
+      "exercise": "Choose a short excerpt. Record one clarity issue, one productive open question and one evidenced or unevidenced payoff. Draft one small option, then ask where a reader’s first question arose before explaining your intent. Keep their actual reaction separate from your inference.",
+      "apply": "Use a short excerpt or a deliberately invented example. Keep observations, possible readings and actual feedback separate. Do not change the saved story.",
+      "reflection": "Did your option clarify the action or accidentally answer the question you wanted open?",
+      "checklist": [
+        "Name the evidence for each craft observation.",
+        "Tag uncertainty and distinguish audience feedback from inference.",
+        "Keep any unapproved change optional."
+      ],
+      "reviewQuestions": [
+        "How do you tell an observation from a possible audience effect?",
+        "What should you do if a passage reference is stale or a reader disagrees?"
+      ],
+      "relatedLessons": [
+        {
+          "topic": "theme",
+          "id": "ai-revision-theme-motif-foreshadowing",
+          "number": 38,
+          "title": "Theme, motif and foreshadowing pass"
+        },
+        {
+          "topic": "foundations",
+          "id": "essentials-experience",
+          "number": 73,
+          "title": "Build the Story Experience"
+        }
+      ],
+      "sources": [
+        {
+          "id": "audience-experience-audit-source-1",
+          "title": "The Psychology of Curiosity: A Review and Reinterpretation (1994)",
+          "publisher": "George Loewenstein",
+          "url": "https://www.cmu.edu/dietrich/sds/docs/loewenstein/PsychofCuriosity.pdf",
+          "content": "George Loewenstein: The curiosity reference informs the audit; the procedure itself is an original PlotPickle craft exercise, not a validated scale.",
+          "usage": "reference only; original PlotPickle paraphrase",
+          "evidenceLimit": "The curiosity reference informs the audit; the procedure itself is an original PlotPickle craft exercise, not a validated scale."
+        }
+      ]
+    }
+  ]
+}

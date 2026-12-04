@@ -2,7 +2,7 @@
   "schemaVersion": "1.0",
   "origin": "PlotPickle Studio curriculum inventory; navigation metadata",
   "lessonTextEmbedded": false,
-  "lessonCount": 85,
+  "lessonCount": 94,
   "lessons": [
     {
       "topic": "foundations",
@@ -513,6 +513,60 @@
       "id": "from-ancient-mythology-to-star-wars",
       "number": 85,
       "title": "From Ancient Mythology to Star Wars"
+    },
+    {
+      "topic": "audience-psychology",
+      "id": "audience-five-stages",
+      "number": 86,
+      "title": "The Five Stages of Audience Engagement"
+    },
+    {
+      "topic": "audience-psychology",
+      "id": "audience-expectation-surprise",
+      "number": 87,
+      "title": "Familiarity, Expectation and Surprise"
+    },
+    {
+      "topic": "audience-psychology",
+      "id": "audience-information-gap",
+      "number": 88,
+      "title": "A Question Worth Following"
+    },
+    {
+      "topic": "audience-psychology",
+      "id": "audience-orientation-credibility",
+      "number": 89,
+      "title": "Audience Orientation and Credibility"
+    },
+    {
+      "topic": "audience-psychology",
+      "id": "audience-transportation-coupling",
+      "number": 90,
+      "title": "Narrative Transportation and Neural Coupling"
+    },
+    {
+      "topic": "audience-psychology",
+      "id": "audience-personal-meaning",
+      "number": 91,
+      "title": "Personal Meaning and Emotional Investment"
+    },
+    {
+      "topic": "audience-psychology",
+      "id": "audience-emotional-arcs",
+      "number": 92,
+      "title": "The Six Emotional Story Arcs"
+    },
+    {
+      "topic": "audience-psychology",
+      "id": "audience-arousal-social-currency",
+      "number": 93,
+      "title": "Emotional Energy and Social Currency"
+    },
+    {
+      "topic": "audience-psychology",
+      "id": "audience-experience-audit",
+      "number": 94,
+      "title": "The Audience Experience Audit"
     }
   ]
 }
