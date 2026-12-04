@@ -105,6 +105,14 @@ The current downloadable package uses the existing Studio connection. Check [the
 
 For release packaging and verification, see [RELEASES.md](RELEASES.md).
 
+## Credits and sources
+
+- **Bryan Harris** created PlotPickle’s 24 Blocks story structure, the framework behind the Studio Story Map.
+- **Dylan Tarre**: PlotPickle’s Animation & Motion Intelligence V1 adapts selected material from [Animation Principles Skill Marketplace](https://github.com/dylantarre/animation-principles) under MIT. The foundational animation principles are credited to **Frank Thomas and Ollie Johnston**, authors of *The Illusion of Life: Disney Animation*. See [Third-Party Notices](THIRD-PARTY-NOTICES.md) for licence text and the scope of the adaptation.
+- **Tuan Le**: [“A Masterclass On The Psychology Behind Addictive Storytelling”](https://x.com/tuanle/status/2127094045239566601) inspired the five-stage framework in the [Audience Intelligence proposal](docs/developer-briefs/audience-intelligence.md). This is a planning credit, not a shipped feature or permission to reproduce the article or its visuals. The proposal separately lists research candidates for review before lesson publication.
+
+For each new adaptation or research-backed lesson, name the creator or authors, link the original source, and say what PlotPickle used. Keep required copyright and licence notices in [Third-Party Notices](THIRD-PARTY-NOTICES.md); put claim-level citations and limitations with the relevant lesson or feature. Listing a research reference does not mean PlotPickle bundles it or that its author endorses PlotPickle.
+
 ## Licensing
 
 **[Open Technology](docs/licensing/OPEN-TECHNOLOGY.md)** — MIT-licensed designated software may be used, modified and redistributed for personal or commercial purposes, subject to preserving the copyright and licence notices.
