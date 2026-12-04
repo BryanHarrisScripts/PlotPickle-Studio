@@ -79,3 +79,9 @@ Read this brief and linked issues, reconcile dependencies, implement only the ne
 
 ## 2.0.76 curriculum increment
 The stable lesson IDs above remain; the historical numbering was provisional. The verified prior inventory ends at 85, so the nine lessons occupy 86–94 and Audience Psychology is topic 15. The previously previewed information-gap lesson retains its public title *A Question Worth Following*. The canonical authored topic is `skills/plotpickle-creative/data/learn/audience-psychology.json`; the hosted worker module is generated from this exact JSON. Existing lesson tools and IDs are reused. The built Site router must return all nine exact authored records before deployment and must serve them without accessing project storage. The Story Map overlay and cross-surface review work are not part of this curriculum increment.
+
+## 2.0.77 Story Map increment
+
+The optional Audience Experience overlay connects all 24 Blocks to any of the nine published lessons. It leaves the original map and Mini-Block navigation in place. Creator-marked emotional valence, intensity and curiosity are separate, qualitative, temporary per-tab values. Unmarked positions are gaps; the six illustrative reference shapes never replace a creator's own pattern. Source references only appear when the loaded project, fingerprint and revision match. No story or asset writes, model scoring, provider calls, or changes to MCP registration are introduced.
+
+Exact hosted source: `56f182bfcc895edee84b46eea412607608a1a332`. Browser candidate tests covered desktop web and narrow embedded Studio with synthetic source; the rebuilt 2.0.77 router verified both UI resources and unchanged catalogue counts. The five remaining surface integrations and their broader cross-surface acceptance moved to #70.
