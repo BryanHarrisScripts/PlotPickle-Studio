@@ -1,0 +1,56 @@
+name: Publish verified PlotPickle Studio 2.0.75
+on:
+  push:
+    branches: ['release/publish-2.0.75']
+    paths: ['.github/workflows/plotpickle-public-2075.yml']
+permissions:
+  contents: read
+jobs:
+  publish:
+    if: github.repository == 'BryanHarrisScripts/PlotPickle-Studio' && github.event.before == '0d78228ee32116e2c36290c48334d5ec0ed01750'
+    runs-on: ubuntu-latest
+    concurrency: plotpickle-public-release-2-0-75
+    permissions:
+      contents: write
+      actions: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: BryanHarrisScripts/PlotPickle-Studio
+      TAG: v2.0.75
+      FILE: PlotPickle-Studio-2.0.75.zip
+      SOURCE: 0d78228ee32116e2c36290c48334d5ec0ed01750
+      TREE: a989fb286dbc5866a9a0fc717933f086025a79a7
+      EXPECTED_SHA256: 8a4892074024b12ed1e227eeb3f190d54218862893df00016b2aaea3f1952118
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ env.SOURCE }}
+          persist-credentials: false
+      - name: Rebuild and verify exact approved artifact
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$SOURCE"
+          test "$(git rev-parse HEAD^{tree})" = "$TREE"
+          test -z "$(git ls-files -- '*.[pP][dD][fF]')"
+          gh api "repos/$GH_REPO/actions/runs/47387884418" | jq -e '.conclusion == "success" and .head_sha == "040b05c0d6c418506e016eef60329a790803ed61"'
+          gh run download 47387884418 --name plotpickle-studio-download --dir "$RUNNER_TEMP/accepted"
+          python3 skills/plotpickle-release-lock/scripts/release_lock.py check --version 2.0.75
+          python3 skills/plotpickle-elara/scripts/test_audience_evidence.py
+          python3 scripts/package_studio_download.py --tag "$TAG"
+          python3 scripts/verify_release_sync.py --version 2.0.75
+          cd dist
+          printf '%s  %s\n' "$EXPECTED_SHA256" "$FILE" | diff - SHA256SUMS.txt
+          sha256sum -c SHA256SUMS.txt
+          cmp "$FILE" "$RUNNER_TEMP/accepted/$FILE"
+          cmp SHA256SUMS.txt "$RUNNER_TEMP/accepted/SHA256SUMS.txt"
+      - name: Publish without overwriting an existing release
+        shell: bash
+        run: |
+          set -euo pipefail
+          if gh release view "$TAG" >/dev/null 2>&1; then exit 1; fi
+          if git ls-remote --exit-code --tags "https://github.com/$GH_REPO.git" "refs/tags/$TAG" >/dev/null; then exit 1; fi
+          gh release create "$TAG" --target "$SOURCE" --title "PlotPickle Studio 2.0.75" --notes 'Audience Intelligence preview: one draft lesson and an opt-in read-only review. No change to the published catalogue totals. The remaining lessons and integrations stay open in #40. Native Chat acceptance is a separate post-release check.' "dist/$FILE" dist/SHA256SUMS.txt
+          gh release download "$TAG" --pattern "$FILE" --pattern SHA256SUMS.txt --dir "$RUNNER_TEMP/public"
+          (cd "$RUNNER_TEMP/public" && sha256sum -c SHA256SUMS.txt)
+          cmp "dist/$FILE" "$RUNNER_TEMP/public/$FILE"
