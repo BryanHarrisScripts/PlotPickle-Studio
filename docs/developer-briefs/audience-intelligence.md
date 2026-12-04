@@ -76,3 +76,6 @@ Target version: TBD, reconcile #23; do not renumber existing planned releases or
 
 ## Work/Codex handoff
 Read this brief and linked issues, reconcile dependencies, implement only the next approved bounded batch in an isolated branch, use Plugin Creator to update the existing identity only when authorized, and return exact source/PR/test/readback evidence. Do not start paid execution merely because the planning record exists.
+
+## 2.0.76 curriculum increment
+The stable lesson IDs above remain; the historical numbering was provisional. The verified prior inventory ends at 85, so the nine lessons occupy 86–94 and Audience Psychology is topic 15. The previously previewed information-gap lesson retains its public title *A Question Worth Following*. The canonical authored topic is `skills/plotpickle-creative/data/learn/audience-psychology.json`; the hosted worker module is generated from this exact JSON. Existing lesson tools and IDs are reused. The built Site router must return all nine exact authored records before deployment and must serve them without accessing project storage. The Story Map overlay and cross-surface review work are not part of this curriculum increment.
