@@ -1,0 +1,37 @@
+name: Correct the 2.0.73 release description
+on:
+  push:
+    branches: ['maintenance/release-notes-2073']
+    paths: ['.github/workflows/correct-release-notes-2073.yml']
+permissions:
+  contents: write
+jobs:
+  correct-notes:
+    if: github.repository == 'BryanHarrisScripts/PlotPickle-Studio' && github.event.before == '6dda2486408e85037372fe8d4f543d74c2c029ba'
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: BryanHarrisScripts/PlotPickle-Studio
+      RELEASE_ID: '469294528'
+      TAG: v2.0.73
+      TAG_SHA: a0f557d35ba8d37d947fd181ea84e14e0da50555
+    steps:
+      - name: Update only the hosted version wording, preserving tag and assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          base="repos/$GH_REPO"
+          before="$RUNNER_TEMP/release-before.json"
+          after="$RUNNER_TEMP/release-after.json"
+          req="$RUNNER_TEMP/release-edit.json"
+          old='Hosted LEARN and MCP remain on 2.0.72; no new hosted lesson or Story Graph fix is included.'
+          new='Hosted Studio and MCP also report 2.0.73 after the Site version alignment. The hosted LEARN catalogue content is unchanged; no new hosted lesson or Story Graph fix is included.'
+          test "$(gh api "$base/git/ref/tags/$TAG" --jq '.object.sha')" = "$TAG_SHA"
+          gh api "$base/releases/tags/$TAG" > "$before"
+          jq -e --arg id "$RELEASE_ID" --arg tag "$TAG" --arg old "$old" '(.id|tostring)==$id and .tag_name==$tag and .draft==false and .prerelease==false and (.body|split($old)|length)==2 and ([.assets[].id]|sort)==[832586959,832586963]' "$before"
+          jq --arg old "$old" --arg new "$new" '{body:(.body | split($old) | join($new))}' "$before" > "$req"
+          gh api -X PATCH "$base/releases/$RELEASE_ID" --input "$req" > /dev/null
+          gh api "$base/releases/tags/$TAG" > "$after"
+          diff <(jq -r '.body' "$req") <(jq -r '.body' "$after")
+          diff <(jq -S '{id,tag_name,name,draft,prerelease,target_commitish,assets:[.assets[]|{id,name,digest}]|sort_by(.id)}' "$before") <(jq -S '{id,tag_name,name,draft,prerelease,target_commitish,assets:[.assets[]|{id,name,digest}]|sort_by(.id)}' "$after")
+          test "$(gh api "$base/git/ref/tags/$TAG" --jq '.object.sha')" = "$TAG_SHA"
