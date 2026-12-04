@@ -41,10 +41,28 @@ connected only with current authorization evidence. If evidence is missing for a
 plugin the user names, show **Availability unverified**. The account-wide list
 of installed plugins is managed in ChatGPT.
 
-**Suggested plugins.** Modem is an optional example for product feedback, and
-BUZZ is an optional example for community collaboration. Show availability as
-unverified unless current evidence supports a stronger status. Keep suggestions
-outside the nine-entry registry and omit duplicates already shown as available.
+**Complementary Plugins.** This is an optional guide, not an install checklist.
+Explain why a creator might choose a plugin before suggesting any connection:
+
+- **Modem:** Organize feedback, bug reports, or feature requests from testers.
+- **Google Docs:** Collaborate on a pitch treatment or share a draft for review.
+- **Google Drive:** Keep reference files and exports in storage you choose to
+  share. It is separate from PlotPickle Studio Space, not additional Studio
+  storage or automatic sync. Docs actions can use the Google Drive connection
+  where the host supports them.
+
+Only in a Chat response, display **✓ Connected for [specific capability] in
+this chat** when trusted host evidence confirms authorization for that
+provider, exact capability and current conversation. Use **Available here**
+when the compatible tool is exposed but authorization is unverified, and
+**Not verified here** when no scoped evidence is available. Use **Connect in
+ChatGPT** only if the host explicitly requests authorization. The
+[display policy](../scripts/optional_plugin_status.py) illustrates this
+decision; it does not discover connections. A successful Modem docs lookup
+does not authorize filing feedback. Do not infer status from a provider name,
+old conversation, or the user's statement, and never probe or call a provider
+automatically when presenting this guide. The public website and static Studio
+panels are informational only and do not display connection badges.
 
 **Use another plugin.** Guide the user to ChatGPT’s `@` or `+` selector in the
 same conversation when supported. Elara can prepare a brief and check whether

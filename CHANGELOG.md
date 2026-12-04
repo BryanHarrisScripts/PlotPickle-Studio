@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.0.74 · Complementary Plugins
+
+- Explain optional uses for Modem, Google Docs and Google Drive on the website and in Studio. No install is needed to browse the examples.
+- In Chat, only show a green check for authorization of a specific capability in the current conversation. No automatic checks or implication of permission to write, spend or transfer files.
+- No embedded providers, new MCP tools, or production asset handoff. #31 remains separate from the #39 discovery surface.
+
 ## 2.0.73 · The Evolution of Storytelling: Elara coaching
 
 - Add evidence-based storytelling history and Narrative Distillation to the existing Elara skill (#44). Contrast documented influence with thematic resemblance and turn an original premise into two meaning-preserving scene structures.
