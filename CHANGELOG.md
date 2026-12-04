@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.0.72 · Story Knowledge Graph
+
+- Add a read-only, source-pinned graph for character cues and plot threads ([PR #59](https://github.com/BryanHarrisScripts/PlotPickle-Studio/pull/59)).
+- Return exact scene and passage references when the saved source supports them. Reject stale sources without switching projects; no story mutations or approval changes.
+- Keep the existing Plugin Creator identity and Sites connection. The [public ZIP and checksum](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/tag/v2.0.72) contain no screenplay PDFs. Post-release Codex check: 2.0.72 launched, but the graph tool was not exposed in Chat ([#41](https://github.com/BryanHarrisScripts/PlotPickle-Studio/issues/41)).
+
 ## 2.0.71 · Coordinated plugin, hosted Studio, and public ZIP
 
 - Add the Radar Responsible Adoption review standard: strategic fit, existing capability, and genuinely new value. No production schedule change.

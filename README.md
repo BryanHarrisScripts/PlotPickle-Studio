@@ -67,11 +67,11 @@ The architecture includes two complementary feedback loops: the creator learns t
 
 | Surface | Version | Scope |
 | --- | --- | --- |
-| Private PlotPickle Studio plugin | **2.0.71** | Radar review policy and repository screenplay index; [PR #58](https://github.com/BryanHarrisScripts/PlotPickle-Studio/pull/58) includes #56 and #57 |
-| Hosted PlotPickle Studio and MCP | **2.0.71** | Site revision 49; live LEARN matches the 200-file metadata index, separate from 85 lessons across 14 topics |
-| Public GitHub ZIP | **2.0.71** | [PDF-free release and verified checksum](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/tag/v2.0.71) |
+| Private PlotPickle Studio plugin | **2.0.72** | Read-only Story Knowledge Graph routing; same private plugin and Studio connection |
+| Hosted PlotPickle Studio and MCP | **2.0.72** | Source-pinned character cue and plot thread lookups; same Sites backend |
+| Public GitHub ZIP | **2.0.72** | [Download the ZIP](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/v2.0.72/PlotPickle-Studio-2.0.72.zip) · [SHA-256](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/v2.0.72/SHA256SUMS.txt) |
 
-The existing Studio connection and private plugin identity are unchanged. [Hosted LEARN](https://plotpickle.com/studio?surface=learn) distinguishes a pinned GitHub file match from a curated publisher reference and from a missing file. It does not import screenplay PDFs or verify permission to analyze them. Windows ChatGPT “Couldn’t open app” remains a known limitation. Story Knowledge Graph is next at 2.0.72 ([#41](https://github.com/BryanHarrisScripts/PlotPickle-Studio/issues/41)).
+The [Story Knowledge Graph](https://github.com/BryanHarrisScripts/PlotPickle-Studio/pull/59) reads the signed-in account’s active saved source. It gives exact scene and passage references when evidence exists, rejects stale revisions, and does not edit stories or infer canon. The existing ChatGPT plugin and browser Studio views share the same Sites backend. Post-release Codex check: 2.0.72 launched, but the graph tool was not exposed in Chat. This release does not change the deferred “Couldn’t open app” handoff. Screenplay Study stays link-only; this ZIP contains no screenplay PDFs.
 
 ## Public downloads
 
