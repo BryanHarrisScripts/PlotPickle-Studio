@@ -1,0 +1,44 @@
+name: PlotPickle release sync
+on:
+  pull_request:
+  push:
+    tags: ['v*.*.*']
+  workflow_dispatch:
+    inputs:
+      verify_public:
+        description: Verify published ZIP, checksum and both public website download links
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  release-sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Test release validation and the compact release ledger
+        run: |
+          python3 scripts/test_verify_release_sync.py
+          python3 skills/plotpickle-release-lock/scripts/release_lock.py validate
+      - name: Build and verify the release candidate without network calls
+        shell: bash
+        run: |
+          set -euo pipefail
+          version=$(python3 -c 'import json; print(json.load(open("plugin.json"))["version"])')
+          tag="v$version"
+          if [[ "$GITHUB_REF_TYPE" == tag ]]; then
+            tag="$GITHUB_REF_NAME"
+          fi
+          python3 scripts/package_studio_download.py --tag "$tag"
+          python3 scripts/verify_release_sync.py --version "$version" --report dist/release-sync.json >> "$GITHUB_STEP_SUMMARY"
+      - name: Verify public downloads following publication
+        if: github.event_name == 'workflow_dispatch' && inputs.verify_public
+        shell: bash
+        run: |
+          set -euo pipefail
+          version=$(python3 -c 'import json; print(json.load(open("plugin.json"))["version"])')
+          python3 scripts/verify_release_sync.py --version "$version" --check-public --report dist/release-sync.json >> "$GITHUB_STEP_SUMMARY"

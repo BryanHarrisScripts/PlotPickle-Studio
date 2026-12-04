@@ -1,0 +1,113 @@
+import hashlib
+from io import BytesIO
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+from zipfile import ZipFile
+
+from package_studio_download import ROOT, package
+from verify_release_sync import Unavailable, audit, release_paths, verify_zip
+
+
+class ReleaseSyncTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.temp = TemporaryDirectory()
+        cls.addClassCleanup(cls.temp.cleanup)
+        cls.artifacts = Path(cls.temp.name)
+        cls.version = json.loads((ROOT / "plugin.json").read_bytes())["version"]
+        cls.zip = package(cls.artifacts, f"v{cls.version}")
+        cls.original = cls.zip.read_bytes()
+        cls.sums = (cls.artifacts / "SHA256SUMS.txt").read_bytes()
+        cls.name, cls.link, cls.sum_link = release_paths(cls.version)
+
+    def fake_fetch(self, url, size):
+        return {self.link: self.original, self.sum_link: self.sums}.get(
+            url, f'<a href="{self.link}">Download Studio</a>'.encode())
+
+    def test_source_candidate_and_both_public_surfaces(self):
+        r = audit(ROOT, self.artifacts, self.version, True, self.version, self.fake_fetch)
+        self.assertEqual(r["errors"], {})
+        for key in ("source", "candidate", "privatePlugin", "publicDownload", "website"):
+            self.assertEqual(r[key], "verified")
+
+    def test_private_version_mismatch(self):
+        r = audit(ROOT, self.artifacts, self.version, private_version="0.0.1")
+        self.assertEqual(r["privatePlugin"], "failed")
+        self.assertEqual(r["candidate"], "verified")
+
+    def test_missing_archive(self):
+        r = audit(ROOT, self.artifacts / "missing", self.version)
+        self.assertEqual(r["candidate"], "failed")
+        self.assertEqual(r["publicDownload"], "not_checked")
+
+    def test_incorrect_checksum(self):
+        with self.assertRaisesRegex(ValueError, "checksum"):
+            verify_zip(self.original, self.sums.replace(self.sums[:64], b"0" * 64), self.name, self.version)
+
+    def rewrite(self, name, content):
+        out = BytesIO()
+        with ZipFile(BytesIO(self.original)) as source, ZipFile(out, "w") as archive:
+            for old in source.namelist():
+                if old != name:
+                    archive.writestr(old, source.read(old))
+            if content is not None:
+                archive.writestr(name, content)
+        data = out.getvalue()
+        return data, f"{hashlib.sha256(data).hexdigest()}  {self.name}\n".encode()
+
+    def test_missing_manifest(self):
+        with self.assertRaisesRegex(ValueError, "required ZIP member"):
+            verify_zip(*self.rewrite("plugin.json", None), self.name, self.version)
+
+    def test_invalid_manifest_json_even_if_rehashed(self):
+        with self.assertRaises(ValueError):
+            verify_zip(*self.rewrite("plugin.json", b"not json"), self.name, self.version)
+
+    def test_archive_version_mismatch_even_if_rehashed(self):
+        with self.assertRaisesRegex(ValueError, "identity, version"):
+            verify_zip(*self.rewrite("plugin.json", b'{"name":"plotpickle-studio","version":"0.0.1"}'),
+                       self.name, self.version)
+
+    def test_unsafe_archive_path(self):
+        with self.assertRaisesRegex(ValueError, "unsafe ZIP path"):
+            verify_zip(*self.rewrite("skills/../notes.txt", b"synthetic"), self.name, self.version)
+
+    def test_no_pdfs(self):
+        with self.assertRaisesRegex(ValueError, "unexpected file"):
+            verify_zip(*self.rewrite("skills/test/example.pdf", b"synthetic"), self.name, self.version)
+
+    def test_stale_website_link(self):
+        def stale(url, size):
+            if url.endswith("/home"):
+                return f'<a href="{release_paths("0.0.1")[1]}">Download</a>'.encode()
+            return self.fake_fetch(url, size)
+        r = audit(ROOT, self.artifacts, self.version, True, fetch=stale)
+        self.assertEqual(r["website"], "failed")
+        self.assertEqual(r["publicDownload"], "verified")
+
+    def test_unreachable_public_download_is_not_verified(self):
+        def unavailable(url, size):
+            if url == self.link:
+                raise Unavailable("timed out")
+            return self.fake_fetch(url, size)
+        r = audit(ROOT, self.artifacts, self.version, True, fetch=unavailable)
+        self.assertEqual(r["publicDownload"], "unavailable")
+        self.assertEqual(r["website"], "unavailable")
+
+    def test_rehashed_valid_but_different_public_zip(self):
+        zip_bytes, sums = self.rewrite("skills/plotpickle-studio/SKILL.md", b"synthetic")
+        def changed(url, size):
+            if url == self.link:
+                return zip_bytes
+            if url == self.sum_link:
+                return sums
+            return self.fake_fetch(url, size)
+        r = audit(ROOT, self.artifacts, self.version, True, fetch=changed)
+        self.assertEqual(r["publicDownload"], "failed")
+        self.assertIn("differs from locally built ZIP", r["errors"]["publicDownload"])
+
+
+if __name__ == "__main__":
+    unittest.main()
