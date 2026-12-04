@@ -67,13 +67,13 @@ The architecture includes two complementary feedback loops: the creator learns t
 
 | Surface | Version | Scope |
 | --- | --- | --- |
-| Private PlotPickle Studio plugin | **2.0.76** | Nine Audience Psychology lessons and read-only Elara review |
-| Hosted PlotPickle Studio and MCP | **2.0.76** | Audience Psychology published as the fifteenth topic via existing lesson tools |
-| Public GitHub ZIP | **2.0.76** | [Download the ZIP](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/v2.0.76/PlotPickle-Studio-2.0.76.zip) · [SHA-256](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/v2.0.76/SHA256SUMS.txt) |
+| Private PlotPickle Studio plugin | **2.0.77** | Nine Audience Psychology lessons and optional Story Map overlay |
+| Hosted PlotPickle Studio and MCP | **2.0.77** | Audience Experience overlay across all 24 Blocks; no new MCP tools |
+| Public GitHub ZIP | **2.0.77** | [Download the ZIP](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/v2.0.77/PlotPickle-Studio-2.0.77.zip) · [SHA-256](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/v2.0.77/SHA256SUMS.txt) |
 
 The [Story Knowledge Graph](https://github.com/BryanHarrisScripts/PlotPickle-Studio/pull/59) reads the signed-in account’s active saved source. It gives exact scene and passage references when evidence exists, rejects stale revisions, and does not edit stories or infer canon. The existing ChatGPT plugin and browser Studio views share the same Sites backend. Post-release Codex check: 2.0.72 launched, but the graph tool was not exposed in Chat. This release does not change the deferred “Couldn’t open app” handoff. Screenplay Study stays link-only; this ZIP contains no screenplay PDFs.
 
-**2.0.76 scope:** Publishes all nine Audience Psychology lessons, including the 2.0.75 preview *A Question Worth Following*. The catalogue now contains 94 published lessons across 15 topics. Lessons, citations and related lessons appear in Learn and can be discussed with Elara through the existing lesson connection. The curriculum is read-only; no automatic story change, score or provider call. [Issue #40](https://github.com/BryanHarrisScripts/PlotPickle-Studio/issues/40) tracks the optional Story Map overlay and other surface integrations.
+**2.0.77 scope:** Open **Story Map → Audience Experience overlay** in hosted Studio or the existing embedded Studio view. Select any of the 24 Blocks, open one of the nine Audience Psychology lessons, and try qualitative marks for intended tone, intensity or curiosity. Marks are temporary and session-local; unmarked Blocks stay blank, and optional reference arcs are examples, not measurements. The release preserves all 94 lessons across 15 topics, the existing connection, and saved stories. [Issue #40](https://github.com/BryanHarrisScripts/PlotPickle-Studio/issues/40) covers the curriculum and overlay; [#70](https://github.com/BryanHarrisScripts/PlotPickle-Studio/issues/70) tracks the other integrations separately.
 
 **2.0.74 scope:** The optional Complementary Plugins guide explains Modem, Google Docs and Drive. The website and Studio cards are informational. Chat may show a green check only for a specific connection it can verify in the current conversation. No provider is installed or embedded; actual cross-plugin asset transfer remains separate.
 

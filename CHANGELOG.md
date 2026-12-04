@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.0.77 · Audience Experience on the Story Map
+
+- Add an optional audience lens across all 24 Blocks in web and embedded Studio, with links to all nine Audience Psychology lessons and existing Mini-Block evidence.
+- Keep tone, intensity and curiosity as separate creator intentions. Show blank gaps and six optional illustrative reference shapes. Marks are temporary, clear on a source change, and never update stories, media, approvals or cuts.
+- Keep the 94-lesson catalogue, existing MCP tools and plugin identity. Outline, Storyboard, Editor, Revision and Pitch integrations move to #70; no change to those surfaces.
+
 ## 2.0.76 · Audience Psychology curriculum
 
 - Publish the eight new #40 lessons and promote the existing draft preview as lesson 88. The new topic contains nine lessons, with original exercises, reflection, review questions, and scoped sources.
