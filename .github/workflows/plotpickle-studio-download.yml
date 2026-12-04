@@ -29,6 +29,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Test the complete embedded curriculum
+        run: python3 skills/plotpickle-creative/scripts/test-embedded-curriculum.py
       - name: Test audience review evidence
         run: python3 skills/plotpickle-elara/scripts/test_audience_evidence.py
       - name: Test derived story version identifiers

@@ -1,6 +1,6 @@
 {
   "schema": "plotpickle.engineering.release-index.v1",
-  "currentVersion": "2.0.75",
+  "currentVersion": "2.0.76",
   "storagePolicy": {
     "customArchivesPerRelease": 0,
     "bundlePrivateProjectAssets": false,
@@ -367,6 +367,32 @@
       "evidence": "Eight evidence tests, 13 isolated hosted regression tests, unchanged 85/14 publication inventory; exact live lesson and ordinary Chat post-deploy acceptance pending.",
       "ownerReleaseApproval": "2026-12-04 UTC: Bryan Harris explicitly approved the #40 draft preview for production as 2.0.75.",
       "recordDigest": "6661d5f124a3f22fa3cb63ce9975d6a09a54f1e91d4c2abd1df4901cddcac009"
+    },
+    {
+      "version": "2.0.76",
+      "state": "LOCKED",
+      "change": "Publish all nine Audience Psychology lessons (#40); eight newly authored and one promoted from preview.",
+      "surfaceLockRefs": [
+        "PP-SKIN-V2-HOME-LOCK-2026-11-13-01"
+      ],
+      "patternRefs": [
+        "skills/plotpickle-creative/data/learn/audience-psychology.json",
+        "skills/plotpickle-elara/references/audience-experience.md",
+        "docs/developer-briefs/audience-intelligence.md"
+      ],
+      "inventionRefs": [],
+      "patentFilingRefs": [],
+      "checks": {
+        "unit": true,
+        "integration": true,
+        "preservation": true
+      },
+      "sourceFingerprint": "3f0d5649b00771f60b978f31b53792debd3dbe5b5a60d8de6e2608b8d1182d2b",
+      "rollbackRef": "Private and public package 2.0.75; Sites revision 61. No story data is accessed by learning.",
+      "deploymentVerified": false,
+      "evidence": "Eight embedded curriculum tests, seven bridge tests, four package tests, eight audience evidence tests, 13 isolated hosted tests and nine exact packaged/hosted records checked via the built router. No new OAuth binding.",
+      "ownerReleaseApproval": "2026-12-04 UTC: Bryan asked to implement, test, and move all eight remaining Audience Psychology lessons to production.",
+      "recordDigest": "06fe6b50ca57299b12afdc243965e4c2e139cef4245fb378ac7528014a9e4f0b"
     }
   ]
 }

@@ -2,9 +2,9 @@
   "schemaVersion": "1.0",
   "source": "BryanHarrisScripts/PlotPickle and PlotPickle Studio additions",
   "canonicalArchive": true,
-  "topicCount": 14,
-  "lessonCount": 85,
-  "sourceCount": 105,
+  "topicCount": 15,
+  "lessonCount": 94,
+  "sourceCount": 119,
   "sourceFiles": {
     "foundations": {
       "file": "foundations.json",
@@ -130,6 +130,15 @@
       "sizeBytes": 8803,
       "lessons": 1,
       "sources": 7,
+      "curationStatus": "complete"
+    },
+    "audience-psychology": {
+      "file": "audience-psychology.json",
+      "sha256": "eac076c89e46315d50de45c45490dcc9ca904b586a4a9542999a783274c04543",
+      "gitBlobSha1": "c0ba66bbed5c24819ab1271863e1b677f225654a",
+      "sizeBytes": 37097,
+      "lessons": 9,
+      "sources": 14,
       "curationStatus": "complete"
     }
   },
