@@ -19,6 +19,7 @@ NAME = "plotpickle-studio"
 MCP = "https://plotpickle.avairis.chatgpt.site/mcp"
 SCOPES = {"openid", "resource.invoke", "email"}
 ORIGIN = "https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download"
+REPO_API = "https://api.github.com/repos/BryanHarrisScripts/PlotPickle-Studio"
 PAGES = ("https://plotpickle.com/", "https://plotpickle.com/home")
 LEDGER = "skills/plotpickle-release-lock/references/release-index.v1.json"
 LIMIT = 32 * 1024 * 1024
@@ -136,10 +137,30 @@ def verify_page(data, source, expected):
     require(candidates == {expected}, "website download link missing, stale, or ambiguous")
 
 
+def verify_release_metadata(fetch, version, filename, expected_tag_sha=None):
+    tag = f"v{version}"
+    release = strictly_json(fetch(f"{REPO_API}/releases/tags/{tag}", LIMIT))
+    require(release.get("tag_name") == tag and release.get("draft") is False
+            and release.get("prerelease") is False, "GitHub release is not the expected published release")
+    require(sorted(asset["name"] for asset in release["assets"]) == sorted([filename, "SHA256SUMS.txt"]),
+            "GitHub release asset names differ")
+    ref = strictly_json(fetch(f"{REPO_API}/git/ref/tags/{tag}", 65536))
+    require(ref.get("ref") == f"refs/tags/{tag}", "unexpected GitHub tag ref")
+    obj = ref["object"]
+    if obj.get("type") == "tag":
+        require(re.fullmatch(r"[a-f0-9]{40}", obj["sha"]), "invalid annotated tag SHA")
+        obj = strictly_json(fetch(f"{REPO_API}/git/tags/{obj['sha']}", 65536))["object"]
+    sha = obj["sha"]
+    require(obj.get("type") == "commit" and re.fullmatch(r"[a-f0-9]{40}", sha), "tag must resolve to a commit")
+    if expected_tag_sha is not None:
+        require(sha == expected_tag_sha, "release tag differs from the approved source commit")
+    return sha
+
+
 class PublicRedirects(HTTPRedirectHandler):
     def redirect_request(self, req, fp, code, msg, headers, newurl):
         url = urlsplit(newurl)
-        require(url.scheme == "https" and url.hostname in {"github.com", "release-assets.githubusercontent.com",
+        require(url.scheme == "https" and url.hostname in {"github.com", "api.github.com", "release-assets.githubusercontent.com",
                 "objects.githubusercontent.com", "plotpickle.com", "www.plotpickle.com"}
                 and not url.username and url.port in (None, 443), "unexpected public redirect")
         return super().redirect_request(req, fp, code, msg, headers, newurl)
@@ -159,11 +180,14 @@ def download(url, size=LIMIT):
     return data
 
 
-def audit(root, artifacts, version, live=False, private_version=None, fetch=download):
+def audit(root, artifacts, version, live=False, private_version=None, fetch=download, *,
+          hosted_version=None, hosted_mcp=None, expected_tag_sha=None, require_coordinated=False):
     filename, zip_url, sums_url = release_paths(version)
-    result = {"version": version, "source": "not_run", "candidate": "not_run",
-              "privatePlugin": "not_checked", "publicDownload": "not_checked",
-              "website": "not_checked", "packageSha256": None, "errors": {}}
+    result = {"schema": "plotpickle.release-sync-evidence.v1", "version": version,
+              "source": "not_run", "candidate": "not_run", "privatePlugin": "not_checked",
+              "hostedMcp": "not_checked", "githubRelease": "not_checked",
+              "publicDownload": "not_checked", "website": "not_checked", "coordination": "not_checked",
+              "packageSha256": None, "githubTagCommit": None, "approvedSourceCompared": False, "errors": {}}
 
     def check(key, action):
         try:
@@ -184,7 +208,17 @@ def audit(root, artifacts, version, live=False, private_version=None, fetch=down
     if private_version is not None:
         check("privatePlugin", lambda: require(private_version == version, "Plugin Creator version differs"))
 
+    if hosted_version is not None or hosted_mcp is not None:
+        def hosted():
+            require(hosted_version == version, "signed-in hosted MCP version differs or missing")
+            require(hosted_mcp == MCP, "hosted MCP endpoint differs or missing")
+        check("hostedMcp", hosted)
+
     if live:
+        result["githubTagCommit"] = check("githubRelease", lambda: verify_release_metadata(
+            fetch, version, filename, expected_tag_sha))
+        result["approvedSourceCompared"] = expected_tag_sha is not None and result["githubRelease"] == "verified"
+
         def public():
             actual = verify_zip(fetch(zip_url, LIMIT), fetch(sums_url, 65536), filename, version)
             require(actual == result["packageSha256"], "download differs from locally built ZIP")
@@ -197,6 +231,15 @@ def audit(root, artifacts, version, live=False, private_version=None, fetch=down
                 raise Unavailable("website links match; download bytes unavailable")
             require(result["publicDownload"] == "verified", "website link found, but download bytes not verified")
         check("website", website)
+    if require_coordinated:
+        required = ("source", "candidate", "privatePlugin", "hostedMcp", "githubRelease",
+                    "publicDownload", "website")
+        def coordinated():
+            missing = [key for key in required if result[key] != "verified"]
+            if not result["approvedSourceCompared"]:
+                missing.append("approved source commit")
+            require(not missing, "missing or failed release evidence: " + ", ".join(missing))
+        check("coordination", coordinated)
     return result
 
 
@@ -206,9 +249,20 @@ def main():
     parser.add_argument("--artifacts", type=Path, default=ROOT / "dist")
     parser.add_argument("--check-public", action="store_true")
     parser.add_argument("--private-version", help="Version independently read from existing Plugin Creator listing")
+    parser.add_argument("--hosted-version", help="Version independently read from authenticated Studio MCP")
+    parser.add_argument("--hosted-mcp", help="Public endpoint independently read from the existing Site connection")
+    parser.add_argument("--expected-tag-sha", help="Full approved GitHub release-source commit")
+    parser.add_argument("--require-coordinated", action="store_true",
+                        help="Fail if any required post-publication version or distribution evidence is missing")
     parser.add_argument("--report", type=Path)
     args = parser.parse_args()
-    report = audit(ROOT, args.artifacts, args.version, args.check_public, args.private_version)
+    if args.expected_tag_sha and not re.fullmatch(r"[a-f0-9]{40}", args.expected_tag_sha):
+        parser.error("--expected-tag-sha must be a full commit SHA")
+    if args.expected_tag_sha and not args.check_public:
+        parser.error("--expected-tag-sha requires --check-public")
+    report = audit(ROOT, args.artifacts, args.version, args.check_public, args.private_version,
+                   hosted_version=args.hosted_version, hosted_mcp=args.hosted_mcp,
+                   expected_tag_sha=args.expected_tag_sha, require_coordinated=args.require_coordinated)
     output = json.dumps(report, indent=2) + "\n"
     print(output, end="")
     if args.report:
