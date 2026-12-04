@@ -1,0 +1,65 @@
+name: Publish verified PlotPickle Studio 2.0.74
+on:
+  push:
+    branches: ['release/publish-2.0.74']
+    paths: ['.github/workflows/plotpickle-public-2074.yml']
+permissions:
+  contents: read
+jobs:
+  publish:
+    if: github.repository == 'BryanHarrisScripts/PlotPickle-Studio' && github.event.before == 'dbab2c55185443a71e94a01ed17a2174d310fc86'
+    runs-on: ubuntu-latest
+    concurrency: plotpickle-public-release-2-0-74
+    permissions:
+      contents: write
+      actions: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: BryanHarrisScripts/PlotPickle-Studio
+      TAG: v2.0.74
+      FILE: PlotPickle-Studio-2.0.74.zip
+      SOURCE: 3f232a7d8f153eab01baa30ccbe00d00231b7320
+      TREE: e4ecd37a8b0ce453d0cd7dc38a3d1f7e96856810
+      EXPECTED_SHA256: 95a7540a5b58eff3fb09ad4a4406a241286b4688edc586e07cb43e8213fecac2
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: release/source-2.0.74
+          persist-credentials: false
+      - name: Verify the PDF-free source and exact accepted build
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$SOURCE"
+          test "$(git rev-parse HEAD^{tree})" = "$TREE"
+          test -z "$(git ls-files -- '*.[pP][dD][fF]' education)"
+          gh api "repos/$GH_REPO/pulls/66" | jq -e '.merged and .merge_commit_sha == "dbab2c55185443a71e94a01ed17a2174d310fc86" and .head.sha == "9ac5620127d8947596fe48105353263dcbe9499a"'
+          gh api "repos/$GH_REPO/actions/runs/47370306276" | jq -e '.conclusion == "success" and .head_sha == "9ac5620127d8947596fe48105353263dcbe9499a"'
+          gh run download 47370306276 --name plotpickle-studio-download --dir "$RUNNER_TEMP/accepted"
+          python3 skills/plotpickle-release-lock/scripts/release_lock.py check --version 2.0.74
+          python3 scripts/package_studio_download.py --tag "$TAG"
+          python3 scripts/verify_release_sync.py --version 2.0.74
+          cd dist
+          printf '%s  %s\n' "$EXPECTED_SHA256" "$FILE" | diff - SHA256SUMS.txt
+          sha256sum -c SHA256SUMS.txt
+          cmp "$FILE" "$RUNNER_TEMP/accepted/$FILE"
+          cmp SHA256SUMS.txt "$RUNNER_TEMP/accepted/SHA256SUMS.txt"
+      - name: Publish once, then verify both public assets
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd dist
+          if gh release view "$TAG" >/dev/null 2>&1; then exit 1; fi
+          if git ls-remote --exit-code --tags "https://github.com/$GH_REPO.git" "refs/tags/$TAG" >/dev/null; then exit 1; else test "$?" = 2; fi
+          gh release create "$TAG" --target "$SOURCE" --title "PlotPickle Studio 2.0.74" --draft --notes "Adds optional Complementary Plugins guidance for Modem, Google Docs and Google Drive (#39). Website and Studio cards are informational; Chat may show a green check only for current-session authorization of the named capability. No new provider dependency, permissions, tools, or asset transfer (#31) are included. No screenplay PDFs are bundled." "$FILE" SHA256SUMS.txt
+          gh release view "$TAG" --json isDraft,targetCommitish,assets | jq -e --arg source "$SOURCE" --arg file "$FILE" '.isDraft and .targetCommitish == $source and ([.assets[].name] | sort) == ([$file,"SHA256SUMS.txt"] | sort)'
+          gh release download "$TAG" --dir "$RUNNER_TEMP/draft-check"
+          cmp "$FILE" "$RUNNER_TEMP/draft-check/$FILE"
+          cmp SHA256SUMS.txt "$RUNNER_TEMP/draft-check/SHA256SUMS.txt"
+          gh release edit "$TAG" --draft=false --latest
+          test "$(gh api "repos/$GH_REPO/git/ref/tags/$TAG" --jq '.object.sha')" = "$SOURCE"
+          mkdir "$RUNNER_TEMP/live"
+          for asset in "$FILE" SHA256SUMS.txt; do
+            curl --fail --location --silent --show-error --retry 3 "https://github.com/$GH_REPO/releases/download/$TAG/$asset" -o "$RUNNER_TEMP/live/$asset"
+            cmp "$asset" "$RUNNER_TEMP/live/$asset"
+          done
