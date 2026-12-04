@@ -1,6 +1,6 @@
 {
   "schema": "plotpickle.engineering.release-index.v1",
-  "currentVersion": "2.0.73",
+  "currentVersion": "2.0.74",
   "storagePolicy": {
     "customArchivesPerRelease": 0,
     "bundlePrivateProjectAssets": false,
@@ -315,6 +315,32 @@
       "evidence": "Release scope is the Elara skill route and Chat handout, not hosted catalogue. Package and existing regressions verified separately. Fresh installed Chat teaching acceptance remains open and is not treated as a pass.",
       "ownerReleaseApproval": "2026-12-04 UTC: Bryan authorized taking #44 into production, merging GitHub and synchronizing the existing plugin release. He requested production after discussing the fresh Chat gate, so runtime teaching acceptance remains a separate check.",
       "recordDigest": "ff0134fef9bfd35662f995307f48217b80da6db62e4aafd854f94986329288bd"
+    },
+    {
+      "version": "2.0.74",
+      "state": "LOCKED",
+      "change": "Complementary Plugins informational surface and evidence-scoped Chat guidance (#39); live transfer #31 remains separate.",
+      "surfaceLockRefs": [
+        "PP-SKIN-V2-HOME-LOCK-2026-11-13-01"
+      ],
+      "patternRefs": [
+        "skills/plotpickle-studio/references/curriculum-and-capabilities.md",
+        "skills/plotpickle-studio/scripts/optional_plugin_status.py",
+        "skills/plotpickle-creative/references/connected-services.md"
+      ],
+      "inventionRefs": [],
+      "patentFilingRefs": [],
+      "checks": {
+        "unit": true,
+        "integration": true,
+        "preservation": true
+      },
+      "sourceFingerprint": "6cefd60b5386e699d701c2b3546f30ab1cbd0c0a384a690a8ba75a9e68f857e4",
+      "rollbackRef": "Private plugin and ZIP 2.0.73; Site revision 58. No provider or project changes.",
+      "deploymentVerified": false,
+      "evidence": "Static public and Studio cards and local status-policy tests; no live optional provider run or actual transfer claimed. Hosted and package acceptance readback separate.",
+      "ownerReleaseApproval": "2026-12-04 UTC: Bryan approved implementing and publishing the Complementary Plugins surface in the existing PlotPickle Studio release.",
+      "recordDigest": "475eae1b4b4efd6dd6b9e8c1ed978dd7b5a883558b944c029ab6601cb30ac652"
     }
   ]
 }

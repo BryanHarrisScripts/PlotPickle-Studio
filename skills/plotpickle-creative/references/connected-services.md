@@ -2,6 +2,9 @@
 
 HOME → Connected Services lists **PlotPickle Studio** and **ChatGPT Space**. Select project files and original media in your ChatGPT conversation. For available and suggested ChatGPT plugins, follow the [current-conversation checks and selection guidance](../../plotpickle-studio/references/curriculum-and-capabilities.md#optional-chatgpt-plugins). The user selects and authorizes optional plugins through ChatGPT.
 
+### Complementary Plugins
+Browse the [optional use cases and Chat status policy](../../plotpickle-studio/references/curriculum-and-capabilities.md#optional-chatgpt-plugins) without connecting anything. Modem, Google Docs and Google Drive are examples, not installed dependencies. Use ChatGPT to select and authorize compatible tools. Never treat an informational card or a green check for another capability as authority to send or write.
+
 For an explicit request involving a user-managed Suno or fal plugin, legacy brief helpers support: **Prepare Music Brief / Open Suno** and **Prepare Motion Brief / Open fal**. A brief uses the existing PlotPickle story evidence and enters an ordinary chat workflow without spending provider credits. **Open Suno** opens `https://suno.com/` and **Open fal** opens `https://fal.ai/dashboard` directly in the host browser through a URL-opening action. These two Open actions must not invoke a chat conversation or tool that writes the story. The actual login, account, pricing and purchases occur on the provider's own website, not inside PlotPickle. No usernames or passwords are collected or stored by PlotPickle.
 
 A direct external link need not be preceded by a connection-status check. When users explicitly ask for provider status or credits, use live authorized provider tools and distinguish **Not verified**, **Connected / Ready for authorized job**, **Connected / Billing blocked**, and **Provider unavailable**. Do not invent account statuses or session identity.
