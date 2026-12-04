@@ -3,7 +3,7 @@
 The existing compact release ledger is the source of version and approval state.
 The existing Studio download builder creates the candidate ZIP. The release-sync
 check independently validates the README's private plugin and public ZIP rows,
-both source and ZIP manifests, the exact Sites/OAuth connection, safe ZIP
+the two exact clickable asset links in the README, both source and ZIP manifests, the exact Sites/OAuth connection, safe ZIP
 members and required files, and the checksum. Hosted runtime version still
 needs independent readback; it is not inferred from the plugin or the ZIP.
 
@@ -36,3 +36,35 @@ report alongside the existing release evidence and add its summary to system
 health when recording acceptance. A report does not LOCK a release and does
 not establish installed feature behavior, hosted runtime version, or
 cross-account access. Require those separately where applicable.
+
+## After-publication coordination gate
+
+Use the same ledger, not a second release manifest. Run the coordination gate
+from the release source workspace using the private Plugin Creator version and
+the signed-in hosted MCP version and endpoint read independently from the
+existing connection:
+
+```sh
+python3 scripts/verify_release_sync.py --version "$VERSION" --check-public \
+  --private-version "$PLUGIN_CREATOR_VERSION" --hosted-version "$HOSTED_VERSION" \
+  --hosted-mcp "$HOSTED_MCP_URL" --expected-tag-sha "$APPROVED_RELEASE_COMMIT" \
+  --require-coordinated --report dist/release-sync.json
+```
+
+The gate checks the approved tag commit, published GitHub metadata, private
+and hosted readbacks, exact ZIP bytes and both website links. Missing or
+failed evidence makes coordination fail; merely building the ZIP never passes
+it. The workflow saves only the JSON report, for seven days, including failed
+readbacks. CI needs no OAuth token or private credentials. It does not guess a
+signed-in readback from a hosted HTTP response. The gate does not establish
+installed feature behavior, independent install, or branch protection. Treat
+those as separate acceptance/configuration checks.
+
+### README release requirement
+
+Update **Current release versions → Public GitHub ZIP** in the same release
+change. Put direct **Download the ZIP** and **SHA-256** links to the new ZIP
+and its `SHA256SUMS.txt` in that row. A link to an older ZIP, an old checksum, or a
+release page instead of the exact asset fails the candidate check. Historical
+links outside that row may remain. After publishing, the public check verifies
+those same target URLs and their bytes.

@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
     inputs:
       verify_public:
-        description: Verify published ZIP, checksum and both public website download links
+        description: Verify published tag, ZIP, checksum and both public website download links
         type: boolean
         default: false
 
@@ -42,3 +42,11 @@ jobs:
           set -euo pipefail
           version=$(python3 -c 'import json; print(json.load(open("plugin.json"))["version"])')
           python3 scripts/verify_release_sync.py --version "$version" --check-public --report dist/release-sync.json >> "$GITHUB_STEP_SUMMARY"
+      - name: Retain only the machine-readable release evidence
+        if: always() && hashFiles('dist/release-sync.json') != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: plotpickle-release-sync-evidence
+          path: dist/release-sync.json
+          retention-days: 7
+          if-no-files-found: error
