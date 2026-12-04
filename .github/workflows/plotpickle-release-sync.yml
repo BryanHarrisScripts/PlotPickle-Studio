@@ -24,6 +24,10 @@ jobs:
         run: |
           python3 scripts/test_verify_release_sync.py
           python3 skills/plotpickle-release-lock/scripts/release_lock.py validate
+      - name: Test provider-neutral handoff with synthetic fixtures
+        run: |
+          python3 skills/plotpickle-assets/scripts/test-neutral-handoff.py
+          python3 scripts/test-synthetic-plugin-host.py
       - name: Build and verify the release candidate without network calls
         shell: bash
         run: |
