@@ -52,17 +52,26 @@ def release_paths(version):
     return filename, f"{base}/{filename}", f"{base}/SHA256SUMS.txt"
 
 
-def verify_source(root, version, zip_url, sums_url):
-    ledger = strictly_json((root / LEDGER).read_bytes())
-    require(ledger["currentVersion"] == version and ledger["releases"][-1]["version"] == version,
-            "version differs from release ledger")
-    readme = (root / "README.md").read_text(encoding="utf-8")
-    current = readme.split("## Current release versions\n", 1)[1].split("\n## ", 1)[0]
+def verify_readme(readme, version, zip_url, sums_url):
+    _, heading, section = readme.partition("## Current release versions\n")
+    require(heading, "README current release section missing")
+    current = section.split("\n## ", 1)[0]
     for surface in ("Private PlotPickle Studio plugin", "Public GitHub ZIP"):
         row = [line for line in current.splitlines() if line.startswith(f"| {surface} |")]
         require(len(row) == 1 and f"| **{version}** |" in row[0], f"README version drift: {surface}")
         if surface == "Public GitHub ZIP":
-            require(zip_url in row[0] and sums_url in row[0], "README download or checksum link drift")
+            # Plain URLs (including those shown in inline code) are not download links.
+            visible = re.sub(r"`[^`]*`", "", row[0])
+            links = re.findall(r"\[([^\]\n]+)\]\((https://[^ )]+)\)", visible)
+            require(sorted(links) == sorted([("Download the ZIP", zip_url), ("SHA-256", sums_url)]),
+                    "README must link directly to the current ZIP and matching SHA-256")
+
+
+def verify_source(root, version, zip_url, sums_url):
+    ledger = strictly_json((root / LEDGER).read_bytes())
+    require(ledger["currentVersion"] == version and ledger["releases"][-1]["version"] == version,
+            "version differs from release ledger")
+    verify_readme((root / "README.md").read_text(encoding="utf-8"), version, zip_url, sums_url)
     verify_manifests(lambda path: (root / path).read_bytes(), version)
 
 

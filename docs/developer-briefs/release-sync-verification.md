@@ -3,7 +3,7 @@
 The existing compact release ledger is the source of version and approval state.
 The existing Studio download builder creates the candidate ZIP. The release-sync
 check independently validates the README's private plugin and public ZIP rows,
-both source and ZIP manifests, the exact Sites/OAuth connection, safe ZIP
+the two exact clickable asset links in the README, both source and ZIP manifests, the exact Sites/OAuth connection, safe ZIP
 members and required files, and the checksum. Hosted runtime version still
 needs independent readback; it is not inferred from the plugin or the ZIP.
 
@@ -59,3 +59,12 @@ readbacks. CI needs no OAuth token or private credentials. It does not guess a
 signed-in readback from a hosted HTTP response. The gate does not establish
 installed feature behavior, independent install, or branch protection. Treat
 those as separate acceptance/configuration checks.
+
+### README release requirement
+
+Update **Current release versions → Public GitHub ZIP** in the same release
+change. Put direct **Download the ZIP** and **SHA-256** links to the new ZIP
+and its `SHA256SUMS.txt` in that row. A link to an older ZIP, an old checksum, or a
+release page instead of the exact asset fails the candidate check. Historical
+links outside that row may remain. After publishing, the public check verifies
+those same target URLs and their bytes.

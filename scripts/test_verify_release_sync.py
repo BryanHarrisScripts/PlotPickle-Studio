@@ -7,7 +7,7 @@ import unittest
 from zipfile import ZipFile
 
 from package_studio_download import ROOT, package
-from verify_release_sync import MCP, REPO_API, Unavailable, audit, release_paths, verify_zip
+from verify_release_sync import MCP, REPO_API, Unavailable, audit, release_paths, verify_readme, verify_zip
 
 
 class ReleaseSyncTests(unittest.TestCase):
@@ -81,6 +81,25 @@ class ReleaseSyncTests(unittest.TestCase):
         r = audit(ROOT, self.artifacts, self.version, private_version="0.0.1")
         self.assertEqual(r["privatePlugin"], "failed")
         self.assertEqual(r["candidate"], "verified")
+
+    def test_readme_requires_exact_clickable_current_downloads(self):
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        verify_readme(readme, self.version, self.link, self.sum_link)
+        _, old_zip, old_sum = release_paths("0.0.1")
+        cases = {
+            "stale ZIP": readme.replace(self.link, old_zip),
+            "stale checksum": readme.replace(self.sum_link, old_sum),
+            "plain URL": readme.replace(f"[Download the ZIP]({self.link})", self.link),
+            "swapped labels": readme.replace("[Download the ZIP]", "[SHA-256]", 1).replace(
+                f"[SHA-256]({self.sum_link})", f"[Download the ZIP]({self.sum_link})"),
+            "ambiguous ZIP": readme.replace(f"]({self.sum_link})",
+                                           f"]({self.sum_link}) · [Older ZIP]({old_zip})"),
+        }
+        for label, body in cases.items():
+            with self.subTest(label=label):
+                self.assertNotEqual(body, readme, "fixture must change the README")
+                with self.assertRaisesRegex(ValueError, "README must link directly"):
+                    verify_readme(body, self.version, self.link, self.sum_link)
 
     def test_missing_archive(self):
         r = audit(ROOT, self.artifacts / "missing", self.version)
