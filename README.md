@@ -67,11 +67,13 @@ The architecture includes two complementary feedback loops: the creator learns t
 
 | Surface | Version | Scope |
 | --- | --- | --- |
-| Private PlotPickle Studio plugin | **2.0.72** | Read-only Story Knowledge Graph routing; same private plugin and Studio connection |
+| Private PlotPickle Studio plugin | **2.0.73** | Storytelling-history coaching and oral-traditions exercise in Elara; same private plugin and Studio connection |
 | Hosted PlotPickle Studio and MCP | **2.0.72** | Source-pinned character cue and plot thread lookups; same Sites backend |
-| Public GitHub ZIP | **2.0.72** | [Download the ZIP](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/v2.0.72/PlotPickle-Studio-2.0.72.zip) · [SHA-256](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/v2.0.72/SHA256SUMS.txt) |
+| Public GitHub ZIP | **2.0.73** | [Download the ZIP](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/v2.0.73/PlotPickle-Studio-2.0.73.zip) · [SHA-256](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/v2.0.73/SHA256SUMS.txt) |
 
 The [Story Knowledge Graph](https://github.com/BryanHarrisScripts/PlotPickle-Studio/pull/59) reads the signed-in account’s active saved source. It gives exact scene and passage references when evidence exists, rejects stale revisions, and does not edit stories or infer canon. The existing ChatGPT plugin and browser Studio views share the same Sites backend. Post-release Codex check: 2.0.72 launched, but the graph tool was not exposed in Chat. This release does not change the deferred “Couldn’t open app” handoff. Screenplay Study stays link-only; this ZIP contains no screenplay PDFs.
+
+**2.0.73 scope:** Elara can coach with the storytelling-history reference and offer an original oral-traditions exercise in Chat. The hosted LEARN catalogue and MCP runtime remain on 2.0.72. Story Graph exposure and the fresh Chat teaching acceptance are tracked separately.
 
 ## Public downloads
 
