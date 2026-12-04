@@ -4,7 +4,7 @@
 
 - Add evidence-based storytelling history and Narrative Distillation to the existing Elara skill (#44). Contrast documented influence with thematic resemblance and turn an original premise into two meaning-preserving scene structures.
 - Package an original oral-traditions exercise for Chat. No new hosted LEARN catalogue entry, project access, paid generation or Story Graph dependency.
-- Keep the existing private plugin and Sites connection. The private plugin and PDF-free GitHub ZIP use 2.0.73; hosted Studio/MCP remains 2.0.72. Fresh Chat teaching acceptance is a separate check.
+- Keep the existing private plugin and Sites connection. The private plugin and PDF-free GitHub ZIP use 2.0.73. Site revision 56 aligned hosted Studio/MCP and website download links with 2.0.73 without changing the tool set or hosted curriculum. Fresh Chat teaching acceptance is a separate check.
 
 ## 2.0.72 · Story Knowledge Graph
 
