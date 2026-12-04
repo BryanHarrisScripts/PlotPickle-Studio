@@ -1,6 +1,6 @@
 {
   "schema": "plotpickle.engineering.release-index.v1",
-  "currentVersion": "2.0.72",
+  "currentVersion": "2.0.73",
   "storagePolicy": {
     "customArchivesPerRelease": 0,
     "bundlePrivateProjectAssets": false,
@@ -289,6 +289,32 @@
       "evidence": "Graph, hosted worker, package and focused regressions passed. Owner-only web proof and no-write/stale-source checks passed. Current installed private plugin passed its baseline connection check, but Codex graph discovery was not accepted before release. Owner moved that verification to after release. Known Try in chat handoff out of scope.",
       "ownerReleaseApproval": "2026-12-04 UTC: Bryan directed release of the 2.0.72 plugin and ZIP after the documented tests, with the remaining Codex graph acceptance to be tested after release.",
       "recordDigest": "da7bb24246cd4d402bdba3be3a63f0e048a420d66286992ef67be8e6793f88c9"
+    },
+    {
+      "version": "2.0.73",
+      "state": "LOCKED",
+      "change": "Storytelling-history coaching and oral-traditions exercise in Elara (#44, PR #61). Hosted LEARN catalogue and MCP remain 2.0.72.",
+      "surfaceLockRefs": [
+        "PP-SKIN-V2-HOME-LOCK-2026-11-13-01"
+      ],
+      "patternRefs": [
+        "skills/plotpickle-elara/SKILL.md",
+        "skills/plotpickle-elara/references/storytelling-history.md",
+        "skills/plotpickle-elara/references/oral-traditions-exercise.md"
+      ],
+      "inventionRefs": [],
+      "patentFilingRefs": [],
+      "checks": {
+        "unit": true,
+        "integration": true,
+        "preservation": true
+      },
+      "sourceFingerprint": "8f3928e9904b9a9c174d9fb33b95e0507daed3aed931fbad8735e3a3a5d7ef98",
+      "rollbackRef": "Prior private plugin and GitHub release 2.0.72; no hosted or saved-project migration.",
+      "deploymentVerified": false,
+      "evidence": "Release scope is the Elara skill route and Chat handout, not hosted catalogue. Package and existing regressions verified separately. Fresh installed Chat teaching acceptance remains open and is not treated as a pass.",
+      "ownerReleaseApproval": "2026-12-04 UTC: Bryan authorized taking #44 into production, merging GitHub and synchronizing the existing plugin release. He requested production after discussing the fresh Chat gate, so runtime teaching acceptance remains a separate check.",
+      "recordDigest": "ff0134fef9bfd35662f995307f48217b80da6db62e4aafd854f94986329288bd"
     }
   ]
 }
