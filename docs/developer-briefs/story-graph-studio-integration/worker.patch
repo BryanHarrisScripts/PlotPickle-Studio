@@ -1,0 +1,22 @@
+--- a/worker/studio/studio.mjs
++++ b/worker/studio/studio.mjs
+@@ -1 +1,2 @@
++import { STORY_GRAPH_TOOL, readStudioStoryGraph } from './studio-story-graph-adapter.mjs';
+ import { MCP_RELEASE, STUDIO_RELEASE } from './release.mjs';
+@@ -1612,2 +1613,3 @@
+ const STUDIO_TOOLS=[
++ STORY_GRAPH_TOOL,
+  ...CATALOG_TOOLS,
+@@ -1664,2 +1666,3 @@
+ async function studioUnlockedCall(name,args,request,env){
++ if(name===STORY_GRAPH_TOOL.name)return readStudioStoryGraph(request,args,{loadActive:async req=>(await readState(req,env)).state});
+  if(name==='studio_get_version_checkpoint')return versionCheckpoint(request,env,args);
+--- a/scripts/release/build-studio-integration.mjs
++++ b/scripts/release/build-studio-integration.mjs
+@@ -41,2 +41,6 @@
+ await copyFile(studioEntrypoint, join(server, 'studio.mjs'));
++for (const module of ['story-knowledge-graph.mjs','studio-story-graph-adapter.mjs']) {
++  await copyFile(new URL('../../worker/studio/'+module, import.meta.url), join(server,module));
++}
++
+ await copyFile(new URL('../../worker/studio/release.mjs', import.meta.url), join(server, 'release.mjs'));

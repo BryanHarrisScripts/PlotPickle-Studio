@@ -1,6 +1,6 @@
 {
   "schema": "plotpickle.engineering.release-index.v1",
-  "currentVersion": "2.0.71",
+  "currentVersion": "2.0.72",
   "storagePolicy": {
     "customArchivesPerRelease": 0,
     "bundlePrivateProjectAssets": false,
@@ -263,6 +263,32 @@
       "evidence": "PR #58 candidate d2621c4886c89d6ac04dcc930ef811f290a87d0b passed Studio package, Production Design and Radar verification. Source tests, hosted metadata parity and manifest preservation verified. Only 200 linkable GitHub file records; no PDFs, storage writes, Radar runtime changes, or MCP registration edits. Windows app-open failure excluded from scoped acceptance.",
       "recordDigest": "863e7646416fddbfbb26307223bc1f3ab8059bc3ac30de06b5031f277f2bbe1a",
       "ownerReleaseApproval": "December 3, 2026 UTC: owner confirmed 2.0.71 for PRs #56 and #57 and updating the existing private plugin. Known Windows handoff remains deferred."
+    },
+    {
+      "version": "2.0.72",
+      "state": "LOCKED",
+      "change": "Read-only source-pinned Story Knowledge Graph (#41, PR #59).",
+      "surfaceLockRefs": [
+        "PP-SKIN-V2-HOME-LOCK-2026-11-13-01"
+      ],
+      "patternRefs": [
+        "skills/read-plotpickle-project/scripts/story-knowledge-graph.mjs",
+        "skills/read-plotpickle-project/scripts/studio-story-graph-adapter.mjs",
+        "docs/developer-briefs/story-graph-studio-integration/worker.patch"
+      ],
+      "inventionRefs": [],
+      "patentFilingRefs": [],
+      "checks": {
+        "unit": true,
+        "integration": true,
+        "preservation": true
+      },
+      "sourceFingerprint": "bde5292493641152585591393e759e97c6127e4d0e7bd9e8aa950c4e333ae621",
+      "rollbackRef": "Retain prior Plugin Creator release 2.0.71, exact Site revision 49 and public v2.0.71 assets. No project migration.",
+      "deploymentVerified": false,
+      "evidence": "Graph, hosted worker, package and focused regressions passed. Owner-only web proof and no-write/stale-source checks passed. Current installed private plugin passed its baseline connection check, but Codex graph discovery was not accepted before release. Owner moved that verification to after release. Known Try in chat handoff out of scope.",
+      "ownerReleaseApproval": "2026-12-04 UTC: Bryan directed release of the 2.0.72 plugin and ZIP after the documented tests, with the remaining Codex graph acceptance to be tested after release.",
+      "recordDigest": "da7bb24246cd4d402bdba3be3a63f0e048a420d66286992ef67be8e6793f88c9"
     }
   ]
 }
