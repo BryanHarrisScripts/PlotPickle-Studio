@@ -1,6 +1,6 @@
 {
   "schema": "plotpickle.engineering.release-index.v1",
-  "currentVersion": "2.0.79",
+  "currentVersion": "2.0.80",
   "storagePolicy": {
     "customArchivesPerRelease": 0,
     "bundlePrivateProjectAssets": false,
@@ -471,6 +471,32 @@
       "evidence": "Eight unit tests, three exact-head GitHub checks and installed 0.1.2 fresh Chat smoke using exact production read schemas against a disposable saved Studio source. Byte integrity, negative stale path and no mutation verified. Production readback pending.",
       "ownerReleaseApproval": "2026-12-05 UTC: Bryan approved rollout after release-candidate smoke and requested coordinated publication.",
       "recordDigest": "a1117d973529c4a3c63a92160c079289f89fc610fd81facf59644d208677bc62"
+    },
+    {
+      "version": "2.0.80",
+      "state": "LOCKED",
+      "change": "Release Phase 1 of #81: the read-only audit of one saved Story Map Block.",
+      "surfaceLockRefs": [
+        "PP-SKIN-V2-HOME-LOCK-2026-11-13-01"
+      ],
+      "patternRefs": [
+        "skills/plotpickle-creative/SKILL.md",
+        "skills/plotpickle-creative/scripts/studio-scene-audit.py",
+        "skills/plotpickle-creative/references/native-narrative-intelligence.md"
+      ],
+      "inventionRefs": [],
+      "patentFilingRefs": [],
+      "checks": {
+        "unit": true,
+        "integration": true,
+        "preservation": true
+      },
+      "sourceFingerprint": "85b84900f2d3c8bf5205ecadfac79efccb31aebcb45def4ae7cf48b92aaac9d4",
+      "rollbackRef": "Private plugin 2.0.79 release pluginrel_6b147f8963c48191b3698c28b1169650; public ZIP v2.0.79; hosted Site revision 70. No storage migration.",
+      "deploymentVerified": false,
+      "evidence": "Nine unit tests, three exact draft CI checks, installed 0.1.3 fresh Chat Block smoke on disposable saved Studio, and exact helper run on an owner-authorized saved Studio source. Outside-Block and stale inputs rejected; saved bytes and workspace unchanged.",
+      "ownerReleaseApproval": "2026-12-05 UTC: Bryan approved merge and coordinated production after the Block tests passed.",
+      "recordDigest": "10a3fbd57575f13dbb6ffbef93b394e779d5ba13c979df863c06ea44a42ec965"
     }
   ]
 }
