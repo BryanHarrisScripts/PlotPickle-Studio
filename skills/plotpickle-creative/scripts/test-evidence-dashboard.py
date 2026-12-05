@@ -79,6 +79,67 @@ class DashboardTest(unittest.TestCase):
         self.assertIn("Block 4 / reveal", md)
         self.assertIn("No combined grade", md)
 
+    def pin_mini_story(self):
+        d = {"id": "qa-score", "revision": 4, "sourceEvidence": {"screenplay": {"passages": [
+            {"id": f"b{b}m{m}", "text": f"Draft beat {b}-{m}", "blockNumber": b,
+             "miniBlockNumber": m, "sceneNumber": b, "type": "action"}
+            for b in range(1, 25) for m in range(1, 5)]}}}
+        raw = json.dumps(d)
+        digest = hashlib.sha256(raw.encode()).hexdigest()
+        self.state["sourceDocument"] = raw
+        self.cp["active"]["ppfSha256"] = digest
+        self.state["project"]["ppfSha256"] = digest
+        self.notes["project"]["sha256"] = digest
+
+    @staticmethod
+    def mini(b, m, status="complete", authority="creator-confirmed"):
+        return dict(block=b, miniBlock=m, status=status, authority=authority,
+                    passageIds=[f"b{b}m{m}"], label="Fictional Mini-Block review")
+
+    def test_equal_block_mean_and_120_page_equivalent(self):
+        self.pin_mini_story()
+        self.notes["evidenceDashboard"] = {"panels": [], "miniBlockReviews": [
+            self.mini(b, m, "complete" if b <= 12 or m <= 2 else "needs-work")
+            for b in range(1, 25) for m in range(1, 5)]}
+        out = self.run_dashboard()
+        d = out["evidenceDashboard"]
+        self.assertEqual([row["progress"]["percent"] for row in d["blocks"]], [100]*12+[50]*12)
+        self.assertEqual(d["scriptProgress"]["averagePercent"], 75)
+        self.assertEqual(d["blockCompletion"]["confirmedComplete"]["percent"],50)
+        self.assertEqual(d["scriptProgress"]["plannedPages"], 120)
+        self.assertEqual(d["scriptProgress"]["plannedPageEquivalent"], 90)
+        self.assertIn("90.0 of 120 planned-page equivalents", out["reportMarkdown"])
+        self.assertFalse(out["projectMutated"] or out["timelineMutated"])
+
+    def test_unreviewed_and_provisional_are_not_zero_or_complete(self):
+        self.pin_mini_story()
+        self.notes["evidenceDashboard"] = {"miniBlockReviews": [
+            self.mini(1, 1), self.mini(1, 2), self.mini(1, 3, "needs-work"),
+            self.mini(1, 4, authority="provisional")]}
+        d = self.run_dashboard()["evidenceDashboard"]
+        first = d["blocks"][0]["progress"]
+        self.assertEqual((first["confirmedMinimumPercent"],first["possibleMaximumPercent"]), (50,75))
+        self.assertIsNone(first["percent"])
+        self.assertIsNone(d["scriptProgress"]["averagePercent"])
+        self.assertEqual(d["scriptProgress"]["confirmedMinimumPageEquivalent"], 2.5)
+        self.assertEqual(d["scriptProgress"]["possibleMaximumPageEquivalent"], 118.8)
+        self.assertEqual(d["mappedDraftCoverage"]["blocks"]["percent"], 100)
+
+    def test_wrong_mini_block_and_contradictory_confirmation_fail_closed(self):
+        self.pin_mini_story()
+        row = self.mini(1, 2); row["passageIds"] = ["b1m1"]
+        self.notes["evidenceDashboard"] = {"miniBlockReviews":[row]}
+        with self.assertRaisesRegex(ValueError, "outside the reviewed Mini-Block"):
+            self.run_dashboard()
+        row.update(passageIds=["b1m2"], status="needs-work")
+        self.notes["evidenceDashboard"]["blockReviews"] = [
+            dict(block=1,status="complete",authority="creator-confirmed",passageIds=["b1m1"],label="Contradictory")]
+        with self.assertRaisesRegex(ValueError, "conflicts"):
+            self.run_dashboard()
+        self.notes["evidenceDashboard"]={"plannedPages":True}
+        with self.assertRaisesRegex(ValueError, "page target"):
+            self.run_dashboard()
+
     def test_invalid_completion_scope_repeated_evidence_and_stale_fail_closed(self):
         raw = self.notes["evidenceDashboard"]
         raw["blockReviews"][0]["passageIds"] = ["payoff"]
