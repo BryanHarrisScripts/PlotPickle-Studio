@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.0.84
+
+- Add the read-only PlotPickle structural report card (#81 Phase 5). Average creator-confirmed completion across 24 equally weighted Blocks and show a 120-page planning equivalent with ranges for unreviewed work. Keep evidence gaps and drafted coverage separate from completion; no combined quality grade, new MCP tool, or saved writes.
+
 ## 2.0.83
 
 - Add a read-only preview of one alternate order for two adjacent Story Map Blocks (#81 Phase 4). Flag split scene fragments, changed joins, and cited dependencies without rearranging the saved script or timeline.
