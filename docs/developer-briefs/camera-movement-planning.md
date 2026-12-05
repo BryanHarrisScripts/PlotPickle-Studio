@@ -4,7 +4,7 @@
 
 ## Decision
 
-Teach camera movement as a storytelling choice before treating it as a generation prompt. Prototype one original exercise, one pair of contrasting shot plans, one evidence-based review and one pitch page. Reuse Elara's existing Cinematographer and Review guidance, the current Storyboard coordinates, and the Pitch Deck workflow. Do not create a new provider, specialist agent or editor.
+Teach camera movement as a way to change what the viewer knows, when they know it, and whose viewpoint they share. Use a character entrance in horror and comedy as two original examples. The deliverable is craft guidance Elara can teach, apply and explain, not a motion-generation tool. Prototype one lesson, contrasting shot plans, one evidence-based review and one pitch page. Reuse Elara's existing Cinematographer and Review guidance, the current Storyboard coordinates, and the Pitch Deck workflow. Do not create a new provider, specialist agent or editor.
 
 ## Responsible Adoption
 
@@ -22,13 +22,20 @@ Teach camera movement as a storytelling choice before treating it as a generatio
 | **Develop** | Compare a candidate with the selected plan. Mark each checkpoint met, missed or not observable. Record the creator's decision separately. | A read-only motion review next to the existing shot reference; no automatic save, lock, score or timeline edit. |
 | **Pitch** | Explain in one sentence why the selected framing or movement serves the story. Share only material the creator chooses. | One draft pitch page with a shot label, optional three frames and a creative rationale. Distinguish planned, illustrative and approved material. |
 
-## Original test fixture
+## Original lesson: Same entrance, different audience knowledge
 
-A station attendant lowers a desk lamp. A second, unopened ticket is partly hidden behind a pillar. The audience should discover it only at the end of the shot.
+A character enters a dark rehearsal room, crosses to a desk and turns on a lamp. A person in costume stands just inside the doorway. Keep the action and duration the same so the learner can isolate what the camera changes.
 
-- **Static option:** Keep the camera fixed; the attendant's movement reveals the ticket.
-- **Moving option:** Keep the attendant's action the same; time a lateral move so the pillar still hides the ticket midway, and the ticket is clearly readable at the final frame.
-- Compare both plans at 0%, 50% and 100% of one selected duration. For the deliberate failure example, the ticket is visible at the midpoint. For the unknown example, the final frame is not available. No Blender, paid generation, live project, or source media is needed.
+- **Horror: align with the character.** Follow close behind as they enter. A doorway edge keeps the figure out of frame until the final beat. Compare with a fixed wide shot that reveals the figure early and creates suspense through dramatic irony instead of a late surprise.
+- **Comedy: let the audience get ahead.** Use a short lateral move to reveal the costumed performer halfway through, while the entering character continues to the desk obliviously. Hold long enough for the viewer to anticipate the reaction. Compare with a static frame that withholds the performer until the character notices.
+- At opening, midpoint and close, ask: **What does the audience know? What does the character know? What do we expect next?** Use a deliberately early reveal as a failure example and a missing final frame as an unknown. These are intended effects, not guarantees of how a viewer will react. A static shot is a valid creative choice.
+- **Elara exercise prompt:** “For this entrance, give me two camera plans, one that limits what viewers know and one that lets them know more than the character. Tell me what is visible at each checkpoint, what reaction you intend, and how a locked-off shot could work instead.”
+
+## Elara and the Story Knowledge Graph
+
+Keep two types of knowledge separate. **Learn** owns the reusable craft guidance: camera choice, viewpoint, reveal timing, possible audience effect, contrasting example, and source. **The Story Graph** can later link scene, character and shot to the creator's proposed or approved intent and the evidence that supports it. For example: Scene 4 → character enters → Shot 12 → plan: restricted viewpoint → reveal at close. A proposed effect (tension or comic anticipation) is a hypothesis, never a canonical plot fact or a measured response.
+
+Reuse the existing story, scene and shot identifiers and revision guards. Elara should be able to retrieve the related lesson and show the exact passage or shot that informed a suggestion, then offer an alternative without silently writing it back. First demonstrate this with a read-only synthetic graph fixture. Live graph tool exposure in the installed plugin stays a separate acceptance task under [#41](https://github.com/BryanHarrisScripts/PlotPickle-Studio/issues/41); this lesson need not wait for it, and the pilot does not create a parallel graph.
 
 ## Minimum information
 
@@ -37,7 +44,8 @@ Use an existing story/shot reference where one is available; for the pilot use a
 ## Acceptance
 
 - [ ] A creator can complete all four stages with the synthetic example and no new tool, account or spend.
-- [ ] The two plans hold story action and duration fixed; the marked failure is caught and the missing-frame case remains unknown.
+- [ ] The horror and comedy examples make different viewer/character knowledge visible without changing the underlying action; the early-reveal failure is caught and the missing-frame case remains unknown.
+- [ ] A read-only graph fixture lets Elara explain a shot proposal and retrieve the relevant lesson without treating a genre effect as fact, switching projects, or changing story state.
 - [ ] An independent human reviewer compares the ordinary brief and the checkpoint brief, records whether the latter made reveal timing easier to judge, and flags added effort or ambiguity.
 - [ ] The pitch draft distinguishes plan, candidate and approval. No canon, PPF, saved files, shot locks or timeline state changes.
 - [ ] Review the wording, provenance and original examples before curriculum publication. Decide whether the pilot is worth keeping before any UI work, integration, or release.
