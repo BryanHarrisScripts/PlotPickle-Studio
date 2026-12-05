@@ -66,7 +66,7 @@ def block_notes(document, notes, block):
         for scene in ordered
     ]}, len(scope)
 
-def audit(before, studio, notes, after, *, block=None, compare_blocks=None, evidence_dashboard=False):
+def audit(before, studio, notes, after, *, block=None, compare_blocks=None, evidence_dashboard=False, sequence_handoff=None):
     project, revision, digest, workspace = identity(before)
     if identity(after) != (project, revision, digest, workspace):
         raise ValueError("Studio changed during audit; restart")
@@ -79,6 +79,15 @@ def audit(before, studio, notes, after, *, block=None, compare_blocks=None, evid
     source = document.encode("utf-8")
     if hashlib.sha256(source).hexdigest() != digest:
         raise ValueError("Exact saved Studio bytes unavailable or changed")
+    if sequence_handoff is not None:
+        if block is not None or compare_blocks is not None or evidence_dashboard or set(notes) - {"project", "sequenceHandoff"}:
+            raise ValueError("Sequence handoff is separate from other audits")
+        if notes.get("project") != {"id": project, "revision": revision, "sha256": digest}:
+            raise ValueError("Handoff notes do not match the saved source")
+        preview = runpy.run_path(str(Path(__file__).with_name("sequence-handoff-preview.py")))
+        result = preview["preview_sequence_handoff"](json.loads(document), sequence_handoff, notes.get("sequenceHandoff"))
+        return {"mode": "outline-sequence-handoff", "sequenceHandoff": result,
+                "projectMutated": False, "timelineMutated": False}
     if evidence_dashboard:
         if block is not None or compare_blocks is not None or set(notes) - {"project", "evidenceDashboard"}:
             raise ValueError("Evidence dashboard is separate from an individual audit")
@@ -159,13 +168,14 @@ def main():
     scope.add_argument("--compare-blocks", type=int, nargs=2, metavar=("FIRST", "SECOND"),
                        help="Compare two adjacent saved Blocks in the given alternate order")
     scope.add_argument("--evidence-dashboard", action="store_true", help="Preview structural evidence and Block completion")
+    scope.add_argument("--sequence-handoff", type=int, help="Review the handoff to the next saved Sequence")
     a = p.parse_args()
     try:
         records = [json.loads(path.read_text(encoding="utf-8")) for path in (a.before, a.state, a.annotations, a.after)]
         if any(not isinstance(record, dict) for record in records):
             raise ValueError("Expected four verified JSON objects")
         print(json.dumps(audit(*records, block=a.block, compare_blocks=a.compare_blocks,
-                               evidence_dashboard=a.evidence_dashboard), indent=2))
+                               evidence_dashboard=a.evidence_dashboard, sequence_handoff=a.sequence_handoff), indent=2))
     except (OSError, ValueError, TypeError, KeyError) as e:
         p.exit(1, f"BLOCKED: {e}\n")
 
