@@ -33,4 +33,38 @@ class TestNative(unittest.TestCase):
   with self.assertRaises(ValueError):m.analyze(b,a)
   a["scenes"][0]["passageIds"]=["p2"]
   with self.assertRaises(ValueError):m.analyze(b,a,preview=True)
+
+ def test_preview_scene_audit(self):
+  passages=[{"id":"p1","text":"The clerk pockets the last key.","sceneNumber":1},
+            {"id":"p2","text":"With that key, the clerk opens the locked booth.","sceneNumber":2},
+            {"id":"p3","text":"A bell rings outside.","sceneNumber":3}]
+  b=json.dumps({"id":"test","revision":3,"sourceEvidence":{"screenplay":{"passages":passages}}}).encode()
+  e=lambda *ids: {"passageIds":list(ids),"confirmed":False}
+  a={"project":{"id":"test","revision":3,"sha256":hashlib.sha256(b).hexdigest()},
+     "scenes":[{"id":f"scene-{i}",**e(f"p{i}")} for i in (1,2,3)],
+     "transitions":[{"from":"scene-1","to":"scene-2","relation":"cause",**e("p1","p2")}],
+     "setups":[{"id":"key","sceneId":"scene-1",**e("p1")},
+               {"id":"bell","sceneId":"scene-3",**e("p3")}],
+     "payoffs":[{"setupId":"key","sceneId":"scene-2",**e("p2")}]}
+  original=json.dumps(a,sort_keys=True)
+  result=m.analyze(b,a,preview=True)
+  audit=result["sceneAudit"]
+  self.assertEqual(audit["transitions"],[
+    {"from":"scene-1","to":"scene-2","relation":"cause","status":"annotated","passageIds":["p1","p2"]},
+    {"from":"scene-2","to":"scene-3","relation":"unknown","status":"unknown","passageIds":[]}])
+  self.assertEqual(audit["setupPayoffs"],[
+    {"setupId":"bell","sceneId":"scene-3","passageIds":["p3"],"status":"unknown_in_slice","payoffs":[]},
+    {"setupId":"key","sceneId":"scene-1","passageIds":["p1"],"status":"observed_in_slice",
+     "payoffs":[{"sceneId":"scene-2","passageIds":["p2"]}]}])
+  self.assertFalse(result["projectMutated"])
+  self.assertEqual(original,json.dumps(a,sort_keys=True))
+  self.assertEqual(result,m.analyze(b,a,preview=True))
+  a["project"]["revision"]=2
+  with self.assertRaisesRegex(ValueError,"Source revision/hash mismatch"):m.analyze(b,a,preview=True)
+  a["project"]["revision"]=3
+  a["setups"][0]["passageIds"]=["p2"]
+  with self.assertRaisesRegex(ValueError,"Setup passage"):m.analyze(b,a,preview=True)
+  a["setups"][0]["passageIds"]=["p1"]
+  a["payoffs"][0]["passageIds"]=["p1"]
+  with self.assertRaisesRegex(ValueError,"Payoff passage"):m.analyze(b,a,preview=True)
 if __name__=="__main__":unittest.main()
