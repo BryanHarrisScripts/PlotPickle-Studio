@@ -35,9 +35,9 @@
     },
     "character": {
       "file": "character.json",
-      "sha256": "1d962f8ce3b241f5d8fb7ae329a8c65b8a58fe16cde9beb4f5878373c65330cd",
-      "gitBlobSha1": "b3311924643bcd8663722cb1103bab3baad00dff",
-      "sizeBytes": 152667,
+      "sha256": "382dc9c7aa6be5dfdd105e0ca853b70dcd332c4ff86df1dd1e87855c15a947b8",
+      "gitBlobSha1": "f317f153740cedf34cf6f27340195c6872443a29",
+      "sizeBytes": 153402,
       "lessons": 10,
       "sources": 14,
       "curationStatus": "source-imported"
@@ -53,9 +53,9 @@
     },
     "structure": {
       "file": "structure.json",
-      "sha256": "207576f3358c098fd44684e734798782bbfd220e71c0391575156347bb1c2b22",
-      "gitBlobSha1": "4c456ea30b0d8e6a3cd857d92d6ee748f31f2759",
-      "sizeBytes": 107574,
+      "sha256": "8a695d3a8eaf0a6b447bdef9e532b3c99db4fbfa310eda32d7f1041e9edbce91",
+      "gitBlobSha1": "6312a1132e23f93bc619f2c0434dcfd170a8ba5d",
+      "sizeBytes": 108344,
       "lessons": 11,
       "sources": 11,
       "curationStatus": "source-imported"
@@ -134,9 +134,9 @@
     },
     "audience-psychology": {
       "file": "audience-psychology.json",
-      "sha256": "eac076c89e46315d50de45c45490dcc9ca904b586a4a9542999a783274c04543",
-      "gitBlobSha1": "c0ba66bbed5c24819ab1271863e1b677f225654a",
-      "sizeBytes": 37097,
+      "sha256": "1f91d63dc27abd3e328cda8a9782d3b9d55815dc356ba4b7f2b5c382afd089aa",
+      "gitBlobSha1": "5f60c8192fceabb4d49e702057a26272b73e926b",
+      "sizeBytes": 38103,
       "lessons": 9,
       "sources": 14,
       "curationStatus": "complete"
