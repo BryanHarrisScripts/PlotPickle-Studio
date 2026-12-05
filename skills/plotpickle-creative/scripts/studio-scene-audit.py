@@ -66,7 +66,7 @@ def block_notes(document, notes, block):
         for scene in ordered
     ]}, len(scope)
 
-def audit(before, studio, notes, after, *, block=None):
+def audit(before, studio, notes, after, *, block=None, compare_blocks=None):
     project, revision, digest, workspace = identity(before)
     if identity(after) != (project, revision, digest, workspace):
         raise ValueError("Studio changed during audit; restart")
@@ -79,6 +79,15 @@ def audit(before, studio, notes, after, *, block=None):
     source = document.encode("utf-8")
     if hashlib.sha256(source).hexdigest() != digest:
         raise ValueError("Exact saved Studio bytes unavailable or changed")
+    if compare_blocks is not None:
+        if block is not None or set(notes) - {"project", "blockReorder"}:
+            raise ValueError("Block comparison is separate from a one-Block audit")
+        if notes.get("project") != {"id": project, "revision": revision, "sha256": digest}:
+            raise ValueError("Block comparison notes do not match the saved source")
+        preview = runpy.run_path(str(Path(__file__).with_name("block-order-preview.py")))["preview_block_order"]
+        return {"mode": "block-reorder-preview", "blockOrderComparison": preview(
+            json.loads(document), compare_blocks, notes.get("blockReorder")),
+            "projectMutated": False, "timelineMutated": False}
     if block is not None:
         notes, passage_count = block_notes(document, notes, block)
         lens = notes.get("sequenceLens", "cause-and-effect")
@@ -135,13 +144,16 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     for arg in ("before", "state", "annotations", "after"):
         p.add_argument("--"+arg, type=Path, required=True)
-    p.add_argument("--block", type=int, help="Review one saved Story Map Block (1–24)")
+    scope = p.add_mutually_exclusive_group()
+    scope.add_argument("--block", type=int, help="Review one saved Story Map Block (1–24)")
+    scope.add_argument("--compare-blocks", type=int, nargs=2, metavar=("FIRST", "SECOND"),
+                       help="Compare two adjacent saved Blocks in the given alternate order")
     a = p.parse_args()
     try:
         records = [json.loads(path.read_text(encoding="utf-8")) for path in (a.before, a.state, a.annotations, a.after)]
         if any(not isinstance(record, dict) for record in records):
             raise ValueError("Expected four verified JSON objects")
-        print(json.dumps(audit(*records, block=a.block), indent=2))
+        print(json.dumps(audit(*records, block=a.block, compare_blocks=a.compare_blocks), indent=2))
     except (OSError, ValueError, TypeError, KeyError) as e:
         p.exit(1, f"BLOCKED: {e}\n")
 
