@@ -1,6 +1,6 @@
 {
   "schema": "plotpickle.engineering.release-index.v1",
-  "currentVersion": "2.0.81",
+  "currentVersion": "2.0.82",
   "storagePolicy": {
     "customArchivesPerRelease": 0,
     "bundlePrivateProjectAssets": false,
@@ -524,6 +524,34 @@
       "evidence": "Thirteen local tests, three exact draft CI checks, read-only saved-source acceptance, and installed private test plugin 0.1.4 in fresh Studio Chat. Valid trace passed; wrong speaker, adjacent Block and stale checkpoint rejected; saved state unchanged.",
       "ownerReleaseApproval": "2026-12-05 UTC: Bryan approved merging PR #84 and the coordinated 2.0.81 release following acceptance.",
       "recordDigest": "f946613aa7a4b105cde891d7eb75a303d80ba0c0829ac0d953f08324bfa899ca"
+    },
+    {
+      "version": "2.0.82",
+      "state": "LOCKED",
+      "change": "Release #81 Phase 3: read-only audience information timing and three LEARN exercises.",
+      "surfaceLockRefs": [
+        "PP-SKIN-V2-HOME-LOCK-2026-11-13-01"
+      ],
+      "patternRefs": [
+        "skills/plotpickle-creative/SKILL.md",
+        "skills/plotpickle-creative/scripts/studio-scene-audit.py",
+        "skills/plotpickle-creative/scripts/audience-timing-preview.py",
+        "skills/plotpickle-creative/references/native-narrative-intelligence.md",
+        "scripts/sync_learn_audit_exercises.py"
+      ],
+      "inventionRefs": [],
+      "patentFilingRefs": [],
+      "checks": {
+        "unit": true,
+        "integration": true,
+        "preservation": true
+      },
+      "sourceFingerprint": "084cdaf9a069779e7b7968f7082ae46e1b293444721a2942d39a3908c7a4d7ab",
+      "rollbackRef": "Private plugin 2.0.81 release pluginrel_6b148df228248191a57139e093fa9f2c; public ZIP v2.0.81; hosted Site revision 72. No data migration.",
+      "deploymentVerified": false,
+      "evidence": "Five installed private test-plugin 0.1.5 cases passed in fresh Chat; exact owner-authorized saved-source run passed, including negative cases and unchanged hash. Local curriculum and hosted exercise readbacks passed; three draft CI checks passed.",
+      "ownerReleaseApproval": "2026-12-05 UTC: Bryan approved merging PR #86 and coordinated release after the private Chat and saved-source checks.",
+      "recordDigest": "293f103dba744f602ea5013024f4f2176820dfa61947cd6bdde79392e856f56a"
     }
   ]
 }
