@@ -1,6 +1,6 @@
 {
   "schema": "plotpickle.engineering.release-index.v1",
-  "currentVersion": "2.0.83",
+  "currentVersion": "2.0.84",
   "storagePolicy": {
     "customArchivesPerRelease": 0,
     "bundlePrivateProjectAssets": false,
@@ -579,6 +579,33 @@
       "evidence": "Five whole-Block unit tests and three draft CI checks passed. Exact authorized saved source and fresh private Chat plugin 0.1.6 accepted valid comparisons, exposed scene splits and reversed dependencies, rejected invalid scope and stale pins, and made no changes to stories or timelines.",
       "ownerReleaseApproval": "2026-12-05 UTC: Bryan approved merging PR #88 and publishing after the saved-source and private plugin tests.",
       "recordDigest": "d68585e3dc06d8ba381e59c4f0e97f80e280aa086369032e28e51e2b34e09f59"
+    },
+    {
+      "version": "2.0.84",
+      "state": "LOCKED",
+      "change": "Release #81 Phase 5: structural evidence dashboard and 24-Block averaged completion on a 120-page plan.",
+      "surfaceLockRefs": [
+        "PP-SKIN-V2-HOME-LOCK-2026-11-13-01"
+      ],
+      "patternRefs": [
+        "skills/plotpickle-creative/SKILL.md",
+        "skills/plotpickle-creative/scripts/studio-scene-audit.py",
+        "skills/plotpickle-creative/scripts/evidence-dashboard.py",
+        "skills/plotpickle-creative/references/native-narrative-intelligence.md"
+      ],
+      "inventionRefs": [],
+      "patentFilingRefs": [],
+      "checks": {
+        "unit": true,
+        "integration": true,
+        "preservation": true
+      },
+      "sourceFingerprint": "9bc52d6840a9f35c546188ce75bd4bd4c847831ee1d1e187850b60d303ee7a69",
+      "rollbackRef": "Private plugin 2.0.83 release pluginrel_6b1498e44f00819192f37c5eef64cf07; public ZIP v2.0.83; hosted Site revision 74. No data migration.",
+      "deploymentVerified": false,
+      "evidence": "Eight dashboard tests and three draft CI checks passed. Fresh installed private Chat 0.1.8 verified the 24-Block mean, 120-page default, unknown range and invalid evidence rejections; independent replay matched and left source/cut unchanged.",
+      "ownerReleaseApproval": "2026-12-05 UTC: Bryan explicitly approved 2.0.84, merge and publish.",
+      "recordDigest": "03c7795541cdcd5615abaaaa6cddb625020cbcebdc570551eef88fdceae7d860"
     }
   ]
 }
