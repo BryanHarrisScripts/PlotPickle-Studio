@@ -8,6 +8,8 @@ from pathlib import Path
 
 analyze = runpy.run_path(str(Path(__file__).with_name("narrative-intelligence.py")))["analyze"]
 
+preview_trace = runpy.run_path(str(Path(__file__).with_name("character-turns-preview.py")))["preview_trace"]
+
 def identity(checkpoint):
     active = checkpoint.get("active")
     if checkpoint.get("schema") != "plotpickle.continue-checkpoint.v1" or not isinstance(active, dict):
@@ -87,6 +89,8 @@ def audit(before, studio, notes, after, *, block=None):
     if block is None and (not all(isinstance(n, str) and re.fullmatch(r"scene-[0-9]+", n) for n in numbers)
             or any(int(b[6:]) != int(a[6:]) + 1 for a, b in zip(numbers, numbers[1:]))):
         raise ValueError("Review consecutive canonical Studio scenes")
+    if "characterTrace" in notes and block is None:
+        raise ValueError("Character trace requires one selected Block")
     output = analyze(source, notes, preview=True)
     result = {"project": output["project"], "mode": output["mode"], "approvalStatus": output["approvalStatus"],
             "sceneAudit": output["sceneAudit"], "coordinates": output["coordinates"],
@@ -117,6 +121,8 @@ def audit(before, studio, notes, after, *, block=None):
             "scope": "Only passages assigned to this saved Block; a scene can extend beyond it. Source order is not necessarily story chronology.",
             "interpretation": "Coverage counts are not a quality score. Unknown is not a defect.",
         }
+    if "characterTrace" in notes:
+        result["characterTrace"] = preview_trace(json.loads(document), block, notes["characterTrace"], numbers)
     return result
 
 def main():
