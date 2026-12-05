@@ -1,6 +1,6 @@
 {
   "schema": "plotpickle.engineering.release-index.v1",
-  "currentVersion": "2.0.77",
+  "currentVersion": "2.0.78",
   "storagePolicy": {
     "customArchivesPerRelease": 0,
     "bundlePrivateProjectAssets": false,
@@ -419,6 +419,32 @@
       "evidence": "Hosted candidate passed desktop and narrow embedded browser interaction with synthetic source; resolved lessons, Mini-Blocks, exact source, sparse gaps, and no writes. Rebuilt 2.0.77 Site source 56f182bfcc895edee84b46eea412607608a1a332 passed 9 hosted regression tests and built router, script syntax and catalogue checks. Private plugin identity and connection unchanged.",
       "ownerReleaseApproval": "2026-12-04 UTC: Bryan requested the tested overlay and preceding work be wrapped into production 2.0.77.",
       "recordDigest": "df15f50c6be6e41033471de05b034662e7035d53de06f0e08381fd06951d4d99"
+    },
+    {
+      "version": "2.0.78",
+      "state": "LOCKED",
+      "change": "Publish Plan the Move in Visual Storytelling and add matching Elara camera-viewpoint guidance (#74); leave Story Graph prototype development-only.",
+      "surfaceLockRefs": [
+        "PP-SKIN-V2-HOME-LOCK-2026-11-13-01"
+      ],
+      "patternRefs": [
+        "skills/plotpickle-cinematographer/SKILL.md",
+        "skills/plotpickle-cinematographer/references/plan-the-move.md",
+        "skills/plotpickle-creative/data/learn/visual-storytelling.json"
+      ],
+      "inventionRefs": [],
+      "patentFilingRefs": [],
+      "checks": {
+        "unit": true,
+        "integration": true,
+        "preservation": true
+      },
+      "sourceFingerprint": "74d72fedc0cd793316835d0715860aa2c92e9e282e40998befb34f90cab4188b",
+      "rollbackRef": "Private plugin 2.0.77 release pluginrel_6b13003b0068819181bbbe1b2b445b3f, public v2.0.77 tag, and successful Sites revision 67. No story data migration.",
+      "deploymentVerified": false,
+      "evidence": "9 canonical curriculum tests and 20 synthetic Story Graph/QA tests; built hosted router returned 95 lessons across 15 topics and exact new lesson, with zero story access. Owner reported both isolated Chat tests passed. Live readback pending.",
+      "ownerReleaseApproval": "2026-12-05 UTC: Bryan reported both isolated tests passed and requested production implementation.",
+      "recordDigest": "bca0df7299044855fbf0f3faf8790e7c8f72d6e3960584ae705df32b8270eb22"
     }
   ]
 }

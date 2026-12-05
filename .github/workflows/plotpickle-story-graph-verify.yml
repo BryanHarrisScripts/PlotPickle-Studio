@@ -5,12 +5,16 @@ on:
       - '.github/workflows/plotpickle-story-graph-verify.yml'
       - 'skills/read-plotpickle-project/**'
       - 'docs/developer-briefs/story-graph-studio-integration/**'
+      - 'docs/developer-briefs/camera-movement-pilot/**'
+      - 'skills/plotpickle-cinematographer/**'
   push:
     branches: ['feature/41-story-knowledge-graph', 'main']
     paths:
       - '.github/workflows/plotpickle-story-graph-verify.yml'
       - 'skills/read-plotpickle-project/**'
       - 'docs/developer-briefs/story-graph-studio-integration/**'
+      - 'docs/developer-briefs/camera-movement-pilot/**'
+      - 'skills/plotpickle-cinematographer/**'
 permissions:
   contents: read
 jobs:
@@ -26,4 +30,5 @@ jobs:
       - name: Verify source pinning, evidence and QA boundary
         run: |
           node --test skills/read-plotpickle-project/scripts/test-story-knowledge-graph.mjs \
-            docs/developer-briefs/story-graph-studio-integration/test-story-graph-qa-worker.mjs
+            docs/developer-briefs/story-graph-studio-integration/test-story-graph-qa-worker.mjs \
+            docs/developer-briefs/camera-movement-pilot/camera-guidance.test.mjs
