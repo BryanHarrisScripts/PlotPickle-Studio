@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.0.78
+
+- Adds *Plan the Move* to Visual Storytelling and to Elara’s camera-viewpoint guidance.
+- The Story Graph experiment remains development-only; no new tools or external providers.
+
 ## 2.0.77 · Audience Experience on the Story Map
 
 - Add an optional audience lens across all 24 Blocks in web and embedded Studio, with links to all nine Audience Psychology lessons and existing Mini-Block evidence.

@@ -91,11 +91,11 @@ test('invalid identifiers or verdict fail closed',async()=>{
   assert.throws(()=>run(graph,{shot:{...shot,id:''}}),/INVALID_SHOT/);
   assert.throws(()=>run(graph,{source:{...source,sha256:9}}),/INVALID_SOURCE/);
 });
-test('packaged guidance maps all four stages and labels its draft status',async()=>{
+test('packaged guidance maps all four stages and locates the lesson',async()=>{
   const root=new URL('../../../',import.meta.url);
   const text=await readFile(new URL(lesson,root),'utf8');
   for(const label of ['Learn','Experiment','Develop','Pitch']) assert.match(text,new RegExp('## '+label+':'));
-  assert.match(text,/Draft Learn lesson/);
+  assert.match(text,/Learn lesson · Visual Storytelling/);
   assert.match(text,/95add77d06fec2756ebc3492a098db9c6cbb752c/);
   const skill=await readFile(new URL('skills/plotpickle-cinematographer/SKILL.md',root),'utf8');
   assert.match(skill,/references\/plan-the-move\.md/);

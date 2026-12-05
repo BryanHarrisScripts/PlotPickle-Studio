@@ -4,8 +4,8 @@
     "id": "visual-storytelling",
     "title": "Visual Storytelling"
   },
-  "lessonCount": 3,
-  "sourceCount": 3,
+  "lessonCount": 4,
+  "sourceCount": 4,
   "lessons": [
     {
       "id": "early-visual-development",
@@ -324,6 +324,89 @@
         "path": "Drafting"
       },
       "sources": []
+    },
+    {
+      "id": "plan-the-move",
+      "number": 95,
+      "topic": "visual-storytelling",
+      "title": "Plan the Move: Who Knows What, When?",
+      "duration": "15–20 min",
+      "overview": "Use camera placement and movement to decide what viewers learn before or after a character. Compare horror and comedy treatments of the same entrance.",
+      "objectives": [
+        "Separate viewer knowledge from character knowledge.",
+        "Compare moving the camera with holding it still.",
+        "Judge reveal timing against observed evidence without inventing an audience reaction."
+      ],
+      "sections": [
+        {
+          "heading": "Learn: Choose what to reveal",
+          "paragraphs": [
+            "Start with the viewer’s question. Following close can limit the audience to what a character sees. A lateral track can reveal something the character misses. A stationary frame lets blocking or timing carry the reveal. A move does not guarantee a reaction."
+          ]
+        },
+        {
+          "heading": "Experiment: One entrance, two treatments",
+          "paragraphs": [
+            "Ari enters a rehearsal room and turns on a lamp. A costumed performer waits behind a divider. Keep the action and duration fixed. For horror, follow close and retain the obstruction until the final beat. For comedy, clear the divider halfway so the audience sees the performer before Ari and can anticipate the reaction. Try a locked-off alternative."
+          ]
+        },
+        {
+          "heading": "Develop: Check three moments",
+          "paragraphs": [
+            "At the opening, midpoint and close, state what the viewer and Ari each know. Mark a candidate on plan, off plan or not observable at each checkpoint. If the horror plan withholds the figure until the end, a visible figure midway is off plan; a missing last frame is not observable. Separate planned, observed, and creator-approved material."
+          ]
+        },
+        {
+          "heading": "Pitch: Explain the effect you intend",
+          "paragraphs": [
+            "Use one sentence and up to three reference frames or descriptions. For example: the audience sees the performer before Ari, so the wait for the reaction becomes part of the joke. Treat that effect as an intention, not an audience measurement."
+          ]
+        }
+      ],
+      "definitions": [
+        {
+          "term": "Restricted viewpoint",
+          "meaning": "The framing limits what the audience can see or know."
+        },
+        {
+          "term": "Dramatic irony",
+          "meaning": "The audience knows something a character does not."
+        }
+      ],
+      "example": {
+        "title": "Ari and the divider",
+        "text": "At the midpoint the costume is visible but Ari has not turned. That is off plan for a late reveal and on plan for a comic setup where viewers know first."
+      },
+      "checklist": [
+        "Action and duration match across plans.",
+        "Viewer knowledge and character knowledge are explicit.",
+        "Missing frames stay unknown.",
+        "Pitch text does not claim unverified approval."
+      ],
+      "mistakes": [
+        "Choosing motion before defining the story purpose.",
+        "Treating genre effects as rules.",
+        "Judging a frame you have not seen."
+      ],
+      "exercise": "Sketch opening, midpoint and closing for a restricted-viewpoint entrance and an early audience reveal. Hold action and duration fixed. Compare each with holding still. Explain the chosen treatment in one pitch sentence.",
+      "apply": "Storyboard and Pitch",
+      "tags": [
+        "cinematography",
+        "camera movement",
+        "viewpoint",
+        "visual storytelling"
+      ],
+      "sources": [
+        {
+          "id": "plan-the-move-forge",
+          "title": "blender-cinema-forge",
+          "publisher": "blender-cinema-forge contributors",
+          "url": "https://github.com/morlanalejo12-dev/blender-cinema-forge/tree/95add77d06fec2756ebc3492a098db9c6cbb752c",
+          "content": "Research reference for planning framing and timing before production. PlotPickle’s lesson, examples and checkpoint method are original; no upstream code, prompts or assets are reused.",
+          "usage": "reference only",
+          "evidenceLimit": "A workflow reference, not proof of audience response or a production dependency."
+        }
+      ]
     }
   ]
 }

@@ -2,7 +2,7 @@
   "schemaVersion": "1.0",
   "origin": "PlotPickle Studio curriculum inventory; navigation metadata",
   "lessonTextEmbedded": false,
-  "lessonCount": 94,
+  "lessonCount": 95,
   "lessons": [
     {
       "topic": "foundations",
@@ -567,6 +567,12 @@
       "id": "audience-experience-audit",
       "number": 94,
       "title": "The Audience Experience Audit"
+    },
+    {
+      "topic": "visual-storytelling",
+      "id": "plan-the-move",
+      "number": 95,
+      "title": "Plan the Move: Who Knows What, When?"
     }
   ]
 }

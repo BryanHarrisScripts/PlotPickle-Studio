@@ -13,4 +13,4 @@ Use [design guidance](../plotpickle-design/SKILL.md), [image production](../plot
 
 Return a shot brief with its source or proposal status, composition, lens intent, light, movement and editing purpose.
 
-For an explicit **Plan the Move** draft pilot, use the [camera viewpoint exercise](references/plan-the-move.md). Coach what the viewer and character each know at opening, midpoint, and close; compare moving and holding still. When a read-only Story Graph result is available, cite its source passage and revision; do not treat proposed framing or audience effects as story facts. Do not present this draft as a published Learn lesson.
+For **Plan the Move** and camera-viewpoint coaching, use the [camera viewpoint exercise](references/plan-the-move.md). Coach what the viewer and character each know at opening, midpoint, and close; compare moving and holding still. When a read-only Story Graph result is available, cite its source passage and revision; do not treat proposed framing or audience effects as story facts. The published Learn lesson is Visual Storytelling → Plan the Move: Who Knows What, When?

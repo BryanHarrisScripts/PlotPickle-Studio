@@ -1,6 +1,6 @@
 # Plan the Move: Who knows what, when?
 
-Draft Learn lesson · Visual Storytelling · 15–20 minutes · Pilot #74
+Learn lesson · Visual Storytelling · 15–20 minutes · #74
 
 By the end, you can describe what the viewer sees before, during, and after a camera move, and explain why moving or holding still serves the beat. You need only a pencil, three boxes, or a few lines of text.
 

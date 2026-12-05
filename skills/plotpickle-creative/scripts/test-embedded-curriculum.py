@@ -58,7 +58,7 @@ class EmbeddedCurriculumAcceptance(unittest.TestCase):
         records = bridge.verified_library(self.index, self.base)
         lookup = {(topic['id'], lesson['id']): lesson for topic, data in records for lesson in data['lessons']}
         audience = [lesson for (topic, _), lesson in lookup.items() if topic == 'audience-psychology']
-        self.assertEqual(self.index['lessonCount'], 94)
+        self.assertEqual(self.index['lessonCount'], 95)
         self.assertEqual(self.index['topicCount'], 15)
         self.assertEqual([lesson['number'] for lesson in audience], list(range(86, 95)))
         self.assertEqual(len(audience), 9)
@@ -68,6 +68,14 @@ class EmbeddedCurriculumAcceptance(unittest.TestCase):
             self.assertEqual(len(lesson['reviewQuestions']), 2)
             self.assertTrue(all(src['url'].startswith('https://') and src['evidenceLimit'] for src in lesson['sources']))
             self.assertTrue(all((ref['topic'], ref['id']) in lookup for ref in lesson['relatedLessons']))
+    def test_camera_viewpoint_lesson(self):
+        records = bridge.verified_library(self.index, self.base)
+        topic = next(data for item, data in records if item['id'] == 'visual-storytelling')
+        lesson = next(item for item in topic['lessons'] if item['id'] == 'plan-the-move')
+        self.assertEqual(lesson['number'], 95)
+        self.assertEqual(len(lesson['sections']), 4)
+        self.assertIn('not observable', lesson['sections'][2]['paragraphs'][0])
+        self.assertIn('reference only', lesson['sources'][0]['usage'])
     def test_partial_library_fail_closed(self):
         with tempfile.TemporaryDirectory() as tmp:
             d=Path(tmp)
