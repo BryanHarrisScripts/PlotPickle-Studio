@@ -20,8 +20,10 @@ def text_label(s):
 
 
 def preview_evidence_dashboard(document, notes):
-    require(isinstance(notes, dict) and set(notes) <= {"lens", "panels", "blockReviews", "findings"},
+    require(isinstance(notes, dict) and set(notes) <= {"lens", "panels", "blockReviews", "miniBlockReviews", "plannedPages", "findings"},
             "Invalid evidence dashboard notes")
+    target = notes.get("plannedPages", 120)
+    require(type(target) is int and 1 <= target <= 10000, "Planned page target must be a positive integer")
     lens = notes.get("lens", "cause-and-effect")
     require(lens in LENSES, "Unsupported evidence dashboard lens")
     panels = notes.get("panels", list(PANELS))
@@ -83,6 +85,64 @@ def preview_evidence_dashboard(document, notes):
                     "Completion needs drafted screenplay evidence in the same Block")
         reviews[b] = {"status": status, "authority": authority, "evidence": refs, "label": text_label(r["label"])}
 
+    # Four equal Mini-Block checks make one Block. Never treat unreviewed
+    # work or screenplay occupancy as a completion decision.
+    mini_reviews = notes.get("miniBlockReviews", [])
+    require(isinstance(mini_reviews, list) and len(mini_reviews) <= 96, "Invalid Mini-Block review list")
+    by_mini = {}
+    for r in mini_reviews:
+        require(isinstance(r, dict) and set(r) == {"block", "miniBlock", "status", "authority", "passageIds", "label"},
+                "Mini-Block reviews need a precise address, status, authority, and evidence")
+        b, m, status, authority = (r[k] for k in ("block", "miniBlock", "status", "authority"))
+        require(type(b) is int and b in mapped and type(m) is int and 1 <= m <= 4
+                and (b, m) not in by_mini, "Invalid or repeated Mini-Block review")
+        require(status in ("complete", "needs-work") and authority in AUTHORITIES, "Invalid Mini-Block review decision")
+        refs = evidence(r["passageIds"], {b}, status == "complete" or (b, m) in minis)
+        require(all(type(x["miniBlock"]) is int and x["miniBlock"] == m for x in refs),
+                "Progress citation is outside the reviewed Mini-Block")
+        if status == "complete":
+            require(any(x["passageId"] in mapped[b] for x in refs), "Completion needs drafted evidence in the same Mini-Block")
+        by_mini[b, m] = {"miniBlock": m, "status": status, "authority": authority,
+                         "evidence": refs, "label": text_label(r["label"])}
+    progress_by_block = {}
+    for b in mapped:
+        entries = [by_mini[b, m] for m in range(1, 5) if (b, m) in by_mini]
+        known = [r for r in entries if r["authority"] == "creator-confirmed"]
+        done = sum(r["status"] == "complete" for r in known)
+        needs = sum(r["status"] == "needs-work" for r in known)
+        blk = reviews.get(b)
+        whole_done = bool(blk and blk["authority"] == "creator-confirmed" and blk["status"] == "complete")
+        whole_needs = bool(blk and blk["authority"] == "creator-confirmed" and blk["status"] == "needs-work")
+        require(not (whole_done and needs) and not (whole_needs and done == 4),
+                "Whole-Block completion conflicts with confirmed Mini-Block decisions")
+        if whole_done:
+            done = 4
+        # A whole-Block needs-work flag establishes at least one incomplete
+        # quarter but does not say which Mini-Block still needs attention.
+        upper = min(4 - needs, 3 if whole_needs else 4)
+        progress_by_block[b] = {
+            "percent": 25 * done if done == upper else None,
+            "confirmedMinimumPercent": 25 * done, "possibleMaximumPercent": 25 * upper,
+            "creatorReviewedMiniBlocks": len(known), "wholeBlockConfirmedComplete": whole_done,
+            "miniBlockReviews": entries,
+        }
+    # Each Block contributes equally; total quarters divided by 96 gives
+    # exactly the mean of 24 equal Blocks without averaging rounded display values.
+    minimum = sum(row["confirmedMinimumPercent"] for row in progress_by_block.values()) / 24
+    maximum = sum(row["possibleMaximumPercent"] for row in progress_by_block.values()) / 24
+    exact = minimum == maximum
+    script_progress = {
+        "status": "assessed" if exact else "not-assessed" if minimum == 0 and maximum == 100 else "partial-review",
+        "averagePercent": round(minimum, 1) if exact else None,
+        "confirmedMinimumPercent": round(minimum, 1), "possibleMaximumPercent": round(maximum, 1),
+        "exactBlockCount": sum(row["percent"] is not None for row in progress_by_block.values()),
+        "blockDenominator": 24, "plannedPages": target,
+        "plannedPageEquivalent": round(target * minimum / 100, 1) if exact else None,
+        "confirmedMinimumPageEquivalent": round(target * minimum / 100, 1),
+        "possibleMaximumPageEquivalent": round(target * maximum / 100, 1),
+        "basis": "Equal-weight Block average; planned-page equivalents are not measured screenplay pages.",
+    }
+
     findings = notes.get("findings", [])
     require(isinstance(findings, list) and len(findings) <= 200, "Invalid evidence finding list")
     checks = {p: [] for p in panels}
@@ -125,9 +185,11 @@ def preview_evidence_dashboard(document, notes):
             "checks": rows,
         }
 
-    confirmed = [b for b, r in reviews.items() if r["authority"] == "creator-confirmed"]
-    complete = sorted(b for b in confirmed if reviews[b]["status"] == "complete")
-    pending = sorted(b for b, r in reviews.items() if r["authority"] == "provisional" and r["status"] == "complete")
+    confirmed = sorted({b for b, r in reviews.items() if r["authority"] == "creator-confirmed"}
+                       | {b for b, r in progress_by_block.items() if r["creatorReviewedMiniBlocks"] == 4})
+    complete = [b for b in confirmed if progress_by_block[b]["percent"] == 100]
+    pending = sorted(b for b, r in reviews.items() if b not in complete
+                     and r["authority"] == "provisional" and r["status"] == "complete")
     completed = fraction(len(complete), 24)
     if not confirmed:
         completed["percent"] = None
@@ -140,6 +202,7 @@ def preview_evidence_dashboard(document, notes):
                             "confirmedNeedsWorkBlockIds": sorted(set(confirmed) - set(complete)),
                             "provisionalCompleteBlockIds": pending,
                             "notCreatorReviewedBlockIds": sorted(set(mapped) - set(confirmed))},
+        "scriptProgress": script_progress,
         "mappedDraftCoverage": {"blocks": fraction(sum(bool(x) for x in mapped.values()), 24),
                                 "miniBlocks": fraction(len(minis), 96),
                                 "emptyOnSavedMap": [b for b, ids in mapped.items() if not ids],
@@ -147,7 +210,7 @@ def preview_evidence_dashboard(document, notes):
         "blocks": [{"block": b, "draftPassageCount": len(ids),
                     "mappedMiniBlocks": sorted(m for n, m in minis if n == b),
                     "examplePassageId": ids[0] if ids else None,
-                    "review": reviews.get(b)} for b, ids in mapped.items()],
+                    "review": reviews.get(b), "progress": progress_by_block[b]} for b, ids in mapped.items()],
         "evidencePanels": summaries,
         "projectMutated": False, "timelineMutated": False,
         "limits": ["Completion is creator-confirmed for these notes and this revision, not inferred or saved by the tool.",
@@ -174,6 +237,28 @@ def render_dashboard(report):
         f'**Draft on the saved map:** {raw_fraction(coverage["blocks"])} Blocks; '
         f'{raw_fraction(coverage["miniBlocks"])} Mini-Blocks. Coverage is not completion.',
     ]
+    progress = report["scriptProgress"]
+    if progress["averagePercent"] is not None:
+        lines.append(f'**Overall script progress:** {progress["averagePercent"]}% '
+                     f'({progress["plannedPageEquivalent"]} of {progress["plannedPages"]} planned-page equivalents).')
+    elif progress["status"] == "not-assessed":
+        lines.append(f'**Overall script progress:** not assessed. Planning target: {progress["plannedPages"]} pages.')
+    else:
+        lines.append(f'**Overall script progress:** {progress["confirmedMinimumPercent"]}% confirmed minimum; '
+                     f'{progress["possibleMaximumPercent"]}% upper bound pending review. This is not a final average. '
+                     f'Page equivalents on the {progress["plannedPages"]}-page plan: '
+                     f'{progress["confirmedMinimumPageEquivalent"]}–{progress["possibleMaximumPageEquivalent"]}.')
+    table = ["| Block | Completion |", "| --- | --- |"]
+    for b in report["blocks"]:
+        p = b["progress"]
+        if p["percent"] is not None:
+            display = f'{p["percent"]}%'
+        elif p["confirmedMinimumPercent"] == 0 and p["possibleMaximumPercent"] == 100:
+            display = "Not assessed"
+        else:
+            display = f'{p["confirmedMinimumPercent"]}–{p["possibleMaximumPercent"]}% pending review'
+        table.append(f'| {b["block"]} | {display} |')
+    lines.extend(["### Block-by-Block progress", "\n".join(table)])
     if complete["status"] == "partial-review":
         lines.append("This is the confirmed minimum; the unreviewed Blocks are not marked unfinished.")
     if complete["provisionalCompleteBlockIds"]:
