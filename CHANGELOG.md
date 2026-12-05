@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.0.83
+
+- Add a read-only preview of one alternate order for two adjacent Story Map Blocks (#81 Phase 4). Flag split scene fragments, changed joins, and cited dependencies without rearranging the saved script or timeline.
+
 ## 2.0.82
 
 - Add the read-only audience information timing audit within one saved Story Map Block (#81 Phase 3). Distinguish clues, reveals, repeats, and payoffs without claiming measured audience reactions.
