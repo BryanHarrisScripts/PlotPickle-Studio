@@ -67,4 +67,26 @@ class TestNative(unittest.TestCase):
   a["setups"][0]["passageIds"]=["p1"]
   a["payoffs"][0]["passageIds"]=["p1"]
   with self.assertRaisesRegex(ValueError,"Payoff passage"):m.analyze(b,a,preview=True)
+ def test_active_studio_handoff(self):
+  import copy,runpy
+  audit=runpy.run_path(str(Path(__file__).with_name("studio-scene-audit.py")))["audit"]
+  p={"id":"fictional","revision":8,"sourceEvidence":{"screenplay":{"passages":[
+      {"id":"a","sceneNumber":1,"text":"A key is hidden."},{"id":"b","sceneNumber":2,"text":"The key opens the door."}]}}}
+  doc=json.dumps(p);digest=hashlib.sha256(doc.encode()).hexdigest()
+  active={"projectId":"fictional","sourceRevision":8,"ppfSha256":digest,"studioRevision":2}
+  checkpoint={"schema":"plotpickle.continue-checkpoint.v1","active":active}
+  state={"project":{"id":"fictional","sourceRevision":8,"ppfSha256":digest},"revision":2,"sourceDocument":doc}
+  a={"project":{"id":"fictional","revision":8,"sha256":digest},
+     "scenes":[{"id":"scene-1","confirmed":False,"passageIds":["a"]},
+               {"id":"scene-2","confirmed":False,"passageIds":["b"]}],
+     "transitions":[{"from":"scene-1","to":"scene-2","relation":"cause","confirmed":False,"passageIds":["a","b"]}]}
+  result=audit(checkpoint,state,a,checkpoint)
+  self.assertEqual(result["sceneAudit"]["transitions"][0]["passageIds"],["a","b"])
+  self.assertFalse(result["projectMutated"])
+  stale=copy.deepcopy(checkpoint);stale["active"]["studioRevision"]=3
+  with self.assertRaisesRegex(ValueError,"Studio changed"): audit(checkpoint,state,a,stale)
+  wrong=copy.deepcopy(state);wrong["project"]["id"]="other"
+  with self.assertRaisesRegex(ValueError,"does not match checkpoint"): audit(checkpoint,wrong,a,checkpoint)
+  wrong=copy.deepcopy(state);wrong["sourceDocument"]+=" "
+  with self.assertRaisesRegex(ValueError,"bytes unavailable or changed"): audit(checkpoint,wrong,a,checkpoint)
 if __name__=="__main__":unittest.main()
