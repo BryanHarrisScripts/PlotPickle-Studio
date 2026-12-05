@@ -1,6 +1,6 @@
 {
   "schema": "plotpickle.engineering.release-index.v1",
-  "currentVersion": "2.0.80",
+  "currentVersion": "2.0.81",
   "storagePolicy": {
     "customArchivesPerRelease": 0,
     "bundlePrivateProjectAssets": false,
@@ -497,6 +497,33 @@
       "evidence": "Nine unit tests, three exact draft CI checks, installed 0.1.3 fresh Chat Block smoke on disposable saved Studio, and exact helper run on an owner-authorized saved Studio source. Outside-Block and stale inputs rejected; saved bytes and workspace unchanged.",
       "ownerReleaseApproval": "2026-12-05 UTC: Bryan approved merge and coordinated production after the Block tests passed.",
       "recordDigest": "10a3fbd57575f13dbb6ffbef93b394e779d5ba13c979df863c06ea44a42ec965"
+    },
+    {
+      "version": "2.0.81",
+      "state": "LOCKED",
+      "change": "Release #81 Phase 2: read-only character goals and turning points in a selected saved Block.",
+      "surfaceLockRefs": [
+        "PP-SKIN-V2-HOME-LOCK-2026-11-13-01"
+      ],
+      "patternRefs": [
+        "skills/plotpickle-creative/SKILL.md",
+        "skills/plotpickle-creative/scripts/studio-scene-audit.py",
+        "skills/plotpickle-creative/references/native-narrative-intelligence.md",
+        "skills/plotpickle-creative/scripts/character-turns-preview.py"
+      ],
+      "inventionRefs": [],
+      "patentFilingRefs": [],
+      "checks": {
+        "unit": true,
+        "integration": true,
+        "preservation": true
+      },
+      "sourceFingerprint": "e423dba508ca82edca07b8a38791adec02b25f148cd05c501bf534edb12eb51e",
+      "rollbackRef": "Private plugin 2.0.80 release pluginrel_6b1484d6e8fc8191a473b8b61cbcaa47; public ZIP v2.0.80; hosted Site revision 71. No data migration.",
+      "deploymentVerified": false,
+      "evidence": "Thirteen local tests, three exact draft CI checks, read-only saved-source acceptance, and installed private test plugin 0.1.4 in fresh Studio Chat. Valid trace passed; wrong speaker, adjacent Block and stale checkpoint rejected; saved state unchanged.",
+      "ownerReleaseApproval": "2026-12-05 UTC: Bryan approved merging PR #84 and the coordinated 2.0.81 release following acceptance.",
+      "recordDigest": "f946613aa7a4b105cde891d7eb75a303d80ba0c0829ac0d953f08324bfa899ca"
     }
   ]
 }
