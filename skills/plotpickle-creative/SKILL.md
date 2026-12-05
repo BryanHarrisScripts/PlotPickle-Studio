@@ -48,3 +48,11 @@ For default initial-image Save/Lock from verified images use `../read-plotpickle
 See `references/native-narrative-intelligence.md`. Use only exact saved source bytes and human-confirmed evidence annotations. Do not present a verified metric until the helper runs successfully; never alter PPF or approved assets. No external provider is required. This source prototype does not itself establish a live hosted tool.
 
 For a read-only creative preview use the native helper's `--preview` mode with explicitly unconfirmed source-linked annotations. Present provisional measurements and passage IDs, not creator approval. Do not fabricate confirmation or expose private story data to another service. Confirmed metrics require actual user-confirmed annotations.
+
+## Scene audit preview in Studio
+Use only when the creator explicitly selects the active saved story and asks for an audit. This workflow reads the active Studio copy including its saved screenplay, not the private Library or a different story. No automatic scans, project switching, writebacks, or Story Graph.
+
+1. Call the selected Studio plugin's read-only `studio_get_version_checkpoint` and verify the requested active story. Stop if it is not active or not the one the creator selected. Then call `studio_get_state` once. Use its exact saved `sourceDocument` and do not repeat unrelated story content in the answer.
+2. Review one focal scene and at most two consecutive neighbors. Propose only clearly supported annotations with canonical passage IDs, and mark all rows `confirmed: false`. Use the explicit source pin in the annotations.
+3. Call `studio_get_version_checkpoint` again before running the analysis. Pass the structured tool results and annotation JSON unchanged to the bundled `scripts/studio-scene-audit.py --before BEFORE --state STATE --annotations NOTES --after AFTER` in temporary workspace files. Preserve the exact source document string; never recreate it from excerpts. Clean up scratch copies when done.
+4. Present passage references, what the slice shows and what remains unknown. No quality score or creative approval. If either Studio tool, exact saved bytes, stable pin or Python is unavailable, report that this audit did not run; don't simulate a verified result.
