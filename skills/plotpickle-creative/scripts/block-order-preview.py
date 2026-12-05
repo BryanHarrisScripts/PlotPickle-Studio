@@ -34,11 +34,12 @@ def preview_block_order(document, proposed, request):
         if type(block) is not int or not 1 <= block <= 24:
             continue
         scene, ref = p.get("sceneNumber"), p.get("id")
-        require(type(scene) is int and scene > 0 and isinstance(ref, str) and ref and ref not in by_id,
+        require(type(scene) is int and scene >= 0 and isinstance(ref, str) and ref and ref not in by_id,
                 "Invalid or repeated saved passage mapping")
         by_id[ref] = p
         by_block.setdefault(block, []).append(p)
-        by_scene.setdefault(scene, {}).setdefault(block, []).append(ref)
+        if scene != 0:  # Real Studio sources can have front matter before scene 1.
+            by_scene.setdefault(scene, {}).setdefault(block, []).append(ref)
     require(all(by_block.get(i) for i in baseline), "Both selected Blocks need saved screenplay passages")
 
     # A Block is a saved grouping, not necessarily a cut point.
@@ -65,7 +66,7 @@ def preview_block_order(document, proposed, request):
                 "Dependency needs an exact saved passage and its Block")
         block, ref = row["block"], row["passageId"]
         p = by_id.get(ref) if isinstance(ref, str) else None
-        require(type(block) is int and block in baseline and p is not None and p["blockNumber"] == block,
+        require(type(block) is int and block in baseline and p is not None and p["blockNumber"] == block and p["sceneNumber"] > 0,
                 "Dependency citation does not belong to its selected Block")
         return {**row, "sceneId": f"scene-{p['sceneNumber']}"}
 
@@ -93,8 +94,9 @@ def preview_block_order(document, proposed, request):
         "lens": lens, "savedOrder": baseline, "alternateOrder": list(proposed),
         "savedLocalWindow": original[max(0, lo - 2):min(24, hi + 1)],
         "alternateLocalWindow": alternate[max(0, lo - 2):min(24, hi + 1)],
-        "blocks": [{"block": i, "sceneIds": list(dict.fromkeys(f"scene-{p['sceneNumber']}" for p in by_block[i])),
-                    "passageCount": len(by_block[i])} for i in baseline],
+        "blocks": [{"block": i, "sceneIds": list(dict.fromkeys(f"scene-{p['sceneNumber']}" for p in by_block[i] if p["sceneNumber"] > 0)),
+                    "passageCount": len(by_block[i]),
+                    "unscenedPassageCount": sum(p["sceneNumber"] == 0 for p in by_block[i])} for i in baseline],
         "sceneBoundaryChanges": boundaries, "reviewedDependencies": dependencies, "hypotheses": effects,
         "projectMutated": False, "timelineMutated": False,
         "limits": ["This compares presentation order, not story chronology or the edit.",
