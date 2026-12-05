@@ -89,4 +89,55 @@ class TestNative(unittest.TestCase):
   with self.assertRaisesRegex(ValueError,"does not match checkpoint"): audit(checkpoint,wrong,a,checkpoint)
   wrong=copy.deepcopy(state);wrong["sourceDocument"]+=" "
   with self.assertRaisesRegex(ValueError,"bytes unavailable or changed"): audit(checkpoint,wrong,a,checkpoint)
+ def test_sequence_coverage_and_long_payoff(self):
+  import copy,runpy
+  audit=runpy.run_path(str(Path(__file__).with_name("studio-scene-audit.py")))["audit"]
+  p={"id":"sequence","revision":9,"sourceEvidence":{"screenplay":{"passages":[
+      {"id":"p1","sceneNumber":1,"text":"Mara straps a spare lantern outside the ferry cabin."},
+      {"id":"p2","sceneNumber":2,"text":"The wind snuffs the cabin light."},
+      {"id":"p3","sceneNumber":3,"text":"The crew hears an unexplained bell."},
+      {"id":"p4","sceneNumber":4,"text":"Mara relights the cabin with the spare lantern."},
+      {"id":"p5","sceneNumber":5,"text":"The ferry vanishes into fog."},
+      {"id":"p6","sceneNumber":6,"text":"A different summer."}]}}}
+  doc=json.dumps(p);digest=hashlib.sha256(doc.encode()).hexdigest()
+  checkpoint={"schema":"plotpickle.continue-checkpoint.v1","active":{
+      "projectId":"sequence","sourceRevision":9,"ppfSha256":digest,"studioRevision":1}}
+  state={"project":{"id":"sequence","sourceRevision":9,"ppfSha256":digest},"revision":1,"sourceDocument":doc}
+  evidence=lambda *ids: {"passageIds":list(ids),"confirmed":False}
+  a={"project":{"id":"sequence","revision":9,"sha256":digest},"sequenceLens":"observational",
+     "scenes":[{"id":f"scene-{i}",**evidence(f"p{i}")} for i in range(1,5)],
+     "transitions":[{"from":"scene-1","to":"scene-2","relation":"sequence",**evidence("p1","p2")}],
+     "setups":[{"id":"lantern","sceneId":"scene-1",**evidence("p1")},
+               {"id":"bell","sceneId":"scene-3",**evidence("p3")}],
+     "payoffs":[{"setupId":"lantern","sceneId":"scene-4",**evidence("p4")}]}
+  a["scenes"][0]["functions"]=["setup"]
+  a["scenes"][2]["functions"]=[]
+  snapshot=copy.deepcopy((state,a,checkpoint))
+  out=audit(checkpoint,state,a,checkpoint,sequence=True)
+  self.assertEqual(out["sceneAudit"]["setupPayoffs"][0]["status"],"unknown_in_slice")
+  self.assertEqual(out["sceneAudit"]["setupPayoffs"][1]["payoffs"],[{"sceneId":"scene-4","passageIds":["p4"]}])
+  self.assertEqual(out["sequenceAudit"]["coverage"],{
+   "scenesWithProposedContribution":1,"scenesInSelection":4,
+   "transitionsWithProposedLink":1,"adjacentTransitionsInSelection":3,
+   "setupsWithObservedPayoff":1,"setupsReviewed":2})
+  self.assertEqual(out["sequenceAudit"]["sceneContributions"][2]["status"],"unknown")
+  self.assertEqual(out["sequenceAudit"]["lens"],"observational")
+  self.assertEqual(out["sceneAudit"]["transitions"][0]["relation"],"sequence")
+  self.assertNotIn("causalBinding",out)
+  self.assertFalse(out["projectMutated"])
+  self.assertEqual(snapshot,(state,a,checkpoint))
+  self.assertEqual(out,audit(checkpoint,state,a,checkpoint,sequence=True))
+  changed=copy.deepcopy(checkpoint);changed["active"]["studioRevision"]=2
+  with self.assertRaisesRegex(ValueError,"Studio changed"):audit(checkpoint,state,a,changed,sequence=True)
+  wrong=copy.deepcopy(a);wrong["payoffs"][0]["passageIds"]=["p3"]
+  with self.assertRaisesRegex(ValueError,"Payoff passage"):audit(checkpoint,state,wrong,checkpoint,sequence=True)
+  gap=copy.deepcopy(a);gap["scenes"].pop(1)
+  with self.assertRaisesRegex(ValueError,"consecutive canonical"):audit(checkpoint,state,gap,checkpoint,sequence=True)
+  with self.assertRaisesRegex(ValueError,"one scene"):audit(checkpoint,state,a,checkpoint)
+  short=copy.deepcopy(a);short["scenes"]=short["scenes"][:2]
+  with self.assertRaisesRegex(ValueError,"3–5"):audit(checkpoint,state,short,checkpoint,sequence=True)
+  long=copy.deepcopy(a);long["scenes"].append({"id":"scene-5",**evidence("p5")})
+  self.assertEqual(audit(checkpoint,state,long,checkpoint,sequence=True)["sequenceAudit"]["coverage"]["scenesInSelection"],5)
+  long["scenes"].append({"id":"scene-6",**evidence("p6")})
+  with self.assertRaisesRegex(ValueError,"3–5"):audit(checkpoint,state,long,checkpoint,sequence=True)
 if __name__=="__main__":unittest.main()
