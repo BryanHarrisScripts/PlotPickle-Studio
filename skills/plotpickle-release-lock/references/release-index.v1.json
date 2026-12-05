@@ -1,6 +1,6 @@
 {
   "schema": "plotpickle.engineering.release-index.v1",
-  "currentVersion": "2.0.78",
+  "currentVersion": "2.0.79",
   "storagePolicy": {
     "customArchivesPerRelease": 0,
     "bundlePrivateProjectAssets": false,
@@ -445,6 +445,32 @@
       "evidence": "9 canonical curriculum tests and 20 synthetic Story Graph/QA tests; built hosted router returned 95 lessons across 15 topics and exact new lesson, with zero story access. Owner reported both isolated Chat tests passed. Live readback pending.",
       "ownerReleaseApproval": "2026-12-05 UTC: Bryan reported both isolated tests passed and requested production implementation.",
       "recordDigest": "bca0df7299044855fbf0f3faf8790e7c8f72d6e3960584ae705df32b8270eb22"
+    },
+    {
+      "version": "2.0.79",
+      "state": "LOCKED",
+      "change": "Release the read-only source-linked Scene Audit Preview (#29), using existing signed-in Studio reads.",
+      "surfaceLockRefs": [
+        "PP-SKIN-V2-HOME-LOCK-2026-11-13-01"
+      ],
+      "patternRefs": [
+        "skills/plotpickle-creative/SKILL.md",
+        "skills/plotpickle-creative/scripts/studio-scene-audit.py",
+        "skills/plotpickle-creative/scripts/narrative-intelligence.py"
+      ],
+      "inventionRefs": [],
+      "patentFilingRefs": [],
+      "checks": {
+        "unit": true,
+        "integration": true,
+        "preservation": true
+      },
+      "sourceFingerprint": "e60824673adf9bf50ea7ccd6e6dc1fac31d42dbbaca32382942c2bcee1250439",
+      "rollbackRef": "Private plugin 2.0.78 release pluginrel_6b1448c24a308191b6fc6941fd607359; public ZIP v2.0.78; clean hosted Site revision 68. No storage migration.",
+      "deploymentVerified": false,
+      "evidence": "Eight unit tests, three exact-head GitHub checks and installed 0.1.2 fresh Chat smoke using exact production read schemas against a disposable saved Studio source. Byte integrity, negative stale path and no mutation verified. Production readback pending.",
+      "ownerReleaseApproval": "2026-12-05 UTC: Bryan approved rollout after release-candidate smoke and requested coordinated publication.",
+      "recordDigest": "a1117d973529c4a3c63a92160c079289f89fc610fd81facf59644d208677bc62"
     }
   ]
 }
