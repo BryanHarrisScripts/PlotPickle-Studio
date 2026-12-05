@@ -57,18 +57,25 @@ def analyze(project_bytes, annotations, *, preview=False):
             require({int(a[6:]),int(b[6:])}=={records[x].get("sceneNumber") for x in e["passageIds"]},"Transition evidence must cover both scenes")
         require(e.get("relation") in RELATIONS,"Invalid relation")
         edges[a,b]=e["relation"]
+    transition_rows = {(e["from"], e["to"]): e for e in annotations.get("transitions", [])}
     known=[r for r in edges.values() if r!="unknown"]
     contribution=[s for s in scenes if s.get("functions") is not None]
     setups={}
     for row in annotations.get("setups",[]):
         evidence(row); k=row.get("id")
         require(isinstance(k,str) and k and k not in setups and row.get("sceneId") in byid,"Invalid setup")
+        if preview:
+            require(all(records[x].get("sceneNumber")==int(row["sceneId"][6:]) for x in row["passageIds"]), "Setup passage does not belong to scene")
         setups[k]=row
     paid=set()
+    payoff_rows={}
     for row in annotations.get("payoffs",[]):
         evidence(row); k=row.get("setupId"); target=row.get("sceneId")
         require(k in setups and target in order and order[target]>order[setups[k]["sceneId"]],"Invalid payoff reference")
+        if preview:
+            require(all(records[x].get("sceneNumber")==int(target[6:]) for x in row["passageIds"]), "Payoff passage does not belong to scene")
         paid.add(k)
+        payoff_rows.setdefault(k, []).append({"sceneId":target, "passageIds":row["passageIds"]})
     states={}
     for row in annotations.get("characterStates",[]):
         evidence(row); k=row.get("characterId"); s=row.get("sceneId")
@@ -79,7 +86,7 @@ def analyze(project_bytes, annotations, *, preview=False):
     for k,rows in sorted(states.items()):
         seq=sorted(rows,key=order.get)
         changes.append({"characterId":k,"observedStates":len(seq),"changes":ratio(sum(rows[a]!=rows[b] for a,b in zip(seq,seq[1:])),max(0,len(seq)-1))})
-    return {"project":pin,"mode":"read-only-preview" if preview else "read-only","approvalStatus":"unconfirmed-preview" if preview else "human-confirmed-annotations","projectMutated":False,
+    result = {"project":pin,"mode":"read-only-preview" if preview else "read-only","approvalStatus":"unconfirmed-preview" if preview else "human-confirmed-annotations","projectMutated":False,
         "sourceEvidence":[{"sceneId":s["id"],"passageIds":s["passageIds"]} for s in scenes],"profile":annotations.get("profile","author-selected"),
         "causalBinding":ratio(sum(x in {"cause","obstruction"} for x in known),len(known)),
         "transitionCoverage":ratio(len(known),max(0,len(scenes)-1)),
@@ -89,6 +96,27 @@ def analyze(project_bytes, annotations, *, preview=False):
         "characterProgression":changes,"coordinates":addresses,
         "informationEconomy":{"status":"unknown","reason":"Requires separately reviewed information-unit annotations; not inferred from text length."},
         "limits":["Preview labels are proposals, not creator approvals." if preview else "Source binding and human-confirmed labels do not prove semantic truth.","No universal quality score or automatic edits; noncausal and unresolved choices may be intentional.","Coordinates are nominal feature scaffold addresses, not timing mandates."]}
+
+    if preview:
+        # A bounded slice is not proof that an unobserved payoff never occurs.
+        transitions = []
+        for a,b in zip(scenes, scenes[1:]):
+            key = (a["id"], b["id"])
+            if int(key[1][6:]) != int(key[0][6:]) + 1:
+                continue
+            row = transition_rows.get(key)
+            transitions.append({"from":key[0], "to":key[1],
+                                "relation":row["relation"] if row else "unknown",
+                                "status":"annotated" if row and row["relation"] != "unknown" else "unknown",
+                                "passageIds":row["passageIds"] if row else []})
+        result["sceneAudit"] = {
+            "transitions":transitions,
+            "setupPayoffs":[{"setupId":k, "sceneId":row["sceneId"], "passageIds":row["passageIds"],
+                             "status":"observed_in_slice" if k in paid else "unknown_in_slice",
+                             "payoffs":payoff_rows.get(k, [])}
+                            for k,row in sorted(setups.items())],
+        }
+    return result
 
 if __name__=="__main__":
     import argparse
