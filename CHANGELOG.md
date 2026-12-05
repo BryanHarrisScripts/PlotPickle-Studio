@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.0.79
+
+- Add the opt-in, read-only, source-linked Scene Audit Preview (#29). Existing Studio read tools only; no score, new MCP tool, or project write.
+
 ## 2.0.78
 
 - Adds *Plan the Move* to Visual Storytelling and to Elara’s camera-viewpoint guidance.
