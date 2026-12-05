@@ -59,6 +59,13 @@ class WholeBlockPreview(unittest.TestCase):
         self.assertEqual(c["reviewedDependencies"][0]["status"], "independent-as-reviewed")
         self.assertIn("unknown", c["limits"][-1])
 
+    def test_front_matter_is_counted_but_not_treated_as_a_scene(self):
+        self.passages.insert(0, sentence("opening without heading", 7, 0))
+        self.pin()
+        row = self.compare()["blockOrderComparison"]["blocks"][0]
+        self.assertEqual(row["unscenedPassageCount"], 1)
+        self.assertNotIn("scene-0", row["sceneIds"])
+
     def test_nonadjacent_saved_order_or_empty_block_rejected(self):
         with self.assertRaisesRegex(ValueError, "adjacent"):
             self.compare((9, 7))
