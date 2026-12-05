@@ -132,4 +132,68 @@ class TestNative(unittest.TestCase):
   for bad in (0,25,True):
    with self.assertRaisesRegex(ValueError,"Select one Story Map Block"):audit(checkpoint,state,q,checkpoint,block=bad)
   with self.assertRaisesRegex(ValueError,"No saved passages"):audit(checkpoint,state,q,checkpoint,block=9)
+class TestCharacterTrace(unittest.TestCase):
+ def setUp(self):
+  def line(id, scene, kind, text, block=7):
+   return {"id":id,"sceneNumber":scene,"blockNumber":block,"miniBlockNumber":1,"type":kind,"text":text}
+  items=[line("cue-1",1,"character","MARA (V.O) (CONT'D)"),line("goal",1,"dialogue","I want to reach the ferry."),
+   line("before",1,"action","Mara watches the gate without moving."),
+   line("other",1,"character","IVO"),line("rumor",1,"dialogue","Mara wants to run away."),
+   line("cue-2",2,"character","MARA (CONT'D)"),line("choice",2,"action","Mara drops her bag and opens the gate."),
+   line("aside",2,"action","A shadow shifts.",block=8),
+   line("extra",3,"action","The clock ticks."),line("cue-4",4,"character","MARA"),
+   line("late",4,"action","Mara steps away from the ferry.")]
+  doc=json.dumps({"id":"fictional-char","revision":5,"sourceEvidence":{"screenplay":{"passages":items}}})
+  digest=hashlib.sha256(doc.encode()).hexdigest()
+  self.check={"schema":"plotpickle.continue-checkpoint.v1","active":{
+   "projectId":"fictional-char","sourceRevision":5,"ppfSha256":digest,"studioRevision":2}}
+  self.state={"project":{"id":"fictional-char","sourceRevision":5,"ppfSha256":digest},"revision":2,"sourceDocument":doc}
+  self.notes={"project":{"id":"fictional-char","revision":5,"sha256":digest},"characterTrace":{
+   "cuePassageId":"cue-1",
+   "scenes":[{"sceneId":"scene-1","identityCuePassageId":"cue-1","identityStatus":"provisional-match","readings":[
+    {"kind":"goal","basis":"stated","label":"Reach the ferry","passageIds":["goal"],"confirmed":False},
+    {"kind":"goal","basis":"reported-claim","label":"Ivo says Mara wants to flee","passageIds":["rumor"],"confirmed":False},
+    {"kind":"obstacle","basis":"inferred","label":"Mara may be wary of being seen","passageIds":["before"],"confirmed":False},
+    {"kind":"obstacle","basis":"inferred","label":"Mara may be undecided","passageIds":["before"],"confirmed":False}]},
+   {"sceneId":"scene-2","identityCuePassageId":"cue-2","identityStatus":"provisional-match","readings":[
+    {"kind":"choice","basis":"depicted","label":"Opens the gate","passageIds":["choice"],"confirmed":False}]},
+   {"sceneId":"scene-4","identityCuePassageId":"cue-4","identityStatus":"ambiguous"}],
+   "turningPoints":[{"label":"Moves from watching to acting","confirmed":False,
+    "before":{"sceneId":"scene-1","passageIds":["before"]},
+    "after":{"sceneId":"scene-2","passageIds":["choice"]}}]}}
+  import runpy
+  self.audit=runpy.run_path(str(Path(__file__).with_name("studio-scene-audit.py")))["audit"]
+ def run_trace(self):
+  return self.audit(self.check,self.state,self.notes,self.check,block=7)
+ def test_trace_keeps_claims_alternatives_and_gaps_separate(self):
+  import copy
+  saved=copy.deepcopy(self.state)
+  result=self.run_trace(); t=result["characterTrace"]
+  self.assertEqual(result,self.run_trace())
+  self.assertEqual([s["identityStatus"] for s in t["scenes"]],["provisional-match","provisional-match","unknown","ambiguous"])
+  first=t["scenes"][0]["readings"]
+  self.assertEqual(first[0]["basis"],"stated")
+  self.assertEqual(first[0]["speakers"][0]["name"],"MARA (V.O) (CONT'D)")
+  self.assertEqual(first[1]["speakers"][0]["name"],"IVO")
+  self.assertEqual([x["label"] for x in first[2:]],["Mara may be wary of being seen","Mara may be undecided"])
+  self.assertEqual(t["turningPoints"][0]["after"]["passageIds"],["choice"])
+  self.notes["characterTrace"]["scenes"][0]["readings"][0]["label"]="Get aboard before departure"
+  self.assertNotEqual(result,self.run_trace())
+  self.assertEqual(self.state,saved)
+  self.assertFalse(t["projectMutated"])
+ def test_trace_rejects_wrong_identity_speaker_and_block(self):
+  trace=self.notes["characterTrace"]; row=trace["scenes"][0]; row["identityCuePassageId"]="other"
+  with self.assertRaisesRegex(ValueError,"distinct character"):self.run_trace()
+  row["identityCuePassageId"]="cue-1"; row["readings"][0]["passageIds"]=["rumor"]
+  with self.assertRaisesRegex(ValueError,"Another speaker"):self.run_trace()
+  row["readings"][0]["passageIds"]=["goal"]; trace["scenes"][1]["readings"][0]["passageIds"]=["aside"]
+  with self.assertRaisesRegex(ValueError,"outside the selected Block"):self.run_trace()
+ def test_trace_does_not_infer_a_turn_across_missing_scenes(self):
+  trace=self.notes["characterTrace"]; trace["turningPoints"][0]["after"]={"sceneId":"scene-4","passageIds":["late"]}
+  with self.assertRaisesRegex(ValueError,"identity is unresolved"):self.run_trace()
+  trace["scenes"][2]["identityStatus"]="provisional-match"
+  with self.assertRaisesRegex(ValueError,"offscreen gap"):self.run_trace()
+ def test_trace_claim_is_not_known_goal(self):
+  self.notes["characterTrace"]["scenes"][0]["readings"].pop(0)
+  self.assertIn("goal",self.run_trace()["characterTrace"]["scenes"][0]["unknownKinds"])
 if __name__=="__main__":unittest.main()
