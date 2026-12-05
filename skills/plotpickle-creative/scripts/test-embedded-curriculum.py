@@ -76,6 +76,20 @@ class EmbeddedCurriculumAcceptance(unittest.TestCase):
         self.assertEqual(len(lesson['sections']), 4)
         self.assertIn('not observable', lesson['sections'][2]['paragraphs'][0])
         self.assertIn('reference only', lesson['sources'][0]['usage'])
+    def test_studio_audit_exercises_preserve_existing_lessons(self):
+        rec=bridge.verified_library(self.index,self.base)
+        lookup={(topic['id'],l['id']):l for topic,b in rec for l in b['lessons']}
+        for key,number,phrase in [
+            (('structure','24b-dynamic-scenes'),28,'next Block'),
+            (('character','characters-choice-proof'),58,'neighbour’s claim'),
+            (('audience-psychology','audience-information-gap'),88,'a new fact'),
+        ]:
+            lesson=lookup[key]
+            sections=[s for s in lesson['sections'] if s['heading'].startswith('Studio exercise:')]
+            self.assertEqual(lesson['number'],number)
+            self.assertEqual(len(sections),1)
+            self.assertIn(phrase,' '.join(sections[0]['paragraphs']))
+        self.assertEqual((self.index['lessonCount'],self.index['topicCount']),(95,15))
     def test_partial_library_fail_closed(self):
         with tempfile.TemporaryDirectory() as tmp:
             d=Path(tmp)

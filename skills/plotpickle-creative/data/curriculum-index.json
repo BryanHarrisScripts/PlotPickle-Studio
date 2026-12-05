@@ -39,7 +39,7 @@
       "file": "character.json",
       "lessons": 10,
       "sources": 14,
-      "gitBlobSha1": "b3311924643bcd8663722cb1103bab3baad00dff",
+      "gitBlobSha1": "f317f153740cedf34cf6f27340195c6872443a29",
       "completion": "source-imported"
     },
     {
@@ -57,7 +57,7 @@
       "file": "structure.json",
       "lessons": 11,
       "sources": 11,
-      "gitBlobSha1": "4c456ea30b0d8e6a3cd857d92d6ee748f31f2759",
+      "gitBlobSha1": "6312a1132e23f93bc619f2c0434dcfd170a8ba5d",
       "completion": "source-imported"
     },
     {
@@ -138,7 +138,7 @@
       "file": "audience-psychology.json",
       "lessons": 9,
       "sources": 14,
-      "gitBlobSha1": "c0ba66bbed5c24819ab1271863e1b677f225654a",
+      "gitBlobSha1": "5f60c8192fceabb4d49e702057a26272b73e926b",
       "completion": "complete"
     }
   ],
