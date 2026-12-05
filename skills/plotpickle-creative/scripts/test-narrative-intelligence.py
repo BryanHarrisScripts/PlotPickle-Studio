@@ -89,4 +89,47 @@ class TestNative(unittest.TestCase):
   with self.assertRaisesRegex(ValueError,"does not match checkpoint"): audit(checkpoint,wrong,a,checkpoint)
   wrong=copy.deepcopy(state);wrong["sourceDocument"]+=" "
   with self.assertRaisesRegex(ValueError,"bytes unavailable or changed"): audit(checkpoint,wrong,a,checkpoint)
+ def test_selected_block_boundaries_and_payoff(self):
+  import copy,runpy
+  audit=runpy.run_path(str(Path(__file__).with_name("studio-scene-audit.py")))["audit"]
+  def passage(ref,scene,block,text):
+   return {"id":ref,"sceneNumber":scene,"blockNumber":block,"miniBlockNumber":1,"text":text}
+  passages=[passage("before",1,6,"Before the selected Block."),
+    passage("key",1,7,"Mara hides a spare key."),passage("bell",1,7,"An unexplained bell rings."),
+    passage("door",2,7,"Mara opens the door with the spare key."),
+    passage("outside",2,8,"The source's next Block continues this same scene.")]
+  passages.extend(passage("large-"+str(i),i,8,"Different saved scene.") for i in range(3,8))
+  doc=json.dumps({"id":"blocks","revision":9,"sourceEvidence":{"screenplay":{"passages":passages}}})
+  digest=hashlib.sha256(doc.encode()).hexdigest()
+  checkpoint={"schema":"plotpickle.continue-checkpoint.v1","active":{
+    "projectId":"blocks","sourceRevision":9,"ppfSha256":digest,"studioRevision":1}}
+  state={"project":{"id":"blocks","sourceRevision":9,"ppfSha256":digest},"revision":1,"sourceDocument":doc}
+  ev=lambda *ids: {"confirmed":False,"passageIds":list(ids)}
+  q={"project":{"id":"blocks","revision":9,"sha256":digest},"sequenceLens":"observational",
+     "scenes":[{"id":"scene-1","functions":["setup"],**ev("key","bell")}],
+     "setups":[{"id":"key","sceneId":"scene-1",**ev("key")},{"id":"bell","sceneId":"scene-1",**ev("bell")}],
+     "payoffs":[{"setupId":"key","sceneId":"scene-2",**ev("door")}]}
+  initial=copy.deepcopy((state,q,checkpoint))
+  out=audit(checkpoint,state,q,checkpoint,block=7)
+  self.assertEqual(out["sequenceAudit"]["block"],7)
+  self.assertEqual(out["sequenceAudit"]["sourceOrder"],["scene-1","scene-2"])
+  self.assertEqual(out["sequenceAudit"]["coverage"]["savedPassagesInBlock"],3)
+  self.assertEqual(out["sequenceAudit"]["sceneContributions"][1]["status"],"unknown")
+  self.assertEqual(out["sceneAudit"]["setupPayoffs"][0]["status"],"unknown_in_slice")
+  self.assertEqual(out["sceneAudit"]["setupPayoffs"][1]["payoffs"],[{"sceneId":"scene-2","passageIds":["door"]}])
+  self.assertEqual({c["block"] for c in out["coordinates"]},{7})
+  self.assertNotIn("outside",json.dumps(out))
+  self.assertFalse(out["projectMutated"])
+  self.assertEqual(initial,(state,q,checkpoint))
+  self.assertEqual(out,audit(checkpoint,state,q,checkpoint,block=7))
+  wrong=copy.deepcopy(q);wrong["payoffs"][0]["passageIds"]=["outside"]
+  with self.assertRaisesRegex(ValueError,"outside the selected Block"):audit(checkpoint,state,wrong,checkpoint,block=7)
+  changed=copy.deepcopy(checkpoint);changed["active"]["studioRevision"]=2
+  with self.assertRaisesRegex(ValueError,"Studio changed"):audit(checkpoint,state,q,changed,block=7)
+  large=audit(checkpoint,state,{"project":q["project"]},checkpoint,block=8)
+  self.assertEqual(large["sequenceAudit"]["coverage"]["scenesInSelection"],6)
+  self.assertEqual(large["sequenceAudit"]["coverage"]["scenesWithProposedContribution"],0)
+  for bad in (0,25,True):
+   with self.assertRaisesRegex(ValueError,"Select one Story Map Block"):audit(checkpoint,state,q,checkpoint,block=bad)
+  with self.assertRaisesRegex(ValueError,"No saved passages"):audit(checkpoint,state,q,checkpoint,block=9)
 if __name__=="__main__":unittest.main()

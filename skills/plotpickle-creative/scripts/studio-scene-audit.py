@@ -20,7 +20,49 @@ def identity(checkpoint):
         raise ValueError("Incomplete active Studio source pin")
     return (project, revision, digest, workspace)
 
-def audit(before, studio, notes, after):
+def block_notes(document, notes, block):
+    if type(block) is not int or not 1 <= block <= 24:
+        raise ValueError("Select one Story Map Block (1–24)")
+    passages = json.loads(document).get("sourceEvidence", {}).get("screenplay", {}).get("passages", [])
+    by_scene = {}
+    scope = set()
+    for passage in passages:
+        if not isinstance(passage, dict) or type(passage.get("blockNumber")) is not int or passage["blockNumber"] != block:
+            continue
+        number, ref = passage.get("sceneNumber"), passage.get("id")
+        if type(number) is not int or number < 1 or not isinstance(ref, str) or not ref or ref in scope:
+            raise ValueError("Selected Block has invalid saved passage mapping")
+        by_scene.setdefault(f"scene-{number}", []).append(ref)
+        scope.add(ref)
+    if not scope:
+        raise ValueError("No saved passages assigned to the selected Block")
+
+    def validate_row(row, allowed):
+        refs = row.get("passageIds") if isinstance(row, dict) else None
+        if not isinstance(refs, list) or not refs or any(not isinstance(ref, str) or ref not in allowed for ref in refs):
+            raise ValueError("Evidence falls outside the selected Block")
+
+    supplied = {}
+    for key in ("scenes", "transitions", "setups", "payoffs", "characterStates"):
+        rows = notes.get(key, [])
+        if not isinstance(rows, list):
+            raise ValueError("Expected annotation lists")
+        for row in rows:
+            validate_row(row, scope)
+            if key == "scenes":
+                scene = row.get("id")
+                if not isinstance(scene, str) or scene not in by_scene or scene in supplied:
+                    raise ValueError("Invalid or repeated scene for selected Block")
+                validate_row(row, set(by_scene[scene]))
+                supplied[scene] = row
+    ordered = sorted(by_scene, key=lambda scene: int(scene[6:]))
+    return {**notes, "scenes": [
+        supplied[scene] if scene in supplied else
+        {"id": scene, "confirmed": False, "passageIds": by_scene[scene]}
+        for scene in ordered
+    ]}, len(scope)
+
+def audit(before, studio, notes, after, *, block=None):
     project, revision, digest, workspace = identity(before)
     if identity(after) != (project, revision, digest, workspace):
         raise ValueError("Studio changed during audit; restart")
@@ -33,27 +75,61 @@ def audit(before, studio, notes, after):
     source = document.encode("utf-8")
     if hashlib.sha256(source).hexdigest() != digest:
         raise ValueError("Exact saved Studio bytes unavailable or changed")
-    if not isinstance(notes.get("scenes"), list) or not 1 <= len(notes["scenes"]) <= 3:
-        raise ValueError("Review one scene and at most two adjacent scenes")
+    if block is not None:
+        notes, passage_count = block_notes(document, notes, block)
+        lens = notes.get("sequenceLens", "cause-and-effect")
+        if lens not in ("cause-and-effect", "observational", "nonlinear"):
+            raise ValueError("Unsupported sequence lens")
+    else:
+        if not isinstance(notes.get("scenes"), list) or not 1 <= len(notes["scenes"]) <= 3:
+            raise ValueError("Review one scene and at most two adjacent scenes")
     numbers = [row.get("id", "") if isinstance(row, dict) else "" for row in notes["scenes"]]
-    if not all(isinstance(n, str) and re.fullmatch(r"scene-[0-9]+", n) for n in numbers) or any(
-            int(b[6:]) != int(a[6:]) + 1 for a, b in zip(numbers, numbers[1:])):
+    if block is None and (not all(isinstance(n, str) and re.fullmatch(r"scene-[0-9]+", n) for n in numbers)
+            or any(int(b[6:]) != int(a[6:]) + 1 for a, b in zip(numbers, numbers[1:]))):
         raise ValueError("Review consecutive canonical Studio scenes")
     output = analyze(source, notes, preview=True)
-    return {"project": output["project"], "mode": output["mode"], "approvalStatus": output["approvalStatus"],
+    result = {"project": output["project"], "mode": output["mode"], "approvalStatus": output["approvalStatus"],
             "sceneAudit": output["sceneAudit"], "coordinates": output["coordinates"],
             "sourceEvidence": output["sourceEvidence"], "projectMutated": False, "limits": output["limits"]}
+
+    if block is not None:
+        links = output["sceneAudit"]
+        contributions = [
+            {"sceneId": row["id"], "functions": row.get("functions") or [],
+             "status": "proposed" if row.get("functions") else "unknown",
+             "passageIds": row["passageIds"]}
+            for row in notes["scenes"]
+        ]
+        result["sequenceAudit"] = {
+            "block": block,
+            "lens": lens,
+            "sourceOrder": numbers,
+            "sceneContributions": contributions,
+            "coverage": {
+                "scenesWithProposedContribution": sum(row["status"] == "proposed" for row in contributions),
+                "scenesInSelection": len(contributions),
+                "savedPassagesInBlock": passage_count,
+                "transitionsWithProposedLink": sum(row["status"] == "annotated" for row in links["transitions"]),
+                "adjacentTransitionsInSelection": len(links["transitions"]),
+                "setupsWithObservedPayoff": sum(row["status"] == "observed_in_slice" for row in links["setupPayoffs"]),
+                "setupsReviewed": len(links["setupPayoffs"]),
+            },
+            "scope": "Only passages assigned to this saved Block; a scene can extend beyond it. Source order is not necessarily story chronology.",
+            "interpretation": "Coverage counts are not a quality score. Unknown is not a defect.",
+        }
+    return result
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     for arg in ("before", "state", "annotations", "after"):
         p.add_argument("--"+arg, type=Path, required=True)
+    p.add_argument("--block", type=int, help="Review one saved Story Map Block (1–24)")
     a = p.parse_args()
     try:
         records = [json.loads(path.read_text(encoding="utf-8")) for path in (a.before, a.state, a.annotations, a.after)]
         if any(not isinstance(record, dict) for record in records):
             raise ValueError("Expected four verified JSON objects")
-        print(json.dumps(audit(*records), indent=2))
+        print(json.dumps(audit(*records, block=a.block), indent=2))
     except (OSError, ValueError, TypeError, KeyError) as e:
         p.exit(1, f"BLOCKED: {e}\n")
 

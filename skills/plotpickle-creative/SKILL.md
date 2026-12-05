@@ -56,3 +56,9 @@ Use only when the creator explicitly selects the active saved story and asks for
 2. Review one focal scene and at most two consecutive neighbors. Propose only clearly supported annotations with canonical passage IDs, and mark all rows `confirmed: false`. Use the explicit source pin in the annotations.
 3. Call `studio_get_version_checkpoint` again before running the analysis. Pass the structured tool results and annotation JSON unchanged to the bundled `scripts/studio-scene-audit.py --before BEFORE --state STATE --annotations NOTES --after AFTER` in temporary workspace files. Preserve the exact source document string; never recreate it from excerpts. Clean up scratch copies when done.
 4. Present passage references, what the slice shows and what remains unknown. No quality score or creative approval. If either Studio tool, exact saved bytes, stable pin or Python is unavailable, report that this audit did not run; don't simulate a verified result.
+
+
+## Sequence audit by Story Map Block (development preview)
+For an explicit request to audit one selected Block (1–24) of the named active saved story, follow the two-checkpoint read-only workflow above and pass `--block N` to the same runner. Only use passages whose saved Block assignment matches. A scene can span Blocks: cite only its in-Block passages and preserve its actual scene ID. Never infer a Block from scene order or silently add a neighboring Block. If no passages are mapped, say so and stop. The number of scenes is determined by the saved map.
+
+Show what each scene may contribute in that Block, available adjacent transitions, and setups/payoffs with both evidence citations. “Not observed in this Block” is not “missing from the story.” Keep observational and nonlinear modes available and label uncertainty. Coverage is not a grade. No switch, edit, project write, or Story Graph call.
