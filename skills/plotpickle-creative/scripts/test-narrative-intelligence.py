@@ -136,7 +136,7 @@ class TestCharacterTrace(unittest.TestCase):
  def setUp(self):
   def line(id, scene, kind, text, block=7):
    return {"id":id,"sceneNumber":scene,"blockNumber":block,"miniBlockNumber":1,"type":kind,"text":text}
-  items=[line("cue-1",1,"character","MARA"),line("goal",1,"dialogue","I want to reach the ferry."),
+  items=[line("cue-1",1,"character","MARA (V.O) (CONT'D)"),line("goal",1,"dialogue","I want to reach the ferry."),
    line("before",1,"action","Mara watches the gate without moving."),
    line("other",1,"character","IVO"),line("rumor",1,"dialogue","Mara wants to run away."),
    line("cue-2",2,"character","MARA (CONT'D)"),line("choice",2,"action","Mara drops her bag and opens the gate."),
@@ -173,6 +173,7 @@ class TestCharacterTrace(unittest.TestCase):
   self.assertEqual([s["identityStatus"] for s in t["scenes"]],["provisional-match","provisional-match","unknown","ambiguous"])
   first=t["scenes"][0]["readings"]
   self.assertEqual(first[0]["basis"],"stated")
+  self.assertEqual(first[0]["speakers"][0]["name"],"MARA (V.O) (CONT'D)")
   self.assertEqual(first[1]["speakers"][0]["name"],"IVO")
   self.assertEqual([x["label"] for x in first[2:]],["Mara may be wary of being seen","Mara may be undecided"])
   self.assertEqual(t["turningPoints"][0]["after"]["passageIds"],["choice"])
