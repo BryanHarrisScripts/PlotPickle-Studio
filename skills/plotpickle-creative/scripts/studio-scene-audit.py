@@ -10,6 +10,8 @@ analyze = runpy.run_path(str(Path(__file__).with_name("narrative-intelligence.py
 
 preview_trace = runpy.run_path(str(Path(__file__).with_name("character-turns-preview.py")))["preview_trace"]
 
+preview_information_timing = runpy.run_path(str(Path(__file__).with_name("audience-timing-preview.py")))["preview_information_timing"]
+
 def identity(checkpoint):
     active = checkpoint.get("active")
     if checkpoint.get("schema") != "plotpickle.continue-checkpoint.v1" or not isinstance(active, dict):
@@ -91,6 +93,8 @@ def audit(before, studio, notes, after, *, block=None):
         raise ValueError("Review consecutive canonical Studio scenes")
     if "characterTrace" in notes and block is None:
         raise ValueError("Character trace requires one selected Block")
+    if "informationTiming" in notes and block is None:
+        raise ValueError("Audience information timing requires one selected Block")
     output = analyze(source, notes, preview=True)
     result = {"project": output["project"], "mode": output["mode"], "approvalStatus": output["approvalStatus"],
             "sceneAudit": output["sceneAudit"], "coordinates": output["coordinates"],
@@ -123,6 +127,8 @@ def audit(before, studio, notes, after, *, block=None):
         }
     if "characterTrace" in notes:
         result["characterTrace"] = preview_trace(json.loads(document), block, notes["characterTrace"], numbers)
+    if "informationTiming" in notes:
+        result["informationTiming"] = preview_information_timing(json.loads(document), block, notes["informationTiming"], numbers)
     return result
 
 def main():
