@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.0.82
+
+- Add the read-only audience information timing audit within one saved Story Map Block (#81 Phase 3). Distinguish clues, reveals, repeats, and payoffs without claiming measured audience reactions.
+- Add companion audit exercises to existing LEARN lessons 28, 58, and 88. No new MCP tool, story writes, or catalogue count change.
+
 ## 2.0.81
 
 - Add read-only Character Goals and Turning Points to the one-Block audit (#81 Phase 2). Separate stated goals, reported claims, choices, and inference; require cited actions before and after a proposed turn. Keep missing evidence unknown. No new MCP tool or project write.
