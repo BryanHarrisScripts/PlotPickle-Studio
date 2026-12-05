@@ -72,3 +72,8 @@ For a request about information timing, use the same read-only Block workflow. T
 
 ## Compare two whole Story Map Blocks (development preview)
 When the writer asks whether one whole Block could move past an adjacent Block, use the exact saved source and two checkpoints, then `--compare-blocks FIRST SECOND` with the proposed alternate order. Inspect scene fragments at the cut and both outer joins, including portions of shared scenes in neighboring Blocks. Cite the known order dependencies and optional gain/loss hypotheses. Never sell an intact move when the map cuts across a scene. Do not run an edit or change the saved script, timeline, media, IDs or approvals.
+
+## PlotPickle Score: structural report card (development preview)
+Run only on explicit request for the selected saved story. Use the same exact saved source, before/after checkpoints, and `--evidence-dashboard`. Report creator-confirmed complete Blocks divided by 24, separately from mapped screenplay Blocks and Mini-Blocks. Ask the creator before labeling a Block complete; don't manufacture their confirmation. An unknown or unreviewed Block is not a failure, and a populated Block is not necessarily complete.
+
+Show separate structural evidence checks for observed links, scene contributions, and reviewed information. Use direct passage references for each supported item and gap; show provisional versus creator-confirmed status, unknowns and the sample denominator. Omit a combined quality grade and don't score unknowns as failures. The writer can choose the lens, hide panels, or opt out. No writes or automatic approvals.
