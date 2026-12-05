@@ -16,7 +16,7 @@ def require(ok, msg):
 def name(text):
     # Strip delivery suffixes only; do not equate nicknames or distinct roles.
     text = unicodedata.normalize("NFC", text).strip()
-    text = re.sub(r"\s*\((?:CONT['’]D|V\.?O\.?|O\.?S\.?)\)\s*$", "", text, flags=re.I)
+    text = re.sub(r"(?:\s*\((?:CONT['’]D|V\.?O\.?|O\.?S\.?)\))+\s*$", "", text, flags=re.I)
     return " ".join(text.casefold().split())
 
 def label(value):
