@@ -12,3 +12,5 @@ Use [design guidance](../plotpickle-design/SKILL.md), [image production](../plot
 3. Provide enough coverage to cut the beat and identify which shot supplies the geography, action or reaction. Verify continuity against approved evidence.
 
 Return a shot brief with its source or proposal status, composition, lens intent, light, movement and editing purpose.
+
+For an explicit **Plan the Move** draft pilot, use the [camera viewpoint exercise](references/plan-the-move.md). Coach what the viewer and character each know at opening, midpoint, and close; compare moving and holding still. When a read-only Story Graph result is available, cite its source passage and revision; do not treat proposed framing or audience effects as story facts. Do not present this draft as a published Learn lesson.
