@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.0.81
+
+- Add read-only Character Goals and Turning Points to the one-Block audit (#81 Phase 2). Separate stated goals, reported claims, choices, and inference; require cited actions before and after a proposed turn. Keep missing evidence unknown. No new MCP tool or project write.
+
 ## 2.0.80
 
 - Add the read-only audit of one saved Story Map Block (#81 Phase 1). Use the saved passage assignments, reject out-of-Block evidence and keep unobserved payoffs unknown. No fixed scene count, score, or story edits.
