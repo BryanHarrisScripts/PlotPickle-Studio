@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.0.80
+
+- Add the read-only audit of one saved Story Map Block (#81 Phase 1). Use the saved passage assignments, reject out-of-Block evidence and keep unobserved payoffs unknown. No fixed scene count, score, or story edits.
+
 ## 2.0.79
 
 - Add the opt-in, read-only, source-linked Scene Audit Preview (#29). Existing Studio read tools only; no score, new MCP tool, or project write.
