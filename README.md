@@ -35,31 +35,54 @@ Choose **REEL** to develop a fictional story or **ONCE** to explore personal mem
 
 ## Surface sitemap
 
+Elara in Chat and Elara in Workspace share the same Studio backend. Start in Chat for conversation and guidance, or open the Workspace for visual review and editing. The two surfaces are not one-to-one.
+
+### Elara in Chat
+
+In a regular ChatGPT conversation, select `@PlotPickle Studio` and ask to open **Home**. Chat reaches Studio through the hosted MCP connection. The entries below show what you can ask for; whether a panel renders depends on your ChatGPT account and client.
+
 ```text
-PLOTPICKLE STUDIO — in this ChatGPT conversation
-├── HOME — Skin V2, five cards in this order
-│   ├── 1. MEET ELARA — creative collaboration in chat
-│   ├── 2. LEARN — published topics and lessons
-│   ├── 3. STORYBOARD
-│   │   ├── REEL — film / screenplay route
-│   │   └── ONCE — personal story route
-│   ├── 4. LIBRARY / YOUR STORIES
-│   │   ├── Signed-in Studio project catalogue
+ELARA IN CHAT · @PlotPickle Studio
+├── HOME · Skin V2
+│   ├── 1. Meet Elara · creative collaboration in chat
+│   ├── 2. Learn · published storytelling topics and lessons
+│   ├── 3. Storyboard · REEL (film) or ONCE (personal story)
+│   ├── 4. Library / Your Stories · private Studio project catalogue
 │   │   └── Select source files in chat or import PPF/WebP from HOME
-│   └── 5. CONNECTED SERVICES
-│       ├── PlotPickle Studio
-│       └── ChatGPT Space
-└── DIRECT STUDIO ENTRY POINTS
-    ├── OUTLINE — read-only audience handoff between adjacent Sequences
-    │   └── Compare saved screenplay passages on both sides of the boundary
-    ├── STORY MAP — 4 Acts → 12 Sequences → 24 Blocks → 96 Mini-Blocks
-    ├── SHOT GRID — 25 planning positions per Mini-Block
-    ├── REVIEW / EDITOR — shot review and six-track timeline
-    │   └── PITCH EDIT — timeline workflow
-    └── SYSTEM RECORDS — account-private Studio records inventory
+│   └── 5. Connected Services · PlotPickle Studio and ChatGPT Space
+└── ASK ELARA
+    ├── Outline · read-only guidance in chat; visual panel in Workspace
+    ├── Story Map · request the whole-story structure
+    ├── Shot Grid · request the 25 positions in a Mini-Block
+    ├── Review / Editor · request the existing panel for shots and timeline
+    │   └── Pitch Edit · part of the timeline workflow
+    └── System Records · request the private Studio inventory
 ```
 
-**Find Outline in the browser:** Open a saved story from **Storyboard → Your Stories** and choose **Outline**, or choose **Open Outline** from **Story Map**. Outline compares two Sequences; Story Map remains the whole-story view. The five HOME cards stay in the same order.
+### Elara in Workspace
+
+Open [Studio in your browser](https://plotpickle.com/studio) and sign in. The Workspace reaches Studio through the Sites Web API. You don’t need to launch the ChatGPT plugin.
+
+```text
+ELARA IN WORKSPACE · plotpickle.com/studio
+├── HOME · Skin V2
+│   ├── 1. Meet Elara · open Elara’s introduction
+│   ├── 2. Learn · browse published topics and lessons
+│   ├── 3. Storyboard · REEL (film) or ONCE (personal story)
+│   ├── 4. Library / Your Stories · choose a saved Studio project
+│   └── 5. Connected Services · view spaces and optional connections
+└── WORKSPACE ENTRY POINTS
+    ├── Outline · compare saved passages across two adjacent Sequences
+    ├── Story Map · 4 Acts → 12 Sequences → 24 Blocks → 96 Mini-Blocks
+    ├── Shot Grid · 25 planning positions per Mini-Block
+    │   └── Compare for the audience · two saved stills and linked passages
+    ├── Review / Editor · shot review and six-track timeline
+    │   └── Pitch package and Handoff and Assets · existing tabs
+    └── System Records · private Studio inventory from the footer
+```
+
+Open [Outline](https://plotpickle.com/studio?surface=outline) from a saved story under **Storyboard → Your Stories**, or choose **Open Outline** from [Story Map](https://plotpickle.com/studio?surface=map). Find **Compare for the audience** in the [Mini-Block Shot Grid](https://plotpickle.com/studio?surface=grid). Both comparison panels are read-only and browser-only in 2.0.85.
+
 
 ## PlotPickle Studio: Architecture & Workflow
 
