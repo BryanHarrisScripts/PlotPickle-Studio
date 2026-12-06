@@ -4,6 +4,12 @@ export function createPacingPreview() {
   const activePin = c => [c?.active?.projectId, c?.active?.sourceRevision, c?.active?.ppfSha256, c?.active?.studioRevision];
   const same = (a,b) => JSON.stringify(a) === JSON.stringify(b);
   const hash = async text => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text))), x=>x.toString(16).padStart(2,'0')).join('');
+  // A selected shot may be elsewhere than the saved project's opening address.
+  function workspaceAddress(selected, fallback) {
+    const valid = a => Number.isInteger(a?.block)&&a.block>=1&&a.block<=24&&
+      Number.isInteger(a.miniBlock)&&a.miniBlock>=1&&a.miniBlock<=4;
+    return [selected,fallback].find(valid) ?? null;
+  }
   const wordCount = s => (s.match(/[\p{L}\p{N}]+(?:['’][\p{L}\p{N}]+)*/gu)||[]).length;
   const round = x => Math.round(x*10)/10;
   const pairs = {
@@ -157,6 +163,6 @@ export function createPacingPreview() {
       finally{btn.disabled=false;}
     });
   }
-  return {estimate,check,mount};
+  return {estimate,check,mount,workspaceAddress};
 }
 export const pacingPreviewScript='const pacingPreview = ('+createPacingPreview.toString()+')();';

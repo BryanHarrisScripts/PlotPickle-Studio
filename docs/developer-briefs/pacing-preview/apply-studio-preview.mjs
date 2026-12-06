@@ -21,14 +21,17 @@ script=required(script,"import { storyboardAudienceScript } from './storyboard-a
 script=required(script,String.raw`\n__STORYBOARD_70_SCRIPT__\n`,String.raw`\n__STORYBOARD_70_SCRIPT__\n__PACING_PREVIEW_SCRIPT__\n`);
 script=required(script,".replace('__STORYBOARD_70_SCRIPT__',()=>storyboardAudienceScript)",
   ".replace('__STORYBOARD_70_SCRIPT__',()=>storyboardAudienceScript).replace('__PACING_PREVIEW_SCRIPT__',()=>pacingPreviewScript)");
+const workspaceAddress="pacingPreview.workspaceAddress(selected()?.address,skinAddress(state))";
+const breadcrumbStart="const addr=skinAddress(state);$('breadcrumb').textContent='HOME / Storyboard / '+state.project.title";
 script=required(script,storyboard,storyboard+
   String.raw`\n if(!embedded)pacingPreview.mount($('applicationPanel'),state,skinBlock,skinMini,call,()=>state);`);
 const start=script.indexOf('const STUDIO_HTML='),end=script.indexOf('const STUDIO_HOME_HTML=');
 if(start<0||end<=start) throw Error('Hosted studio template not found.');
 let studio=script.slice(start,end);
+studio=required(studio,breadcrumbStart,"const addr="+workspaceAddress+";$('breadcrumb').textContent='HOME / Storyboard / '+state.project.title");
 studio=required(studio,timeline,timeline+String.raw`<div id=\"pacingTimeline\"></div>`);
 studio=required(studio,'function renderTimeline(){const t=state.timeline',
-  "function renderTimeline(){if(!embedded){const pane=$('pacingTimeline'), key=JSON.stringify([state.project?.id,state.project?.ppfSha256,state.revision,skinBlock,skinMini]);if(pane.dataset.pacing!==key){pane.dataset.pacing=key;pane.replaceChildren();pacingPreview.mount(pane,state,skinBlock,skinMini,call,()=>state);}}const t=state.timeline");
+  "function renderTimeline(){if(!embedded){const pane=$('pacingTimeline'), addr="+workspaceAddress+", key=JSON.stringify([state.project?.id,state.project?.ppfSha256,state.revision,addr?.block,addr?.miniBlock]);if(pane.dataset.pacing!==key){pane.dataset.pacing=key;pane.replaceChildren();if(addr)pacingPreview.mount(pane,state,addr.block,addr.miniBlock,call,()=>state);}}const t=state.timeline");
 script=script.slice(0,start)+studio+script.slice(end);
 const builder=await readFile(build,'utf8');
 const copy="await copyFile(new URL('../../worker/studio/storyboard-audience.mjs', import.meta.url), join(server, 'storyboard-audience.mjs'));";

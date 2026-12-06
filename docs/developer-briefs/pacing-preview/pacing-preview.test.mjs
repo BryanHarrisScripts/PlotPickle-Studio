@@ -90,3 +90,11 @@ test('panel produces source-linked markers with only three read calls',async()=>
     assert.equal(root.find('button').disabled,false);
   }finally{globalThis.document=original;}
 });
+test('workspace breadcrumb and preview can share the current shot address, not the saved opening',()=>{
+  const address=createPacingPreview().workspaceAddress;
+  const saved={block:1,miniBlock:1}, selected={block:1,miniBlock:3,shot:1};
+  assert.equal(address(selected,saved),selected);
+  assert.equal(address({block:6,miniBlock:2},selected).block,6);
+  assert.equal(address({block:1,miniBlock:8},saved),saved);
+  assert.equal(address(null,null),null);
+});

@@ -18,4 +18,4 @@ node docs/developer-briefs/pacing-preview/apply-studio-preview.mjs /path/to/disp
 
 The installer checks expected anchors against the 2.0.88 hosted source. It wires both surfaces and includes the module in the Sites build. It makes no network calls and does not deploy. Test only on an isolated copy. No private fixtures or screenplay text belong in this repository.
 
-Before release: run both panels in an authenticated private preview, including isolation and stale-source behavior. Calibrate the range against a performed or edited reference; do not fit to the 120-page benchmark. Confirm Storyboard, saved cut, locks and Structural Score regressions are unchanged.
+The isolated browser replay passed on both panels. Before release, confirm the same control path in an authenticated hosted preview and verify isolation and stale-source behavior. Calibrate the range against a performed or edited reference; do not fit to the 120-page benchmark. Confirm Storyboard, saved cut, locks and Structural Score regressions are unchanged.
