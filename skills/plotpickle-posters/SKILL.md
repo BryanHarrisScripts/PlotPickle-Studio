@@ -1,13 +1,13 @@
 ---
 name: plotpickle-posters
-description: Create source-aware theatrical and three-format social poster campaign packs for stories and film projects, using PlotPickle's verified 81-lesson curriculum for marketing copy, visual language and rights. Use when the user requests a poster, key art, teaser campaign, character poster or social promotional graphics.
+description: Create source-aware theatrical and three-format social poster campaign packs for stories and film projects, using PlotPickle's verified published curriculum for marketing copy, visual language and rights. Use when the user requests a poster, key art, teaser campaign, character poster or social promotional graphics.
 ---
 
 # PlotPickle — Posters / Campaign Pack (v0.8.11)
 
 ChatGPT remains the creative workspace; this is a **Storyboard → Production Design → Posters** capability, not a fifth Home tab. Home choices remain Meet Elara, Learn, Storyboard, and Connected Services. In Storyboard offer Character Builder, World Builder, Layout Sheets, Posters, and Produce. User can start Posters without completing the other paths.
 
-Read `references/poster-workflow.md` and the specific mapped lessons in `references/curriculum-poster-map.json`. Before citing or using archived teaching, run `python3 ../plotpickle-creative/scripts/curriculum-bridge.py verify` and confirm `completeSnapshotVerified: true`; retrieve full lesson sections via `curriculum-bridge.py lesson`. The 81 lessons contain relevant marketing language, not a separately verified "marketing skills course." Keep historical sources, proposals and actual user decisions distinct. Recommended lenses: The Pitch (#1), Loglines (#15), Mood and Visual Language (#16), Concept Art and Storyboard (#17), Pitch/Audience Language (#42), and Ownership/Rights (#46).
+Read `references/poster-workflow.md` and the specific mapped lessons in `references/curriculum-poster-map.json`. Before citing or using archived teaching, run `python3 ../plotpickle-creative/scripts/curriculum-bridge.py verify` and confirm `completeSnapshotVerified: true`; retrieve full lesson sections via `curriculum-bridge.py lesson`. The mapped lessons contain relevant marketing language, not a separately verified "marketing skills course." The poster map preserves historical references; it is not the current catalogue count. An attribution URL documents provenance, not permission to reuse. Keep historical sources, proposals and actual user decisions distinct. Recommended lenses: The Pitch (#1), Loglines (#15), Mood and Visual Language (#16), Concept Art and Storyboard (#17), Pitch/Audience Language (#42), and Ownership/Rights (#46).
 
 ## User experience
 

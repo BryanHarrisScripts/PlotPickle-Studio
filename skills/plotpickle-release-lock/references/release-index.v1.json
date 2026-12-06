@@ -1,6 +1,6 @@
 {
   "schema": "plotpickle.engineering.release-index.v1",
-  "currentVersion": "2.0.90",
+  "currentVersion": "2.0.91",
   "storagePolicy": {
     "customArchivesPerRelease": 0,
     "bundlePrivateProjectAssets": false,
@@ -758,6 +758,32 @@
       "evidence": "Nine score tests and the current-main regression suites passed. Signed-in saved-source handoff to the installed acceptance calculator passed; intentionally mismatched checkpoint rejected. Saved state unchanged. Production verification is separate.",
       "ownerReleaseApproval": "2026-12-06 UTC: Bryan authorized coordinated production publication of PR #106.",
       "recordDigest": "348d334be3fb6ace70ca42febaa0a2afdcb57e16e6cd0b8d587586727020efdb"
+    },
+    {
+      "version": "2.0.91",
+      "state": "LOCKED",
+      "change": "WC-04: Verified Learn counts and curriculum growth regression (PR #112)",
+      "surfaceLockRefs": [
+        "PP-SKIN-V2-HOME-LOCK-2026-11-13-01"
+      ],
+      "patternRefs": [
+        "skills/plotpickle-skin-v2/SKILL.md",
+        "skills/plotpickle-studio/references/curriculum-and-capabilities.md",
+        "skills/plotpickle-release-lock/references/system-health.md"
+      ],
+      "inventionRefs": [],
+      "patentFilingRefs": [],
+      "checks": {
+        "unit": true,
+        "integration": true,
+        "preservation": true
+      },
+      "sourceFingerprint": "dabe1c474c0a6e3faabb8e7ef8209f2a320fabf313dc91c425ffa2bdf1b48333",
+      "rollbackRef": "Public ZIP v2.0.90, private plugin 2.0.90, and hosted Site revision 83. No data migration.",
+      "deploymentVerified": false,
+      "evidence": "All 23 plugin curriculum tests and 18 hosted checks passed. Signed-in Learn and installed inventory agree on all lessons and topics. An offline extra topic and lesson shifted displayed counts without publishing a fixture or changing existing lessons. Original HOME lock preserved. Production readback is separate.",
+      "ownerReleaseApproval": "2026-12-06 UTC: Bryan authorized the coordinated WC-04 production release.",
+      "recordDigest": "2548241ef27ea2815c68f5d1163306c5c0c885a8e33252f657076fcd277bb385"
     }
   ]
 }
