@@ -1,3 +1,4 @@
+import copy
 import hashlib
 import importlib.util
 import json
@@ -105,6 +106,38 @@ class EmbeddedCurriculumAcceptance(unittest.TestCase):
         self.assertIn("my mother's handwriting.",routes['ONCE']['paragraphs'][-1])
         self.assertIn('\nMARA: This was supposed to be my last show.',routes['REEL']['paragraphs'][-1])
         self.assertIn('outside both versions',lesson['sections'][-1]['paragraphs'][0])
+    def test_offline_growth_preserves_previous_topic_bytes(self):
+        before = bridge.load_manifest()
+        expanded = copy.deepcopy(before)
+        topic_id = "synthetic-curriculum-growth"
+        name = topic_id + ".json"
+        lesson = {"id": "one-more-lesson", "title": "Unpublished synthetic lesson",
+                  "topic": topic_id, "number": before["lessonCount"] + 1,
+                  "sources": [{"id": "synthetic-growth-original",
+                               "content": "Original fixture for offline tests only."}]}
+        content = (json.dumps({"schemaVersion": "2.0", "topic": {"id": topic_id},
+                               "lessonCount": 1, "sourceCount": 1, "lessons": [lesson]}) + "\n").encode()
+        expanded["topics"].append({"id": topic_id, "file": name, "lessons": 1, "sources": 1,
+                                   "gitBlobSha1": bridge.git_blob_id(content)})
+        for field in ("topicCount", "lessonCount", "sourceCount"):
+            expanded[field] += 1
+        with tempfile.TemporaryDirectory() as tmp:
+            directory = Path(tmp)
+            library = directory / "learn"
+            shutil.copytree(bridge.EMBEDDED_LEARN_DIR, library)
+            (library / name).write_bytes(content)
+            index = directory / "index.json"
+            index.write_text(json.dumps(expanded))
+            records = bridge.verified_library(bridge.load_manifest(index), library)
+            self.assertEqual(len(records), before["topicCount"] + 1)
+            self.assertEqual(records[-1][1]["lessons"], [lesson])
+            for entry in before["topics"]:
+                path = entry["file"]
+                self.assertEqual((library / path).read_bytes(), (bridge.EMBEDDED_LEARN_DIR / path).read_bytes())
+            (library / name).unlink()
+            with self.assertRaisesRegex(ValueError, "Missing or unsupported"):
+                bridge.verified_library(bridge.load_manifest(index), library)
+
     def test_partial_library_fail_closed(self):
         with tempfile.TemporaryDirectory() as tmp:
             d=Path(tmp)
