@@ -9,11 +9,12 @@ export function readerUi({ deploymentOrigin = production, localTest = false } = 
     throw Error('Unsupported reader origin');
   }
   const target = new URL(normalPath, origin).href;
+  const embedded = target + '?embedded=1';
   return {
     uri: 'ui://plotpickle/screenplay-reader-v1.html',
     mimeType: 'text/html;profile=mcp-app',
-    _meta: { ui: { csp: { frameDomains: [origin.origin] }, prefersBorder: true } },
-    text: `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PlotPickle Screenplay Reader</title><style>body{margin:0;padding:.5rem;font:16px system-ui,sans-serif;color:CanvasText;background:Canvas;color-scheme:light dark}iframe{display:block;width:100%;height:clamp(28rem,75vh,50rem);border:0}p{margin:.35rem .5rem}a{color:LinkText}</style><p><a href="${target}" target="_blank" rel="noopener noreferrer">Open reader in Studio Workspace</a></p><iframe title="The Second Chime screenplay reader" src="${target}" sandbox="allow-scripts allow-same-origin" referrerpolicy="no-referrer"></iframe></html>`
+    _meta: { ui: { csp: { frameDomains: [origin.origin], resourceDomains: [origin.origin] }, prefersBorder: true } },
+    text: `<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PlotPickle Screenplay Reader</title><link rel="stylesheet" href="${target}reader.css"><script type="module" src="${target}widget-questions.mjs"></script><main class="reader-widget"><p><a href="${target}" target="_blank" rel="noopener noreferrer">Open reader in Studio Workspace</a></p><section id="chat-questions" aria-label="Questions for Elara" hidden></section><iframe data-reader title="The Second Chime screenplay reader" src="${embedded}" sandbox="allow-scripts allow-same-origin" referrerpolicy="no-referrer"></iframe></main></html>`
   };
 }
 

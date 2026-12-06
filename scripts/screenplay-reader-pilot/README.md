@@ -29,5 +29,13 @@ Have an existing supported Chromium executable? Set `BROWSER_BIN` when running t
 
 No production changes, connection permissions, or catalogue expansions are proposed in this draft.
 
-## Prototype evidence
+## Initial prototype evidence
 Six development tests run in a real headless Chromium browser or its local adapter test harness: both pages visibly render different PDF content; navigation, jump and narrow layout pass; an isolated cross-origin frame renders and exposes the fallback; altered PDF bytes are rejected and retry restores the pinned draft; a stray URL is ignored with no external request or write; and the unregistered MCP launch adapter accepts only the approved original ID and draft, returning display metadata only. Live Chat and the signed-in Learn entry are staging acceptance gates, not passed by these tests.
+
+## Follow-up: collect questions while reading
+- **Add question** saves it against the page currently visible. Saved questions stay in reading order while navigating. An unfinished question stays with its page until added; unfinished questions are never included in the message. Remove any saved question before review.
+- **Review all questions** shows the exact single message: title, draft, ordered questions with page numbers, and a request for individual answers followed by one short synthesis. No screenplay passage is copied automatically.
+- The Workspace offers **Copy all questions** for one paste into Studio Chat. The embedded widget also offers **Send all to Elara** when the host provides the documented follow-up bridge. It requires a separate click after review; opening pages, saving, and reviewing never send anything. If the host is unavailable or rejects the send, keep the batch visible and allow copy instead.
+- The question list is temporary in-memory state. Refreshing or closing the reader clears it; PlotPickle does not keep a separate saved record. Only the page number crosses the reader-to-widget boundary. A confirmed submission goes to the current Chat as one message, with normal chat retention.
+- Additional development coverage: save different questions on pages 1 and 2, preserve a page-specific unsaved draft, remove an item, copy one combined message with the correct labels, verify that staging host simulation receives exactly one reviewed submission, reject a false page event, and check unsupported/rejected handoff with the copy option intact. **Nine tests passed in total.**
+- Actual staging checkpoint: in a fresh selected Studio Chat, turn pages, save two questions, check the preview, explicitly send, and verify the real Chat shows exactly one follow-up followed by two page-linked answers and one summary. Repeat without native send and paste the copied batch. No production Chat was invoked by the development tests. The Chat adapter uses the documented compatible [OpenAI follow-up message bridge](https://developers.openai.com/plugins/reference).
