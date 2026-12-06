@@ -2,7 +2,7 @@
   "schemaVersion": "1.0",
   "origin": "PlotPickle Studio curriculum inventory; navigation metadata",
   "lessonTextEmbedded": false,
-  "lessonCount": 95,
+  "lessonCount": 96,
   "lessons": [
     {
       "topic": "foundations",
@@ -573,6 +573,12 @@
       "id": "plan-the-move",
       "number": 95,
       "title": "Plan the Move: Who Knows What, When?"
+    },
+    {
+      "topic": "structure",
+      "id": "same-words-different-story",
+      "number": 96,
+      "title": "Same Words, Different Story"
     }
   ]
 }

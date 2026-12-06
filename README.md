@@ -35,31 +35,54 @@ Choose **REEL** to develop a fictional story or **ONCE** to explore personal mem
 
 ## Surface sitemap
 
+Elara in Chat and Elara in Workspace share the same Studio backend. Start in Chat for conversation and guidance, or open the Workspace for visual review and editing. The two surfaces are not one-to-one.
+
+### Elara in Chat
+
+In a regular ChatGPT conversation, select `@PlotPickle Studio` and ask to open **Home**. Chat reaches Studio through the hosted MCP connection. The entries below show what you can ask for; whether a panel renders depends on your ChatGPT account and client.
+
 ```text
-PLOTPICKLE STUDIO — in this ChatGPT conversation
-├── HOME — Skin V2, five cards in this order
-│   ├── 1. MEET ELARA — creative collaboration in chat
-│   ├── 2. LEARN — published topics and lessons
-│   ├── 3. STORYBOARD
-│   │   ├── REEL — film / screenplay route
-│   │   └── ONCE — personal story route
-│   ├── 4. LIBRARY / YOUR STORIES
-│   │   ├── Signed-in Studio project catalogue
+ELARA IN CHAT · @PlotPickle Studio
+├── HOME · Skin V2
+│   ├── 1. Meet Elara · creative collaboration in chat
+│   ├── 2. Learn · published storytelling topics and lessons
+│   ├── 3. Storyboard · REEL (film) or ONCE (personal story)
+│   ├── 4. Library / Your Stories · private Studio project catalogue
 │   │   └── Select source files in chat or import PPF/WebP from HOME
-│   └── 5. CONNECTED SERVICES
-│       ├── PlotPickle Studio
-│       └── ChatGPT Space
-└── DIRECT STUDIO ENTRY POINTS
-    ├── OUTLINE — read-only audience handoff between adjacent Sequences
-    │   └── Compare saved screenplay passages on both sides of the boundary
-    ├── STORY MAP — 4 Acts → 12 Sequences → 24 Blocks → 96 Mini-Blocks
-    ├── SHOT GRID — 25 planning positions per Mini-Block
-    ├── REVIEW / EDITOR — shot review and six-track timeline
-    │   └── PITCH EDIT — timeline workflow
-    └── SYSTEM RECORDS — account-private Studio records inventory
+│   └── 5. Connected Services · PlotPickle Studio and ChatGPT Space
+└── ASK ELARA
+    ├── Outline · read-only guidance in chat; visual panel in Workspace
+    ├── Story Map · request the whole-story structure
+    ├── Shot Grid · request the 25 positions in a Mini-Block
+    ├── Review / Editor · request the existing panel for shots and timeline
+    │   └── Pitch Edit · part of the timeline workflow
+    └── System Records · request the private Studio inventory
 ```
 
-**Find Outline in the browser:** Open a saved story from **Storyboard → Your Stories** and choose **Outline**, or choose **Open Outline** from **Story Map**. Outline compares two Sequences; Story Map remains the whole-story view. The five HOME cards stay in the same order.
+### Elara in Workspace
+
+Open [Studio in your browser](https://plotpickle.com/studio) and sign in. The Workspace reaches Studio through the Sites Web API. You don’t need to launch the ChatGPT plugin.
+
+```text
+ELARA IN WORKSPACE · plotpickle.com/studio
+├── HOME · Skin V2
+│   ├── 1. Meet Elara · open Elara’s introduction
+│   ├── 2. Learn · browse published topics and lessons
+│   ├── 3. Storyboard · REEL (film) or ONCE (personal story)
+│   ├── 4. Library / Your Stories · choose a saved Studio project
+│   └── 5. Connected Services · view spaces and optional connections
+└── WORKSPACE ENTRY POINTS
+    ├── Outline · compare saved passages across two adjacent Sequences
+    ├── Story Map · 4 Acts → 12 Sequences → 24 Blocks → 96 Mini-Blocks
+    ├── Shot Grid · 25 planning positions per Mini-Block
+    │   └── Compare for the audience · two saved stills and linked passages
+    ├── Review / Editor · shot review and six-track timeline
+    │   └── Pitch package and Handoff and Assets · existing tabs
+    └── System Records · private Studio inventory from the footer
+```
+
+Open [Outline](https://plotpickle.com/studio?surface=outline) from a saved story under **Storyboard → Your Stories**, or choose **Open Outline** from [Story Map](https://plotpickle.com/studio?surface=map). Find **Compare for the audience** in the [Mini-Block Shot Grid](https://plotpickle.com/studio?surface=grid). Both comparison panels are read-only and browser-only in 2.0.85.
+
 
 ## PlotPickle Studio: Architecture & Workflow
 
@@ -88,15 +111,17 @@ The architecture includes two complementary feedback loops: the creator learns t
 
 | Surface | Version | Scope |
 | --- | --- | --- |
-| Private PlotPickle Studio plugin | **2.0.85** | Read-only Outline and Storyboard review guidance |
-| Hosted PlotPickle Studio and MCP | **2.0.85** | Browser-first Outline and Storyboard comparisons; same MCP tools and 95-lesson catalogue |
-| Public GitHub ZIP | **2.0.85** | [Download the ZIP](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/v2.0.85/PlotPickle-Studio-2.0.85.zip) · [SHA-256](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/v2.0.85/SHA256SUMS.txt) |
+| Private PlotPickle Studio plugin | **2.0.86** | Same Words, Different Story: one Learn exercise for ONCE and REEL |
+| Hosted PlotPickle Studio and MCP | **2.0.86** | 96 lessons in 15 topics; existing Studio connection and tools unchanged |
+| Public GitHub ZIP | **2.0.86** | [Download the ZIP](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/v2.0.86/PlotPickle-Studio-2.0.86.zip) · [SHA-256](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/v2.0.86/SHA256SUMS.txt) |
 
 The [Story Knowledge Graph](https://github.com/BryanHarrisScripts/PlotPickle-Studio/pull/59) reads the signed-in account’s active saved source. It gives exact scene and passage references when evidence exists, rejects stale revisions, and does not edit stories or infer canon. The existing ChatGPT plugin and browser Studio views share the same Sites backend. Post-release Codex check: 2.0.72 launched, but the graph tool was not exposed in Chat. This release does not change the deferred “Couldn’t open app” handoff. Screenplay Study stays link-only; this ZIP contains no screenplay PDFs.
 
 **2.0.77 scope:** Open **Story Map → Audience Experience overlay** in hosted Studio or the existing embedded Studio view. Select any of the 24 Blocks, open one of the nine Audience Psychology lessons, and try qualitative marks for intended tone, intensity or curiosity. Marks are temporary and session-local; unmarked Blocks stay blank, and optional reference arcs are examples, not measurements. The release preserves all 94 lessons across 15 topics, the existing connection, and saved stories. [Issue #40](https://github.com/BryanHarrisScripts/PlotPickle-Studio/issues/40) covers the curriculum and overlay; [#70](https://github.com/BryanHarrisScripts/PlotPickle-Studio/issues/70) tracks the other integrations separately.
 
 **2.0.74 scope:** The optional Complementary Plugins guide explains Modem, Google Docs and Drive. The website and Studio cards are informational. Chat may show a green check only for a specific connection it can verify in the current conversation. No provider is installed or embedded; actual cross-plugin asset transfer remains separate.
+
+**2.0.86 scope:** In Learn → **Structure and 24 Blocks**, open **Same Words, Different Story**. Compare two orders of the same excerpts without rewriting a word. Choose ONCE for a personal story or REEL for a screenplay. Nothing is saved or rearranged. See [#99](https://github.com/BryanHarrisScripts/PlotPickle-Studio/issues/99).
 
 **2.0.85 scope:** In [Studio in the browser](https://plotpickle.com/studio), use **Outline** to compare saved passages across two adjacent Sequences, or **Mini-Block Storyboard → Storyboard: Compare for the audience** to inspect two verified saved stills and their source links. These are read-only, browser-first panels; embedded ChatGPT rendering remains deferred. This release does not add Editor, Revision, or Pitch work, new MCP tools, or saved writes. See [#70](https://github.com/BryanHarrisScripts/PlotPickle-Studio/issues/70).
 
@@ -135,6 +160,28 @@ Download the latest published package from [GitHub Releases](https://github.com/
 4. Attach the downloaded ZIP in a Plugin Creator conversation and ask it to create PlotPickle Studio as a personal plugin.
 5. Open **Plugins → Personal**, select PlotPickle Studio and install it. Review and authorize the Studio connection if prompted.
 6. Start a conversation, select `@PlotPickle Studio` and ask **Open Studio HOME**.
+
+### Install with Dot
+
+If you use Dot in ChatGPT, paste the prompt below to get help downloading the official ZIP, installing it privately, and checking that it opens. Dot can guide you even when you need to complete a step yourself.
+
+```text
+Help me install PlotPickle Studio as a personal ChatGPT plugin. Use the official release:
+https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/latest
+Show me which plugin ZIP and SHA-256 checksum to download from Assets, not GitHub’s
+“Source code” ZIP. Help me verify the checksum before installing.
+
+Walk me through Plugins → Add → Upload an archive if I see it, or show me the Plugin
+Creator route if that’s what my account offers. Keep it personal, not public. Tell me
+when I need to take over to upload, sign in, or approve the Studio connection. Don’t
+ask for my password or upgrade my plan.
+
+Once it’s installed, help me select @PlotPickle Studio in a fresh ChatGPT conversation
+and try “Open PlotPickle Studio HOME.” Don’t open or change a saved story. If it installs
+but won’t launch, tell me which step failed and point me to the Studio browser workspace:
+https://plotpickle.com/studio
+The browser workspace is a separate option, not a successful plugin test.
+```
 
 The v2.0.57 and v2.0.58 releases are superseded by v2.0.59. The archived v2.0.55 ZIP uses a retired Studio connection and should not be used for new installations. For future updates, check [GitHub Releases](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/latest).
 

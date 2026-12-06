@@ -1,6 +1,6 @@
 {
   "schema": "plotpickle.engineering.release-index.v1",
-  "currentVersion": "2.0.85",
+  "currentVersion": "2.0.86",
   "storagePolicy": {
     "customArchivesPerRelease": 0,
     "bundlePrivateProjectAssets": false,
@@ -632,6 +632,31 @@
       "evidence": "Read-only Afterglow replay and fictional signed-in browser tests verified both comparisons, source citations, exact original frames, invalid inputs, and unchanged saved state. Embedded panels deliberately not in scope.",
       "ownerReleaseApproval": "Bryan approved proceeding with the browser-first release limited to Outline and Storyboard; defer Editor, Revision, and Pitch.",
       "recordDigest": "10e9c8cac1d11ec97f78a1bb2aef97395f6a495f755a641fde7436a9d9da5e26"
+    },
+    {
+      "version": "2.0.86",
+      "state": "LOCKED",
+      "change": "Same Words, Different Story: one read-only Learn exercise for ONCE and REEL (#99).",
+      "surfaceLockRefs": [
+        "PP-SKIN-V2-HOME-LOCK-2026-11-13-01"
+      ],
+      "patternRefs": [
+        "skills/plotpickle-creative/data/learn/structure.json",
+        "skills/plotpickle-creative/scripts/test-embedded-curriculum.py"
+      ],
+      "inventionRefs": [],
+      "patentFilingRefs": [],
+      "checks": {
+        "unit": true,
+        "integration": true,
+        "preservation": true
+      },
+      "sourceFingerprint": "e408d37b1c965d1357608b1011c294f500756e15edffc2011cd17c82cdfae94e",
+      "rollbackRef": "Private plugin 2.0.85 release pluginrel_6b14ad123940819196c34cdabe872552; public ZIP v2.0.85; hosted Site revision 76. No migration.",
+      "deploymentVerified": false,
+      "evidence": "Separate fictional ONCE and REEL desktop Studio Chat checks passed without a saved story. Embedded curriculum and local hosted catalogue verified at 96 lessons, prior 95 intact.",
+      "ownerReleaseApproval": "Bryan approved the coordinated release of the shared ONCE and REEL Learn lesson.",
+      "recordDigest": "4e4a7bbe6467b634e0e85ac0a19dd810212c7cb99d3d25a222c22701969865ea"
     }
   ]
 }

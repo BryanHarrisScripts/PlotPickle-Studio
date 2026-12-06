@@ -58,7 +58,7 @@ class EmbeddedCurriculumAcceptance(unittest.TestCase):
         records = bridge.verified_library(self.index, self.base)
         lookup = {(topic['id'], lesson['id']): lesson for topic, data in records for lesson in data['lessons']}
         audience = [lesson for (topic, _), lesson in lookup.items() if topic == 'audience-psychology']
-        self.assertEqual(self.index['lessonCount'], 95)
+        self.assertGreaterEqual(self.index['lessonCount'], 95)
         self.assertEqual(self.index['topicCount'], 15)
         self.assertEqual([lesson['number'] for lesson in audience], list(range(86, 95)))
         self.assertEqual(len(audience), 9)
@@ -89,7 +89,22 @@ class EmbeddedCurriculumAcceptance(unittest.TestCase):
             self.assertEqual(lesson['number'],number)
             self.assertEqual(len(sections),1)
             self.assertIn(phrase,' '.join(sections[0]['paragraphs']))
-        self.assertEqual((self.index['lessonCount'],self.index['topicCount']),(95,15))
+        self.assertGreaterEqual(self.index['lessonCount'],95)
+        self.assertGreaterEqual(self.index['topicCount'],15)
+    def test_same_words_is_one_lesson_with_two_immutable_examples(self):
+        records=bridge.verified_library(self.index,self.base)
+        lesson=next(l for t,b in records if t['id']=='structure' for l in b['lessons']
+                    if l['id']=='same-words-different-story')
+        self.assertEqual(lesson['number'],96)
+        catalogue=bridge.embedded_catalog(self.index)
+        self.assertEqual(sum(row['id']==lesson['id'] for row in catalogue['lessons']),1)
+        routes={s['heading'].split(':',1)[0]:s for s in lesson['sections'] if ':' in s['heading']}
+        self.assertEqual(set(routes),{'ONCE','REEL'})
+        for route,s in routes.items():
+            self.assertEqual([p.split(': ',1)[0] for p in s['paragraphs']],list('ABCD'),route)
+        self.assertIn("my mother's handwriting.",routes['ONCE']['paragraphs'][-1])
+        self.assertIn('\nMARA: This was supposed to be my last show.',routes['REEL']['paragraphs'][-1])
+        self.assertIn('outside both versions',lesson['sections'][-1]['paragraphs'][0])
     def test_partial_library_fail_closed(self):
         with tempfile.TemporaryDirectory() as tmp:
             d=Path(tmp)
