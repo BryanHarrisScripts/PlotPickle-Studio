@@ -159,6 +159,28 @@ Download the latest published package from [GitHub Releases](https://github.com/
 5. Open **Plugins → Personal**, select PlotPickle Studio and install it. Review and authorize the Studio connection if prompted.
 6. Start a conversation, select `@PlotPickle Studio` and ask **Open Studio HOME**.
 
+### Install with Dot
+
+If you use Dot in ChatGPT, paste the prompt below to get help downloading the official ZIP, installing it privately, and checking that it opens. Dot can guide you even when you need to complete a step yourself.
+
+```text
+Help me install PlotPickle Studio as a personal ChatGPT plugin. Use the official release:
+https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/latest
+Show me which plugin ZIP and SHA-256 checksum to download from Assets, not GitHub’s
+“Source code” ZIP. Help me verify the checksum before installing.
+
+Walk me through Plugins → Add → Upload an archive if I see it, or show me the Plugin
+Creator route if that’s what my account offers. Keep it personal, not public. Tell me
+when I need to take over to upload, sign in, or approve the Studio connection. Don’t
+ask for my password or upgrade my plan.
+
+Once it’s installed, help me select @PlotPickle Studio in a fresh ChatGPT conversation
+and try “Open PlotPickle Studio HOME.” Don’t open or change a saved story. If it installs
+but won’t launch, tell me which step failed and point me to the Studio browser workspace:
+https://plotpickle.com/studio
+The browser workspace is a separate option, not a successful plugin test.
+```
+
 The v2.0.57 and v2.0.58 releases are superseded by v2.0.59. The archived v2.0.55 ZIP uses a retired Studio connection and should not be used for new installations. For future updates, check [GitHub Releases](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/latest).
 
 The current downloadable package uses the existing Studio connection. Check [the latest published release](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/latest) for the package version and checksum. Ordinary Chat verification of exact approved-reference delivery and Save → Lock is pending post-install testing. Connected Services lists PlotPickle Studio and ChatGPT Space; optional providers are managed through their own ChatGPT plugins. Save → Lock is designed to verify the exact PPF and original image in the private Studio working copy. Release notes report passing automated checks; signed-in production acceptance remains pending. Setup depends on account permissions and access to the Studio connection.
