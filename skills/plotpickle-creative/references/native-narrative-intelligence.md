@@ -11,7 +11,7 @@ This preview uses saved screenplay evidence directly, not Story Graph. It change
 
 
 ## Sequence audit by Story Map Block, Phase 1 (#81)
-`studio-scene-audit.py --block N` reviews one of the 24 saved Story Map Blocks using the same read-only checkpoints and exact saved bytes. It enumerates in-Block scene portions by saved passage coordinates, marks absent annotations unknown, and rejects evidence assigned to a different Block, even within the same scene. Unassigned passages are not guessed. If no passages are mapped to the selected Block, stop. Setup/payoff and transition citations refer only to in-Block evidence, and coverage counts are not a quality grade. No persistence, reorder, or story-wide conclusion.
+`studio-scene-audit.py --block N` reviews one of the 24 saved Story Map Blocks using the same read-only checkpoints and exact saved bytes. It enumerates in-Block scene portions by saved passage coordinates, marks absent annotations unknown, and rejects evidence assigned to a different Block, even within the same scene. Unassigned passages are not guessed. Passages before the first numbered scene (scene 0) remain in the saved Block total but are counted separately and cannot be used as scene evidence. If the selected Block contains no scene-bound passages, stop. Setup/payoff and transition citations refer only to in-Block evidence, and coverage counts are not a quality grade. No persistence, reorder, or story-wide conclusion.
 
 
 ## Character goals and turning points, Phase 2 (#81)

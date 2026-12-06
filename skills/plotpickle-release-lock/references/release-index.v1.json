@@ -1,6 +1,6 @@
 {
   "schema": "plotpickle.engineering.release-index.v1",
-  "currentVersion": "2.0.91",
+  "currentVersion": "2.0.92",
   "storagePolicy": {
     "customArchivesPerRelease": 0,
     "bundlePrivateProjectAssets": false,
@@ -784,6 +784,31 @@
       "evidence": "All 23 plugin curriculum tests and 18 hosted checks passed. Signed-in Learn and installed inventory agree on all lessons and topics. An offline extra topic and lesson shifted displayed counts without publishing a fixture or changing existing lessons. Original HOME lock preserved. Production readback is separate.",
       "ownerReleaseApproval": "2026-12-06 UTC: Bryan authorized the coordinated WC-04 production release.",
       "recordDigest": "2548241ef27ea2815c68f5d1163306c5c0c885a8e33252f657076fcd277bb385"
+    },
+    {
+      "version": "2.0.92",
+      "state": "LOCKED",
+      "change": "WC-05: Preserve read-only Block audit when an import has pre-scene passages (#114)",
+      "surfaceLockRefs": [
+        "PP-SKIN-V2-HOME-LOCK-2026-11-13-01"
+      ],
+      "patternRefs": [
+        "skills/plotpickle-creative/references/native-narrative-intelligence.md",
+        "skills/plotpickle-release-lock/references/system-health.md"
+      ],
+      "inventionRefs": [],
+      "patentFilingRefs": [],
+      "checks": {
+        "unit": true,
+        "integration": true,
+        "preservation": true
+      },
+      "sourceFingerprint": "8c6b33b5d6d1bd5b82c4057e19b91957a9e7aa197499a26b8ccd05fd687d585a",
+      "rollbackRef": "Public ZIP v2.0.91, private plugin 2.0.91, and hosted Site revision 84. No data migration.",
+      "deploymentVerified": false,
+      "evidence": "The exact merged audit helper ran in a fresh signed-in Studio Chat and matched an independent replay of the source and runtime proof. Block 1 and Block 2 passed; stale and invalid pre-scene citations were rejected. Live findings remained provisional; confirmed fixtures were synthetic only. Saved checkpoint unchanged. Production readback is separate.",
+      "ownerReleaseApproval": "2026-12-06 UTC: Bryan approved a coordinated WC-05 production release after fresh Chat acceptance; that check passed.",
+      "recordDigest": "ec4a964033c1af10f7d340a8b173117d76743e7983fc3510bdbb39ef3880bb94"
     }
   ]
 }

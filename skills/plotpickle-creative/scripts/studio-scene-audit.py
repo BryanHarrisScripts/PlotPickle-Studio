@@ -29,17 +29,24 @@ def block_notes(document, notes, block):
         raise ValueError("Select one Story Map Block (1–24)")
     passages = json.loads(document).get("sourceEvidence", {}).get("screenplay", {}).get("passages", [])
     by_scene = {}
-    scope = set()
+    scope, seen = set(), set()
+    unscened_count = 0
     for passage in passages:
         if not isinstance(passage, dict) or type(passage.get("blockNumber")) is not int or passage["blockNumber"] != block:
             continue
         number, ref = passage.get("sceneNumber"), passage.get("id")
-        if type(number) is not int or number < 1 or not isinstance(ref, str) or not ref or ref in scope:
+        if type(number) is not int or number < 0 or not isinstance(ref, str) or not ref or ref in seen:
             raise ValueError("Selected Block has invalid saved passage mapping")
+        seen.add(ref)
+        # Imported sources can contain material before the first numbered scene.
+        # Keep it in the Block total, but do not turn it into a scene or allow it as scene evidence.
+        if number == 0:
+            unscened_count += 1
+            continue
         by_scene.setdefault(f"scene-{number}", []).append(ref)
         scope.add(ref)
     if not scope:
-        raise ValueError("No saved passages assigned to the selected Block")
+        raise ValueError("No saved passages assigned to a numbered scene in the selected Block")
 
     def validate_row(row, allowed):
         refs = row.get("passageIds") if isinstance(row, dict) else None
@@ -64,7 +71,7 @@ def block_notes(document, notes, block):
         supplied[scene] if scene in supplied else
         {"id": scene, "confirmed": False, "passageIds": by_scene[scene]}
         for scene in ordered
-    ]}, len(scope)
+    ]}, len(seen), unscened_count
 
 def audit(before, studio, notes, after, *, block=None, compare_blocks=None, evidence_dashboard=False, sequence_handoff=None):
     project, revision, digest, workspace = identity(before)
@@ -108,7 +115,7 @@ def audit(before, studio, notes, after, *, block=None, compare_blocks=None, evid
             json.loads(document), compare_blocks, notes.get("blockReorder")),
             "projectMutated": False, "timelineMutated": False}
     if block is not None:
-        notes, passage_count = block_notes(document, notes, block)
+        notes, passage_count, unscened_count = block_notes(document, notes, block)
         lens = notes.get("sequenceLens", "cause-and-effect")
         if lens not in ("cause-and-effect", "observational", "nonlinear"):
             raise ValueError("Unsupported sequence lens")
@@ -145,6 +152,8 @@ def audit(before, studio, notes, after, *, block=None, compare_blocks=None, evid
                 "scenesWithProposedContribution": sum(row["status"] == "proposed" for row in contributions),
                 "scenesInSelection": len(contributions),
                 "savedPassagesInBlock": passage_count,
+                "sceneBoundPassages": passage_count - unscened_count,
+                "unscenedPassagesExcluded": unscened_count,
                 "transitionsWithProposedLink": sum(row["status"] == "annotated" for row in links["transitions"]),
                 "adjacentTransitionsInSelection": len(links["transitions"]),
                 "setupsWithObservedPayoff": sum(row["status"] == "observed_in_slice" for row in links["setupPayoffs"]),
