@@ -9,4 +9,5 @@ input{width:3.6rem}#paper{max-width:43rem;margin:auto}canvas{display:block;max-w
 
 .study-questions{margin:0 0 .9rem;padding:.8rem;background:var(--panel);border:1px solid var(--line);border-radius:.7rem}.study-questions h2{font-size:1.1rem;margin:0 0 .3rem}.study-questions form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.35rem;margin:.5rem 0 0;align-items:end}.study-questions form label{grid-column:1/-1}.study-questions textarea{width:100%;resize:vertical;min-height:2.5rem}.study-questions ol{margin:.5rem 0;padding-left:1.6rem}.study-questions li{padding:.2rem;overflow-wrap:anywhere}.study-questions li button{margin-left:.35rem;font-size:.78rem;padding:.13rem .35rem}.study-questions [data-role=review-panel]{margin-top:.5rem}.batch-actions{display:flex;flex-wrap:wrap;gap:.4rem}.study-questions [role=status]{color:var(--accent);margin:0}.study-questions [role=status]:not(:empty){margin:.4rem 0 0}
 
-.reader-widget{max-width:none;padding:.5rem}.reader-widget a{color:var(--accent)}.reader-widget iframe{display:block;width:100%;height:clamp(28rem,75vh,50rem);border:0}
+
+.back-to-learn{display:inline-block;color:var(--accent);font-size:.82rem;margin-top:.4rem}

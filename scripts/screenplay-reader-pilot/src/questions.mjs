@@ -11,15 +11,15 @@ export function formatQuestions(entries) {
   ].join('\n');
 }
 
-export function setupQuestions(root, { send, clipboard = globalThis.navigator?.clipboard } = {}) {
+export function setupQuestions(root, { clipboard = globalThis.navigator?.clipboard } = {}) {
   // Draft questions live only in this open reader or widget. There is no server or browser-storage write.
   const entries = [], drafts = new Map();
-  let current = null, reviewed = false, pending = false, sent = '';
+  let current = null, reviewed = false;
   root.hidden = true;
   root.classList.add('study-questions');
   root.innerHTML = `
     <h2>Questions for Elara</h2>
-    <p class="muted">Save questions as you read, then review them together. Drafts stay in this open reader. Nothing is sent automatically.</p>
+    <p class="muted">Save questions as you read, then review them together. Drafts stay in this open reader. Copy the list to paste it into your chat with Elara.</p>
     <form data-role="add-form">
       <label for="reader-question">Question for this page</label>
       <textarea id="reader-question" rows="2" maxlength="${maxLength}" required></textarea>
@@ -32,27 +32,24 @@ export function setupQuestions(root, { send, clipboard = globalThis.navigator?.c
       <textarea id="reader-message" rows="7" readonly></textarea>
       <div class="batch-actions">
         <button type="button" data-role="copy">Copy all questions</button>
-        <button type="button" data-role="send" hidden>Send all to Elara</button>
-      </div>
+          </div>
     </section>
     <p data-role="status" role="status" aria-live="polite"></p>`;
   const get = role => root.querySelector(`[data-role="${role}"]`);
   const form = get('add-form'), label = form.querySelector('label'), input = form.querySelector('textarea');
   const add = form.querySelector('button'), list = root.querySelector('ol'), review = get('review');
-  const panel = get('review-panel'), output = panel.querySelector('textarea'), copy = get('copy'), sendButton = get('send');
+  const panel = get('review-panel'), output = panel.querySelector('textarea'), copy = get('copy');
   const status = get('status');
   const announce = message => { status.textContent = message; };
 
   function sync() {
-    input.disabled = add.disabled = current === null || entries.length >= maxQuestions || pending;
+    input.disabled = add.disabled = current === null || entries.length >= maxQuestions;
     label.textContent = current === null ? 'Question for this page' : 'Question for page ' + current;
     review.textContent = 'Review all questions (' + entries.length + ')';
-    review.disabled = entries.length === 0 || pending;
+    review.disabled = entries.length === 0;
     panel.hidden = !reviewed || entries.length === 0;
     output.value = formatQuestions(entries);
-    copy.disabled = !output.value || pending;
-    sendButton.hidden = typeof send !== 'function';
-    sendButton.disabled = !reviewed || !output.value || pending || sent === output.value;
+    copy.disabled = !output.value;
     list.replaceChildren(...entries.map(({page,text}, n) => {
       const item = document.createElement('li');
       const question = document.createElement('span');
@@ -61,7 +58,6 @@ export function setupQuestions(root, { send, clipboard = globalThis.navigator?.c
       button.type = 'button';
       button.textContent = 'Remove';
       button.setAttribute('aria-label','Remove question ' + (n + 1) + ' from page ' + page);
-      button.disabled = pending;
       button.addEventListener('click', () => {
         entries.splice(n,1);
         reviewed = false;
@@ -85,7 +81,7 @@ export function setupQuestions(root, { send, clipboard = globalThis.navigator?.c
   }
   form.addEventListener('submit', event => {
     event.preventDefault();
-    if (current === null || pending || entries.length >= maxQuestions) return;
+    if (current === null || entries.length >= maxQuestions) return;
     const text = input.value.trim();
     if (!text || text.length > maxLength) { announce('Enter a question before adding it.'); return; }
     entries.push({page:current,text});
@@ -97,7 +93,7 @@ export function setupQuestions(root, { send, clipboard = globalThis.navigator?.c
   });
   review.addEventListener('click', () => { reviewed = true; sync(); output.focus(); });
   copy.addEventListener('click', async () => {
-    if (!reviewed || !output.value || pending) return;
+    if (!reviewed || !output.value) return;
     try {
       if (typeof clipboard?.writeText !== 'function') throw Error('clipboard unavailable');
       await clipboard.writeText(output.value);
@@ -107,19 +103,6 @@ export function setupQuestions(root, { send, clipboard = globalThis.navigator?.c
       output.select();
       announce('Clipboard unavailable. The message is selected for you to copy.');
     }
-  });
-  sendButton.addEventListener('click', async () => {
-    const message = output.value;
-    if (typeof send !== 'function' || !reviewed || !message || pending || sent === message) return;
-    pending = true; sync();
-    announce('Passing the reviewed message to ChatGPT…');
-    try {
-      await send(message);
-      sent = message;
-      announce('Handed one message to ChatGPT. Check this chat for Elara’s reply.');
-    } catch {
-      announce('Couldn’t confirm the handoff. Check the chat before trying again, or copy the message.');
-    } finally { pending = false; sync(); }
   });
   return { setPage };
 }

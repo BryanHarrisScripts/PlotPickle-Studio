@@ -13,7 +13,7 @@ const bytes = await readFile(source);
 if (digest(bytes) !== expected) throw Error('Only the approved original v1 fixture can be built.');
 const draft = JSON.parse(bytes);
 await mkdir(resolve(dist, 'vendor'), { recursive: true });
-for (const file of ['index.html', 'reader.mjs', 'reader.css', 'questions.mjs', 'widget-questions.mjs']) await copyFile(resolve(here, 'src', file), resolve(dist, file));
+for (const file of ['index.html', 'reader.mjs', 'reader.css', 'questions.mjs']) await copyFile(resolve(here, 'src', file), resolve(dist, file));
 for (const file of ['pdf.mjs', 'pdf.worker.mjs']) await copyFile(resolve(here, 'node_modules/pdfjs-dist/build', file), resolve(dist, 'vendor', file));
 await copyFile(resolve(here, 'node_modules/pdfjs-dist/LICENSE'), resolve(dist, 'vendor/LICENSE.pdfjs.txt'));
 const pdf = resolve(dist, 'the-second-chime.v1.pdf');

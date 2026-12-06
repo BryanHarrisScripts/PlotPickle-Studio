@@ -8,20 +8,7 @@ const paper = $('paper'), canvas = $('page'), status = $('page-status'), error =
 const textView = $('page-text');
 const pdfUrl = new URL('./the-second-chime.v1.pdf', import.meta.url);
 let pdf, manifest, current = 1, pending = false;
-const embedded = window.parent !== window && new URL(location.href).searchParams.get('embedded') === '1';
-const questions = embedded ? null : setupQuestions($('questions'));
-let visiblePage = null;
-function publishPage(page) {
-  visiblePage = page;
-  questions?.setPage(page);
-  // Only the page number is ever shared with the widget. No PDF text or drafts cross frames.
-  if (embedded) window.parent.postMessage({type:'plotpickle:reader-page',page}, '*');
-}
-if (embedded) window.addEventListener('message', event => {
-  if (event.source === window.parent && event.data?.type === 'plotpickle:request-page') publishPage(visiblePage);
-});
-
-
+const questions = setupQuestions($('questions'));
 function sync() {
   previous.disabled = pending || !pdf || current === 1;
   next.disabled = pending || !pdf || current === pdf.numPages;
@@ -32,7 +19,7 @@ function fail(message) {
   error.textContent = message;
   error.hidden = false;
   paper.hidden = true;
-  publishPage(null);
+  questions.setPage(null);
   retry.hidden = false;
 }
 function clear() { error.hidden = true; error.textContent = ''; }
@@ -64,7 +51,7 @@ async function render(target) {
     status.textContent = 'Page ' + current + ' of ' + pdf.numPages;
     paper.hidden = false;
     retry.hidden = true;
-    publishPage(current);
+    questions.setPage(current);
   } catch {
     fail('This page couldn’t be displayed. Retry to reopen the original draft.');
     await pdf.destroy().catch(() => {});
