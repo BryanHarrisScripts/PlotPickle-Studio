@@ -1,6 +1,6 @@
 {
   "schema": "plotpickle.engineering.release-index.v1",
-  "currentVersion": "2.0.92",
+  "currentVersion": "2.0.93",
   "storagePolicy": {
     "customArchivesPerRelease": 0,
     "bundlePrivateProjectAssets": false,
@@ -809,6 +809,30 @@
       "evidence": "The exact merged audit helper ran in a fresh signed-in Studio Chat and matched an independent replay of the source and runtime proof. Block 1 and Block 2 passed; stale and invalid pre-scene citations were rejected. Live findings remained provisional; confirmed fixtures were synthetic only. Saved checkpoint unchanged. Production readback is separate.",
       "ownerReleaseApproval": "2026-12-06 UTC: Bryan approved a coordinated WC-05 production release after fresh Chat acceptance; that check passed.",
       "recordDigest": "ec4a964033c1af10f7d340a8b173117d76743e7983fc3510bdbb39ef3880bb94"
+    },
+    {
+      "version": "2.0.93",
+      "state": "LOCKED",
+      "change": "Use the existing authenticated Sites app from the personal Studio plugin while retaining the portable OAuth MCP configuration.",
+      "surfaceLockRefs": [
+        "PP-SKIN-V2-HOME-LOCK-2026-11-13-01"
+      ],
+      "patternRefs": [
+        "skills/plotpickle-release-lock/references/system-health.md"
+      ],
+      "inventionRefs": [],
+      "patentFilingRefs": [],
+      "checks": {
+        "unit": true,
+        "integration": true,
+        "preservation": true
+      },
+      "sourceFingerprint": "3b3e597d63a439232ea0afb9ba4066399f852e1bb15d9cc895ddb3c51bb82a23",
+      "rollbackRef": "Public ZIP v2.0.92, prior private plugin 2.0.92, and hosted Site revision 85. No data migration.",
+      "deploymentVerified": false,
+      "evidence": "A fresh signed-in Chat invoked the existing authenticated Sites app from a private dependency test package. Portable and private package validation and independent production readback are separate.",
+      "ownerReleaseApproval": "2026-12-06: Bryan approved proceeding with the production plugin connection fix and rerunning WC-07.",
+      "recordDigest": "59badf51a435dbd89b0a8c09020dfadf0ed0de023e1feb7fa9f64a261d2271f2"
     }
   ]
 }
