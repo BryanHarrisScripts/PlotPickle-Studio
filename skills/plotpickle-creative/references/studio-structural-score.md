@@ -1,0 +1,18 @@
+# PlotPickle Structural Score v1
+
+A separate opt-in diagnostic for the currently selected saved story. It restores Bryan Harris’s original PlotPickle scoring contract, previously used in the desktop project. It does **not** replace Story Completion (the equal-weight average of 24 creator-reviewed Blocks) or turn the existing qualitative Evidence Dashboard into a grade.
+
+## What it measures
+The original implementation normalizes Alignment, Verbosity, Erosion, Progression and Coverage to 0–1. The headline is the fifth root of `Alignment × (1 − Verbosity) × (1 − Erosion) × Progression × Coverage`, multiplied by 100 and rounded. Show the five values; **lower** Verbosity and Erosion are better. The progression and overload metrics are deterministic textual proxies, not judgments about good dialogue or the artistic value of a repeated motif.
+
+Coverage counts represented Mini-Blocks out of 96, not completion, projected pages, or approved media. Fewer than eight populated units gives **NR / Not Rated**. If fewer than 60% are represented (58 of 96 are needed), or the import's mapping lacks saved review, a computable score is **Provisional**. Excluded, ambiguous, truncated or pending-review imported evidence also prevents a final Rated label. A valid score of zero is distinct from NR.
+
+## Run in Studio Chat
+1. Verify the storyteller explicitly selected a saved story and requested this score. Call the selected Studio plugin's `studio_get_version_checkpoint`; check the expected active story. Call `studio_get_state` once, then `studio_get_version_checkpoint` again. Do not switch projects. Use the exact returned JSON and its untouched `sourceDocument` string. Do not copy source text into the user-facing answer.
+2. Run the installed `scripts/studio-structural-score.mjs` with Node, passing `--before BEFORE.json --state STATE.json --after AFTER.json --project-id VERIFIED_ID` using short-lived local inputs. Report blocked if a tool, Node, a stable source pin, or exact saved bytes is unavailable. Never substitute numbers guessed by the model. Do not use Story Graph or create a separate project record.
+3. Report score/state, the five percentages, represented Mini-Blocks out of 96, and relevant caveats. If useful, name addresses or passage IDs from the footprint. An unrepresented Block isn't automatically a creative defect. Keep completion and quality claims separate. No story, approvals, timeline, or episode edits.
+
+Imported screenplay passages are preferred. Studio skips missing/invalid map positions and ambiguous duplicate IDs instead of allowing the old normalizer to clamp them to an arbitrary Block. If the saved source has imported evidence but none usable, it returns NR rather than silently substituting planning or storyboard text. If there is no imported evidence, a valid saved native 24/96 map uses the original storyboard → build → plan precedence, one source per Mini-Block.
+
+## Attribution and test reference
+Bryan Harris’s [original score specification](https://github.com/BryanHarrisScripts/PlotPickle/blob/main/docs/architecture/PLOTPICKLE-SCORE.md) and [calculator](https://github.com/BryanHarrisScripts/PlotPickle/blob/main/core/project/plotpickle-score.ts) define this V1. The corresponding AGPL TypeScript is retained as `legacy-plotpickle-score-v1.ts` (Git blob `66739bc129c8d379bbc40e113490f6da4efcf088`). The runtime compiled MJS in `scripts/` replaces only the shared constants import with its original 24/4/96 values. The parity tests compare the original implementation with the shipped portable engine on identical fixtures. There is no runtime dependency beyond Node. No third-party scoring algorithm is introduced.
