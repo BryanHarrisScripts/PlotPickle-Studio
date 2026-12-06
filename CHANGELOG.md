@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.0.93
+
+- Bind private PlotPickle Studio to the existing authenticated Sites app for the read-only Chat system health command. The downloadable ZIP retains the portable MCP connection. No new server, sign-in scopes, or project writes.
+
 ## 2.0.92
 
 - Fix read-only Block audit on imports with passages before the first numbered scene. Count those passages separately and exclude them from numbered-scene citations.
