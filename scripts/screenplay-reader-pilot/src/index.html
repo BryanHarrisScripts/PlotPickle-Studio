@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>The Second Chime · PlotPickle Screenplay Reader</title>
+<link rel="stylesheet" href="./reader.css">
+<script type="module" src="./reader.mjs"></script>
+</head>
+<body>
+<main aria-labelledby="title">
+  <header><p class="brand">PlotPickle Studio <span>/</span> Learn</p>
+    <h1 id="title">The Second Chime</h1>
+    <p class="muted">Original study draft v1 · Read-only pilot</p>
+  </header>
+  <nav aria-label="Screenplay pages">
+    <button type="button" id="previous" disabled>Previous</button>
+    <output id="page-status" aria-live="polite">Opening screenplay…</output>
+    <button type="button" id="next" disabled>Next</button>
+    <form id="jump" novalidate>
+      <label for="number">Go to page</label>
+      <input id="number" type="number" inputmode="numeric" min="1" required disabled>
+      <button id="go" type="submit" disabled>Go</button>
+    </form>
+  </nav>
+  <p id="error" role="alert" hidden></p>
+  <button id="retry" type="button" hidden>Retry</button>
+  <section id="paper" aria-label="Screenplay page" hidden>
+    <canvas id="page" aria-hidden="true"></canvas>
+    <details><summary>Read this page as text</summary><pre id="page-text"></pre></details>
+  </section>
+  <footer class="muted">This reader opens only the original study draft. It does not access a saved story.</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "name": "plotpickle-screenplay-reader-pilot",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": { "build": "node build.mjs", "test": "node --test reader.test.mjs" },
+  "dependencies": { "pdfjs-dist": "6.5.438" },
+  "devDependencies": { "playwright-core": "1.65.2" }
+}
