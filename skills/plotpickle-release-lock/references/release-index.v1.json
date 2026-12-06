@@ -1,6 +1,6 @@
 {
   "schema": "plotpickle.engineering.release-index.v1",
-  "currentVersion": "2.0.86",
+  "currentVersion": "2.0.87",
   "storagePolicy": {
     "customArchivesPerRelease": 0,
     "bundlePrivateProjectAssets": false,
@@ -657,6 +657,32 @@
       "evidence": "Separate fictional ONCE and REEL desktop Studio Chat checks passed without a saved story. Embedded curriculum and local hosted catalogue verified at 96 lessons, prior 95 intact.",
       "ownerReleaseApproval": "Bryan approved the coordinated release of the shared ONCE and REEL Learn lesson.",
       "recordDigest": "4e4a7bbe6467b634e0e85ac0a19dd810212c7cb99d3d25a222c22701969865ea"
+    },
+    {
+      "version": "2.0.87",
+      "state": "LOCKED",
+      "change": "Screenplay Study #47: browse and find 200 link-only titles, plus one original screenplay for read-only page-grounded Q&A.",
+      "surfaceLockRefs": [
+        "PP-SKIN-V2-HOME-LOCK-2026-11-13-01"
+      ],
+      "patternRefs": [
+        "skills/plotpickle-creative/references/screenplay-study.md",
+        "skills/plotpickle-creative/scripts/screenplay-study-pilot.py",
+        "scripts/screenplay-intelligence/reader-pilot/apply-reader.mjs"
+      ],
+      "inventionRefs": [],
+      "patentFilingRefs": [],
+      "checks": {
+        "unit": true,
+        "integration": true,
+        "preservation": true
+      },
+      "sourceFingerprint": "f0c666e3c2a5b3ff4556cec6c110fb44b7756cd892f76974a1f49edc482e1d38",
+      "rollbackRef": "Private plugin 2.0.86 release pluginrel_6b156fddba7881919b46e0e8b5ac4cb8; public ZIP v2.0.86; hosted Site revision 78. No migration.",
+      "deploymentVerified": false,
+      "evidence": "Four catalogue tests passed on a copy of the live-baseline Site worker and five Q&A fixture tests passed. A fresh isolated installed test loaded the pinned v1 without pasting and rejected v2; an independent fresh Studio Chat test used supplied source. All 200 existing catalogue titles stay link-only. Runtime deployment verification is separate.",
+      "ownerReleaseApproval": "2026-12-06 UTC: Bryan explicitly approved shipping 2.0.87 to production and synchronizing release health.",
+      "recordDigest": "33e89b227cf409b15247bb04c60b163b372869df69ec439a82a5e9db0cd61fd7"
     }
   ]
 }
