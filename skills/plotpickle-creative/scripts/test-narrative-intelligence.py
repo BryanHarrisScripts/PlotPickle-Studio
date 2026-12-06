@@ -132,6 +132,26 @@ class TestNative(unittest.TestCase):
   for bad in (0,25,True):
    with self.assertRaisesRegex(ValueError,"Select one Story Map Block"):audit(checkpoint,state,q,checkpoint,block=bad)
   with self.assertRaisesRegex(ValueError,"No saved passages"):audit(checkpoint,state,q,checkpoint,block=9)
+ def test_block_audit_separates_pre_scene_material(self):
+  import runpy
+  block_notes=runpy.run_path(str(Path(__file__).with_name("studio-scene-audit.py")))["block_notes"]
+  def source(*rows):
+   return json.dumps({"sourceEvidence":{"screenplay":{"passages":[
+       {"id":ref, "sceneNumber":scene, "blockNumber":1, "text":"Synthetic"}
+       for ref,scene in rows]}}})
+  raw=source(("opening",0),("first",1),("second",2))
+  notes,total,unscened=block_notes(raw,{},1)
+  self.assertEqual((total,unscened),(3,1))
+  self.assertEqual([row["id"] for row in notes["scenes"]],["scene-1","scene-2"])
+  self.assertNotIn("opening",json.dumps(notes))
+  with self.assertRaisesRegex(ValueError,"outside the selected Block"):
+   block_notes(raw,{"scenes":[{"id":"scene-1","passageIds":["opening"]}]},1)
+  with self.assertRaisesRegex(ValueError,"No saved passages assigned to a numbered scene"):
+   block_notes(source(("opening",0)),{},1)
+  for invalid in (source(("dup",0),("dup",1)),source(("bad",-1),("first",1)),
+                  source(("bad",False),("first",1)),source(("bad","0"),("first",1))):
+   with self.assertRaisesRegex(ValueError,"invalid saved passage mapping"):
+    block_notes(invalid,{},1)
 class TestCharacterTrace(unittest.TestCase):
  def setUp(self):
   def line(id, scene, kind, text, block=7):
