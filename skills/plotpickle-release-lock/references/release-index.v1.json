@@ -1,6 +1,6 @@
 {
   "schema": "plotpickle.engineering.release-index.v1",
-  "currentVersion": "2.0.89",
+  "currentVersion": "2.0.90",
   "storagePolicy": {
     "customArchivesPerRelease": 0,
     "bundlePrivateProjectAssets": false,
@@ -733,6 +733,31 @@
       "evidence": "Nine focused and eight regression suites passed. The signed-in owner-only hosted dummy confirmed matching Storyboard and Timeline estimates and source-linked markers, selected Mini-Block parity and unchanged cut. Authenticated Afterglow replay independently passed without a write. Production readback is separate.",
       "recordDigest": "7e99e21242a5d2e4bdcc5acc9bc49e37d7faad966c7bd9d78a742ff219952bd0",
       "ownerReleaseApproval": "2026-12-06 UTC: Bryan authorized merge and coordinated 2.0.89 production publication conditional on a signed-in hosted smoke test; that test passed."
+    },
+    {
+      "version": "2.0.90",
+      "state": "LOCKED",
+      "change": "Restore Structural Score V1 (PR #106)",
+      "surfaceLockRefs": [
+        "PP-SKIN-V2-HOME-LOCK-2026-11-13-01"
+      ],
+      "patternRefs": [
+        "skills/plotpickle-creative/references/studio-structural-score.md",
+        "skills/plotpickle-release-lock/references/system-health.md"
+      ],
+      "inventionRefs": [],
+      "patentFilingRefs": [],
+      "checks": {
+        "unit": true,
+        "integration": true,
+        "preservation": true
+      },
+      "sourceFingerprint": "cabcaca20a3f09e8708c735d297ad7e1ecaedefd1ed9acdc53ac0b7d2360bd46",
+      "rollbackRef": "Public ZIP v2.0.89, private plugin 2.0.89, and hosted Site revision 82. No data migration.",
+      "deploymentVerified": false,
+      "evidence": "Nine score tests and the current-main regression suites passed. Signed-in saved-source handoff to the installed acceptance calculator passed; intentionally mismatched checkpoint rejected. Saved state unchanged. Production verification is separate.",
+      "ownerReleaseApproval": "2026-12-06 UTC: Bryan authorized coordinated production publication of PR #106.",
+      "recordDigest": "348d334be3fb6ace70ca42febaa0a2afdcb57e16e6cd0b8d587586727020efdb"
     }
   ]
 }
