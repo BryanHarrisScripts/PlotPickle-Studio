@@ -1,6 +1,6 @@
 {
   "schema": "plotpickle.engineering.release-index.v1",
-  "currentVersion": "2.0.84",
+  "currentVersion": "2.0.85",
   "storagePolicy": {
     "customArchivesPerRelease": 0,
     "bundlePrivateProjectAssets": false,
@@ -606,6 +606,32 @@
       "evidence": "Eight dashboard tests and three draft CI checks passed. Fresh installed private Chat 0.1.8 verified the 24-Block mean, 120-page default, unknown range and invalid evidence rejections; independent replay matched and left source/cut unchanged.",
       "ownerReleaseApproval": "2026-12-05 UTC: Bryan explicitly approved 2.0.84, merge and publish.",
       "recordDigest": "03c7795541cdcd5615abaaaa6cddb625020cbcebdc570551eef88fdceae7d860"
+    },
+    {
+      "version": "2.0.85",
+      "state": "LOCKED",
+      "change": "Browser-first Outline and Storyboard audience reviews (#70).",
+      "surfaceLockRefs": [
+        "PP-SKIN-V2-HOME-LOCK-2026-11-13-01"
+      ],
+      "patternRefs": [
+        "skills/plotpickle-creative/SKILL.md",
+        "skills/plotpickle-creative/scripts/sequence-handoff-preview.py",
+        "skills/plotpickle-creative/scripts/studio-storyboard-audience.py"
+      ],
+      "inventionRefs": [],
+      "patentFilingRefs": [],
+      "checks": {
+        "unit": true,
+        "integration": true,
+        "preservation": true
+      },
+      "sourceFingerprint": "6ccadddb15c0be82268e5225cd1cccbcda6101550226e3088d4463378cfe4320",
+      "rollbackRef": "Private plugin 2.0.84 release pluginrel_6b149f7564e88191bb66347eb4819678; public ZIP v2.0.84; hosted Site revision 75. No migration.",
+      "deploymentVerified": false,
+      "evidence": "Read-only Afterglow replay and fictional signed-in browser tests verified both comparisons, source citations, exact original frames, invalid inputs, and unchanged saved state. Embedded panels deliberately not in scope.",
+      "ownerReleaseApproval": "Bryan approved proceeding with the browser-first release limited to Outline and Storyboard; defer Editor, Revision, and Pitch.",
+      "recordDigest": "10e9c8cac1d11ec97f78a1bb2aef97395f6a495f755a641fde7436a9d9da5e26"
     }
   ]
 }

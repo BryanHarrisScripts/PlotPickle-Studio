@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.0.85
+
+- Release the browser-first Outline Sequence handoff and Mini-Block Storyboard still comparison (#70). Preserve exact screenplay and image links, treat interpretation as provisional, and make no saved changes. Embedded ChatGPT panels, Editor, Revision, and Pitch are deferred.
+
 ## 2.0.84
 
 - Add the read-only PlotPickle structural report card (#81 Phase 5). Average creator-confirmed completion across 24 equally weighted Blocks and show a 120-page planning equivalent with ranges for unreviewed work. Keep evidence gaps and drafted coverage separate from completion; no combined quality grade, new MCP tool, or saved writes.
