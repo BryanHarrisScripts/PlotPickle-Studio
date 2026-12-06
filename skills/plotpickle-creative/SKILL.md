@@ -1,6 +1,6 @@
 ---
 name: plotpickle-creative
-description: Use PlotPickle's verified, extensible screenplay curriculum with source-linked creative decisions and verified story production handoffs.
+description: Use PlotPickle's verified, extensible screenplay curriculum with source-linked creative decisions and verified story production handoffs. Also run read-only evidence dashboards and the original Structural Score for an explicitly selected saved Studio story.
 ---
 
 ## Current hosted core routing — November 11, 2026
@@ -83,3 +83,6 @@ For the completion score, use the equal-weight average of **all 24 Blocks**. Eac
 For an **Outline Sequence handoff**, use the [read-only #70 pilot](references/outline-sequence-handoff.md) rather than the one-Block timing audit. Follow one audience question across two consecutive saved Sequences and cite both sides. Flag a provisional map or a scene that straddles the boundary; never assume it marks a real cut.
 
 For a **Storyboard audience review** in one saved Mini-Block, use the [read-only comparison](references/storyboard-audience-review.md). Inspect both exact registered stills and their saved passage links. Keep visible evidence separate from what a viewer might infer; never invent sound, motion, approval, or a save.
+
+## PlotPickle Structural Score v1
+Only when explicitly asked for the **Structural Score** of the selected saved Studio story, follow [Structural Score](references/studio-structural-score.md). It is the original five-factor score, not creator-confirmed Story Completion or the evidence dashboard. Read the stable saved revision with the same two-checkpoint trust gate, run the installed Node helper, and give only its computed numbers and evidence basis. If the source, runtime or score is unavailable, follow the NR or blocked result rather than estimating.
