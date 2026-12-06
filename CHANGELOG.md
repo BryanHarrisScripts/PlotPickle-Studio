@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.0.90
+
+- Restore the read-only Structural Score V1 in Studio Chat, with the original five factors and explicit provisional/insufficient-evidence outcomes. Reject changed source checkpoints instead of scoring stale data.
+- Keep Story Completion and Workspace Pacing Preview separate, and synchronize the private plugin, hosted Studio/MCP, and public ZIP.
+
 ## 2.0.89
 
 - Add a read-only Mini-Block Pacing Preview in Workspace Storyboard and Editor Timeline. See estimated runtime ranges and automatically placed source-linked cues; keep the selected address in sync without changing the saved cut (#107, #108).
