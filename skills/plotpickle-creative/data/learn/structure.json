@@ -4,7 +4,7 @@
     "id": "structure",
     "title": "Structure and 24 Blocks"
   },
-  "lessonCount": 11,
+  "lessonCount": 12,
   "sourceCount": 11,
   "lessons": [
     {
@@ -1039,6 +1039,96 @@
       "original": {
         "number": 70,
         "path": "Structure"
+      },
+      "sources": []
+    },
+    {
+      "id": "same-words-different-story",
+      "number": 96,
+      "topic": "structure",
+      "title": "Same Words, Different Story",
+      "duration": "10 min",
+      "overview": "Try the same excerpts in two orders, using REEL for a screenplay or ONCE for a personal story. Notice what changes for the audience without rewriting the source.",
+      "objectives": [
+        "Distinguish when events happen from when the audience learns about them.",
+        "Compare an original order and a discovery-first order without adding or rewriting words.",
+        "Flag ambiguities and keep a proposed transition separate from the source."
+      ],
+      "sections": [
+        {
+          "heading": "Move the excerpts, not the words",
+          "paragraphs": [
+            "Choose REEL or ONCE. Keep each labelled excerpt intact, including action and dialogue in REEL. In each version, use every excerpt exactly once. Read A → B → C → D and then D → A → B → C. Notice what the opening makes you expect and when the rest of the story answers it."
+          ]
+        },
+        {
+          "heading": "ONCE: The Ferry Postcard",
+          "paragraphs": [
+            "A: I kept the old ferry token in my coat for years.",
+            "B: Last October, the ferry office was clearing out its drawers.",
+            "C: A clerk let me take home a postcard that nobody had claimed.",
+            "D: When I turned it over, there was my mother's handwriting."
+          ],
+          "points": [
+            "In the original order the postcard arrives before the handwriting is revealed.",
+            "In the discovery-first order, “it” is temporarily unexplained. The source does not establish how the ferry token and postcard are connected."
+          ]
+        },
+        {
+          "heading": "REEL: Thirty Seconds to Air",
+          "paragraphs": [
+            "A: INT. COMMUNITY RADIO STATION - NIGHT\nMara sets an unopened envelope beside the microphone.",
+            "B: INT. COMMUNITY RADIO STATION - NIGHT\nThrough the glass, Len points to the clock.\nLEN: Thirty seconds.",
+            "C: INT. COMMUNITY RADIO STATION - NIGHT\nMara tears the envelope open.",
+            "D: INT. COMMUNITY RADIO STATION - NIGHT\nA brass key drops onto the desk.\nMARA: This was supposed to be my last show."
+          ],
+          "points": [
+            "In the original order, the countdown puts pressure on Mara before we see the key.",
+            "Starting with the key and then returning to the unopened envelope may read as a flashback. Notice whether viewers can follow that shift without changing the scene, and don't infer who sent the key."
+          ]
+        },
+        {
+          "heading": "Keep the experiment separate from the saved story",
+          "paragraphs": [
+            "Any proposed line, bridge, or title card goes under “Optional transition: not in source,” outside both versions. This is a read-only exercise, not a saved story edit or a score.",
+            "Teaching principle inspired by franndeli/writing-coach, surfaced in PlotPickle Radar on December 6, 2026. Both fictional examples and their exercises are original to PlotPickle Studio."
+          ]
+        }
+      ],
+      "definitions": [
+        {
+          "term": "Reveal order",
+          "meaning": "The order in which the audience learns information, which can differ from the order in which events happen."
+        }
+      ],
+      "example": {
+        "title": "Same material, two openings",
+        "text": "The original opening sets up an object or question. A discovery-first opening raises a different question and may make a later return to the setup harder to read."
+      },
+      "checklist": [
+        "Every excerpt appears once in each version.",
+        "All wording and punctuation remain exact.",
+        "Optional transition is separate.",
+        "No project opens or changes."
+      ],
+      "mistakes": [
+        "Rewriting a sentence to make the new order easier.",
+        "Treating an inferred relationship, motive, or time jump as confirmed.",
+        "Inserting a new transition without labelling it."
+      ],
+      "exercise": "With the chosen source, list both orders by excerpt ID, then name one audience question per opening. If the alternate order confuses chronology, explain why and keep the original as an option.",
+      "apply": "ONCE personal story or REEL screenplay excerpt, read-only preview",
+      "tags": [
+        "ONCE",
+        "REEL",
+        "structure",
+        "reveal order",
+        "revision",
+        "voice"
+      ],
+      "original": {
+        "number": 96,
+        "path": "PlotPickle Studio original exercises"
       },
       "sources": []
     }

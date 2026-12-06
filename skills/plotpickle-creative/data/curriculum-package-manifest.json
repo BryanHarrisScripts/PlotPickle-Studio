@@ -3,7 +3,7 @@
   "source": "BryanHarrisScripts/PlotPickle and PlotPickle Studio additions",
   "canonicalArchive": true,
   "topicCount": 15,
-  "lessonCount": 95,
+  "lessonCount": 96,
   "sourceCount": 120,
   "sourceFiles": {
     "foundations": {
@@ -53,10 +53,10 @@
     },
     "structure": {
       "file": "structure.json",
-      "sha256": "8a695d3a8eaf0a6b447bdef9e532b3c99db4fbfa310eda32d7f1041e9edbce91",
-      "gitBlobSha1": "6312a1132e23f93bc619f2c0434dcfd170a8ba5d",
-      "sizeBytes": 108344,
-      "lessons": 11,
+      "sha256": "e408d37b1c965d1357608b1011c294f500756e15edffc2011cd17c82cdfae94e",
+      "gitBlobSha1": "84401e2ed4c5bf2f1fcae17f93d25a606cb74908",
+      "sizeBytes": 113063,
+      "lessons": 12,
       "sources": 11,
       "curationStatus": "source-imported"
     },
