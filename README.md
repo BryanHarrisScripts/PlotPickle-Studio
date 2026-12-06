@@ -50,7 +50,7 @@ PLOTPICKLE STUDIO — in this ChatGPT conversation
 │       ├── PlotPickle Studio
 │       └── ChatGPT Space
 └── DIRECT STUDIO ENTRY POINTS
-    ├── OUTLINE — read-only audience handoff between adjacent Sequences
+    ├── OUTLINE (staging) — read-only audience handoff between adjacent Sequences
     │   └── Compare saved screenplay passages on both sides of the boundary
     ├── STORY MAP — 4 Acts → 12 Sequences → 24 Blocks → 96 Mini-Blocks
     ├── SHOT GRID — 25 planning positions per Mini-Block
@@ -59,7 +59,7 @@ PLOTPICKLE STUDIO — in this ChatGPT conversation
     └── SYSTEM RECORDS — account-private Studio records inventory
 ```
 
-**Find Outline:** Open a saved story from **Storyboard → Your Stories** and choose **Outline**, or choose **Open Outline** from **Story Map**. Outline compares two Sequences; Story Map remains the whole-story view. The five HOME cards stay in the same order.
+**Outline (staging only; not in the current public release):** In the tested draft, open a saved story from **Storyboard → Your Stories** and choose **Outline**, or choose **Open Outline** from **Story Map**. Outline compares two Sequences; Story Map remains the whole-story view. The five HOME cards stay in the same order.
 
 ## PlotPickle Studio: Architecture & Workflow
 
