@@ -1,6 +1,6 @@
 {
   "schema": "plotpickle.engineering.release-index.v1",
-  "currentVersion": "2.0.87",
+  "currentVersion": "2.0.88",
   "storagePolicy": {
     "customArchivesPerRelease": 0,
     "bundlePrivateProjectAssets": false,
@@ -683,6 +683,31 @@
       "evidence": "Four catalogue tests passed on a copy of the live-baseline Site worker and five Q&A fixture tests passed. A fresh isolated installed test loaded the pinned v1 without pasting and rejected v2; an independent fresh Studio Chat test used supplied source. All 200 existing catalogue titles stay link-only. Runtime deployment verification is separate.",
       "ownerReleaseApproval": "2026-12-06 UTC: Bryan explicitly approved shipping 2.0.87 to production and synchronizing release health.",
       "recordDigest": "33e89b227cf409b15247bb04c60b163b372869df69ec439a82a5e9db0cd61fd7"
+    },
+    {
+      "version": "2.0.88",
+      "state": "LOCKED",
+      "change": "PR #104: Workspace-only Screenplay Reader and copy-only page-linked question batching for The Second Chime.",
+      "surfaceLockRefs": [
+        "PP-SKIN-V2-HOME-LOCK-2026-11-13-01"
+      ],
+      "patternRefs": [
+        "skills/plotpickle-creative/references/screenplay-study.md",
+        "skills/plotpickle-release-lock/references/system-health.md"
+      ],
+      "inventionRefs": [],
+      "patentFilingRefs": [],
+      "checks": {
+        "unit": true,
+        "integration": true,
+        "preservation": true
+      },
+      "sourceFingerprint": "e6a21a4e785331da522b86acc95a7fc9da692150b941668480348fbf075a8b7c",
+      "rollbackRef": "Private plugin 2.0.87 release pluginrel_6b157945861c8191bf6b7e7115e58fd7; public ZIP v2.0.87; hosted Site revision 79. No migration.",
+      "deploymentVerified": false,
+      "evidence": "Five reader and three integrated Workspace tests passed. Signed-in private pilot served both pages and copied one batch. Exact release scope removes native Chat submission and leaves existing MCP tools and 200 link-only catalogue references unchanged. Production readback is separate.",
+      "ownerReleaseApproval": "2026-12-06 UTC: Bryan approved implementing and closing #104 with one-click Chat submission removed as a requirement.",
+      "recordDigest": "5a4c0762bf945575d27d476ccaa2065897d467c28b3f623d3f13175fce772433"
     }
   ]
 }
