@@ -56,9 +56,10 @@ def verify_readme(readme, version, zip_url, sums_url):
     _, heading, section = readme.partition("## Current release versions\n")
     require(heading, "README current release section missing")
     current = section.split("\n## ", 1)[0]
-    for surface in ("Private PlotPickle Studio plugin", "Public GitHub ZIP"):
+    for surface in ("Private PlotPickle Studio plugin", "Hosted PlotPickle Studio and MCP", "Public GitHub ZIP"):
         row = [line for line in current.splitlines() if line.startswith(f"| {surface} |")]
-        require(len(row) == 1 and f"| **{version}** |" in row[0], f"README version drift: {surface}")
+        require(len(row) == 1 and row[0].split("|", 3)[2].strip() == f"**{version}**",
+                f"README version drift: {surface}")
         if surface == "Public GitHub ZIP":
             # Plain URLs (including those shown in inline code) are not download links.
             visible = re.sub(r"`[^`]*`", "", row[0])
@@ -132,18 +133,36 @@ class Links(HTMLParser):
     def __init__(self):
         super().__init__()
         self.hrefs = set()
+        self.release_stamps = []
+        self._stamp_text = None
 
     def handle_starttag(self, tag, attrs):
         if tag == "a":
             self.hrefs.update(v for k, v in attrs if k == "href" and v)
+        if tag == "p" and "pp-shared-footer__version" in (dict(attrs).get("class") or "").split():
+            self._stamp_text = []
+
+    def handle_data(self, data):
+        if self._stamp_text is not None:
+            self._stamp_text.append(data)
+
+    def handle_endtag(self, tag):
+        if tag == "p" and self._stamp_text is not None:
+            self.release_stamps.append(" ".join("".join(self._stamp_text).split()))
+            self._stamp_text = None
 
 
-def verify_page(data, source, expected):
+def verify_page(data, source, expected, version):
     page = Links()
     page.feed(data.decode("utf-8"))
     candidates = {urljoin(source, link) for link in page.hrefs
                   if urljoin(source, link).startswith(ORIGIN + "/") and "PlotPickle-Studio-" in link}
     require(candidates == {expected}, "website download link missing, stale, or ambiguous")
+    # A correct ZIP href alone must not mask a stale or absent shared-footer release label.
+    shown = [re.match(r"PlotPickle release v([0-9]+\.[0-9]+\.[0-9]+)(?:\s|$)", text)
+             for text in page.release_stamps]
+    require(len(shown) == 1 and shown[0] and shown[0].group(1) == version,
+            "website release label missing, stale, or ambiguous")
 
 
 def verify_release_metadata(fetch, version, filename, expected_tag_sha=None):
@@ -235,7 +254,7 @@ def audit(root, artifacts, version, live=False, private_version=None, fetch=down
 
         def website():
             for url in PAGES:
-                verify_page(fetch(url, 4 * 1024 * 1024), url, zip_url)
+                verify_page(fetch(url, 4 * 1024 * 1024), url, zip_url, version)
             if result["publicDownload"] == "unavailable":
                 raise Unavailable("website links match; download bytes unavailable")
             require(result["publicDownload"] == "verified", "website link found, but download bytes not verified")
