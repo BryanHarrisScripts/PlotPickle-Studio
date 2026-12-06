@@ -1,0 +1,37 @@
+{
+  "schema": "plotpickle.screenplay-study-source.v1",
+  "id": "the-second-chime",
+  "title": "The Second Chime",
+  "draft": "Original study draft v1",
+  "permission": "Original fictional screenplay created for this PlotPickle Study pilot. Approved pilot scope: read-only educational analysis of this fixture.",
+  "pages": [
+    {
+      "number": 1,
+      "scenes": [
+        {
+          "id": "S01",
+          "heading": "INT. STATION LOST-AND-FOUND - LATE AFTERNOON",
+          "passages": [
+            {"id": "P01", "text": "NORA sets a brass counter bell upside down. Its clapper is missing."},
+            {"id": "P02", "text": "She pushes the cash drawer shut. A two-note chime comes from the parcel shelf."},
+            {"id": "P03", "text": "Nora opens the drawer. The shelf is quiet."}
+          ]
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "scenes": [
+        {
+          "id": "S02",
+          "heading": "INT. STATION LOST-AND-FOUND - DUSK",
+          "passages": [
+            {"id": "P04", "text": "Nora closes the empty drawer. The same two notes ring out."},
+            {"id": "P05", "text": "On the parcel shelf, an old phone lights up: DRAWER CLOSED."},
+            {"id": "P06", "text": "Nora lifts the phone. There is no sender name on the alert."}
+          ]
+        }
+      ]
+    }
+  ]
+}

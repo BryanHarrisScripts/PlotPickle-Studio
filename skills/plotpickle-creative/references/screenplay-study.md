@@ -10,6 +10,15 @@ The [repository inventory](../data/educational-screenplay-inventory.v1.json) is 
 - Show matching title, publisher link, craft focus and optionally the original exercise. Identify a linked lesson only if the catalogue entry has a lesson ID. Cite Scott Myers's directory as discovery credit, not as a rights grant. No match: say so, offer adjacent craft tags or link to the directory. Do not imply an unsupported title is available in Studio.
 - Give the publisher link on request so the learner can open it themselves. No programmatic script fetch, redirect following, crawling, or remote PDF import in this preview. Do not use PDFs from the public repo as analysis input.
 
+## Original screenplay Q&A pilot
+
+Only when the learner deliberately selects [The Second Chime, Original study draft v1](../data/screenplay-study-pilot/the-second-chime.v1.json) for analysis, use its exact bundled source. This two-page original fictional example is cleared for this study pilot; the external link catalogue remains human-reading only. Do not extend that permission to another title or draft.
+
+1. Confirm the chosen title and draft. Use the page, scene and passage IDs printed in the source. Never invent page numbers from line breaks or from GitHub filenames. If the exact source isn't available, report that and stop.
+2. For a setup/reveal question, identify what the page actually shows, then connect an earlier cue to the later reveal as an interpretation. Cite both with `[Original study draft v1, p. N, SXX/PXX]`. If “this” is unclear, ask which moment. If the text doesn't name a cause, sender or character intention, say it is unknown.
+3. Keep short verbatim evidence separate from interpretation. No story switches, media generation, saved writes, outside tools, external PDF loading, shared analysis index, or persistence beyond the surrounding conversation.
+4. For development verification in a shell, run `python3 scripts/screenplay-study-pilot.py --source the-second-chime --draft 'Original study draft v1' --focus P05` from the Creative skill directory. The helper checks the SHA-256 pin and exposes read-only passage data. It does not write a response or infer a plot fact. A learner does not need to run commands to read the bundled exercise.
+
 ## Elara
 
 - Ask which title, scene or craft question to study. A link, a title or background knowledge is not page evidence and is not permission to process a PDF. If the user asks for a source-specific claim, use only evidence they are authorized to provide and actually supply in this conversation; do not process it if stated terms prohibit the use. Otherwise offer a guided close-reading checklist and original exercise without claiming to have read the scene.
