@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.0.89
+
+- Add a read-only Mini-Block Pacing Preview in Workspace Storyboard and Editor Timeline. See estimated runtime ranges and automatically placed source-linked cues; keep the selected address in sync without changing the saved cut (#107, #108).
+
 ## 2.0.86
 
 - Add **Same Words, Different Story**, one 10-minute Learn exercise under Structure and 24 Blocks with ONCE and REEL examples (#99). Compare reveal order without rewriting a source or changing a saved story. Learn now has 96 lessons in 15 topics.
