@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.0.86
+
+- Add **Same Words, Different Story**, one 10-minute Learn exercise under Structure and 24 Blocks with ONCE and REEL examples (#99). Compare reveal order without rewriting a source or changing a saved story. Learn now has 96 lessons in 15 topics.
+
 ## 2.0.85
 
 - Release the browser-first Outline Sequence handoff and Mini-Block Storyboard still comparison (#70). Preserve exact screenplay and image links, treat interpretation as provisional, and make no saved changes. Embedded ChatGPT panels, Editor, Revision, and Pitch are deferred.
