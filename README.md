@@ -33,6 +33,29 @@ The goal is not to produce a perfect movie. It is to help you explore what works
 
 Choose **REEL** to develop a fictional story or **ONCE** to explore personal memories and life stories. Both encourage learning by doing. The curriculum and Elara's creative guidance can expand as storytelling techniques, research and AI capabilities evolve.
 
+## Demo: Jai and Kai's rooftop orbit
+
+[![Nighttime rooftop overlooking the city, with Jai and Kai at the parapet. Click to open the MP4.](docs/demos/afterglow/Afterglow-Rooftop-Orbit-Poster.webp)](docs/demos/afterglow/Afterglow-Rooftop-Orbit-10s.mp4)
+
+[Open the rooftop orbit MP4](docs/demos/afterglow/Afterglow-Rooftop-Orbit-10s.mp4) · [Download the MP4](https://raw.githubusercontent.com/BryanHarrisScripts/PlotPickle-Studio/main/docs/demos/afterglow/Afterglow-Rooftop-Orbit-10s.mp4) · 10 seconds · 16:9 · 24 fps · silent
+
+This web copy shows the finished camera test from *Afterglow: Echoes of Sentience*. The demo video is public; the saved project and its source stills are not bundled. To try the workflow, open a fresh ChatGPT conversation with **@PlotPickle Studio** selected and open a saved project you can access. If you don't have Afterglow, substitute your own project, scene, and locked shot numbers. Rendering depends on the tools available in that conversation. Different references or tools can produce a different result.
+
+<details>
+<summary>Copy the 10-second orbit prompt</summary>
+
+```text
+Use the active saved project Afterglow: Echoes of Sentience, Block 1 / Mini-Block 2 / Scene 5. Find the original, full-resolution locked rooftop stills of Jai and Kai. Start with shots 15, 11, and 22 within the Mini-Block. Use shot 15 for the rooftop and skyline layout, and use the other angles to check character continuity. Verify the source revision and image IDs before using them. Do not use screenshots, earlier MP4s, or Blender stand-ins.
+
+Plan a 10-second, 30-degree camera orbit from behind both characters toward a rear three-quarter view. Keep them still and looking out over the city. Preserve their faces where visible, clothing, spacing, and screen direction. Keep the parapet, warm lamps, and skyline fixed in space. The near parapet should shift against the distant skyline as the camera moves. No cuts, no dialogue, and no invented face reveal.
+
+Before rendering, show me the source frames you can actually access, the start and end framing, and what geometry would need to be estimated. If you cannot create genuine depth or parallax from the available references and tools, say what is missing. Do not substitute a pan or zoom and call it an orbit. Wait for my approval before rendering.
+
+After approval, export a separate 16:9, 24 fps MP4 at the highest practical resolution. Leave the saved project, locked stills, and timeline unchanged.
+```
+
+</details>
+
 ## Surface sitemap
 
 Elara in Chat and Elara in Workspace share the same Studio backend. Start in Chat for conversation and guidance, or open the Workspace for visual review and editing. The two surfaces are not one-to-one.
