@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.0.91
+
+- Use verified live Learn counts in HOME guidance, with a labeled packaged fallback when available. Do not display a historical count as current.
+- Preserve the approved five-card HOME, the current curriculum, and the existing connection. Add regression coverage for curriculum growth.
+
 ## 2.0.90
 
 - Restore the read-only Structural Score V1 in Studio Chat, with the original five factors and explicit provisional/insufficient-evidence outcomes. Reject changed source checkpoints instead of scoring stale data.
