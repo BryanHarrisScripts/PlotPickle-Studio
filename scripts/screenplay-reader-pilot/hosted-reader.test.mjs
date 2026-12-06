@@ -1,0 +1,64 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { pathToFileURL } from 'node:url';
+import { resolve } from 'node:path';
+import { chromium } from 'playwright-core';
+const dist=resolve(process.env.STUDIO_REHEARSAL_DIST??'/tmp/pp-reader-studio-integration/dist');
+const module=await import(pathToFileURL(resolve(dist,'server/index.js')));
+const worker=module.default;
+const origin='https://plotpickle.com';
+const reader='/learn/screenplay-reader/the-second-chime/';
+const sdkHeaders={'oai-authenticated-user-id':'local-test-reader','content-type':'application/json'};
+const auth=path=>new Request(origin+path,{headers:sdkHeaders});
+const rpc=async (method,params={})=>(await worker.fetch(new Request(origin+'/mcp',{method:'POST',headers:sdkHeaders,body:JSON.stringify({jsonrpc:'2.0',id:5,method,params})}),{})).json();
+test('integrated Learn exposes the pilot without removing existing catalogue controls',async()=>{
+  const response=await worker.fetch(auth('/studio?surface=learn'),{});
+  const html=await response.text();
+  assert.equal(response.status,200);
+  assert(html.includes('Screenplay Reader pilot'),'Pilot entry missing from Studio shell');
+  assert(html.includes('Find a screenplay'),'Existing title search missing');
+  assert(html.includes('Browse all screenplays'),'Existing browse control missing');
+  assert.equal((await worker.fetch(new Request(origin+reader),{})).status,302);
+  assert.equal((await worker.fetch(auth(reader),{})).status,200);
+  assert.equal((await worker.fetch(auth(reader+'the-second-chime.v1.pdf'),{})).headers.get('content-type'),'application/pdf');
+  assert.equal((await worker.fetch(auth(reader+'random.pdf'),{})).status,404);
+});
+test('integrated MCP keeps existing tools and validates the pinned title and linked resource',async()=>{
+  const tools=(await rpc('tools/list')).result.tools;
+  assert(tools.some(t=>t.name==='studio_find_screenplay_references'));
+  assert(tools.some(t=>t.name==='studio_get_version_checkpoint'));
+  const t=tools.find(t=>t.name==='studio_open_screenplay_reader');
+  assert.equal(t.annotations.readOnlyHint,true);
+  const result=(await rpc('tools/call',{name:t.name,arguments:{id:'the-second-chime',draft:'Original study draft v1'}})).result;
+  assert.deepEqual(Object.keys(result.structuredContent).sort(),['draft','id','workspaceUrl']);
+  assert.equal(result.structuredContent.workspaceUrl,origin+reader);
+  assert((await rpc('tools/call',{name:t.name,arguments:{id:'the-second-chime',draft:'Original study draft v2'}})).result.isError);
+  const resource=(await rpc('resources/read',{uri:t._meta.ui.resourceUri})).result.contents[0];
+  assert.equal(resource.mimeType,'text/html;profile=mcp-app');
+  assert(resource.text.includes('data:image/png;base64,'));
+  assert(resource.text.length<160_000);
+});
+test('the released-shape self-contained widget sends a single explicit batch in a test browser',async()=>{
+  const resource=(await rpc('resources/read',{uri:'ui://plotpickle/screenplay-reader-v1.html'})).result.contents[0];
+  const browser=await chromium.launch({executablePath:process.env.BROWSER_BIN||undefined,headless:true});
+  try{
+    const page=await browser.newPage({viewport:{width:420,height:820}});
+    await page.addInitScript(()=>{window.sent=[];window.openai={sendFollowUpMessage:async({prompt})=>window.sent.push(prompt)}});
+    await page.goto('about:blank');await page.setContent(resource.text);
+    await page.getByText('Page 1 of 2',{exact:true}).waitFor();
+    await page.getByRole('textbox',{name:'Question for page 1',exact:true}).fill('What does the missing clapper set up?');
+    await page.getByRole('button',{name:'Add question',exact:true}).click();
+    const first=await page.locator('#page').getAttribute('src');
+    await page.getByRole('button',{name:'Next',exact:true}).click();
+    await page.getByText('Page 2 of 2',{exact:true}).waitFor();
+    assert.notEqual(await page.locator('#page').getAttribute('src'),first);
+    await page.getByRole('textbox',{name:'Question for page 2',exact:true}).fill('Who installed the alert?');
+    await page.getByRole('button',{name:'Add question',exact:true}).click();
+    assert.deepEqual(await page.evaluate(()=>window.sent),[]);
+    await page.getByRole('button',{name:'Review all questions (2)',exact:true}).click();
+    const reviewed=await page.getByRole('textbox',{name:'Message for Elara',exact:true}).inputValue();
+    await page.getByRole('button',{name:'Send all to Elara',exact:true}).click();
+    assert.deepEqual(await page.evaluate(()=>window.sent),[reviewed]);
+    assert.match(reviewed,/\[Page 1\].*clapper/);assert.match(reviewed,/\[Page 2\].*installed/);
+  }finally{await browser.close();}
+});

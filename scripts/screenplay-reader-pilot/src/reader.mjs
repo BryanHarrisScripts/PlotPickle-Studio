@@ -80,11 +80,11 @@ async function open() {
   pending = true; retry.hidden = true; paper.hidden = true; clear();
   status.textContent = 'Opening screenplay…'; sync();
   try {
-    const info = await fetch(new URL('./manifest.json', import.meta.url), {redirect:'error', credentials:'omit'});
+    const info = await fetch(new URL('./manifest.json', import.meta.url), {redirect:'error', credentials:'same-origin'});
     if (!info.ok) throw Error('manifest');
     manifest = await info.json();
     if (manifest.id !== 'the-second-chime' || manifest.draft !== 'Original study draft v1' || manifest.pages?.length !== 2) throw Error('draft');
-    const response = await fetch(pdfUrl, {redirect:'error', credentials:'omit'});
+    const response = await fetch(pdfUrl, {redirect:'error', credentials:'same-origin'});
     if (!response.ok) throw Error('document');
     const bytes = new Uint8Array(await response.arrayBuffer());
     if (bytes.length !== manifest.pdfSize || await sha256(bytes) !== manifest.pdfSha256) throw Error('fingerprint');
