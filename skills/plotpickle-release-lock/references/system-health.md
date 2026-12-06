@@ -2,6 +2,10 @@
 
 Show a read-only release and operational health report. Use the coordinated target from the current release brief or ledger. Report the time in America/Toronto. Refresh the evidence on every invocation.
 
+## Authenticated live version
+
+In the selected personal Studio plugin, call the existing bound PlotPickle Sites app's read-only `studio_get_core` tool with no arguments. Use the version from the actual response (`plotpickle.core.v1`); never infer it from an installed manifest or the release target. Do not echo project fields unless separately authorized. The portable ZIP retains its existing OAuth setup; if the host does not expose an authenticated Studio tool, mark live core **Unverified**, without substituting a public endpoint or making a write. Report installed and live versions separately and flag mismatches. Keep other inaccessible release surfaces individually unverified.
+
 ## Production version register
 
 Read the installed manifest, installed ledger, GitHub ledger, hosted runtime and latest published ZIP independently. A bundled ledger can lag the installed manifest. If the advertised download returns an error or its checksum differs, mark public delivery **FAIL**. Treat a release tag and a source candidate as separate evidence. Verify the listing action in ordinary browser ChatGPT before reporting a browser launch or LOCKED acceptance.
