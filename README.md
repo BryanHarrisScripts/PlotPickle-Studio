@@ -50,12 +50,16 @@ PLOTPICKLE STUDIO — in this ChatGPT conversation
 │       ├── PlotPickle Studio
 │       └── ChatGPT Space
 └── DIRECT STUDIO ENTRY POINTS
+    ├── OUTLINE — read-only audience handoff between adjacent Sequences
+    │   └── Compare saved screenplay passages on both sides of the boundary
     ├── STORY MAP — 4 Acts → 12 Sequences → 24 Blocks → 96 Mini-Blocks
     ├── SHOT GRID — 25 planning positions per Mini-Block
     ├── REVIEW / EDITOR — shot review and six-track timeline
     │   └── PITCH EDIT — timeline workflow
     └── SYSTEM RECORDS — account-private Studio records inventory
 ```
+
+**Find Outline in the browser:** Open a saved story from **Storyboard → Your Stories** and choose **Outline**, or choose **Open Outline** from **Story Map**. Outline compares two Sequences; Story Map remains the whole-story view. The five HOME cards stay in the same order.
 
 ## PlotPickle Studio: Architecture & Workflow
 
@@ -84,15 +88,17 @@ The architecture includes two complementary feedback loops: the creator learns t
 
 | Surface | Version | Scope |
 | --- | --- | --- |
-| Private PlotPickle Studio plugin | **2.0.84** | Structural report card and 24-Block completion score |
-| Hosted PlotPickle Studio and MCP | **2.0.84** | Release alignment; same MCP tools and 95-lesson catalogue |
-| Public GitHub ZIP | **2.0.84** | [Download the ZIP](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/v2.0.84/PlotPickle-Studio-2.0.84.zip) · [SHA-256](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/v2.0.84/SHA256SUMS.txt) |
+| Private PlotPickle Studio plugin | **2.0.85** | Read-only Outline and Storyboard review guidance |
+| Hosted PlotPickle Studio and MCP | **2.0.85** | Browser-first Outline and Storyboard comparisons; same MCP tools and 95-lesson catalogue |
+| Public GitHub ZIP | **2.0.85** | [Download the ZIP](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/v2.0.85/PlotPickle-Studio-2.0.85.zip) · [SHA-256](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/v2.0.85/SHA256SUMS.txt) |
 
 The [Story Knowledge Graph](https://github.com/BryanHarrisScripts/PlotPickle-Studio/pull/59) reads the signed-in account’s active saved source. It gives exact scene and passage references when evidence exists, rejects stale revisions, and does not edit stories or infer canon. The existing ChatGPT plugin and browser Studio views share the same Sites backend. Post-release Codex check: 2.0.72 launched, but the graph tool was not exposed in Chat. This release does not change the deferred “Couldn’t open app” handoff. Screenplay Study stays link-only; this ZIP contains no screenplay PDFs.
 
 **2.0.77 scope:** Open **Story Map → Audience Experience overlay** in hosted Studio or the existing embedded Studio view. Select any of the 24 Blocks, open one of the nine Audience Psychology lessons, and try qualitative marks for intended tone, intensity or curiosity. Marks are temporary and session-local; unmarked Blocks stay blank, and optional reference arcs are examples, not measurements. The release preserves all 94 lessons across 15 topics, the existing connection, and saved stories. [Issue #40](https://github.com/BryanHarrisScripts/PlotPickle-Studio/issues/40) covers the curriculum and overlay; [#70](https://github.com/BryanHarrisScripts/PlotPickle-Studio/issues/70) tracks the other integrations separately.
 
 **2.0.74 scope:** The optional Complementary Plugins guide explains Modem, Google Docs and Drive. The website and Studio cards are informational. Chat may show a green check only for a specific connection it can verify in the current conversation. No provider is installed or embedded; actual cross-plugin asset transfer remains separate.
+
+**2.0.85 scope:** In [Studio in the browser](https://plotpickle.com/studio), use **Outline** to compare saved passages across two adjacent Sequences, or **Mini-Block Storyboard → Storyboard: Compare for the audience** to inspect two verified saved stills and their source links. These are read-only, browser-first panels; embedded ChatGPT rendering remains deferred. This release does not add Editor, Revision, or Pitch work, new MCP tools, or saved writes. See [#70](https://github.com/BryanHarrisScripts/PlotPickle-Studio/issues/70).
 
 **2.0.84 scope:** Ask Elara for a read-only structural report card. It shows creator-confirmed completion per Block, an equal-weight average across all 24 Blocks, and a 120-page planning equivalent. Unreviewed work stays unknown or shown as a range. Draft coverage, evidence findings and completion are separate; no story quality grade or saved script/cut changes. See [#81](https://github.com/BryanHarrisScripts/PlotPickle-Studio/issues/81).
 
