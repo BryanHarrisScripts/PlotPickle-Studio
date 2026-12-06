@@ -111,9 +111,9 @@ The architecture includes two complementary feedback loops: the creator learns t
 
 | Surface | Version | Scope |
 | --- | --- | --- |
-| Private PlotPickle Studio plugin | **2.0.88** | Existing Screenplay Study Q&A and a link to the Workspace reader |
-| Hosted PlotPickle Studio and MCP | **2.0.88** | Workspace reader for The Second Chime; same MCP tools and 200 link-only references |
-| Public GitHub ZIP | **2.0.88** | [Download the ZIP](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/v2.0.88/PlotPickle-Studio-2.0.88.zip) · [SHA-256](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/v2.0.88/SHA256SUMS.txt) |
+| Private PlotPickle Studio plugin | **2.0.89** | Existing Chat and OAuth connection; Pacing Preview opens in Studio Workspace |
+| Hosted PlotPickle Studio and MCP | **2.0.89** | Read-only Pacing Preview in Storyboard and Editor Timeline; same MCP tools |
+| Public GitHub ZIP | **2.0.89** | [Download the ZIP](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/v2.0.89/PlotPickle-Studio-2.0.89.zip) · [SHA-256](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/v2.0.89/SHA256SUMS.txt) |
 
 The [Story Knowledge Graph](https://github.com/BryanHarrisScripts/PlotPickle-Studio/pull/59) reads the signed-in account’s active saved source. It gives exact scene and passage references when evidence exists, rejects stale revisions, and does not edit stories or infer canon. The existing ChatGPT plugin and browser Studio views share the same Sites backend. Post-release Codex check: 2.0.72 launched, but the graph tool was not exposed in Chat. This release does not change the deferred “Couldn’t open app” handoff. The 200 catalogue references stay link-only; the ZIP contains no screenplay PDFs.
 
@@ -121,7 +121,7 @@ The [Story Knowledge Graph](https://github.com/BryanHarrisScripts/PlotPickle-Stu
 
 **2.0.74 scope:** The optional Complementary Plugins guide explains Modem, Google Docs and Drive. The website and Studio cards are informational. Chat may show a green check only for a specific connection it can verify in the current conversation. No provider is installed or embedded; actual cross-plugin asset transfer remains separate.
 
-**2.0.88 scope:** In [Studio Workspace](https://plotpickle.com/studio), go to **Learn → The Second Chime → Read in Studio**. Read a page at a time, add page-linked questions, then **Review all questions → Copy all questions** and paste the batch into your Studio Chat with Elara. The reader does not submit to Chat, store questions on the server, ingest third-party PDFs, or add an MCP tool. The 200 existing catalogue entries remain link-only. See [PR #104](https://github.com/BryanHarrisScripts/PlotPickle-Studio/pull/104).
+**2.0.89 scope:** In [Studio Workspace](https://plotpickle.com/studio), open a saved Storyboard Mini-Block or its Editor Timeline. Expand **Pacing Preview** and select **Estimate pacing** to see a runtime range and automatically placed screenplay cues. This preview never changes the saved cut. It does not add a Chat command or change Structural Score. The screenplay reader remains available through Learn. See [PR #108](https://github.com/BryanHarrisScripts/PlotPickle-Studio/pull/108).
 
 **2.0.87 scope:** In [Studio in the browser](https://plotpickle.com/studio), go to **Learn → Find a screenplay**. Search by partial title or browse 200 existing references, then open the source link yourself. In a fresh Chat with **@PlotPickle Studio**, ask Elara about **The Second Chime, Original study draft v1** for read-only Q&A with page, scene, and passage citations. The original example is bundled as text; the 200 external titles are link-only and are not imported or analyzed. See [#47](https://github.com/BryanHarrisScripts/PlotPickle-Studio/issues/47).
 
