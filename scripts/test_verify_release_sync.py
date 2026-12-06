@@ -31,7 +31,8 @@ class ReleaseSyncTests(unittest.TestCase):
             return json.dumps({"ref": f"refs/tags/{tag}",
                                "object": {"type": "commit", "sha": "a" * 40}}).encode()
         return {self.link: self.original, self.sum_link: self.sums}.get(
-            url, f'<a href="{self.link}">Download Studio</a>'.encode())
+            url, (f'<a href="{self.link}">Download Studio</a>'
+                  f'<p class="pp-shared-footer__version">PlotPickle release v{self.version} · Notes</p>').encode())
 
     def test_source_candidate_and_both_public_surfaces(self):
         r = audit(ROOT, self.artifacts, self.version, True, self.version, self.fake_fetch)
@@ -100,6 +101,29 @@ class ReleaseSyncTests(unittest.TestCase):
                 self.assertNotEqual(body, readme, "fixture must change the README")
                 with self.assertRaisesRegex(ValueError, "README must link directly"):
                     verify_readme(body, self.version, self.link, self.sum_link)
+
+    def test_readme_hosted_version_cannot_hide_in_another_column(self):
+        readme=(ROOT / "README.md").read_text(encoding="utf-8")
+        original = f"| Hosted PlotPickle Studio and MCP | **{self.version}** |"
+        self.assertIn(original, readme)
+        for replacement in (f"| Hosted PlotPickle Studio and MCP | **0.0.1** | **{self.version}** |",
+                            "| Hosted runtime missing | Unverified |"):
+            with self.subTest(replacement=replacement), self.assertRaisesRegex(ValueError, "README version drift: Hosted"):
+                verify_readme(readme.replace(original,replacement),self.version,self.link,self.sum_link)
+
+    def test_correct_website_link_cannot_mask_stale_missing_or_duplicate_label(self):
+        for value in ("stale","missing","duplicate"):
+            with self.subTest(value=value):
+                link=f'<a href="{self.link}">Download Studio</a>'
+                old='<p class="pp-shared-footer__version">PlotPickle release v0.0.1 · Notes</p>'
+                good=f'<p class="pp-shared-footer__version">PlotPickle release v{self.version} · Notes</p>'
+                html={"stale":link+old,"missing":link+f"<script>PlotPickle release v{self.version}</script>","duplicate":link+good+old}[value]
+                def fetch(url,size):
+                    return html.encode() if url.endswith("/home") else self.fake_fetch(url,size)
+                r=audit(ROOT,self.artifacts,self.version,True,fetch=fetch)
+                self.assertEqual(r["publicDownload"],"verified")
+                self.assertEqual(r["website"],"failed")
+                self.assertIn("website release label",r["errors"]["website"])
 
     def test_missing_archive(self):
         r = audit(ROOT, self.artifacts / "missing", self.version)
