@@ -1,6 +1,6 @@
 {
   "schema": "plotpickle.engineering.release-index.v1",
-  "currentVersion": "2.0.88",
+  "currentVersion": "2.0.89",
   "storagePolicy": {
     "customArchivesPerRelease": 0,
     "bundlePrivateProjectAssets": false,
@@ -708,6 +708,31 @@
       "evidence": "Five reader and three integrated Workspace tests passed. Signed-in private pilot served both pages and copied one batch. Exact release scope removes native Chat submission and leaves existing MCP tools and 200 link-only catalogue references unchanged. Production readback is separate.",
       "ownerReleaseApproval": "2026-12-06 UTC: Bryan approved implementing and closing #104 with one-click Chat submission removed as a requirement.",
       "recordDigest": "5a4c0762bf945575d27d476ccaa2065897d467c28b3f623d3f13175fce772433"
+    },
+    {
+      "version": "2.0.89",
+      "state": "LOCKED",
+      "change": "Storyboard and Timeline Pacing Preview (#107 / #108)",
+      "surfaceLockRefs": [
+        "PP-SKIN-V2-HOME-LOCK-2026-11-13-01"
+      ],
+      "patternRefs": [
+        "docs/developer-briefs/pacing-preview/README.md",
+        "skills/plotpickle-release-lock/references/system-health.md"
+      ],
+      "inventionRefs": [],
+      "patentFilingRefs": [],
+      "checks": {
+        "unit": true,
+        "integration": true,
+        "preservation": true
+      },
+      "sourceFingerprint": "4f9d98ac772a44ecb0645b0f83f89716dd9a5800935f368ac33ecc15798751e8",
+      "rollbackRef": "Public ZIP v2.0.88 and hosted Site revision 80. Private plugin 2.0.88. No data migration.",
+      "deploymentVerified": false,
+      "evidence": "Nine focused and eight regression suites passed. The signed-in owner-only hosted dummy confirmed matching Storyboard and Timeline estimates and source-linked markers, selected Mini-Block parity and unchanged cut. Authenticated Afterglow replay independently passed without a write. Production readback is separate.",
+      "recordDigest": "7e99e21242a5d2e4bdcc5acc9bc49e37d7faad966c7bd9d78a742ff219952bd0",
+      "ownerReleaseApproval": "2026-12-06 UTC: Bryan authorized merge and coordinated 2.0.89 production publication conditional on a signed-in hosted smoke test; that test passed."
     }
   ]
 }
