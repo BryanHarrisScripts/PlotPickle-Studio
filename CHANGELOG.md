@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.0.92
+
+- Fix read-only Block audit on imports with passages before the first numbered scene. Count those passages separately and exclude them from numbered-scene citations.
+- Keep provisional audit output separate from creator-confirmed findings, the completion dashboard, and Structural Score. No changes to saved stories, Learn or protected HOME.
+
 ## 2.0.91
 
 - Use verified live Learn counts in HOME guidance, with a labeled packaged fallback when available. Do not display a historical count as current.
