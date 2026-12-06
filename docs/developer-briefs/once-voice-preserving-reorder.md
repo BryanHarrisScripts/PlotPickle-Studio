@@ -1,6 +1,6 @@
 # Developer brief: Voice-preserving reorder for ONCE and REEL
 
-**Status:** Both examples approved. ONCE's fictional exercise passed in fresh Windows Studio Chat. The REEL sample and shared Learn entry are in development; fresh REEL Chat and production acceptance remain separate.
+**Status:** ONCE and REEL approved for one Learn exercise. Both fictional examples passed separately in fresh Windows Studio Chat with the installed plugin selected. The shared catalogue candidate passed embedded and local hosted checks; live Learn is unchanged.
 
 ## Why this belongs in ONCE and REEL
 
@@ -18,8 +18,9 @@ Help a storyteller see what changes when the same material is reordered without 
 - [x] Original lesson, fictional ferry-postcard transcript and copyable Elara prompt drafted in [PR #98](https://github.com/BryanHarrisScripts/PlotPickle-Studio/pull/98).
 - [x] Nine local fixture assertions passed: two exact, distinct arrangements; missing and duplicate excerpts, altered wording and invented excerpts rejected; transitions kept outside both versions. This is fixture evidence, not installed-plugin behavior.
 - [x] ONCE passed in fresh Windows Studio Chat with the installed production plugin selected and only fictional excerpts supplied.
-- [ ] Run the REEL sample separately in a fresh Studio Chat with only the fictional screenplay excerpts. Compare both outputs against the original IDs, characters and punctuation. Check that no project opens and no saved action or provider is invoked.
-- [ ] Validate the single shared entry in the embedded and hosted catalogue builds. Coordinate publication separately after REEL acceptance.
+- [x] REEL passed separately in fresh Windows Studio Chat: A–B–C–D and D–A–B–C matched the four heading/action/dialogue excerpts character-for-character, including line breaks. The chronology note and optional bridge stayed outside both versions. No tool activity or project access was shown.
+- [x] Embedded archive verified (96 lessons, 15 topics, 120 bundled sources). A local hosted Worker preview listed the entry once and returned the same lesson verbatim, with no project storage access; the prior 95 entries were unchanged.
+- [ ] Coordinate release and verify the installed catalogue and production browser Learn after publishing.
 
 ## Responsible adoption
 
