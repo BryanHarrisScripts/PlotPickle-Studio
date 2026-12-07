@@ -7,7 +7,7 @@ permissions:
   contents: read
 jobs:
   publish:
-    if: github.repository == 'BryanHarrisScripts/PlotPickle-Studio' && github.event.before == '7f5172cccc94c69a8c13fe7127f385574bf42d06'
+    if: github.repository == 'BryanHarrisScripts/PlotPickle-Studio' && github.event.before == '2e416700d77c50876bd096dff2133f5d247d9f2e'
     runs-on: ubuntu-latest
     concurrency: plotpickle-public-release-2-0-96
     permissions:
@@ -17,8 +17,8 @@ jobs:
       GH_REPO: BryanHarrisScripts/PlotPickle-Studio
       TAG: v2.0.96
       FILE: PlotPickle-Studio-2.0.96.zip
-      SOURCE: eefe02df7465b07f36476e04562e7318411b4069
-      TREE: 20fb0e56a3a756726919fbed6b9c611a46869354
+      SOURCE: 2963315252a214175cbce3b8c0fbfd10f2360cdd
+      TREE: 3ee952997901408a6a033fa88db95cef01d85ab8
       EXPECTED_SHA256: 55efabd0fd48663bf921e219ccfebfb9f8a1879e48d318b59870a13059acee1c
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
