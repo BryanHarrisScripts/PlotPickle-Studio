@@ -1,0 +1,334 @@
+diff --git a/scripts/release/build-studio-integration.mjs b/scripts/release/build-studio-integration.mjs
+index d7387e2..f87cb2d 100644
+--- a/scripts/release/build-studio-integration.mjs
++++ b/scripts/release/build-studio-integration.mjs
+@@ -39,7 +39,7 @@ const server = join(outputDirectory, 'server');
+ await mkdir(server, {recursive: true});
+ await mkdir(join(outputDirectory, '.openai'), {recursive: true});
+ await copyFile(studioEntrypoint, join(server, 'studio.mjs'));
+-for (const module of ['story-knowledge-graph.mjs','studio-story-graph-adapter.mjs','creative-shortlist.mjs']) {
++for (const module of ['story-knowledge-graph.mjs','studio-story-graph-adapter.mjs','creative-shortlist.mjs','continuity-comparator.mjs','studio-continuity-adapter.mjs']) {
+   await copyFile(new URL('../../worker/studio/'+module, import.meta.url), join(server,module));
+ }
+ 
+diff --git a/worker/studio/continuity-comparator.mjs b/worker/studio/continuity-comparator.mjs
+new file mode 100644
+index 0000000..164fe0e
+--- /dev/null
++++ b/worker/studio/continuity-comparator.mjs
+@@ -0,0 +1,67 @@
++export async function sha256(value){
++ const data=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(value));
++ return Array.from(new Uint8Array(data),b=>b.toString(16).padStart(2,'0')).join('');
++}
++const valid=(test,error)=>{if(!test)throw Error(error);};
++const validHash=x=>typeof x==='string'&&/^[0-9a-f]{64}$/.test(x);
++const kinds={
++ observation:new Set(['action','scene-heading']),
++ state:new Set(['action']),
++ transition:new Set(['action']),
++ relationship:new Set(['action']),
++ claim:new Set(['dialogue','parenthetical']),
++ question:new Set(['dialogue','parenthetical']),
++};
++const own=(obj,key)=>Object.hasOwn(obj,key);
++const samePin=(a,b)=>a?.projectId===b?.projectId&&a?.sourceRevision===b?.sourceRevision&&a?.ppfSha256===b?.ppfSha256;
++const result=(status,citations=[],unknowns=[])=>({status,citations,unknowns,reviewOnly:true,projectMutated:false});
++export async function evidenceDigest(passages){
++ return sha256(JSON.stringify(passages.map(({id,sceneId,sceneNumber,type,text})=>[id,sceneId,sceneNumber,type,text])));
++}
++// This reducer works on trusted, selected Studio passages and provisional, validated
++// annotations. It does not extract facts from arbitrary prose or grant canon status.
++export async function compare({checkpoint,sourcePin,sceneOrder,passages,passageDigest,annotations,request}){
++ const active=checkpoint?.active;
++ valid(active?.projectId===request?.pin?.projectId,'SCOPE_MISMATCH');
++ valid(Number.isInteger(active.sourceRevision)&&validHash(active.ppfSha256)&&samePin(active,sourcePin)&&samePin(active,request.pin),'STALE_SOURCE');
++ valid(Array.isArray(sceneOrder)&&sceneOrder.length===2&&new Set(sceneOrder).size===2&&
++   request.fromSceneId===sceneOrder[0]&&request.toSceneId===sceneOrder[1],'INVALID_SCENE_PAIR');
++ valid(typeof request.subject==='string'&&request.subject.trim()&&request.subject.length<=80,'INVALID_ARGUMENT');
++ valid(Array.isArray(passages)&&passages.length>1&&passages.length<=250&&(await evidenceDigest(passages))===passageDigest,'INVALID_EVIDENCE');
++ const index=new Map();
++ for(const [offset,p] of passages.entries()){
++   valid(typeof p.id==='string'&&typeof p.text==='string'&&p.text.trim()&&
++     sceneOrder.includes(p.sceneId)&&Number.isInteger(p.sceneNumber)&&!index.has(p.id),'INVALID_EVIDENCE');
++   index.set(p.id,{...p,offset});
++ }
++ const ord=sceneOrder.map(scene=>[...index.values()].filter(p=>p.sceneId===scene));
++ valid(ord.every(x=>x.length&&x.every(p=>p.sceneNumber===x[0].sceneNumber))&&
++   ord[0][0].sceneNumber+1===ord[1][0].sceneNumber&&ord[0].at(-1).offset<ord[1][0].offset,'INVALID_SCENE_PAIR');
++ valid(Array.isArray(annotations)&&annotations.length<=250,'INVALID_ANNOTATION');
++ const selected=[];
++ for(const a of annotations){
++   const p=index.get(a.passageId);
++   valid(p&&p.sceneId===a.sceneId&&own(kinds,a.kind)&&kinds[a.kind].has(p.type)&&
++     typeof a.subject==='string'&&a.subject.trim()&&
++     !own(a,'excerpt')&&!own(a,'creatorConfirmed'),'INVALID_ANNOTATION');
++   if(a.kind==='state')valid(typeof a.value==='string'&&!!a.value.trim(),'INVALID_ANNOTATION');
++   if(a.kind==='transition')valid(typeof a.from==='string'&&!!a.from.trim()&&typeof a.to==='string'&&!!a.to.trim(),'INVALID_ANNOTATION');
++   if(a.subject===request.subject)selected.push({a,p});
++ }
++ const cite=x=>({sceneId:x.p.sceneId,passageId:x.p.id,excerpt:x.p.text,evidenceStatus:
++    x.a.kind==='claim'?'reported-claim':x.a.kind==='question'?'question':'provisional-observation'});
++ const ordered=x=>x.sort((a,b)=>a.p.offset-b.p.offset).map(cite);
++ const states=sceneOrder.map(scene=>selected.filter(x=>x.p.sceneId===scene&&x.a.kind==='state'));
++ if(states.some(s=>s.length>1))return result('REVIEW_AMBIGUOUS_STATE',ordered(states.flat()),['Which state to compare']);
++ if(states.every(s=>s.length===1)){
++   const [a,b]=states.flat();
++   if(a.a.value===b.a.value)return result('UNCHANGED_IN_SCOPE',ordered([a,b]));
++   const explanation=selected.filter(x=>x.a.kind==='transition'&&x.a.from===a.a.value&&x.a.to===b.a.value
++     &&x.p.offset>=a.p.offset&&x.p.offset<=b.p.offset);
++   if(explanation.length===1)return result('EXPLAINED_CHANGE',ordered([...new Map([a,...explanation,b].map(x=>[x.p.id,x])).values()]));
++   return result('REVIEW_UNEXPLAINED_CHANGE',ordered([a,b]),['What caused the change','Whether it is intentional or explained elsewhere']);
++ }
++ if(selected.some(x=>x.a.kind==='relationship'))return result('RELATIONSHIP_EVIDENCE',ordered(selected),['Any relationship or motive not shown by these passages']);
++ if(selected.length&&selected.every(x=>['question','claim'].includes(x.a.kind)))return result('NOT_ESTABLISHED',ordered(selected),['Whether the claim or question is true']);
++ return result('NO_EVIDENCE');
++}
+diff --git a/worker/studio/studio-continuity-adapter.mjs b/worker/studio/studio-continuity-adapter.mjs
+new file mode 100644
+index 0000000..00aea6b
+--- /dev/null
++++ b/worker/studio/studio-continuity-adapter.mjs
+@@ -0,0 +1,73 @@
++import {compare,evidenceDigest,sha256} from './continuity-comparator.mjs';
++
++const slug={type:'string',minLength:1,maxLength:160};
++const label={type:'string',minLength:1,maxLength:80};
++const kinds=['observation','state','transition','relationship','claim','question'];
++const properties={
++ projectId:{type:'string',minLength:1,maxLength:256},sourceRevision:{type:'integer',minimum:1},
++ ppfSha256:{type:'string',pattern:'^[a-f0-9]{64}$'},
++ fromSceneId:slug,toSceneId:slug,subject:label,
++ annotations:{type:'array',maxItems:24,items:{type:'object',additionalProperties:false,
++  properties:{sceneId:slug,passageId:slug,kind:{type:'string',enum:kinds},value:label,from:label,to:label},
++  required:['sceneId','passageId','kind']}}
++};
++export const STUDIO_CONTINUITY_TOOL={
++ name:'studio_compare_continuity',
++ title:'Compare saved-scene continuity',
++ description:'Review one subject across two adjacent scenes from this signed-in account’s active saved screenplay. Requires exact checkpoint and provisional annotations using canonical passage IDs. No approval, new facts, project switch, or writes.',
++ inputSchema:{type:'object',properties,required:Object.keys(properties),additionalProperties:false},
++ annotations:{readOnlyHint:true,destructiveHint:false,openWorldHint:false}
++};
++export const continuityEnabled=env=>env?.PLOTPICKLE_CONTINUITY_CANDIDATE==='1';
++const exact=(value,keys)=>value&&typeof value==='object'&&!Array.isArray(value)&&
++ Object.keys(value).length===keys.length&&keys.every(key=>Object.hasOwn(value,key));
++const str=(v,n)=>typeof v==='string'&&!!v.trim()&&v.length<=n;
++const need=(ok,reason)=>{if(!ok)throw Error(reason);};
++const same=(a,b)=>a?.projectId===b?.projectId&&a?.sourceRevision===b?.sourceRevision&&a?.ppfSha256===b?.ppfSha256;
++const pin=s=>({projectId:s?.project?.id,sourceRevision:s?.project?.sourceRevision,ppfSha256:s?.project?.ppfSha256});
++export async function readStudioContinuity(request,args,{loadActive}){
++ need(request.headers.get('oai-authenticated-user-id'),'SIGN_IN_REQUIRED');
++ need(exact(args,Object.keys(properties))&&str(args.projectId,256)&&Number.isSafeInteger(args.sourceRevision)&&args.sourceRevision>0&&
++  typeof args.ppfSha256==='string'&&/^[a-f0-9]{64}$/.test(args.ppfSha256)&&str(args.fromSceneId,160)&&str(args.toSceneId,160)&&
++  args.fromSceneId!==args.toSceneId&&str(args.subject,80)&&Array.isArray(args.annotations)&&args.annotations.length<=24,'INVALID_QUERY');
++ const annotations=args.annotations.map(a=>{
++  const kind=a?.kind;
++  const additional=kind==='transition'?['from','to']:kind==='state'?['value']:[];
++  need(kinds.includes(kind)&&exact(a,['sceneId','passageId','kind',...additional])&&str(a.sceneId,160)&&str(a.passageId,160)&&
++   additional.every(k=>str(a[k],80)),'INVALID_ANNOTATION');
++  return {...a,subject:args.subject};
++ });
++ const before=await loadActive(request);
++ const state=before.state;
++ const source=pin(state);
++ need(before.etag&&source.projectId===args.projectId&&typeof state.sourceDocument==='string','NO_AUTHORIZED_ACTIVE_SOURCE');
++ need(same(source,args),'STALE_SOURCE');
++ need(state.sourceDocument.length<=8*1024*1024&&new TextEncoder().encode(state.sourceDocument).byteLength<=8*1024*1024,'SOURCE_TOO_LARGE');
++ need(await sha256(state.sourceDocument)===source.ppfSha256,'SAVED_SOURCE_HASH_MISMATCH');
++ let doc;
++ try{doc=JSON.parse(state.sourceDocument);}catch{throw Error('INVALID_SAVED_SOURCE');}
++ need(doc?.id===source.projectId&&doc?.revision===source.sourceRevision,'SAVED_SOURCE_PIN_MISMATCH');
++ const sp=doc.sourceEvidence?.screenplay;
++ need(Array.isArray(sp?.passages)&&sp.passagesTruncated!==true&&Number.isSafeInteger(sp.totalPassageCount)&&
++  sp.totalPassageCount===sp.passages.length&&(!Object.hasOwn(sp,'storedPassageCount')||sp.storedPassageCount===sp.passages.length),'INCOMPLETE_SCREENPLAY_SOURCE');
++ // Scope by canonical scene IDs only; preserve the original screenplay order.
++ const sceneOrder=[args.fromSceneId,args.toSceneId];
++ const selected=sp.passages.filter(p=>sceneOrder.includes(p?.sceneId));
++ need(selected.length<=250,'SCENE_SCOPE_TOO_LARGE');
++ const passages=selected.map(({id,sceneId,sceneNumber,type,text})=>({id,sceneId,sceneNumber,type,text}));
++ const annotationsById=new Map();
++ for(const a of annotations){
++  need(!annotationsById.has(a.passageId),'DUPLICATE_ANNOTATION');
++  annotationsById.set(a.passageId,a);
++ }
++ const evidenceChars=passages.reduce((n,p)=>n+(annotationsById.has(p.id)&&typeof p.text==='string'?p.text.length:0),0);
++ need(evidenceChars<=12000,'EVIDENCE_SCOPE_TOO_LARGE');
++ const passageDigest=await evidenceDigest(passages);
++ const result=await compare({checkpoint:{active:source},sourcePin:source,sceneOrder,passages,passageDigest,annotations,
++  request:{pin:args,fromSceneId:args.fromSceneId,toSceneId:args.toSceneId,subject:args.subject}});
++ const after=await loadActive(request);
++ need(after.etag===before.etag&&same(pin(after.state),source)&&after.state.revision===state.revision&&
++  after.state.timeline?.revision===state.timeline?.revision&&after.state.sourceDocument===state.sourceDocument,'SOURCE_CHANGED_DURING_CHECK');
++ return {...result,schema:'plotpickle.studio-continuity.v1',source,sceneOrder,subject:args.subject,passageDigest,
++  annotationsStatus:'provisional-not-creator-confirmed',sourceHashVerified:true,savedCheckpointUnchanged:true};
++}
+diff --git a/worker/studio/studio-continuity-candidate.test.mjs b/worker/studio/studio-continuity-candidate.test.mjs
+new file mode 100644
+index 0000000..bed41f9
+--- /dev/null
++++ b/worker/studio/studio-continuity-candidate.test.mjs
+@@ -0,0 +1,115 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import {createHash} from 'node:crypto';
++import worker from './studio.mjs';
++
++const sha=data=>createHash('sha256').update(data).digest('hex');
++const png='iVBORw0KGgoAAAANSUhEUgAAAAMAAAACCAIAAAASFvFNAAAAEUlEQVR4nGP8v5QBApgYYAAAHsMBqGMfgmwAAAAASUVORK5CYII=';
++const projectId='fictional-studio-continuity-candidate';
++const owner='owner-41';
++const sourceRevision=3;
++const tool='studio_compare_continuity';
++const activeKey='studio/v1/'+owner+'/third-bell.json';
++const sceneIds=['scene-platform','scene-train'];
++const rows=[
++ ['p-key-before',0,'action','Ari drops a brass key on the bench.'],
++ ['p-cooperate',0,'action','Jo and Ari lift the trunk together.'],
++ ['p-key-move',1,'action','Jo picks up the brass key and slips it into a pocket.'],
++ ['p-key-after',1,'action','The brass key peeks out of Jo’s pocket.'],
++ ['p-claim',1,'dialogue','ARI: You took my suitcase.'],
++ ['p-question',1,'dialogue','JO: Did the train leave late?'],
++ ['p-other',2,'action','A private detail outside the requested scenes.'],
++];
++const shot={blockNumber:1,miniBlockNumber:1,shotNumber:1};
++const source=(incomplete=false)=>{
++ const passages=rows.map(([id,i,type,text])=>({id,sceneId:sceneIds[i]??'scene-other',sceneNumber:i+1,type,text,blockNumber:1,miniBlockNumber:1}));
++ return JSON.stringify({id:projectId,title:'QA only: the platform key',revision:sourceRevision,
++  sourceEvidence:{screenplay:{passages,passagesTruncated:incomplete,totalPassageCount:passages.length,storedPassageCount:passages.length}},
++  assetRegistry:{assets:[{id:'fictional-still',variations:[{id:'draft',portablePath:'fixture.png',contentHash:'sha256:'+sha(Buffer.from(png,'base64')),mediaType:'image/png',width:3,height:2,provenanceIds:['p-key-before'],extensions:{storyboardAddress:shot}}]}]}
++ });
++};
++function bucket(){
++ const map=new Map();let writes=0,reads=0;
++ return {map,get writes(){return writes;},get reads(){return reads;},onRead:null,async get(key){
++  reads++; const row=map.get(key);this.onRead?.(key,reads,map);
++  return row?{etag:row.etag,json:async()=>JSON.parse(row.value)}:null;
++ },async put(key,value,opts={}){
++  const before=map.get(key);
++  if(opts.onlyIf?.etagMatches&&before?.etag!==opts.onlyIf.etagMatches)return null;
++  if(opts.onlyIf?.etagDoesNotMatch==='*'&&before)return null;
++  const record={value,etag:String(++writes)};map.set(key,record);return record;
++ },async delete(key){writes++;map.delete(key);},async list({prefix}){return {objects:[...map.keys()].filter(key=>key.startsWith(prefix)).map(key=>({key})),truncated:false};}};
++}
++async function req(BUCKET,{method='tools/call',name=tool,args={},user=owner,flag='1'}={}){
++ const headers=user?{'oai-authenticated-user-id':user}:{};
++ const response=await worker.fetch(new Request('https://studio.example/mcp',{method:'POST',headers,body:JSON.stringify({jsonrpc:'2.0',id:1,method,params:{name,arguments:args}})}),
++   {BUCKET,PLOTPICKLE_CONTINUITY_CANDIDATE:flag});
++ return {status:response.status,reply:await response.json()};
++}
++const success=r=>{assert.equal(r.reply.result?.isError,undefined,JSON.stringify(r.reply));return r.reply.result.structuredContent;};
++const error=(r,code)=>{assert.equal(r.reply.result?.isError,true);assert.equal(r.reply.result.content[0].text,code);};
++const tag=(passageId,scene,kind,extra={})=>({passageId,sceneId:sceneIds[scene],kind,...extra});
++const keyLabels=[tag('p-key-before',0,'state',{value:'bench'}),tag('p-key-move',1,'transition',{from:'bench',to:'pocket'}),tag('p-key-after',1,'state',{value:'pocket'})];
++async function setup(incomplete=false){
++ const b=bucket(),s=source(incomplete);
++ success(await req(b,{name:'studio_import_project',args:{expectedRevision:0,sourceText:s,files:[{name:'fixture.png',base64:png}]}}));
++ const args={projectId,sourceRevision,ppfSha256:sha(s),fromSceneId:sceneIds[0],toSceneId:sceneIds[1],subject:'key',annotations:keyLabels};
++ const baseline=JSON.stringify([...b.map]),writes=b.writes;
++ return {b,args,s,unchanged:()=>{assert.equal(b.writes,writes);assert.equal(JSON.stringify([...b.map]),baseline);}};
++}
++test('default-off candidate is absent and cannot be invoked; enabled tool is strictly read-only',async()=>{
++ const b=bucket();
++ const list=async flag=>(await req(b,{method:'tools/list',flag})).reply.result.tools;
++ assert.ok(!(await list('0')).some(x=>x.name===tool));
++ assert.equal((await req(b,{flag:'0'})).reply.error.code,-32601);
++ assert.equal((await list('1')).filter(x=>x.name===tool).length,1);
++ assert.equal((await list('1')).find(x=>x.name===tool).annotations.readOnlyHint,true);
++ assert.equal(b.writes,0);
++});
++test('native import and saved-state handoff return only exact in-scope evidence without writes',async()=>{
++ const {b,args,unchanged}=await setup();
++ const r=success(await req(b,{args}));
++ assert.equal(r.status,'EXPLAINED_CHANGE');assert.equal(r.savedCheckpointUnchanged,true);assert.equal(r.sourceHashVerified,true);
++ assert.deepEqual(r.citations.map(x=>[x.passageId,x.excerpt]),rows.slice(0,4).filter((_,i)=>i!==1).map(row=>[row[0],row[3]]));
++ assert.equal(r.annotationsStatus,'provisional-not-creator-confirmed');
++ assert.equal(Object.hasOwn(r,'sourceDocument'),false);
++ assert.ok(!JSON.stringify(r).includes(rows.at(-1)[3]));
++ assert.equal(r.projectMutated,false);unchanged();
++});
++test('missing explanation is review, and reports label claims and questions without promoting them',async()=>{
++ const {b,args,unchanged}=await setup();
++ const read=async annotations=>success(await req(b,{args:{...args,annotations}}));
++ assert.equal((await read(keyLabels.filter(x=>x.kind!=='transition'))).status,'REVIEW_UNEXPLAINED_CHANGE');
++ const relationship=await read([tag('p-cooperate',0,'relationship'),tag('p-claim',1,'claim')]);
++ assert.equal(relationship.status,'RELATIONSHIP_EVIDENCE');
++ assert.deepEqual(relationship.citations.map(x=>x.evidenceStatus),['provisional-observation','reported-claim']);
++ const question=await read([tag('p-question',1,'question')]);
++ assert.equal(question.status,'NOT_ESTABLISHED');assert.equal(question.citations[0].evidenceStatus,'question');
++ assert.equal((await read([])).status,'NO_EVIDENCE');unchanged();
++});
++test('rejects wrong account, anonymous, stale pins, wrong scene/label and caller supplied excerpts',async()=>{
++ const {b,args,unchanged}=await setup();
++ assert.equal((await req(b,{args,user:null})).status,401);
++ error(await req(b,{args,user:'other-owner'}),'NO_AUTHORIZED_ACTIVE_SOURCE');
++ error(await req(b,{args:{...args,sourceRevision:2}}),'STALE_SOURCE');
++ error(await req(b,{args:{...args,ppfSha256:'0'.repeat(64)}}),'STALE_SOURCE');
++ error(await req(b,{args:{...args,projectId:'other-project'}}),'NO_AUTHORIZED_ACTIVE_SOURCE');
++ error(await req(b,{args:{...args,fromSceneId:args.toSceneId,toSceneId:args.fromSceneId,annotations:[]}}),'INVALID_SCENE_PAIR');
++ error(await req(b,{args:{...args,annotations:[{...keyLabels[0],sceneId:sceneIds[1]}]}}),'INVALID_ANNOTATION');
++ error(await req(b,{args:{...args,annotations:[{...keyLabels[0],excerpt:'untrusted'}]}}),'INVALID_ANNOTATION');
++ error(await req(b,{args:{...args,annotations:[tag('p-claim',1,'relationship')]}}),'INVALID_ANNOTATION');
++ unchanged();
++});
++test('rejects incomplete or hash-mismatched saved bytes and mid-read state changes',async()=>{
++ const incomplete=await setup(true);
++ error(await req(incomplete.b,{args:incomplete.args}),'INCOMPLETE_SCREENPLAY_SOURCE');
++ incomplete.unchanged();
++ const {b,args}=await setup();const original=b.map.get(activeKey);const state=JSON.parse(original.value);
++ b.map.set(activeKey,{...original,value:JSON.stringify({...state,sourceDocument:state.sourceDocument+' '})});
++ error(await req(b,{args}),'SAVED_SOURCE_HASH_MISMATCH');
++ b.map.set(activeKey,original);
++ const n=b.reads;const writes=b.writes;
++ b.onRead=(key,i,map)=>{if(key===activeKey&&i===n+1)map.set(key,{...original,etag:'concurrent-update'});};
++ error(await req(b,{args}),'SOURCE_CHANGED_DURING_CHECK');
++ assert.equal(b.writes,writes);
++});
+diff --git a/worker/studio/studio.mjs b/worker/studio/studio.mjs
+index d58d134..7ef56d7 100644
+--- a/worker/studio/studio.mjs
++++ b/worker/studio/studio.mjs
+@@ -1,3 +1,4 @@
++import { STUDIO_CONTINUITY_TOOL, continuityEnabled, readStudioContinuity } from './studio-continuity-adapter.mjs';
+ import { CREATIVE_SHORTLIST_TOOLS, READ_SHORTLIST, SAVE_SHORTLIST, shortlistService } from './creative-shortlist.mjs';
+ import { storyboardAudienceScript } from './storyboard-audience.mjs';
+ import { pacingPreviewScript } from './pacing-preview.mjs';
+@@ -1716,10 +1717,11 @@ const STUDIO_TOOLS=[
+  {name:'studio_apply_action',description:'Save one authorized review or timeline edit with expected revision, source PPF SHA and exact candidate SHA. Atomic conflict check and independent readback; preserves Library PPF and original media.',inputSchema:{type:'object',properties,required:['operation','expectedRevision','ppfSha256'],additionalProperties:false},annotations:{readOnlyHint:false,destructiveHint:false,idempotentHint:false,openWorldHint:false}}
+ ];
+ STUDIO_TOOLS.push({...STUDIO_TOOLS.find(t=>t.name==='studio_import_project'),name:'studio_validate_project',description:'Validate a selected PPF and its original WebPs without loading, saving or changing the current story. Select files from any folder in chat or on HOME. Returns source/media checks, missing images and readiness; does not read Library directly.',annotations:{readOnlyHint:true,destructiveHint:false,openWorldHint:false}});
++const activeStudioTools=env=>continuityEnabled(env)?[...STUDIO_TOOLS,STUDIO_CONTINUITY_TOOL]:STUDIO_TOOLS;
+ const decorate=state=>({...beatsStateView(state),handoff:handoff(state)});
+ async function studioCall(name,args,request,env){
+  authorizeStudio(request);
+- const definition=STUDIO_TOOLS.find(t=>t.name===name);
++ const definition=activeStudioTools(env).find(t=>t.name===name);
+  if(!definition)throw new Error('Unknown Studio action');
+  if(definition.annotations.readOnlyHint===false)return withStudioWrite(request,env,()=>studioUnlockedCall(name,args,request,env),name);
+  return studioUnlockedCall(name,args,request,env);
+@@ -1727,6 +1729,7 @@ async function studioCall(name,args,request,env){
+ const creativeShortlistCall=shortlistService({readState,keyFor,candidateKey,hashBytes,digest});
+ async function studioUnlockedCall(name,args,request,env){
+  if(name===READ_SHORTLIST||name===SAVE_SHORTLIST)return creativeShortlistCall(name,args,request,env);
++ if(name===STUDIO_CONTINUITY_TOOL.name)return readStudioContinuity(request,args,{loadActive:req=>readState(req,env)});
+  if(name===STORY_GRAPH_TOOL.name)return readStudioStoryGraph(request,args,{loadActive:async req=>(await readState(req,env)).state});
+  if(name==='studio_get_version_checkpoint')return versionCheckpoint(request,env,args);
+  if(name==='studio_compare_selected_source')return compareSelectedSource(request,env,args);
+@@ -1874,7 +1877,7 @@ export default {async fetch(request,env){
+  case 'server/discover':return rpc(id,{supportedVersions:['2026-07-28'],capabilities:{tools:{},resources:{}}});
+  case 'initialize':return rpc(id,{protocolVersion:input.params?.protocolVersion||'2025-11-25',capabilities:{tools:{},resources:{}},serverInfo:{name:'plotpickle-studio',title:'PlotPickle Studio',websiteUrl:'https://plotpickle.com',version:MCP_RELEASE}});
+  case 'ping':return rpc(id,{});
+- case 'tools/list':return rpc(id,{tools:[CHECK,TOOL,...STUDIO_TOOLS]});
++ case 'tools/list':return rpc(id,{tools:[CHECK,TOOL,...activeStudioTools(env)]});
+  case 'resources/list':return rpc(id,{resources:[{uri:HOME_URI,name:'PlotPickle Studio HOME',mimeType:'text/html;profile=mcp-app'},{uri:SIDEBAR_HOME_URI,name:'PlotPickle sidebar HOME',mimeType:'text/html;profile=mcp-app'},{uri:PLOTPICKLE_URI,name:'PlotPickle website',mimeType:'text/html;profile=mcp-app'},{uri:STUDIO_URI,name:'PlotPickle Review Editor',mimeType:'text/html;profile=mcp-app'},{uri:RESOURCE_URI,name:'fal-library-transfer-widget',mimeType:'text/html;profile=mcp-app'}]});
+  case 'resources/read':
+   if(input.params?.uri===HOME_URI||input.params?.uri===SIDEBAR_HOME_URI){try{authorizeStudio(request);const resource=homeResource(input.params.uri);console.info('plotpickle.home.resource served',input.params.uri===HOME_URI?'inline':'sidebar',new TextEncoder().encode(resource.text).length);return rpc(id,{contents:[resource]})}catch(e){console.info('plotpickle.home.resource denied');return json({error:e.message},403)}}
+@@ -1884,7 +1887,7 @@ export default {async fetch(request,env){
+   return rpc(id,{contents:[{uri:RESOURCE_URI,mimeType:'text/html;profile=mcp-app',text:WIDGET,_meta:{ui:{prefersBorder:true,csp:{connectDomains:['https://v3b.fal.media']}},'openai/widgetCSP':{connect_domains:['https://v3b.fal.media'],resource_domains:[]}}}]});
+  case 'tools/call':
+   if(input.params?.name===READ_SHORTLIST){try{const result=await creativeShortlistCall(READ_SHORTLIST,input.params.arguments||{},request,env,true);return rpc(id,{content:[{type:'text',text:'Exact comparison stills follow in imageOrder. Compare what each reveals or withholds; do not infer a choice.'},...result.images],structuredContent:result.structuredContent});}catch(e){return rpc(id,{content:[{type:'text',text:e.message}],isError:true});}}
+-  if(STUDIO_TOOLS.some(t=>t.name===input.params?.name)){try{const data=await studioCall(input.params.name,input.params.arguments||{},request,env);const isHome=input.params.name==='open_chat_home'||input.params.name==='open_studio_home';if(isHome)console.info('plotpickle.home.launch requested',input.params.name==='open_chat_home'?'inline':'sidebar');const text=isHome?'Studio HOME launch requested. ChatGPT must render the five interactive cards. A successful tool response alone does not confirm they opened. If the cards are missing or ChatGPT reports an error, tell the user the interactive panel did not open and offer text navigation.':'PlotPickle Studio: '+input.params.name+'; saved Studio state, Library PPF separate.';return rpc(id,{content:[{type:'text',text}],structuredContent:data})}catch(e){return rpc(id,{content:[{type:'text',text:e.message}],isError:true})}} 
++  if(activeStudioTools(env).some(t=>t.name===input.params?.name)){try{const data=await studioCall(input.params.name,input.params.arguments||{},request,env);const isHome=input.params.name==='open_chat_home'||input.params.name==='open_studio_home';if(isHome)console.info('plotpickle.home.launch requested',input.params.name==='open_chat_home'?'inline':'sidebar');const text=isHome?'Studio HOME launch requested. ChatGPT must render the five interactive cards. A successful tool response alone does not confirm they opened. If the cards are missing or ChatGPT reports an error, tell the user the interactive panel did not open and offer text navigation.':'PlotPickle Studio: '+input.params.name+'; saved Studio state, Library PPF separate.';return rpc(id,{content:[{type:'text',text}],structuredContent:data})}catch(e){return rpc(id,{content:[{type:'text',text:e.message}],isError:true})}}
+   if(input.params?.name===CHECK.name){let studio;try{const observed=await readState(request,env);studio={authenticated:true,storageConnected:true,revision:observed.state.revision,sourcePpfSha256:observed.state.project?.ppfSha256||null,liveView:'/studio',libraryPpfWriteback:'not-connected'};}catch(e){studio={authenticated:false,storageConnected:false,error:e.message};}return rpc(id,{content:[{type:'text',text:'Private transfer service reached with authenticated caller. Original fal download, ChatGPT widget upload and independent Library readback are not yet verified.'}],structuredContent:{service:'plotpickle-transfer',authenticated:true,guide:'0.8.41',studioCompatibility:'2.0.39',transferTest:'not-verified',studio}});}
+   if(input.params?.name===TOOL.name){try{return rpc(id,prepareToolResult(input.params.arguments));}catch(e){return rpc(id,{content:[{type:'text',text:e.message}],isError:true});}}
+   break;
