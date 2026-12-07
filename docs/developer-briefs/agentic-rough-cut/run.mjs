@@ -65,4 +65,140 @@ if(mode==='fresh'){
     assets:[],audioAssets:[],reviews:{},history:[],audit:[],sourceClips:structuredClone(clips),
     timeline:{revision:1,sourceRevision:1,ppfSha256:pin,fps:24,width:640,height:360,totalFrames:624,
       tracks:Object.fromEntries(laneNames.map(l=>[l,l==='video'?clips:[]])),renderStatus:'stale'}};
-  saveDb({
+  saveDb({[bucketKey(actor)]:{etag:'seed',value:JSON.stringify(state)},[bucketKey(guard)]:{etag:'guard',value:'{"sentinel":"do not touch"}'}});
+  process.stdout.write('Synthetic fixtures created. Picture registration is seeded, not a product import.\n');
+  process.exit(0);
+}
+assert.equal(digestFile(sourceFile),pin);
+const BUCKET={
+  async get(key){const item=read(db)[key];return item&&{etag:item.etag,json:async()=>JSON.parse(item.value)};},
+  async put(key,storage,opt={}){
+    const saved=read(db), current=saved[key];
+    if(opt.onlyIf?.etagMatches&&current?.etag!==opt.onlyIf.etagMatches)return null;
+    if(opt.onlyIf?.etagDoesNotMatch==='*'&&current)return null;
+    const etag=randomUUID();
+    saved[key]={etag,value:String(storage)};
+    saveDb(saved);return {etag};
+  },
+  async delete(key){const saved=read(db);delete saved[key];saveDb(saved);}
+};
+const calls=[];
+async function call(name,args={},reject){
+  // This identity is a synthetic ingress header, only in a local Request object.
+  const request=new Request('https://synthetic-studio.invalid/mcp',{method:'POST',headers:{'oai-authenticated-user-id':actor},
+    body:JSON.stringify({jsonrpc:'2.0',id:calls.length+1,method:'tools/call',params:{name,arguments:args}})});
+  const response=await worker.fetch(request,{BUCKET});assert.equal(response.status,200);
+  const reply=(await response.json()).result; assert(reply,'Missing tool result for '+name);
+  calls.push({name,ok:!reply.isError});
+  if(reject){assert(reply.isError);assert.match(reply.content[0].text,reject);return;}
+  assert(!reply.isError,reply.content?.[0]?.text);return reply.structuredContent;
+}
+async function state(){
+  const r=await call('studio_get_state');
+  assert.equal(r.project.id,story.id);assert.equal(r.project.sourceRevision,1);assert.equal(r.project.ppfSha256,pin);
+  assert.equal(sha(r.sourceDocument),pin);return r;
+}
+const before=await state();
+const guardBefore=read(db)[bucketKey(guard)].value;
+const assetDigests=Array.from({length:3},(_,i)=>digestFile(videoFile(i)));
+for(const [i,h] of assetDigests.entries()){assert.equal(before.timeline.tracks.video[i].sha256,h);decode(videoFile(i));}
+const negatives=[];
+async function action(args,reject){
+  const result=await call('studio_apply_action',{expectedRevision:(await state()).revision,ppfSha256:pin,...args},reject);
+  if(!reject)assert(result.receipt.readbackVerified);
+}
+function audioBytes(data){return Buffer.from(data.dataUrl.split(',')[1],'base64');}
+async function reopen(){
+  const saved=await call('studio_get_render'), bytes=audioBytes(saved);
+  assert.equal(sha(bytes),saved.sha256);
+  assert.equal(digestFile(output),saved.sha256);
+  assert.equal(saved.approval,'editorial-draft-only');
+  return {sha256:saved.sha256,bytes:bytes.length};
+}
+let rendered=false;
+if(mode==='run'){
+  // Fail closed if a plan belongs to another revision or source; leave content unchanged.
+  await action({operation:'edit-clip',lane:'video',clipId:'picture-1',startFrame:192,ppfSha256:'0'.repeat(64)},/source project changed/i);
+  await action({operation:'edit-clip',lane:'video',clipId:'picture-1',startFrame:192,expectedRevision:0},/revision conflict/i);
+  negatives.push('wrong source pin','stale Studio revision');
+  for(const i of [1,2]){
+    const startFrame=i*192;
+    if((await state()).timeline.tracks.video[i].startFrame!==startFrame)
+      await action({operation:'edit-clip',lane:'video',clipId:'picture-'+i,startFrame});
+  }
+  const marker={lane:'action',label:'QA marker: lamp goes out',startFrame:192,durationFrames:1};
+  if(!(await state()).timeline.tracks.action.some(x=>x.label===marker.label)){
+    await action({operation:'add-cue',...marker});
+  }
+  for(const a of audio){
+    const file=audioFile(a.lane);decode(file);const meta=probe(file).streams[0],bytes=fs.readFileSync(file),sha256=sha(bytes);
+    assert.equal(meta.codec_name,'pcm_s16le');assert.equal(meta.sample_rate,'48000');assert.equal(meta.channels,1);
+    const s=await state();
+    let asset=s.audioAssets?.find(x=>x.sha256===sha256&&x.shot===a.shot);
+    if(!asset){
+      const args={expectedRevision:s.revision,ppfSha256:pin,shot:a.shot,label:a.label,mime:'audio/wav',
+        sha256,base64:bytes.toString('base64'),decodeEvidence:{decoder:'ffmpeg',fullDecode:true,mediaSha256:sha256,sampleRate:48000,channels:1,samples:Number(meta.duration_ts)}};
+      if(a.lane==='dialogue'){
+        await call('studio_import_audio',{...args,sha256:'0'.repeat(64)},/audio hash mismatch/i);
+        negatives.push('wrong audio hash');
+      }
+      const r=await call('studio_import_audio',args);assert(r.receipt.audioBytesReadbackVerified);assert.equal(r.receipt.locked,false);asset=r.asset;
+    }
+    const attach={operation:'attach-audio',audioAssetId:asset.id,mediaSha256:sha256,lane:a.lane,label:a.label,
+      startFrame:a.startFrame,durationFrames:a.durationFrames,sourceInFrame:0,gainDb:a.gainDb};
+    const original=await call('studio_get_audio',{audioAssetId:asset.id});assert(audioBytes(original).equals(bytes));
+    if(!original.locked){
+      if(a.lane==='dialogue'){
+        await action(attach,/lock this exact audio candidate/i);negatives.push('unlocked audio rejected');
+      }
+      // Simulated creator action in the sealed fictional fixture only. Never call this for real media.
+      await action({operation:'lock-audio',audioAssetId:asset.id,mediaSha256:sha256});
+      assert((await call('studio_get_audio',{audioAssetId:asset.id})).locked);
+    }
+    if(!(await state()).timeline.tracks[a.lane].some(x=>x.audioAssetId===asset.id&&x.startFrame===a.startFrame&&x.durationFrames===a.durationFrames)){
+      await action(attach);
+      if(a.lane==='foley'&&process.env.QA_INTERRUPT_AFTER_FOLEY==='1'){
+        console.log('Intentional stop after saving Foley. Rerun without the flag to resume.');
+        process.exit(75);
+      }
+      await action(attach,/already attached/i);negatives.push(a.lane+' duplicate placement rejected');
+    }
+  }
+  const prepared=await call('studio_prepare_render');
+  assert.equal(prepared.plan.totalFrames,576);
+  assert.equal(prepared.plan.audio,'verified-audio-mix-48k');
+  assert(prepared.plan.tracks.video.every((c,i)=>c.startFrame===i*192&&c.durationFrames===192));
+  if((await state()).timeline.renderStatus!=='current'){
+    const inputs=prepared.plan.tracks.video.map(c=>({clipId:c.id,path:videoFile(Number(c.id.slice(-1)))}));
+    const audioInputs=audio.map(a=>({audioAssetId:prepared.plan.tracks[a.lane][0].audioAssetId,path:audioFile(a.lane)}));
+    const receipt=JSON.parse(run(process.execPath,[renderer],{input:JSON.stringify({prepared,inputs,audioInputs,output})}));
+    assert.equal(receipt.decodeEvidence.audioSources.length,4);
+    const attach={expectedRevision:(await state()).revision,ppfSha256:pin,fingerprint:prepared.fingerprint,sha256:receipt.sha256,
+      base64:fs.readFileSync(output).toString('base64'),decodeEvidence:receipt.decodeEvidence};
+    await call('studio_attach_render',{...attach,fingerprint:'0'.repeat(64)},/source or timeline changed/i);
+    negatives.push('wrong render plan rejected');
+    const saved=await call('studio_attach_render',attach);
+    assert(saved.receipt.renderBytesReadbackVerified);assert.equal(saved.receipt.nativePpfModified,false);rendered=true;
+  }
+}
+const clip=await reopen(), final=await state();
+assert.equal(final.audioAssets.length,4);assert.equal(final.timeline.tracks.action.length,1);
+for(const a of audio)assert.equal(final.timeline.tracks[a.lane].length,1);
+assert.equal(sha(final.sourceDocument),pin);assert.equal(digestFile(sourceFile),pin);
+assert.deepEqual(Array.from({length:3},(_,i)=>digestFile(videoFile(i))),assetDigests);
+assert.equal(read(db)[bucketKey(guard)].value,guardBefore);decode(output);
+const streams=probe(output).streams;
+assert.equal(Number(streams.find(s=>s.codec_type==='video').nb_read_frames),576);
+assert.equal(streams.find(s=>s.codec_type==='audio').sample_rate,'48000');
+assert.equal(streams.find(s=>s.codec_type==='audio').channels,2);
+const level=(start,len)=>{
+  const pcm=ff('-ss',String(start),'-i',output,'-t',String(len),'-map','0:a:0','-ac','1','-f','s16le','-');
+  let sum=0;for(let i=0;i<pcm.length;i+=2)sum+=pcm.readInt16LE(i)**2;
+  return Math.sqrt(sum/(pcm.length/2));
+};
+const room=level(1,1),speech=level(9.5,1.5),foley=level(13,0.2),music=level(19,1);
+assert(room>0&&speech>room*2&&foley>room*2&&music>room*1.3,'Missing expected audio signal');
+console.log(JSON.stringify({mode,studioRelease:STUDIO_RELEASE,scope:'isolated worker with fixture-only registered picture; no hosted writes',
+  beforeRevision:before.revision,afterRevision:final.revision,rendered,seconds:24,frames:576,
+  tracks:Object.fromEntries(laneNames.map(l=>[l,final.timeline.tracks[l].length])),audioWindowRms:{room,speech,foley,music},
+  independentRenderReadback:clip,savedSourceAndOtherAccountUnchanged:true,negatives,calls},null,2));
