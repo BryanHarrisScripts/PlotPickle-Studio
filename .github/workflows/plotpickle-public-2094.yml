@@ -1,0 +1,74 @@
+name: Publish verified PlotPickle Studio 2.0.94
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/plotpickle-public-2094.yml']
+permissions:
+  contents: read
+jobs:
+  publish:
+    if: github.repository == 'BryanHarrisScripts/PlotPickle-Studio' && github.event.before == '2fd1c692bd3259c4b0e1b2c6e45caa56a61feae7'
+    runs-on: ubuntu-latest
+    concurrency: plotpickle-public-release-2-0-94
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: BryanHarrisScripts/PlotPickle-Studio
+      TAG: v2.0.94
+      FILE: PlotPickle-Studio-2.0.94.zip
+      SOURCE: c9f3590e5fccc0768dd00ddbe686e2a12363e91b
+      TREE: 642c49e50e285d2b21a3b139e5470507c94f857d
+      EXPECTED_SHA256: dee85fad0c5ec6caa9af89b0666a22b42ccedc20b7ad08e7fc9096ebe3446ec6
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ env.SOURCE }}
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 24
+      - name: Rebuild and compare the exact PDF-free candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$SOURCE"
+          test "$(git rev-parse HEAD^{tree})" = "$TREE"
+          test -z "$(git ls-files -- '*.[pP][dD][fF]' education)"
+          python3 skills/plotpickle-release-lock/scripts/release_lock.py check --version 2.0.94
+          python3 skills/plotpickle-creative/scripts/test-sequence-handoff-preview.py
+          python3 skills/plotpickle-creative/scripts/test-storyboard-audience.py
+          python3 skills/plotpickle-creative/scripts/test-narrative-intelligence.py
+          python3 skills/plotpickle-creative/scripts/test-audience-timing-preview.py
+          python3 skills/plotpickle-creative/scripts/test-block-order-preview.py
+          python3 skills/plotpickle-creative/scripts/test-evidence-dashboard.py
+          python3 skills/plotpickle-creative/scripts/test-curriculum-bridge.py
+          python3 skills/plotpickle-creative/scripts/test-curriculum-package.py
+          python3 skills/plotpickle-creative/scripts/test-embedded-curriculum.py
+          python3 skills/plotpickle-creative/scripts/test-screenplay-study-pilot.py
+          node --test skills/plotpickle-creative/scripts/test-studio-structural-score.mjs
+          node --test docs/developer-briefs/pacing-preview/pacing-preview.test.mjs
+          python3 scripts/package_studio_download.py --tag "$TAG"
+          python3 scripts/verify_release_sync.py --version 2.0.94
+          cd dist
+          printf '%s  %s\n' "$EXPECTED_SHA256" "$FILE" | diff - SHA256SUMS.txt
+          sha256sum -c SHA256SUMS.txt
+      - name: Create one release and verify the published bytes
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd dist
+          if gh release view "$TAG" >/dev/null 2>&1; then exit 1; fi
+          if git ls-remote --exit-code --tags "https://github.com/$GH_REPO.git" "refs/tags/$TAG" >/dev/null; then exit 1; else test "$?" = 2; fi
+          gh release create "$TAG" --target "$SOURCE" --title "PlotPickle Studio 2.0.94" --draft --notes "WC-09: reopen the exact approved native storyboard PNG without a separate Story Vault binding. This PDF-free ZIP preserves the portable OAuth connection." "$FILE" SHA256SUMS.txt
+          gh release view "$TAG" --json isDraft,targetCommitish,assets | jq -e --arg source "$SOURCE" --arg file "$FILE" '.isDraft and .targetCommitish == $source and ([.assets[].name] | sort) == ([$file,"SHA256SUMS.txt"] | sort)'
+          gh release download "$TAG" --dir "$RUNNER_TEMP/draft-check"
+          cmp "$FILE" "$RUNNER_TEMP/draft-check/$FILE"
+          cmp SHA256SUMS.txt "$RUNNER_TEMP/draft-check/SHA256SUMS.txt"
+          gh release edit "$TAG" --draft=false --latest
+          test "$(gh api "repos/$GH_REPO/git/ref/tags/$TAG" --jq '.object.sha')" = "$SOURCE"
+          mkdir "$RUNNER_TEMP/public-check"
+          for asset in "$FILE" SHA256SUMS.txt; do
+            curl --fail --location --silent --show-error --retry 3 "https://github.com/$GH_REPO/releases/download/$TAG/$asset" -o "$RUNNER_TEMP/public-check/$asset"
+            cmp "$asset" "$RUNNER_TEMP/public-check/$asset"
+          done
