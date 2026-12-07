@@ -1,6 +1,6 @@
 {
   "schema": "plotpickle.engineering.release-index.v1",
-  "currentVersion": "2.0.95",
+  "currentVersion": "2.0.96",
   "storagePolicy": {
     "customArchivesPerRelease": 0,
     "bundlePrivateProjectAssets": false,
@@ -881,6 +881,30 @@
       "evidence": "Private signed-in Chat acceptance and exact candidate regression checks passed. Production discovery and release verification are separate.",
       "ownerReleaseApproval": "2026-12-07 UTC: Bryan approved the coordinated WC-11 production release if ready.",
       "recordDigest": "83ab8e396044faf48c9d6c23b12a669a7f76c2c640da3a64b35b1661c8e57cde"
+    },
+    {
+      "version": "2.0.96",
+      "state": "LOCKED",
+      "change": "Read-only decision support for one continuity subject across two adjacent saved scenes in Studio Chat.",
+      "surfaceLockRefs": [
+        "PP-SKIN-V2-HOME-LOCK-2026-11-13-01"
+      ],
+      "patternRefs": [
+        "skills/plotpickle-continuity/SKILL.md"
+      ],
+      "inventionRefs": [],
+      "patentFilingRefs": [],
+      "checks": {
+        "unit": true,
+        "integration": true,
+        "preservation": true
+      },
+      "sourceFingerprint": "24019c1150df704492ac848daaa7144279719ff5e62d7d4112041ed278156154",
+      "rollbackRef": "Public ZIP v2.0.95, prior private plugin 2.0.95, hosted Sites version 89; disable continuity flag; no saved-data migration.",
+      "deploymentVerified": false,
+      "evidence": "32 local worker tests, saved-source comparator checks, and private signed-in scene-number-only Chat passed. Production verification is separate.",
+      "ownerReleaseApproval": "2026-12-07: Bryan approved the coordinated 2.0.96 release.",
+      "recordDigest": "af898159f8cdbed52bcb5b4334d349e661669ab14c099394a684f30acef06b16"
     }
   ]
 }

@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.0.96
+
+- Continuity: review one subject across two adjacent saved scenes without uploading the full screenplay or supplying passage IDs. Returns exact citations, rejects stale source, and leaves the story unchanged.
+
 ## 2.0.95
 
 - Creative Lab: compare two existing storyboard stills, shortlist either or neither, and reopen the draft choice and note. Original locks, the screenplay and timeline stay unchanged.
