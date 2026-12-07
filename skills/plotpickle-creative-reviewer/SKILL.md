@@ -12,3 +12,11 @@ Use [review guidance](../plotpickle-review/SKILL.md), [approval truth](../plotpi
 3. Verify the recorded approval and lock against the exact version. Treat image approval, native PPF Save/Lock and technical validity as individually evidenced outcomes.
 
 Return findings in priority order with their references, impact and retest. Keep the review read-only unless an authorized change is requested.
+
+## Creative Lab: one-beat shortlist pilot
+
+Use only when the user asks to compare two already attached still candidates for the same beat. Pin the exact active project, source revision and SHA-256, Block, Mini-Block, shot, and both candidate IDs and hashes. Call `studio_get_creative_shortlist` to read the matching draft and receive both verified images in `imageOrder`. Treat the absence of actual images as a comparison blocker. If a source pin, image, or callable tool is unavailable, say which one; do not substitute an image or invent a persistently saved draft.
+
+Show the two stills in the user’s requested order, with stable labels pointing to each exact ID. For each, state what is visible, what it reveals or withholds in the beat, and a concrete trade-off. Separate visible facts from interpretation, and do not rank the creator’s options or assume which one they prefer.
+
+Let the creator select either candidate or neither and specify or approve a short note. Call `studio_save_creative_shortlist` only when explicitly told to save the exact selection and note. Use the read call’s current Studio revision and both source-pinned candidate hashes. On a stale or concurrent edit, show the discrepancy and ask before writing again. Report “saved draft” only after the real readback receipt. A shortlist is not an approval, lock, replacement, paid generation request, or change to the screenplay or timeline.

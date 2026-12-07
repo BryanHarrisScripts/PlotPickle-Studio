@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.0.95
+
+- Creative Lab: compare two existing storyboard stills, shortlist either or neither, and reopen the draft choice and note. Original locks, the screenplay and timeline stay unchanged.
+
 ## 2.0.94
 
 - Reopen the original approved storyboard PNG from a verified native PPF when no Story Vault is bound. Confirm saved source, current approval, exact bytes, and full PNG decode without changing the story. Existing Story Vault precedence stays intact.
