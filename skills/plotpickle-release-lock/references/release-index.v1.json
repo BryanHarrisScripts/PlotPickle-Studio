@@ -1,6 +1,6 @@
 {
   "schema": "plotpickle.engineering.release-index.v1",
-  "currentVersion": "2.0.93",
+  "currentVersion": "2.0.94",
   "storagePolicy": {
     "customArchivesPerRelease": 0,
     "bundlePrivateProjectAssets": false,
@@ -833,6 +833,30 @@
       "evidence": "A fresh signed-in Chat invoked the existing authenticated Sites app from a private dependency test package. Portable and private package validation and independent production readback are separate.",
       "ownerReleaseApproval": "2026-12-06: Bryan approved proceeding with the production plugin connection fix and rerunning WC-07.",
       "recordDigest": "59badf51a435dbd89b0a8c09020dfadf0ed0de023e1feb7fa9f64a261d2271f2"
+    },
+    {
+      "version": "2.0.94",
+      "state": "LOCKED",
+      "change": "Read the exact native-approved original PNG when no Story Vault is bound, preserving current source and creator approval.",
+      "surfaceLockRefs": [
+        "PP-SKIN-V2-HOME-LOCK-2026-11-13-01"
+      ],
+      "patternRefs": [
+        "skills/plotpickle-approval-truth/SKILL.md"
+      ],
+      "inventionRefs": [],
+      "patentFilingRefs": [],
+      "checks": {
+        "unit": true,
+        "integration": true,
+        "preservation": true
+      },
+      "sourceFingerprint": "6cd5f3af5830c578f4c5b94023c264754fdb9308bc47601a00e53f4fbad275d0",
+      "rollbackRef": "Public ZIP v2.0.93, prior private plugin release 2.0.93, and hosted Site revision 86; no data migration.",
+      "deploymentVerified": false,
+      "evidence": "Fresh signed-in private acceptance passed all eight disposable-story criteria on the exact resolver. Production deployment verification is separate.",
+      "ownerReleaseApproval": "2026-12-07 UTC: Bryan approved coordinated production release 2.0.94.",
+      "recordDigest": "ac3feead40e59a0ff3ae583aa7df86378fac78bbd7fa4652f153f01536dd708d"
     }
   ]
 }

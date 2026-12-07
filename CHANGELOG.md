@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.0.94
+
+- Reopen the original approved storyboard PNG from a verified native PPF when no Story Vault is bound. Confirm saved source, current approval, exact bytes, and full PNG decode without changing the story. Existing Story Vault precedence stays intact.
+
 ## 2.0.93
 
 - Bind private PlotPickle Studio to the existing authenticated Sites app for the read-only Chat system health command. The downloadable ZIP retains the portable MCP connection. No new server, sign-in scopes, or project writes.
