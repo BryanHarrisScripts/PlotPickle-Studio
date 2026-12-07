@@ -1,0 +1,236 @@
+diff --git a/worker/studio/studio-continuity-adapter.mjs b/worker/studio/studio-continuity-adapter.mjs
+index 00aea6b..9906157 100644
+--- a/worker/studio/studio-continuity-adapter.mjs
++++ b/worker/studio/studio-continuity-adapter.mjs
+@@ -3,10 +3,12 @@ import {compare,evidenceDigest,sha256} from './continuity-comparator.mjs';
+ const slug={type:'string',minLength:1,maxLength:160};
+ const label={type:'string',minLength:1,maxLength:80};
+ const kinds=['observation','state','transition','relationship','claim','question'];
+-const properties={
++const pinProperties={
+  projectId:{type:'string',minLength:1,maxLength:256},sourceRevision:{type:'integer',minimum:1},
+  ppfSha256:{type:'string',pattern:'^[a-f0-9]{64}$'},
+- fromSceneId:slug,toSceneId:slug,subject:label,
++};
++const properties={
++ ...pinProperties,fromSceneId:slug,toSceneId:slug,subject:label,
+  annotations:{type:'array',maxItems:24,items:{type:'object',additionalProperties:false,
+   properties:{sceneId:slug,passageId:slug,kind:{type:'string',enum:kinds},value:label,from:label,to:label},
+   required:['sceneId','passageId','kind']}}
+@@ -18,6 +20,15 @@ export const STUDIO_CONTINUITY_TOOL={
+  inputSchema:{type:'object',properties,required:Object.keys(properties),additionalProperties:false},
+  annotations:{readOnlyHint:true,destructiveHint:false,openWorldHint:false}
+ };
++const ordinal={type:'integer',minimum:1,maximum:100000};
++const readerProperties={...pinProperties,fromSceneNumber:ordinal,toSceneNumber:ordinal};
++export const STUDIO_CONTINUITY_SCENES_TOOL={
++ name:'studio_read_continuity_scenes',
++ title:'Read two saved scenes for continuity review',
++ description:'Read exactly two consecutive screenplay scenes by their displayed scene numbers in the signed-in active story. Returns canonical IDs and exact selected passages for provisional continuity analysis; no full screenplay or writes.',
++ inputSchema:{type:'object',properties:readerProperties,required:Object.keys(readerProperties),additionalProperties:false},
++ annotations:{readOnlyHint:true,destructiveHint:false,openWorldHint:false}
++};
+ export const continuityEnabled=env=>env?.PLOTPICKLE_CONTINUITY_CANDIDATE==='1';
+ const exact=(value,keys)=>value&&typeof value==='object'&&!Array.isArray(value)&&
+  Object.keys(value).length===keys.length&&keys.every(key=>Object.hasOwn(value,key));
+@@ -25,18 +36,9 @@ const str=(v,n)=>typeof v==='string'&&!!v.trim()&&v.length<=n;
+ const need=(ok,reason)=>{if(!ok)throw Error(reason);};
+ const same=(a,b)=>a?.projectId===b?.projectId&&a?.sourceRevision===b?.sourceRevision&&a?.ppfSha256===b?.ppfSha256;
+ const pin=s=>({projectId:s?.project?.id,sourceRevision:s?.project?.sourceRevision,ppfSha256:s?.project?.ppfSha256});
+-export async function readStudioContinuity(request,args,{loadActive}){
+- need(request.headers.get('oai-authenticated-user-id'),'SIGN_IN_REQUIRED');
+- need(exact(args,Object.keys(properties))&&str(args.projectId,256)&&Number.isSafeInteger(args.sourceRevision)&&args.sourceRevision>0&&
+-  typeof args.ppfSha256==='string'&&/^[a-f0-9]{64}$/.test(args.ppfSha256)&&str(args.fromSceneId,160)&&str(args.toSceneId,160)&&
+-  args.fromSceneId!==args.toSceneId&&str(args.subject,80)&&Array.isArray(args.annotations)&&args.annotations.length<=24,'INVALID_QUERY');
+- const annotations=args.annotations.map(a=>{
+-  const kind=a?.kind;
+-  const additional=kind==='transition'?['from','to']:kind==='state'?['value']:[];
+-  need(kinds.includes(kind)&&exact(a,['sceneId','passageId','kind',...additional])&&str(a.sceneId,160)&&str(a.passageId,160)&&
+-   additional.every(k=>str(a[k],80)),'INVALID_ANNOTATION');
+-  return {...a,subject:args.subject};
+- });
++const validPin=args=>str(args.projectId,256)&&Number.isSafeInteger(args.sourceRevision)&&args.sourceRevision>0&&
++ typeof args.ppfSha256==='string'&&/^[a-f0-9]{64}$/.test(args.ppfSha256);
++async function verifiedSavedSource(request,args,loadActive){
+  const before=await loadActive(request);
+  const state=before.state;
+  const source=pin(state);
+@@ -50,11 +52,62 @@ export async function readStudioContinuity(request,args,{loadActive}){
+  const sp=doc.sourceEvidence?.screenplay;
+  need(Array.isArray(sp?.passages)&&sp.passagesTruncated!==true&&Number.isSafeInteger(sp.totalPassageCount)&&
+   sp.totalPassageCount===sp.passages.length&&(!Object.hasOwn(sp,'storedPassageCount')||sp.storedPassageCount===sp.passages.length),'INCOMPLETE_SCREENPLAY_SOURCE');
++ return {before,state,source,sp};
++}
++async function requireUnchanged(request,loadActive,{before,state,source}){
++ const after=await loadActive(request);
++ need(after.etag===before.etag&&same(pin(after.state),source)&&after.state.revision===state.revision&&
++  after.state.timeline?.revision===state.timeline?.revision&&after.state.sourceDocument===state.sourceDocument,'SOURCE_CHANGED_DURING_CHECK');
++}
++const canonicalPassages=selected=>selected.map(({id,sceneId,sceneNumber,type,text})=>({id,sceneId,sceneNumber,type,text}));
++const validNumber=n=>Number.isSafeInteger(n)&&n>=1&&n<=100000;
++export async function readStudioContinuityScenes(request,args,{loadActive}){
++ need(request.headers.get('oai-authenticated-user-id'),'SIGN_IN_REQUIRED');
++ need(exact(args,Object.keys(readerProperties))&&validPin(args)&&validNumber(args.fromSceneNumber)&&validNumber(args.toSceneNumber),'INVALID_QUERY');
++ need(args.fromSceneNumber+1===args.toSceneNumber,'INVALID_SCENE_PAIR');
++ const context=await verifiedSavedSource(request,args,loadActive);
++ const {source,sp}=context;
++ const numbers=[args.fromSceneNumber,args.toSceneNumber];
++ const selected=sp.passages.filter(p=>numbers.includes(p?.sceneNumber));
++ need(selected.length<=250,'SCENE_SCOPE_TOO_LARGE');
++ const seen=new Set();
++ for(const p of selected){
++  need(str(p.id,160)&&str(p.sceneId,160)&&str(p.type,80)&&typeof p.text==='string'&&p.text.trim()&&!seen.has(p.id),'INVALID_SCENE_EVIDENCE');
++  seen.add(p.id);
++ }
++ const groups=numbers.map(n=>selected.filter(p=>p.sceneNumber===n));
++ need(groups.every(x=>x.length),'SCENE_NOT_IN_SAVED_SOURCE');
++ const sceneOrder=groups.map(x=>x[0].sceneId);
++ need(sceneOrder[0]!==sceneOrder[1]&&groups.every((x,i)=>x.every(p=>p.sceneId===sceneOrder[i]))&&
++  selected.every((p,i)=>p.sceneNumber===(i<groups[0].length?numbers[0]:numbers[1]))&&
++  sp.passages.every(p=>!sceneOrder.includes(p?.sceneId)||p.sceneNumber===numbers[sceneOrder.indexOf(p.sceneId)]),'AMBIGUOUS_SCENE_PAIR');
++ const te=new TextEncoder();
++ const bytes=selected.reduce((sum,p)=>sum+te.encode(p.text).byteLength,0);
++ need(bytes<=24000,'SCENE_SCOPE_TOO_LARGE');
++ const passages=canonicalPassages(selected);
++ const passageDigest=await evidenceDigest(passages);
++ await requireUnchanged(request,loadActive,context);
++ return {schema:'plotpickle.studio-continuity-scenes.v1',source,sceneOrder,passageDigest,
++  scenes:groups.map((x,i)=>({sceneNumber:numbers[i],sceneId:sceneOrder[i],passages:canonicalPassages(x)})),
++  sourceHashVerified:true,savedCheckpointUnchanged:true,projectMutated:false,scope:'two-adjacent-saved-scenes'};
++}
++export async function readStudioContinuity(request,args,{loadActive}){
++ need(request.headers.get('oai-authenticated-user-id'),'SIGN_IN_REQUIRED');
++ need(exact(args,Object.keys(properties))&&validPin(args)&&str(args.fromSceneId,160)&&str(args.toSceneId,160)&&
++  args.fromSceneId!==args.toSceneId&&str(args.subject,80)&&Array.isArray(args.annotations)&&args.annotations.length<=24,'INVALID_QUERY');
++ const annotations=args.annotations.map(a=>{
++  const kind=a?.kind;
++  const additional=kind==='transition'?['from','to']:kind==='state'?['value']:[];
++  need(kinds.includes(kind)&&exact(a,['sceneId','passageId','kind',...additional])&&str(a.sceneId,160)&&str(a.passageId,160)&&
++   additional.every(k=>str(a[k],80)),'INVALID_ANNOTATION');
++  return {...a,subject:args.subject};
++ });
++ const {before,state,source,sp}=await verifiedSavedSource(request,args,loadActive);
+  // Scope by canonical scene IDs only; preserve the original screenplay order.
+  const sceneOrder=[args.fromSceneId,args.toSceneId];
+  const selected=sp.passages.filter(p=>sceneOrder.includes(p?.sceneId));
+  need(selected.length<=250,'SCENE_SCOPE_TOO_LARGE');
+- const passages=selected.map(({id,sceneId,sceneNumber,type,text})=>({id,sceneId,sceneNumber,type,text}));
++ const passages=canonicalPassages(selected);
+  const annotationsById=new Map();
+  for(const a of annotations){
+   need(!annotationsById.has(a.passageId),'DUPLICATE_ANNOTATION');
+@@ -65,9 +118,7 @@ export async function readStudioContinuity(request,args,{loadActive}){
+  const passageDigest=await evidenceDigest(passages);
+  const result=await compare({checkpoint:{active:source},sourcePin:source,sceneOrder,passages,passageDigest,annotations,
+   request:{pin:args,fromSceneId:args.fromSceneId,toSceneId:args.toSceneId,subject:args.subject}});
+- const after=await loadActive(request);
+- need(after.etag===before.etag&&same(pin(after.state),source)&&after.state.revision===state.revision&&
+-  after.state.timeline?.revision===state.timeline?.revision&&after.state.sourceDocument===state.sourceDocument,'SOURCE_CHANGED_DURING_CHECK');
++ await requireUnchanged(request,loadActive,{before,state,source});
+  return {...result,schema:'plotpickle.studio-continuity.v1',source,sceneOrder,subject:args.subject,passageDigest,
+   annotationsStatus:'provisional-not-creator-confirmed',sourceHashVerified:true,savedCheckpointUnchanged:true};
+ }
+diff --git a/worker/studio/studio-continuity-candidate.test.mjs b/worker/studio/studio-continuity-candidate.test.mjs
+index bed41f9..ce223ed 100644
+--- a/worker/studio/studio-continuity-candidate.test.mjs
++++ b/worker/studio/studio-continuity-candidate.test.mjs
+@@ -113,3 +113,72 @@ test('rejects incomplete or hash-mismatched saved bytes and mid-read state chang
+  error(await req(b,{args}),'SOURCE_CHANGED_DURING_CHECK');
+  assert.equal(b.writes,writes);
+ });
++
++const sceneReader='studio_read_continuity_scenes';
++const pairArgs=({projectId,sourceRevision,ppfSha256})=>({projectId,sourceRevision,ppfSha256,fromSceneNumber:1,toSceneNumber:2});
++test('scoped evidence is opt-in and defaults to the unchanged production tool catalogue',async()=>{
++ const b=bucket();
++ const tools=(await req(b,{method:'tools/list',flag:'0'})).reply.result.tools;
++ assert.ok(!tools.some(x=>x.name===sceneReader));
++ assert.equal((await req(b,{name:sceneReader,flag:'0'})).reply.error.code,-32601);
++ const enabled=(await req(b,{method:'tools/list'})).reply.result.tools;
++ assert.equal(enabled.find(x=>x.name===sceneReader).annotations.readOnlyHint,true);
++});
++test('reader supplies canonical IDs and exact bytes for two scenes without caller-supplied IDs',async()=>{
++ const {b,args,unchanged}=await setup();
++ const r=success(await req(b,{name:sceneReader,args:pairArgs(args)}));
++ assert.equal(r.schema,'plotpickle.studio-continuity-scenes.v1');
++ assert.deepEqual(r.sceneOrder,sceneIds);
++ assert.deepEqual(r.scenes.map(s=>s.sceneNumber),[1,2]);
++ const evidence=r.scenes.flatMap(s=>s.passages);
++ assert.deepEqual(evidence.map(p=>[p.id,p.text]),rows.slice(0,6).map(([id,,,text])=>[id,text]));
++ assert.ok(!JSON.stringify(r).includes(rows.at(-1)[3]));
++ assert.equal(Object.hasOwn(r,'sourceDocument'),false);
++ assert.equal(r.savedCheckpointUnchanged,true);
++ assert.equal(r.scope,'two-adjacent-saved-scenes');
++ const find=(s,term)=>evidence.find(p=>p.sceneNumber===s&&p.text.includes(term));
++ const proposed=(p,kind,extra)=>({sceneId:p.sceneId,passageId:p.id,kind,...extra});
++ const report=success(await req(b,{args:{...r.source,fromSceneId:r.sceneOrder[0],toSceneId:r.sceneOrder[1],subject:'key',annotations:[
++  proposed(find(1,'bench'),'state',{value:'bench'}),
++  proposed(find(2,'slips'),'transition',{from:'bench',to:'pocket'}),
++  proposed(find(2,'peeks'),'state',{value:'pocket'})
++ ]}}));
++ assert.equal(report.status,'EXPLAINED_CHANGE');
++ assert.equal(report.passageDigest,r.passageDigest);
++ assert.equal(report.savedCheckpointUnchanged,true);
++ unchanged();
++});
++test('reader rejects missing, reversed, nonadjacent or unpinned scenes and wrong account',async()=>{
++ const {b,args,unchanged}=await setup();
++ const a=pairArgs(args);
++ const reqReader=(override={},user=owner)=>req(b,{name:sceneReader,args:{...a,...override},user});
++ error(await reqReader({toSceneNumber:3}),'INVALID_SCENE_PAIR');
++ error(await reqReader({fromSceneNumber:2,toSceneNumber:1}),'INVALID_SCENE_PAIR');
++ error(await reqReader({fromSceneNumber:3,toSceneNumber:4}),'SCENE_NOT_IN_SAVED_SOURCE');
++ error(await reqReader({sourceRevision:2}),'STALE_SOURCE');
++ error(await reqReader({ppfSha256:'0'.repeat(64)}),'STALE_SOURCE');
++ error(await reqReader({arbitrarySource:'bar'}),'INVALID_QUERY');
++ error(await reqReader({},'other-owner'),'NO_AUTHORIZED_ACTIVE_SOURCE');
++ assert.equal((await reqReader({},null)).status,401);
++ unchanged();
++});
++test('reader fails closed on ambiguous mapping or oversized UTF-8 scope, without truncation',async()=>{
++ const {b,args}=await setup();
++ const original=b.map.get(activeKey);const state=JSON.parse(original.value);
++ const run=async mutate=>{
++  const doc=JSON.parse(state.sourceDocument); mutate(doc.sourceEvidence.screenplay.passages);
++  const sourceDocument=JSON.stringify(doc);const ppfSha256=sha(sourceDocument);
++  b.map.set(activeKey,{...original,value:JSON.stringify({...state,project:{...state.project,ppfSha256},sourceDocument})});
++  return req(b,{name:sceneReader,args:{...pairArgs(args),ppfSha256}});
++ };
++ error(await run(passages=>{passages[1].sceneId='different-scene';}),'AMBIGUOUS_SCENE_PAIR');
++ error(await run(passages=>{passages[3].text='é'.repeat(13000); }),'SCENE_SCOPE_TOO_LARGE');
++ error(await run(passages=>{passages[2].id=passages[0].id;}),'INVALID_SCENE_EVIDENCE');
++ error(await run(passages=>{passages[6].sceneId=sceneIds[0];}),'AMBIGUOUS_SCENE_PAIR');
++});
++test('reader refuses a checkpoint that changed during the read',async()=>{
++ const {b,args}=await setup();const original=b.map.get(activeKey);
++ const reads=b.reads;
++ b.onRead=(key,i,map)=>{if(key===activeKey&&i===reads+1)map.set(key,{...original,etag:'concurrent-update'});};
++ error(await req(b,{name:sceneReader,args:pairArgs(args)}),'SOURCE_CHANGED_DURING_CHECK');
++});
+diff --git a/worker/studio/studio.mjs b/worker/studio/studio.mjs
+index 7ef56d7..1bd8f2c 100644
+--- a/worker/studio/studio.mjs
++++ b/worker/studio/studio.mjs
+@@ -1,4 +1,4 @@
+-import { STUDIO_CONTINUITY_TOOL, continuityEnabled, readStudioContinuity } from './studio-continuity-adapter.mjs';
++import { STUDIO_CONTINUITY_TOOL, STUDIO_CONTINUITY_SCENES_TOOL, continuityEnabled, readStudioContinuity, readStudioContinuityScenes } from './studio-continuity-adapter.mjs';
+ import { CREATIVE_SHORTLIST_TOOLS, READ_SHORTLIST, SAVE_SHORTLIST, shortlistService } from './creative-shortlist.mjs';
+ import { storyboardAudienceScript } from './storyboard-audience.mjs';
+ import { pacingPreviewScript } from './pacing-preview.mjs';
+@@ -1717,7 +1717,7 @@ const STUDIO_TOOLS=[
+  {name:'studio_apply_action',description:'Save one authorized review or timeline edit with expected revision, source PPF SHA and exact candidate SHA. Atomic conflict check and independent readback; preserves Library PPF and original media.',inputSchema:{type:'object',properties,required:['operation','expectedRevision','ppfSha256'],additionalProperties:false},annotations:{readOnlyHint:false,destructiveHint:false,idempotentHint:false,openWorldHint:false}}
+ ];
+ STUDIO_TOOLS.push({...STUDIO_TOOLS.find(t=>t.name==='studio_import_project'),name:'studio_validate_project',description:'Validate a selected PPF and its original WebPs without loading, saving or changing the current story. Select files from any folder in chat or on HOME. Returns source/media checks, missing images and readiness; does not read Library directly.',annotations:{readOnlyHint:true,destructiveHint:false,openWorldHint:false}});
+-const activeStudioTools=env=>continuityEnabled(env)?[...STUDIO_TOOLS,STUDIO_CONTINUITY_TOOL]:STUDIO_TOOLS;
++const activeStudioTools=env=>continuityEnabled(env)?[...STUDIO_TOOLS,STUDIO_CONTINUITY_SCENES_TOOL,STUDIO_CONTINUITY_TOOL]:STUDIO_TOOLS;
+ const decorate=state=>({...beatsStateView(state),handoff:handoff(state)});
+ async function studioCall(name,args,request,env){
+  authorizeStudio(request);
+@@ -1729,6 +1729,7 @@ async function studioCall(name,args,request,env){
+ const creativeShortlistCall=shortlistService({readState,keyFor,candidateKey,hashBytes,digest});
+ async function studioUnlockedCall(name,args,request,env){
+  if(name===READ_SHORTLIST||name===SAVE_SHORTLIST)return creativeShortlistCall(name,args,request,env);
++ if(name===STUDIO_CONTINUITY_SCENES_TOOL.name)return readStudioContinuityScenes(request,args,{loadActive:req=>readState(req,env)});
+  if(name===STUDIO_CONTINUITY_TOOL.name)return readStudioContinuity(request,args,{loadActive:req=>readState(req,env)});
+  if(name===STORY_GRAPH_TOOL.name)return readStudioStoryGraph(request,args,{loadActive:async req=>(await readState(req,env)).state});
+  if(name==='studio_get_version_checkpoint')return versionCheckpoint(request,env,args);
