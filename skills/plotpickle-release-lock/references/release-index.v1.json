@@ -1,6 +1,6 @@
 {
   "schema": "plotpickle.engineering.release-index.v1",
-  "currentVersion": "2.0.94",
+  "currentVersion": "2.0.95",
   "storagePolicy": {
     "customArchivesPerRelease": 0,
     "bundlePrivateProjectAssets": false,
@@ -857,6 +857,30 @@
       "evidence": "Fresh signed-in private acceptance passed all eight disposable-story criteria on the exact resolver. Production deployment verification is separate.",
       "ownerReleaseApproval": "2026-12-07 UTC: Bryan approved coordinated production release 2.0.94.",
       "recordDigest": "ac3feead40e59a0ff3ae583aa7df86378fac78bbd7fa4652f153f01536dd708d"
+    },
+    {
+      "version": "2.0.95",
+      "state": "LOCKED",
+      "change": "Add the one-beat, two-still draft shortlist with an explicit choice and note.",
+      "surfaceLockRefs": [
+        "PP-SKIN-V2-HOME-LOCK-2026-11-13-01"
+      ],
+      "patternRefs": [
+        "skills/plotpickle-creative-reviewer/SKILL.md"
+      ],
+      "inventionRefs": [],
+      "patentFilingRefs": [],
+      "checks": {
+        "unit": true,
+        "integration": true,
+        "preservation": true
+      },
+      "sourceFingerprint": "7024140e71273544a7bdfe7f0b297548bfcd480d14c10619ae59560d91847916",
+      "rollbackRef": "Public ZIP v2.0.94, prior private plugin release 2.0.94, and hosted Site revision 88; no data migration.",
+      "deploymentVerified": false,
+      "evidence": "Private signed-in Chat acceptance and exact candidate regression checks passed. Production discovery and release verification are separate.",
+      "ownerReleaseApproval": "2026-12-07 UTC: Bryan approved the coordinated WC-11 production release if ready.",
+      "recordDigest": "83ab8e396044faf48c9d6c23b12a669a7f76c2c640da3a64b35b1661c8e57cde"
     }
   ]
 }

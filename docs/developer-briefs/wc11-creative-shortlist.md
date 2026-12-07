@@ -10,6 +10,6 @@
 
 ## Verification
 
-Nine pilot tests passed against the built Studio worker, including choose either or neither, independent close and reopen, stale and concurrent writes, wrong-shot/unavailable imagery, byte mismatch, and account isolation with the same-origin web API guard. Eight existing approved-original regressions also passed against the same build.
+The private signed-in Chat pilot compared the two actual bundled stills, stored the creator's fictional choice and exact note as a draft, and re-opened the saved story in a separate tool invocation. It verified that the screenplay, locked original and timeline remained unchanged. The release candidate serves the already-verified images as MCP image blocks in the user's requested order; native MCP image blocks are verified by SHA-256 in both display orders. The exact candidate also passed direct worker regressions including stale/concurrent writes and account isolation.
 
-Still required: a fresh signed-in **isolated** Studio Chat in which the two tools are actually exposed, Elara compares two fictional stills, and the creator explicitly authorizes a choice and note. Reopen the disposable story and verify both survived and the original stays locked. Do not count a simulated receipt or the local worker run as installed Chat acceptance. The WC-10 catalogue problem is separate, but release requires checking that the new tools are visible. No production release or version reserved.
+Production discovery is a separate gate. Do not count a private test app, an alternate route or a built tool list as proof that the installed production plugin can reach these tools. No fixtures are exposed in production.
