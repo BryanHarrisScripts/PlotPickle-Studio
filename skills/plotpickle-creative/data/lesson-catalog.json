@@ -2,7 +2,7 @@
   "schemaVersion": "1.0",
   "origin": "PlotPickle Studio curriculum inventory; navigation metadata",
   "lessonTextEmbedded": false,
-  "lessonCount": 96,
+  "lessonCount": 97,
   "lessons": [
     {
       "topic": "foundations",
@@ -579,6 +579,12 @@
       "id": "same-words-different-story",
       "number": 96,
       "title": "Same Words, Different Story"
+    },
+    {
+      "topic": "visual-storytelling",
+      "id": "hold-or-cut",
+      "number": 97,
+      "title": "Hold or Cut?"
     }
   ]
 }

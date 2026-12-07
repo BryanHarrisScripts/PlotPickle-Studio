@@ -3,8 +3,8 @@
   "catalogueOrigin": "BryanHarrisScripts/PlotPickle learn/index.json and PlotPickle Studio additions",
   "sourceRef": "72e6f9e141b7a7c6b1ed3302bca49b16b1c060e8 (canonical PlotPickle main, 2026-11-05)",
   "canonicalCurriculumVersion": "2.0",
-  "lessonCount": 96,
-  "sourceCount": 120,
+  "lessonCount": 97,
+  "sourceCount": 121,
   "topics": [
     {
       "id": "foundations",
@@ -73,9 +73,9 @@
       "id": "visual-storytelling",
       "title": "Visual Storytelling",
       "file": "visual-storytelling.json",
-      "lessons": 4,
-      "sources": 4,
-      "gitBlobSha1": "e74e9a020712cd422b9857085903f4516ba7e114",
+      "lessons": 5,
+      "sources": 5,
+      "gitBlobSha1": "431b8dbe0fee8237732b4d538a0b9c0913abe6d8",
       "completion": "source-imported"
     },
     {
