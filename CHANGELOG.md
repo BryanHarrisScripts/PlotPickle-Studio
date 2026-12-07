@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.0.97
+
+- Add Hold or Cut? to Learn → Visual Storytelling. Compare how one second changes a scene. No saved project or editor changes.
+
 ## 2.0.96
 
 - Continuity: review one subject across two adjacent saved scenes without uploading the full screenplay or supplying passage IDs. Returns exact citations, rejects stale source, and leaves the story unchanged.

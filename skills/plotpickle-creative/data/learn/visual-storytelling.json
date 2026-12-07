@@ -4,8 +4,8 @@
     "id": "visual-storytelling",
     "title": "Visual Storytelling"
   },
-  "lessonCount": 4,
-  "sourceCount": 4,
+  "lessonCount": 5,
+  "sourceCount": 5,
   "lessons": [
     {
       "id": "early-visual-development",
@@ -405,6 +405,76 @@
           "content": "Research reference for planning framing and timing before production. PlotPickle’s lesson, examples and checkpoint method are original; no upstream code, prompts or assets are reused.",
           "usage": "reference only",
           "evidenceLimit": "A workflow reference, not proof of audience response or a production dependency."
+        }
+      ]
+    },
+    {
+      "id": "hold-or-cut",
+      "number": 97,
+      "topic": "visual-storytelling",
+      "title": "Hold or Cut?",
+      "duration": "5–8 min",
+      "overview": "Watch two versions of the same beat. Decide what changes when the first cut lands one second earlier.",
+      "objectives": [
+        "Notice where your attention goes when the first cut lands.",
+        "Explain how shot duration changes what a viewer anticipates."
+      ],
+      "sections": [
+        {
+          "heading": "Watch before revealing the timing",
+          "paragraphs": [
+            "Watch the two silent clips in the A/B player. Which version drew you in? Name one thing you were watching just before the first cut."
+          ]
+        },
+        {
+          "heading": "Look again",
+          "paragraphs": [
+            "Did the wide shot leave you looking for a clue or waiting for a character? Point to a visible detail that supports your preference. Reveal cut timings in the player afterward."
+          ]
+        },
+        {
+          "heading": "Discuss with Elara",
+          "paragraphs": [
+            "Say: “I prefer A or B because I noticed [one visible detail]. What does the other choice gain?” Discuss the alternate cut without grading the choice. If you cannot see the clips, distinguish the described edit from what you actually saw."
+          ]
+        }
+      ],
+      "definitions": [
+        {
+          "term": "Hold",
+          "meaning": "Stay on the same shot for longer before cutting away."
+        }
+      ],
+      "example": {
+        "title": "The Lighthouse",
+        "text": "Two figures watch a light across the water. Both versions use the same three shots and end on the same beat."
+      },
+      "checklist": [
+        "Watch A and B before revealing timing.",
+        "Name one visible detail.",
+        "Leave saved stories unchanged."
+      ],
+      "mistakes": [
+        "Changing several things at once.",
+        "Treating one preference as universal."
+      ],
+      "exercise": "Which cut would you choose if you wanted viewers to study the surroundings first? Explain the tradeoff.",
+      "apply": "Visual Storytelling in REEL or ONCE. No project access.",
+      "tags": [
+        "editing",
+        "timing",
+        "audience attention"
+      ],
+      "original": {
+        "number": 97,
+        "path": "PlotPickle Studio original exercises"
+      },
+      "sources": [
+        {
+          "id": "hold-or-cut-player",
+          "title": "Watch A and B: The Lighthouse",
+          "url": "https://plotpickle.com/learn/hold-or-cut/",
+          "content": "Original silent comparison with a separate timing reveal."
         }
       ]
     }

@@ -1,6 +1,6 @@
 {
   "schema": "plotpickle.engineering.release-index.v1",
-  "currentVersion": "2.0.96",
+  "currentVersion": "2.0.97",
   "storagePolicy": {
     "customArchivesPerRelease": 0,
     "bundlePrivateProjectAssets": false,
@@ -905,6 +905,30 @@
       "evidence": "32 local worker tests, saved-source comparator checks, and private signed-in scene-number-only Chat passed. Production verification is separate.",
       "ownerReleaseApproval": "2026-12-07: Bryan approved the coordinated 2.0.96 release.",
       "recordDigest": "af898159f8cdbed52bcb5b4334d349e661669ab14c099394a684f30acef06b16"
+    },
+    {
+      "version": "2.0.97",
+      "state": "LOCKED",
+      "change": "Add one read-only Visual Storytelling lesson with two original A/B clips.",
+      "surfaceLockRefs": [
+        "PP-SKIN-V2-HOME-LOCK-2026-11-13-01"
+      ],
+      "patternRefs": [
+        "skills/plotpickle-creative/SKILL.md"
+      ],
+      "inventionRefs": [],
+      "patentFilingRefs": [],
+      "checks": {
+        "unit": true,
+        "integration": true,
+        "preservation": true
+      },
+      "sourceFingerprint": "edcbebb735f120d886574a38b540b1683bee0e91c67eeed42329862ccf45b4f9",
+      "rollbackRef": "Public ZIP v2.0.96; private plugin 2.0.96; hosted Sites version 90. No migration.",
+      "deploymentVerified": false,
+      "evidence": "Canonical offline curriculum validation and hosted worker integration checks passed; isolated editor pilot passed. Public and installed smoke are separate.",
+      "ownerReleaseApproval": "2026-12-07: Bryan approved the coordinated publication of Hold or Cut?",
+      "recordDigest": "5357b263bb62aac469c3c0f9d9dd790e621236f6072116d3a8ec2117a76d3a90"
     }
   ]
 }

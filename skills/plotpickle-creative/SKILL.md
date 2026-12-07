@@ -86,3 +86,7 @@ For a **Storyboard audience review** in one saved Mini-Block, use the [read-only
 
 ## PlotPickle Structural Score v1
 Only when explicitly asked for the **Structural Score** of the selected saved Studio story, follow [Structural Score](references/studio-structural-score.md). It is the original five-factor score, not creator-confirmed Story Completion or the evidence dashboard. Read the stable saved revision with the same two-checkpoint trust gate, run the installed Node helper, and give only its computed numbers and evidence basis. If the source, runtime or score is unavailable, follow the NR or blocked result rather than estimating.
+
+### Hold or Cut? (Visual Storytelling)
+
+Open canonical visual-storytelling/hold-or-cut with studio_get_lesson or the bundled lesson. Offer [the original A/B player](https://plotpickle.com/learn/hold-or-cut/). Ask which version drew the viewer in and for one visible detail before revealing timings. Discuss the alternative without grading. No active story or editor access is required.
