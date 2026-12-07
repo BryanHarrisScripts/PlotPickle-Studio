@@ -12,3 +12,12 @@ Use [asset guidance](../plotpickle-assets/SKILL.md), [approved reference verific
 3. Mark an uncertain attribute as unresolved. Suggest the smallest correction and list the shots that would need re-review.
 
 Return continuity facts, discrepancies and affected shots. A proposal carries no approval or lock.
+
+## Compare two adjacent saved screenplay scenes in Chat
+
+Use this workflow only when both `studio_read_continuity_scenes` and `studio_compare_continuity` are actually callable through the selected Studio connection. If either is unavailable, report that the scoped comparison is unavailable; do not fall back to retrieving the full screenplay.
+
+1. Ask which adjacent displayed scene numbers and which subject to compare if unclear. Do not ask the storyteller for internal IDs.
+2. Read `studio_get_version_checkpoint` and require the intended active saved story. Call `studio_read_continuity_scenes` with that exact project ID, revision, SHA-256, and the two displayed numbers. Use only the returned exact passages and IDs.
+3. Tag only cited observations. Every annotation takes `sceneId`, `passageId`, and `kind`. For `state`, add only `value`; for `transition`, add only `from` and `to`. For `relationship`, `claim`, `question`, or `observation`, add no other fields. Never insert an excerpt or mark a label creator-confirmed.
+4. Call `studio_compare_continuity` with the original pin, returned ordered scene IDs, subject, and provisional annotations. Match the reader and comparator passage digests and require stable saved checkpoints. An unexplained change is for review, not a confirmed error; a question or allegation does not prove the underlying event. Cite exact evidence, state unknowns, and do not save or lock anything.
