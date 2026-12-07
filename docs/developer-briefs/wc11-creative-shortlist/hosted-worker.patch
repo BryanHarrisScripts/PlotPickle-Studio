@@ -1,0 +1,340 @@
+diff --git a/scripts/release/build-studio-integration.mjs b/scripts/release/build-studio-integration.mjs
+index 3862731..d7387e2 100644
+--- a/scripts/release/build-studio-integration.mjs
++++ b/scripts/release/build-studio-integration.mjs
+@@ -39,7 +39,7 @@ const server = join(outputDirectory, 'server');
+ await mkdir(server, {recursive: true});
+ await mkdir(join(outputDirectory, '.openai'), {recursive: true});
+ await copyFile(studioEntrypoint, join(server, 'studio.mjs'));
+-for (const module of ['story-knowledge-graph.mjs','studio-story-graph-adapter.mjs']) {
++for (const module of ['story-knowledge-graph.mjs','studio-story-graph-adapter.mjs','creative-shortlist.mjs']) {
+   await copyFile(new URL('../../worker/studio/'+module, import.meta.url), join(server,module));
+ }
+ 
+diff --git a/worker/studio/creative-shortlist.mjs b/worker/studio/creative-shortlist.mjs
+new file mode 100644
+index 0000000..78149d7
+--- /dev/null
++++ b/worker/studio/creative-shortlist.mjs
+@@ -0,0 +1,105 @@
++const hashSchema={type:'string',pattern:'^[a-f0-9]{64}$'};
++const idSchema={type:'string',minLength:1,maxLength:200};
++const sha=/^[a-f0-9]{64}$/;
++const id=/^[A-Za-z0-9][A-Za-z0-9_.:-]{0,199}$/;
++const exact=(value, keys)=>value&&typeof value==='object'&&!Array.isArray(value)&&Object.keys(value).length===keys.length&&keys.every(k=>Object.hasOwn(value,k));
++const fail=(cond,message)=>{if(!cond)throw Error(message)};
++const range=(v,min,max)=>Number.isSafeInteger(v)&&v>=min&&v<=max;
++const recordSchema='plotpickle.creative-shortlist.v1';
++const fields={
++ projectId:idSchema,sourceRevision:{type:'integer',minimum:0},ppfSha256:hashSchema,
++ block:{type:'integer',minimum:1,maximum:24},miniBlock:{type:'integer',minimum:1,maximum:4},shot:{type:'integer',minimum:1,maximum:25},
++ candidates:{type:'array',minItems:2,maxItems:2,items:{type:'object',properties:{id:idSchema,sha256:hashSchema},required:['id','sha256'],additionalProperties:false}}
++};
++const writeFields={...fields,expectedRevision:{type:'integer',minimum:0},selectedCandidateId:{anyOf:[idSchema,{type:'null'}]},note:{type:'string',minLength:1,maxLength:500}};
++const tool=(name,description,properties,readOnlyHint)=>({name,description,inputSchema:{type:'object',properties,required:Object.keys(properties),additionalProperties:false},annotations:{readOnlyHint,destructiveHint:false,openWorldHint:false}});
++export const READ_SHORTLIST='studio_get_creative_shortlist';
++export const SAVE_SHORTLIST='studio_save_creative_shortlist';
++export const CREATIVE_SHORTLIST_TOOLS=[
++ tool(READ_SHORTLIST,'Read the saved draft shortlist and return the two exact images in requested order from one source-pinned shot. No edits, approval, lock or generation.',fields,true),
++ tool(SAVE_SHORTLIST,'Save the creator’s explicitly chosen shortlist candidate (or null for neither) and their short note for two existing candidates on one shot. This writes draft metadata only; never approves, replaces or locks the original. Do not call without an explicit creator decision and instruction to save.',writeFields,false)
++];
++
++function validate(args,save){
++ fail(exact(args,Object.keys(save?writeFields:fields))&&typeof args.projectId==='string'&&id.test(args.projectId)&&
++  range(args.sourceRevision,0,Number.MAX_SAFE_INTEGER)&&typeof args.ppfSha256==='string'&&sha.test(args.ppfSha256)&&
++  range(args.block,1,24)&&range(args.miniBlock,1,4)&&range(args.shot,1,25),'Invalid exact shortlist scope');
++ fail(Array.isArray(args.candidates)&&args.candidates.length===2&&args.candidates.every(c=>
++  exact(c,['id','sha256'])&&typeof c.id==='string'&&id.test(c.id)&&typeof c.sha256==='string'&&sha.test(c.sha256)
++ )&&args.candidates[0].id!==args.candidates[1].id&&args.candidates[0].sha256!==args.candidates[1].sha256,'Two distinct existing stills are required');
++ if(save){
++  fail(range(args.expectedRevision,0,Number.MAX_SAFE_INTEGER),'Expected Studio revision is required');
++  fail(args.selectedCandidateId===null||args.candidates.some(c=>c.id===args.selectedCandidateId),'Choose either exact candidate or neither');
++  fail(typeof args.note==='string'&&args.note.length<=500&&args.note.trim().length>0,'A short note of 1–500 characters is required');
++ }
++}
++
++export function shortlistService({readState,keyFor,candidateKey,hashBytes,digest}){
++ async function sourceContext(request,env,state,args,includeImages){
++  const p=state.project;
++  fail(p?.id===args.projectId,'No authorized current shortlist source');
++  fail(p.sourceRevision===args.sourceRevision&&p.ppfSha256===args.ppfSha256,'Shortlist source changed; refresh the saved story');
++  const matching=state.shots.filter(s=>s.address?.block===args.block&&s.address?.miniBlock===args.miniBlock&&s.address?.shot===args.shot);
++  const [original]=matching;
++  fail(matching.length===1&&original.mediaVerified===true&&sha.test(original.sha256||'')&&original.passageIds?.length>0,'This shot has no exact registered original and passage evidence');
++  const candidates=[...args.candidates].sort((a,b)=>a.id<b.id?-1:1);
++  const imageById=new Map();
++  for(const pin of candidates){
++   const hits=(state.imageCandidates||[]).filter(c=>c.id===pin.id);
++   const [c]=hits;
++   fail(hits.length===1&&c.projectId===p.id&&c.sourceRevision===p.sourceRevision&&c.ppfSha256===p.ppfSha256&&
++    c.block===args.block&&c.miniBlock===args.miniBlock&&c.shot===args.shot&&c.originalSha256===original.sha256&&
++    c.sha256===pin.sha256&&c.sha256!==original.sha256&&Number.isSafeInteger(c.bytes)&&c.bytes>0&&c.bytes<=6*1024*1024&&
++    ['image/png','image/webp'].includes(c.mime),'Candidate is unavailable or does not match the pinned shot');
++   const requestRows=(state.imageRequests||[]).filter(r=>r.id===c.requestId);
++   const [source]=requestRows;
++   fail(requestRows.length===1&&source.projectId===p.id&&source.sourceRevision===p.sourceRevision&&source.ppfSha256===p.ppfSha256&&
++    source.block===args.block&&source.miniBlock===args.miniBlock&&source.shot===args.shot&&source.mediaSha256===original.sha256&&
++    JSON.stringify(source.passageIds)===JSON.stringify(original.passageIds),'Candidate source passages changed');
++   const file=await env.BUCKET.get(candidateKey(request,c.sha256)); const m=file&&await file.json();
++   const prefix='data:'+c.mime+';base64,';
++   fail(m?.sha256===c.sha256&&typeof m.dataUrl==='string'&&m.dataUrl.startsWith(prefix)&&m.dataUrl.length<=prefix.length+8*1024*1024,'Candidate bytes are unavailable');
++   const encoded=m.dataUrl.slice(prefix.length);
++   const bytes=Uint8Array.from(atob(encoded),v=>v.charCodeAt(0));
++   fail(bytes.length===c.bytes&&await hashBytes(bytes)===c.sha256,'Candidate bytes changed');
++   if(includeImages)imageById.set(pin.id,{type:'image',mimeType:c.mime,data:encoded});
++  }
++  const scope={projectId:p.id,sourceRevision:p.sourceRevision,ppfSha256:p.ppfSha256,block:args.block,miniBlock:args.miniBlock,shot:args.shot,
++   originalSha256:original.sha256,passageIds:[...original.passageIds],candidates};
++  const comparisonId=await digest(scope);
++  return {scope,comparisonId,images:args.candidates.map(pin=>imageById.get(pin.id)).filter(Boolean)};
++ }
++ return async function creativeShortlistCall(name,args,request,env,includeImages=false){
++  const save=name===SAVE_SHORTLIST;
++  validate(args,save);
++  const {state,etag}=await readState(request,env);
++  if(save)fail(args.expectedRevision===state.revision,'Studio revision conflict; reopen before saving');
++  const {scope,comparisonId,images}=await sourceContext(request,env,state,args,includeImages);
++  const rows=state.creativeShortlists||[];
++  const matches=rows.filter(r=>r.comparisonId===comparisonId);
++  fail(matches.length<=1,'Stored shortlist is ambiguous');
++  const [prior]=matches;
++  if(prior) fail(prior.schema===recordSchema&&prior.status==='draft'&&JSON.stringify(prior.scope)===JSON.stringify(scope),'Stored shortlist does not match the current scope');
++  const response=(choice,studioRevision,verified=false)=>({schema:recordSchema,comparisonId,scope,choice:choice||null,studioRevision,
++   ...(verified?{readbackVerified:true}:{}),approved:false,nativePpfModified:false,timelineModified:false,providerJobSubmitted:false});
++  if(!save){
++   fail((await readState(request,env)).etag===etag,'Studio changed during shortlist readback; refresh');
++   const stored=response(prior,state.revision,!!prior);
++   return includeImages?{structuredContent:{...stored,imageOrder:args.candidates.map(pin=>pin.id)},images}:stored;
++  }
++  fail(prior||rows.length<100,'Shortlist limit reached; no existing draft was changed');
++  const note=args.note.trim();
++  if(prior?.selectedCandidateId===args.selectedCandidateId&&prior.note===note){
++   fail((await readState(request,env)).etag===etag,'Studio changed during shortlist readback; refresh');
++   return response(prior,state.revision,true);
++  }
++  const choice={schema:recordSchema,status:'draft',comparisonId,scope,selectedCandidateId:args.selectedCandidateId,note,updatedAt:new Date().toISOString()};
++  const creativeShortlists=[...rows.filter(x=>x.comparisonId!==comparisonId),choice];
++  const next={...state,revision:state.revision+1,creativeShortlists};
++  const written=await env.BUCKET.put(keyFor(request),JSON.stringify(next),{onlyIf:{etagMatches:etag},httpMetadata:{contentType:'application/json'}});
++  fail(written,'Studio revision conflict; shortlist was not confirmed');
++  const reopened=(await readState(request,env)).state;
++  fail(reopened.revision===next.revision&&JSON.stringify(reopened.creativeShortlists)===JSON.stringify(creativeShortlists),'Shortlist readback did not match; refresh');
++  return response(choice,reopened.revision,true);
++ };
++}
+diff --git a/worker/studio/creative-shortlist.test.mjs b/worker/studio/creative-shortlist.test.mjs
+new file mode 100644
+index 0000000..f628969
+--- /dev/null
++++ b/worker/studio/creative-shortlist.test.mjs
+@@ -0,0 +1,175 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import {createHash} from 'node:crypto';
++import worker from './studio.mjs';
++
++const png='iVBORw0KGgoAAAANSUhEUgAAAAMAAAACCAIAAAASFvFNAAAAEUlEQVR4nGP8v5QBApgYYAAAHsMBqGMfgmwAAAAASUVORK5CYII=';
++const purple='iVBORw0KGgoAAAANSUhEUgAAAAMAAAACCAIAAAASFvFNAAAAFUlEQVR4nGNsYGhgYGBgYGBgYoABABI8AQRH+TFGAAAAAElFTkSuQmCC';
++const sha=v=>createHash('sha256').update(v).digest('hex');
++const bytes=base64=>Buffer.from(base64,'base64');
++const sha1=sha(bytes(png)),sha2=sha(bytes(purple));
++const projectId='fictional-disposable-wc09';
++const actor='wc09-creator', other='wc09-unrelated';
++const prefix='studio/v1/'+actor+'/';
++const active=prefix+'third-bell.json';
++const vault=prefix+'canonical-source/'+projectId+'.v1.json';
++const mkey=h=>prefix+'media/'+h+'.json';
++const shotId='B01-MB01-S01';
++function fixture(base64=png){
++ const width=3,height=2,passageIds=['p1'],address={blockNumber:1,miniBlockNumber:1,shotNumber:1},portablePath='orange.png';
++ const hash=sha(bytes(base64)), artifactId='fixture-artifact';
++ const ppf={id:projectId,title:'WC-09 Disposable: The Lantern',revision:4,
++  sourceEvidence:{screenplay:{passages:[{id:'p1',text:'A lantern glows.',blockNumber:1,miniBlockNumber:1}]}},
++  build:{foundations:{acceptedVisualArtifactIds:[artifactId],visualArtifacts:[{id:artifactId,workflow:'storyboard-frame-webp-v2',frameNumber:1,assetUrl:'/api/local-ai/assets/'+portablePath,reviewState:'accepted',sourceDecisionKeys:['storyboard-local-save:v1','story-workflow-image-import:v1','storyboard-target:block:block-01','storyboard-anchor:block:block-01:mini-1']}]}},
++  assetRegistry:{assets:[
++   {id:'orange',approvedVariationId:'original',variations:[{id:'original',approval:'approved',portablePath,contentHash:'sha256:'+hash,mediaType:'image/png',width,height,bytes:bytes(base64).length,provenanceIds:passageIds,extensions:{storyboardAddress:address,exactImageApproval:{creatorApproved:true,savedMarkerPresent:true,locked:true,sha256:hash,approvalScope:'storyboard-shot'}}}]},
++   {id:'purple',variations:[{id:'draft',portablePath:'purple.png',contentHash:'sha256:'+sha2,mediaType:'image/png',width,height,bytes:bytes(purple).length,provenanceIds:passageIds,extensions:{storyboardAddress:{...address,shotNumber:2}}}]}
++  ],extensions:{pitchEdit:{schema:"plotpickle.pitch-edit.v1"},storyWorkflow:{imageMappings:[{address,artifactId,sha256:hash,portablePath,width,height,passageIds,packageBytesVerified:true,savedMarkerPresent:true,locked:true}],defaultSaveLock:{events:[{action:'SAVE',address:'1:1:1',artifactId},{action:'DEFAULT_LOCK',address:'1:1:1',artifactId}]}}}}};
++ return {ppf,files:[{name:portablePath,base64},{name:'purple.png',base64:purple}]};
++}
++function makeBucket(){
++ const map=new Map();let fresh=0;let writes=0;
++ return {map,get writes(){return writes},async get(key){
++   const row=map.get(key); if(!row)return null;
++   return {etag:row.etag,async json(){return JSON.parse(row.value)},async arrayBuffer(){return Buffer.from(row.value)}};
++  },async put(key,value,opts={}){
++   const before=map.get(key);
++   if(opts.onlyIf?.etagMatches&&before?.etag!==opts.onlyIf.etagMatches)return null;
++   if(opts.onlyIf?.etagDoesNotMatch==='*'&&before)return null;
++   const etag=String(++fresh); writes++;map.set(key,{etag,value});return {etag};
++  },async delete(key){writes++;map.delete(key)},async list({prefix}){return {objects:[...map.keys()].filter(key=>key.startsWith(prefix)).map(key=>({key})),truncated:false}}};
++}
++async function call(BUCKET,name,args={},who=actor){
++ const response=await worker.fetch(new Request('https://studio.example/mcp',{method:'POST',headers:{...(who?{'oai-authenticated-user-id':who}:{})},body:JSON.stringify({jsonrpc:'2.0',id:1,method:'tools/call',params:{name,arguments:args}})}),{BUCKET});
++ const body=await response.json(); return response.status===200?body.result:{http:response.status,...body};
++}
++function ok(r){assert.equal(r.isError,undefined,JSON.stringify(r.content));return r.structuredContent;}
++function blocked(r,pattern){assert.equal(r.isError,true);assert.match(r.content[0].text,pattern);}
++async function setup(){
++ const bucket=makeBucket();const {ppf,files}=fixture();const sourceText=JSON.stringify(ppf),pin=sha(sourceText);
++ const out=ok(await call(bucket,'studio_import_project',{expectedRevision:0,sourceText,files}));
++ assert.equal(out.receipt.nativePpfLocksVerified,1);
++ return {bucket,sourceText,pin,out,get:(over={})=>call(bucket,'studio_get_approved_image',{shotId,expectedPpfSha256:pin,...over})};
++}
++const green='iVBORw0KGgoAAAANSUhEUgAAAAQAAAADCAIAAAA7ljmRAAAAEklEQVR4nGNkaGCAAyYGBhwcABMcAIbL2zBYAAAAAElFTkSuQmCC';
++const readTool='studio_get_creative_shortlist',saveTool='studio_save_creative_shortlist';
++async function prepare(){
++ const base=await setup(),{bucket,pin,out}=base;
++ const draft=ok(await call(bucket,'studio_apply_action',{operation:'request-image',block:1,miniBlock:1,shot:1,
++   expectedRevision:out.state.revision,ppfSha256:pin,mediaSha256:sha1,reason:'Compare two existing fictional stills'}));
++ const req=draft.state.imageRequests.at(-1);
++ let revision=draft.state.revision;
++ const candidatePins=[];
++ // Files are pre-existing synthetic test images; this does not call a generator.
++ for(const base64 of [purple,green]){
++   const candidate=ok(await call(bucket,'studio_attach_image_candidate',{requestId:req.id,expectedRevision:revision,
++      ppfSha256:pin,mime:'image/png',sha256:sha(bytes(base64)),base64,providerLabel:'existing local fixture'}));
++   revision=candidate.state.revision;
++   candidatePins.push({id:candidate.candidate.id,sha256:candidate.candidate.sha256});
++ }
++ const args={projectId,sourceRevision:4,ppfSha256:pin,block:1,miniBlock:1,shot:1,candidates:candidatePins};
++ return {...base,args,revision,chosen:candidatePins[0].id,read:(changes={})=>call(bucket,readTool,{...args,...changes}),
++  save:(changes={})=>call(bucket,saveTool,{...args,expectedRevision:revision,selectedCandidateId:candidatePins[0].id,note:'The warm framing reveals the clue sooner.',...changes})};
++}
++const snapshot=b=>JSON.parse(b.map.get(active).value);
++function stable(s){
++ const {creativeShortlists,revision,...rest}=s;
++ return rest;
++}
++test('shortlists one candidate with a note, independently reloads it; original, screenplay and timeline are unchanged',async()=>{
++ const {bucket,args,read,save,chosen,out}=await prepare();
++ assert.equal(ok(await read()).choice,null);
++ const before=snapshot(bucket);
++ const got=ok(await save());
++ assert.equal(got.choice.selectedCandidateId,chosen);
++ assert.equal(got.choice.note,'The warm framing reveals the clue sooner.');
++ assert.equal(got.choice.status,'draft');
++ assert.ok(got.readbackVerified&&!got.approved&&!got.nativePpfModified&&!got.timelineModified&&!got.providerJobSubmitted);
++ assert.deepEqual(stable(snapshot(bucket)),stable(before));
++ const closed=ok(await call(bucket,'studio_unload_project',{expectedRevision:got.studioRevision}));
++ const reopened=ok(await call(bucket,'studio_open_project',{catalogId:out.receipt.catalogId,expectedRevision:closed.state.revision}));
++ const result=ok(await read({candidates:[...args.candidates].reverse()}));
++ assert.deepEqual(result.choice,got.choice);
++ assert.equal(reopened.state.sourceDocument,before.sourceDocument);
++ assert.deepEqual(reopened.state.timeline,before.timeline);
++ assert.deepEqual(reopened.state.reviews,before.reviews);
++ assert.equal(ok(await call(bucket,'studio_get_approved_image',{shotId,expectedPpfSha256:args.ppfSha256})).sha256,sha1);
++});
++test('can save neither as a deliberate draft decision; same save is idempotent',async()=>{
++ const {bucket,save,read}=await prepare();
++ const a=ok(await save({selectedCandidateId:null,note:'Neither frame quite holds the reveal.'})),state=bucket.map.get(active);
++ const b=ok(await save({expectedRevision:a.studioRevision,selectedCandidateId:null,note:'Neither frame quite holds the reveal.'}));
++ assert.deepEqual(b,a);assert.equal(bucket.map.get(active),state);
++ assert.equal(ok(await read()).choice.selectedCandidateId,null);
++});
++test('accepts the other still and replaces only this draft, not the registered image',async()=>{
++ const {bucket,args,save}=await prepare();
++ const initial=snapshot(bucket);
++ const first=ok(await save());
++ const other=ok(await save({expectedRevision:first.studioRevision,selectedCandidateId:args.candidates[1].id,note:'Prefer the quieter frame.'}));
++ assert.equal(snapshot(bucket).creativeShortlists.length,1);
++ assert.equal(other.choice.selectedCandidateId,args.candidates[1].id);
++ assert.deepEqual(stable(snapshot(bucket)),stable(initial));
++});
++test('rejects stale Studio/source revisions, wrong project, and mismatched shot without writes to the saved project',async()=>{
++ const {args,bucket,revision,save}=await prepare();
++ const before=bucket.map.get(active);
++ for(const [patch,msg] of [
++  [{expectedRevision:revision-1},/revision conflict/],
++  [{sourceRevision:3},/source changed/],
++  [{projectId:'unrelated'},/No authorized current shortlist source/],
++  [{ppfSha256:'f'.repeat(64)},/source changed/],
++  [{shot:2},/Candidate is unavailable/]
++ ]) blocked(await save(patch),msg);
++ assert.equal(bucket.map.get(active),before);
++});
++test('rejects duplicate, hidden action fields, missing note, wrong choice and unknown candidates',async()=>{
++ const {args,save,read}=await prepare();
++ blocked(await read({candidates:[args.candidates[0],args.candidates[0]]}),/Two distinct/);
++ blocked(await save({approve:true}),/Invalid exact shortlist scope/);
++ blocked(await save({note:' '}),/short note/);
++ blocked(await save({note:'x'.repeat(501)}),/short note/);
++ blocked(await save({selectedCandidateId:'registered-original'}),/Choose either/);
++ blocked(await read({candidates:[args.candidates[0],{id:'unknown',sha256:args.candidates[1].sha256}]}),/Candidate is unavailable/);
++});
++test('blocks a candidate whose stored bytes changed',async()=>{
++ const {args,bucket,save}=await prepare();
++ const altered=args.candidates[1].sha256;
++ const key=prefix+'image-candidates/'+altered+'.json';
++ await bucket.put(key,JSON.stringify({sha256:altered,dataUrl:'data:image/png;base64,'+png}));
++ blocked(await save(),/Candidate bytes changed/);
++});
++test('anonymous and another account cannot read the shortlist',async()=>{
++ const {bucket,args,save}=await prepare();ok(await save());
++ assert.equal((await call(bucket,readTool,args,null)).http,401);
++ blocked(await call(bucket,readTool,args,other),/No authorized current shortlist source/);
++});
++test('existing Studio web API calls the same handler and requires the existing origin guard',async()=>{
++ const {bucket,args}=await prepare();
++ const url='https://studio.example/studio/api/'+readTool;
++ const web=async(origin)=>worker.fetch(new Request(url,{method:'POST',
++  headers:{'oai-authenticated-user-id':actor,'x-plotpickle-action':'studio-v1',origin},
++  body:JSON.stringify(args)}),{BUCKET:bucket});
++ assert.equal((await web('https://elsewhere.example')).status,403);
++ const r=await web('https://studio.example');assert.equal(r.status,200);
++ assert.equal((await r.json()).choice,null);
++});
++test('simultaneous or stale saves cannot silently overwrite the first draft',async()=>{
++ const {bucket,read,save}=await prepare();
++ const [a,b]=await Promise.all([save(),save({selectedCandidateId:null,note:'Save neither instead'})]);
++ assert.equal([a,b].filter(x=>!x.isError).length,1);
++ assert.equal([a,b].filter(x=>x.isError).length,1);
++ assert.deepEqual(ok(await read()).choice,ok([a,b].find(x=>!x.isError)).choice);
++ assert.equal(snapshot(bucket).creativeShortlists.length,1);
++});
++
++test('signed-in MCP read returns two byte-exact image blocks in requested order', async ()=>{
++ const {args,read}=await prepare();
++ const a=await read();
++ assert.deepEqual(ok(a).imageOrder,args.candidates.map(i=>i.id));
++ assert.deepEqual(a.content.filter(x=>x.type==='image').map(x=>sha(bytes(x.data))),args.candidates.map(i=>i.sha256));
++ const reversed=[...args.candidates].reverse();
++ const b=await read({candidates:reversed});
++ assert.equal(ok(b).comparisonId,ok(a).comparisonId);
++ assert.deepEqual(b.content.filter(x=>x.type==='image').map(x=>sha(bytes(x.data))),reversed.map(i=>i.sha256));
++});
+diff --git a/worker/studio/studio.mjs b/worker/studio/studio.mjs
+index a6123e6..d58d134 100644
+--- a/worker/studio/studio.mjs
++++ b/worker/studio/studio.mjs
+@@ -1,3 +1,4 @@
++import { CREATIVE_SHORTLIST_TOOLS, READ_SHORTLIST, SAVE_SHORTLIST, shortlistService } from './creative-shortlist.mjs';
+ import { storyboardAudienceScript } from './storyboard-audience.mjs';
+ import { pacingPreviewScript } from './pacing-preview.mjs';
+ import { outlineHandoffScript, outlineHandoffStyle } from './outline-handoff.mjs';
+@@ -1671,6 +1672,7 @@ const jobGuard={expectedRevision:{type:'integer',minimum:0},ppfSha256:{type:'str
+ const properties={audioAssetId:{type:'string'},gainDb:{type:'number',minimum:-60,maximum:12},expectedRevision:{type:'integer',minimum:0},ppfSha256:{type:'string',pattern:'^[a-f0-9]{64}$'},operation:{type:'string',enum:['approve-lock','flag','unlock','edit-clip','add-cue','undo','resubmit','request-image','lock-audio','unlock-audio','attach-audio','detach-audio']},block:{type:'integer',minimum:1,maximum:24},miniBlock:{type:'integer',minimum:1,maximum:4},prompt:{type:'string',maxLength:6000},shot:{type:'integer',minimum:1,maximum:2400},kind:{type:'string',enum:['image','video']},mediaSha256:{type:'string'},reason:{type:'string',maxLength:1000},lane:{type:'string',enum:['video','dialogue','action','foley','ambience','music']},clipId:{type:'string'},startFrame:{type:'integer',minimum:0},durationFrames:{type:'integer',minimum:1},sourceInFrame:{type:'integer',minimum:0},muted:{type:'boolean'},label:{type:'string',maxLength:160}};
+ const STUDIO_TOOLS=[
+  STORY_GRAPH_TOOL,
++ ...CREATIVE_SHORTLIST_TOOLS,
+  ...CATALOG_TOOLS,
+  ...REGISTRY_TOOLS,
+  PLOTPICKLE_TOOL,
+@@ -1722,7 +1724,9 @@ async function studioCall(name,args,request,env){
+  if(definition.annotations.readOnlyHint===false)return withStudioWrite(request,env,()=>studioUnlockedCall(name,args,request,env),name);
+  return studioUnlockedCall(name,args,request,env);
+ }
++const creativeShortlistCall=shortlistService({readState,keyFor,candidateKey,hashBytes,digest});
+ async function studioUnlockedCall(name,args,request,env){
++ if(name===READ_SHORTLIST||name===SAVE_SHORTLIST)return creativeShortlistCall(name,args,request,env);
+  if(name===STORY_GRAPH_TOOL.name)return readStudioStoryGraph(request,args,{loadActive:async req=>(await readState(req,env)).state});
+  if(name==='studio_get_version_checkpoint')return versionCheckpoint(request,env,args);
+  if(name==='studio_compare_selected_source')return compareSelectedSource(request,env,args);
+@@ -1879,6 +1883,7 @@ export default {async fetch(request,env){
+   if(input.params?.uri!==RESOURCE_URI)break;
+   return rpc(id,{contents:[{uri:RESOURCE_URI,mimeType:'text/html;profile=mcp-app',text:WIDGET,_meta:{ui:{prefersBorder:true,csp:{connectDomains:['https://v3b.fal.media']}},'openai/widgetCSP':{connect_domains:['https://v3b.fal.media'],resource_domains:[]}}}]});
+  case 'tools/call':
++  if(input.params?.name===READ_SHORTLIST){try{const result=await creativeShortlistCall(READ_SHORTLIST,input.params.arguments||{},request,env,true);return rpc(id,{content:[{type:'text',text:'Exact comparison stills follow in imageOrder. Compare what each reveals or withholds; do not infer a choice.'},...result.images],structuredContent:result.structuredContent});}catch(e){return rpc(id,{content:[{type:'text',text:e.message}],isError:true});}}
+   if(STUDIO_TOOLS.some(t=>t.name===input.params?.name)){try{const data=await studioCall(input.params.name,input.params.arguments||{},request,env);const isHome=input.params.name==='open_chat_home'||input.params.name==='open_studio_home';if(isHome)console.info('plotpickle.home.launch requested',input.params.name==='open_chat_home'?'inline':'sidebar');const text=isHome?'Studio HOME launch requested. ChatGPT must render the five interactive cards. A successful tool response alone does not confirm they opened. If the cards are missing or ChatGPT reports an error, tell the user the interactive panel did not open and offer text navigation.':'PlotPickle Studio: '+input.params.name+'; saved Studio state, Library PPF separate.';return rpc(id,{content:[{type:'text',text}],structuredContent:data})}catch(e){return rpc(id,{content:[{type:'text',text:e.message}],isError:true})}} 
+   if(input.params?.name===CHECK.name){let studio;try{const observed=await readState(request,env);studio={authenticated:true,storageConnected:true,revision:observed.state.revision,sourcePpfSha256:observed.state.project?.ppfSha256||null,liveView:'/studio',libraryPpfWriteback:'not-connected'};}catch(e){studio={authenticated:false,storageConnected:false,error:e.message};}return rpc(id,{content:[{type:'text',text:'Private transfer service reached with authenticated caller. Original fal download, ChatGPT widget upload and independent Library readback are not yet verified.'}],structuredContent:{service:'plotpickle-transfer',authenticated:true,guide:'0.8.41',studioCompatibility:'2.0.39',transferTest:'not-verified',studio}});}
+   if(input.params?.name===TOOL.name){try{return rpc(id,prepareToolResult(input.params.arguments));}catch(e){return rpc(id,{content:[{type:'text',text:e.message}],isError:true});}}
