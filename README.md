@@ -14,7 +14,7 @@ PlotPickle Studio is a storytelling learning and creative development plugin for
 
 The goal is not to produce a perfect movie. It is to help you explore what works, refine your creative vision and build a compelling pitch package for a book, comic book, short story, feature-length film or episodic series.
 
-**[Website](https://plotpickle.com)** · [Studio HOME](https://plotpickle.com/home) · [Studio Editor](https://plotpickle.com/studio) · [Downloads](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases)
+**[Website](https://plotpickle.com)** · [Studio HOME](https://plotpickle.com/studio) · [Studio Editor](https://plotpickle.com/studio) · [Downloads](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases)
 
 - **Learn** — explore an expanding library of storytelling and creative development lessons.
 - **Experiment** — visualize ideas, characters, worlds and scenes; compare alternatives through trial and error.
@@ -115,9 +115,11 @@ The architecture includes two complementary feedback loops: the creator learns t
 
 | Surface | Version | Scope |
 | --- | --- | --- |
-| Private PlotPickle Studio plugin | **2.0.98** | Same private app binding; no new OAuth scopes |
-| Hosted PlotPickle Studio and MCP | **2.0.98** | Workspace: narrated Mini-Block previews |
-| Public GitHub ZIP | **2.0.98** | [Download the ZIP](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/v2.0.98/PlotPickle-Studio-2.0.98.zip) · [SHA-256](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/v2.0.98/SHA256SUMS.txt) |
+| Private PlotPickle Studio plugin | **2.0.99** | Same private app binding; no new OAuth scopes |
+| Hosted PlotPickle Studio and MCP | **2.0.99** | Workspace navigation and Chat-to-Workspace handoff |
+| Public GitHub ZIP | **2.0.99** | [Download the ZIP](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/v2.0.99/PlotPickle-Studio-2.0.99.zip) · [SHA-256](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/v2.0.99/SHA256SUMS.txt) |
+
+**2.0.99 scope:** Workspace navigation keeps Studio HOME, saved stories, Story Map, Shot Grid, Review and Editor on their intended routes. Chat can hand off to Workspace when a panel is unavailable. Native Chat panel rendering remains a known limitation. ChatGPT Library uses a manual handoff, and Connected Services provides information about available services.
 
 **2.0.98 scope:** In Workspace, open Outline or the Mini-Block Shot Grid and choose **Play with narration**. No in-chat panel is required, and this does not change the saved cut.
 

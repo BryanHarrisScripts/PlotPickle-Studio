@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.0.99
+
+- Keep Workspace HOME, Learn, REEL, ONCE and the Studio footer on their intended routes.
+- Distinguish saved Studio copies, manual ChatGPT Library handoff and explicit import. Show Connected Services as information.
+- Report saved-story coverage for each Mini-Block and give Editor, Pitch Package and Handoff distinct views.
+- Provide a deployment-specific Workspace fallback when Chat panels are unavailable. Native panel rendering remains unverified.
+
 ## 2.0.98
 
 - Add narrated Mini-Block previews to Workspace Outline and Storyboard. Use a private linked MP4 where available, or the saved stills. Story source, approvals and timeline are unchanged.

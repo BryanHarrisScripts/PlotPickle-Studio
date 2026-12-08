@@ -1,6 +1,6 @@
 {
   "schema": "plotpickle.engineering.release-index.v1",
-  "currentVersion": "2.0.98",
+  "currentVersion": "2.0.99",
   "storagePolicy": {
     "customArchivesPerRelease": 0,
     "bundlePrivateProjectAssets": false,
@@ -953,6 +953,30 @@
       "evidence": "Owner confirmed phone playback. Signed-in 2.0.98 staging replayed a privately linked exact MP4 and five narrated panels. All 39 worker regressions passed. The isolated Afterglow source and original rooftop MP4 fit the pinned action. Live coordination and linkage are separate.",
       "ownerReleaseApproval": "2026-12-08: Bryan authorized coordinated release following final staging and phone playback checks.",
       "recordDigest": "e0f88a10f94b44859d3cf2ff547f8f144e1ddc1e7de62a8a67a461bd93ad45dd"
+    },
+    {
+      "version": "2.0.99",
+      "state": "TESTED",
+      "change": "Workspace navigation, saved-story routes and deployment-specific Chat handoff.",
+      "surfaceLockRefs": [
+        "PP-SKIN-V2-HOME-LOCK-2026-11-13-01"
+      ],
+      "patternRefs": [
+        "skills/plotpickle-release-lock/SKILL.md"
+      ],
+      "inventionRefs": [],
+      "patentFilingRefs": [],
+      "checks": {
+        "unit": true,
+        "integration": true,
+        "preservation": true
+      },
+      "sourceFingerprint": "bb694eb7fb8e15beefcd2d405fcbfd93eca14f2a",
+      "rollbackRef": "Hosted Site version 93, source 2761387776b78665fac71c8b6b640f93d96dff6b; public ZIP v2.0.98, tag 01dd3f9acb662e9a2e1bbead400626d642218f31. Private plugin rollback release ID pending independent readback.",
+      "deploymentVerified": false,
+      "evidence": "Signed-in private QA v3 verified Workspace navigation, same-Site footer, Outline and Shot Grid audience comparison, fresh render replay and stale render blocking. Chat-to-Workspace handoff passed independently. Versioned worker regressions and Chromium fixture passed. Native Chat rendering is unverified.",
+      "ownerReleaseApproval": "2026-12-08: Bryan approved coordinated production promotion as a Workspace navigation release and deferred fresh-account installation. Creator lock remains pending the private plugin readback.",
+      "recordDigest": "574aece2f29d34d1c35c6bd13ba554120c6cd0af76e0a8a5ad18b426c184e756"
     }
   ]
 }
