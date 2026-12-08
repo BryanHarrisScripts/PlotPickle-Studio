@@ -956,7 +956,7 @@
     },
     {
       "version": "2.0.99",
-      "state": "TESTED",
+      "state": "LOCKED",
       "change": "Workspace navigation, saved-story routes and deployment-specific Chat handoff.",
       "surfaceLockRefs": [
         "PP-SKIN-V2-HOME-LOCK-2026-11-13-01"
@@ -972,11 +972,11 @@
         "preservation": true
       },
       "sourceFingerprint": "bb694eb7fb8e15beefcd2d405fcbfd93eca14f2a",
-      "rollbackRef": "Hosted Site version 93, source 2761387776b78665fac71c8b6b640f93d96dff6b; public ZIP v2.0.98, tag 01dd3f9acb662e9a2e1bbead400626d642218f31. Private plugin rollback release ID pending independent readback.",
+      "rollbackRef": "Hosted Sites version 93, source 2761387776b78665fac71c8b6b640f93d96dff6b; public tag v2.0.98 at 01dd3f9acb662e9a2e1bbead400626d642218f31; current private 2.0.98 release ScopedPluginRelease_74f253f004888191b368266b15744466, private archive SHA-256 a561c71d4578489776b5ba2d84d20c283f3eb041791b6752350db34649557686.",
       "deploymentVerified": false,
       "evidence": "Signed-in private QA v3 verified Workspace navigation, same-Site footer, Outline and Shot Grid audience comparison, fresh render replay and stale render blocking. Chat-to-Workspace handoff passed independently. Versioned worker regressions and Chromium fixture passed. Native Chat rendering is unverified.",
       "ownerReleaseApproval": "2026-12-08: Bryan approved coordinated production promotion as a Workspace navigation release and deferred fresh-account installation. Creator lock remains pending the private plugin readback.",
-      "recordDigest": "574aece2f29d34d1c35c6bd13ba554120c6cd0af76e0a8a5ad18b426c184e756"
+      "recordDigest": "706c822750115709f0ef043fa3d2783490928f3fd7352a4817e79ea636a751a6"
     }
   ]
 }
