@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.0.98
+
+- Add narrated Mini-Block previews to Workspace Outline and Storyboard. Use a private linked MP4 where available, or the saved stills. Story source, approvals and timeline are unchanged.
+- Update both surface sitemaps. No separate plugin or new Chat panel. Block and Sequence playback are follow-up work.
+
 ## 2.0.97
 
 - Add Hold or Cut? to Learn → Visual Storytelling. Compare how one second changes a scene. No saved project or editor changes.
