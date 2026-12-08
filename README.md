@@ -35,54 +35,58 @@ Choose **REEL** to develop a fictional story or **ONCE** to explore personal mem
 
 ## Surface sitemap
 
-Elara in Chat and Elara in Workspace share the same Studio backend. Start in Chat for conversation and guidance, or open the Workspace for visual review and editing. The two surfaces are not one-to-one.
+Elara in Chat and Elara in Workspace share the same Studio backend. Chat is for conversation and guidance. Workspace has the visual controls for checking, playing and editing your story. The two menus are not one-to-one.
 
 ### Elara in Chat
 
-In a regular ChatGPT conversation, select `@PlotPickle Studio` and ask to open **Home**. Chat reaches Studio through the hosted MCP connection. The entries below show what you can ask for; whether a panel renders depends on your ChatGPT account and client.
+In a regular ChatGPT conversation, select `@PlotPickle Studio` and ask to open **Home**. Chat reaches Studio through hosted MCP. Whether an interactive panel opens depends on your ChatGPT account and client.
 
 ```text
 ELARA IN CHAT · @PlotPickle Studio
 ├── HOME · Skin V2
-│   ├── 1. Meet Elara · creative collaboration in chat
-│   ├── 2. Learn · published storytelling topics and lessons
+│   ├── 1. Meet Elara · talk through the creative work
+│   ├── 2. Learn · topics and lessons
 │   ├── 3. Storyboard · REEL (film) or ONCE (personal story)
-│   ├── 4. Library / Your Stories · private Studio project catalogue
-│   │   └── Select source files in chat or import PPF/WebP from HOME
+│   ├── 4. Library / Your Stories · private Studio catalogue and source files
 │   └── 5. Connected Services · PlotPickle Studio and ChatGPT Space
-└── ASK ELARA
-    ├── Outline · read-only guidance in chat; visual panel in Workspace
-    ├── Story Map · request the whole-story structure
-    ├── Shot Grid · request the 25 positions in a Mini-Block
-    ├── Review / Editor · request the existing panel for shots and timeline
-    │   └── Pitch Edit · part of the timeline workflow
-    └── System Records · request the private Studio inventory
+└── ASK ELARA ABOUT YOUR SAVED STORY
+    ├── Outline · discuss the story in chat; open Workspace for the visual panel
+    ├── Story Map / Shot Grid · story structure and 25 positions per Mini-Block
+    ├── Review / Editor · request the shot-review and six-track editor panel
+    │   └── Pitch Edit · part of the editor workflow
+    └── System Records · inspect your private Studio inventory
 ```
+
+**Play with narration** runs in Workspace, not in the Chat panel. You do not need another plugin.
 
 ### Elara in Workspace
 
-Open [Studio in your browser](https://plotpickle.com/studio) and sign in. The Workspace reaches Studio through the Sites Web API. You don’t need to launch the ChatGPT plugin.
+Open [Studio in your browser](https://plotpickle.com/studio) and sign in. Workspace connects through the Sites Web API; no plugin launch is needed.
 
 ```text
 ELARA IN WORKSPACE · plotpickle.com/studio
 ├── HOME · Skin V2
-│   ├── 1. Meet Elara · open Elara’s introduction
-│   ├── 2. Learn · browse published topics and lessons
-│   ├── 3. Storyboard · REEL (film) or ONCE (personal story)
-│   ├── 4. Library / Your Stories · choose a saved Studio project
-│   └── 5. Connected Services · view spaces and optional connections
-└── WORKSPACE ENTRY POINTS
-    ├── Outline · compare saved passages across two adjacent Sequences
+│   ├── 1. Meet Elara · open Elara's introduction
+│   ├── 2. Learn · browse topics and lessons
+│   ├── 3. Storyboard · REEL / ONCE starting points and Your Stories
+│   ├── 4. Library / Your Stories · open or import a saved Studio project
+│   └── 5. Connected Services · Studio, ChatGPT Space and an optional tools guide
+└── SAVED STORY WORKSPACE
+    ├── Outline · compare saved passages at adjacent Sequence boundaries
+    │   └── Play with narration · hear saved action for the selected Mini-Block (2.0.98)
     ├── Story Map · 4 Acts → 12 Sequences → 24 Blocks → 96 Mini-Blocks
-    ├── Shot Grid · 25 planning positions per Mini-Block
-    │   └── Compare for the audience · two saved stills and linked passages
-    ├── Review / Editor · shot review and six-track timeline
-    │   └── Pitch package and Handoff and Assets · existing tabs
-    └── System Records · private Studio inventory from the footer
+    │   └── Shot Grid · 25 positions per Mini-Block
+    │       ├── Compare for the audience · compare saved stills and linked passages
+    │       ├── Pacing Preview · estimate timing without changing the cut
+    │       └── Play with narration · follow saved panels and linked MP4s (2.0.98)
+    ├── Review / Editor · inspect shots and work in the six-track timeline
+    │   └── Pitch package; Handoff and Assets
+    └── System Records · account-private inventory, from the footer
 ```
 
-Open [Outline](https://plotpickle.com/studio?surface=outline) from a saved story under **Storyboard → Your Stories**, or choose **Open Outline** from [Story Map](https://plotpickle.com/studio?surface=map). Find **Compare for the audience** in the [Mini-Block Shot Grid](https://plotpickle.com/studio?surface=grid). Both comparison panels are read-only and browser-only in 2.0.85.
+From a saved story, open [Story Map](https://plotpickle.com/studio?surface=map), then choose **Open Outline** or open a Mini-Block to its [Shot Grid](https://plotpickle.com/studio?surface=grid). The [Outline](https://plotpickle.com/studio?surface=outline) and Shot Grid each have their own read-only comparison view.
 
+For **Play with narration** in 2.0.98, Workspace uses one selected Mini-Block. It reads saved captions or narration where present, or explicitly identified, linked screenplay action. Verified, linked MP4s can play alongside the narration; otherwise use the saved stills. The preview does not edit the story, approve assets or change the timeline. Block and Sequence playback are follow-up work.
 
 ## PlotPickle Studio: Architecture & Workflow
 
