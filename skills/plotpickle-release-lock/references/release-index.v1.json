@@ -932,7 +932,7 @@
     },
     {
       "version": "2.0.98",
-      "state": "TESTED",
+      "state": "LOCKED",
       "change": "Narrated Mini-Block previews in Workspace Outline and Storyboard.",
       "surfaceLockRefs": [
         "PP-SKIN-V2-HOME-LOCK-2026-11-13-01"
@@ -947,12 +947,12 @@
         "integration": true,
         "preservation": true
       },
-      "sourceFingerprint": "40be92e9a33f42197ec0b0bbb2420b33f48f2b1b7d10714a1d8c0b8941d21135",
+      "sourceFingerprint": "3e27783018eec7d2c94ab8abdd5bae4acb7a1da36395bbab5fea851bd6e76bc9",
       "rollbackRef": "Public ZIP v2.0.97, private plugin 2.0.97, and hosted Site revision 92. No project or timeline schema migration.",
       "deploymentVerified": false,
-      "evidence": "Owner phone check passed. Signed-in private staging verified narration over MP4 and saved stills, and re-opened a private linked MP4. Live production and release coordination are not yet verified.",
+      "evidence": "Owner confirmed phone playback. Signed-in 2.0.98 staging replayed a privately linked exact MP4 and five narrated panels. All 39 worker regressions passed. The isolated Afterglow source and original rooftop MP4 fit the pinned action. Live coordination and linkage are separate.",
       "ownerReleaseApproval": "2026-12-08: Bryan authorized coordinated release following final staging and phone playback checks.",
-      "recordDigest": "b3cef5e81233fc55a3dfe43dc4fca5b13210eab95bc0b6df99c4c43527395b50"
+      "recordDigest": "e0f88a10f94b44859d3cf2ff547f8f144e1ddc1e7de62a8a67a461bd93ad45dd"
     }
   ]
 }
