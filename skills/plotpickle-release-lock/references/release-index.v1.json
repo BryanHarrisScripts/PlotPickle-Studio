@@ -1,6 +1,6 @@
 {
   "schema": "plotpickle.engineering.release-index.v1",
-  "currentVersion": "2.0.97",
+  "currentVersion": "2.0.98",
   "storagePolicy": {
     "customArchivesPerRelease": 0,
     "bundlePrivateProjectAssets": false,
@@ -929,6 +929,30 @@
       "evidence": "Canonical offline curriculum validation and hosted worker integration checks passed; isolated editor pilot passed. Public and installed smoke are separate.",
       "ownerReleaseApproval": "2026-12-07: Bryan approved the coordinated publication of Hold or Cut?",
       "recordDigest": "5357b263bb62aac469c3c0f9d9dd790e621236f6072116d3a8ec2117a76d3a90"
+    },
+    {
+      "version": "2.0.98",
+      "state": "TESTED",
+      "change": "Narrated Mini-Block previews in Workspace Outline and Storyboard.",
+      "surfaceLockRefs": [
+        "PP-SKIN-V2-HOME-LOCK-2026-11-13-01"
+      ],
+      "patternRefs": [
+        "skills/plotpickle-release-lock/SKILL.md"
+      ],
+      "inventionRefs": [],
+      "patentFilingRefs": [],
+      "checks": {
+        "unit": true,
+        "integration": true,
+        "preservation": true
+      },
+      "sourceFingerprint": "40be92e9a33f42197ec0b0bbb2420b33f48f2b1b7d10714a1d8c0b8941d21135",
+      "rollbackRef": "Public ZIP v2.0.97, private plugin 2.0.97, and hosted Site revision 92. No project or timeline schema migration.",
+      "deploymentVerified": false,
+      "evidence": "Owner phone check passed. Signed-in private staging verified narration over MP4 and saved stills, and re-opened a private linked MP4. Live production and release coordination are not yet verified.",
+      "ownerReleaseApproval": "2026-12-08: Bryan authorized coordinated release following final staging and phone playback checks.",
+      "recordDigest": "b3cef5e81233fc55a3dfe43dc4fca5b13210eab95bc0b6df99c4c43527395b50"
     }
   ]
 }
