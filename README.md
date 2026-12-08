@@ -115,9 +115,11 @@ The architecture includes two complementary feedback loops: the creator learns t
 
 | Surface | Version | Scope |
 | --- | --- | --- |
-| Private PlotPickle Studio plugin | **2.0.97** | Same private app binding; no new OAuth scopes |
-| Hosted PlotPickle Studio and MCP | **2.0.97** | Learn: Hold or Cut? |
-| Public GitHub ZIP | **2.0.97** | [Download the ZIP](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/v2.0.97/PlotPickle-Studio-2.0.97.zip) · [SHA-256](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/v2.0.97/SHA256SUMS.txt) |
+| Private PlotPickle Studio plugin | **2.0.98** | Same private app binding; no new OAuth scopes |
+| Hosted PlotPickle Studio and MCP | **2.0.98** | Workspace: narrated Mini-Block previews |
+| Public GitHub ZIP | **2.0.98** | [Download the ZIP](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/v2.0.98/PlotPickle-Studio-2.0.98.zip) · [SHA-256](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/v2.0.98/SHA256SUMS.txt) |
+
+**2.0.98 scope:** In Workspace, open Outline or the Mini-Block Shot Grid and choose **Play with narration**. No in-chat panel is required, and this does not change the saved cut.
 
 The [Story Knowledge Graph](https://github.com/BryanHarrisScripts/PlotPickle-Studio/pull/59) reads the signed-in account’s active saved source. It gives exact scene and passage references when evidence exists, rejects stale revisions, and does not edit stories or infer canon. The existing ChatGPT plugin and browser Studio views share the same Sites backend. Post-release Codex check: 2.0.72 launched, but the graph tool was not exposed in Chat. This release does not change the deferred “Couldn’t open app” handoff. The 200 catalogue references stay link-only; the ZIP contains no screenplay PDFs.
 
