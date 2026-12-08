@@ -39,7 +39,7 @@ Elara in Chat and Elara in Workspace share the same Studio backend. Chat is for 
 
 ### Elara in Chat
 
-In a regular ChatGPT conversation, select `@PlotPickle Studio` and ask to open **Home**. Chat reaches Studio through hosted MCP. Whether an interactive panel opens depends on your ChatGPT account and client.
+In a regular ChatGPT conversation, select `@PlotPickle Studio` and ask to open **Home**. Chat reaches Studio through hosted MCP. Whether an interactive panel opens depends on your ChatGPT account and client. If the cards fail to display, use [signed-in Studio Workspace](https://plotpickle.com/studio).
 
 ```text
 ELARA IN CHAT · @PlotPickle Studio
@@ -47,7 +47,7 @@ ELARA IN CHAT · @PlotPickle Studio
 │   ├── 1. Meet Elara · talk through the creative work
 │   ├── 2. Learn · topics and lessons
 │   ├── 3. Storyboard · REEL (film) or ONCE (personal story)
-│   ├── 4. Library / Your Stories · private Studio catalogue and source files
+│   ├── 4. Library / Your Stories · open a saved Studio copy or select files in ChatGPT
 │   └── 5. Connected Services · PlotPickle Studio and ChatGPT Space
 └── ASK ELARA ABOUT YOUR SAVED STORY
     ├── Outline · discuss the story in chat; open Workspace for the visual panel
@@ -69,7 +69,7 @@ ELARA IN WORKSPACE · plotpickle.com/studio
 │   ├── 1. Meet Elara · open Elara's introduction
 │   ├── 2. Learn · browse topics and lessons
 │   ├── 3. Storyboard · REEL / ONCE starting points and Your Stories
-│   ├── 4. Library / Your Stories · open or import a saved Studio project
+│   ├── 4. Library / Your Stories · open a saved Studio copy or import PPF and media
 │   └── 5. Connected Services · Studio, ChatGPT Space and an optional tools guide
 └── SAVED STORY WORKSPACE
     ├── Outline · compare saved passages at adjacent Sequence boundaries
@@ -80,7 +80,7 @@ ELARA IN WORKSPACE · plotpickle.com/studio
     │       ├── Pacing Preview · estimate timing without changing the cut
     │       └── Play with narration · follow saved panels and linked MP4s (2.0.98)
     ├── Review / Editor · inspect shots and work in the six-track timeline
-    │   └── Pitch package; Handoff and Assets
+    │   └── Pitch Package; Handoff and Assets
     └── System Records · account-private inventory, from the footer
 ```
 
