@@ -1,0 +1,58 @@
+name: Publish verified PlotPickle Studio 2.0.98
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/plotpickle-public-2098.yml']
+permissions:
+  contents: read
+jobs:
+  publish:
+    if: github.repository == 'BryanHarrisScripts/PlotPickle-Studio' && github.event.before == 'b92ad8b186644000727a5446b7aab26292a00e12'
+    runs-on: ubuntu-latest
+    concurrency: plotpickle-public-release-2-0-98
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: BryanHarrisScripts/PlotPickle-Studio
+      TAG: v2.0.98
+      FILE: PlotPickle-Studio-2.0.98.zip
+      SHA256: 147de56c9023b1527bee31a3af6e23b29f024d4eac6b3f5c9ab5f2673022e93f
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Verify the merged release source and accepted package
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          for try in 1 2 3; do
+            if gh api "repos/$GH_REPO/pulls/128" | jq -e --arg sha "$GITHUB_SHA" '.merged and .merge_commit_sha == $sha and .base.ref == "main"'; then break; fi
+            if [ "$try" = 3 ]; then exit 1; fi
+            sleep 3
+          done
+          python3 skills/plotpickle-release-lock/scripts/release_lock.py check --version 2.0.98
+          python3 scripts/package_studio_download.py --tag "$TAG"
+          python3 scripts/verify_release_sync.py --version 2.0.98
+          cd dist
+          printf '%s  %s\n' "$SHA256" "$FILE" | diff - SHA256SUMS.txt
+          sha256sum -c SHA256SUMS.txt
+      - name: Publish once and re-download the verified release
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd dist
+          if gh release view "$TAG" >/dev/null 2>&1; then exit 1; fi
+          if git ls-remote --exit-code --tags "https://github.com/$GH_REPO.git" "refs/tags/$TAG" >/dev/null; then exit 1; else test "$?" = 2; fi
+          gh release create "$TAG" --target "$GITHUB_SHA" --title "PlotPickle Studio 2.0.98" --draft --notes "Play with narration in the Workspace Outline or Mini-Block Shot Grid. Use verified, privately linked MP4s or saved stills. No extra plugin, source edit or timeline change. Block and Sequence playback are follow-up work." "$FILE" SHA256SUMS.txt
+          gh release view "$TAG" --json isDraft,assets | jq -e --arg file "$FILE" '.isDraft and ([.assets[].name] | sort) == ([$file,"SHA256SUMS.txt"] | sort)'
+          mkdir "$RUNNER_TEMP/draft-check" "$RUNNER_TEMP/live-check"
+          gh release download "$TAG" --dir "$RUNNER_TEMP/draft-check"
+          for asset in "$FILE" SHA256SUMS.txt; do cmp "$asset" "$RUNNER_TEMP/draft-check/$asset"; done
+          gh release edit "$TAG" --draft=false --latest
+          test "$(gh api "repos/$GH_REPO/git/ref/tags/$TAG" --jq '.object.sha')" = "$GITHUB_SHA"
+          for asset in "$FILE" SHA256SUMS.txt; do
+            curl --fail --location --silent --show-error --retry 3 "https://github.com/$GH_REPO/releases/download/$TAG/$asset" -o "$RUNNER_TEMP/live-check/$asset"
+            cmp "$asset" "$RUNNER_TEMP/live-check/$asset"
+          done
