@@ -16,6 +16,8 @@ PlotPickle Studio is a storytelling learning and creative development plugin for
 
 The goal is not to produce a perfect movie. It is to help you explore what works, refine your creative vision and build a compelling pitch package for a book, comic book, short story, feature-length film or episodic series.
 
+PlotPickle Studio is an open-source film school where you learn by making something of your own. Bring a story idea or a script, and work with Elara, your AI creative partner, to shape the story, storyboard key scenes, and build a visual pitch you can share.
+
 **[Website](https://plotpickle.com)** · [Studio HOME](https://plotpickle.com/studio) · [Studio Editor](https://plotpickle.com/studio) · [Downloads](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases)
 
 - **Learn** — explore an expanding library of storytelling and creative development lessons.
