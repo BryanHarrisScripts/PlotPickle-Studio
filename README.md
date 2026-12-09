@@ -2,7 +2,7 @@
 
 PlotPickle Studio is an open-source film school where you learn by making something of your own. Bring a story idea or a script, and work with Elara, your AI creative partner, to shape the story, storyboard key scenes, and build a visual pitch you can share.
 
-**Quick install:** [Install from ZIP](#set-up-from-a-zip) · [Install with Dot](#install-with-dot)
+**Quick install:** [Install from ZIP](#set-up-from-a-zip) · [Install with Dot](#install-with-dot) · [Release history](CHANGELOG.md)
 
 <p align="left">
   <img src="assets/studio-logo.png" alt="PlotPickle Studio" width="320">
@@ -123,51 +123,7 @@ The architecture includes two complementary feedback loops: the creator learns t
 | Hosted PlotPickle Studio and MCP | **2.0.99** | Workspace navigation and Chat-to-Workspace handoff |
 | Public GitHub ZIP | **2.0.99** | [Download the ZIP](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/v2.0.99/PlotPickle-Studio-2.0.99.zip) · [SHA-256](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/v2.0.99/SHA256SUMS.txt) |
 
-**2.0.99 scope:** Workspace navigation keeps Studio HOME, saved stories, Story Map, Shot Grid, Review and Editor on their intended routes. Chat can hand off to Workspace when a panel is unavailable. Native Chat panel rendering remains a known limitation. ChatGPT Library uses a manual handoff, and Connected Services provides information about available services.
-
-**2.0.98 scope:** In Workspace, open Outline or the Mini-Block Shot Grid and choose **Play with narration**. No in-chat panel is required, and this does not change the saved cut.
-
-The [Story Knowledge Graph](https://github.com/BryanHarrisScripts/PlotPickle-Studio/pull/59) reads the signed-in account’s active saved source. It gives exact scene and passage references when evidence exists, rejects stale revisions, and does not edit stories or infer canon. The existing ChatGPT plugin and browser Studio views share the same Sites backend. Post-release Codex check: 2.0.72 launched, but the graph tool was not exposed in Chat. This release does not change the deferred “Couldn’t open app” handoff. The 200 catalogue references stay link-only; the ZIP contains no screenplay PDFs.
-
-**2.0.77 scope:** Open **Story Map → Audience Experience overlay** in hosted Studio or the existing embedded Studio view. Select any of the 24 Blocks, open one of the nine Audience Psychology lessons, and try qualitative marks for intended tone, intensity or curiosity. Marks are temporary and session-local; unmarked Blocks stay blank, and optional reference arcs are examples, not measurements. The release preserves all 94 lessons across 15 topics, the existing connection, and saved stories. [Issue #40](https://github.com/BryanHarrisScripts/PlotPickle-Studio/issues/40) covers the curriculum and overlay; [#70](https://github.com/BryanHarrisScripts/PlotPickle-Studio/issues/70) tracks the other integrations separately.
-
-**2.0.74 scope:** The optional Complementary Plugins guide explains Modem, Google Docs and Drive. The website and Studio cards are informational. Chat may show a green check only for a specific connection it can verify in the current conversation. No provider is installed or embedded; actual cross-plugin asset transfer remains separate.
-
-**2.0.97 scope:** In Learn → **Visual Storytelling**, open **Hold or Cut?** Compare two cuts of the same original example and discuss your choice with Elara. [Watch A and B](https://plotpickle.com/learn/hold-or-cut/). No saved story is touched.
-
-**2.0.96 scope:** Review one subject across two adjacent saved scenes in Studio Chat. Elara uses only those scenes, cites the source, and keeps claims and questions separate from facts. No story edits, new OAuth scopes, or automatic canon. [Continuity details](docs/developer-briefs/story-bible-scoped-continuity-release.md).
-
-**2.0.95 scope:** Compare two existing stills for one storyboard beat and reopen a draft choice and short note, including a deliberate choice of neither. The original, screenplay and timeline are not changed. [WC-11 details](docs/developer-briefs/wc11-creative-shortlist.md).
-
-**2.0.94 scope:** Studio can reopen the exact approved storyboard PNG from a verified native PPF without requiring a separate Story Vault binding. A bound Story Vault still takes priority. No project data or approval is changed by retrieval. [WC-09 details](docs/developer-briefs/wc09-approved-original-readback.md).
-
-**2.0.93 scope:** The private Studio plugin can use the existing authenticated PlotPickle Sites app for live `/systemhealth` checks. The downloadable ZIP retains its portable OAuth MCP configuration and does not bundle an account app binding.
-
-**2.0.92 scope:** A Story Map Block audit now counts passages before the first numbered scene separately instead of blocking the entire Block. This material is not treated as numbered-scene evidence. Saved stories and the edit stay unchanged. See [PR #114](https://github.com/BryanHarrisScripts/PlotPickle-Studio/pull/114).
-
-**2.0.91 scope:** HOME and poster guidance use the verified published Learn catalogue. If live counts are unavailable, the plugin labels verified packaged counts or leaves the numbers out. No lessons or topics changed. See [PR #112](https://github.com/BryanHarrisScripts/PlotPickle-Studio/pull/112).
-
-**2.0.90 scope:** In a signed-in ChatGPT conversation with **@PlotPickle Studio**, ask for the **Structural Score** for the selected saved story. It reports the original five-factor score and its evidence status. It does not change the story, replace the 24-block Story Completion dashboard, or affect Workspace Pacing Preview. See [PR #106](https://github.com/BryanHarrisScripts/PlotPickle-Studio/pull/106).
-
-**2.0.87 scope:** In [Studio in the browser](https://plotpickle.com/studio), go to **Learn → Find a screenplay**. Search by partial title or browse 200 existing references, then open the source link yourself. In a fresh Chat with **@PlotPickle Studio**, ask Elara about **The Second Chime, Original study draft v1** for read-only Q&A with page, scene, and passage citations. The original example is bundled as text; the 200 external titles are link-only and are not imported or analyzed. See [#47](https://github.com/BryanHarrisScripts/PlotPickle-Studio/issues/47).
-
-**2.0.86 scope:** In Learn → **Structure and 24 Blocks**, open **Same Words, Different Story**. Compare two orders of the same excerpts without rewriting a word. Choose ONCE for a personal story or REEL for a screenplay. Nothing is saved or rearranged. See [#99](https://github.com/BryanHarrisScripts/PlotPickle-Studio/issues/99).
-
-**2.0.85 scope:** In [Studio in the browser](https://plotpickle.com/studio), use **Outline** to compare saved passages across two adjacent Sequences, or **Mini-Block Storyboard → Storyboard: Compare for the audience** to inspect two verified saved stills and their source links. These are read-only, browser-first panels; embedded ChatGPT rendering remains deferred. This release does not add Editor, Revision, or Pitch work, new MCP tools, or saved writes. See [#70](https://github.com/BryanHarrisScripts/PlotPickle-Studio/issues/70).
-
-**2.0.84 scope:** Ask Elara for a read-only structural report card. It shows creator-confirmed completion per Block, an equal-weight average across all 24 Blocks, and a 120-page planning equivalent. Unreviewed work stays unknown or shown as a range. Draft coverage, evidence findings and completion are separate; no story quality grade or saved script/cut changes. See [#81](https://github.com/BryanHarrisScripts/PlotPickle-Studio/issues/81).
-
-**2.0.83 scope:** Ask Elara to compare reversing two adjacent saved Story Map Blocks. The read-only preview shows split scenes and cited dependencies that would be reversed without changing the saved script or cut. This release does not move material or assume a swap is safe. See [#81](https://github.com/BryanHarrisScripts/PlotPickle-Studio/issues/81).
-
-**2.0.82 scope:** Ask Elara what the audience learns and when in one saved Story Map Block. The read-only audit distinguishes clues, reveals, repeats, and payoffs; missing or conflicting evidence stays unknown. Three companion exercises are included in LEARN lessons 28, 58, and 88. No story edits, audience score, or new MCP tool. See [#81](https://github.com/BryanHarrisScripts/PlotPickle-Studio/issues/81).
-
-**2.0.81 scope:** Ask Elara to trace one character’s goals, choices and turning points in a selected saved Story Map Block. The read-only preview separates the character’s own words from another speaker’s claims and from interpretation. Proposed turning points cite saved actions before and after. Nothing becomes canon or changes the story. See [#81](https://github.com/BryanHarrisScripts/PlotPickle-Studio/issues/81).
-
-**2.0.80 scope:** Ask Elara to audit one of the 24 Story Map Blocks in your active saved story. The saved map determines which passages belong, even when a scene spans Blocks. Findings cite in-Block evidence and leave unobserved payoffs unknown. No scene-count limit, project writes, new MCP tools or score. See [#81](https://github.com/BryanHarrisScripts/PlotPickle-Studio/issues/81).
-
-**2.0.79 scope:** Scene Audit Preview uses the selected, saved Studio copy to cite causality and setup/payoff without changing the story. Ask Elara to audit one scene and name the active saved story. Exact source and Python execution are required; missing evidence stays unknown. No universal score, Story Graph rollout, or new provider. See [#29](https://github.com/BryanHarrisScripts/PlotPickle-Studio/issues/29).
-
-**2.0.78 scope:** Adds *Plan the Move: Who Knows What, When?* to Visual Storytelling. Compare horror and comedy treatments of a character entrance and review opening, midpoint, and closing frames. The Story Graph prototype remains development-only. See [#74](https://github.com/BryanHarrisScripts/PlotPickle-Studio/issues/74).
+[View release history](CHANGELOG.md)
 
 ## Public downloads
 
