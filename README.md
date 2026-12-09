@@ -1,3 +1,7 @@
+<p align="left">
+  <img src="assets/studio-logo.png" alt="PlotPickle Studio" width="320">
+</p>
+
 # PlotPickle Studio
 
 PlotPickle Studio is an open-source film school where you learn by making something of your own. Bring a story idea or a script, and work with Elara, your AI creative partner, to shape the story, storyboard key scenes, and build a visual pitch you can share.
@@ -5,10 +9,6 @@ PlotPickle Studio is an open-source film school where you learn by making someth
 **Quick install:** [Install from ZIP](#set-up-from-a-zip) · [Install with Dot](#install-with-dot) · [Release history](CHANGELOG.md)
 
 **Quick links:** [Website](https://plotpickle.com) · [Studio HOME](https://plotpickle.com/studio) · [Studio Editor](https://plotpickle.com/studio) · [Downloads](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases)
-
-<p align="left">
-  <img src="assets/studio-logo.png" alt="PlotPickle Studio" width="320">
-</p>
 
 **Your story. Your decisions. Your cut.**
 
