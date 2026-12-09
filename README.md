@@ -10,7 +10,7 @@ PlotPickle Studio is an open-source film school where you learn by making someth
 
 **Quick links:** [Website](https://plotpickle.com) · [Studio HOME](https://plotpickle.com/home) · [Studio Editor](https://plotpickle.com/studio) · [Downloads](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases)
 
-**Open-source plugin**
+### Open-source plugin
 
 PlotPickle Studio is an open-source project available for personal installation and community testing through ChatGPT’s **Plugins → Personal** area. This repository provides source code, documentation and downloadable releases. Access depends on ChatGPT account permissions and the Studio connection. Published material is governed by its applicable licence.
 
@@ -31,13 +31,11 @@ The goal is not to produce a perfect movie. It is to help you explore what works
 
 The PlotPickle Slack community is a place to meet other storytellers, swap pitch feedback, and talk about what you’re making. Joining is optional. Studio projects are not shared with Slack. ([PlotPickle Slack community](https://join.slack.com/t/plotpicklestudio/shared_invite/zt-4jeulmp4h-fV7f8ix5PKn29pmDnYA2Zg))
 
-## A system that grows with you
-
-Choose **REEL** to develop a fictional story or **ONCE** to explore personal memories and life stories. Both encourage learning by doing. The curriculum and Elara's creative guidance can expand as storytelling techniques, research and AI capabilities evolve.
-
 ## Surface sitemap
 
 Elara in Chat and Elara in Workspace share the same Studio backend. Chat is for conversation and guidance. Workspace has the visual controls for checking, playing and editing your story. The two menus are not one-to-one.
+
+Choose **REEL** to develop a fictional story or **ONCE** to explore personal memories and life stories. Both encourage learning by doing. The curriculum and Elara's creative guidance can expand as storytelling techniques, research and AI capabilities evolve.
 
 ### Elara in Chat
 
@@ -90,16 +88,14 @@ From a saved story, open Story Map, then choose **Open Outline** or open a Mini-
 
 For **Play with narration** in 2.0.98, Workspace uses one selected Mini-Block. It reads saved captions or narration where present, or explicitly identified, linked screenplay action. Verified, linked MP4s can play alongside the narration; otherwise use the saved stills. The preview does not edit the story, approve assets or change the timeline. Block and Sequence playback are follow-up work.
 
-## PlotPickle Studio: Architecture & Workflow
-
-*How we build it and how storytellers use it.*
-
-![PlotPickle Studio workflow: contributors build and release through Codex, GitHub, Plugin Creator, and Sites. Storytellers choose Elara in Chat via hosted MCP or Elara in Workspace via the Sites Web API. Both reach the same Studio backend.](assets/plotpickle-studio-architecture-workflow.webp)
-
 **Choose where to start:**
 
 - **Elara in Chat:** In ChatGPT, select `@PlotPickle Studio` and ask to open **Home**. Stay in the conversation to brainstorm, get feedback, or work through a lesson. The plugin reaches Studio tools through hosted MCP. Available panels depend on your ChatGPT account and where you’re using it.
 - **Elara in Workspace:** Open Studio in your browser and sign in. Use the visual workspace to compare storyboard shots, review assets, or edit the timeline. It reaches the same Studio backend through the Sites Web API; you don't need to invoke the plugin to open the workspace. ([Studio Workspace](https://plotpickle.com/studio))
+
+<a name="plotpickle-studio-architecture--workflow"></a>
+
+![PlotPickle Studio workflow: contributors build and release through Codex, GitHub, Plugin Creator, and Sites. Storytellers choose Elara in Chat via hosted MCP or Elara in Workspace via the Sites Web API. Both reach the same Studio backend.](assets/plotpickle-studio-architecture-workflow.webp)
 
 The private plugin update, hosted Studio deployment, and public ZIP are separate release steps. You don’t need GitHub or any of the optional tools to use Studio. For contributors, a Dot can check the backend through MCP, but verifying that the installed plugin or its panels work takes a separate ChatGPT test with the plugin selected.
 
