@@ -8,7 +8,7 @@ PlotPickle Studio is an open-source film school where you learn by making someth
 
 **Quick install:** [Install from ZIP](#set-up-from-a-zip) · [Install with Dot](#install-with-dot) · [Release history](CHANGELOG.md)
 
-**Quick links:** [Website](https://plotpickle.com) · [Studio HOME](https://plotpickle.com/studio) · [Studio Editor](https://plotpickle.com/studio) · [Downloads](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases)
+**Quick links:** [Website](https://plotpickle.com) · [Studio HOME](https://plotpickle.com/home) · [Studio Editor](https://plotpickle.com/studio) · [Downloads](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases)
 
 **Your story. Your decisions. Your cut.**
 
