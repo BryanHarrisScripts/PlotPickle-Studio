@@ -29,7 +29,7 @@ The goal is not to produce a perfect movie. It is to help you explore what works
 
 ## Community
 
-[Join the PlotPickle Slack community](https://join.slack.com/t/plotpicklestudio/shared_invite/zt-4jeulmp4h-fV7f8ix5PKn29pmDnYA2Zg) to meet other storytellers, swap pitch feedback, and talk about what you’re making. Joining is optional. Studio projects are not shared with Slack.
+The PlotPickle Slack community is a place to meet other storytellers, swap pitch feedback, and talk about what you’re making. Joining is optional. Studio projects are not shared with Slack. ([PlotPickle Slack community](https://join.slack.com/t/plotpicklestudio/shared_invite/zt-4jeulmp4h-fV7f8ix5PKn29pmDnYA2Zg))
 
 ## A system that grows with you
 
@@ -41,7 +41,7 @@ Elara in Chat and Elara in Workspace share the same Studio backend. Chat is for 
 
 ### Elara in Chat
 
-In a regular ChatGPT conversation, select `@PlotPickle Studio` and ask to open **Home**. Chat reaches Studio through hosted MCP. Whether an interactive panel opens depends on your ChatGPT account and client. If the cards fail to display, use [signed-in Studio Workspace](https://plotpickle.com/studio).
+In a regular ChatGPT conversation, select `@PlotPickle Studio` and ask to open **Home**. Chat reaches Studio through hosted MCP. Whether an interactive panel opens depends on your ChatGPT account and client. If the cards don’t appear, open Studio Workspace and sign in. ([Studio Workspace](https://plotpickle.com/studio))
 
 ```text
 ELARA IN CHAT · @PlotPickle Studio
@@ -63,7 +63,7 @@ ELARA IN CHAT · @PlotPickle Studio
 
 ### Elara in Workspace
 
-Open [Studio in your browser](https://plotpickle.com/studio) and sign in. Workspace connects through the Sites Web API; no plugin launch is needed.
+Open Studio in your browser and sign in. Workspace connects through the Sites Web API; no plugin launch is needed. ([Studio Workspace](https://plotpickle.com/studio))
 
 ```text
 ELARA IN WORKSPACE · plotpickle.com/studio
@@ -86,7 +86,7 @@ ELARA IN WORKSPACE · plotpickle.com/studio
     └── System Records · account-private inventory, from the footer
 ```
 
-From a saved story, open [Story Map](https://plotpickle.com/studio?surface=map), then choose **Open Outline** or open a Mini-Block to its [Shot Grid](https://plotpickle.com/studio?surface=grid). The [Outline](https://plotpickle.com/studio?surface=outline) and Shot Grid each have their own read-only comparison view.
+From a saved story, open Story Map, then choose **Open Outline** or open a Mini-Block to see its Shot Grid. Outline and Shot Grid each have their own read-only comparison view. ([Story Map](https://plotpickle.com/studio?surface=map) · [Shot Grid](https://plotpickle.com/studio?surface=grid) · [Outline](https://plotpickle.com/studio?surface=outline))
 
 For **Play with narration** in 2.0.98, Workspace uses one selected Mini-Block. It reads saved captions or narration where present, or explicitly identified, linked screenplay action. Verified, linked MP4s can play alongside the narration; otherwise use the saved stills. The preview does not edit the story, approve assets or change the timeline. Block and Sequence playback are follow-up work.
 
@@ -99,7 +99,7 @@ For **Play with narration** in 2.0.98, Workspace uses one selected Mini-Block. I
 **Choose where to start:**
 
 - **Elara in Chat:** In ChatGPT, select `@PlotPickle Studio` and ask to open **Home**. Stay in the conversation to brainstorm, get feedback, or work through a lesson. The plugin reaches Studio tools through hosted MCP. Available panels depend on your ChatGPT account and where you’re using it.
-- **Elara in Workspace:** Open [Studio in your browser](https://plotpickle.com/studio) and sign in. Use the visual workspace to compare storyboard shots, review assets, or edit the timeline. It reaches the same Studio backend through the Sites Web API; you don't need to invoke the plugin to open the workspace.
+- **Elara in Workspace:** Open Studio in your browser and sign in. Use the visual workspace to compare storyboard shots, review assets, or edit the timeline. It reaches the same Studio backend through the Sites Web API; you don't need to invoke the plugin to open the workspace. ([Studio Workspace](https://plotpickle.com/studio))
 
 The private plugin update, hosted Studio deployment, and public ZIP are separate release steps. You don’t need GitHub or any of the optional tools to use Studio. For contributors, a Dot can check the backend through MCP, but verifying that the installed plugin or its panels work takes a separate ChatGPT test with the plugin selected.
 
@@ -125,18 +125,18 @@ The architecture includes two complementary feedback loops: the creator learns t
 
 ## Public downloads
 
-Download the ZIP and its matching SHA-256 checksum from [GitHub Releases](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/latest). Keep the public download tag separate from the private installed plugin and hosted runtime versions in `/systemhealth`. Browser launch and coordinated acceptance are tracked in the [engineering queue](https://github.com/BryanHarrisScripts/PlotPickle-Studio/issues/37).
+Download the ZIP and its matching SHA-256 checksum from GitHub Releases. Keep the public download tag separate from the private installed plugin and hosted runtime versions in `/systemhealth`. The engineering queue tracks browser launch and coordinated acceptance. ([GitHub Releases](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/latest) · [Engineering queue](https://github.com/BryanHarrisScripts/PlotPickle-Studio/issues/37))
 
 ## Install in ChatGPT
 
-1. Sign in to [ChatGPT](https://chatgpt.com/) with the account you want to use.
+1. Sign in to ChatGPT with the account you want to use. ([ChatGPT](https://chatgpt.com/))
 2. Open **Plugins → Personal**. Under **Created by you**, select **PlotPickle Studio** if it is already listed.
 3. Select **Install plugin** or the **+** button if shown. If prompted to connect to Studio, review the permissions and follow the ChatGPT sign-in prompts.
 4. Start a conversation, type `@PlotPickle Studio`, select the plugin, and ask **Open Studio HOME**.
 
 ### Set up from a ZIP
 
-Download the latest published package from [GitHub Releases](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases). Setup depends on account permissions and Studio connection access.
+Download the latest published package from GitHub Releases. Setup depends on account permissions and Studio connection access. ([GitHub Releases](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases))
 
 1. Open the release page above and download the plugin ZIP from **Assets** (not GitHub's automatically generated source-code ZIP).
 2. Compare the ZIP's SHA-256 checksum with the checksum supplied with the release.
@@ -167,27 +167,27 @@ https://plotpickle.com/studio
 The browser workspace is a separate option, not a successful plugin test.
 ```
 
-The v2.0.57 and v2.0.58 releases are superseded by v2.0.59. The archived v2.0.55 ZIP uses a retired Studio connection and should not be used for new installations. For future updates, check [GitHub Releases](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/latest).
+The v2.0.57 and v2.0.58 releases are superseded by v2.0.59. The archived v2.0.55 ZIP uses a retired Studio connection and should not be used for new installations. Check GitHub Releases for future updates. ([GitHub Releases](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/latest))
 
-The current downloadable package uses the existing Studio connection. Check [the latest published release](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/latest) for the package version and checksum. Ordinary Chat verification of exact approved-reference delivery and Save → Lock is pending post-install testing. Connected Services lists PlotPickle Studio and ChatGPT Space; optional providers are managed through their own ChatGPT plugins. Save → Lock is designed to verify the exact PPF and original image in the private Studio working copy. Release notes report passing automated checks; signed-in production acceptance remains pending. Setup depends on account permissions and access to the Studio connection.
+The current downloadable package uses the existing Studio connection. The latest published release includes the package version and checksum. Ordinary Chat verification of exact approved-reference delivery and Save → Lock is pending post-install testing. Connected Services lists PlotPickle Studio and ChatGPT Space; optional providers are managed through their own ChatGPT plugins. Save → Lock is designed to verify the exact PPF and original image in the private Studio working copy. Release notes report passing automated checks; signed-in production acceptance remains pending. Setup depends on account permissions and access to the Studio connection. ([Latest published release](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/latest))
 
 [OpenAI’s plugin installation and setup instructions](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt)
 
-For release packaging and verification, see [RELEASES.md](RELEASES.md).
+The version archive covers release packaging and verification. ([RELEASES.md](RELEASES.md))
 
 ## Credits and sources
 
 - **Bryan Harris** created PlotPickle’s 24 Blocks story structure, the framework behind the Studio Story Map.
-- **Dylan Tarre**: PlotPickle’s Animation & Motion Intelligence V1 adapts selected material from [Animation Principles Skill Marketplace](https://github.com/dylantarre/animation-principles) under MIT. The foundational animation principles are credited to **Frank Thomas and Ollie Johnston**, authors of *The Illusion of Life: Disney Animation*. See [Third-Party Notices](THIRD-PARTY-NOTICES.md) for licence text and the scope of the adaptation.
-- **Tuan Le**: [“A Masterclass On The Psychology Behind Addictive Storytelling”](https://x.com/tuanle/status/2127094045239566601) inspired the five-stage framework in the [Audience Intelligence proposal](docs/developer-briefs/audience-intelligence.md). This is a planning credit, not a shipped feature or permission to reproduce the article or its visuals. The proposal separately lists research candidates for review before lesson publication.
+- **Dylan Tarre**: PlotPickle’s Animation & Motion Intelligence V1 adapts selected material from Animation Principles Skill Marketplace under MIT. The foundational animation principles are credited to **Frank Thomas and Ollie Johnston**, authors of *The Illusion of Life: Disney Animation*. Third-Party Notices gives the licence text and scope of the adaptation. ([Animation Principles Skill Marketplace](https://github.com/dylantarre/animation-principles) · [Third-Party Notices](THIRD-PARTY-NOTICES.md))
+- **Tuan Le**: “A Masterclass On The Psychology Behind Addictive Storytelling” inspired the five-stage framework in the Audience Intelligence proposal. This is a planning credit, not a shipped feature or permission to reproduce the article or its visuals. The proposal separately lists research candidates for review before lesson publication. ([Tuan Le’s article](https://x.com/tuanle/status/2127094045239566601) · [Audience Intelligence proposal](docs/developer-briefs/audience-intelligence.md))
 
-For each new adaptation or research-backed lesson, name the creator or authors, link the original source, and say what PlotPickle used. Keep required copyright and licence notices in [Third-Party Notices](THIRD-PARTY-NOTICES.md); put claim-level citations and limitations with the relevant lesson or feature. Listing a research reference does not mean PlotPickle bundles it or that its author endorses PlotPickle.
+For each new adaptation or research-backed lesson, name the creator or authors, link the original source, and say what PlotPickle used. Keep required copyright and licence notices in Third-Party Notices; put claim-level citations and limitations with the relevant lesson or feature. Listing a research reference does not mean PlotPickle bundles it or that its author endorses PlotPickle. ([Third-Party Notices](THIRD-PARTY-NOTICES.md))
 
 ## Licensing
 
-**[Open Technology](docs/licensing/OPEN-TECHNOLOGY.md)** — MIT-licensed designated software may be used, modified and redistributed for personal or commercial purposes, subject to preserving the copyright and licence notices.
+**Open Technology** — MIT-licensed designated software may be used, modified and redistributed for personal or commercial purposes, subject to preserving the copyright and licence notices. ([Open Technology](docs/licensing/OPEN-TECHNOLOGY.md))
 
-**[Shared Creativity](docs/licensing/SHARED-CREATIVITY.md)** — designated creative and educational works are licensed under CC BY-NC-SA 4.0: sharing and adaptation are permitted for noncommercial purposes with attribution and the same licence for adaptations.
+**Shared Creativity** — designated creative and educational works are licensed under CC BY-NC-SA 4.0: sharing and adaptation are permitted for noncommercial purposes with attribution and the same licence for adaptations. ([Shared Creativity](docs/licensing/SHARED-CREATIVITY.md))
 
 The licence supplied with each published file or release governs that material. User stories remain under their creators’ chosen terms.
 
