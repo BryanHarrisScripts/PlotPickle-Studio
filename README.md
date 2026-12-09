@@ -10,9 +10,7 @@ PlotPickle Studio is an open-source film school where you learn by making someth
 
 **Quick links:** [Website](https://plotpickle.com) · [Studio HOME](https://plotpickle.com/home) · [Studio Editor](https://plotpickle.com/studio) · [Downloads](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases)
 
-**Your story. Your decisions. Your cut.**
-
-**Open-source ChatGPT plugin**
+**Open-source plugin**
 
 PlotPickle Studio is an open-source project available for personal installation and community testing through ChatGPT’s **Plugins → Personal** area. This repository provides source code, documentation and downloadable releases. Access depends on ChatGPT account permissions and the Studio connection. Published material is governed by its applicable licence.
 
