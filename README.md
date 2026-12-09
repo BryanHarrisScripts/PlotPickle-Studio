@@ -4,7 +4,7 @@ PlotPickle Studio is an open-source film school where you learn by making someth
 
 **Quick install:** [Install from ZIP](#set-up-from-a-zip) · [Install with Dot](#install-with-dot)
 
-<p align="center">
+<p align="left">
   <img src="assets/studio-logo.png" alt="PlotPickle Studio" width="320">
 </p>
 
