@@ -1,5 +1,7 @@
 # PlotPickle Studio
 
+**Quick install:** [Install from ZIP](#set-up-from-a-zip) · [Install with Dot](#install-with-dot)
+
 <p align="center">
   <img src="assets/studio-logo.png" alt="PlotPickle Studio" width="320">
 </p>
