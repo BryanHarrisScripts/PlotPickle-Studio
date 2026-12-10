@@ -133,9 +133,9 @@ Download the ZIP and its matching SHA-256 checksum from GitHub Releases. Keep th
 
 | Current surface | Version | Scope |
 | --- | --- | --- |
-| Private PlotPickle Studio plugin | **2.1.0** | Same private app binding; no new OAuth scopes |
-| Hosted PlotPickle Studio and MCP | **2.1.0** | Learn capstone and three full-size board resources |
-| Public GitHub ZIP | **2.1.0** | [Download the ZIP](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/v2.1.0/PlotPickle-Studio-2.1.0.zip) · [SHA-256](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/v2.1.0/SHA256SUMS.txt) |
+| Private PlotPickle Studio plugin | **2.1.1** | Same private app binding; no new OAuth scopes |
+| Hosted PlotPickle Studio and MCP | **2.1.1** | Learn capstone companion and four full-size board resources |
+| Public GitHub ZIP | **2.1.1** | [Download the ZIP](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/v2.1.1/PlotPickle-Studio-2.1.1.zip) · [SHA-256](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/v2.1.1/SHA256SUMS.txt) |
 
 [View release history](CHANGELOG.md)
 

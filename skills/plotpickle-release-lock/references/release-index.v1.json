@@ -1,6 +1,6 @@
 {
   "schema": "plotpickle.engineering.release-index.v1",
-  "currentVersion": "2.1.0",
+  "currentVersion": "2.1.1",
   "storagePolicy": {
     "customArchivesPerRelease": 0,
     "bundlePrivateProjectAssets": false,
@@ -1002,6 +1002,31 @@
       "evidence": "Verified curriculum identities, exact built worker, three lossless board resources, existing lesson 97, learner links, and lesson reads with no project storage access. Production acceptance pending.",
       "ownerReleaseApproval": "2026-12-10: Bryan explicitly requested that Build Your First 24-Block Story and its three boards be published in live Learn.",
       "recordDigest": "e95700cd2c5d0abbf68e5f687a262aa09f813e138d96fb46bfbedc1cdf8b0f22"
+    },
+    {
+      "version": "2.1.1",
+      "state": "LOCKED",
+      "change": "Approved five-panel From Setup to New Balance companion and fourth downloadable board in Learn lesson 98.",
+      "surfaceLockRefs": [
+        "PP-SKIN-V2-HOME-LOCK-2026-11-13-01"
+      ],
+      "patternRefs": [
+        "skills/plotpickle-release-lock/SKILL.md",
+        "skills/plotpickle-creative/data/learn/structure.json"
+      ],
+      "inventionRefs": [],
+      "patentFilingRefs": [],
+      "checks": {
+        "unit": true,
+        "integration": true,
+        "preservation": true
+      },
+      "sourceFingerprint": "7b8e5891f656bf20a872ae216949cee3aade1e5c",
+      "rollbackRef": "Existing published Site version 95 at 4315f351f442833cfe2d5456b9999cc4dabf10fb; private plugin 2.1.0; public ZIP v2.1.0.",
+      "deploymentVerified": false,
+      "evidence": "Checked exact hosted worker and curriculum JSON, verified original three board bytes and fourth diagram that is pixel-identical to the approved proof, verified gallery opens with four downloads, no story storage access, existing lesson 97 preserved. Production acceptance pending.",
+      "ownerReleaseApproval": "2026-12-10: Bryan selected Approve for production on the reviewed five-panel diagram and companion lesson, for integration into live Learn lesson 98.",
+      "recordDigest": "7f7c2759cca83a9584ca67bcb0f0c53fa9d78d5248448096d35ede131c7e370f"
     }
   ]
 }

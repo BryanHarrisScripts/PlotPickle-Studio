@@ -4,7 +4,7 @@
   "sourceRef": "72e6f9e141b7a7c6b1ed3302bca49b16b1c060e8 (canonical PlotPickle main, 2026-11-05)",
   "canonicalCurriculumVersion": "2.0",
   "lessonCount": 98,
-  "sourceCount": 125,
+  "sourceCount": 126,
   "topics": [
     {
       "id": "foundations",
@@ -56,8 +56,8 @@
       "title": "Structure and 24 Blocks",
       "file": "structure.json",
       "lessons": 13,
-      "sources": 15,
-      "gitBlobSha1": "b52a1cfdf81531823d0dac94ce038c153277479c",
+      "sources": 16,
+      "gitBlobSha1": "a02f3eb88358ea05cec0266e1ffbbd57461f7504",
       "completion": "source-imported"
     },
     {
