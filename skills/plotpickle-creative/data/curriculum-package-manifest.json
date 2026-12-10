@@ -3,8 +3,8 @@
   "source": "BryanHarrisScripts/PlotPickle and PlotPickle Studio additions",
   "canonicalArchive": true,
   "topicCount": 15,
-  "lessonCount": 98,
-  "sourceCount": 126,
+  "lessonCount": 99,
+  "sourceCount": 127,
   "sourceFiles": {
     "foundations": {
       "file": "foundations.json",
@@ -53,20 +53,20 @@
     },
     "structure": {
       "file": "structure.json",
-      "sha256": "8db51832e9faaeecd29b4e8b211d358b809039a066e924f90b9e17d009e70d0d",
-      "gitBlobSha1": "a02f3eb88358ea05cec0266e1ffbbd57461f7504",
-      "sizeBytes": 139686,
+      "sha256": "07ab67fc494dcf37c0ccc311ece2ebfb23076e6ae87862d8dab6abea9b104e66",
+      "gitBlobSha1": "4d4de20788a89522cf22e351b638044ef4085f47",
+      "sizeBytes": 140227,
       "lessons": 13,
       "sources": 16,
       "curationStatus": "source-imported"
     },
     "dialogue": {
       "file": "dialogue.json",
-      "sha256": "5d2bf2fc864c98ca36acc5510bd1844e9bdc2951566b467cfa95063b87ed1277",
-      "gitBlobSha1": "c63fc76a5e77bc3f2fad54f9caa25f7a0a28042c",
-      "sizeBytes": 66593,
-      "lessons": 10,
-      "sources": 13,
+      "sha256": "b6cce1a2489872af6869bd4039b003d9777274c53bd0f335ed9bd45fd4680f81",
+      "gitBlobSha1": "b7aebe3b73bb81e13885395c03a64aaff7150694",
+      "sizeBytes": 78520,
+      "lessons": 11,
+      "sources": 14,
       "curationStatus": "source-imported"
     },
     "visual-storytelling": {

@@ -1,6 +1,6 @@
 {
   "schema": "plotpickle.engineering.release-index.v1",
-  "currentVersion": "2.1.1",
+  "currentVersion": "2.1.2",
   "storagePolicy": {
     "customArchivesPerRelease": 0,
     "bundlePrivateProjectAssets": false,
@@ -1027,6 +1027,31 @@
       "evidence": "Checked exact hosted worker and curriculum JSON, verified original three board bytes and fourth diagram that is pixel-identical to the approved proof, verified gallery opens with four downloads, no story storage access, existing lesson 97 preserved. Production acceptance pending.",
       "ownerReleaseApproval": "2026-12-10: Bryan selected Approve for production on the reviewed five-panel diagram and companion lesson, for integration into live Learn lesson 98.",
       "recordDigest": "7f7c2759cca83a9584ca67bcb0f0c53fa9d78d5248448096d35ede131c7e370f"
+    },
+    {
+      "version": "2.1.2",
+      "state": "LOCKED",
+      "change": "Add Learn #99, From Desire to Dramatic Change, with a two-way link to the 24-Block capstone.",
+      "surfaceLockRefs": [
+        "PP-SKIN-V2-HOME-LOCK-2026-11-13-01"
+      ],
+      "patternRefs": [
+        "skills/plotpickle-release-lock/SKILL.md",
+        "skills/plotpickle-creative/data/learn/dialogue.json"
+      ],
+      "inventionRefs": [],
+      "patentFilingRefs": [],
+      "checks": {
+        "unit": true,
+        "integration": true,
+        "preservation": true
+      },
+      "sourceFingerprint": "330c74f3ccc0e425809624264ca4f8168bc85358",
+      "rollbackRef": "Current Site version 96, source 7b8e5891f656bf20a872ae216949cee3aade1e5c; private plugin 2.1.1; verified public ZIP v2.1.1. No project or timeline schema migration.",
+      "deploymentVerified": false,
+      "evidence": "35 hosted tests and 12 embedded-curriculum tests passed. The built Learn route renders the original scene and the cross-links, preserves all previous Learn assets, and reads without story storage. Production readback pending.",
+      "ownerReleaseApproval": "2026-12-10: Bryan explicitly authorized moving the reviewed dialogue learning material into the next production release so students can access it.",
+      "recordDigest": "054454cbad3c2454d3e1ee0ab9e1aa999e65c8b849202979d347dd710f1d7b1c"
     }
   ]
 }

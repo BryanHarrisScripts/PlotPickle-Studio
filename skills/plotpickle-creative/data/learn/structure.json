@@ -1202,7 +1202,8 @@
           "paragraphs": [
             "Agree on the boundary before drafting. The first sample in Keep the Lights On was five pages for Block 1. That was a writing target, not the formula for a block. The first ten-page proof had too much white space because forced breaks made each movement look like a page. Removing those breaks and sharpening the ward disagreement made the pages earn their length. In the current combined draft, the end of Block 1 and the start of Block 2 share page 6.",
             "Check whether the audience can see or hear what matters. Keep dialogue that changes what someone knows, wants, or does. Let sounds and gestures carry beats they already communicate. In the ward, the pen, chair and notebook do work; the girl’s demand that the report keep both facts changes the outcome. Don’t cut a line that gives a character something new to do.",
-            "Try it: write one block as continuous screenplay, then mark which lines of dialogue change a choice. Cut one redundant exchange, check the natural page count, and verify where the next block begins. Use Learn #28 for the turn and #89, Audience Orientation and Credibility, for what the audience needs now."
+            "Try it: write one block as continuous screenplay, then mark which lines of dialogue change a choice. Cut one redundant exchange, check the natural page count, and verify where the next block begins. Use Learn #28 for the turn and #89, Audience Orientation and Credibility, for what the audience needs now.",
+            "After the read-aloud, use Learn #99, From Desire to Dramatic Change, to test subtext, silence and shifts in tactics in one scene."
           ]
         },
         {
@@ -1210,7 +1211,8 @@
           "paragraphs": [
             "Put each entry in one of three categories: on the page, proposed, or open. For a character, record their objective, a pressured choice, and what it costs. For the world, write a rule and how it changes someone’s options. For backstory, separate what happened in the plan from when the audience can learn it.",
             "In the opening pages the girl keeps a notebook and Vale handles a spare cup. Those props suggest different ways of living with missing information. The ward’s report gives institutional rules a visible consequence. In the story bible we could propose names, ages, the material contrast between the two ships and what human and AI crew members believe, without pretending all of it has been decided or shown.",
-            "Try it: add one character entry, one world rule, and one withheld backstory fact. Put a block or page next to each piece of evidence. Mark one unresolved fact rather than filling it in. Use Learn #58, Prove Character Through Choice."
+            "Try it: add one character entry, one world rule, and one withheld backstory fact. Put a block or page next to each piece of evidence. Mark one unresolved fact rather than filling it in. Use Learn #58, Prove Character Through Choice.",
+            "Use the dialogue practice in Learn #99 to ask what each character notices first and avoids saying under pressure. Separate what the page shows from your interpretation."
           ]
         },
         {
@@ -1410,6 +1412,14 @@
           "title": "From Setup to New Balance",
           "url": "https://plotpickle.com/learn/first-24-block-story/from-setup-to-new-balance.webp",
           "content": "Five turning-point panels across the 24-block story map, from the opening through the setback, the choice and the final image."
+        }
+      ],
+      "relatedLessons": [
+        {
+          "topic": "dialogue",
+          "id": "from-desire-to-dramatic-change",
+          "number": 99,
+          "title": "From Desire to Dramatic Change"
         }
       ]
     }

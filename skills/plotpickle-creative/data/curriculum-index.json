@@ -3,8 +3,8 @@
   "catalogueOrigin": "BryanHarrisScripts/PlotPickle learn/index.json and PlotPickle Studio additions",
   "sourceRef": "72e6f9e141b7a7c6b1ed3302bca49b16b1c060e8 (canonical PlotPickle main, 2026-11-05)",
   "canonicalCurriculumVersion": "2.0",
-  "lessonCount": 98,
-  "sourceCount": 126,
+  "lessonCount": 99,
+  "sourceCount": 127,
   "topics": [
     {
       "id": "foundations",
@@ -57,16 +57,16 @@
       "file": "structure.json",
       "lessons": 13,
       "sources": 16,
-      "gitBlobSha1": "a02f3eb88358ea05cec0266e1ffbbd57461f7504",
+      "gitBlobSha1": "4d4de20788a89522cf22e351b638044ef4085f47",
       "completion": "source-imported"
     },
     {
       "id": "dialogue",
       "title": "Dialogue",
       "file": "dialogue.json",
-      "lessons": 10,
-      "sources": 13,
-      "gitBlobSha1": "c63fc76a5e77bc3f2fad54f9caa25f7a0a28042c",
+      "lessons": 11,
+      "sources": 14,
+      "gitBlobSha1": "b7aebe3b73bb81e13885395c03a64aaff7150694",
       "completion": "source-imported"
     },
     {
