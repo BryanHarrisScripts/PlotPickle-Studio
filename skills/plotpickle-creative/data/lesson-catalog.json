@@ -2,7 +2,7 @@
   "schemaVersion": "1.0",
   "origin": "PlotPickle Studio curriculum inventory; navigation metadata",
   "lessonTextEmbedded": false,
-  "lessonCount": 98,
+  "lessonCount": 99,
   "lessons": [
     {
       "topic": "foundations",
@@ -591,6 +591,12 @@
       "id": "build-your-first-24-block-story",
       "number": 98,
       "title": "Build Your First 24-Block Story"
+    },
+    {
+      "topic": "dialogue",
+      "id": "from-desire-to-dramatic-change",
+      "number": 99,
+      "title": "From Desire to Dramatic Change"
     }
   ]
 }

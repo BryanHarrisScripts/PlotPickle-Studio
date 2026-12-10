@@ -2,6 +2,10 @@
 
 [Back to current versions and downloads](README.md#current-release-versions)
 
+## 2.1.2
+
+- Adds Learn #99, From Desire to Dramatic Change: a worked dialogue, subtext, character voice, and shot-choice exercise. Linked from the existing 24-Block capstone; no story projects are changed.
+
 ## 2.1.1
 
 - Adds the approved From Setup to New Balance companion and fourth downloadable board to Learn lesson 98. It distinguishes the Act Three setback from the later Block 21–22 choice. Existing boards and projects are unchanged.

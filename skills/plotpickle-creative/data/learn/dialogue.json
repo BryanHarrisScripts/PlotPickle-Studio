@@ -4,8 +4,8 @@
     "id": "dialogue",
     "title": "Dialogue"
   },
-  "lessonCount": 10,
-  "sourceCount": 13,
+  "lessonCount": 11,
+  "sourceCount": 14,
   "lessons": [
     {
       "id": "ai-revision-dialogue-voiceprint",
@@ -961,6 +961,165 @@
           "scopeNote": "Canonical background teaching for PlotPickle lessons.",
           "url": "https://github.com/BryanHarrisScripts/24-Blocks/blob/main/Dialogue/24%20Blocks%20-%20Refining%20Dialogue.md",
           "content": "# Editing and Refining Dialogue\n\nWriting dialogue is only the first step. Like all aspects of your script, dialogue will need to be reviewed, revised, and polished in subsequent drafts to make it more effective. Here are some tips for editing and refining your dialogue:\n\n- **Read Aloud**: Dialogue is meant to be spoken. Reading your dialogue aloud can help you catch awkward phrasing, long sentences, or unnatural language.\n\n- **Check Consistency**: Ensure each character's voice stays consistent throughout the script. Look out for changes in speech patterns, vocabulary, or tone that don't align with the character's established voice.\n\n- **Cut Unnecessary Words**: Realistic dialogue often involves cutting unnecessary words. See if you can make the dialogue more succinct without losing its essence.\n\n- **Clarify Purpose**: Each line of dialogue should serve a purpose—whether it's advancing the plot, revealing character, or establishing mood. If a line doesn't serve a purpose, consider cutting or revising it.\n\n- **Get Feedback**: Have someone else read your dialogue to get an outside perspective. They can help you identify areas of confusion, awkwardness, or inconsistency.\n\nRemember, writing is rewriting. Don't be discouraged if your first draft isn't perfect. With time and effort, you can hone your dialogue into something that truly shines.\n\n---"
+        }
+      ]
+    },
+    {
+      "id": "from-desire-to-dramatic-change",
+      "number": 99,
+      "topic": "dialogue",
+      "title": "From Desire to Dramatic Change",
+      "duration": "25–35 min",
+      "overview": "Take one scene from a 24-Block storyboard and revise what people do with their words, gestures, and silences. By the end, you’ll have a scene with distinct voices, a visible change between the characters, and a reason for the audience to follow the next scene.",
+      "objectives": [
+        "Name what changes between the characters and what question that change hands to the next scene.",
+        "Track desire, resistance and changing tactics across action–reaction exchanges.",
+        "Test subtext, silence, individual voice and metaphor with a before-and-after read.",
+        "Compare two shot choices without treating shots, dramatic beats and mini-blocks as interchangeable."
+      ],
+      "sections": [
+        {
+          "heading": "1. Start with the change",
+          "paragraphs": [
+            "Before writing dialogue, name the state of the relationship at the beginning and at the end. Go beyond the information exchanged. “Nia learns the bakery opens at five” is information. “Nia needs Mara to let her in → Nia can open without Mara” changes who has responsibility. The change can be small: trust can become conditional without turning into betrayal.",
+            "Follow the change outward: story sets the long desire; act, sequence, and block raise its cost; scene makes someone choose; beat is one useful exchange of action and reaction. A mini-block groups part of the story’s movement. A shot shows a moment. One shot can hold several dramatic beats, and one beat can take more than one shot."
+          ]
+        },
+        {
+          "heading": "2. Give each person something to do",
+          "paragraphs": [
+            "For each person, write five short answers: desire (what they want now), opposition (what stops them), choice (which tactic they pick), action (what they try to make the other person do), and expression (the words, gesture, or silence they use).",
+            "Check three sources of pressure: the world can make something difficult, another person can want something different, and a character can struggle against their own fear or habit. A scene doesn’t have to use all three. Mark hidden motives as interpretations until the words or behavior give us reason to believe them.",
+            "Before writing lines, try verbs you could give an actor: probing → deflecting; pressing → bargaining; risking → yielding. If the tactic changes, show what caused it. If every exchange does the same job, you probably need a different move, not more wording."
+          ]
+        },
+        {
+          "heading": "3. Let the line do more than it says",
+          "paragraphs": [
+            "Mark the spoken subject, what the speaker wants the other person to do, and what it would cost to say that openly. Then check what the listener understands and what the audience knows. Silence can refuse, protect, or invite; the surrounding action has to make its effect legible. Not every line needs a hidden meaning. Keep direct lines the audience needs to follow the scene.",
+            "For voice, ask what each person notices first and what they avoid saying under pressure. Try changing vocabulary, rhythm, directness, and how certain they sound before changing an accent. A metaphor should come from something that character knows, and it should earn its place. Cover the speaker names in two consequential lines and see if you can tell who is trying to do what. Routine terms can be shared."
+          ]
+        },
+        {
+          "heading": "4. Worked scene: The First Key",
+          "paragraphs": [
+            "Tomorrow is Nia’s first opening shift alone. Mara owns the bakery. At closing, there is one shop key on Mara’s ring."
+          ],
+          "script": "INT. BAKERY - NIGHT\n\nNIA smooths tomorrow’s shift sheet on the counter. MARA pulls\non her coat. The key ring is already in her hand.\n\n                         NIA\n             What time do you need me tomorrow?\n\n                         MARA\n             Five. I’ll let you in.\n\n                         NIA\n             The oven needs forty minutes.\n\n                         MARA\n             Then I’ll come at twenty past four.\n\nNia turns the sheet so OPENING faces Mara.\n\n                         NIA\n             You said I was opening.\n\n                         MARA\n             I said you were running the shift.\n\n                         NIA\n             If my first call is to you,\n             I’m not running it.\n\nMara works the shop key around the ring. It catches. Nia\nwaits. Mara works it loose and puts it on the sheet.\n\n                         MARA\n             First batch on the left rack.\n             The right one runs hot.\n\nNia folds the sheet around the key and takes it.",
+          "afterScript": [
+            "Read the change. Nia starts by probing through a question about time. Mara offers help that keeps her control of the door. Nia stops negotiating the time and asks for responsibility. Mara doesn’t say, “I trust you.” She takes the key off the ring. Her last line can be played as care or as one last check on how the work gets done. The handoff is visible either way.",
+            "Separate the voices. Nia keeps circling who does the work. Mara talks about hours, racks, and what can go wrong. Three pressures meet: the oven has to heat, two people disagree about what running the shift means, and Mara may find it hard to give up control. That last point is an interpretation, not a confirmed backstory. The next scene can test what the key made possible: will Nia open when Mara isn’t there?"
+          ]
+        },
+        {
+          "heading": "5. Make a shot choice after the scene turns",
+          "paragraphs": [
+            "Sketch or read the exchange twice. A: Hold both people in frame from Nia’s last line until Mara sets the key down. We can watch the wait and decide what it means. B: Cut to the key as it catches, then hold on Nia before we see where Mara puts it. We may pay more attention to whether Nia thinks Mara will back down. Neither is the right answer in advance. Ask a reader what they watched, what they expected, and when they knew the relationship shifted.",
+            "Try adding “I trust you” after the key lands, then remove it. If the action already tells us enough, keep the silence. If your reader can’t tell who gets the key, clarify the action or framing before adding explanation."
+          ]
+        },
+        {
+          "heading": "6. Try it on your own scene",
+          "paragraphs": [
+            "1. Pick a scene with two people who want different outcomes. Write one sentence naming what changes and one naming the question that carries into the next scene.",
+            "2. Mark three to five action–reaction exchanges. Circle where a character changes tactics. If you can’t point to the cause, strengthen the resistance before adding dialogue.",
+            "3. Pick one spoken line. Write what the speaker says, what they want, and what it would cost to say it plainly. Try an action or a silence in its place. Read both versions aloud with a partner.",
+            "4. Hide the speaker names on two lines that matter. If the voices blur, make the people notice or protect different things. Don’t add verbal tics to make the test easier.",
+            "5. Draw or describe where you’d hold and where you’d cut. Ask a reader what changed between the people, when they knew, and what they want to see next. Save the original and the revised scene so you can decide which reads better.",
+            "Save this exercise: Opening state → closing state · what each person wants · three to five exchanges · one changed or removed line · hold or cut and why · next audience question. A reader should be able to point to the action that proves the change, even if they read the motive differently."
+          ]
+        },
+        {
+          "heading": "Where to go next",
+          "paragraphs": [
+            "Use #65, Dialogue Is Action, for tactics; #66, Build a Playable Voiceprint, for distinct voices; #67, Write Subtext and Withheld Information, for what gets left unsaid; and #72, Revise for Voice, Purpose and Performance, for a full revision. If the scene turns but doesn’t lead anywhere, go to #28, Scenes That Turn and Hand Off. For shot timing, try #97, Hold or Cut? Return to #98, Build Your First 24-Block Story, to see whether the scene’s change earns its place in the block.",
+            "Craft reference: Robert McKee, Dialogue: The Art of Verbal Action for the Page, Stage, and Screen (2016). The scene, exercises, and PlotPickle application are original. No photographed pages or passages from the book are reproduced."
+          ]
+        }
+      ],
+      "definitions": [
+        {
+          "term": "Subtext",
+          "meaning": "What a person is communicating or trying to achieve beneath their words or behavior."
+        },
+        {
+          "term": "Dramatic beat",
+          "meaning": "An exchange of action and reaction. It is not a camera instruction or a fixed unit of duration."
+        },
+        {
+          "term": "Story value",
+          "meaning": "A condition that can change during a scene, such as trust, freedom, belonging or who has responsibility."
+        }
+      ],
+      "exercise": "Apply the five-step exercise above to a scene of your own. Keep both versions and note what changed in the relationship and what carries into the next scene.",
+      "apply": {
+        "scope": "One scene in the learner’s own 24-block board",
+        "result": "A beat and dialogue comparison, a shot-choice note, and a named handoff. No project is edited by opening this lesson."
+      },
+      "relatedLessons": [
+        {
+          "topic": "structure",
+          "id": "24b-dynamic-scenes",
+          "number": 28,
+          "title": "Scenes That Turn and Hand Off"
+        },
+        {
+          "topic": "dialogue",
+          "id": "dialogue-action",
+          "number": 65,
+          "title": "Dialogue Is Action"
+        },
+        {
+          "topic": "dialogue",
+          "id": "dialogue-voiceprint",
+          "number": 66,
+          "title": "Build a Playable Voiceprint"
+        },
+        {
+          "topic": "dialogue",
+          "id": "dialogue-subtext",
+          "number": 67,
+          "title": "Write Subtext and Withheld Information"
+        },
+        {
+          "topic": "dialogue",
+          "id": "dialogue-revision",
+          "number": 72,
+          "title": "Revise for Voice, Purpose and Performance"
+        },
+        {
+          "topic": "visual-storytelling",
+          "id": "hold-or-cut",
+          "number": 97,
+          "title": "Hold or Cut?"
+        },
+        {
+          "topic": "structure",
+          "id": "build-your-first-24-block-story",
+          "number": 98,
+          "title": "Build Your First 24-Block Story"
+        }
+      ],
+      "tags": [
+        "dialogue",
+        "subtext",
+        "voiceprint",
+        "choice",
+        "dramatic-beat",
+        "shots",
+        "24-blocks"
+      ],
+      "original": {
+        "title": "The First Key",
+        "content": "Original PlotPickle teaching scene and exercise."
+      },
+      "sources": [
+        {
+          "id": "dialogue-dramatic-change-mckee-dialogue-2016",
+          "title": "Dialogue: The Art of Verbal Action for the Page, Stage, and Screen",
+          "publisher": "Hachette Book Group",
+          "url": "https://www.hachettebookgroup.com/titles/robert-mckee/dialogue/9781455591923/",
+          "content": "Craft reference: Robert McKee, Dialogue (2016). Lesson, example and exercises are original PlotPickle material."
         }
       ]
     }
