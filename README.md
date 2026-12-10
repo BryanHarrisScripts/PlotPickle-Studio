@@ -23,6 +23,12 @@ In ChatGPT, select `@PlotPickle Studio` and bring Elara a rough idea, a scene th
 
 **Save and pick up later:** Reopen the same chat to pick up the discussion. To continue the story itself, save your progress in Studio or keep the latest PlotPickle Project File (PPF). Reopen a saved Studio story from **Library / Your Stories**, or attach the latest PPF in ChatGPT and ask Elara to continue from that version.
 
+#### A Common Story Language
+
+PlotPickle gives you and Elara a shared way to talk about where things happen in your story: **4 Acts → 12 Sequences → 24 Blocks → 96 Mini-Blocks**. Each Block breaks into four Mini-Blocks, so you can work on a single beat without losing sight of the whole story.
+
+When you talk about Block 9, you’re both looking at the same part of the outline. You can use a PlotPickle Learn lesson to test when a piece of backstory should surface, how a character’s choice advances their arc, or what the audience should know before a reveal. Then you can carry that decision into the screenplay or storyboard.
+
 ### Open-source plugin
 
 PlotPickle Studio is an open-source project available for personal installation and community testing through ChatGPT’s **Plugins → Personal** area. This repository provides source code, documentation and downloadable releases. Access depends on ChatGPT account permissions and the Studio connection. Published material is governed by its applicable licence.
