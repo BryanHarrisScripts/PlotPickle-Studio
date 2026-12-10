@@ -10,11 +10,18 @@ PlotPickle Studio is an open-source film school where you learn by making someth
 
 **Quick links:** [Website](https://plotpickle.com) · [Studio HOME](https://plotpickle.com/home) · [Studio Editor](https://plotpickle.com/studio) · [Downloads](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases)
 
-### Build a Story with Elara
+### Build a Story Through Conversation
 
 In ChatGPT, select `@PlotPickle Studio` and bring Elara a rough idea, a scene that isn’t working, or a story choice you’re stuck on. Work it out together: talk through the options, use a PlotPickle Learn lesson to see how each choice might land with the audience, and capture what you decide as a beat in your outline. Use those beats to draft pages, then come back to the conversation when you want to revise.
 
 **Try asking:** “Here’s my opening. What will the audience want to know next? Which PlotPickle lesson could help me sharpen that question?”
+
+**Choose where to start:**
+
+- **Elara in Chat:** In ChatGPT, select `@PlotPickle Studio` and ask to open **Home**. Stay in the conversation to brainstorm, get feedback, or work through a lesson. The plugin reaches Studio tools through hosted MCP. Available panels depend on your ChatGPT account and where you’re using it.
+- **Elara in Workspace:** Open Studio in your browser and sign in. Use the visual workspace to compare storyboard shots, review assets, or edit the timeline. It reaches the same Studio backend through the Sites Web API; you don't need to invoke the plugin to open the workspace. ([Studio Workspace](https://plotpickle.com/studio))
+
+**Save and pick up later:** Reopen the same chat to pick up the discussion. To continue the story itself, save your progress in Studio or keep the latest PlotPickle Project File (PPF). Reopen a saved Studio story from **Library / Your Stories**, or attach the latest PPF in ChatGPT and ask Elara to continue from that version.
 
 ### Open-source plugin
 
@@ -93,11 +100,6 @@ ELARA IN WORKSPACE · plotpickle.com/studio
 From a saved story, open Story Map, then choose **Open Outline** or open a Mini-Block to see its Shot Grid. Outline and Shot Grid each have their own read-only comparison view. ([Story Map](https://plotpickle.com/studio?surface=map) · [Shot Grid](https://plotpickle.com/studio?surface=grid) · [Outline](https://plotpickle.com/studio?surface=outline))
 
 For **Play with narration** in 2.0.98, Workspace uses one selected Mini-Block. It reads saved captions or narration where present, or explicitly identified, linked screenplay action. Verified, linked MP4s can play alongside the narration; otherwise use the saved stills. The preview does not edit the story, approve assets or change the timeline. Block and Sequence playback are follow-up work.
-
-**Choose where to start:**
-
-- **Elara in Chat:** In ChatGPT, select `@PlotPickle Studio` and ask to open **Home**. Stay in the conversation to brainstorm, get feedback, or work through a lesson. The plugin reaches Studio tools through hosted MCP. Available panels depend on your ChatGPT account and where you’re using it.
-- **Elara in Workspace:** Open Studio in your browser and sign in. Use the visual workspace to compare storyboard shots, review assets, or edit the timeline. It reaches the same Studio backend through the Sites Web API; you don't need to invoke the plugin to open the workspace. ([Studio Workspace](https://plotpickle.com/studio))
 
 <a name="plotpickle-studio-architecture--workflow"></a>
 
