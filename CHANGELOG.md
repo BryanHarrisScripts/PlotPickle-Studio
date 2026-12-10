@@ -2,6 +2,10 @@
 
 [Back to current versions and downloads](README.md#current-release-versions)
 
+## 2.1.1
+
+- Adds the approved From Setup to New Balance companion and fourth downloadable board to Learn lesson 98. It distinguishes the Act Three setback from the later Block 21–22 choice. Existing boards and projects are unchanged.
+
 ## 2.1.0
 
 - Add **Build Your First 24-Block Story** to Learn → Structure and 24 Blocks. Part 1 covers an idea, 24-block outline, a first screenplay sample, a story bible, and the midpoint checkpoint.

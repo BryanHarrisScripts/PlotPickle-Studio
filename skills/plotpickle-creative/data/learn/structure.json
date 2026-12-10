@@ -5,7 +5,7 @@
     "title": "Structure and 24 Blocks"
   },
   "lessonCount": 13,
-  "sourceCount": 15,
+  "sourceCount": 16,
   "lessons": [
     {
       "id": "structures",
@@ -1262,13 +1262,70 @@
           ]
         },
         {
-          "heading": "Open the three boards",
+          "heading": "Open the lesson boards",
           "paragraphs": [
-            "Open or download all three full-size boards from the lesson resources. Use From Quest to Consequence to work out why the choice turns, Character Under Pressure to see who changes and at what cost, and the 24-Block Story Board to place the consequence."
-          ],
-          "points": [
-            "Each board uses the same Block 10–11 example.",
-            "The boards also work as references for any block in your own story."
+            "Open or download all four full-size boards from the lesson resources. Use From Quest to Consequence to work out why the choice turns, Character Under Pressure to see who changes and at what cost, and the 24-Block Story Board to place the consequence. Use From Setup to New Balance to compare the story’s turning points."
+          ]
+        },
+        {
+          "heading": "Companion: From Setup to New Balance",
+          "paragraphs": [
+            "Use Bryan Harris’s five-panel Bristol board to test whether your major turns carry the story from setup to a new balance. Bring a rough 24-block outline. You’ll leave with five turning-point cards and one stronger handoff between blocks.",
+            "The grid locates the action: four acts, twelve sequences, twenty-four blocks and four mini-block movements per block. The five-panel diagram highlights what changes at the major turns. It gives Act Four room for both the peak of resistance and the release; five panels does not mean five acts. The curve shows a possible pressure pattern, not a score, page quota, or universal schedule. If your turn moves, test what it changes for the next block."
+          ]
+        },
+        {
+          "heading": "1. Setup: What has happened to me?",
+          "paragraphs": [
+            "Give the audience a foothold: whose story it is, the period and location, and what normal life looks or sounds like. Show the inciting incident as the disruption; the key incident, if separate, makes the trouble the protagonist’s to deal with. The character may initially have little choice about what happens. Ask what they want, what they may need, what protective belief they carry, and whether an unresolved past event (the “ghost”) still shapes how they react. Keep the dramatic question specific enough for an audience to follow."
+          ]
+        },
+        {
+          "heading": "2. Change of Plans: How will I deal with it?",
+          "paragraphs": [
+            "At the Act One exit, around Block 6, debate and risk lead to a commitment or a threshold the character has to cross. This is Break into Two. The new world can be a new place, a new job, or simply a situation with different rules. Compare the outward want with the inner need. Give a relationship or subplot a job: complicate the pursuit, sharpen irony, echo or challenge the controlling idea, or bend a convention. Follow the main plot, inner struggle, and relationships when useful; they needn’t be three separate plots."
+          ]
+        },
+        {
+          "heading": "3. Point of No Return: What happens next?",
+          "paragraphs": [
+            "At the midpoint, around Block 12, new information or a choice makes the old question insufficient. In Keep the Lights On, the old transmitter goes quiet but the call keeps coming. The crew has located the wreck; they haven’t located the current caller. A useful midpoint answers something the audience was promised while giving them a new question they can follow. An obligatory scene pays off a promise created by the premise or by your setup. Its exact form can surprise the audience. Discovery can be pleasurable and still complicate things. If a memory, flashback or transition belongs here, ask whether it changes a present relationship, choice or audience expectation."
+          ]
+        },
+        {
+          "heading": "4. Major Setback: Can I let go of the old plan?",
+          "paragraphs": [
+            "At the Act Three exit, around Block 18, All Is Lost removes the character’s old way forward. Break into Three is the older three-act label for entering the final act; that means Act Four on this grid. The Dark Night can continue after the setback: the character knows the old strategy failed, but may still resist what changing would cost. Around the Block 21–22 handoff, give them two meaningful options and show what makes them choose. The outside setback and the inside breakthrough can happen at different times. Let that difference show in what the character does."
+          ]
+        },
+        {
+          "heading": "5. Climax and Renewal: How will it turn out?",
+          "paragraphs": [
+            "In Blocks 22–24, a small trigger can turn understanding into commitment. Let the climax test competing beliefs through a visible choice and consequence. The old board calls this a dialectical triad: a belief, its strongest opposing answer, and what the outcome makes possible or reveals. The ending doesn’t owe us a tidy compromise, a victory, or a completely fixed world. The final image can echo the opening and show what changed in the character’s life or a relationship."
+          ]
+        },
+        {
+          "heading": "Try it on your board",
+          "paragraphs": [
+            "1. At each of the five panels, write: Before → visible action or evidence → what changes → what must happen next. Add the audience question on either side of the midpoint. Identify who can do something now that they could not do before.",
+            "2. Compare Blocks 18 and 21–22. Circle the external loss on one card and the decision on the other. If both cards say only “things get worse,” use the Quest card to name the obstacle and give the protagonist two choices with different costs.",
+            "3. Pick one flat turn and expand it into four mini-blocks: Promise a next move; show Progress toward it; put Pressure on the available choice; give it a Payoff that causes the next block. Choose one visible or audible action per movement. Circle a promise from the opening that still needs a payoff."
+          ]
+        },
+        {
+          "heading": "Worked example: The Last Crossing",
+          "paragraphs": [
+            "Setup. A riverside ferry dispatcher always leaves the lamp at the second landing dark. When the main ramp fails, she must still get the last passengers across. Change of Plans. She takes the ferry down an old service channel. Midpoint. The channel is clear, but the usual landing is flooded. The ferry can reach the second landing, where no crew is waiting. The question changes from “Is there another way across?” to “Who can open the second landing?”",
+            "Major Setback. Her radio dies. The old plan of waiting for clearance won’t work. She can still turn back, or take responsibility for opening the landing. Climax and Renewal. She takes the working kayak to the second landing, raises the lamp, and signs the landing open under her own name. The story began with her leaving that lamp dark. It ends with her handing the lamp to the next dispatcher and pointing out where the spare is. The choice proved the change; the last image shows that the new practice can outlast her."
+          ]
+        },
+        {
+          "heading": "Self-check",
+          "paragraphs": [
+            "Can a reader see what each turn makes possible, harder, or irreversible?",
+            "Does the midpoint replace a question rather than merely repeat it more loudly?",
+            "Are the setback and the character’s response separately visible? If they happen together, can you still name both?",
+            "Does the climax answer something the beginning promised? What does the ending show that the climax alone can’t?"
           ]
         }
       ],
@@ -1326,9 +1383,9 @@
       "sources": [
         {
           "id": "capstone-board-gallery",
-          "title": "Open all three lesson boards",
+          "title": "Open all four lesson boards",
           "url": "https://plotpickle.com/learn/first-24-block-story/",
-          "content": "Student gallery with full-size views and downloads of the three boards."
+          "content": "Student gallery with full-size views and downloads of the four boards."
         },
         {
           "id": "capstone-board-24-block-story-board",
@@ -1347,6 +1404,12 @@
           "title": "Character Under Pressure",
           "url": "https://plotpickle.com/learn/first-24-block-story/character-under-pressure.webp",
           "content": "A character map connecting external, inner and relationship conflict to stakes and a visible choice."
+        },
+        {
+          "id": "capstone-board-from-setup-to-new-balance",
+          "title": "From Setup to New Balance",
+          "url": "https://plotpickle.com/learn/first-24-block-story/from-setup-to-new-balance.webp",
+          "content": "Five turning-point panels across the 24-block story map, from the opening through the setback, the choice and the final image."
         }
       ]
     }
