@@ -2,6 +2,11 @@
 
 [Back to current versions and downloads](README.md#current-release-versions)
 
+## 2.1.0
+
+- Add **Build Your First 24-Block Story** to Learn → Structure and 24 Blocks. Part 1 covers an idea, 24-block outline, a first screenplay sample, a story bible, and the midpoint checkpoint.
+- Open or download three companion boards from the lesson. No story writes, access changes, or new OAuth scopes.
+
 ## 2.0.99
 
 - Keep Workspace HOME, Learn, REEL, ONCE and the Studio footer on their intended routes.

@@ -1,0 +1,50 @@
+name: Publish PlotPickle Learn 2.1.0
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: plotpickle-learn-release-2-1-0
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.repository == 'BryanHarrisScripts/PlotPickle-Studio' && github.event.before == '19c44336fbf95805f225c9b58431a7a4ee4bc090'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: BryanHarrisScripts/PlotPickle-Studio
+      TAG: v2.1.0
+      ARCHIVE: PlotPickle-Studio-2.1.0.zip
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify exact release inputs
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          python3 skills/plotpickle-release-lock/scripts/release_lock.py check --version 2.1.0
+          python3 skills/plotpickle-creative/scripts/curriculum-bridge.py verify
+          python3 skills/plotpickle-creative/scripts/test-embedded-curriculum.py
+          python3 scripts/package_studio_download.py --tag "$TAG" --check-live
+          python3 scripts/verify_release_sync.py --version 2.1.0 --report dist/release-sync.json
+          (cd dist && sha256sum --check SHA256SUMS.txt && python3 -m zipfile -t "$ARCHIVE")
+      - name: Publish the verified ZIP and checksum once
+        run: |
+          set -euo pipefail
+          if gh release view "$TAG" >/dev/null 2>&1; then echo "Existing release; no replacement"; exit 1; fi
+          set +e
+          git ls-remote --exit-code --tags https://github.com/BryanHarrisScripts/PlotPickle-Studio.git "refs/tags/$TAG" >/dev/null
+          tag_status=$?
+          set -e
+          test "$tag_status" = 2
+          gh release create "$TAG" --target "$GITHUB_SHA" --title "PlotPickle Studio 2.1.0" --draft --notes "Adds Build Your First 24-Block Story, Part 1, to Learn with three downloadable framework boards. No project data, new scopes, or story writes." "dist/$ARCHIVE" dist/SHA256SUMS.txt
+          gh release view "$TAG" --json isDraft,targetCommitish,assets | jq -e --arg sha "$GITHUB_SHA" --arg file "$ARCHIVE" '.isDraft and .targetCommitish == $sha and ([.assets[].name] | sort) == ([$file,"SHA256SUMS.txt"] | sort)'
+          gh release download "$TAG" --dir "$RUNNER_TEMP/verify"
+          cmp "dist/$ARCHIVE" "$RUNNER_TEMP/verify/$ARCHIVE"
+          cmp dist/SHA256SUMS.txt "$RUNNER_TEMP/verify/SHA256SUMS.txt"
+          gh release edit "$TAG" --draft=false --latest
+          test "$(gh api "repos/$GH_REPO/git/ref/tags/$TAG" --jq '.object.sha')" = "$GITHUB_SHA"

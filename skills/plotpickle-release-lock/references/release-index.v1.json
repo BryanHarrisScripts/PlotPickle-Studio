@@ -1,6 +1,6 @@
 {
   "schema": "plotpickle.engineering.release-index.v1",
-  "currentVersion": "2.0.99",
+  "currentVersion": "2.1.0",
   "storagePolicy": {
     "customArchivesPerRelease": 0,
     "bundlePrivateProjectAssets": false,
@@ -977,6 +977,31 @@
       "evidence": "Signed-in private QA v3 verified Workspace navigation, same-Site footer, Outline and Shot Grid audience comparison, fresh render replay and stale render blocking. Chat-to-Workspace handoff passed independently. Versioned worker regressions and Chromium fixture passed. Native Chat rendering is unverified.",
       "ownerReleaseApproval": "2026-12-08: Bryan approved coordinated production promotion as a Workspace navigation release and deferred fresh-account installation. Creator lock remains pending the private plugin readback.",
       "recordDigest": "706c822750115709f0ef043fa3d2783490928f3fd7352a4817e79ea636a751a6"
+    },
+    {
+      "version": "2.1.0",
+      "state": "LOCKED",
+      "change": "Read-only Learn capstone #98 and three public instructional board resources.",
+      "surfaceLockRefs": [
+        "PP-SKIN-V2-HOME-LOCK-2026-11-13-01"
+      ],
+      "patternRefs": [
+        "skills/plotpickle-release-lock/SKILL.md",
+        "skills/plotpickle-creative/data/learn/structure.json"
+      ],
+      "inventionRefs": [],
+      "patentFilingRefs": [],
+      "checks": {
+        "unit": true,
+        "integration": true,
+        "preservation": true
+      },
+      "sourceFingerprint": "4315f351f442833cfe2d5456b9999cc4dabf10fb",
+      "rollbackRef": "Hosted Site version 94 at bb694eb7fb8e15beefcd2d405fcbfd93eca14f2a; private plugin 2.0.99; public ZIP v2.0.99.",
+      "deploymentVerified": false,
+      "evidence": "Verified curriculum identities, exact built worker, three lossless board resources, existing lesson 97, learner links, and lesson reads with no project storage access. Production acceptance pending.",
+      "ownerReleaseApproval": "2026-12-10: Bryan explicitly requested that Build Your First 24-Block Story and its three boards be published in live Learn.",
+      "recordDigest": "e95700cd2c5d0abbf68e5f687a262aa09f813e138d96fb46bfbedc1cdf8b0f22"
     }
   ]
 }
