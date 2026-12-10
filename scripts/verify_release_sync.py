@@ -53,8 +53,8 @@ def release_paths(version):
 
 
 def verify_readme(readme, version, zip_url, sums_url):
-    _, heading, section = readme.partition("## Current release versions\n")
-    require(heading, "README current release section missing")
+    _, heading, section = readme.partition("## Public downloads\n")
+    require(heading, "README Public downloads section missing")
     current = section.split("\n## ", 1)[0]
     for surface in ("Private PlotPickle Studio plugin", "Hosted PlotPickle Studio and MCP", "Public GitHub ZIP"):
         row = [line for line in current.splitlines() if line.startswith(f"| {surface} |")]
