@@ -12,7 +12,9 @@ PlotPickle Studio is an open-source film school where you learn by making someth
 
 ### Build a Story Through Conversation
 
-In ChatGPT, select `@PlotPickle Studio` and bring Elara a rough idea, a scene that isn’t working, or a story choice you’re stuck on. Work it out together: talk through the options, use a PlotPickle Learn lesson to see how each choice might land with the audience, and capture what you decide as a beat in your outline. Use those beats to draft pages, then come back to the conversation when you want to revise.
+If you can select `@PlotPickle Studio` in ChatGPT, start in Chat. If you don’t see it or the Studio panels don’t open, sign in to Studio Workspace. ([Studio Workspace](https://plotpickle.com/studio))
+
+Bring Elara a rough idea, a scene that isn’t working, or a story choice you’re stuck on. Work it out together: talk through the options, use a PlotPickle Learn lesson to see how each choice might land with the audience, and capture what you decide as a beat in your outline. Use those beats to draft pages, then come back to the conversation when you want to revise.
 
 **Try asking:** “Here’s my opening. What will the audience want to know next? Which PlotPickle lesson could help me sharpen that question?”
 
