@@ -117,19 +117,19 @@ The architecture includes two complementary feedback loops: the creator learns t
   <img src="assets/plotpickle-developer-architecture.svg" alt="PlotPickle developer architecture: creative core, host adapters, AI infrastructure, optional tools and two feedback loops for human learning and reviewed system evolution" width="100%">
 </p>
 
-## Current release versions
+## Public downloads
 
-| Surface | Version | Scope |
+Download the ZIP and its matching SHA-256 checksum from GitHub Releases. Keep the public download tag separate from the private installed plugin and hosted runtime versions in `/systemhealth`. The engineering queue tracks browser launch and coordinated acceptance. ([GitHub Releases](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/latest) · [Engineering queue](https://github.com/BryanHarrisScripts/PlotPickle-Studio/issues/37))
+
+<a name="current-release-versions"></a>
+
+| Current surface | Version | Scope |
 | --- | --- | --- |
 | Private PlotPickle Studio plugin | **2.0.99** | Same private app binding; no new OAuth scopes |
 | Hosted PlotPickle Studio and MCP | **2.0.99** | Workspace navigation and Chat-to-Workspace handoff |
 | Public GitHub ZIP | **2.0.99** | [Download the ZIP](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/v2.0.99/PlotPickle-Studio-2.0.99.zip) · [SHA-256](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/v2.0.99/SHA256SUMS.txt) |
 
 [View release history](CHANGELOG.md)
-
-## Public downloads
-
-Download the ZIP and its matching SHA-256 checksum from GitHub Releases. Keep the public download tag separate from the private installed plugin and hosted runtime versions in `/systemhealth`. The engineering queue tracks browser launch and coordinated acceptance. ([GitHub Releases](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/latest) · [Engineering queue](https://github.com/BryanHarrisScripts/PlotPickle-Studio/issues/37))
 
 ## Installation
 
