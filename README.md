@@ -10,6 +10,12 @@ PlotPickle Studio is an open-source film school where you learn by making someth
 
 **Quick links:** [Website](https://plotpickle.com) · [Studio HOME](https://plotpickle.com/home) · [Studio Editor](https://plotpickle.com/studio) · [Downloads](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases)
 
+### Build a Story with Elara
+
+In ChatGPT, select `@PlotPickle Studio` and bring Elara a rough idea, a scene that isn’t working, or a story choice you’re stuck on. Work it out together: talk through the options, use a PlotPickle Learn lesson to see how each choice might land with the audience, and capture what you decide as a beat in your outline. Use those beats to draft pages, then come back to the conversation when you want to revise.
+
+**Try asking:** “Here’s my opening. What will the audience want to know next? Which PlotPickle lesson could help me sharpen that question?”
+
 ### Open-source plugin
 
 PlotPickle Studio is an open-source project available for personal installation and community testing through ChatGPT’s **Plugins → Personal** area. This repository provides source code, documentation and downloadable releases. Access depends on ChatGPT account permissions and the Studio connection. Published material is governed by its applicable licence.
