@@ -6,7 +6,7 @@
 
 PlotPickle Studio is an open-source film school where you learn by making something of your own. Bring a story idea or a script, and work with Elara, your AI creative partner, to shape the story, storyboard key scenes, and build a visual pitch you can share.
 
-**Quick install:** [Install from ZIP](#install-from-zip) · [Install with Elara](#install-with-elara) · [Release history](CHANGELOG.md)
+**Quick install:** [Install with Elara](#install-with-elara) · [Install from ZIP](#install-from-zip) · [Release history](CHANGELOG.md)
 
 **Quick links:** [Website](https://plotpickle.com) · [Studio HOME](https://plotpickle.com/home) · [Studio Editor](https://plotpickle.com/studio) · [Downloads](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases)
 
@@ -135,17 +135,6 @@ Download the ZIP and its matching SHA-256 checksum from GitHub Releases. Keep th
 
 Sign in to ChatGPT with the account you want to use. Setup depends on account permissions and access to the Studio connection. ([ChatGPT](https://chatgpt.com/))
 
-### Install from ZIP
-
-If PlotPickle Studio is already listed under **Plugins → Personal → Created by you**, skip to step 5.
-
-1. Download the plugin ZIP from **Assets** on the latest published release, not GitHub’s automatically generated source-code ZIP. ([GitHub Releases](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases))
-2. Compare the ZIP’s SHA-256 checksum with the checksum supplied with the release.
-3. In ChatGPT, open **Plugins → Add** and select **Plugin Creator**, if available. Install it if prompted.
-4. Attach the downloaded ZIP in a Plugin Creator conversation and ask it to create PlotPickle Studio as a personal plugin.
-5. Open **Plugins → Personal** and select **PlotPickle Studio** under **Created by you**. Choose **Install plugin** or **+**, if shown. Review the permissions and follow the sign-in prompts to authorize the Studio connection if asked.
-6. Start a fresh ChatGPT conversation. Type `@PlotPickle Studio`, select the plugin, and ask **Open Studio HOME**.
-
 ### Install with Elara
 
 Open your Dot in ChatGPT (called Elara in this guide) and paste the prompt below. Elara can help you find and verify the official ZIP, install it privately, and check that it opens. You may need to complete some steps yourself.
@@ -167,6 +156,17 @@ but won’t launch, tell me which step failed and point me to the Studio browser
 https://plotpickle.com/studio
 The browser workspace is a separate option, not a successful plugin test.
 ```
+
+### Install from ZIP
+
+If PlotPickle Studio is already listed under **Plugins → Personal → Created by you**, skip to step 5.
+
+1. Download the plugin ZIP from **Assets** on the latest published release, not GitHub’s automatically generated source-code ZIP. ([GitHub Releases](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases))
+2. Compare the ZIP’s SHA-256 checksum with the checksum supplied with the release.
+3. In ChatGPT, open **Plugins → Add** and select **Plugin Creator**, if available. Install it if prompted.
+4. Attach the downloaded ZIP in a Plugin Creator conversation and ask it to create PlotPickle Studio as a personal plugin.
+5. Open **Plugins → Personal** and select **PlotPickle Studio** under **Created by you**. Choose **Install plugin** or **+**, if shown. Review the permissions and follow the sign-in prompts to authorize the Studio connection if asked.
+6. Start a fresh ChatGPT conversation. Type `@PlotPickle Studio`, select the plugin, and ask **Open Studio HOME**.
 
 The v2.0.57 and v2.0.58 releases are superseded by v2.0.59. The archived v2.0.55 ZIP uses a retired Studio connection and should not be used for new installations. Check GitHub Releases for future updates. ([GitHub Releases](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/latest))
 
