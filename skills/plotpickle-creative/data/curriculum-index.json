@@ -3,8 +3,8 @@
   "catalogueOrigin": "BryanHarrisScripts/PlotPickle learn/index.json and PlotPickle Studio additions",
   "sourceRef": "72e6f9e141b7a7c6b1ed3302bca49b16b1c060e8 (canonical PlotPickle main, 2026-11-05)",
   "canonicalCurriculumVersion": "2.0",
-  "lessonCount": 97,
-  "sourceCount": 121,
+  "lessonCount": 98,
+  "sourceCount": 125,
   "topics": [
     {
       "id": "foundations",
@@ -55,9 +55,9 @@
       "id": "structure",
       "title": "Structure and 24 Blocks",
       "file": "structure.json",
-      "lessons": 12,
-      "sources": 11,
-      "gitBlobSha1": "84401e2ed4c5bf2f1fcae17f93d25a606cb74908",
+      "lessons": 13,
+      "sources": 15,
+      "gitBlobSha1": "b52a1cfdf81531823d0dac94ce038c153277479c",
       "completion": "source-imported"
     },
     {

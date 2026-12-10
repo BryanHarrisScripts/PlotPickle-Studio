@@ -2,7 +2,7 @@
   "schemaVersion": "1.0",
   "origin": "PlotPickle Studio curriculum inventory; navigation metadata",
   "lessonTextEmbedded": false,
-  "lessonCount": 97,
+  "lessonCount": 98,
   "lessons": [
     {
       "topic": "foundations",
@@ -585,6 +585,12 @@
       "id": "hold-or-cut",
       "number": 97,
       "title": "Hold or Cut?"
+    },
+    {
+      "topic": "structure",
+      "id": "build-your-first-24-block-story",
+      "number": 98,
+      "title": "Build Your First 24-Block Story"
     }
   ]
 }

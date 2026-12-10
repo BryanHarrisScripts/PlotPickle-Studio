@@ -4,8 +4,8 @@
     "id": "structure",
     "title": "Structure and 24 Blocks"
   },
-  "lessonCount": 12,
-  "sourceCount": 11,
+  "lessonCount": 13,
+  "sourceCount": 15,
   "lessons": [
     {
       "id": "structures",
@@ -1131,6 +1131,224 @@
         "path": "PlotPickle Studio original exercises"
       },
       "sources": []
+    },
+    {
+      "id": "build-your-first-24-block-story",
+      "number": 98,
+      "topic": "structure",
+      "title": "Build Your First 24-Block Story",
+      "duration": "60–90 min over multiple sessions",
+      "overview": "Turn one idea into a four-act, 24-block story map, a first screenplay sample, and a story bible. Part 1 follows Bryan Harris’s green-tape method through the midpoint of Keep the Lights On.",
+      "objectives": [
+        "Outline a story in four acts, twelve sequences and twenty-four blocks.",
+        "Use the green-tape prompts and midpoint-out method to test cause and effect.",
+        "Draft one block in four mini-block movements and start a story bible from page evidence.",
+        "Save a clear checkpoint with the next block and what remains open."
+      ],
+      "sections": [
+        {
+          "heading": "1. Start with a story question",
+          "paragraphs": [
+            "Bring one story idea. In a short treatment, name whose story it is, what they want, what makes the choice hard, what the audience initially believes, and what changes by the end. Keep an open question beside any choice you haven’t settled.",
+            "In Keep the Lights On, a girl in a ward hears a sound no one else can place. A captain pursues an old distress call. We tried the idea of an empty ship as the whole trick, then kept the girl real and made the unanswered call matter to both of them. That gave the mystery an emotional promise: will someone hear her and act on what they hear?",
+            "Try it: write two possible endings before picking one working destination. Use Learn #88, A Question Worth Following, to ask what the audience wants answered and why the answer matters."
+          ]
+        },
+        {
+          "heading": "2. Give each act a job and each sequence a turn",
+          "paragraphs": [
+            "Start with four changes: setup, pursuit and relationships, mounting consequences, and the answer. Give each act an entry condition and an exit that changes what someone must do. Then give each of your three sequences per act one question to follow. Pair two blocks per sequence. If the grouping doesn’t hold, revise the handoff before writing scenes. A first pass can sketch the 24 changes before naming the pairs; use sequence intent to revise the block cards.",
+            "In the worked example, Act I ends when the patrol actually leaves its route under orders. Act II ends when the evidence sends the search back toward Earth. Acts III and IV have outline destinations, but no screenplay pages in this installment.",
+            "Try it: write the four act turns, then twelve sequence questions. If two adjacent sequences can switch places without consequence, decide what the first needs to change for the second. Use Learn #22, From Beat to Act."
+          ]
+        },
+        {
+          "heading": "3. Build the virtual whiteboard",
+          "paragraphs": [
+            "Use Bryan Harris’s original four-row by six-column layout as a story map. In each cell write one change, not a scene list. The headings repeat across the four acts; pairs of neighboring cells are your sequences. A board cell is a block, not a shot or a fixed number of pages.",
+            "The column prompts are Catalyst, Complications, Fun and Games, Bad Guys Close In, All Is Lost, and Climax. Scale them to the current act. All Is Lost can mean losing the easy way out. Climax can be the act’s commitment or an emotional payoff; it needn’t be the film’s biggest confrontation.",
+            "Use the green-tape layer beside the cells: hook and irony; inciting and key incidents; controlling idea and what-if; major dramatic question; entering a new world; A and B story; do I do this or that; ready to drop the lie; emotional change; reactive to active; inciting incident two; what truth is now visible? Ask the questions where they help. Don’t force every prompt into every block.",
+            "Try it: place your current cards across the grid. Mark each Drafted, Planned, or Open. Take one flat cell and name what becomes harder for a particular person. Use Learn #19, Why 24 Blocks Work, and #20, The Grid Is a Guide, Not a Cage."
+          ],
+          "points": [
+            "Worked Act I · 1 Unanswered call and ward; 2 Spare cup; 3 Private voice; 4 Ship identified; 5 Drawing shown; 6 Patrol leaves.",
+            "Worked Act II · 7 Voice withheld; 8 Kitchen tested; 9 Recording dated; 10 Transfer challenged; 11 Wreck boarded; 12 Bearing reverses.",
+            "Acts III and IV · Slots 13–24 are available for your outline. The worked example stops before drafting these acts."
+          ]
+        },
+        {
+          "heading": "4. Work out from the midpoint",
+          "paragraphs": [
+            "At Block 12 write three lines: what the audience expects; the evidence or choice that changes that expectation; what question replaces it. Work backward from 12 to 1 so earlier turns earn the change. Then sketch 13 to 24 so the change has consequences. Re-read in audience order.",
+            "The apparent rescue brings the patrol to the right ship. The launch record and the older words have already made a survivor uncertain. Turning the transmitter off separates the authentic old recording from the fresh signal. The new bearing points toward Earth. The question shifts from “Who survived aboard?” to “Who is sending it now?”",
+            "Try it: list three fair clues that earn your midpoint. For the beginning and ending, choose one rhyme and say what will be different the second time. Use Learn #87, Familiarity, Expectation and Surprise, and #26, Setup, Payoff and the Closing Image."
+          ]
+        },
+        {
+          "heading": "5. Write a whole-block turn, then four mini-blocks",
+          "paragraphs": [
+            "First test the whole block with Promise, Progress, Pressure and Payoff. Then write four distinct movements for the mini-blocks: establish something to follow, develop it, make a choice or outcome harder, and change the next situation. Give each movement a visible or audible action, and name what the audience must not learn yet.",
+            "Block 1 in the worked example: (1) An old crew calls for help and gets silence; cut to a girl being asked what she heard. (2) She describes a kettle click. (3) There’s no kettle and the account can be dismissed; she can leave or stay and get both facts on record. (4) She stays, puts the click in her own notebook and leaves the lamp on. The spare cup and the present-day alert wait for Block 2.",
+            "Try it: expand one block, not all 96 possible mini-blocks at once. Put the handoff at the end of the fourth movement and try reading it straight into the next block. Use Learn #23, Promise, Progress, Pressure, Payoff, and #28, Scenes That Turn and Hand Off."
+          ],
+          "points": [
+            "Quest card: What does the character want? What gets in the way? What do they choose? What changes in the next block?",
+            "Example: Vale wants a rescue. Command orders any survivor held for transfer. Senn questions consent. Vale puts the medic first, so Block 11 opens with the medic crossing.",
+            "Use the Quest card inside any block to test causality; Promise, Progress, Pressure and Payoff still describe how the block develops."
+          ]
+        },
+        {
+          "heading": "6. Draft a small batch and read it aloud",
+          "paragraphs": [
+            "Agree on the boundary before drafting. The first sample in Keep the Lights On was five pages for Block 1. That was a writing target, not the formula for a block. The first ten-page proof had too much white space because forced breaks made each movement look like a page. Removing those breaks and sharpening the ward disagreement made the pages earn their length. In the current combined draft, the end of Block 1 and the start of Block 2 share page 6.",
+            "Check whether the audience can see or hear what matters. Keep dialogue that changes what someone knows, wants, or does. Let sounds and gestures carry beats they already communicate. In the ward, the pen, chair and notebook do work; the girl’s demand that the report keep both facts changes the outcome. Don’t cut a line that gives a character something new to do.",
+            "Try it: write one block as continuous screenplay, then mark which lines of dialogue change a choice. Cut one redundant exchange, check the natural page count, and verify where the next block begins. Use Learn #28 for the turn and #89, Audience Orientation and Credibility, for what the audience needs now."
+          ]
+        },
+        {
+          "heading": "7. Start the story bible from what the pages show",
+          "paragraphs": [
+            "Put each entry in one of three categories: on the page, proposed, or open. For a character, record their objective, a pressured choice, and what it costs. For the world, write a rule and how it changes someone’s options. For backstory, separate what happened in the plan from when the audience can learn it.",
+            "In the opening pages the girl keeps a notebook and Vale handles a spare cup. Those props suggest different ways of living with missing information. The ward’s report gives institutional rules a visible consequence. In the story bible we could propose names, ages, the material contrast between the two ships and what human and AI crew members believe, without pretending all of it has been decided or shown.",
+            "Try it: add one character entry, one world rule, and one withheld backstory fact. Put a block or page next to each piece of evidence. Mark one unresolved fact rather than filling it in. Use Learn #58, Prove Character Through Choice."
+          ]
+        },
+        {
+          "heading": "8. Track the relationship and the inner change",
+          "paragraphs": [
+            "The A story connects the girl’s inquiry to the patrol’s search. The B thread follows trust between Vale and Senn. In Block 7, Senn offers Vale a private chance to say what he heard. He holds back. In Block 10, Senn asks whether a survivor can refuse. Vale acknowledges the order but signs his decision to put the medic first. The B thread changes what the team does in the A story, without adding a romance or a new character.",
+            "Track character versus character, system, and self as different sources of pressure. Then use the green-tape prompts to test progression: Who has a choice now? What protective belief is becoming harder to keep? In Block 12, Vale and Senn test the signal rather than wait for it to explain itself. Vale can accept the truth about the rescue before he is ready for the personal truth.",
+            "Try it: pick one early choice, a later choice under higher pressure, and an ending choice you’re building toward. Name what has changed in the character’s strategy. Use Learn #60, Join Inner and Outer Conflict, and #62, Design Relationships That Change Both People."
+          ]
+        },
+        {
+          "heading": "Character Under Pressure: connect the three boards",
+          "paragraphs": [
+            "Start with two goals. One person acts to get something; the other responds from a goal of their own. Ask what those choices show about the controlling idea.",
+            "Read one choice through the physical, spiritual and emotional lives: world or system pressure, an inner belief being tested, and a relationship with something at stake. The A, B and C labels identify kinds of pressure, not three compulsory plots.",
+            "Name the super-objective. Separate the conscious want from a possible unconscious need. Track point of view, attitude under pressure, and a visible change. Mark a later transformation as planned until a choice proves it on the page.",
+            "Try it using all three boards: use the Quest card to explain why the choice turns, the Character map to say who changes and at what cost, then the 24-block grid to locate the consequence. In Block 10, Vale signs the medical-first instruction; Block 11 shows the medic crossing first."
+          ]
+        },
+        {
+          "heading": "9. Read the completed movement and save a checkpoint",
+          "paragraphs": [
+            "Read the pages in audience order. At every sequence exit ask what changed, what question pulls us onward, and whether the next movement spends or repeats the same suspense. Compare the scene order, relevant story-bible decisions, and open questions before making a large rewrite.",
+            "The worked draft stops at page 60: two acts, six sequences, twelve scripted blocks. Blocks 1–12 contain 48 developed mini-block beats; the full feature has 24 outlined blocks. At the midpoint, the wreck is real, the recording is old, and the active bearing points home. The sender and the personal connection are still withheld. Block 13 is the next writing session, not part of this lesson’s pages.",
+            "Finish this installment by saving your four-act outline, 24-block board, one drafted block, a starter story bible, and a stopping note. In the stopping note, name the last decision on the page, what the audience knows, and the first pressure that should arrive when you return."
+          ]
+        },
+        {
+          "heading": "Practice before you move on",
+          "paragraphs": [
+            "Mark one block where the character merely reacts. Give them two live options and change one visible consequence. Compare the original and revised card. Say which version serves your story, and why. Don’t add a scene unless the decision actually needs one.",
+            "Self-check: Is the story question clear? Does each act leave a new problem? Does the B thread change a choice in the A story? Can you point to the evidence for the midpoint? Are story-bible proposals and planned reveals clearly labelled? Can someone else pick up at your saved checkpoint?",
+            "Worked answer: Instead of having the girl draw a kitchen and leave, let her choose whether to show the drawing. Showing it keeps her under observation, so the audience sees the cost of trusting her own experience. That single choice strengthens the scene without a new character or a longer outline."
+          ]
+        },
+        {
+          "heading": "Copy the 24-block board",
+          "paragraphs": [
+            "Use these columns left to right: Catalyst, Complications, Fun and Games, Bad Guys Close In, All Is Lost, Climax. Pair adjacent slots within each row. Give each card one meaningful change."
+          ],
+          "points": [
+            "Act I: 1 ___ | 2 ___ | 3 ___ | 4 ___ | 5 ___ | 6 ___",
+            "Act II: 7 ___ | 8 ___ | 9 ___ | 10 ___ | 11 ___ | 12 ___",
+            "Act III: 13 ___ | 14 ___ | 15 ___ | 16 ___ | 17 ___ | 18 ___",
+            "Act IV: 19 ___ | 20 ___ | 21 ___ | 22 ___ | 23 ___ | 24 ___",
+            "Block card: starting question | visible change | four mini-blocks | cost | exit and next block | what stays off the page.",
+            "Bible card: character/world/backstory | on the page, proposed or open | page evidence | audience reveal timing.",
+            "Checkpoint: last page and block | new question | what not to reveal | next action."
+          ]
+        },
+        {
+          "heading": "Open the three boards",
+          "paragraphs": [
+            "Open or download all three full-size boards from the lesson resources. Use From Quest to Consequence to work out why the choice turns, Character Under Pressure to see who changes and at what cost, and the 24-Block Story Board to place the consequence."
+          ],
+          "points": [
+            "Each board uses the same Block 10–11 example.",
+            "The boards also work as references for any block in your own story."
+          ]
+        }
+      ],
+      "definitions": [
+        {
+          "term": "Block",
+          "meaning": "A dramatic movement that changes what can happen next."
+        },
+        {
+          "term": "Mini-block",
+          "meaning": "One of four draft movements inside a block: Promise, Progress, Pressure and Payoff."
+        },
+        {
+          "term": "Green-tape prompt",
+          "meaning": "A craft question from Bryan Harris’s original whiteboard, used where it helps the writer make a decision."
+        },
+        {
+          "term": "Story bible",
+          "meaning": "A working record of characters, world, backstory and what the pages confirm or leave open."
+        }
+      ],
+      "example": {
+        "title": "The rescue becomes a new search",
+        "text": "No one survived aboard, but the same words arrive while the wreck’s transmitter is off. Senn gets a bearing toward Earth, not an address. That ends the rescue question and opens the next act."
+      },
+      "checklist": [
+        "Four act turns and twelve sequence handoffs are named.",
+        "All 24 block cards distinguish planned and drafted work.",
+        "One block has four developed mini-blocks, a screenplay sample and a clear handoff.",
+        "The story bible separates page evidence, proposals and held reveals.",
+        "The stopping note names what changed and what comes next."
+      ],
+      "mistakes": [
+        "Assigning one mini-block to every page.",
+        "Forcing every green-tape prompt into every block.",
+        "Treating every story-bible proposal as confirmed.",
+        "Answering the midpoint’s new question before the next act."
+      ],
+      "exercise": "Copy the board, map the act turns, and pick one block to draft. Save four mini-block beats and three story-bible entries, then record the next writing checkpoint.",
+      "apply": "Outline, screenplay and story bible",
+      "tags": [
+        "24 blocks",
+        "capstone",
+        "story map",
+        "mini-blocks",
+        "screenplay",
+        "story bible",
+        "midpoint",
+        "character arcs"
+      ],
+      "original": {
+        "number": 98,
+        "path": "PlotPickle Studio original exercises"
+      },
+      "sources": [
+        {
+          "id": "capstone-board-gallery",
+          "title": "Open all three lesson boards",
+          "url": "https://plotpickle.com/learn/first-24-block-story/",
+          "content": "Student gallery with full-size views and downloads of the three boards."
+        },
+        {
+          "id": "capstone-board-24-block-story-board",
+          "title": "24-Block Story Board",
+          "url": "https://plotpickle.com/learn/first-24-block-story/24-block-story-board.webp",
+          "content": "Four acts and 24 numbered blocks, with the green-tape prompts and the Block 10 Quest card."
+        },
+        {
+          "id": "capstone-board-from-quest-to-consequence",
+          "title": "From Quest to Consequence",
+          "url": "https://plotpickle.com/learn/first-24-block-story/from-quest-to-consequence.webp",
+          "content": "A top-down map from want to consequence, with the Quest card that connects to the numbered blocks."
+        },
+        {
+          "id": "capstone-board-character-under-pressure",
+          "title": "Character Under Pressure",
+          "url": "https://plotpickle.com/learn/first-24-block-story/character-under-pressure.webp",
+          "content": "A character map connecting external, inner and relationship conflict to stakes and a visible choice."
+        }
+      ]
     }
   ]
 }
