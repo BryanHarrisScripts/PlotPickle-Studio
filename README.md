@@ -25,7 +25,7 @@ In ChatGPT, select `@PlotPickle Studio` and bring Elara a rough idea, a scene th
 
 #### A Common Story Language
 
-PlotPickle gives you and Elara a shared way to talk about where things happen in your story: **4 Acts → 12 Sequences → 24 Blocks → 96 Mini-Blocks**. Each Block breaks into four Mini-Blocks, so you can work on a single beat without losing sight of the whole story.
+PlotPickle gives you and Elara a shared way to talk about where things happen in your story: **4 Acts → 12 Sequences → 24 Blocks → 96 Mini-Blocks**. Each Block breaks into four Mini-Blocks, so you can work on a single beat without losing sight of the whole story. ([Bryan Harris’s 24 Blocks credit](#24-blocks-creator-credit))
 
 When you talk about Block 9, you’re both looking at the same part of the outline. You can use a PlotPickle Learn lesson to test when a piece of backstory should surface, how a character’s choice advances their arc, or what the audience should know before a reveal. Then you can carry that decision into the screenplay or storyboard.
 
@@ -183,6 +183,8 @@ The current downloadable package uses the existing Studio connection. The latest
 The version archive covers release packaging and verification. ([RELEASES.md](RELEASES.md))
 
 ## Credits and sources
+
+<a name="24-blocks-creator-credit"></a>
 
 - **Bryan Harris** created PlotPickle’s 24 Blocks story structure, the framework behind the Studio Story Map.
 - **Dylan Tarre**: PlotPickle’s Animation & Motion Intelligence V1 adapts selected material from Animation Principles Skill Marketplace under MIT. The foundational animation principles are credited to **Frank Thomas and Ollie Johnston**, authors of *The Illusion of Life: Disney Animation*. Third-Party Notices gives the licence text and scope of the adaptation. ([Animation Principles Skill Marketplace](https://github.com/dylantarre/animation-principles) · [Third-Party Notices](THIRD-PARTY-NOTICES.md))
