@@ -1,0 +1,43 @@
+{
+  "schema": "plotpickle.home.navigation.v2",
+  "design": "Owner-approved Home v1.2 · 2026-12-11",
+  "readOnlyEntry": true,
+  "cards": [
+    {
+      "id": "elara",
+      "label": "Elara",
+      "existingDestination": "Meet Elara"
+    },
+    {
+      "id": "learn",
+      "label": "Learn",
+      "existingDestination": "Learn"
+    },
+    {
+      "id": "storyboard",
+      "label": "Storyboard",
+      "existingDestination": "Storyboard"
+    },
+    {
+      "id": "library",
+      "label": "Library",
+      "existingDestination": "Library / Your Stories"
+    },
+    {
+      "id": "services",
+      "label": "Plugins",
+      "existingDestination": "Connected Services"
+    },
+    {
+      "id": "reports",
+      "label": "Reports",
+      "existingDestination": "Screenplay Review"
+    }
+  ],
+  "elaraChip": "Meet Elara",
+  "reports": {
+    "chat": "Attach a clean PDF in this conversation and request a screenplay review. On request save the finished review to Reports.",
+    "workspace": "/studio/reports",
+    "workspaceRunsAIReview": false
+  }
+}

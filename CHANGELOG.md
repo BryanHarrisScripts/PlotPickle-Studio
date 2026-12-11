@@ -2,12 +2,12 @@
 
 [Back to current versions and downloads](README.md#current-release-versions)
 
-## 2.1.5 · Hosted Workspace and private ChatGPT plugin
+## 2.1.5 · Public ZIP, hosted Workspace and private ChatGPT plugin
 
 - ChatGPT runs the screenplay review. When the writer asks to save it, the finished review can be saved to a chosen private ChatGPT Space and displayed in Workspace Reports. The browser does not ingest the screenplay or run the review.
 - A live test saved a fictional review, displayed it in signed-in Workspace Reports, and reopened its private Space link. No real screenplay was used in that test.
 - The Cold Read prompt checks what an earlier beat does to make a later choice legible. Learn lesson #99 adds the character-to-audience dialogue exercise and further reading.
-- The public GitHub ZIP remains **2.1.3**. No public ZIP was published for 2.1.5.
+- The portable [public 2.1.5 ZIP](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/tag/v2.1.5) uses the same hosted MCP endpoint and OAuth scopes. No private app binding, screenplay or project file is bundled.
 
 ## 2.1.4 · Hosted Workspace and private ChatGPT plugin
 
