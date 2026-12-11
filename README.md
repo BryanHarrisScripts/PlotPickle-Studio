@@ -69,11 +69,12 @@ In a regular ChatGPT conversation, select `@PlotPickle Studio` and ask to open *
 ```text
 ELARA IN CHAT · @PlotPickle Studio
 ├── HOME · Skin V2
-│   ├── 1. Meet Elara · talk through the creative work
+│   ├── 1. Elara · talk through the creative work; Meet Elara remains a shortcut
 │   ├── 2. Learn · topics and lessons
 │   ├── 3. Storyboard · REEL (film) or ONCE (personal story)
-│   ├── 4. Library / Your Stories · open a saved Studio copy or select files in ChatGPT
-│   └── 5. Connected Services · PlotPickle Studio and ChatGPT Space
+│   ├── 4. Library · open a saved Studio copy or select files in ChatGPT
+│   ├── 5. Plugins · PlotPickle Studio and ChatGPT Space
+│   └── 6. Reports · attach a clean screenplay PDF and request a review in ChatGPT
 └── ASK ELARA ABOUT YOUR SAVED STORY
     ├── Outline · discuss the story in chat; open Workspace for the visual panel
     ├── Story Map / Shot Grid · story structure and 25 positions per Mini-Block
@@ -91,11 +92,12 @@ Open Studio in your browser and sign in. Workspace connects through the Sites We
 ```text
 ELARA IN WORKSPACE · plotpickle.com/studio
 ├── HOME · Skin V2
-│   ├── 1. Meet Elara · open Elara's introduction
+│   ├── 1. Elara · open Elara’s introduction; Meet Elara remains a shortcut
 │   ├── 2. Learn · browse topics and lessons
 │   ├── 3. Storyboard · REEL / ONCE starting points and Your Stories
-│   ├── 4. Library / Your Stories · open a saved Studio copy or import PPF and media
-│   └── 5. Connected Services · Studio, ChatGPT Space and an optional tools guide
+│   ├── 4. Library · open a saved Studio copy or import PPF and media
+│   ├── 5. Plugins · Studio, ChatGPT Space and an optional tools guide
+│   └── 6. Reports · open the latest review explicitly saved from ChatGPT
 └── SAVED STORY WORKSPACE
     ├── Outline · compare saved passages at adjacent Sequence boundaries
     │   └── Play with narration · hear saved action for the selected Mini-Block (2.0.98)
@@ -129,6 +131,8 @@ The architecture includes two complementary feedback loops: the creator learns t
   <img src="assets/plotpickle-developer-architecture.svg" alt="PlotPickle developer architecture: creative core, host adapters, AI infrastructure, optional tools and two feedback loops for human learning and reviewed system evolution" width="100%">
 </p>
 
+[Workspace Reports](https://plotpickle.com/studio/reports) shows the latest review you chose to save there, with a link to its private ChatGPT Space Page. An attached screenplay is read in ChatGPT, not uploaded to Workspace. Opening Reports does not run a review or change a story.
+
 ## Public downloads
 
 Download the ZIP and its matching SHA-256 checksum from GitHub Releases. Keep the public download tag separate from the private installed plugin and hosted runtime versions in `/systemhealth`. The engineering queue tracks browser launch and coordinated acceptance. ([GitHub Releases](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/latest) · [Engineering queue](https://github.com/BryanHarrisScripts/PlotPickle-Studio/issues/37))
@@ -137,9 +141,11 @@ Download the ZIP and its matching SHA-256 checksum from GitHub Releases. Keep th
 
 | Current surface | Version | Scope |
 | --- | --- | --- |
-| Private PlotPickle Studio plugin | **2.1.3** | Same private app binding; no new OAuth scopes |
-| Hosted PlotPickle Studio and MCP | **2.1.3** | Cold Read in Studio Reports, plus the existing 99 Learn lessons |
+| Private PlotPickle Studio plugin | **2.1.5** | Six home items and the ChatGPT screenplay review workflow; no new OAuth scopes |
+| Hosted PlotPickle Studio and MCP | **2.1.5** | [Workspace Reports](https://plotpickle.com/studio/reports) displays the latest saved review; Learn includes the revised Dialogue lesson #99 |
 | Public GitHub ZIP | **2.1.3** | [Download the ZIP](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/v2.1.3/PlotPickle-Studio-2.1.3.zip) · [SHA-256](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/v2.1.3/SHA256SUMS.txt) |
+
+The public ZIP is still **2.1.3**. There is no public 2.1.4 or 2.1.5 ZIP; those updates are live in the hosted Workspace and the private plugin.
 
 [View release history](CHANGELOG.md)
 
