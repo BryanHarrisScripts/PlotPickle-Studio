@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "repository": "BryanHarrisScripts/PlotPickle-Studio",
   "directory": "education/screenplays/",
-  "revision": "4635c65cfa1066466f111df56d7c29b3848bb2d2",
-  "count": 200,
+  "revision": "381ed416ef35184f29a062e1ad4dc1195e8c70ee",
+  "count": 215,
   "semantics": "GitHub tree presence only; filename titles are not verified credits or draft identifiers.",
   "files": [
     {
@@ -100,6 +100,21 @@
       "path": "education/screenplays/Asteroid City [96b9d8eb].pdf",
       "blob": "6a4ba22f8b58d2615145366aa518dc0f8fbd39f7",
       "titleFromFilename": "Asteroid City"
+    },
+    {
+      "path": "education/screenplays/BEDFORD PARK.pdf",
+      "blob": "f0aadafc153445e5f922a02574fee16e512fe619",
+      "titleFromFilename": "BEDFORD PARK"
+    },
+    {
+      "path": "education/screenplays/BITTER CHRISTMAS.pdf",
+      "blob": "e164a24de8de52a090554f829d1e007e1fe026fa",
+      "titleFromFilename": "BITTER CHRISTMAS"
+    },
+    {
+      "path": "education/screenplays/BUNKER Shooting-version.pdf",
+      "blob": "50dbd9b37de8962d93e566458c2326c3971b6703",
+      "titleFromFilename": "BUNKER Shooting-version"
     },
     {
       "path": "education/screenplays/Babygirl [934f8545].pdf",
@@ -277,6 +292,11 @@
       "titleFromFilename": "Elsinore"
     },
     {
+      "path": "education/screenplays/Elsinore.pdf",
+      "blob": "65ab4cdc8c22b1675bc127ec9c03b728fdb8594e",
+      "titleFromFilename": "Elsinore"
+    },
+    {
       "path": "education/screenplays/Elvis [73ee9c85].pdf",
       "blob": "7cdafc2fd18cc6591d4a0a0c587860931d550df3",
       "titleFromFilename": "Elvis"
@@ -342,6 +362,11 @@
       "titleFromFilename": "Freud’s Last Session"
     },
     {
+      "path": "education/screenplays/GAIL DAUGHTRY AND THE CELEBRITY SEX PASS.pdf",
+      "blob": "a5855e80e897c9f6e0971c35063e5754e6b6067d",
+      "titleFromFilename": "GAIL DAUGHTRY AND THE CELEBRITY SEX PASS"
+    },
+    {
       "path": "education/screenplays/Gladiator II [2d400507].pdf",
       "blob": "397ada182da5322b07b9d9176fbce215607faadb",
       "titleFromFilename": "Gladiator II"
@@ -350,6 +375,11 @@
       "path": "education/screenplays/Glass Onion_ A Knives Out Mystery [2d4f1bdf].pdf",
       "blob": "1dd0ce317410f344f5bd38ccd1cf95392b2bb687",
       "titleFromFilename": "Glass Onion  A Knives Out Mystery"
+    },
+    {
+      "path": "education/screenplays/HA-CHAN, SHAKE YOUR BOOTY!.pdf",
+      "blob": "770c282e040f0d1f7b99c4c751ed600715775309",
+      "titleFromFilename": "HA-CHAN, SHAKE YOUR BOOTY!"
     },
     {
       "path": "education/screenplays/Hedda [fabf0d98].pdf",
@@ -377,9 +407,24 @@
       "titleFromFilename": "I Carry You With Me"
     },
     {
+      "path": "education/screenplays/I SWEAR.pdf",
+      "blob": "d477599ef1fcfa68e7ad08e38a95c97a93cb119d",
+      "titleFromFilename": "I SWEAR"
+    },
+    {
       "path": "education/screenplays/I Saw The TV Glow [92843e7b].pdf",
       "blob": "b44fd8c5a5602021c88bfbf0010600f99748c68d",
       "titleFromFilename": "I Saw The TV Glow"
+    },
+    {
+      "path": "education/screenplays/IRON BOY.pdf",
+      "blob": "f0f623fffef7fa6ffabaa23976954a06d791c3da",
+      "titleFromFilename": "IRON BOY"
+    },
+    {
+      "path": "education/screenplays/I_Play_Rocky_Screenplay.pdf",
+      "blob": "577c244d5a8850045e8653b26c2dff9d5e9dcc69",
+      "titleFromFilename": "I Play Rocky Screenplay"
     },
     {
       "path": "education/screenplays/Inside Out 2 [48d1a445].pdf",
@@ -622,6 +667,11 @@
       "titleFromFilename": "Priscilla"
     },
     {
+      "path": "education/screenplays/Project-Hail-Mary-Final-Shooting-Script.pdf",
+      "blob": "7c20bda8b18766ab624945940066af0e6ee6365e",
+      "titleFromFilename": "Project-Hail-Mary-Final-Shooting-Script"
+    },
+    {
       "path": "education/screenplays/Promising Young Woman [3f1704d1].pdf",
       "blob": "0b13b57b2b352bea9784adace98aa0385e87f3b0",
       "titleFromFilename": "Promising Young Woman"
@@ -665,6 +715,11 @@
       "path": "education/screenplays/Saturday Night [c513adac].pdf",
       "blob": "dec36b5004d9e3f9a9e5b5d04cd9359d3df703f9",
       "titleFromFilename": "Saturday Night"
+    },
+    {
+      "path": "education/screenplays/Sense_and_Sensibility.pdf",
+      "blob": "27f6686d630fe1916758aff55955e004deeee9fa",
+      "titleFromFilename": "Sense and Sensibility"
     },
     {
       "path": "education/screenplays/September 5 [0202ac23].pdf",
@@ -1002,9 +1057,29 @@
       "titleFromFilename": "Zola"
     },
     {
+      "path": "education/screenplays/being-heumann-read-the-screenplay.pdf",
+      "blob": "65f8b66706be9f7b94be9d8076b0b240136161a1",
+      "titleFromFilename": "being-heumann-read-the-screenplay"
+    },
+    {
+      "path": "education/screenplays/fjord-read-the-screenplay.pdf",
+      "blob": "c7ecf2126dd6f7a29431ddb1409500b0454f26d4",
+      "titleFromFilename": "fjord-read-the-screenplay"
+    },
+    {
+      "path": "education/screenplays/tenzing-read-the-screenplay.pdf",
+      "blob": "062c94600371d893ba0ae2df3da14894afc9a762",
+      "titleFromFilename": "tenzing-read-the-screenplay"
+    },
+    {
       "path": "education/screenplays/tick, tick...BOOM! [761db3cb].pdf",
       "blob": "70823dfc4dd9647652b9b6dd10af85c48556c2b7",
       "titleFromFilename": "tick, tick...BOOM!"
+    },
+    {
+      "path": "education/screenplays/tuner-read-the-screenplay.pdf",
+      "blob": "203b8759575b5cf12f8cc7ab09377f221968570f",
+      "titleFromFilename": "tuner-read-the-screenplay"
     }
   ]
 }
