@@ -2,6 +2,18 @@
 
 [Back to current versions and downloads](README.md#current-release-versions)
 
+## 2.1.5 · Hosted Workspace and private ChatGPT plugin
+
+- ChatGPT runs the screenplay review. When the writer asks to save it, the finished review can be saved to a chosen private ChatGPT Space and displayed in Workspace Reports. The browser does not ingest the screenplay or run the review.
+- A live test saved a fictional review, displayed it in signed-in Workspace Reports, and reopened its private Space link. No real screenplay was used in that test.
+- The Cold Read prompt checks what an earlier beat does to make a later choice legible. Learn lesson #99 adds the character-to-audience dialogue exercise and further reading.
+- The public GitHub ZIP remains **2.1.3**. No public ZIP was published for 2.1.5.
+
+## 2.1.4 · Hosted Workspace and private ChatGPT plugin
+
+- Six Home choices in both surfaces: Elara, Learn, Storyboard, Library, Plugins, Reports. The Meet Elara shortcut stays. This release changed navigation, not report saving.
+- No public ZIP was published for 2.1.4.
+
 ## 2.1.3
 
 - Adds **Cold Read** in Studio Reports, with a first-reader prompt, private Elara guidance, and a local checker for quotes against numbered pages. No project import is required. No script uploads, automatic edits, grades, new OAuth scopes or paid provider calls.

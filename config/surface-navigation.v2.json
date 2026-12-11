@@ -1,0 +1,76 @@
+{
+  "version": 2,
+  "cards": [
+    {
+      "id": "elara",
+      "label": "Elara",
+      "chat": "conversation",
+      "workspace": "/elara/"
+    },
+    {
+      "id": "learn",
+      "label": "Learn",
+      "chat": "link",
+      "workspace": "/studio?surface=learn"
+    },
+    {
+      "id": "storyboard",
+      "label": "Storyboard",
+      "chat": "native-panel",
+      "workspace": "/studio?surface=storyboard"
+    },
+    {
+      "id": "library",
+      "label": "Library",
+      "chat": "native-panel",
+      "workspace": "/studio?surface=library"
+    },
+    {
+      "id": "services",
+      "label": "Plugins",
+      "chat": "informational",
+      "workspace": "/studio?surface=services"
+    },
+    {
+      "id": "reports",
+      "label": "Reports",
+      "chat": "conversation",
+      "workspace": "/studio/reports"
+    }
+  ],
+  "surfaces": {
+    "home": "/studio",
+    "learn": "/studio?surface=learn",
+    "storyboard": "/studio?surface=storyboard",
+    "reel": "/studio?surface=reel",
+    "once": "/studio?surface=once",
+    "services": "/studio?surface=services",
+    "library": "/studio?surface=library",
+    "outline": "/studio?surface=outline",
+    "map": "/studio?surface=map",
+    "grid": "/studio?surface=grid",
+    "records": "/studio?surface=records",
+    "workspace": "/studio?surface=review",
+    "review": "/studio?surface=review",
+    "editor": "/studio?surface=editor",
+    "pitch": "/studio?surface=pitch",
+    "report": "/studio?surface=report",
+    "tools": "/studio?surface=tools",
+    "queue": "/studio?surface=queue",
+    "readiness": "/studio?surface=readiness",
+    "assets": "/studio?surface=assets",
+    "reports": "/studio/reports"
+  },
+  "chatSurfaces": [
+    "home",
+    "learn",
+    "storyboard",
+    "reel",
+    "once",
+    "services",
+    "map",
+    "grid",
+    "records"
+  ],
+  "hostedStudioVersion": "2.1.5"
+}
