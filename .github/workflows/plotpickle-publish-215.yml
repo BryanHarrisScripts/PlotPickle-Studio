@@ -1,0 +1,53 @@
+name: Publish PlotPickle Studio 2.1.5
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: plotpickle-public-release-2-1-5
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.repository == 'BryanHarrisScripts/PlotPickle-Studio' && github.event.before == '381ed416ef35184f29a062e1ad4dc1195e8c70ee'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: BryanHarrisScripts/PlotPickle-Studio
+      TAG: v2.1.5
+      ARCHIVE: PlotPickle-Studio-2.1.5.zip
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify exact release inputs
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          python3 scripts/test_surface_navigation.py
+          python3 scripts/test_verify_release_sync.py
+          node --test skills/plotpickle-creative/scripts/test-verify-cold-read.mjs
+          python3 skills/plotpickle-release-lock/scripts/release_lock.py check --version 2.1.5
+          python3 skills/plotpickle-creative/scripts/curriculum-bridge.py verify
+          python3 skills/plotpickle-creative/scripts/test-embedded-curriculum.py
+          python3 scripts/package_studio_download.py --tag "$TAG" --check-live
+          python3 scripts/verify_release_sync.py --version 2.1.5 --report dist/release-sync.json
+          (cd dist && sha256sum --check SHA256SUMS.txt && python3 -m zipfile -t "$ARCHIVE")
+      - name: Publish the verified ZIP and checksum once
+        run: |
+          set -euo pipefail
+          if gh release view "$TAG" >/dev/null 2>&1; then echo "Existing release; no replacement"; exit 1; fi
+          set +e
+          git ls-remote --exit-code --tags https://github.com/BryanHarrisScripts/PlotPickle-Studio.git "refs/tags/$TAG" >/dev/null
+          tag_status=$?
+          set -e
+          test "$tag_status" = 2
+          gh release create "$TAG" --target "$GITHUB_SHA" --title "PlotPickle Studio 2.1.5" --draft --notes "The public package matches hosted PlotPickle Studio 2.1.5. Six Home items and screenplay reviews in ChatGPT. Workspace Reports displays the most recent review explicitly saved there, with a link to its private Space Page. The same authenticated Studio connection is used. No screenplay, report, credentials or private app binding is bundled." "dist/$ARCHIVE" dist/SHA256SUMS.txt
+          gh release view "$TAG" --json isDraft,targetCommitish,assets | jq -e --arg sha "$GITHUB_SHA" --arg file "$ARCHIVE" '.isDraft and .targetCommitish == $sha and ([.assets[].name] | sort) == ([$file,"SHA256SUMS.txt"] | sort)'
+          gh release download "$TAG" --dir "$RUNNER_TEMP/verify"
+          cmp "dist/$ARCHIVE" "$RUNNER_TEMP/verify/$ARCHIVE"
+          cmp dist/SHA256SUMS.txt "$RUNNER_TEMP/verify/SHA256SUMS.txt"
+          gh release edit "$TAG" --draft=false --latest
+          test "$(gh api "repos/$GH_REPO/git/ref/tags/$TAG" --jq '.object.sha')" = "$GITHUB_SHA"

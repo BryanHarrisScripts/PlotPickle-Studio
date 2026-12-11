@@ -142,17 +142,17 @@ The architecture includes two complementary feedback loops: the creator learns t
 | Private ChatGPT plugin | **2.1.5** | Six Home items and screenplay review in ChatGPT |
 | Hosted Workspace and MCP | **2.1.5** | [Workspace Reports](https://plotpickle.com/studio/reports) displays the latest saved review; Learn includes the revised Dialogue lesson #99 |
 
-Verified on December 11, 2026. The live rollout did **not** publish a public ZIP for 2.1.4 or 2.1.5.
+Verified on December 11, 2026. The GitHub ZIP uses the existing portable Studio connection and does not bundle private app bindings or screenplays.
 
 ## Public downloads
 
-Version **2.1.3** is the current **public ZIP**. Its coordinated release snapshot is shown below for comparing the download with the versions it was released alongside. For today’s hosted and private plugin versions, see [Live release versions](#live-release-versions) above.
+Download the plug-in ZIP and its matching checksum from the release's Assets. The separately generated GitHub source archives are not installable plugin packages.
 
-| Surface at the public 2.1.3 release | Version | Scope at that release |
+| Release surface | Version | Scope |
 | --- | --- | --- |
-| Private PlotPickle Studio plugin | **2.1.3** | Same private app binding; no new OAuth scopes |
-| Hosted PlotPickle Studio and MCP | **2.1.3** | Cold Read in Studio Reports, plus the existing 99 Learn lessons |
-| Public GitHub ZIP | **2.1.3** | [Download the ZIP](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/v2.1.3/PlotPickle-Studio-2.1.3.zip) · [SHA-256](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/v2.1.3/SHA256SUMS.txt) |
+| Private PlotPickle Studio plugin | **2.1.5** | Six-card Home and the ChatGPT screenplay review workflow |
+| Hosted PlotPickle Studio and MCP | **2.1.5** | Reports displays the latest saved review; Learn includes the revised Dialogue lesson #99 |
+| Public GitHub ZIP | **2.1.5** | [Download the ZIP](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/v2.1.5/PlotPickle-Studio-2.1.5.zip) · [SHA-256](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/v2.1.5/SHA256SUMS.txt) |
 
 [View release history](CHANGELOG.md)
 
@@ -195,7 +195,7 @@ If PlotPickle Studio is already listed under **Plugins → Personal → Created 
 
 The v2.0.57 and v2.0.58 releases are superseded by v2.0.59. The archived v2.0.55 ZIP uses a retired Studio connection and should not be used for new installations. Check GitHub Releases for future updates. ([GitHub Releases](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/tag/v2.1.3))
 
-The current downloadable package uses the existing Studio connection. The latest published release includes the package version and checksum. Ordinary Chat verification of exact approved-reference delivery and Save → Lock is pending post-install testing. Connected Services lists PlotPickle Studio and ChatGPT Space; optional providers are managed through their own ChatGPT plugins. Save → Lock is designed to verify the exact PPF and original image in the private Studio working copy. Release notes report passing automated checks; signed-in production acceptance remains pending. Setup depends on account permissions and access to the Studio connection. ([Public ZIP release v2.1.3](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/tag/v2.1.3))
+The current downloadable package uses the existing Studio connection. The latest published release includes the package version and checksum. Ordinary Chat verification of exact approved-reference delivery and Save → Lock is pending post-install testing. Connected Services lists PlotPickle Studio and ChatGPT Space; optional providers are managed through their own ChatGPT plugins. Save → Lock is designed to verify the exact PPF and original image in the private Studio working copy. Release notes report passing automated checks; signed-in production acceptance remains pending. Setup depends on account permissions and access to the Studio connection. ([Public ZIP release v2.1.5](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/tag/v2.1.5))
 
 [OpenAI’s plugin installation and setup instructions](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt)
 

@@ -9,15 +9,15 @@ description: Reuse versioned in-chat PlotPickle Studio surfaces (HOME, Storyboar
 
 ## Fast reference (always use this route)
 
-1. Read `references/registry.v1.json` for exact surface IDs, order, authority, source tools, and approval states.
+1. For current HOME read `references/home-navigation.v2.json` first. For other surfaces use `references/registry.v1.json`.
 2. Read only the requested `references/surfaces/<ID>.md`, then `templates/<ID>.dil.md`; do not reinvent layout/order.
 3. Before presenting private story contents, query real authenticated PlotPickle Studio tools as documented. Never render invented project names, counts, images, source hashes, locks, video or waveform data.
 4. Show responsive in-conversation controls where supported. **Local selection** changes only the card preview; actions requiring storage must issue a **normal explicit user-intent turn** for version-guarded tools and independent readback. A click is not proof of a saved change.
-5. For HOME (`Home`, `Studio`, `Open Studio`, `Open Studio HOME`, `/home`) always show the **same exact five-card Skin V2 HOME**. Library / Your Stories is card 4, Connected Services card 5. Never split aliases into chat-vs-panel modes or open Work, a tab, or second login by default.
+5. For HOME (`Home`, `Studio`, `Open Studio`, `Open Studio HOME`, `/home`) always show the **same six-card Skin V2 HOME**: Elara, Learn, Storyboard, Library, Plugins, Reports. For HOME use `templates/HOME-v2.1.dil.md` and its v1.2 interface amendment; do not use the historical five-card HOME template. Never split aliases into chat-vs-panel modes or open Work, a tab, or second login by default.
 
 ## Status and scope
 
-- HOME / Library: **creator-locked Skin V2**; original approval `PP-SKIN-V2-HOME-LOCK-2026-11-13-01` remains unchanged.
+- HOME / Library: **creator-locked Skin V2**; original approval remains in history; the current Home order follows `PP-SKIN-V2-HOME-LOCK-2026-12-11-02`.
 - Storyboard / Review: **inherited previously approved Skin V1**. Preserve 4 Acts / 12 sequences / 24 blocks / 96 mini-blocks, 25 *positions* per mini-block, 5×5 grid and four independent review statuses; these are plans, not proof of media.
 - Editor: **registered draft view**, not an owner-approved visual lock. Its underlying six-lane 24 fps engine and guardrails remain preserved.
 - Existing `plotpickle-skin-v2`, `plotpickle-skin-v1`, `plotpickle-interactive-storyboard`, `plotpickle-review`, `plotpickle-editor`, `read-plotpickle-project` remain canonical for their specialist behavior. Conflicts resolve in favor of Skin V2 for HOME and Skin V1 for its approved child layouts.

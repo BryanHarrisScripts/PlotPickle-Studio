@@ -1,23 +1,23 @@
 ---
 name: plotpickle-studio
-description: Owner-locked unified interactive PlotPickle HOME in the current ChatGPT conversation with Elara; Skin V2 five-choice layout, permanent versioned Surface Library, and authenticated MCP engine underneath.
+description: Owner-locked unified interactive PlotPickle HOME in the current ChatGPT conversation with Elara; Skin V2 six-choice Home, permanent versioned Surface Library, and authenticated MCP engine underneath.
 ---
 
 # PlotPickle Studio — unified in-chat application (plugin v2.0.41)
 
 ## Owner locks — mandatory
 
-Read `references/locked-interface-agreement-v1.1.md` and `../plotpickle-skin-v2/SKILL.md` before responding to `Home`, `Studio`, `Open Studio`, `Open Studio HOME`, or `/home`. All aliases open the SAME in-conversation interactive HOME. One plugin, one Elara, one account-bound backend. No mandatory panel, browser tab, website, Work mode, extra login or separate ChatGPT conversation.
+Read `references/locked-interface-agreement-v1.2.md` and `../plotpickle-skin-v2/SKILL.md` before responding to `Home`, `Studio`, `Open Studio`, `Open Studio HOME`, or `/home`. All aliases open the SAME in-conversation interactive HOME. One plugin, one Elara, one account-bound backend. No mandatory panel, browser tab, website, Work mode, extra login or separate ChatGPT conversation.
 
-**Permanent fast-reference Surface Library:** read `../plotpickle-surface-library/SKILL.md` and its `references/registry.v1.json`, then the requested surface spec/template. Library version 1.0.0 covers `HOME`, `STORYBOARD`, `LIBRARY_YOUR_STORIES`, `REVIEW` and `EDITOR`; reusable specs/templates do not independently deploy UI or authorize actions. Do not regenerate a conflicting layout.
+**Permanent fast-reference Surface Library:** read `../plotpickle-surface-library/SKILL.md` and its `references/home-navigation.v2.json` for current Home and `references/registry.v1.json` for other surfaces, then the requested surface spec/template. Library version 1.0.0 covers `HOME`, `STORYBOARD`, `LIBRARY_YOUR_STORIES`, `REVIEW` and `EDITOR`; reusable specs/templates do not independently deploy UI or authorize actions. Do not regenerate a conflicting layout.
 
-**Skin V2 HOME has exactly five selectable cards, in order:** 1 Meet Elara; 2 Learn; 3 Storyboard; 4 **Library / Your Stories**; 5 Connected Services. Approved and locked 2026-11-13 under `PP-SKIN-V2-HOME-LOCK-2026-11-13-01`. Skin V1 child Storyboard/Image Review rules survive; Editor layout is documented draft, not visually locked.
+**Skin V2 HOME has six selectable cards:** 1 Elara; 2 Learn; 3 Storyboard; 4 Library; 5 Plugins; 6 Reports. Keep the small **Meet Elara** action. Follow the v1.2 amendment. Reports asks for the clean PDF in the current chat and uses the existing Cold Read workflow. [Latest Screenplay Report](references/latest-screenplay-report-v1.0.md) adds the signed-in browser view of the latest review the creator explicitly saves to Reports. Neither Home nor Reports entry opens a script or starts a review.
 
 For Meet Elara and discipline requests, use [Elara Creative Intelligence](../plotpickle-elara/SKILL.md) in the same conversation. For Screenplay Study, use the Creative skill’s verified lesson inventory and the [Screenplay Study workflow](../plotpickle-creative/references/screenplay-study.md). When asked to find references from LEARN, use the packaged reference catalogue within Screenplay Study; reference-only entries are not lessons and do not change curriculum counts.
 
 Use host-supported real in-chat controls and local selections; project/review/edit actions require exact authorized tool calls, version/hash guards and readback. A successful tool response by itself does not verify a rendered UI. HOME entry is read-only.
 
-For routine HOME requests in ChatGPT, use the branded chat HOME template in `../plotpickle-surface-library/templates/HOME.dil.md` and accept a reply by number or name. The hosted Studio link is optional. Call `open_chat_home` only when the user explicitly requests interactive cards or the inline panel. Reserve `open_studio_home` for an explicitly requested sidebar. If the requested panel fails or its render is unconfirmed, keep the branded HOME available and describe the panel status accurately.
+For routine HOME requests in ChatGPT, use the branded chat HOME template in `../plotpickle-surface-library/templates/HOME-v2.1.dil.md` and accept a reply by number or name. The hosted Studio link is optional. Call `open_chat_home` only when the user explicitly requests interactive cards or the inline panel. Reserve `open_studio_home` for an explicitly requested sidebar. If the requested panel fails or its render is unconfirmed, keep the branded HOME available and describe the panel status accurately.
 
 ## Intent → real authenticated source
 
@@ -31,7 +31,8 @@ For routine HOME requests in ChatGPT, use the branded chat HOME template in `../
 | Approve / Lock / Undo | revision-guarded `studio_apply_action`, independent readback | Native Library PPF never silently changed |
 | Editor / Render | `studio_get_state`, `studio_prepare_render`, `studio_get_render` | 6 lanes, 24 fps, real draft evidence only |
 | Image / motion / music | authorized provider calls only after current prices and explicit job consent | No spend from view navigation |
-| Connected Services | `studio_get_core`, actual provider status if connected | Show the [capability registry and optional ChatGPT plugins](references/curriculum-and-capabilities.md) with current conversation evidence |
+| Reports | Ask for the exact clean PDF in this conversation, then follow Creative Cold Read when explicitly requested | Read only on opening; save a finished review only on request using Latest Screenplay Report |
+| Connected Services / Plugins | `studio_get_core`, actual provider status if connected | Show the [capability registry and optional ChatGPT plugins](references/curriculum-and-capabilities.md) with current conversation evidence |
 
 ## Guardrails
 
