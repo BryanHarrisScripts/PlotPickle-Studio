@@ -31,6 +31,10 @@ PlotPickle gives you and Elara a shared way to talk about where things happen in
 
 When you talk about Block 9, you’re both looking at the same part of the outline. You can use a PlotPickle Learn lesson to test when a piece of backstory should surface, how a character’s choice advances their arc, or what the audience should know before a reveal. Then you can carry that decision into the screenplay or storyboard.
 
+#### First completed feature screenplay
+
+**Keep the Lights On**, written by Bryan Harris, is the first feature screenplay completed with the PlotPickle Studio plugin. Bryan used the 24-Block workflow to develop the story from outline to a complete 108-page screenplay. The screenplay and project files remain private.
+
 ### Open-source plugin
 
 PlotPickle Studio is an open-source project available for personal installation and community testing through ChatGPT’s **Plugins → Personal** area. This repository provides source code, documentation and downloadable releases. Access depends on ChatGPT account permissions and the Studio connection. Published material is governed by its applicable licence.
