@@ -1,4 +1,10 @@
-# PlotPickle Studio 2.0.62
+# Current PlotPickle Studio release notes
+
+The live Workspace and private ChatGPT plugin are on **2.1.5**. In ChatGPT, attach a screenplay and request a review; save the finished report to a chosen private Space and to Workspace Reports when you want it there. Workspace displays the saved review without running it again.
+
+The current public download is **[2.1.3](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/tag/v2.1.3)**. The hosted and private plugin updates are not a new public ZIP. See the [version table](README.md#current-release-versions) and [changelog](CHANGELOG.md).
+
+## Historical release note: PlotPickle Studio 2.0.62
 
 The plugin package includes updated guidance for character and shot continuity. The repository includes the deterministic continuity resolver and its focused tests.
 
