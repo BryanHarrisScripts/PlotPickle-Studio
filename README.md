@@ -133,19 +133,26 @@ The architecture includes two complementary feedback loops: the creator learns t
 
 [Workspace Reports](https://plotpickle.com/studio/reports) shows the latest review you chose to save there, with a link to its private ChatGPT Space Page. An attached screenplay is read in ChatGPT, not uploaded to Workspace. Opening Reports does not run a review or change a story.
 
-## Public downloads
-
-Download the ZIP and its matching SHA-256 checksum from GitHub Releases. Keep the public download tag separate from the private installed plugin and hosted runtime versions in `/systemhealth`. The engineering queue tracks browser launch and coordinated acceptance. ([GitHub Releases](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/tag/v2.1.3) · [Engineering queue](https://github.com/BryanHarrisScripts/PlotPickle-Studio/issues/37))
-
 <a name="current-release-versions"></a>
 
-| Current surface | Version | Scope |
-| --- | --- | --- |
-| Private PlotPickle Studio plugin | **2.1.5** | Six home items and the ChatGPT screenplay review workflow; no new OAuth scopes |
-| Hosted PlotPickle Studio and MCP | **2.1.5** | [Workspace Reports](https://plotpickle.com/studio/reports) displays the latest saved review; Learn includes the revised Dialogue lesson #99 |
-| Public GitHub ZIP | **2.1.3** | [Download the ZIP](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/v2.1.3/PlotPickle-Studio-2.1.3.zip) · [SHA-256](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/v2.1.3/SHA256SUMS.txt) |
+## Live release versions
 
-The public ZIP is still **2.1.3**. There is no public 2.1.4 or 2.1.5 ZIP; those updates are live in the hosted Workspace and the private plugin.
+| Live surface | Version | Scope |
+| --- | --- | --- |
+| Private ChatGPT plugin | **2.1.5** | Six Home items and screenplay review in ChatGPT |
+| Hosted Workspace and MCP | **2.1.5** | [Workspace Reports](https://plotpickle.com/studio/reports) displays the latest saved review; Learn includes the revised Dialogue lesson #99 |
+
+Verified on December 11, 2026. The live rollout did **not** publish a public ZIP for 2.1.4 or 2.1.5.
+
+## Public downloads
+
+Version **2.1.3** is the current **public ZIP**. Its coordinated release snapshot is shown below for comparing the download with the versions it was released alongside. For today’s hosted and private plugin versions, see [Live release versions](#live-release-versions) above.
+
+| Surface at the public 2.1.3 release | Version | Scope at that release |
+| --- | --- | --- |
+| Private PlotPickle Studio plugin | **2.1.3** | Same private app binding; no new OAuth scopes |
+| Hosted PlotPickle Studio and MCP | **2.1.3** | Cold Read in Studio Reports, plus the existing 99 Learn lessons |
+| Public GitHub ZIP | **2.1.3** | [Download the ZIP](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/v2.1.3/PlotPickle-Studio-2.1.3.zip) · [SHA-256](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/v2.1.3/SHA256SUMS.txt) |
 
 [View release history](CHANGELOG.md)
 
