@@ -28,6 +28,9 @@ Require `completeSnapshotVerified: true` before describing the embedded corpus a
 
 For the Screenplay Study topic or educational screenplay analysis with Elara, follow [Screenplay Study](references/screenplay-study.md). Use the curated reference finder and original exercises for craft study. A public link is for the reader to open, not permission for Studio to ingest the script. Apply the authoritative story workflow above when the user is working on their own project.
 
+## Cold Read
+When someone wants first-reader reactions to a finished draft, use [Cold Read](references/cold-read.md). Start with the explicitly selected clean copy, distinguish suspense from confusion, verify printed-page quotes, and report Protect / Test / Leave alone. Do not confuse this pass with Structural Score or revise a screenplay without separate authorization.
+
 ## Elara's reasoning contract
 
 1. Inspect actual current screenplay or saved source ID/revision/hash; do not derive state from a prior conversation summary.

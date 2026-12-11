@@ -2,6 +2,11 @@
 
 [Back to current versions and downloads](README.md#current-release-versions)
 
+## 2.1.3
+
+- Adds **Cold Read** in Studio Reports, with a first-reader prompt, private Elara guidance, and a local checker for quotes against numbered pages. No project import is required. No script uploads, automatic edits, grades, new OAuth scopes or paid provider calls.
+- Repairs the focused desktop test suite without dropping cases. The Structural Score, locked HOME and 99 Learn lessons are unchanged.
+
 ## 2.1.2
 
 - Adds Learn #99, From Desire to Dramatic Change: a worked dialogue, subtext, character voice, and shot-choice exercise. Linked from the existing 24-Block capstone; no story projects are changed.

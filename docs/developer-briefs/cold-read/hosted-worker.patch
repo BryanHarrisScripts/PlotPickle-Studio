@@ -1,0 +1,365 @@
+diff --git a/scripts/release/build-studio-integration.mjs b/scripts/release/build-studio-integration.mjs
+index 0e38294..f067f33 100644
+--- a/scripts/release/build-studio-integration.mjs
++++ b/scripts/release/build-studio-integration.mjs
+@@ -67,6 +67,9 @@ await copyFile(new URL('../../worker/studio/pacing-preview.mjs', import.meta.url
+ await copyFile(new URL('../../worker/studio/outline-handoff.mjs', import.meta.url), join(server, 'outline-handoff.mjs'));
+ await copyFile(new URL('../../worker/studio/shared-footer.mjs', import.meta.url), join(server, 'shared-footer.mjs'));
+ for(const module of ['reader-assets.mjs','hosted-reader.mjs']) await copyFile(new URL('../../worker/studio/'+module, import.meta.url), join(server,module));
++await copyFile(new URL('../../worker/studio/cold-read-page.mjs', import.meta.url), join(server,'cold-read-page.mjs'));
++const coldReadFiles = Object.fromEntries(await Promise.all(['cold-read.mjs','cold-read-client.mjs'].map(async name=>[name,await readFile(new URL('../../worker/studio/'+name,import.meta.url),'utf8')])));
++await writeFile(join(server,'cold-read-assets.mjs'),'export const coldReadFiles='+JSON.stringify(coldReadFiles)+';\n');
+ await copyFile(new URL('../../worker/studio/router.mjs', import.meta.url), join(server, 'index.js'));
+ await writeFile(join(server, 'marketing.mjs'), 'export default ' + JSON.stringify(assets) + ';\n');
+ await copyFile(new URL('../../.openai/hosting.json', import.meta.url), join(outputDirectory, '.openai', 'hosting.json'));
+diff --git a/tests/hosted-studio-navigation.browser.mjs b/tests/hosted-studio-navigation.browser.mjs
+index 67b5102..b5cc28f 100644
+--- a/tests/hosted-studio-navigation.browser.mjs
++++ b/tests/hosted-studio-navigation.browser.mjs
+@@ -1,6 +1,6 @@
+ import assert from 'node:assert/strict';
+ import {spawn} from 'node:child_process';
+-import {mkdtemp, rm} from 'node:fs/promises';
++import {mkdtemp, readFile, rm} from 'node:fs/promises';
+ import {tmpdir} from 'node:os';
+ import {join} from 'node:path';
+ import {setTimeout as delay} from 'node:timers/promises';
+@@ -24,7 +24,8 @@ const state = {
+   timeline:{tracks:{video:[],dialogue:[],action:[],foley:[],ambience:[],music:[]},totalFrames:48,fps:24,revision:2,renderStatus:'stale'},
+ };
+ state.sourceContext={projectId:state.project.id,ppfSha256:sha,sourceRevision:3,acts:[],sequences:[],blocks:[],passages:[]};
+-const env = {BUCKET:{
++const coldReadFiles=Object.fromEntries(await Promise.all(['cold-read.mjs','cold-read-client.mjs'].map(async name=>[name,await readFile(new URL('../worker/studio/'+name,import.meta.url),'utf8')])));
++const env = {PLOTPICKLE_COLD_READ_FILES:coldReadFiles,BUCKET:{
+   get:async key => key.endsWith('/third-bell.json') ? {etag:'fixture',json:async()=>structuredClone(state)} : null,
+   list:async()=>({objects:[]}),
+ }};
+@@ -138,6 +139,24 @@ try {
+   await wait(title('Pitch Package'));
+   await click('[data-view="report"]');
+   await wait(title('Handoff and Assets'));
++  await click('a[href="/studio/cold-read"]');
++  await wait('document.querySelector("h1")?.textContent==="Cold Read"');
++  const fill=(id,v)=>evaluate('document.getElementById('+JSON.stringify(id)+').value='+JSON.stringify(v));
++  await fill('source','[[PAGE 0]]\nSample cover\n[[PAGE 1]]\nLeave the seat by the window open.\n[[PAGE 2]]\nThe bus is already rounding the corner.');
++  await click('#load-pages');
++  await wait('document.querySelector("#summary")?.textContent.includes("2 numbered pages")');
++  await fill('page','2');
++  await fill('quote','Leave the seat by the window open.');
++  await fill('observation','The empty seat makes me wonder who is coming.');
++  await click('#verify-note');
++  await wait('document.querySelector("#status")?.textContent.includes("does not match")');
++  await fill('page','1');
++  await click('#verify-note');
++  await wait('document.querySelector("#notes")?.textContent.includes("p. 1")');
++  assert.equal(await evaluate('document.querySelector("#copy-notes").disabled'),false);
++  await evaluate('document.querySelector("#source").dispatchEvent(new Event("input"))');
++  await wait('document.querySelector("#status")?.textContent.includes("Checked notes were cleared")');
++
+   await go('/studio?surface=map');
+   await wait(title('Story Map'));
+   await wait('document.querySelector(".selectedBlock")?.textContent.includes("Mini 2 · 1 registered · 1 verified images · 1 verified native PPF locks")');
+diff --git a/worker/studio/cold-read-client.mjs b/worker/studio/cold-read-client.mjs
+new file mode 100644
+index 0000000..0567e2e
+--- /dev/null
++++ b/worker/studio/cold-read-client.mjs
+@@ -0,0 +1,66 @@
++import {indexPrintedPages, verifyColdReadNote, READER_BRIEF, ELARA_BRIEF} from './cold-read.mjs';
++
++const element = id => document.getElementById(id);
++const notes = [];
++let indexed = null;
++const report = () => {
++  const count = indexed?.size;
++  element('summary').textContent = (count ? count + ' numbered pages indexed. ' : '') + notes.length + (notes.length === 1 ? ' checked note.' : ' checked notes.') + ' Nothing is saved automatically.';
++  element('notes').replaceChildren(...notes.map((note, i) => {
++    const row = document.createElement('li');
++    const text = document.createElement('span');
++    text.textContent = 'p. ' + note.page + ' · ' + note.disposition + ' · ' + note.interpretation + ' · ' + note.observation;
++    const del = document.createElement('button');
++    del.type = 'button';
++    del.textContent = 'Remove note';
++    del.addEventListener('click', () => { notes.splice(i, 1); report(); });
++    row.append(text, del);
++    return row;
++  }));
++  element('copy-notes').disabled = notes.length === 0;
++};
++async function copy(text) {
++  try { await navigator.clipboard.writeText(text); element('status').textContent = 'Copied.'; }
++  catch {
++    element('copy-fallback').hidden = false;
++    element('copy-fallback').value = text;
++    element('copy-fallback').select();
++    element('status').textContent = 'Automatic copy was unavailable. Copy the selected text.';
++  }
++}
++for (const [button, text] of [['copy-brief', READER_BRIEF], ['copy-elara', ELARA_BRIEF]]) {
++  element(button).addEventListener('click', () => copy(text));
++}
++element('source').addEventListener('input', () => {
++  indexed = null;
++  if (notes.length) {
++    notes.length = 0;
++    element('status').textContent = 'Source changed. Checked notes were cleared; recheck against this draft.';
++  }
++  report();
++});
++element('load-pages').addEventListener('click', () => {
++  try {
++    indexed = indexPrintedPages(element('source').value);
++    element('status').textContent = 'Printed page text indexed locally.';
++  } catch (error) { indexed = null; element('status').textContent = error.message; }
++  report();
++});
++element('verify-note').addEventListener('click', () => {
++  if (!indexed) { element('status').textContent = 'Index the numbered page text first.'; return; }
++  if (notes.length >= 50) { element('status').textContent = 'Copy or remove notes before adding more (50 maximum).'; return; }
++  const out = verifyColdReadNote(indexed, Object.fromEntries(['page','quote','observation','disposition','interpretation'].map(id => [id, element(id).value])));
++  element('status').textContent = out.message;
++  if (out.ok) {
++    notes.push(out.note);
++    element('quote').value = '';
++    element('observation').value = '';
++    report();
++  }
++});
++element('copy-notes').addEventListener('click', () => {
++  const title = element('draft').value.trim() || 'Untitled draft';
++  copy('PlotPickle Cold Read · ' + title + '\nPage references checked against supplied text, not a screenplay quality grade.\n\n' +
++    notes.map(n => 'p. ' + n.page + ' | ' + n.disposition + ' | ' + n.interpretation + '\n“' + n.quote + '”\n' + n.observation).join('\n\n'));
++});
++report();
+diff --git a/worker/studio/cold-read-page.mjs b/worker/studio/cold-read-page.mjs
+new file mode 100644
+index 0000000..551d1d5
+--- /dev/null
++++ b/worker/studio/cold-read-page.mjs
+@@ -0,0 +1,32 @@
++import {STUDIO_RELEASE} from './release.mjs';
++export const COLD_READ_ROUTE = '/studio/cold-read';
++export const coldReadPage = () => new Response(`<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
++<title>Cold Read | PlotPickle Studio</title>
++<style>
++:root{color-scheme:dark;font:16px/1.55 system-ui;background:#15131b;color:#f2eef7}*{box-sizing:border-box}
++main{max-width:58rem;margin:auto;padding:1.75rem 1.2rem 3rem}a{color:#cdb5ff}h1{font-size:clamp(2rem,6vw,3.5rem);line-height:1.1;margin:.28em 0}h2{margin:0 0 .4rem}.eyebrow{color:#bca6ea;font-weight:600}p{max-width:70ch}
++section{background:#201b2b;border:1px solid #4e4164;border-radius:1rem;padding:1.15rem;margin:1.35rem 0}label{display:block;font-weight:600;margin-top:.95rem}input,textarea,select{width:100%;font:inherit;padding:.5rem .65rem;background:#16121d;border:1px solid #766489;border-radius:.4rem;color:inherit}
++button{font:inherit;cursor:pointer;font-weight:650;color:#f6f0ff;background:#54367d;border:1px solid #997cbb;border-radius:.45rem;padding:.47rem .85rem;margin:.55rem .45rem .15rem 0}
++button:disabled{opacity:.5;cursor:not-allowed}a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ddc9ff;outline-offset:2px}
++.quiet{color:#cbbfd8}.actions{display:flex;gap:.45rem;flex-wrap:wrap}.fields{display:grid;gap:.7rem;grid-template-columns:repeat(2,minmax(0,1fr))}li{margin:.55rem 0}footer{color:#cbbfd8}code{overflow-wrap:anywhere}#status{min-height:1.55rem;color:#e3d3ff}
++@media(max-width:34rem){.fields{grid-template-columns:1fr}main{padding:1rem .8rem 2rem}}
++</style></head><body><main>
++<a href="/studio?surface=report">Back to Studio reports</a>
++<p class="eyebrow">PlotPickle Studio · Refine</p><h1>Cold Read</h1>
++<p>Find out what a reader follows, where their attention drops, and what lands at the end. Keep the draft intact. This is separate from the structure score.</p>
++<section aria-labelledby="prepare-heading"><h2 id="prepare-heading">Get a first reaction</h2><p>Give your reader only the clean screenplay. Keep your pitch, theme notes and earlier reviews out of the first read. Use Elara for a separate private pass, then compare the reactions.</p>
++<div class="actions"><button id="copy-brief" type="button">Copy reader questions</button><button id="copy-elara" type="button">Copy Elara prompt</button></div><p class="quiet">The prompt does not attach or send a screenplay. Choose the exact clean draft yourself in your private chat.</p></section>
++<section aria-labelledby="check-heading"><h2 id="check-heading">Check page references</h2><p>Paste page-marked text from the same draft. Put <code>[[PAGE 1]]</code>, <code>[[PAGE 2]]</code> and so on before each page; use <code>[[PAGE 0]]</code> only for an unnumbered cover. This checks quotes against your text, not the PDF itself. Copy checked notes before changing the page text.</p>
++<label for="draft">Draft label</label><input id="draft" maxlength="120" placeholder="Title · revision">
++<label for="source">Numbered screenplay text</label><textarea id="source" rows="5" spellcheck="false" autocomplete="off"></textarea><button id="load-pages" type="button">Index pages locally</button>
++<div class="fields"><div><label for="page">Printed page</label><input id="page" inputmode="numeric" type="number" min="1" max="999"></div><div><label for="quote">Short exact quote</label><input id="quote" maxlength="250"></div>
++<div><label for="interpretation">What the note describes</label><select id="interpretation"><option>Reader reaction</option><option>Productive suspense</option><option>Possible confusion</option><option>Unresolved</option></select></div>
++<div><label for="disposition">Next step</label><select id="disposition"><option>Protect</option><option>Test</option><option>Leave alone</option></select></div></div>
++<label for="observation">What did the reader feel or understand?</label><textarea id="observation" rows="3" maxlength="1200"></textarea><button id="verify-note" type="button">Check and add note</button>
++<p id="summary" class="quiet"></p><ul id="notes"></ul><button id="copy-notes" type="button" disabled>Copy checked notes</button></section>
++<p id="status" role="status" aria-live="polite"></p><textarea id="copy-fallback" rows="5" readonly hidden aria-label="Text to copy"></textarea>
++<footer>Screenplay text and notes stay in this tab. Copy anything you want to keep before closing or refreshing. PlotPickle Studio ${STUDIO_RELEASE}.</footer>
++</main><script type="module" src="/studio/cold-read/client.mjs"></script></body></html>`, {headers:{
++'content-type':'text/html; charset=utf-8','cache-control':'private, no-store','x-content-type-options':'nosniff','referrer-policy':'no-referrer',
++'content-security-policy':"default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
++}});
+diff --git a/worker/studio/cold-read.mjs b/worker/studio/cold-read.mjs
+new file mode 100644
+index 0000000..ad8191d
+--- /dev/null
++++ b/worker/studio/cold-read.mjs
+@@ -0,0 +1,52 @@
++// SPDX-License-Identifier: AGPL-3.0-or-later
++// Source quotes are verified against declared printed-page text, not guessed from scene order.
++export const MAX_SOURCE = 2 * 1024 * 1024;
++const PAGE_HEADER = /^\[\[PAGE ([0-9]{1,3})\]\]$/;
++const normalize = value => String(value).normalize('NFC').replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/\s+/gu, ' ').trim();
++export const dispositions = ['Protect', 'Test', 'Leave alone'];
++export const interpretations = ['Reader reaction', 'Productive suspense', 'Possible confusion', 'Unresolved'];
++export const READER_BRIEF = 'Read only this clean screenplay, without the pitch or anyone else’s notes. Where did you first want to keep reading? Where did your attention slip or did you need to reread? What did you think you were watching as the ending unfolded, and what stayed with you after the last page? Page numbers help. Please don’t stop to fix anything.';
++export const ELARA_BRIEF = 'PlotPickle Cold Read. Review only the clean screenplay I explicitly select in this chat. Do not open another story or use the pitch, outline, prior reviews, or author intent. Verify the exact draft and page coverage before reading. At page 10 note the expected story. Read through the ending before suggesting changes. Separate productive suspense, possible confusion, and unresolved questions. Each note needs a printed page, a short exact quote, the reader reaction, and Protect, Test, or Leave alone. Verify every quote on the stated page. If the source has no trustworthy pagination, label it unverified; do not guess a page or claim a full read of partial input. If you know the story, say this is a familiar-reader pilot, not independent feedback. Do not score quality, rewrite, save, share, or use an outside provider. Return the strongest things to protect and up to three concrete tests.';
++
++export function indexPrintedPages(text) {
++  if (typeof text !== 'string' || !text.trim()) throw new Error('Paste page-marked screenplay text first.');
++  if (new TextEncoder().encode(text).byteLength > MAX_SOURCE) throw new Error('Page text exceeds 2 MiB.');
++  const pages = new Map();
++  let page = null, lines = [], expected = 1;
++  const save = () => {
++    if (page === null || page === 0) return;
++    const value = normalize(lines.join('\n'));
++    if (!value) throw new Error('Printed page ' + page + ' has no source text.');
++    pages.set(page, value);
++  };
++  for (const line of text.replace(/^\uFEFF/, '').split(/\r\n|\n|\r/)) {
++    const match = PAGE_HEADER.exec(line.trim());
++    if (match) {
++      save();
++      const next = Number(match[1]);
++      if (next === 0 && page === null) page = 0;
++      else {
++        if (next !== expected) throw new Error('Expected printed page ' + expected + '; check for gaps, duplicates or a cover counted as page 1.');
++        page = next; expected++;
++      }
++      lines = [];
++    } else {
++      if (/^\s*\[\[PAGE\b/.test(line)) throw new Error('Use the page marker [[PAGE 1]] on its own line.');
++      if (page === null && line.trim()) throw new Error('Start with [[PAGE 1]], or [[PAGE 0]] for an unnumbered cover.');
++      lines.push(line);
++    }
++  }
++  save();
++  if (!pages.size) throw new Error('No numbered screenplay pages found.');
++  return pages;
++}
++export function verifyColdReadNote(pages, note) {
++  const page = Number(note?.page), quote = normalize(note?.quote ?? '');
++  if (!Number.isSafeInteger(page) || page < 1 || !pages.has(page)) return {ok: false, message: 'That printed page is not in the supplied text.'};
++  if (quote.length < 12 || quote.length > 250) return {ok: false, message: 'Use an exact quote between 12 and 250 characters.'};
++  if (!pages.get(page).includes(quote)) return {ok: false, message: 'The quote does not match this printed page.'};
++  const observation = String(note?.observation ?? '').trim();
++  if (!observation || observation.length > 1200) return {ok: false, message: 'Add a reader observation of up to 1,200 characters.'};
++  if (!dispositions.includes(note.disposition) || !interpretations.includes(note.interpretation)) return {ok: false, message: 'Choose a reaction type and next step.'};
++  return {ok: true, message: 'Quote matches the supplied page text. Verify the PDF edition separately.', note: {page, quote, observation, disposition: note.disposition, interpretation: note.interpretation}};
++}
+diff --git a/worker/studio/cold-read.test.mjs b/worker/studio/cold-read.test.mjs
+new file mode 100644
+index 0000000..1ace484
+--- /dev/null
++++ b/worker/studio/cold-read.test.mjs
+@@ -0,0 +1,61 @@
++import test from 'node:test';
++import assert from 'node:assert/strict';
++import {readFile} from 'node:fs/promises';
++import studio from './studio.mjs';
++import {indexPrintedPages,verifyColdReadNote} from './cold-read.mjs';
++
++const pages=indexPrintedPages('[[PAGE 0]]\nFictional draft\n[[PAGE 1]]\n“Save this seat,” she says.\n[[PAGE 2]]\nThe bus leaves with one seat empty.');
++const note={page:1,quote:'"Save this seat," she says.',observation:'The question of who arrives makes me want to stay.',disposition:'Protect',interpretation:'Productive suspense'};
++test('matches an exact short quote, normalizing whitespace and smart quotes',()=>{
++  assert.equal(verifyColdReadNote(pages,note).ok,true);
++  assert.equal(pages.size,2);
++});
++test('wrong page, misquote and unknown categories are rejected',()=>{
++  for(const change of [{page:2},{page:0},{quote:'A seat she never asked to save.'},{page:1.5},{disposition:'Rewrite'},{interpretation:'Confirmed flaw'},{observation:''}]){
++    assert.equal(verifyColdReadNote(pages,{...note,...change}).ok,false);
++  }
++});
++test('wrong order, gaps, duplicate pages, missing content and missing markers fail closed',()=>{
++  for(const bad of ['Some words','[[PAGE 2]]\nWords','[[PAGE 1]]\nHere\n[[PAGE 1]]\nAgain','[[PAGE 1]]\n\n[[PAGE 2]]\nHere','[[PAGE n]]\nHere','[[PAGE 1]]\nHere\n[[PAGE 3]]\nHere']){
++    assert.throws(()=>indexPrintedPages(bad));
++  }
++  assert.throws(()=>indexPrintedPages('[[PAGE 1]]\n'+'x'.repeat(2*1024*1024)));
++});
++const origin='https://studio.test';
++const auth={'oai-authenticated-user-id':'disposable-cold-read-fixture'};
++const noState={get BUCKET(){throw Error('Cold Read accessed project state');}};
++const request=(path,init)=>new Request(origin+path,init);
++test('private route preserves the sign-in target and requires auth for client modules',async()=>{
++  for(const path of ['/studio/cold-read','/studio/cold-read/client.mjs','/studio/cold-read/cold-read.mjs']) {
++    const res=await studio.fetch(request(path),noState);
++    assert.equal(res.status,302);
++    assert.equal(new URL(res.headers.get('location')).searchParams.get('returnTo'),path.endsWith('cold-read')?path:'/studio');
++  }
++});
++test('Reports opens Cold Read; the feature route has no state or upload path',async()=>{
++  const old=await studio.fetch(request('/studio?surface=report',{headers:auth}),noState);
++  const reports = await old.text();
++  assert.match(reports,/id="reportColdRead"[^>]*>[\s\S]*?href="\/studio\/cold-read">Open Cold Read/);
++  assert.match(reports,/coldReadEntry\.hidden=![^;]+view==='report'[^;]*;[\s\S]*?const empty=!state\.project/);
++  assert.match(reports,/reportColdRead[\s\S]*?No project required/);
++  const res=await studio.fetch(request('/studio/cold-read',{headers:auth}),noState);
++  assert.equal(res.status,200);
++  assert.match(res.headers.get('cache-control'),/private, no-store/);
++  assert.match(res.headers.get('content-security-policy'),/connect-src 'none'/);
++  const html=await res.text();
++  for(const name of ['Copy reader questions','Copy Elara prompt','Index pages locally','Check and add note','Copy checked notes']) assert.ok(html.includes(name),name);
++  for(const method of ['POST','PUT','DELETE']) {
++    assert.equal((await studio.fetch(request('/studio/cold-read',{headers:auth,method}),noState)).status,404);
++  }
++});
++test('serves only the two approved scripts, which do not make network or storage calls',async()=>{
++  const files=Object.fromEntries(await Promise.all(['cold-read.mjs','cold-read-client.mjs'].map(async n=>[n,await readFile(new URL(n,import.meta.url),'utf8')])));
++  for(const [path,file] of [['client.mjs','cold-read-client.mjs'],['cold-read.mjs','cold-read.mjs']]){
++    const res=await studio.fetch(request('/studio/cold-read/'+path,{headers:auth}),{...{PLOTPICKLE_COLD_READ_FILES:files},get BUCKET(){throw Error('Accessed state');}});
++    assert.equal(res.status,200);
++    assert.match(res.headers.get('content-type'),/javascript/);
++    assert.equal(await res.text(),files[file]);
++    assert.doesNotMatch(files[file],/fetch\s*\(|XMLHttpRequest|localStorage|sessionStorage|innerHTML|sendBeacon/);
++  }
++  assert.equal((await studio.fetch(request('/studio/cold-read/private.mjs',{headers:auth}),noState)).status,404);
++});
+diff --git a/worker/studio/release.mjs b/worker/studio/release.mjs
+index 4559ae6..eb0fdd9 100644
+--- a/worker/studio/release.mjs
++++ b/worker/studio/release.mjs
+@@ -1,3 +1,3 @@
+-export const STUDIO_RELEASE = '2.1.2';
+-export const MCP_RELEASE = '2.1.2';
+-export const PUBLIC_DOWNLOAD_RELEASE = '2.1.2';
++export const STUDIO_RELEASE = '2.1.3';
++export const MCP_RELEASE = '2.1.3';
++export const PUBLIC_DOWNLOAD_RELEASE = '2.1.3';
+diff --git a/worker/studio/router.mjs b/worker/studio/router.mjs
+index 8b47c65..06647df 100644
+--- a/worker/studio/router.mjs
++++ b/worker/studio/router.mjs
+@@ -3,6 +3,7 @@ import {readerWorkspace,readerRoute,catalogueReaderRoute} from './hosted-reader.
+ import {files as readerFiles} from './reader-assets.mjs';
+ const workspaceReader=readerWorkspace({files:readerFiles});
+ import studio from './studio.mjs';
++import {coldReadFiles} from './cold-read-assets.mjs';
+ import marketing from './marketing.mjs';
+ 
+ const studioRoutes = new Set(['/mcp', '/MCP', '/home', '/Studio', '/studio', '/healthz', '/.well-known/openai-apps-challenge']);
+@@ -13,7 +14,7 @@ export default {
+     const path = url.pathname;
+     if(path.startsWith(readerRoute)||path.startsWith(catalogueReaderRoute))return workspaceReader.fetch(request);
+     if (studioRoutes.has(path) || path.startsWith('/studio/')) {
+-      return studio.fetch(request, {...env,PLOTPICKLE_WORKSPACE_VOICE_WASM:voiceWasm}, context);
++      return studio.fetch(request, {...env,PLOTPICKLE_WORKSPACE_VOICE_WASM:voiceWasm,PLOTPICKLE_COLD_READ_FILES:coldReadFiles}, context);
+     }
+ 
+     if (!['GET', 'HEAD'].includes(request.method)) {
+diff --git a/worker/studio/studio.mjs b/worker/studio/studio.mjs
+index b88f8be..0aa0b4a 100644
+--- a/worker/studio/studio.mjs
++++ b/worker/studio/studio.mjs
+@@ -9,6 +9,7 @@ import { outlineHandoffScript, outlineHandoffStyle } from './outline-handoff.mjs
+ import { audienceOverlayScript, audienceOverlayStyle } from './audience-overlay.mjs';
+ import { STORY_GRAPH_TOOL, readStudioStoryGraph } from './studio-story-graph-adapter.mjs';
+ import { MCP_RELEASE, STUDIO_RELEASE } from './release.mjs';
++import { COLD_READ_ROUTE, coldReadPage } from './cold-read-page.mjs';
+ import {createWorkspaceVoice} from './voice/workspace-voice-http.mjs';
+ import {renderSpeech} from './voice/runtime.mjs';
+ import {previewMp4Service,readPrivatePreview} from './voice/preview-mp4.mjs';
+@@ -1798,6 +1799,8 @@ const hostedHomeIntro = '<div class="studio-home-intro"><h1>What will you create
+ const hostedStudioHtml = STUDIO_HTML.replaceAll("<button type=\"button\" class=\"primary\" data-home-continue=\"Meet Elara\">Continue with Elara</button>", "<a class=\"elara-invite\" href=\"/elara\"><img src=\"/elara/portrait.webp\" alt=\"\" width=\"42\" height=\"42\"><span>Meet Elara</span></a>").replace("</style>", ".elara-invite{display:inline-flex;align-items:center;gap:12px;min-height:54px;padding:5px 20px 5px 6px;border:1px solid #c4a7ff;border-radius:999px;background:linear-gradient(115deg,#f1dcff 6%,#c6a5fa 58%,#a4cff7);color:#241638;text-decoration:none;font-weight:700;line-height:1.2;box-sizing:border-box;box-shadow:0 4px 20px #b28df24d}.elara-invite img{width:42px;height:42px;flex:none;border-radius:50%;object-fit:cover;object-position:50% 33%;border:1px solid #ffffffa0}.elara-invite:hover{color:#241638;background:linear-gradient(115deg,#fff0ff,#d7b7ff 60%,#b9e2ff);box-shadow:0 5px 24px #b28df280}.elara-invite:focus-visible{outline:2px solid #e5d5ff;outline-offset:4px}</style>").replace('</footer></main>', '</footer></main>' + sharedFooter)
+   .replace('</style>', hostedHomeStyles + '</style>')
+   .replace('</header>', hostedHomeIntro + '</header>')
++  .replace('<section id="emptyWorkspace"', '<section id="reportColdRead" class="empty" hidden aria-label="Cold Read"><p><a class="button" href="/studio/cold-read">Open Cold Read</a> · First-reader questions and page-checked notes. No project required.</p></section><section id="emptyWorkspace"')
++  .replace("function render(refreshMedia=true){\n if(screen==='home')", "function render(refreshMedia=true){\n const coldReadEntry=$('reportColdRead');if(coldReadEntry)coldReadEntry.hidden=!(screen==='workspace'&&view==='report');\n if(screen==='home')")
+   .replace('<p id="continueCounts" class="note"></p>', '<p id="continueCounts" class="note"></p><p class="resume-guide">Open Review to check storyboard images, or head to the Editor to continue assembling your draft.</p><div class="resume-actions">')
+   .replace('<button id="continueEdit">Continue Editor</button>', '<button id="continueEdit">Continue Editor</button></div>')
+   .replace('Linked-file completeness is not yet certified.', 'Linked files still need a completeness check.');
+@@ -1847,8 +1850,14 @@ async function studioHttp(request,env){
+  // continue to require the signed-in creator identity.
+  if(url.pathname==='/home'&&request.method==='GET'&&Object.hasOwn(navigation.surfaces,url.searchParams.get('surface')))return Response.redirect(url.origin+'/studio'+url.search,302);
+  if((url.pathname==='/home'||url.pathname==='/MCP')&&request.method==='GET')return new Response(hostedHomeHtml,{headers:{'content-type':'text/html; charset=utf-8','cache-control':'public, max-age=300','x-content-type-options':'nosniff','content-security-policy':"default-src 'none'; img-src data:; style-src 'unsafe-inline'; base-uri 'none'; frame-ancestors 'self' https://chatgpt.com; form-action 'none'"}});
+- if(!request.headers.get('oai-authenticated-user-id')&&request.method==='GET')return Response.redirect(url.origin+'/signin-with-chatgpt?returnTo='+encodeURIComponent('/studio'+url.search),302);
++ if(!request.headers.get('oai-authenticated-user-id')&&request.method==='GET')return Response.redirect(url.origin+'/signin-with-chatgpt?returnTo='+encodeURIComponent((url.pathname===COLD_READ_ROUTE?COLD_READ_ROUTE:'/studio')+url.search),302);
+  try{authorizeStudio(request)}catch(e){return Response.json({error:e.message},{status:403,headers:{'cache-control':'no-store'}})}
++ if(url.pathname===COLD_READ_ROUTE&&request.method==='GET')return coldReadPage();
++ if(request.method==='GET'&&(url.pathname===COLD_READ_ROUTE+'/client.mjs'||url.pathname===COLD_READ_ROUTE+'/cold-read.mjs')){
++  const key=url.pathname.endsWith('/client.mjs')?'cold-read-client.mjs':'cold-read.mjs';
++  const code=env.PLOTPICKLE_COLD_READ_FILES?.[key];
++  return typeof code==='string'?new Response(code,{headers:{'content-type':'text/javascript; charset=utf-8','cache-control':'private, no-store','x-content-type-options':'nosniff'}}):new Response('Not found',{status:404});
++ }
+  if(url.pathname==='/studio/api/voice/private-mp4'&&narrationAvailable(env))return registerVoiceMotion(request,env);
+  if(url.pathname.startsWith('/studio/api/voice/'))return narrationAvailable(env)?voiceService(request,env):Response.json({status:'NARRATION_NOT_ENABLED'},{status:404});
+  if(url.pathname==='/studio'&&request.method==='GET')return new Response(narrationAvailable(env)?voiceHtml:hostedStudioHtml,{headers:{'content-type':'text/html; charset=utf-8','cache-control':'private, no-store','x-content-type-options':'nosniff','content-security-policy':"default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data:; media-src data: blob: https://v3b.fal.media; connect-src 'self'; base-uri 'none'; frame-ancestors 'self' https://chatgpt.com; form-action 'none'"}});
