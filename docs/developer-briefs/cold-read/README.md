@@ -1,4 +1,4 @@
-# Cold Read release candidate
+# Cold Read
 
 Add a reader-reaction pass to PlotPickle Studio, separate from the structural score. The signed-in Workspace link lives in Reports. The same installed Creative skill guides Elara in the author's existing chat. Use an explicitly selected clean draft; no automatic project selection or writes.
 
@@ -11,6 +11,6 @@ Workspace has two copy actions (first-reader questions and Elara prompt) and a l
 - A browser pass against a synthetic fixture rendered by the actual candidate Worker verified a wrong-page rejection, a correct-page note, copying that note and removing it. Use real signed-in staging after packaging to verify the Reports entry and test on mobile. The normal local Chromium regression is included; this executor's Chromium launcher had no binary, so the equivalent interaction was run in the supported cloud browser.
 - In this checkout run `node --test skills/plotpickle-creative/scripts/test-verify-cold-read.mjs skills/plotpickle-creative/scripts/test-studio-structural-score.mjs`. The unchanged locked curriculum passes its package check. Never include any creator screenplay or feedback in a public fixture or build.
 
-## Release gate
+## Release checks
 
-24 hosted focused tests, the hosted build, 12 plugin and structural-score tests, and the cloud-browser fixture passed. The full legacy focused UAT contract run remains red: the same 18 failures reproduced on the unmodified hosted baseline and on this candidate. Do not change unrelated desktop, Community or Learning tests in this feature. No version has been reserved, locked, or deployed. Before publication, resolve release-gate scope, verify the exact tested signed-in staging and mobile path, synchronize the version, and preserve 2.1.2 / Sites revision 97 as rollback. No migration.
+Hosted release source: `114acfa82a4df3469656ebbdeb4462028832493b`. The desktop dependency preflight and stale contract repairs were verified in the hosted checkout. The same 81 registered files ran 471 desktop tests with no failures or skips; 48 hosted Worker tests also passed. Owner-only staging verified that the signed-in Reports entry opens Cold Read with no selected project. A signed-in browser check at 375 CSS pixels verified a note without horizontal overflow; it did not test a native mobile app. The 2.1.2 hosted build, public ZIP and private plugin remain the rollback points. No migration.

@@ -1,6 +1,6 @@
 {
   "schema": "plotpickle.engineering.release-index.v1",
-  "currentVersion": "2.1.2",
+  "currentVersion": "2.1.3",
   "storagePolicy": {
     "customArchivesPerRelease": 0,
     "bundlePrivateProjectAssets": false,
@@ -1052,6 +1052,31 @@
       "evidence": "35 hosted tests and 12 embedded-curriculum tests passed. The built Learn route renders the original scene and the cross-links, preserves all previous Learn assets, and reads without story storage. Production readback pending.",
       "ownerReleaseApproval": "2026-12-10: Bryan explicitly authorized moving the reviewed dialogue learning material into the next production release so students can access it.",
       "recordDigest": "054454cbad3c2454d3e1ee0ab9e1aa999e65c8b849202979d347dd710f1d7b1c"
+    },
+    {
+      "version": "2.1.3",
+      "state": "LOCKED",
+      "change": "Cold Read in Studio Reports and Creative skill; repair and retain all focused desktop contracts.",
+      "surfaceLockRefs": [
+        "PP-SKIN-V2-HOME-LOCK-2026-11-13-01"
+      ],
+      "patternRefs": [
+        "skills/plotpickle-release-lock/SKILL.md",
+        "skills/plotpickle-creative/references/cold-read.md"
+      ],
+      "inventionRefs": [],
+      "patentFilingRefs": [],
+      "checks": {
+        "unit": true,
+        "integration": true,
+        "preservation": true
+      },
+      "sourceFingerprint": "114acfa82a4df3469656ebbdeb4462028832493b",
+      "rollbackRef": "Hosted version 97 / source 330c74f3ccc0e425809624264ca4f8168bc85358; private plugin 2.1.2 and public ZIP v2.1.2. No data migration.",
+      "deploymentVerified": false,
+      "evidence": "471 desktop contracts and 48 hosted Worker tests. Signed-in staging proved the empty-workspace Reports link, wrong-page rejection, valid notes and desktop copy, and 375px layout without horizontal overflow. No project data in the tested bundle.",
+      "ownerReleaseApproval": "2026-12-11: owner explicitly authorized Cold Read production release after requiring the full desktop suite.",
+      "recordDigest": "d025f92e69c6668a37fc8272db0de73c1a3fb6c9a1c0f238ccaeae10e9d85b5b"
     }
   ]
 }

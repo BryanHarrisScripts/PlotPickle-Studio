@@ -229,10 +229,10 @@ index 0000000..ad8191d
 +}
 diff --git a/worker/studio/cold-read.test.mjs b/worker/studio/cold-read.test.mjs
 new file mode 100644
-index 0000000..a9c4bd6
+index 0000000..1ace484
 --- /dev/null
 +++ b/worker/studio/cold-read.test.mjs
-@@ -0,0 +1,58 @@
+@@ -0,0 +1,61 @@
 +import test from 'node:test';
 +import assert from 'node:assert/strict';
 +import {readFile} from 'node:fs/promises';
@@ -269,7 +269,10 @@ index 0000000..a9c4bd6
 +});
 +test('Reports opens Cold Read; the feature route has no state or upload path',async()=>{
 +  const old=await studio.fetch(request('/studio?surface=report',{headers:auth}),noState);
-+  assert.match(await old.text(),/href="\/studio\/cold-read">Open Cold Read/);
++  const reports = await old.text();
++  assert.match(reports,/id="reportColdRead"[^>]*>[\s\S]*?href="\/studio\/cold-read">Open Cold Read/);
++  assert.match(reports,/coldReadEntry\.hidden=![^;]+view==='report'[^;]*;[\s\S]*?const empty=!state\.project/);
++  assert.match(reports,/reportColdRead[\s\S]*?No project required/);
 +  const res=await studio.fetch(request('/studio/cold-read',{headers:auth}),noState);
 +  assert.equal(res.status,200);
 +  assert.match(res.headers.get('cache-control'),/private, no-store/);
@@ -291,6 +294,17 @@ index 0000000..a9c4bd6
 +  }
 +  assert.equal((await studio.fetch(request('/studio/cold-read/private.mjs',{headers:auth}),noState)).status,404);
 +});
+diff --git a/worker/studio/release.mjs b/worker/studio/release.mjs
+index 4559ae6..eb0fdd9 100644
+--- a/worker/studio/release.mjs
++++ b/worker/studio/release.mjs
+@@ -1,3 +1,3 @@
+-export const STUDIO_RELEASE = '2.1.2';
+-export const MCP_RELEASE = '2.1.2';
+-export const PUBLIC_DOWNLOAD_RELEASE = '2.1.2';
++export const STUDIO_RELEASE = '2.1.3';
++export const MCP_RELEASE = '2.1.3';
++export const PUBLIC_DOWNLOAD_RELEASE = '2.1.3';
 diff --git a/worker/studio/router.mjs b/worker/studio/router.mjs
 index 8b47c65..06647df 100644
 --- a/worker/studio/router.mjs
@@ -313,7 +327,7 @@ index 8b47c65..06647df 100644
  
      if (!['GET', 'HEAD'].includes(request.method)) {
 diff --git a/worker/studio/studio.mjs b/worker/studio/studio.mjs
-index b88f8be..542ae72 100644
+index b88f8be..0aa0b4a 100644
 --- a/worker/studio/studio.mjs
 +++ b/worker/studio/studio.mjs
 @@ -9,6 +9,7 @@ import { outlineHandoffScript, outlineHandoffStyle } from './outline-handoff.mjs
@@ -324,15 +338,16 @@ index b88f8be..542ae72 100644
  import {createWorkspaceVoice} from './voice/workspace-voice-http.mjs';
  import {renderSpeech} from './voice/runtime.mjs';
  import {previewMp4Service,readPrivatePreview} from './voice/preview-mp4.mjs';
-@@ -1798,6 +1799,7 @@ const hostedHomeIntro = '<div class="studio-home-intro"><h1>What will you create
+@@ -1798,6 +1799,8 @@ const hostedHomeIntro = '<div class="studio-home-intro"><h1>What will you create
  const hostedStudioHtml = STUDIO_HTML.replaceAll("<button type=\"button\" class=\"primary\" data-home-continue=\"Meet Elara\">Continue with Elara</button>", "<a class=\"elara-invite\" href=\"/elara\"><img src=\"/elara/portrait.webp\" alt=\"\" width=\"42\" height=\"42\"><span>Meet Elara</span></a>").replace("</style>", ".elara-invite{display:inline-flex;align-items:center;gap:12px;min-height:54px;padding:5px 20px 5px 6px;border:1px solid #c4a7ff;border-radius:999px;background:linear-gradient(115deg,#f1dcff 6%,#c6a5fa 58%,#a4cff7);color:#241638;text-decoration:none;font-weight:700;line-height:1.2;box-sizing:border-box;box-shadow:0 4px 20px #b28df24d}.elara-invite img{width:42px;height:42px;flex:none;border-radius:50%;object-fit:cover;object-position:50% 33%;border:1px solid #ffffffa0}.elara-invite:hover{color:#241638;background:linear-gradient(115deg,#fff0ff,#d7b7ff 60%,#b9e2ff);box-shadow:0 5px 24px #b28df280}.elara-invite:focus-visible{outline:2px solid #e5d5ff;outline-offset:4px}</style>").replace('</footer></main>', '</footer></main>' + sharedFooter)
    .replace('</style>', hostedHomeStyles + '</style>')
    .replace('</header>', hostedHomeIntro + '</header>')
-+  .replace('<div class="inventory" id="inventory"></div>', '<div class="inventory" id="inventory"></div><p><a class="button" href="/studio/cold-read">Open Cold Read</a> · First-reader questions and page-checked notes.</p>')
++  .replace('<section id="emptyWorkspace"', '<section id="reportColdRead" class="empty" hidden aria-label="Cold Read"><p><a class="button" href="/studio/cold-read">Open Cold Read</a> · First-reader questions and page-checked notes. No project required.</p></section><section id="emptyWorkspace"')
++  .replace("function render(refreshMedia=true){\n if(screen==='home')", "function render(refreshMedia=true){\n const coldReadEntry=$('reportColdRead');if(coldReadEntry)coldReadEntry.hidden=!(screen==='workspace'&&view==='report');\n if(screen==='home')")
    .replace('<p id="continueCounts" class="note"></p>', '<p id="continueCounts" class="note"></p><p class="resume-guide">Open Review to check storyboard images, or head to the Editor to continue assembling your draft.</p><div class="resume-actions">')
    .replace('<button id="continueEdit">Continue Editor</button>', '<button id="continueEdit">Continue Editor</button></div>')
    .replace('Linked-file completeness is not yet certified.', 'Linked files still need a completeness check.');
-@@ -1847,8 +1849,14 @@ async function studioHttp(request,env){
+@@ -1847,8 +1850,14 @@ async function studioHttp(request,env){
   // continue to require the signed-in creator identity.
   if(url.pathname==='/home'&&request.method==='GET'&&Object.hasOwn(navigation.surfaces,url.searchParams.get('surface')))return Response.redirect(url.origin+'/studio'+url.search,302);
   if((url.pathname==='/home'||url.pathname==='/MCP')&&request.method==='GET')return new Response(hostedHomeHtml,{headers:{'content-type':'text/html; charset=utf-8','cache-control':'public, max-age=300','x-content-type-options':'nosniff','content-security-policy':"default-src 'none'; img-src data:; style-src 'unsafe-inline'; base-uri 'none'; frame-ancestors 'self' https://chatgpt.com; form-action 'none'"}});
