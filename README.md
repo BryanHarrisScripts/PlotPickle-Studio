@@ -220,3 +220,5 @@ For each new adaptation or research-backed lesson, name the creator or authors, 
 The licence supplied with each published file or release governs that material. User stories remain under their creators’ chosen terms.
 
 **The human remains the author.**
+
+> **Using PlotPickle with your Dot.** If your Dot can access your installed PlotPickle Studio plugin, ask it to open a Learn lesson and talk through how it applies to your screenplay. Your Dot uses the current published lessons from Studio. Your screenplay and Story Bible stay separate from the shared curriculum and aren’t part of the plugin download.
