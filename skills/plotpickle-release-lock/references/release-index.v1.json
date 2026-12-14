@@ -1,6 +1,6 @@
 {
   "schema": "plotpickle.engineering.release-index.v1",
-  "currentVersion": "2.1.8",
+  "currentVersion": "2.1.9",
   "storagePolicy": {
     "customArchivesPerRelease": 0,
     "bundlePrivateProjectAssets": false,
@@ -1156,6 +1156,31 @@
       "evidence": "Reports and release-lock tests passed; synthetic Workspace save and reopen preserves coaching and payoff notes and excludes other accounts. The public build separately verifies the exact tagged files.",
       "ownerReleaseApproval": "Dec 14, 2026: owner approved public ZIP and private installations, not a public ChatGPT listing.",
       "recordDigest": "8b037e63678a21ec69b1d4795072c3b311b1373b4fbef73374425bf82c77f5f4"
+    },
+    {
+      "version": "2.1.9",
+      "state": "LOCKED",
+      "change": "Package the stock Caden voice and private storyboard rough-cut workflow for cloud-capable chats. No changes to the existing Studio or MCP connections.",
+      "surfaceLockRefs": [
+        "PP-SKIN-V2-HOME-LOCK-2026-12-11-02"
+      ],
+      "patternRefs": [
+        "skills/plotpickle-caden/SKILL.md",
+        "skills/plotpickle-caden/references/runner.md"
+      ],
+      "inventionRefs": [],
+      "patentFilingRefs": [],
+      "checks": {
+        "unit": true,
+        "integration": true,
+        "preservation": true
+      },
+      "sourceFingerprint": "a4925f37aadabb3900fbcb2120d7bfed6118af4d",
+      "rollbackRef": "Keep live GitHub v2.1.8 and the existing private plugin and Studio connection unchanged.",
+      "deploymentVerified": false,
+      "evidence": "Exact release ZIP passed repository verification. Fresh extraction produced a private 10-second 240-frame H.264/AAC cloud CPU render; an altered image digest refused the job and produced no file. Existing Studio connection and original skills preserved. Fresh Plus regular Chat installation was not tested and must not be represented as verified. Scope is an installable recipe and cloud renderer, not built-in on-demand service.",
+      "recordDigest": "1dbb6793d1a6fc1d7978c6a90b30fa3e8744ffe05b07ad2a2c1524c685ea3270",
+      "ownerReleaseApproval": "Dec 14 2026 Bryan approved production 2.1.9 public ZIP for personal installs and explicitly waived the fresh other-user Plus test. Private plugin stays private; no new hosting or paid API."
     }
   ]
 }

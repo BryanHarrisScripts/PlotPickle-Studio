@@ -2,6 +2,10 @@
 
 [Back to current versions and downloads](README.md#current-release-versions)
 
+## 2.1.9 · Caden storyboard rough cuts
+
+Adds the stock Caden preset, cloud-runner recipe and Studio Storyboard prompt workflow for a private narrated MP4. The packaged cloud runner passed a three-shot test. A fresh personal Plus install in regular Chat was not tested; available cloud execution and source stills are required. No paid voice API or additional hosting is included. See PR #169 and issue #164.
+
 ## 2.1.8 · Reports revision coaching and payoff check
 
 Scored reports give up to five page-linked revision notes in **Try → Listen for → Keep or leave alone** format. One major payoff is checked for its setup, the choice that makes it possible, and the consequence. This is a reader test, not a new deduction. Existing scores and saved reviews are not changed.

@@ -139,8 +139,8 @@ The architecture includes two complementary feedback loops: the creator learns t
 
 | Surface | Version | Scope |
 | --- | --- | --- |
-| Private ChatGPT plugin | **2.1.8** | Scored reviews, on-demand rubric and page-linked revision coaching |
-| Hosted Workspace and MCP | **2.1.8** | [Workspace Reports](https://plotpickle.com/studio/reports) displays the latest saved review; Learn includes the revised Dialogue lesson #99 |
+| Private ChatGPT plugin | **2.1.9** | Scored reviews, on-demand rubric and page-linked revision coaching |
+| Hosted Workspace and MCP | **2.1.9** | [Workspace Reports](https://plotpickle.com/studio/reports) displays the latest saved review; Learn includes the revised Dialogue lesson #99 |
 
 Ask Elara for a scored screenplay review in ChatGPT. The headline shows the score out of 100 and its band. Ask **Show rubric** for all six criteria, weights, grading examples and five bands. Placement uses the exact weighted score before rounding. For example, 8.575 gives **86/100 · SOLID PICK** and 8.600 gives **86/100 · STRONG PICK**. [Read the rubric](skills/plotpickle-reports/references/rubric.md).
 
@@ -154,9 +154,9 @@ Download the plug-in ZIP and its matching checksum from the release's Assets. Th
 
 | Release surface | Version | Scope |
 | --- | --- | --- |
-| Private PlotPickle Studio plugin | **2.1.8** | Six weighted criteria and five benchmark bands |
-| Hosted PlotPickle Studio and MCP | **2.1.8** | Reports displays the latest saved review; Learn includes the revised Dialogue lesson #99 |
-| Public GitHub ZIP | **2.1.8** | [Download the ZIP](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/v2.1.8/PlotPickle-Studio-2.1.8.zip) · [SHA-256](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/v2.1.8/SHA256SUMS.txt) |
+| Private PlotPickle Studio plugin | **2.1.9** | Six weighted criteria and five benchmark bands |
+| Hosted PlotPickle Studio and MCP | **2.1.9** | Reports displays the latest saved review; Learn includes the revised Dialogue lesson #99 |
+| Public GitHub ZIP | **2.1.9** | [Download the ZIP](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/v2.1.9/PlotPickle-Studio-2.1.9.zip) · [SHA-256](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/v2.1.9/SHA256SUMS.txt) |
 
 [View release history](CHANGELOG.md)
 
@@ -170,7 +170,7 @@ Open your Dot in ChatGPT (called Elara in this guide) and paste the prompt below
 
 ```text
 Help me install PlotPickle Studio as a personal ChatGPT plugin. Use the official release:
-https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/tag/v2.1.8
+https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/tag/v2.1.9
 Show me which plugin ZIP and SHA-256 checksum to download from Assets, not GitHub’s
 “Source code” ZIP. Help me verify the checksum before installing.
 
@@ -197,9 +197,9 @@ If PlotPickle Studio is already listed under **Plugins → Personal → Created 
 5. Open **Plugins → Personal** and select **PlotPickle Studio** under **Created by you**. Choose **Install plugin** or **+**, if shown. Review the permissions and follow the sign-in prompts to authorize the Studio connection if asked.
 6. Start a fresh ChatGPT conversation. Type `@PlotPickle Studio`, select the plugin, and ask **Open Studio HOME**.
 
-The v2.0.57 and v2.0.58 releases are superseded by v2.0.59. The archived v2.0.55 ZIP uses a retired Studio connection and should not be used for new installations. Check GitHub Releases for future updates. ([GitHub Releases](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/tag/v2.1.8))
+The v2.0.57 and v2.0.58 releases are superseded by v2.0.59. The archived v2.0.55 ZIP uses a retired Studio connection and should not be used for new installations. Check GitHub Releases for future updates. ([GitHub Releases](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/tag/v2.1.9))
 
-The current downloadable package uses the existing Studio connection. The latest published release includes the package version and checksum. Ordinary Chat verification of exact approved-reference delivery and Save → Lock is pending post-install testing. Connected Services lists PlotPickle Studio and ChatGPT Space; optional providers are managed through their own ChatGPT plugins. Save → Lock is designed to verify the exact PPF and original image in the private Studio working copy. Release notes report passing automated checks; signed-in production acceptance remains pending. Setup depends on account permissions and access to the Studio connection. ([Public ZIP release v2.1.8](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/tag/v2.1.8))
+The current downloadable package uses the existing Studio connection. The latest published release includes the package version and checksum. Ordinary Chat verification of exact approved-reference delivery and Save → Lock is pending post-install testing. Connected Services lists PlotPickle Studio and ChatGPT Space; optional providers are managed through their own ChatGPT plugins. Save → Lock is designed to verify the exact PPF and original image in the private Studio working copy. Release notes report passing automated checks; signed-in production acceptance remains pending. Setup depends on account permissions and access to the Studio connection. ([Public ZIP release v2.1.9](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/tag/v2.1.9))
 
 [OpenAI’s plugin installation and setup instructions](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt)
 
@@ -226,3 +226,9 @@ The licence supplied with each published file or release governs that material. 
 **The human remains the author.**
 
 > **Using PlotPickle with your Dot.** If your Dot can access your installed PlotPickle Studio plugin, ask it to open a Learn lesson and talk through how it applies to your screenplay. Your Dot uses the current published lessons from Studio. Your screenplay and Story Bible stay separate from the shared curriculum and aren’t part of the plugin download.
+
+## Narrate a storyboard with Caden
+
+The bundled renderer was tested on cloud CPU with a three-shot fixture. A fresh personal Plus install in regular Chat was not tested.
+
+In signed-in [Studio → Storyboard](https://plotpickle.com/studio?surface=storyboard), open **Hear your story with Caden** and copy the prompt. In a personal PlotPickle Chat, select a few existing shots and paste it to request a private MP4. The download includes the cloud-runner recipe and Caden preset, but does not give a Chat session compute it does not already have. Use only a session with access to your selected images and private cloud execution. If regular Chat cannot render, try the same prompt in ChatGPT Work with cloud execution, if available. There is no paid voice API, extra hosting service, or PC installation in the supported cloud workflow.
