@@ -2,6 +2,10 @@
 
 [Back to current versions and downloads](README.md#current-release-versions)
 
+## 2.1.10 · Dialogue Shape
+
+Ask Elara in Chat for a Dialogue Shape pass on your selected screenplay, relationship, or existing 24-Block map. It tests character voice, subtext, dialogue turns, silence and whether a longer speech earns its place. The skill provides evidence-linked revision coaching; it does not score, save or rewrite the screenplay without a separate request. No new MCP tools or browser controls.
+
 ## 2.1.9 · Caden storyboard rough cuts
 
 Adds the stock Caden preset, cloud-runner recipe and Studio Storyboard prompt workflow for a private narrated MP4. The packaged cloud runner passed a three-shot test. A fresh personal Plus install in regular Chat was not tested; available cloud execution and source stills are required. No paid voice API or additional hosting is included. See PR #169 and issue #164.

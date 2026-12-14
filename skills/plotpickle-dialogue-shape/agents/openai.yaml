@@ -1,0 +1,4 @@
+interface:
+  display_name: "PlotPickle Dialogue Shape"
+  short_description: "Study character voices and test dialogue turns"
+  default_prompt: "Use $plotpickle-dialogue-shape to review the dialogue in my selected scene without rewriting it."

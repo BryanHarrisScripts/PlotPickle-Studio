@@ -1,6 +1,6 @@
 {
   "schema": "plotpickle.engineering.release-index.v1",
-  "currentVersion": "2.1.9",
+  "currentVersion": "2.1.10",
   "storagePolicy": {
     "customArchivesPerRelease": 0,
     "bundlePrivateProjectAssets": false,
@@ -1181,6 +1181,31 @@
       "evidence": "Exact release ZIP passed repository verification. Fresh extraction produced a private 10-second 240-frame H.264/AAC cloud CPU render; an altered image digest refused the job and produced no file. Existing Studio connection and original skills preserved. Fresh Plus regular Chat installation was not tested and must not be represented as verified. Scope is an installable recipe and cloud renderer, not built-in on-demand service.",
       "recordDigest": "1dbb6793d1a6fc1d7978c6a90b30fa3e8744ffe05b07ad2a2c1524c685ea3270",
       "ownerReleaseApproval": "Dec 14 2026 Bryan approved production 2.1.9 public ZIP for personal installs and explicitly waived the fresh other-user Plus test. Private plugin stays private; no new hosting or paid API."
+    },
+    {
+      "version": "2.1.10",
+      "state": "LOCKED",
+      "change": "Add read-only Dialogue Shape coaching to Elara in Chat. No app, connection, report scoring, workspace or release-audience change.",
+      "surfaceLockRefs": [
+        "PP-SKIN-V2-HOME-LOCK-2026-12-11-02"
+      ],
+      "patternRefs": [
+        "skills/plotpickle-dialogue-shape/SKILL.md",
+        "skills/plotpickle-dialogue-shape/references/block-map.md"
+      ],
+      "inventionRefs": [],
+      "patentFilingRefs": [],
+      "checks": {
+        "unit": true,
+        "integration": true,
+        "preservation": true
+      },
+      "sourceFingerprint": "cf5e9fa422a0b7fad077c1196982fcd5d642da2e76d35fcbf42b596eef1bb1c3",
+      "rollbackRef": "Prior private plugin release 2.1.9; GitHub v2.1.9 retained.",
+      "deploymentVerified": false,
+      "evidence": "Exact reviewed skill passed name/schema, policy, link and 24-row checks; privately exercised against one complete 24-block screenplay. Three original fixtures cover character contrast, earned speech and insufficient source. Installed host invocation is separate. Existing manifest fields except version and App/MCP connections preserved.",
+      "ownerReleaseApproval": "Dec 14 2026: Bryan asked to put the Dialogue Shape skill into production.",
+      "recordDigest": "b7a38b501f6f09d340dc602aeb3b0d9f69bfa9a38e9fa844bebf164fe343aa5c"
     }
   ]
 }
