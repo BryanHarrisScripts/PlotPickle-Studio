@@ -1159,7 +1159,7 @@
     },
     {
       "version": "2.1.9",
-      "state": "TESTED",
+      "state": "LOCKED",
       "change": "Package the stock Caden voice and private storyboard rough-cut workflow for cloud-capable chats. No changes to the existing Studio or MCP connections.",
       "surfaceLockRefs": [
         "PP-SKIN-V2-HOME-LOCK-2026-12-11-02"
@@ -1172,14 +1172,15 @@
       "patentFilingRefs": [],
       "checks": {
         "unit": true,
-        "integration": false,
+        "integration": true,
         "preservation": true
       },
-      "sourceFingerprint": "b2664e6aa2d3f2af6e746256c62397ec736f803c",
+      "sourceFingerprint": "a4925f37aadabb3900fbcb2120d7bfed6118af4d",
       "rollbackRef": "Keep live GitHub v2.1.8 and the existing private plugin and Studio connection unchanged.",
       "deploymentVerified": false,
-      "evidence": "Exact Caden runner rendered a synthetic eight-second, 192-frame MP4 with AAC on private cloud CPU. Pending fresh personal Plus ZIP installation, real private MP4 from regular Chat, coordination and independent read-back. Not locked for release.",
-      "recordDigest": "ddef80689331339f515d708bde76e84c0a4de79ff3b2e51c8a58950d6e546caf"
+      "evidence": "Exact release ZIP passed repository verification. Fresh extraction produced a private 10-second 240-frame H.264/AAC cloud CPU render; an altered image digest refused the job and produced no file. Existing Studio connection and original skills preserved. Fresh Plus regular Chat installation was not tested and must not be represented as verified. Scope is an installable recipe and cloud renderer, not built-in on-demand service.",
+      "recordDigest": "1dbb6793d1a6fc1d7978c6a90b30fa3e8744ffe05b07ad2a2c1524c685ea3270",
+      "ownerReleaseApproval": "Dec 14 2026 Bryan approved production 2.1.9 public ZIP for personal installs and explicitly waived the fresh other-user Plus test. Private plugin stays private; no new hosting or paid API."
     }
   ]
 }
