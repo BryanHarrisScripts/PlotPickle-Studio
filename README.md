@@ -226,3 +226,7 @@ The licence supplied with each published file or release governs that material. 
 **The human remains the author.**
 
 > **Using PlotPickle with your Dot.** If your Dot can access your installed PlotPickle Studio plugin, ask it to open a Learn lesson and talk through how it applies to your screenplay. Your Dot uses the current published lessons from Studio. Your screenplay and Story Bible stay separate from the shared curriculum and aren’t part of the plugin download.
+
+## Narrate a storyboard with Caden
+
+In signed-in [Studio → Storyboard](https://plotpickle.com/studio?surface=storyboard), open **Hear your story with Caden** and copy the prompt. In a personal PlotPickle Chat, select a few existing shots and paste it to request a private MP4. The download includes the cloud-runner recipe and Caden preset, but does not give a Chat session compute it does not already have. Use only a session with access to your selected images and private cloud execution. If regular Chat cannot render, try the same prompt in ChatGPT Work with cloud execution, if available. There is no paid voice API, extra hosting service, or PC installation in the supported cloud workflow.
