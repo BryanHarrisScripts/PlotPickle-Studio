@@ -2,9 +2,11 @@
 
 Ask Elara for a scored screenplay review in ChatGPT. The headline shows the score out of 100 and its band. Ask **Show rubric** for all six criteria, weights, grading examples and five bands. Placement uses the exact weighted score before rounding. For example, 8.575 gives **86/100 · SOLID PICK** and 8.600 gives **86/100 · STRONG PICK**.
 
-The live Workspace and private ChatGPT plugin are on **2.1.6**. In ChatGPT, attach a screenplay and request a review; save the finished report to a chosen private Space and to Workspace Reports when you want it there. Workspace displays the saved review without running it again.
+Scored reports give up to five page-linked revision notes in **Try → Listen for → Keep or leave alone** format. One major payoff is checked for its setup, the choice that makes it possible, and the consequence. This is a reader test, not a new deduction. Existing scores and saved reviews are not changed.
 
-The public **[2.1.6 ZIP and checksum](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/tag/v2.1.6)** align with the existing hosted and private versions. No screenplay, project asset, private report or private app binding is included. See the [version table](README.md#current-release-versions) and [changelog](CHANGELOG.md).
+This release coordinates the private ChatGPT plugin and hosted Workspace at **2.1.8**. In ChatGPT, attach a screenplay and request a review; save the finished report to a chosen private Space and to Workspace Reports when you want it there. Workspace displays the saved review without running it again.
+
+The public **[2.1.8 ZIP and checksum](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/tag/v2.1.8)** use the existing authenticated Studio connection. Download the package publicly and install it privately in ChatGPT; this is not a public ChatGPT listing. No screenplay, project asset, private report or private app binding is included. See the [version table](README.md#current-release-versions) and [changelog](CHANGELOG.md).
 
 ## Historical release note: PlotPickle Studio 2.0.62
 

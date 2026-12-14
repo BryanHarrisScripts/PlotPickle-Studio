@@ -1,6 +1,6 @@
 {
   "schema": "plotpickle.engineering.release-index.v1",
-  "currentVersion": "2.1.6",
+  "currentVersion": "2.1.8",
   "storagePolicy": {
     "customArchivesPerRelease": 0,
     "bundlePrivateProjectAssets": false,
@@ -1130,6 +1130,32 @@
       "evidence": "359 reachable totals, seven invalid inputs, distinct 86 cases, report routing and matrix consistency, unchanged app bindings and manifests except version.",
       "ownerReleaseApproval": "Dec 13 2026 Bryan requested production release of the report band and on-demand rubric.",
       "recordDigest": "acebc8e26d465624ed12e5c2b7289bb75bcddbaa672985c6149a7c282bf423ce"
+    },
+    {
+      "version": "2.1.8",
+      "state": "LOCKED",
+      "change": "Add reversible revision coaching and one setup, choice, and payoff diagnostic to Reports. Preserve the existing score, rubric, and explicit save and reopen flow.",
+      "surfaceLockRefs": [
+        "PP-SKIN-V2-HOME-LOCK-2026-12-11-02",
+        "PP-WORKSPACE-LATEST-REVIEW-2026-12-11-01"
+      ],
+      "patternRefs": [
+        "skills/plotpickle-reports/SKILL.md",
+        "skills/plotpickle-reports/references/rubric.md"
+      ],
+      "inventionRefs": [],
+      "patentFilingRefs": [],
+      "checks": {
+        "unit": true,
+        "integration": true,
+        "preservation": true
+      },
+      "sourceFingerprint": "31eeda52df7d7ee6f698a53daa842678522ebdcf97904e624f8f5ef8f24ebb05",
+      "rollbackRef": "Previous public v2.1.6 ZIP and checksum, with unchanged authenticated Studio connection.",
+      "deploymentVerified": false,
+      "evidence": "Reports and release-lock tests passed; synthetic Workspace save and reopen preserves coaching and payoff notes and excludes other accounts. The public build separately verifies the exact tagged files.",
+      "ownerReleaseApproval": "Dec 14, 2026: owner approved public ZIP and private installations, not a public ChatGPT listing.",
+      "recordDigest": "8b037e63678a21ec69b1d4795072c3b311b1373b4fbef73374425bf82c77f5f4"
     }
   ]
 }

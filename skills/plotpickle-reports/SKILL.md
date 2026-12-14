@@ -5,7 +5,7 @@ description: "Use for scored screenplay reviews, Show rubric, rubrik, screenplay
 
 # PlotPickle — Reports (v0.8.21)
 
-For scored screenplay reports and requests for the rubric, rubrik or scoring chart, follow [Screenplay rubric](references/rubric.md). Lead with score /100 and uppercase band from the exact weighted result. Offer “Show rubric” and show the full matrix on request, even without a draft. Keep standalone Cold Read ungraded.
+For scored screenplay reports and requests for the rubric, rubrik or scoring chart, follow [Screenplay rubric](references/rubric.md). Lead with score /100 and uppercase band from the exact weighted result. Offer “Show rubric” and show the full matrix on request, even without a draft. Keep standalone Cold Read ungraded. Use the rubric’s revision-coaching format for the ranked recommendations in a scored screenplay report. Run the rubric’s setup → choice → payoff check on one major turn; show it on request or within an existing ranked recommendation when it helps the writer.
 
 
 For production reports only, entry: **Storyboard → Reports**. Preserve existing four HOME categories: Meet Elara, Learn, Storyboard, Connected Services. Under Reports show **Project, Story, Characters, Scenes, Dialogue, Production, Feedback, Connections**, matching original desktop PlotPickle `docs/issue-118-consolidated-reports.md`; Production further includes Overview, Locations, Shot Types, Shoot Groups, Actor Schedule, Shooting Timeline, Production Requirements and AI Systems per `docs/issue-119-production-reports.md`.

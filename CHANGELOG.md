@@ -2,6 +2,12 @@
 
 [Back to current versions and downloads](README.md#current-release-versions)
 
+## 2.1.8 · Reports revision coaching and payoff check
+
+Scored reports give up to five page-linked revision notes in **Try → Listen for → Keep or leave alone** format. One major payoff is checked for its setup, the choice that makes it possible, and the consequence. This is a reader test, not a new deduction. Existing scores and saved reviews are not changed.
+
+The scaled craft score, weights, five bands and **Show rubric** are unchanged. Workspace reopens the saved review; it does not autonomously grade an uploaded screenplay. The private-only 2.1.7 coaching is included in this public ZIP. [Download and checksum](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/tag/v2.1.8).
+
 ## 2.1.6 · Screenplay score and rubric
 
 Ask Elara for a scored screenplay review in ChatGPT. The headline shows the score out of 100 and its band. Ask **Show rubric** for all six criteria, weights, grading examples and five bands. Placement uses the exact weighted score before rounding. For example, 8.575 gives **86/100 · SOLID PICK** and 8.600 gives **86/100 · STRONG PICK**.

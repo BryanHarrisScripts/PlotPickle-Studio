@@ -4,6 +4,7 @@ This file is a human-readable ledger, not a deployment trigger.
 
 | Version | Plugin Creator release ID | Published | GitHub archive | Notes |
 |---|---|---|---|---|
+| 2.1.8 | Verified private release | 2026-12-14 (Toronto) | [Public 2.1.8 release](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/tag/v2.1.8) | Page-linked coaching and a setup, choice, and payoff check. Retains existing score and report-saving path. |
 | 2.1.6 | Verified private release | 2026-12-13 (Toronto) | [Public 2.1.6 release](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/tag/v2.1.6) | Scored Chat reports and rubric. Workspace displays explicitly saved reviews. |
 | 2.1.5 | Verified private release | 2026-12-11 (Toronto) | [Public 2.1.5 release](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/tag/v2.1.5) | Live Workspace and hosted MCP support the latest saved screenplay review. Signed-in fictional save and private Space reopen verified. |
 | 2.1.4 | Verified private release | 2026-12-11 (Toronto) | No public ZIP | Six-choice Home across ChatGPT and Workspace; navigation only. |
