@@ -1,6 +1,6 @@
 {
   "schema": "plotpickle.engineering.release-index.v1",
-  "currentVersion": "2.1.8",
+  "currentVersion": "2.1.9",
   "storagePolicy": {
     "customArchivesPerRelease": 0,
     "bundlePrivateProjectAssets": false,
@@ -1156,6 +1156,30 @@
       "evidence": "Reports and release-lock tests passed; synthetic Workspace save and reopen preserves coaching and payoff notes and excludes other accounts. The public build separately verifies the exact tagged files.",
       "ownerReleaseApproval": "Dec 14, 2026: owner approved public ZIP and private installations, not a public ChatGPT listing.",
       "recordDigest": "8b037e63678a21ec69b1d4795072c3b311b1373b4fbef73374425bf82c77f5f4"
+    },
+    {
+      "version": "2.1.9",
+      "state": "TESTED",
+      "change": "Package the stock Caden voice and private storyboard rough-cut workflow for cloud-capable chats. No changes to the existing Studio or MCP connections.",
+      "surfaceLockRefs": [
+        "PP-SKIN-V2-HOME-LOCK-2026-12-11-02"
+      ],
+      "patternRefs": [
+        "skills/plotpickle-caden/SKILL.md",
+        "skills/plotpickle-caden/references/runner.md"
+      ],
+      "inventionRefs": [],
+      "patentFilingRefs": [],
+      "checks": {
+        "unit": true,
+        "integration": false,
+        "preservation": true
+      },
+      "sourceFingerprint": "b2664e6aa2d3f2af6e746256c62397ec736f803c",
+      "rollbackRef": "Keep live GitHub v2.1.8 and the existing private plugin and Studio connection unchanged.",
+      "deploymentVerified": false,
+      "evidence": "Exact Caden runner rendered a synthetic eight-second, 192-frame MP4 with AAC on private cloud CPU. Pending fresh personal Plus ZIP installation, real private MP4 from regular Chat, coordination and independent read-back. Not locked for release.",
+      "recordDigest": "ddef80689331339f515d708bde76e84c0a4de79ff3b2e51c8a58950d6e546caf"
     }
   ]
 }

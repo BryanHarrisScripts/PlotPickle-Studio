@@ -154,9 +154,9 @@ Download the plug-in ZIP and its matching checksum from the release's Assets. Th
 
 | Release surface | Version | Scope |
 | --- | --- | --- |
-| Private PlotPickle Studio plugin | **2.1.8** | Six weighted criteria and five benchmark bands |
-| Hosted PlotPickle Studio and MCP | **2.1.8** | Reports displays the latest saved review; Learn includes the revised Dialogue lesson #99 |
-| Public GitHub ZIP | **2.1.8** | [Download the ZIP](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/v2.1.8/PlotPickle-Studio-2.1.8.zip) · [SHA-256](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/v2.1.8/SHA256SUMS.txt) |
+| Private PlotPickle Studio plugin | **2.1.9** | Six weighted criteria and five benchmark bands |
+| Hosted PlotPickle Studio and MCP | **2.1.9** | Reports displays the latest saved review; Learn includes the revised Dialogue lesson #99 |
+| Public GitHub ZIP | **2.1.9** | [Download the ZIP](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/v2.1.9/PlotPickle-Studio-2.1.9.zip) · [SHA-256](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/v2.1.9/SHA256SUMS.txt) |
 
 [View release history](CHANGELOG.md)
 
