@@ -5,6 +5,9 @@ description: Owner-locked unified interactive PlotPickle HOME in the current Cha
 
 # PlotPickle Studio — unified in-chat application (plugin v2.0.41)
 
+For scored screenplay reports and requests for the rubric, rubrik or scoring chart, follow [Screenplay rubric](../plotpickle-reports/references/rubric.md). Lead with score /100 and uppercase band from the exact weighted result. Offer “Show rubric” and show the full matrix on request, even without a draft. Keep standalone Cold Read ungraded.
+
+
 ## Owner locks — mandatory
 
 Read `references/locked-interface-agreement-v1.2.md` and `../plotpickle-skin-v2/SKILL.md` before responding to `Home`, `Studio`, `Open Studio`, `Open Studio HOME`, or `/home`. All aliases open the SAME in-conversation interactive HOME. One plugin, one Elara, one account-bound backend. No mandatory panel, browser tab, website, Work mode, extra login or separate ChatGPT conversation.

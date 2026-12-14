@@ -1,8 +1,10 @@
 # Current PlotPickle Studio release notes
 
-The live Workspace and private ChatGPT plugin are on **2.1.5**. In ChatGPT, attach a screenplay and request a review; save the finished report to a chosen private Space and to Workspace Reports when you want it there. Workspace displays the saved review without running it again.
+Ask Elara for a scored screenplay review in ChatGPT. The headline shows the score out of 100 and its band. Ask **Show rubric** for all six criteria, weights, grading examples and five bands. Placement uses the exact weighted score before rounding. For example, 8.575 gives **86/100 · SOLID PICK** and 8.600 gives **86/100 · STRONG PICK**.
 
-The public **[2.1.5 ZIP and checksum](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/tag/v2.1.5)** align with the existing hosted and private versions. No screenplay, project asset, private report or private app binding is included. See the [version table](README.md#current-release-versions) and [changelog](CHANGELOG.md).
+The live Workspace and private ChatGPT plugin are on **2.1.6**. In ChatGPT, attach a screenplay and request a review; save the finished report to a chosen private Space and to Workspace Reports when you want it there. Workspace displays the saved review without running it again.
+
+The public **[2.1.6 ZIP and checksum](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/tag/v2.1.6)** align with the existing hosted and private versions. No screenplay, project asset, private report or private app binding is included. See the [version table](README.md#current-release-versions) and [changelog](CHANGELOG.md).
 
 ## Historical release note: PlotPickle Studio 2.0.62
 

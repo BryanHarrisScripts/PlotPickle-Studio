@@ -1,11 +1,14 @@
 ---
 name: plotpickle-reports
-description: "Use for PlotPickle Reports: project, story, characters, scenes, dialogue, production, feedback, connections, project-readiness, or printable/exportable story reports sourced from actual PPF records."
+description: "Use for scored screenplay reviews, Show rubric, rubrik, screenplay benchmark bands, and PlotPickle Reports: project, story, characters, scenes, dialogue, production, feedback, connections, project-readiness, or printable/exportable story reports sourced from actual PPF records."
 ---
 
 # PlotPickle — Reports (v0.8.21)
 
-Entry: **Storyboard → Reports**. Preserve existing four HOME categories: Meet Elara, Learn, Storyboard, Connected Services. Under Reports show **Project, Story, Characters, Scenes, Dialogue, Production, Feedback, Connections**, matching original desktop PlotPickle `docs/issue-118-consolidated-reports.md`; Production further includes Overview, Locations, Shot Types, Shoot Groups, Actor Schedule, Shooting Timeline, Production Requirements and AI Systems per `docs/issue-119-production-reports.md`.
+For scored screenplay reports and requests for the rubric, rubrik or scoring chart, follow [Screenplay rubric](references/rubric.md). Lead with score /100 and uppercase band from the exact weighted result. Offer “Show rubric” and show the full matrix on request, even without a draft. Keep standalone Cold Read ungraded.
+
+
+For production reports only, entry: **Storyboard → Reports**. Preserve existing four HOME categories: Meet Elara, Learn, Storyboard, Connected Services. Under Reports show **Project, Story, Characters, Scenes, Dialogue, Production, Feedback, Connections**, matching original desktop PlotPickle `docs/issue-118-consolidated-reports.md`; Production further includes Overview, Locations, Shot Types, Shoot Groups, Actor Schedule, Shooting Timeline, Production Requirements and AI Systems per `docs/issue-119-production-reports.md`.
 
 ## Source and truth
 

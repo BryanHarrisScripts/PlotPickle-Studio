@@ -2,6 +2,12 @@
 
 [Back to current versions and downloads](README.md#current-release-versions)
 
+## 2.1.6 · Screenplay score and rubric
+
+Ask Elara for a scored screenplay review in ChatGPT. The headline shows the score out of 100 and its band. Ask **Show rubric** for all six criteria, weights, grading examples and five bands. Placement uses the exact weighted score before rounding. For example, 8.575 gives **86/100 · SOLID PICK** and 8.600 gives **86/100 · STRONG PICK**.
+
+Workspace displays the review you save from Chat. Standalone Cold Read remains ungraded. [Download and checksum](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/tag/v2.1.6).
+
 ## 2.1.5 · Public ZIP, hosted Workspace and private ChatGPT plugin
 
 - ChatGPT runs the screenplay review. When the writer asks to save it, the finished review can be saved to a chosen private ChatGPT Space and displayed in Workspace Reports. The browser does not ingest the screenplay or run the review.
