@@ -72,6 +72,7 @@ ELARA IN CHAT · @PlotPickle Studio
 │   ├── 1. Elara · talk through the creative work; Meet Elara remains a shortcut
 │   ├── 2. Learn · topics and lessons
 │   ├── 3. Storyboard · REEL (film) or ONCE (personal story)
+│   │   └── Narrate using Caden · select shots and paste the Caden prompt for a private MP4 when cloud rendering is available
 │   ├── 4. Library · open a saved Studio copy or select files in ChatGPT
 │   ├── 5. Plugins · PlotPickle Studio and ChatGPT Space
 │   └── 6. Reports · attach a clean screenplay PDF and request a review in ChatGPT
