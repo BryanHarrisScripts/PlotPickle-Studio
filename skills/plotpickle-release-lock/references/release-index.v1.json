@@ -1,6 +1,6 @@
 {
   "schema": "plotpickle.engineering.release-index.v1",
-  "currentVersion": "2.1.5",
+  "currentVersion": "2.1.6",
   "storagePolicy": {
     "customArchivesPerRelease": 0,
     "bundlePrivateProjectAssets": false,
@@ -1104,6 +1104,32 @@
       "evidence": "Hosted 2.1.5, six-card Home, authenticated fictional review persistence and private Space reopen verified. Public candidate is tested by release-sync before merge; publisher independently rebuilds, checks the checksum and verifies the uploaded archive before making it public.",
       "ownerReleaseApproval": "2026-12-11: Bryan Harris specifically authorized creating a public GitHub 2.1.5 download after verifying the live release.",
       "recordDigest": "813e8116d63501e9621ad7ac29493c2e9a206d0f04c19a297cc56ab610f2faf6"
+    },
+    {
+      "version": "2.1.6",
+      "state": "LOCKED",
+      "change": "Scored Chat reviews show precise benchmark placement and a rubric on request. Hosted Reports includes rubric guidance.",
+      "surfaceLockRefs": [
+        "PP-SKIN-V2-HOME-LOCK-2026-12-11-02",
+        "PP-WORKSPACE-LATEST-REVIEW-2026-12-11-01"
+      ],
+      "patternRefs": [
+        "skills/plotpickle-reports/scripts/score.py",
+        "skills/plotpickle-reports/references/rubric.md"
+      ],
+      "inventionRefs": [],
+      "patentFilingRefs": [],
+      "checks": {
+        "unit": true,
+        "integration": true,
+        "preservation": true
+      },
+      "sourceFingerprint": "8514f575db71010ff8db53ab2e79851066b8da9a392ddabfd72f6918d7a7efb5",
+      "rollbackRef": "v2.1.5",
+      "deploymentVerified": false,
+      "evidence": "359 reachable totals, seven invalid inputs, distinct 86 cases, report routing and matrix consistency, unchanged app bindings and manifests except version.",
+      "ownerReleaseApproval": "Dec 13 2026 Bryan requested production release of the report band and on-demand rubric.",
+      "recordDigest": "acebc8e26d465624ed12e5c2b7289bb75bcddbaa672985c6149a7c282bf423ce"
     }
   ]
 }
