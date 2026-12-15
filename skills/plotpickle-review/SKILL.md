@@ -8,6 +8,19 @@ description: "Review exact source-backed PlotPickle storyboard image candidates 
 For the live review/editor interface, use `../plotpickle-review/references/live-review-editor.md` before legacy prototype guidance below. The deployed existing PlotPickle Transfer app now serves a real MCP App and signed-in `/studio` page with private per-user workspaces, backed by server-persisted Studio drafts. Do not describe it as a native Library PPF writer. Opening does not approve anything. When the new tools have not refreshed in this chat, link the authenticated workspace and report host tool availability separately.
 
 
+## Before review: Script-to-board change check
+
+When a creator wants to review an existing board against a newer screenplay, use this read-only preflight before opening individual shot reviews. It does not replace the Truth Gate or establish that any still is accurate.
+
+1. Reopen and pin both authorized screenplay sources: the actual draft the board was made against and the target draft. Reopen the saved board's shot-to-passage map. Match beats by scene, visible action, and linked evidence, not printed page number. A matching scene heading alone is not proof. If either source or a shot mapping is missing, mark the affected scope **Unverified** rather than reconstructing it from a synopsis or numbering.
+2. Separate **Locator only** (same beat on another page), **Timing or order** (the beat still needs the same visual information, but its position or hold may change), and **Visual evidence** (a new, removed or altered action, prop state, character fact or clue). Log the exact old and new passage or verified printed pages and the reason. A wording change need not invalidate a still; check whether it changes what viewers need to see or when they need to see it.
+3. List only verified mapped shot addresses for each affected beat. Include the prior and next shot as handoff checks if a pose, prop state, eyeline, screen direction, action, or audience clue must carry across that cut. For a new beat with no map, put **Coverage unverified** rather than inventing a shot number or calling it a redo.
+4. Return a short queue: **Old → new locator | Change type | Linked shots or unknown | What to check next**. Keep locator-only changes out of the redo queue. Leave other mapped beats out of the priority queue without calling their images reviewed. Use the existing Image Review and Truth Gate to inspect actual stills before any Keep, Reorder, or Redo decision. Never alter the screenplay, shot order, images, or Save/Lock state in this pass.
+
+Original example: The exact same coat-handoff beat moves one page later: **Locator only**, no redo implied. A revision makes a locker key appear under a cup: **Visual evidence**; queue any verified insert and its handoff. If the new beat has no linked insert, mark coverage unverified and look for an existing still first.
+
+Research inspiration only: [Inkadra's storyboard revision workflow](https://github.com/inkadra/inkadra) and [CozyClay's shot-boundary reference exports](https://github.com/HaD0Yun/CozyClay). No third-party material, dependency, or service is added.
+
 # Image Review — published Skin V1
 
 **Presentation:** render Image Review strictly from `../plotpickle-skin-v1/references/skin-v1.json` → `fixedSurfaceLayouts.IMAGE_REVIEW`. Reuse the approved shared matte-black PLOTPICKLE STUDIO header, breadcrumb, pinned source bar, real selected shot image/candidate distinctions, separate Human Approved / PPF Saved / PPF Locked / Media Verified rows, Script/Prompt/Continuity/Audit tabs and clear read-only/operation footer. The approved Save/Lock transaction *design* is in `../plotpickle-skin-v1/references/save-lock-transaction.v1.json`. No other unauthorised operation buttons or invented persistent layout.
