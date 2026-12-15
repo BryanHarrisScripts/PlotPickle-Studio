@@ -2,6 +2,10 @@
 
 [Back to current versions and downloads](README.md#current-release-versions)
 
+## 2.1.12
+
+- Adds a read-only script-to-board change check to Storyboard Review. Separates pagination and timing changes from new or changed visual evidence before any image review.
+
 ## 2.1.11
 
 - Adds Hold the Floor: The One-Minute Monologue to Dialogue Shape. Includes an original practice prompt and a three-line read-aloud test.
