@@ -1,6 +1,6 @@
 {
   "schema": "plotpickle.engineering.release-index.v1",
-  "currentVersion": "2.1.12",
+  "currentVersion": "2.1.13",
   "storagePolicy": {
     "customArchivesPerRelease": 0,
     "bundlePrivateProjectAssets": false,
@@ -1254,6 +1254,30 @@
       "evidence": "Exact approved PR 174 skill read back; the preflight includes original locator-only and changed-visual fixtures, unknown-coverage handling, stable story protections, and no runtime or surface changes. Report, bands, navigation, curriculum, cold-read and release-sync tests passed. Live surfaces require independent verification.",
       "ownerReleaseApproval": "Dec 15, 2026: Bryan explicitly requested publication of the Storyboard Review preflight now.",
       "recordDigest": "c90ed0864f3459cd7b85e5459a2eb0a502878a9c94874ee46fc981cbbc93b7f5"
+    },
+    {
+      "version": "2.1.13",
+      "state": "LOCKED",
+      "change": "Restore read-only Character Sheet Review in Design.",
+      "surfaceLockRefs": [
+        "PP-SKIN-V2-HOME-LOCK-2026-12-11-02"
+      ],
+      "patternRefs": [
+        "skills/plotpickle-design/SKILL.md"
+      ],
+      "inventionRefs": [],
+      "patentFilingRefs": [],
+      "checks": {
+        "unit": true,
+        "integration": true,
+        "preservation": true
+      },
+      "sourceFingerprint": "20d33bd55f8e952206f040df73c23915b225efca04892596852f02ce907d229e",
+      "rollbackRef": "GitHub v2.1.12, verified private plugin 2.1.12, and Sites version 131.",
+      "deploymentVerified": false,
+      "evidence": "Character sheet review preserves exact source identity and distinguishes composite panels from independent reference originals; coordinated release gates require checks and readback before publication. No native UI, story, asset, or MCP mutation.",
+      "ownerReleaseApproval": "Dec 15, 2026: Bryan expressly asked to put the reusable character-sheet workflow into production.",
+      "recordDigest": "6394dc34ea50e645364328743bcdcb8affdf8306a8db31d823fa4d1c89195d7c"
     }
   ]
 }

@@ -2,6 +2,10 @@
 
 [Back to current versions and downloads](README.md#current-release-versions)
 
+## 2.1.13
+
+- Restore the character-by-character design-sheet workflow: use a layout reference separately from identity references, draft six turnaround angles and review the composite before any approval or save.
+
 ## 2.1.12
 
 - Adds a read-only script-to-board change check to Storyboard Review. Separates pagination and timing changes from new or changed visual evidence before any image review.
