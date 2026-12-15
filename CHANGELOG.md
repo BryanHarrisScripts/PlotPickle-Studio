@@ -2,6 +2,10 @@
 
 [Back to current versions and downloads](README.md#current-release-versions)
 
+## 2.1.15
+
+- Adds Vela for short, silent, image-to-video storyboard previews using available private cloud CPU. Ships the workflow and verified runner in the GitHub ZIP for personal-plugin installation, not model weights, a paid service, a marketplace listing, or a hosted render endpoint.
+
 ## 2.1.14
 
 - Add a read-only full-set option to Character Sheet Review alongside the one-character review, with separate sheet links and unchanged approvals.
