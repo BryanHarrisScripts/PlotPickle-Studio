@@ -27,6 +27,10 @@ Use one fixed review order: **front, front three-quarter left, left profile, bac
 
 Keep the composite character sheet, separate square portrait, and discrete turnaround views distinct. A composite can be useful for review without proving that six or eight original view assets exist. For each view, report verified reference, candidate, or missing; never count a panel as an individually verified image without its original bytes. A portrait is optional and is not automatically approved with the layout or the turnaround. Start new visual generation only if requested. Reuse an approved reference through the existing Assets/approval path with its character and variant linked and verified; previewing a sheet never updates storyboards, the screenplay, or Save/Lock status.
 
+### Review the character set
+
+Default to one named character at a time. When the writer asks to see the full set, show the available sheets in story order using the same layout and labels; keep each character's full sheet openable on its own. Identify missing sheets without generating them, and mark candidates separately from approved sheets. Returning to one-character review should keep the current selection. A cast overview is read-only: it does not approve, save, regenerate, or publish any sheet.
+
 ### World Builder
 
 Offer screenplay scene headings as location selections. Ground setting in the selected scene's actual action and heading; group scene variants only when the author approves they are the same location. Distinguish location truth from layout hypotheses. Propose geography, entrances, exits, landmarks, weather, time of day, lighting, prop continuity and camera axis, referencing the screenplay. Prepare a six-panel 16:9 layout: establishing, ground plan, reverse, environment detail, lighting and spatial/continuity anchors. Never invent fixed geography as fact or set building blueprints/measurements from a casual description.

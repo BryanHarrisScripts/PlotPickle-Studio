@@ -1,6 +1,6 @@
 {
   "schema": "plotpickle.engineering.release-index.v1",
-  "currentVersion": "2.1.13",
+  "currentVersion": "2.1.14",
   "storagePolicy": {
     "customArchivesPerRelease": 0,
     "bundlePrivateProjectAssets": false,
@@ -1278,6 +1278,30 @@
       "evidence": "Character sheet review preserves exact source identity and distinguishes composite panels from independent reference originals; coordinated release gates require checks and readback before publication. No native UI, story, asset, or MCP mutation.",
       "ownerReleaseApproval": "Dec 15, 2026: Bryan expressly asked to put the reusable character-sheet workflow into production.",
       "recordDigest": "6394dc34ea50e645364328743bcdcb8affdf8306a8db31d823fa4d1c89195d7c"
+    },
+    {
+      "version": "2.1.14",
+      "state": "LOCKED",
+      "change": "Add a read-only full-set option to Character Sheet Review.",
+      "surfaceLockRefs": [
+        "PP-SKIN-V2-HOME-LOCK-2026-12-11-02"
+      ],
+      "patternRefs": [
+        "skills/plotpickle-design/SKILL.md"
+      ],
+      "inventionRefs": [],
+      "patentFilingRefs": [],
+      "checks": {
+        "unit": true,
+        "integration": true,
+        "preservation": true
+      },
+      "sourceFingerprint": "550ab361870f304eedabb9b84c413f2c033a77516196f96d2cacaa029c11e59b",
+      "rollbackRef": "GitHub v2.1.13, existing private 2.1.13 release and Sites version 132.",
+      "deploymentVerified": false,
+      "evidence": "Read-only design guidance separates full-set presentation from asset approval or publication. Existing single-character layout and integration preserved; exact package and live surfaces independently verified before completion.",
+      "ownerReleaseApproval": "Dec 15, 2026: Bryan explicitly requested production version 2.1.14 and approved the Flight Officer sheet for the companion website.",
+      "recordDigest": "59117de36fac92d3d7dbd2bde31cd513e125091797de6939f5c17b881f346438"
     }
   ]
 }
