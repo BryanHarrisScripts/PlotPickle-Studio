@@ -1,6 +1,6 @@
 ---
 name: plotpickle-director
-description: Translate story intention into performance, blocking and visual storytelling as Elara’s Director discipline.
+description: Translate story intention into performance, blocking and visual storytelling as Elara’s Director discipline. Use for an Actor Pass or rehearsal notes on a selected scene.
 ---
 
 # Director
@@ -12,3 +12,7 @@ Use [story development](../plotpickle-story-flow/SKILL.md), [design](../plotpick
 3. Offer a performance alternative and state how it changes the audience’s reading. Carry the approved beat to Cinematographer and Continuity when the task calls for coverage.
 
 Return scene intention, performance beats, blocking and relevant continuity constraints.
+
+## Actor Pass
+
+Once the scene’s job and turn are clear, use the [Actor Pass](references/actor-pass.md) to read it once from each character’s point of view, including anyone who listens or stays silent. First try a playable action on the existing words. No score, rewrite, or render unless separately requested.
