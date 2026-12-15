@@ -1,6 +1,6 @@
 {
   "schema": "plotpickle.engineering.release-index.v1",
-  "currentVersion": "2.1.11",
+  "currentVersion": "2.1.12",
   "storagePolicy": {
     "customArchivesPerRelease": 0,
     "bundlePrivateProjectAssets": false,
@@ -1230,6 +1230,30 @@
       "evidence": "Exact approved skill and retained instructions checked against main; report, release-sync, surface, rubric, curriculum and cold-read tests passed. Candidate ZIP built and release sync verified locally. Installed invocation and hosted readback are separate and pending.",
       "ownerReleaseApproval": "Dec 15, 2026: Bryan approved a live release and confirmed version 2.1.11.",
       "recordDigest": "4e039810c88176816414e406a27c119c1a9b29dfe8d35ab72285018394d2d143"
+    },
+    {
+      "version": "2.1.12",
+      "state": "LOCKED",
+      "change": "Add the read-only script-to-board change check to Storyboard Review only.",
+      "surfaceLockRefs": [
+        "PP-SKIN-V2-HOME-LOCK-2026-12-11-02"
+      ],
+      "patternRefs": [
+        "skills/plotpickle-review/SKILL.md"
+      ],
+      "inventionRefs": [],
+      "patentFilingRefs": [],
+      "checks": {
+        "unit": true,
+        "integration": true,
+        "preservation": true
+      },
+      "sourceFingerprint": "5b76c0814f564fa9503ae01021059d1ad4b64bdc019b70b95918746d16464d09",
+      "rollbackRef": "v2.1.11, its existing private plugin release and Sites version 130.",
+      "deploymentVerified": false,
+      "evidence": "Exact approved PR 174 skill read back; the preflight includes original locator-only and changed-visual fixtures, unknown-coverage handling, stable story protections, and no runtime or surface changes. Report, bands, navigation, curriculum, cold-read and release-sync tests passed. Live surfaces require independent verification.",
+      "ownerReleaseApproval": "Dec 15, 2026: Bryan explicitly requested publication of the Storyboard Review preflight now.",
+      "recordDigest": "c90ed0864f3459cd7b85e5459a2eb0a502878a9c94874ee46fc981cbbc93b7f5"
     }
   ]
 }
