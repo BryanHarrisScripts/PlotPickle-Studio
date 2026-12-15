@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "repository": "BryanHarrisScripts/PlotPickle-Studio",
   "directory": "education/screenplays/",
-  "revision": "2977c3f2262de1b0c5dafc4237a75601f32dac3b",
-  "count": 292,
+  "revision": "72aeb3ba4a1b04a553fad82eaf2421eec3b2921e",
+  "count": 293,
   "semantics": "GitHub tree presence only; filename titles are not verified credits or draft identifiers.",
   "files": [
     {
@@ -1410,6 +1410,11 @@
       "path": "education/screenplays/tenzing-read-the-screenplay.pdf",
       "blob": "062c94600371d893ba0ae2df3da14894afc9a762",
       "titleFromFilename": "tenzing-read-the-screenplay"
+    },
+    {
+      "path": "education/screenplays/the-odyssey-read-the-screenplay.pdf",
+      "blob": "589f79852f335fdc409da1d945b95e0b98546c72",
+      "titleFromFilename": "the-odyssey-read-the-screenplay"
     },
     {
       "path": "education/screenplays/the_bourne_identity.pdf",

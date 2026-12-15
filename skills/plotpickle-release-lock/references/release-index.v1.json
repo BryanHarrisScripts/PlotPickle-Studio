@@ -1,6 +1,6 @@
 {
   "schema": "plotpickle.engineering.release-index.v1",
-  "currentVersion": "2.1.10",
+  "currentVersion": "2.1.11",
   "storagePolicy": {
     "customArchivesPerRelease": 0,
     "bundlePrivateProjectAssets": false,
@@ -1206,6 +1206,30 @@
       "evidence": "Exact reviewed skill passed name/schema, policy, link and 24-row checks; privately exercised against one complete 24-block screenplay. Three original fixtures cover character contrast, earned speech and insufficient source. Installed host invocation is separate. Existing manifest fields except version and App/MCP connections preserved.",
       "ownerReleaseApproval": "Dec 14 2026: Bryan asked to put the Dialogue Shape skill into production.",
       "recordDigest": "b7a38b501f6f09d340dc602aeb3b0d9f69bfa9a38e9fa844bebf164fe343aa5c"
+    },
+    {
+      "version": "2.1.11",
+      "state": "LOCKED",
+      "change": "Add the one-minute monologue exercise to Dialogue Shape only.",
+      "surfaceLockRefs": [
+        "PP-SKIN-V2-HOME-LOCK-2026-12-11-02"
+      ],
+      "patternRefs": [
+        "skills/plotpickle-dialogue-shape/SKILL.md"
+      ],
+      "inventionRefs": [],
+      "patentFilingRefs": [],
+      "checks": {
+        "unit": true,
+        "integration": true,
+        "preservation": true
+      },
+      "sourceFingerprint": "c4564c6da66b304c684ce558a4a72b9487d0851017d58bc402d5be7e0ae6d3e2",
+      "rollbackRef": "v2.1.10 and its existing private plugin/Sites deployment.",
+      "deploymentVerified": false,
+      "evidence": "Exact approved skill and retained instructions checked against main; report, release-sync, surface, rubric, curriculum and cold-read tests passed. Candidate ZIP built and release sync verified locally. Installed invocation and hosted readback are separate and pending.",
+      "ownerReleaseApproval": "Dec 15, 2026: Bryan approved a live release and confirmed version 2.1.11.",
+      "recordDigest": "4e039810c88176816414e406a27c119c1a9b29dfe8d35ab72285018394d2d143"
     }
   ]
 }
