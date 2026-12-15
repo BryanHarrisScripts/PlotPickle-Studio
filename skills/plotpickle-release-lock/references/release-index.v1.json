@@ -1,6 +1,6 @@
 {
   "schema": "plotpickle.engineering.release-index.v1",
-  "currentVersion": "2.1.14",
+  "currentVersion": "2.1.15",
   "storagePolicy": {
     "customArchivesPerRelease": 0,
     "bundlePrivateProjectAssets": false,
@@ -1302,6 +1302,32 @@
       "evidence": "Read-only design guidance separates full-set presentation from asset approval or publication. Existing single-character layout and integration preserved; exact package and live surfaces independently verified before completion.",
       "ownerReleaseApproval": "Dec 15, 2026: Bryan explicitly requested production version 2.1.14 and approved the Flight Officer sheet for the companion website.",
       "recordDigest": "59117de36fac92d3d7dbd2bde31cd513e125091797de6939f5c17b881f346438"
+    },
+    {
+      "version": "2.1.15",
+      "state": "LOCKED",
+      "change": "Private Vela preview skill and pinned CPU cloud runner. No hosted UI, connector, public archive or story change.",
+      "surfaceLockRefs": [
+        "PP-SKIN-V2-HOME-LOCK-2026-12-11-02"
+      ],
+      "patternRefs": [
+        "skills/plotpickle-vela/SKILL.md",
+        "skills/plotpickle-animation-motion-v1/SKILL.md",
+        "skills/plotpickle-truth-gate/SKILL.md"
+      ],
+      "inventionRefs": [],
+      "patentFilingRefs": [],
+      "checks": {
+        "unit": true,
+        "integration": true,
+        "preservation": true
+      },
+      "sourceFingerprint": "cc8ed80aecbf912878532d7116624193f479867578cedd003fda577234ad989d",
+      "ownerReleaseApproval": "December 15, 2026: Bryan asked to install the tested Vela workflow; private installation only, no public ZIP, site, or hosted MCP changes.",
+      "rollbackRef": "Verified private PlotPickle Studio 2.1.14, splugrel_6b21888346cc81918fa2d586f66f30bf; public GitHub and hosted surfaces stay on 2.1.14.",
+      "deploymentVerified": false,
+      "evidence": "Read-only source check, corrupted-digest and traversal rejections, pinned cloud engine bootstrap, and actual CPU image-to-video MP4 round trip with full decode and measured frames. No Caden, shared surface, App linkage, story, or media change.",
+      "recordDigest": "129bb6ee07a3fe1f2faad3551a705c7c63fbeb3d43a8b3e9b49cd82c43c91619"
     }
   ]
 }

@@ -1,0 +1,7 @@
+{
+  "engine.zip":{"size":35376834,"sha":"2f084605235aab18d62df206c6edeaa113d7c3029f6643cf6594dae3ec113fc8","url":"https://github.com/leejet/stable-diffusion.cpp/releases/download/master-1248-c48ce01/sd-master-c48ce01-bin-Linux-Ubuntu-24.04-x86_64.zip"},
+  "fastwan.gguf":{"size":4210247200,"sha":"416a87e30f2328dbefd7666ac90b395ead74f443748ff31c83483ac4ac6121cc","url":"https://huggingface.co/Green-Sky/FastWan2.2-TI2V-5B-FullAttn-GGUF/resolve/main/FastWan2.2-TI2V-5B-q6_k.gguf"},
+  "text.gguf":{"size":2858489696,"sha":"f64f8d6dc4d8a24276df69d0ccea789aae686f7417950a41e6568c30cb478a5c","url":"https://huggingface.co/city96/umt5-xxl-encoder-gguf/resolve/main/umt5-xxl-encoder-Q3_K_S.gguf"},
+  "vae.safetensors":{"size":1409400960,"sha":"e40321bd36b9709991dae2530eb4ac303dd168276980d3e9bc4b6e2b75fed156","url":"https://huggingface.co/Comfy-Org/Wan_2.2_ComfyUI_Repackaged/resolve/main/split_files/vae/wan2.2_vae.safetensors"},
+  "taew2_2.safetensors":{"size":22848048,"sha":"b84609b2a133d48434bd9636bfcb44bf05168dc436e2d3cecf26256faa1f5325","url":"https://raw.githubusercontent.com/madebyollin/taehv/main/safetensors/taew2_2.safetensors"}
+}
