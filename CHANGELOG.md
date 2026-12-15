@@ -2,6 +2,10 @@
 
 [Back to current versions and downloads](README.md#current-release-versions)
 
+## 2.1.11
+
+- Adds Hold the Floor: The One-Minute Monologue to Dialogue Shape. Includes an original practice prompt and a three-line read-aloud test.
+
 ## 2.1.10 · Dialogue Shape
 
 Ask Elara in Chat for a Dialogue Shape pass on your selected screenplay, relationship, or existing 24-Block map. It tests character voice, subtext, dialogue turns, silence and whether a longer speech earns its place. The skill provides evidence-linked revision coaching; it does not score, save or rewrite the screenplay without a separate request. No new MCP tools or browser controls.
