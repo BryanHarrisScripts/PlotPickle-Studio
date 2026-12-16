@@ -1,6 +1,6 @@
 {
   "schema": "plotpickle.engineering.release-index.v1",
-  "currentVersion": "2.1.18",
+  "currentVersion": "2.1.19",
   "storagePolicy": {
     "customArchivesPerRelease": 0,
     "bundlePrivateProjectAssets": false,
@@ -1405,6 +1405,31 @@
       "deploymentVerified": false,
       "evidence": "25 hosted tests including Library row provenance, retained intake, explicit story loading and existing navigation passed; hosted build preserved 52 marketing files. No changes to saved stories, registry records, MCP or plugin ZIP.",
       "recordDigest": "dd17a319b1121ccfd73fcaaa9dec3b0d0c06d99315c11ebcce958f8108c9a16c"
+    },
+    {
+      "version": "2.1.19",
+      "scope": "hosted-site",
+      "state": "LOCKED",
+      "change": "Separate hosted Library into Studio-saved stories and ChatGPT Space references. Open by title, keep Studio-only refresh, and hand off source files in ChatGPT without direct Space access.",
+      "surfaceLockRefs": [
+        "PP-SKIN-V2-HOME-LOCK-2026-12-11-02"
+      ],
+      "patternRefs": [
+        "skills/plotpickle-surface-library/SKILL.md"
+      ],
+      "inventionRefs": [],
+      "patentFilingRefs": [],
+      "checks": {
+        "unit": true,
+        "integration": true,
+        "preservation": true
+      },
+      "sourceFingerprint": "50bf6dfee31cc48b8ab32d5cbc2ecce7ad0c6ba5c73b6296b62f4f7095e97406",
+      "ownerReleaseApproval": "December 16, 2026: creator selected Proceed with the ChatGPT handoff for the tested hosted Library scope.",
+      "rollbackRef": "Verified hosted Studio 2.1.18, saved Site version 137 and source 0301c689e98a3f6794c42a1844d0d75f50984dfd, deployment succeeded with independent signed-in validation.",
+      "deploymentVerified": false,
+      "evidence": "25 regression tests and hosted build passed. Fixtures verify explicit title loading, matching PPF identity, source handoff without a write, and refresh leaving ChatGPT references unchanged. No story, registry, MCP or ZIP changes.",
+      "recordDigest": "dd310b82ca40534a91844591e1ad4861adc24ed813e437ac6272ca16ffceb657"
     }
   ]
 }
