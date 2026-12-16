@@ -1,6 +1,6 @@
 {
   "schema": "plotpickle.engineering.release-index.v1",
-  "currentVersion": "2.1.17",
+  "currentVersion": "2.1.18",
   "storagePolicy": {
     "customArchivesPerRelease": 0,
     "bundlePrivateProjectAssets": false,
@@ -1380,6 +1380,31 @@
       "deploymentVerified": false,
       "evidence": "24 regression tests and the hosted build passed. Signed-in private testing verified a clean initial and reopened Home, explicit Library selection, Storyboard, Previs and existing Edit controls; the fictional saved revision remained unchanged. The final build adds only the hosted version label.",
       "recordDigest": "9e98084321d420269db897e7d6d39fd11d79ec7552e959c9520c0e54c7e30899"
+    },
+    {
+      "version": "2.1.18",
+      "scope": "hosted-site",
+      "state": "LOCKED",
+      "change": "Label story sources in hosted Studio Library and remove duplicate ChatGPT links, help text and the manual registry form; retain PPF intake, sync and refresh.",
+      "surfaceLockRefs": [
+        "PP-SKIN-V2-HOME-LOCK-2026-12-11-02"
+      ],
+      "patternRefs": [
+        "skills/plotpickle-surface-library/SKILL.md"
+      ],
+      "inventionRefs": [],
+      "patentFilingRefs": [],
+      "checks": {
+        "unit": true,
+        "integration": true,
+        "preservation": true
+      },
+      "sourceFingerprint": "f5ca859710e7cceed7198a17ac20b0917a75f49a1b419bf653e37318f1351324",
+      "ownerReleaseApproval": "December 16, 2026: creator selected Publish the Library update for the exact hosted-only scope.",
+      "rollbackRef": "Verified PlotPickle Studio 2.1.17, Sites version 136 and source 540a4e79794ab228c403467896c5771d99e3bec0, independently read back with saved deployment archive.",
+      "deploymentVerified": false,
+      "evidence": "25 hosted tests including Library row provenance, retained intake, explicit story loading and existing navigation passed; hosted build preserved 52 marketing files. No changes to saved stories, registry records, MCP or plugin ZIP.",
+      "recordDigest": "dd17a319b1121ccfd73fcaaa9dec3b0d0c06d99315c11ebcce958f8108c9a16c"
     }
   ]
 }
