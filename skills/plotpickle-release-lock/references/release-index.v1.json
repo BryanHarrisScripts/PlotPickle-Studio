@@ -1,6 +1,6 @@
 {
   "schema": "plotpickle.engineering.release-index.v1",
-  "currentVersion": "2.1.22",
+  "currentVersion": "2.1.23",
   "storagePolicy": {
     "customArchivesPerRelease": 0,
     "bundlePrivateProjectAssets": false,
@@ -1506,6 +1506,32 @@
       "deploymentVerified": false,
       "evidence": "26 regression tests passed, including no auto-loading, Elara controls, existing signed-in routes, explicit Library load and Caden. Hosted build retained 52 marketing files. No changes to story data, MCP package or ZIP.",
       "recordDigest": "5c739c1abfccbaeb9bd055967d19636c6d29dc2ff153bffcdf4748c2f16c3e22"
+    },
+    {
+      "version": "2.1.23",
+      "scope": "hosted-site",
+      "state": "LOCKED",
+      "change": "Add six opening questions, copyable REEL/ONCE story starter, optional deeper prompts and compact command layouts on Meet Elara.",
+      "surfaceLockRefs": [
+        "PP-SKIN-V2-HOME-LOCK-2026-12-11-02"
+      ],
+      "patternRefs": [
+        "skills/plotpickle-surface-library/SKILL.md",
+        "skills/plotpickle-story-workspace/SKILL.md"
+      ],
+      "inventionRefs": [],
+      "patentFilingRefs": [],
+      "checks": {
+        "unit": true,
+        "integration": true,
+        "preservation": true
+      },
+      "sourceFingerprint": "22fb32cd5c30fdbe8485a1d9ce1d957c49f8028fb316d953971384792fa8880a",
+      "ownerReleaseApproval": "December 16, 2026: creator selected Publish the Elara story starter for the tested hosted-only scope.",
+      "rollbackRef": "Verified hosted Studio 2.1.22, Site version 141, source e5e6f755152f0f0adc44d30bf9e1113f063d7c0f and succeeded deployment appgdep_6b22efdd7e7081918b737b621a0cd8db.",
+      "deploymentVerified": false,
+      "evidence": "29 tests passed, including the six questions, mode-specific handoffs, compact commands, no automatic sends and existing Studio routes. Hosted build retained 52 marketing files. No story data, MCP package or ZIP changes.",
+      "recordDigest": "fe5cd8222ad229b3368a48e08a6548991e1b1670e6bd2c6b4af99632293e478f"
     }
   ]
 }
