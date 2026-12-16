@@ -7,7 +7,7 @@ import unittest
 from zipfile import ZipFile
 
 from package_studio_download import ROOT, package
-from verify_release_sync import MCP, REPO_API, Unavailable, audit, release_paths, verify_readme, verify_zip
+from verify_release_sync import LEDGER, MCP, REPO_API, Unavailable, audit, release_paths, verify_readme, verify_zip
 
 
 class ReleaseSyncTests(unittest.TestCase):
@@ -17,6 +17,7 @@ class ReleaseSyncTests(unittest.TestCase):
         cls.addClassCleanup(cls.temp.cleanup)
         cls.artifacts = Path(cls.temp.name)
         cls.version = json.loads((ROOT / "plugin.json").read_bytes())["version"]
+        cls.workspace_version = json.loads((ROOT / LEDGER).read_bytes())["currentVersion"]
         cls.zip = package(cls.artifacts, f"v{cls.version}")
         cls.original = cls.zip.read_bytes()
         cls.sums = (cls.artifacts / "SHA256SUMS.txt").read_bytes()
@@ -32,7 +33,7 @@ class ReleaseSyncTests(unittest.TestCase):
                                "object": {"type": "commit", "sha": "a" * 40}}).encode()
         return {self.link: self.original, self.sum_link: self.sums}.get(
             url, (f'<a href="{self.link}">Download Studio</a>'
-                  f'<p class="pp-shared-footer__version">PlotPickle release v{self.version} · Notes</p>').encode())
+                  f'<p class="pp-shared-footer__version">PlotPickle release v{self.workspace_version} · Notes</p>').encode())
 
     def test_source_candidate_and_both_public_surfaces(self):
         r = audit(ROOT, self.artifacts, self.version, True, self.version, self.fake_fetch)
@@ -85,7 +86,7 @@ class ReleaseSyncTests(unittest.TestCase):
 
     def test_readme_requires_exact_clickable_current_downloads(self):
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
-        verify_readme(readme, self.version, self.link, self.sum_link)
+        verify_readme(readme, self.version, self.link, self.sum_link, workspace_version=self.workspace_version)
         _, old_zip, old_sum = release_paths("0.0.1")
         cases = {
             "stale ZIP": readme.replace(self.link, old_zip),
@@ -100,24 +101,37 @@ class ReleaseSyncTests(unittest.TestCase):
             with self.subTest(label=label):
                 self.assertNotEqual(body, readme, "fixture must change the README")
                 with self.assertRaisesRegex(ValueError, "README must link directly"):
-                    verify_readme(body, self.version, self.link, self.sum_link)
+                    verify_readme(body, self.version, self.link, self.sum_link, workspace_version=self.workspace_version)
 
     def test_readme_hosted_version_cannot_hide_in_another_column(self):
         readme=(ROOT / "README.md").read_text(encoding="utf-8")
-        original = f"| Hosted PlotPickle Studio and MCP | **{self.version}** |"
+        label = ("Hosted PlotPickle Studio" if self.workspace_version != self.version
+                 else "Hosted PlotPickle Studio and MCP")
+        original = f"| {label} | **{self.workspace_version}** |"
         self.assertIn(original, readme)
-        for replacement in (f"| Hosted PlotPickle Studio and MCP | **0.0.1** | **{self.version}** |",
+        for replacement in (f"| {label} | **0.0.1** | **{self.workspace_version}** |",
                             "| Hosted runtime missing | Unverified |"):
             with self.subTest(replacement=replacement), self.assertRaisesRegex(ValueError, "README version drift: Hosted"):
-                verify_readme(readme.replace(original,replacement),self.version,self.link,self.sum_link)
+                verify_readme(readme.replace(original, replacement), self.version, self.link, self.sum_link,
+                              workspace_version=self.workspace_version)
+
+    def test_hosted_only_release_keeps_the_mcp_version_independent(self):
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        if self.workspace_version == self.version:
+            self.skipTest("repository still uses a coordinated release")
+        wrong_mcp = readme.replace(f"| MCP connection | **{self.version}** |",
+                                   f"| MCP connection | **{self.workspace_version}** |")
+        with self.assertRaisesRegex(ValueError, "README version drift: MCP connection"):
+            verify_readme(wrong_mcp, self.version, self.link, self.sum_link,
+                          workspace_version=self.workspace_version)
 
     def test_correct_website_link_cannot_mask_stale_missing_or_duplicate_label(self):
         for value in ("stale","missing","duplicate"):
             with self.subTest(value=value):
                 link=f'<a href="{self.link}">Download Studio</a>'
                 old='<p class="pp-shared-footer__version">PlotPickle release v0.0.1 · Notes</p>'
-                good=f'<p class="pp-shared-footer__version">PlotPickle release v{self.version} · Notes</p>'
-                html={"stale":link+old,"missing":link+f"<script>PlotPickle release v{self.version}</script>","duplicate":link+good+old}[value]
+                good=f'<p class="pp-shared-footer__version">PlotPickle release v{self.workspace_version} · Notes</p>'
+                html={"stale":link+old,"missing":link+f"<script>PlotPickle release v{self.workspace_version}</script>","duplicate":link+good+old}[value]
                 def fetch(url,size):
                     return html.encode() if url.endswith("/home") else self.fake_fetch(url,size)
                 r=audit(ROOT,self.artifacts,self.version,True,fetch=fetch)
