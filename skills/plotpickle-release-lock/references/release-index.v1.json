@@ -1352,7 +1352,8 @@
       "rollbackRef": "Verified previously deployed hosted Studio saved version 134, source ebbd09ae67224a1d9c707a73ef2a2ed417f7d3e6, with deployable saved archive.",
       "deploymentVerified": false,
       "evidence": "Exact staged diff from the verified hosted baseline; 21 automated regression checks and hosted build passed. Signed-in private acceptance passed navigation, join preview and silent export. No user project, audio, or footage is bundled or changed. The only additional difference from signed-in QA is the hosted release label.",
-      "recordDigest": "c7a1ec467676541f2937679a7ae87f9f7802a46a5c6f2e3e5316ebf848c1abc9"
+      "recordDigest": "a776bd727788bcc6df4667555200a1bd226963e53f092181bcef78de3e5b7a74",
+      "scope": "hosted-site"
     }
   ]
 }
