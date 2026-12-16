@@ -1,6 +1,6 @@
 {
   "schema": "plotpickle.engineering.release-index.v1",
-  "currentVersion": "2.1.16",
+  "currentVersion": "2.1.17",
   "storagePolicy": {
     "customArchivesPerRelease": 0,
     "bundlePrivateProjectAssets": false,
@@ -1354,6 +1354,32 @@
       "evidence": "Exact staged diff from the verified hosted baseline; 21 automated regression checks and hosted build passed. Signed-in private acceptance passed navigation, join preview and silent export. No user project, audio, or footage is bundled or changed. The only additional difference from signed-in QA is the hosted release label.",
       "recordDigest": "a776bd727788bcc6df4667555200a1bd226963e53f092181bcef78de3e5b7a74",
       "scope": "hosted-site"
+    },
+    {
+      "version": "2.1.17",
+      "scope": "hosted-site",
+      "state": "LOCKED",
+      "change": "Hosted Studio starts without reopening a story. Library lists connected stories; explicit Load opens Storyboard. Review and editing remain downstream. No change to the connector or downloadable plugin.",
+      "surfaceLockRefs": [
+        "PP-SKIN-V2-HOME-LOCK-2026-12-11-02"
+      ],
+      "patternRefs": [
+        "skills/plotpickle-surface-library/SKILL.md",
+        "skills/plotpickle-editor/SKILL.md"
+      ],
+      "inventionRefs": [],
+      "patentFilingRefs": [],
+      "checks": {
+        "unit": true,
+        "integration": true,
+        "preservation": true
+      },
+      "sourceFingerprint": "6a823063ad36009e20db07d3498c9a8022ece5a414a5d6b891533b8b5b1819da",
+      "ownerReleaseApproval": "The creator approved publishing this exact privately tested startup and Library scope on December 16, 2026.",
+      "rollbackRef": "Verified hosted Studio 2.1.16, saved version 135, deployed source 7ad53360e991483bdf2ed34d1d77de1d86a2fe68, with a deployable saved archive.",
+      "deploymentVerified": false,
+      "evidence": "24 regression tests and the hosted build passed. Signed-in private testing verified a clean initial and reopened Home, explicit Library selection, Storyboard, Previs and existing Edit controls; the fictional saved revision remained unchanged. The final build adds only the hosted version label.",
+      "recordDigest": "9e98084321d420269db897e7d6d39fd11d79ec7552e959c9520c0e54c7e30899"
     }
   ]
 }
