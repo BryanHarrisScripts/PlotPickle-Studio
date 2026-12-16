@@ -1,6 +1,6 @@
 {
   "schema": "plotpickle.engineering.release-index.v1",
-  "currentVersion": "2.1.15",
+  "currentVersion": "2.1.16",
   "storagePolicy": {
     "customArchivesPerRelease": 0,
     "bundlePrivateProjectAssets": false,
@@ -1328,6 +1328,31 @@
       "deploymentVerified": false,
       "evidence": "Read-only source check, corrupted-digest and traversal rejections, pinned cloud engine bootstrap, and actual CPU image-to-video MP4 round trip with full decode and measured frames. No Caden, shared surface, App linkage, story, or media change.",
       "recordDigest": "129bb6ee07a3fe1f2faad3551a705c7c63fbeb3d43a8b3e9b49cd82c43c91619"
+    },
+    {
+      "version": "2.1.16",
+      "state": "LOCKED",
+      "change": "Hosted Studio only: simplify the start page, add Previs to Storyboard, and support local silent MP4 middle cuts in existing Pitch Edit. No change to the plugin, download, or connector version.",
+      "surfaceLockRefs": [
+        "PP-SKIN-V2-HOME-LOCK-2026-12-11-02"
+      ],
+      "patternRefs": [
+        "skills/plotpickle-editor/SKILL.md",
+        "skills/plotpickle-surface-library/SKILL.md"
+      ],
+      "inventionRefs": [],
+      "patentFilingRefs": [],
+      "checks": {
+        "unit": true,
+        "integration": true,
+        "preservation": true
+      },
+      "sourceFingerprint": "c14fab9a7573e07ded613da5a3ddf75466396bfb2a7e119ad6b0786a0e7c81c5",
+      "ownerReleaseApproval": "Creator approved the exact hosted navigation and picture-only editing scope for production on December 16, 2026.",
+      "rollbackRef": "Verified previously deployed hosted Studio saved version 134, source ebbd09ae67224a1d9c707a73ef2a2ed417f7d3e6, with deployable saved archive.",
+      "deploymentVerified": false,
+      "evidence": "Exact staged diff from the verified hosted baseline; 21 automated regression checks and hosted build passed. Signed-in private acceptance passed navigation, join preview and silent export. No user project, audio, or footage is bundled or changed. The only additional difference from signed-in QA is the hosted release label.",
+      "recordDigest": "c7a1ec467676541f2937679a7ae87f9f7802a46a5c6f2e3e5316ebf848c1abc9"
     }
   ]
 }
