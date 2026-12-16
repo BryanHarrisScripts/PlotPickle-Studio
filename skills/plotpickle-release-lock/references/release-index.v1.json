@@ -1,6 +1,6 @@
 {
   "schema": "plotpickle.engineering.release-index.v1",
-  "currentVersion": "2.1.21",
+  "currentVersion": "2.1.22",
   "storagePolicy": {
     "customArchivesPerRelease": 0,
     "bundlePrivateProjectAssets": false,
@@ -1481,6 +1481,31 @@
       "deploymentVerified": false,
       "evidence": "26 regression tests passed, including signed-in navigation, query and HEAD redirects, six ordered cards, no automatic story loading, and the retained /MCP route. Hosted build retained 52 marketing files. No changes to story data, MCP package or ZIP.",
       "recordDigest": "d75d0738d95ac8dfa42d552f782c9527efc864bb6db4e59b90f5c9af7dbc0621"
+    },
+    {
+      "version": "2.1.22",
+      "scope": "hosted-site",
+      "state": "LOCKED",
+      "change": "Meet Elara offers REEL and ONCE, Talk to Elara, Try a command, and Studio return navigation. Hosted Storyboard prompts on Home until a story is loaded and otherwise keeps all existing tools.",
+      "surfaceLockRefs": [
+        "PP-SKIN-V2-HOME-LOCK-2026-12-11-02"
+      ],
+      "patternRefs": [
+        "skills/plotpickle-surface-library/SKILL.md"
+      ],
+      "inventionRefs": [],
+      "patentFilingRefs": [],
+      "checks": {
+        "unit": true,
+        "integration": true,
+        "preservation": true
+      },
+      "sourceFingerprint": "c9f8ee230831a8e9c32a8e951a615a973d677b50d104e82666cdf86e13b15c8a",
+      "ownerReleaseApproval": "December 16, 2026: creator selected Publish the Elara and Storyboard update for the tested hosted-only scope.",
+      "rollbackRef": "Verified hosted Studio 2.1.21, Site version 140, source 15db85225079793488b197b6947acf4f399c0d40 and succeeded deployment appgdep_6b22ec5976308191bf7bd6480ccfdb28.",
+      "deploymentVerified": false,
+      "evidence": "26 regression tests passed, including no auto-loading, Elara controls, existing signed-in routes, explicit Library load and Caden. Hosted build retained 52 marketing files. No changes to story data, MCP package or ZIP.",
+      "recordDigest": "5c739c1abfccbaeb9bd055967d19636c6d29dc2ff153bffcdf4748c2f16c3e22"
     }
   ]
 }
