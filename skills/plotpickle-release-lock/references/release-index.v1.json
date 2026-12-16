@@ -1,6 +1,6 @@
 {
   "schema": "plotpickle.engineering.release-index.v1",
-  "currentVersion": "2.1.19",
+  "currentVersion": "2.1.20",
   "storagePolicy": {
     "customArchivesPerRelease": 0,
     "bundlePrivateProjectAssets": false,
@@ -1430,6 +1430,32 @@
       "deploymentVerified": false,
       "evidence": "25 regression tests and hosted build passed. Fixtures verify explicit title loading, matching PPF identity, source handoff without a write, and refresh leaving ChatGPT references unchanged. No story, registry, MCP or ZIP changes.",
       "recordDigest": "dd310b82ca40534a91844591e1ad4861adc24ed813e437ac6272ca16ffceb657"
+    },
+    {
+      "version": "2.1.20",
+      "scope": "hosted-site",
+      "state": "LOCKED",
+      "change": "Flatten the hosted Storyboard after opening a story: REEL and ONCE first, one list of existing tools, and optional Caden below. Remove the separate Previs and redundant Create entry on this screen.",
+      "surfaceLockRefs": [
+        "PP-SKIN-V2-HOME-LOCK-2026-12-11-02"
+      ],
+      "patternRefs": [
+        "skills/plotpickle-surface-library/SKILL.md",
+        "skills/plotpickle-editor/SKILL.md"
+      ],
+      "inventionRefs": [],
+      "patentFilingRefs": [],
+      "checks": {
+        "unit": true,
+        "integration": true,
+        "preservation": true
+      },
+      "sourceFingerprint": "0848d6d658eebd564e73cc11325e32c76260827d0a2fd5a73f29703a86e87072",
+      "ownerReleaseApproval": "December 16, 2026: creator selected Publish the Storyboard update for the tested hosted layout.",
+      "rollbackRef": "Verified hosted Studio 2.1.19, Site version 138, source f3d15a84bc0667d939a75724c963ac873f69a2ac and succeeded deployment appgdep_6b22e6676cc081918dd1d70ae67f52c9.",
+      "deploymentVerified": false,
+      "evidence": "25 regression tests passed including explicit launch, both Library sections, list ordering, no extra Previs screen and existing editor routes. Hosted build retained 52 marketing files. No data, connector or ZIP changes.",
+      "recordDigest": "d44ed36506c98053e3fd41ef8ccb24dd92a7b5abe362071447826454c7821950"
     }
   ]
 }
