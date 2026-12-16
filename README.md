@@ -141,7 +141,7 @@ The architecture includes two complementary feedback loops: the creator learns t
 | Surface | Version | Scope |
 | --- | --- | --- |
 | Private ChatGPT plugin | **2.1.15** | Vela private cloud motion previews, Character Sheet Review, Dialogue Shape and the script-to-board change check |
-| Hosted Workspace | **2.1.20** | Storyboard → Pitch Edit adds picture-only cutting. Library separates Studio stories from ChatGPT Space references. [Workspace Reports](https://plotpickle.com/studio/reports) displays the latest saved review; Learn includes the revised Dialogue lesson #99 |
+| Hosted Workspace | **2.1.21** | Storyboard → Pitch Edit adds picture-only cutting. Studio starts at /studio; old /home links redirect. Library separates Studio stories from ChatGPT Space references. [Workspace Reports](https://plotpickle.com/studio/reports) displays the latest saved review; Learn includes the revised Dialogue lesson #99 |
 | MCP connection | **2.1.15** | Existing Studio connector; no plugin update required. |
 
 Ask Elara for a scored screenplay review in ChatGPT. The headline shows the score out of 100 and its band. Ask **Show rubric** for all six criteria, weights, grading examples and five bands. Placement uses the exact weighted score before rounding. For example, 8.575 gives **86/100 · SOLID PICK** and 8.600 gives **86/100 · STRONG PICK**. [Read the rubric](skills/plotpickle-reports/references/rubric.md).
@@ -157,7 +157,7 @@ Download the plug-in ZIP and its matching checksum from the release's Assets. Th
 | Release surface | Version | Scope |
 | --- | --- | --- |
 | Private PlotPickle Studio plugin | **2.1.15** | Vela cloud motion previews, screenplay scoring and Dialogue Shape |
-| Hosted PlotPickle Studio | **2.1.20** | Storyboard → Pitch Edit supports local silent MP4 cuts. Library opens saved stories by title and hands off reference-only files to ChatGPT. Reports displays the latest saved review; Learn includes the revised Dialogue lesson #99 |
+| Hosted PlotPickle Studio | **2.1.21** | Storyboard → Pitch Edit supports local silent MP4 cuts. Library opens saved stories by title and hands off reference-only files to ChatGPT. Reports displays the latest saved review; Learn includes the revised Dialogue lesson #99 |
 | MCP connection | **2.1.15** | Existing Studio connector. |
 | Public GitHub ZIP | **2.1.15** | [Download the ZIP](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/v2.1.15/PlotPickle-Studio-2.1.15.zip) · [SHA-256](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/v2.1.15/SHA256SUMS.txt) |
 
