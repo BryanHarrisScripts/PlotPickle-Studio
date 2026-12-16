@@ -1,6 +1,6 @@
 {
   "schema": "plotpickle.engineering.release-index.v1",
-  "currentVersion": "2.1.20",
+  "currentVersion": "2.1.21",
   "storagePolicy": {
     "customArchivesPerRelease": 0,
     "bundlePrivateProjectAssets": false,
@@ -1456,6 +1456,31 @@
       "deploymentVerified": false,
       "evidence": "25 regression tests passed including explicit launch, both Library sections, list ordering, no extra Previs screen and existing editor routes. Hosted build retained 52 marketing files. No data, connector or ZIP changes.",
       "recordDigest": "d44ed36506c98053e3fd41ef8ccb24dd92a7b5abe362071447826454c7821950"
+    },
+    {
+      "version": "2.1.21",
+      "scope": "hosted-site",
+      "state": "LOCKED",
+      "change": "Unify website entry at /studio, retaining the approved storytelling hero and six Studio cards. /home redirects while preserving query routes; /MCP remains available.",
+      "surfaceLockRefs": [
+        "PP-SKIN-V2-HOME-LOCK-2026-12-11-02"
+      ],
+      "patternRefs": [
+        "skills/plotpickle-surface-library/SKILL.md"
+      ],
+      "inventionRefs": [],
+      "patentFilingRefs": [],
+      "checks": {
+        "unit": true,
+        "integration": true,
+        "preservation": true
+      },
+      "sourceFingerprint": "d475497c47c30f3ed7f9397815264fe421387911a8613ff559401c60805eea03",
+      "ownerReleaseApproval": "December 16, 2026: creator selected Publish the Studio start page for the tested hosted-only scope.",
+      "rollbackRef": "Verified hosted Studio 2.1.20, Site version 139, source 8b40cb130ec6e8e6d0caa68f0c63ac70470657e3 and succeeded deployment appgdep_6b22e95a75e4819186db29b2974919bb.",
+      "deploymentVerified": false,
+      "evidence": "26 regression tests passed, including signed-in navigation, query and HEAD redirects, six ordered cards, no automatic story loading, and the retained /MCP route. Hosted build retained 52 marketing files. No changes to story data, MCP package or ZIP.",
+      "recordDigest": "d75d0738d95ac8dfa42d552f782c9527efc864bb6db4e59b90f5c9af7dbc0621"
     }
   ]
 }
