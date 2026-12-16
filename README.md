@@ -88,15 +88,15 @@ ELARA IN CHAT · @PlotPickle Studio
 
 ### Elara in Workspace
 
-Open Studio in your browser and sign in. Workspace connects through the Sites Web API; no plugin launch is needed. ([Studio Workspace](https://plotpickle.com/studio))
+Open Studio in your browser and sign in. Workspace connects through the Sites Web API; no plugin launch is needed. Home does not automatically reopen a story. Choose **Library → Load story** to continue a saved story in Storyboard. ([Studio Workspace](https://plotpickle.com/studio))
 
 ```text
 ELARA IN WORKSPACE · plotpickle.com/studio
 ├── HOME · Skin V2
 │   ├── 1. Elara · open Elara’s introduction; Meet Elara remains a shortcut
 │   ├── 2. Learn · browse topics and lessons
-│   ├── 3. Storyboard · REEL / ONCE starting points and Your Stories
-│   ├── 4. Library · open a saved Studio copy or import PPF and media
+│   ├── 3. Storyboard · REEL, ONCE and Previs
+│   ├── 4. Library · choose a connected story and select Load story
 │   ├── 5. Plugins · Studio, ChatGPT Space and an optional tools guide
 │   └── 6. Reports · open the latest review explicitly saved from ChatGPT
 └── SAVED STORY WORKSPACE
@@ -141,7 +141,7 @@ The architecture includes two complementary feedback loops: the creator learns t
 | Surface | Version | Scope |
 | --- | --- | --- |
 | Private ChatGPT plugin | **2.1.15** | Vela private cloud motion previews, Character Sheet Review, Dialogue Shape and the script-to-board change check |
-| Hosted Workspace | **2.1.16** | Storyboard → Previs → Pitch Edit adds picture-only cutting. [Workspace Reports](https://plotpickle.com/studio/reports) displays the latest saved review; Learn includes the revised Dialogue lesson #99 |
+| Hosted Workspace | **2.1.17** | Storyboard → Previs → Pitch Edit adds picture-only cutting. [Workspace Reports](https://plotpickle.com/studio/reports) displays the latest saved review; Learn includes the revised Dialogue lesson #99 |
 | MCP connection | **2.1.15** | Existing Studio connector; no plugin update required. |
 
 Ask Elara for a scored screenplay review in ChatGPT. The headline shows the score out of 100 and its band. Ask **Show rubric** for all six criteria, weights, grading examples and five bands. Placement uses the exact weighted score before rounding. For example, 8.575 gives **86/100 · SOLID PICK** and 8.600 gives **86/100 · STRONG PICK**. [Read the rubric](skills/plotpickle-reports/references/rubric.md).
@@ -157,7 +157,7 @@ Download the plug-in ZIP and its matching checksum from the release's Assets. Th
 | Release surface | Version | Scope |
 | --- | --- | --- |
 | Private PlotPickle Studio plugin | **2.1.15** | Vela cloud motion previews, screenplay scoring and Dialogue Shape |
-| Hosted PlotPickle Studio | **2.1.16** | Storyboard → Previs → Pitch Edit supports local silent MP4 cuts. Reports displays the latest saved review; Learn includes the revised Dialogue lesson #99 |
+| Hosted PlotPickle Studio | **2.1.17** | Storyboard → Previs → Pitch Edit supports local silent MP4 cuts. Reports displays the latest saved review; Learn includes the revised Dialogue lesson #99 |
 | MCP connection | **2.1.15** | Existing Studio connector. |
 | Public GitHub ZIP | **2.1.15** | [Download the ZIP](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/v2.1.15/PlotPickle-Studio-2.1.15.zip) · [SHA-256](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/v2.1.15/SHA256SUMS.txt) |
 
