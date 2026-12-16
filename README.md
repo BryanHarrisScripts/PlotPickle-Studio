@@ -141,7 +141,8 @@ The architecture includes two complementary feedback loops: the creator learns t
 | Surface | Version | Scope |
 | --- | --- | --- |
 | Private ChatGPT plugin | **2.1.15** | Vela private cloud motion previews, Character Sheet Review, Dialogue Shape and the script-to-board change check |
-| Hosted Workspace and MCP | **2.1.15** | [Workspace Reports](https://plotpickle.com/studio/reports) displays the latest saved review; Learn includes the revised Dialogue lesson #99 |
+| Hosted Workspace | **2.1.16** | Storyboard → Previs → Pitch Edit adds picture-only cutting. [Workspace Reports](https://plotpickle.com/studio/reports) displays the latest saved review; Learn includes the revised Dialogue lesson #99 |
+| MCP connection | **2.1.15** | Existing Studio connector; no plugin update required. |
 
 Ask Elara for a scored screenplay review in ChatGPT. The headline shows the score out of 100 and its band. Ask **Show rubric** for all six criteria, weights, grading examples and five bands. Placement uses the exact weighted score before rounding. For example, 8.575 gives **86/100 · SOLID PICK** and 8.600 gives **86/100 · STRONG PICK**. [Read the rubric](skills/plotpickle-reports/references/rubric.md).
 
@@ -156,7 +157,8 @@ Download the plug-in ZIP and its matching checksum from the release's Assets. Th
 | Release surface | Version | Scope |
 | --- | --- | --- |
 | Private PlotPickle Studio plugin | **2.1.15** | Vela cloud motion previews, screenplay scoring and Dialogue Shape |
-| Hosted PlotPickle Studio and MCP | **2.1.15** | Reports displays the latest saved review; Learn includes the revised Dialogue lesson #99 |
+| Hosted PlotPickle Studio | **2.1.16** | Storyboard → Previs → Pitch Edit supports local silent MP4 cuts. Reports displays the latest saved review; Learn includes the revised Dialogue lesson #99 |
+| MCP connection | **2.1.15** | Existing Studio connector. |
 | Public GitHub ZIP | **2.1.15** | [Download the ZIP](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/v2.1.15/PlotPickle-Studio-2.1.15.zip) · [SHA-256](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/v2.1.15/SHA256SUMS.txt) |
 
 [View release history](CHANGELOG.md)
@@ -236,4 +238,4 @@ In your personal PlotPickle Chat with private cloud execution available, select 
 
 The bundled renderer was tested on cloud CPU with a three-shot fixture. A fresh personal Plus install in regular Chat was not tested.
 
-In signed-in [Studio → Storyboard](https://plotpickle.com/studio?surface=storyboard), open **Hear your story with Caden** and copy the prompt. In a personal PlotPickle Chat, select a few existing shots and paste it to request a private MP4. The download includes the cloud-runner recipe and Caden preset, but does not give a Chat session compute it does not already have. Use only a session with access to your selected images and private cloud execution. If regular Chat cannot render, try the same prompt in ChatGPT Work with cloud execution, if available. There is no paid voice API, extra hosting service, or PC installation in the supported cloud workflow.
+In signed-in [Studio → Storyboard](https://plotpickle.com/studio?surface=storyboard), select **Previs**, then **Hear your story with Caden** and copy the prompt. In a personal PlotPickle Chat, select a few existing shots and paste it to request a private MP4. The download includes the cloud-runner recipe and Caden preset, but does not give a Chat session compute it does not already have. Use only a session with access to your selected images and private cloud execution. If regular Chat cannot render, try the same prompt in ChatGPT Work with cloud execution, if available. There is no paid voice API, extra hosting service, or PC installation in the supported cloud workflow.

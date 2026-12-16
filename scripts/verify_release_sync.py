@@ -52,13 +52,20 @@ def release_paths(version):
     return filename, f"{base}/{filename}", f"{base}/SHA256SUMS.txt"
 
 
-def verify_readme(readme, version, zip_url, sums_url):
+def verify_readme(readme, version, zip_url, sums_url, *, workspace_version=None):
     _, heading, section = readme.partition("## Public downloads\n")
     require(heading, "README Public downloads section missing")
     current = section.split("\n## ", 1)[0]
-    for surface in ("Private PlotPickle Studio plugin", "Hosted PlotPickle Studio and MCP", "Public GitHub ZIP"):
+    surfaces = {"Private PlotPickle Studio plugin": version, "Public GitHub ZIP": version}
+    if workspace_version and workspace_version != version:
+        require("| Hosted PlotPickle Studio and MCP |" not in current,
+                "README version drift: Hosted combined version is ambiguous")
+        surfaces.update({"Hosted PlotPickle Studio": workspace_version, "MCP connection": version})
+    else:
+        surfaces["Hosted PlotPickle Studio and MCP"] = version
+    for surface, expected_version in surfaces.items():
         row = [line for line in current.splitlines() if line.startswith(f"| {surface} |")]
-        require(len(row) == 1 and row[0].split("|", 3)[2].strip() == f"**{version}**",
+        require(len(row) == 1 and row[0].split("|", 3)[2].strip() == f"**{expected_version}**",
                 f"README version drift: {surface}")
         if surface == "Public GitHub ZIP":
             # Plain URLs (including those shown in inline code) are not download links.
@@ -70,10 +77,19 @@ def verify_readme(readme, version, zip_url, sums_url):
 
 def verify_source(root, version, zip_url, sums_url):
     ledger = strictly_json((root / LEDGER).read_bytes())
-    require(ledger["currentVersion"] == version and ledger["releases"][-1]["version"] == version,
-            "version differs from release ledger")
-    verify_readme((root / "README.md").read_text(encoding="utf-8"), version, zip_url, sums_url)
+    releases = ledger["releases"]
+    latest = releases[-1]
+    require(ledger["currentVersion"] == latest["version"], "latest release differs from release ledger")
+    packages = [record for record in releases if record.get("scope") != "hosted-site"]
+    require(packages and packages[-1]["version"] == version, "package version differs from release ledger")
+    workspace_version = version
+    if latest.get("scope") == "hosted-site":
+        require(latest["state"] in ("LOCKED", "RELEASED"), "hosted release is not locked")
+        workspace_version = latest["version"]
+    verify_readme((root / "README.md").read_text(encoding="utf-8"), version, zip_url, sums_url,
+                  workspace_version=workspace_version)
     verify_manifests(lambda path: (root / path).read_bytes(), version)
+    return workspace_version
 
 
 def verify_manifests(read, version):
@@ -230,7 +246,7 @@ def audit(root, artifacts, version, live=False, private_version=None, fetch=down
             result[key] = "verified"
             return value
 
-    check("source", lambda: verify_source(root, version, zip_url, sums_url))
+    workspace_version = check("source", lambda: verify_source(root, version, zip_url, sums_url))
     result["packageSha256"] = check("candidate", lambda: verify_zip(
         (artifacts / filename).read_bytes(), (artifacts / "SHA256SUMS.txt").read_bytes(), filename, version))
     if private_version is not None:
@@ -253,8 +269,9 @@ def audit(root, artifacts, version, live=False, private_version=None, fetch=down
         check("publicDownload", public)
 
         def website():
+            require(workspace_version is not None, "website version cannot be compared without verified release targets")
             for url in PAGES:
-                verify_page(fetch(url, 4 * 1024 * 1024), url, zip_url, version)
+                verify_page(fetch(url, 4 * 1024 * 1024), url, zip_url, workspace_version)
             if result["publicDownload"] == "unavailable":
                 raise Unavailable("website links match; download bytes unavailable")
             require(result["publicDownload"] == "verified", "website link found, but download bytes not verified")
