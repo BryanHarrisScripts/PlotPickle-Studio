@@ -91,16 +91,22 @@ ELARA IN CHAT · @PlotPickle Studio
 [Open Studio](https://plotpickle.com/studio) and sign in. Home stays empty until you select a saved story by title in **Library**. **REEL** and **ONCE** are in **Elara**, not in the loaded Storyboard.
 
 ```text
-Studio Home
-  Elara | Learn | Storyboard | Library | Plugins | Reports
-  Library → select a saved story → Storyboard
-    Write          Outline · Story Map
-    Board & Review Mini-Block Grid · Review Queue · Image Review
-    Edit & Play    Pitch Edit · Pitch Package
-    Production     Production readiness · Asset inventory · Assets & Handoff
+ELARA IN WORKSPACE · plotpickle.com/studio
+├── HOME · Skin V2
+│   ├── 1. Elara · choose REEL or ONCE, or talk through a story idea
+│   ├── 2. Learn · browse topics and lessons
+│   ├── 3. Storyboard · opens tools for a loaded story
+│   ├── 4. Library · select a saved story by title
+│   ├── 5. Plugins · view connected Studio services
+│   └── 6. Reports · open the latest saved review
+└── STORYBOARD · after selecting a saved story
+    ├── Write · Outline and Story Map
+    ├── Board & Review · Mini-Block Grid, Review Queue and Image Review
+    ├── Edit & Play · Pitch Edit and Pitch Package
+    └── Production · readiness, asset inventory and handoff
 ```
 
-Only the tools for the current area are shown. Choose **Back to Storyboard** to change areas; your mini-block selection is retained. Story Map shows 4 Acts, 12 Sequences, 24 Blocks and 96 Mini-Blocks. The Grid holds 25 shot positions per mini-block.
+Only the tools for the current area are shown. Choose **Back to Storyboard** to change areas; your mini-block selection is retained. Story Map shows 4 Acts, 12 Sequences, 24 Blocks and 96 Mini-Blocks. The Grid holds 25 shot positions per mini-block. Existing signed-in links remain available: [Story Map](https://plotpickle.com/studio?surface=map) · [Shot Grid](https://plotpickle.com/studio?surface=grid) · [Outline](https://plotpickle.com/studio?surface=outline).
 
 For **Play with narration** in 2.0.98, Workspace uses one selected Mini-Block. It reads saved captions or narration where present, or explicitly identified, linked screenplay action. Verified, linked MP4s can play alongside the narration; otherwise use the saved stills. The preview does not edit the story, approve assets or change the timeline. Block and Sequence playback are follow-up work.
 
