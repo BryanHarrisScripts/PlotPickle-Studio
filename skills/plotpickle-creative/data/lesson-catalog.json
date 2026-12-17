@@ -2,7 +2,7 @@
   "schemaVersion": "1.0",
   "origin": "PlotPickle Studio curriculum inventory; navigation metadata",
   "lessonTextEmbedded": false,
-  "lessonCount": 99,
+  "lessonCount": 100,
   "lessons": [
     {
       "topic": "foundations",
@@ -585,6 +585,12 @@
       "id": "hold-or-cut",
       "number": 97,
       "title": "Hold or Cut?"
+    },
+    {
+      "topic": "visual-storytelling",
+      "id": "stage-the-shot-check-the-clip",
+      "number": 100,
+      "title": "Stage the Shot, Check the Clip"
     },
     {
       "topic": "structure",
