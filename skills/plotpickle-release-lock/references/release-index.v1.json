@@ -1583,7 +1583,7 @@
     },
     {
       "version": "2.1.27",
-      "state": "DRAFT",
+      "state": "LOCKED",
       "change": "Ship Visual Storytelling lesson 100 and the optional Actor Pass, with a read-only screenplay scoring reference in hosted Workspace Reports.",
       "surfaceLockRefs": [
         "PP-SKIN-V2-HOME-LOCK-2026-12-11-02"
@@ -1595,16 +1595,16 @@
       "inventionRefs": [],
       "patentFilingRefs": [],
       "checks": {
-        "unit": false,
-        "integration": false,
-        "preservation": false
+        "unit": true,
+        "integration": true,
+        "preservation": true
       },
-      "sourceFingerprint": "",
-      "ownerReleaseApproval": "",
-      "rollbackRef": "Known-good Site v149 and private plugin v2.1.26; use the verified public v2.1.26 ZIP and matching checksum.",
+      "sourceFingerprint": "0900bdd9e9c4a6f62395fb3c8d14ae274f48f70da51a756f7a756ea78df0f230",
+      "ownerReleaseApproval": "December 17, 2026: Bryan explicitly authorized coordinated production release of Lesson 100, Actor Pass and the Workspace scoring reference (Sentinel_4b0bc76bf32c8191b158e56de381af08).",
+      "rollbackRef": "Known-good hosted Site v149 source 4c3f7dc97c50034e9e35cf3871c881de401ec5d9, the 2.1.26 private plugin, and the verified public 2.1.26 ZIP and matching checksum.",
       "deploymentVerified": false,
-      "evidence": "Candidate only; owner scope and exact hosted/private acceptance must be recorded before locking.",
-      "recordDigest": "96a8a423839b6ab0605f48304ebedb120f5dd99690515c82ebbb464dff612ff9"
+      "evidence": "Public candidate 271019501975482f3a36ad6e9c7b6c9d86021307 passed all three GitHub checks and a local real build/readback including lesson #100, Actor Pass and unchanged OAuth. Hosted Site v150 source dc537bc8dfcf45a39828f3c515d7fcd4bb1bdf18 passed 34 focused tests, including signed-in-fixture Reports (empty and saved), signed-out access, rubric parity, Learn 100 and Structure 28, navigation and scoped project data. Hosted archive readback passed. Live authenticated production verification remains pending deployment.",
+      "recordDigest": "e4bbe743e823f4761f42caa8746f7afb1d316b93901d7be49732b03ef21aa7ce"
     }
   ]
 }
