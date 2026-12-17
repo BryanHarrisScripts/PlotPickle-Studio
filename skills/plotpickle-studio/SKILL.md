@@ -40,6 +40,12 @@ For routine HOME requests in ChatGPT, use the branded chat HOME template in `../
 | Reports | Ask for the exact clean PDF in this conversation, then follow Creative Cold Read when explicitly requested | Read only on opening; save a finished review only on request using Latest Screenplay Report |
 | Connected Services / Plugins | `studio_get_core`, actual provider status if connected | Show the [capability registry and optional ChatGPT plugins](references/curriculum-and-capabilities.md) with current conversation evidence |
 
+### Conversation → the exact saved BEAT in Studio
+
+For a new idea, develop it in chat without loading the active Studio story. A new scene plan is unsaved; do not offer a saved BEAT link or silently switch projects.
+
+When the user asks about an exact saved beat and then says “show me that in Studio,” confirm the explicitly selected Studio story is the active one and that the requested shot belongs to the selected block and mini-block. Reopen that exact shot using `studio_get_beat`. Respect the readback's source revision and address, and use `studioHandoff.url` verbatim only when the tool returns a saved, verified match and `studioHandoff.readOnly` is true. Never make up a URL, reuse a handoff from a different beat, switch the active story, or write anything merely because the user asked to see it. If no verified handoff comes back (including an unsaved or stale beat), say why the link is unavailable and point to [Studio](https://plotpickle.com/studio) if helpful. A link is not proof that a native ChatGPT panel rendered.
+
 ## Guardrails
 
 Before any project-specific mutation read current project ID, source revision/SHA-256, media SHA and Studio expected revision. Do not infer active project from memory. Keep all existing story copies, media, BEATs, approvals and six-lane edits. No new provider charges or private files in plugin. Missing in-chat gestures/playback, automatic Library access and native PPF writeback are separate acceptance gaps. Read `references/chat-first-acceptance.md`, `../plotpickle-skin-v2/references/surface-sitemap.md` and the existing specialist reader/review/editor skills.

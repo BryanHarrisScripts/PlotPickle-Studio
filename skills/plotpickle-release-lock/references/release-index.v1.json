@@ -1,6 +1,6 @@
 {
   "schema": "plotpickle.engineering.release-index.v1",
-  "currentVersion": "2.1.25",
+  "currentVersion": "2.1.26",
   "storagePolicy": {
     "customArchivesPerRelease": 0,
     "bundlePrivateProjectAssets": false,
@@ -1556,6 +1556,30 @@
       "deploymentVerified": false,
       "evidence": "Four-area integration and fixture navigation/cut verified; signed-in production pilot had no screenplay, still or Studio revision changes. This lock does not assert native ChatGPT panel rendering on every client; the exact final builds and their deployment are checked separately.",
       "recordDigest": "880478d7d3a54dda4bef529b69a11278cb5dccfc0a01b158ed946a2aa76aa69b"
+    },
+    {
+      "version": "2.1.26",
+      "state": "DRAFT",
+      "change": "Lead with conversational screenwriting and hand off from the existing read-only BEAT lookup to the exact saved beat in Studio.",
+      "surfaceLockRefs": [
+        "PP-SKIN-V2-HOME-LOCK-2026-12-11-02"
+      ],
+      "patternRefs": [
+        "skills/plotpickle-studio/SKILL.md"
+      ],
+      "inventionRefs": [],
+      "patentFilingRefs": [],
+      "checks": {
+        "unit": false,
+        "integration": false,
+        "preservation": false
+      },
+      "sourceFingerprint": null,
+      "ownerReleaseApproval": null,
+      "rollbackRef": "Existing v2.1.25 GitHub ZIP/checksum and existing Plugin Creator 2.1.25. Verify latest known-good 2.1.25 hosted deployment before coordinated release.",
+      "deploymentVerified": false,
+      "evidence": "Review candidate only; no publication by this record. Lock requires independent test, preservation, approval and rollback verification.",
+      "recordDigest": "749f9a1b5b293ed21e6f38bb88c3d563d473ecc0fa01a0f5eb59908618874fe3"
     }
   ]
 }
