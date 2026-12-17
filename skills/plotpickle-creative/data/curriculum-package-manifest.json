@@ -53,9 +53,9 @@
     },
     "structure": {
       "file": "structure.json",
-      "sha256": "07ab67fc494dcf37c0ccc311ece2ebfb23076e6ae87862d8dab6abea9b104e66",
-      "gitBlobSha1": "4d4de20788a89522cf22e351b638044ef4085f47",
-      "sizeBytes": 140227,
+      "sha256": "991ab0643a7f1c5606b58a571ae7cbc50bc0ac3583b856e31ae5a5a74a8845c8",
+      "gitBlobSha1": "ac364838481d3d3bee4ea6f8bd7b6bcaedeb2f91",
+      "sizeBytes": 141688,
       "lessons": 13,
       "sources": 16,
       "curationStatus": "source-imported"

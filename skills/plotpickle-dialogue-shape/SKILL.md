@@ -39,3 +39,5 @@ Open [the block map and readback sheet](references/block-map.md) for a multi-Blo
 - Give **Protect / Test / Leave alone** notes with useful locators. For a Test, state the smallest change, the intended effect and what a read-aloud could disprove. Include downstream effects when supported.
 - If explicitly asked for written alternatives, label them noncanonical and compare them with the existing beat. Show where speech adds depth, and also where it merely takes up time. Never silently apply changes, save, approve, publish or regrade.
 - For examples, see [original practice fixtures](references/practice-fixtures.md). In PlotPickle, this complements Learn 34 (Voiceprint), 65–72 (Dialogue), and 99 (dramatic change). It is a reading and revision tool, separate from the scoring rubric.
+
+For a rehearsal on the existing words, use the Director’s [Actor Pass](../plotpickle-director/references/actor-pass.md). It tests performance, not voice distinctiveness, and does not replace this dialogue diagnosis.
