@@ -1,6 +1,6 @@
 {
   "schema": "plotpickle.engineering.release-index.v1",
-  "currentVersion": "2.1.29",
+  "currentVersion": "2.1.30",
   "storagePolicy": {
     "customArchivesPerRelease": 0,
     "bundlePrivateProjectAssets": false,
@@ -1653,6 +1653,30 @@
       "deploymentVerified": false,
       "evidence": "25 hosted tests, fixture walkthrough of six Chat handoffs and Workspace navigation, verified 73-second silent Flight Deck export with no project writes, and version-only hosted re-test against Site 174 candidate 3f88fbcf46a23184903ef235a0ab84b49ac497ed.",
       "recordDigest": "985c8f7a1e6b048a0d01d7fe369cd2d33879b4dcd94d65122e1d15d490fc5a39"
+    },
+    {
+      "version": "2.1.30",
+      "state": "LOCKED",
+      "change": "Separate Video and Edit and unify the seven-view Storyboard.",
+      "surfaceLockRefs": [
+        "PP-SKIN-V2-HOME-LOCK-2026-12-11-02"
+      ],
+      "patternRefs": [
+        "skills/plotpickle-studio/SKILL.md"
+      ],
+      "inventionRefs": [],
+      "patentFilingRefs": [],
+      "checks": {
+        "unit": true,
+        "integration": true,
+        "preservation": true
+      },
+      "sourceFingerprint": "5182c63633f1e43393c3513f71034e7e5bd89a70992c51bfb11991bb030490ff",
+      "rollbackRef": "Hosted Site 174 and verified personal plugin and public ZIP 2.1.29.",
+      "deploymentVerified": false,
+      "evidence": "Candidate Site 175, 27 automated tests, seven Chat iframe destinations, browser readback of attached and missing MP4, 73 second silent Flight Deck cut and registered two-shot assembly in a fictional workspace.",
+      "recordDigest": "8593b3ed5a6c2ada25fa24d9f32ba6e9eb5ed5c7fb4f22be03f99f0f926140ee",
+      "ownerReleaseApproval": "December 17, 2026: Bryan selected Publish and verify the final Storyboard (Sentinel_a3fb8c2a77008191a8fd1eac22cbd4a7)."
     }
   ]
 }

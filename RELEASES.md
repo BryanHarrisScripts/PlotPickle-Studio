@@ -1,5 +1,9 @@
 # PlotPickle Studio — Version Archive
 
+## 2.1.30
+
+Separate single-shot Video from Edit in the seven-view Storyboard. Edit plays an exact verified PPF attachment when available, or assembles registered motion and exports a separate silent cut. Chat uses the same names and opens the signed-in Workspace views.
+
 ## 2.1.29
 
 Chat and Workspace share six Storyboard choices, with Audio separate from Caden narration. Create Video shows the preview, six tracks, and the silent MP4 cutter. Image Review is under Treatment, pacing is in the Beat Sheet, and pitch and production references are under Screenplay. The ZIP is for personal installation; no private story files are included.
