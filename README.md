@@ -88,31 +88,25 @@ ELARA IN CHAT · @PlotPickle Studio
 
 ### Elara in Workspace
 
-Open Studio in your browser and sign in. Workspace connects through the Sites Web API; no plugin launch is needed. Home does not automatically reopen a story. Choose **Library → Load story** to continue a saved story in Storyboard. ([Studio Workspace](https://plotpickle.com/studio))
+[Open Studio](https://plotpickle.com/studio) and sign in. Home stays empty until you select a saved story by title in **Library**. **REEL** and **ONCE** are in **Elara**, not in the loaded Storyboard.
 
 ```text
 ELARA IN WORKSPACE · plotpickle.com/studio
 ├── HOME · Skin V2
-│   ├── 1. Elara · open Elara’s introduction; Meet Elara remains a shortcut
+│   ├── 1. Elara · choose REEL or ONCE, or talk through a story idea
 │   ├── 2. Learn · browse topics and lessons
-│   ├── 3. Storyboard · REEL, ONCE and Previs
-│   ├── 4. Library · choose a connected story and select Load story
-│   ├── 5. Plugins · Studio, ChatGPT Space and an optional tools guide
-│   └── 6. Reports · open the latest review explicitly saved from ChatGPT
-└── SAVED STORY WORKSPACE
-    ├── Outline · compare saved passages at adjacent Sequence boundaries
-    │   └── Play with narration · hear saved action for the selected Mini-Block (2.0.98)
-    ├── Story Map · 4 Acts → 12 Sequences → 24 Blocks → 96 Mini-Blocks
-    │   └── Shot Grid · 25 positions per Mini-Block
-    │       ├── Compare for the audience · compare saved stills and linked passages
-    │       ├── Pacing Preview · estimate timing without changing the cut
-    │       └── Play with narration · follow saved panels and linked MP4s (2.0.98)
-    ├── Review / Editor · inspect shots and work in the six-track timeline
-    │   └── Pitch Package; Handoff and Assets
-    └── System Records · account-private inventory, from the footer
+│   ├── 3. Storyboard · opens tools for a loaded story
+│   ├── 4. Library · select a saved story by title
+│   ├── 5. Plugins · view connected Studio services
+│   └── 6. Reports · open the latest saved review
+└── STORYBOARD · after selecting a saved story
+    ├── Write · Outline and Story Map
+    ├── Board & Review · Mini-Block Grid, Review Queue and Image Review
+    ├── Edit & Play · Pitch Edit and Pitch Package
+    └── Production · readiness, asset inventory and handoff
 ```
 
-From a saved story, open Story Map, then choose **Open Outline** or open a Mini-Block to see its Shot Grid. Outline and Shot Grid each have their own read-only comparison view. ([Story Map](https://plotpickle.com/studio?surface=map) · [Shot Grid](https://plotpickle.com/studio?surface=grid) · [Outline](https://plotpickle.com/studio?surface=outline))
+Only the tools for the current area are shown. Choose **Back to Storyboard** to change areas; your mini-block selection is retained. Story Map shows 4 Acts, 12 Sequences, 24 Blocks and 96 Mini-Blocks. The Grid holds 25 shot positions per mini-block. Existing signed-in links remain available: [Story Map](https://plotpickle.com/studio?surface=map) · [Shot Grid](https://plotpickle.com/studio?surface=grid) · [Outline](https://plotpickle.com/studio?surface=outline).
 
 For **Play with narration** in 2.0.98, Workspace uses one selected Mini-Block. It reads saved captions or narration where present, or explicitly identified, linked screenplay action. Verified, linked MP4s can play alongside the narration; otherwise use the saved stills. The preview does not edit the story, approve assets or change the timeline. Block and Sequence playback are follow-up work.
 
@@ -140,15 +134,17 @@ The architecture includes two complementary feedback loops: the creator learns t
 
 | Surface | Version | Scope |
 | --- | --- | --- |
-| Private ChatGPT plugin | **2.1.15** | Vela private cloud motion previews, Character Sheet Review, Dialogue Shape and the script-to-board change check |
-| Hosted Workspace | **2.1.23** | Storyboard → Pitch Edit adds picture-only cutting. Studio starts at /studio; old /home links redirect. Meet Elara offers REEL and ONCE and a copyable six-question story starter. Library separates Studio stories from ChatGPT Space references. [Workspace Reports](https://plotpickle.com/studio/reports) displays the latest saved review; Learn includes the revised Dialogue lesson #99 |
-| MCP connection | **2.1.15** | Existing Studio connector; no plugin update required. |
+| Private ChatGPT plugin | **2.1.25** | Four-area Storyboard entry; existing motion, review and writing skills retained |
+| Hosted Workspace | **2.1.25** | Storyboard groups Write, Board & Review, Edit & Play and Production. Each area returns to Storyboard. Pitch Edit retains picture-only cutting. Studio starts at /studio; old /home links redirect. Meet Elara offers REEL and ONCE and a copyable six-question story starter. Library separates Studio stories from ChatGPT Space references. [Workspace Reports](https://plotpickle.com/studio/reports) displays the latest saved review; Learn includes the revised Dialogue lesson #99 |
+| MCP connection | **2.1.25** | Same Studio connection; no reconnect required. |
 
 Ask Elara for a scored screenplay review in ChatGPT. The headline shows the score out of 100 and its band. Ask **Show rubric** for all six criteria, weights, grading examples and five bands. Placement uses the exact weighted score before rounding. For example, 8.575 gives **86/100 · SOLID PICK** and 8.600 gives **86/100 · STRONG PICK**. [Read the rubric](skills/plotpickle-reports/references/rubric.md).
 
 Scored reports give up to five page-linked revision notes in **Try → Listen for → Keep or leave alone** format. One major payoff is checked for its setup, the choice that makes it possible, and the consequence. This is a reader test, not a new deduction. Existing scores and saved reviews are not changed.
 
-The GitHub ZIP uses the existing portable Studio connection and does not bundle private app bindings or screenplays.
+Load a saved story from **Library** and open **Storyboard**: **Write** holds Outline and Story Map; **Board & Review** holds the Mini-Block Grid, Review Queue and Image Review; **Edit & Play** holds Pitch Edit and Pitch Package; **Production** holds readiness, asset inventory and handoff. Use **Back to Storyboard** to switch. Navigation does not rewrite the screenplay, change approvals or replace original media.
+
+In ChatGPT, ask Elara to open Storyboard for the current saved story. If your ChatGPT host does not render the panel, use the Workspace link the tool returns. The GitHub ZIP uses the existing Studio connection, does not bundle private app bindings or screenplays, and installs as a personal plugin, not a marketplace listing.
 
 ## Public downloads
 
@@ -156,10 +152,9 @@ Download the plug-in ZIP and its matching checksum from the release's Assets. Th
 
 | Release surface | Version | Scope |
 | --- | --- | --- |
-| Private PlotPickle Studio plugin | **2.1.15** | Vela cloud motion previews, screenplay scoring and Dialogue Shape |
-| Hosted PlotPickle Studio | **2.1.23** | Storyboard → Pitch Edit supports local silent MP4 cuts. Library opens saved stories by title and hands off reference-only files to ChatGPT. Reports displays the latest saved review; Learn includes the revised Dialogue lesson #99 |
-| MCP connection | **2.1.15** | Existing Studio connector. |
-| Public GitHub ZIP | **2.1.15** | [Download the ZIP](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/v2.1.15/PlotPickle-Studio-2.1.15.zip) · [SHA-256](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/v2.1.15/SHA256SUMS.txt) |
+| Private PlotPickle Studio plugin | **2.1.25** | Four-area Storyboard entry with existing production and writing skills |
+| Hosted PlotPickle Studio and MCP | **2.1.25** | Four focused Storyboard areas and a single Back to Storyboard path. Pitch Edit retains local silent MP4 cuts. Library opens saved stories by title and hands off reference-only files to ChatGPT. Reports displays the latest saved review; Learn includes the revised Dialogue lesson #99 |
+| Public GitHub ZIP | **2.1.25** | [Download the ZIP](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/v2.1.25/PlotPickle-Studio-2.1.25.zip) · [SHA-256](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/v2.1.25/SHA256SUMS.txt) |
 
 [View release history](CHANGELOG.md)
 
@@ -173,7 +168,7 @@ Open your Dot in ChatGPT (called Elara in this guide) and paste the prompt below
 
 ```text
 Help me install PlotPickle Studio as a personal ChatGPT plugin. Use the official release:
-https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/tag/v2.1.15
+https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/tag/v2.1.25
 Show me which plugin ZIP and SHA-256 checksum to download from Assets, not GitHub’s
 “Source code” ZIP. Help me verify the checksum before installing.
 
@@ -200,9 +195,9 @@ If PlotPickle Studio is already listed under **Plugins → Personal → Created 
 5. Open **Plugins → Personal** and select **PlotPickle Studio** under **Created by you**. Choose **Install plugin** or **+**, if shown. Review the permissions and follow the sign-in prompts to authorize the Studio connection if asked.
 6. Start a fresh ChatGPT conversation. Type `@PlotPickle Studio`, select the plugin, and ask **Open Studio HOME**.
 
-The v2.0.57 and v2.0.58 releases are superseded by v2.0.59. The archived v2.0.55 ZIP uses a retired Studio connection and should not be used for new installations. Check GitHub Releases for future updates. ([GitHub Releases](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/tag/v2.1.15))
+The v2.0.57 and v2.0.58 releases are superseded by v2.0.59. The archived v2.0.55 ZIP uses a retired Studio connection and should not be used for new installations. Check GitHub Releases for future updates. ([GitHub Releases](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/tag/v2.1.25))
 
-The current downloadable package uses the existing Studio connection. The latest published release includes the package version and checksum. Ordinary Chat verification of exact approved-reference delivery and Save → Lock is pending post-install testing. Connected Services lists PlotPickle Studio and ChatGPT Space; optional providers are managed through their own ChatGPT plugins. Save → Lock is designed to verify the exact PPF and original image in the private Studio working copy. Release notes report passing automated checks; signed-in production acceptance remains pending. Setup depends on account permissions and access to the Studio connection. ([Public ZIP release v2.1.15](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/tag/v2.1.15))
+The current downloadable package uses the existing Studio connection. The latest published release includes the package version and checksum. Ordinary Chat verification of exact approved-reference delivery and Save → Lock is pending post-install testing. Connected Services lists PlotPickle Studio and ChatGPT Space; optional providers are managed through their own ChatGPT plugins. Save → Lock is designed to verify the exact PPF and original image in the private Studio working copy. Read the release notes for checks that ran and any remaining host-specific limits. Setup depends on account permissions and access to the Studio connection. ([Public ZIP release v2.1.25](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/tag/v2.1.25))
 
 [OpenAI’s plugin installation and setup instructions](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt)
 
@@ -238,4 +233,4 @@ In your personal PlotPickle Chat with private cloud execution available, select 
 
 The bundled renderer was tested on cloud CPU with a three-shot fixture. A fresh personal Plus install in regular Chat was not tested.
 
-In signed-in [Studio → Storyboard](https://plotpickle.com/studio?surface=storyboard), select **Previs**, then **Hear your story with Caden** and copy the prompt. In a personal PlotPickle Chat, select a few existing shots and paste it to request a private MP4. The download includes the cloud-runner recipe and Caden preset, but does not give a Chat session compute it does not already have. Use only a session with access to your selected images and private cloud execution. If regular Chat cannot render, try the same prompt in ChatGPT Work with cloud execution, if available. There is no paid voice API, extra hosting service, or PC installation in the supported cloud workflow.
+In signed-in [Studio → Storyboard](https://plotpickle.com/studio?surface=storyboard), choose **Hear your story with Caden** on the loaded Storyboard and copy the prompt. In a personal PlotPickle Chat, select a few existing shots and paste it to request a private MP4. The download includes the cloud-runner recipe and Caden preset, but does not give a Chat session compute it does not already have. Use only a session with access to your selected images and private cloud execution. If regular Chat cannot render, try the same prompt in ChatGPT Work with cloud execution, if available. There is no paid voice API, extra hosting service, or PC installation in the supported cloud workflow.

@@ -1,4 +1,10 @@
-# Current PlotPickle Studio release notes
+# PlotPickle Studio 2.1.25 release notes
+
+Storyboard now opens into Write, Board & Review, Edit & Play and Production. Return to Storyboard to change areas. Choose a saved story from Library first. Approved stills, original motion and the screenplay are not changed by this navigation. Pitch Edit retains its local silent-MP4 export.
+
+[Open Studio Workspace](https://plotpickle.com/studio) · [GitHub ZIP and checksum](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/tag/v2.1.25). The GitHub ZIP installs as a personal plugin and keeps the existing Studio connection. A successful tool response is not proof that the native ChatGPT panel rendered.
+
+## Historical release note: PlotPickle Studio 2.1.8
 
 Ask Elara for a scored screenplay review in ChatGPT. The headline shows the score out of 100 and its band. Ask **Show rubric** for all six criteria, weights, grading examples and five bands. Placement uses the exact weighted score before rounding. For example, 8.575 gives **86/100 · SOLID PICK** and 8.600 gives **86/100 · STRONG PICK**.
 
