@@ -1,5 +1,9 @@
 # PlotPickle Studio 2.1.27 release notes
 
+## 2.1.31
+
+Caden II adds a private, multi-voice scene table read via KittenTTS 2 Mini on cloud CPU. Workspace Narration has a safe, text-only handoff to the existing plugin in ChatGPT Work. Caden narration is unchanged. No new paid API or project writes.
+
 ## 2.1.30
 
 Separate single-shot Video from Edit in the seven-view Storyboard. Edit plays an exact verified PPF attachment when available, or assembles registered motion and exports a separate silent cut. Chat uses the same names and opens the signed-in Workspace views.
