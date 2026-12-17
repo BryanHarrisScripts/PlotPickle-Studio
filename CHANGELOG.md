@@ -2,6 +2,12 @@
 
 [Back to current versions and downloads](README.md#current-release-versions)
 
+## 2.1.27
+
+- Learn adds Visual Storytelling lesson #100, **Stage the Shot, Check the Clip**.
+- Use the optional Actor Pass to test a playable adjustment before rewriting. Structure lesson #28 adds an optional check for how a setback changes the available choices.
+- Signed-in Workspace Reports offers **Show rubric**, the same screenplay scoring reference used in Chat. It does not accept a screenplay, calculate a score, or change saved reports.
+
 ## 2.1.26
 
 - Lead with conversational screenwriting in the plugin and point to Studio.
