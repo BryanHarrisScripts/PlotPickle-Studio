@@ -1,6 +1,6 @@
 {
   "schema": "plotpickle.engineering.release-index.v1",
-  "currentVersion": "2.1.25",
+  "currentVersion": "2.1.26",
   "storagePolicy": {
     "customArchivesPerRelease": 0,
     "bundlePrivateProjectAssets": false,
@@ -1556,6 +1556,30 @@
       "deploymentVerified": false,
       "evidence": "Four-area integration and fixture navigation/cut verified; signed-in production pilot had no screenplay, still or Studio revision changes. This lock does not assert native ChatGPT panel rendering on every client; the exact final builds and their deployment are checked separately.",
       "recordDigest": "880478d7d3a54dda4bef529b69a11278cb5dccfc0a01b158ed946a2aa76aa69b"
+    },
+    {
+      "version": "2.1.26",
+      "state": "LOCKED",
+      "change": "Lead with conversational screenwriting and hand off from the existing read-only BEAT lookup to the exact saved beat in Studio.",
+      "surfaceLockRefs": [
+        "PP-SKIN-V2-HOME-LOCK-2026-12-11-02"
+      ],
+      "patternRefs": [
+        "skills/plotpickle-studio/SKILL.md"
+      ],
+      "inventionRefs": [],
+      "patentFilingRefs": [],
+      "checks": {
+        "unit": true,
+        "integration": true,
+        "preservation": true
+      },
+      "sourceFingerprint": "c5098d03af02fb04bf7c86e61f1215b766970909073ff376dd3bc0ed6a86a901",
+      "ownerReleaseApproval": "December 17, 2026: Bryan approved coordinated version health and the latest personal-installation ZIP. No marketplace listing or functionality outside this release scope.",
+      "rollbackRef": "Known-good Site v148 (2.1.25, source 4f3baa6ad35121e578e77e50c42d3bf5bd7c653c), private plugin v2.1.25, and the verified GitHub v2.1.25 ZIP and checksum.",
+      "deploymentVerified": false,
+      "evidence": "The exact public candidate a0178003fbed88364e9e4221192cda054fff4bf0 passed download build, release sync and production design CI; packaging verified content/checksum and kept the existing OAuth connection. Hosted candidate 4c3f7dc97c50034e9e35cf3871c881de401ec5d9 passed 35 focused tests, including approved Elara route, fresh project-free navigation, exact saved-BEAT handoff contract, public link alignment and a stale-build rejection. Private plugin overlay preserves existing scope and connection. The version is locked for controlled release, not yet verified on all live surfaces; native Chat panel rendering remains unverified.",
+      "recordDigest": "63a22f5a16ab48b3ab1cec12be675675e0a756bab535c26415c70f202e0d1d36"
     }
   ]
 }

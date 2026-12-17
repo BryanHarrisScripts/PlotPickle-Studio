@@ -6,9 +6,9 @@
     "developerName": "App developer",
     "displayName": "PlotPickle Studio",
     "logo": "./assets/branding-locked/listing-icon-256.png",
-    "longDescription": "What will you create today? Your story. Your decisions. Your cut.",
-    "shortDescription": "Create stories with Elara",
-    "websiteURL": "https://plotpickle.com/home",
+    "longDescription": "Develop your screenplay through conversation with Elara in PlotPickle Studio.",
+    "shortDescription": "Develop your screenplay through conversation",
+    "websiteURL": "https://plotpickle.com/studio",
     "defaultPrompt": null
   },
   "extensions": {
@@ -17,8 +17,8 @@
     }
   },
   "name": "plotpickle-studio",
-  "version": "2.1.25",
-  "description": "What will you create today? Your story. Your decisions. Your cut.",
+  "version": "2.1.26",
+  "description": "Develop your screenplay through conversation with Elara in PlotPickle Studio.",
   "author": {
     "name": "App developer"
   },

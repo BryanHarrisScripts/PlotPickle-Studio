@@ -1,4 +1,12 @@
-# PlotPickle Studio 2.1.25 release notes
+# PlotPickle Studio 2.1.26 release notes
+
+Develop your screenplay through conversation with Elara. In ChatGPT, use a saved Studio story you've explicitly selected and ask about a saved beat. When the beat readback verifies the exact selection, “Show me that beat in Studio” can take you to the matching Image Review / BEAT view, without changing the story. An unsaved idea or stale beat cannot generate that link.
+
+[Open Studio Workspace](https://plotpickle.com/studio) · [GitHub ZIP and checksum](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/tag/v2.1.26). The GitHub ZIP is for personal plugin installation and uses the existing Studio connection, not a marketplace listing. Native ChatGPT panel rendering is not implied. No private story materials or project changes are included.
+
+Rollback: retain the [2.1.25 public ZIP and checksum](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/tag/v2.1.25) and the existing known-good private and hosted deployments.
+
+## Historical release note: PlotPickle Studio 2.1.25
 
 Storyboard now opens into Write, Board & Review, Edit & Play and Production. Return to Storyboard to change areas. Choose a saved story from Library first. Approved stills, original motion and the screenplay are not changed by this navigation. Pitch Edit retains its local silent-MP4 export.
 

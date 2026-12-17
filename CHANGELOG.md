@@ -2,6 +2,12 @@
 
 [Back to current versions and downloads](README.md#current-release-versions)
 
+## 2.1.26
+
+- Lead with conversational screenwriting in the plugin and point to Studio.
+- From an explicitly selected saved story, the existing read-only BEAT lookup can hand off to the exact saved beat in Studio. Unsaved or stale beats do not generate a saved-beat link.
+- No new tool, provider or project write. Native ChatGPT rendering remains host-dependent.
+
 ## 2.1.25
 
 - Storyboard now opens into Write, Board & Review, Edit & Play, and Production. Each area has its own tools and returns to Storyboard to switch.
