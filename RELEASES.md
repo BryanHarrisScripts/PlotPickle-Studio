@@ -4,7 +4,7 @@ This file is a human-readable ledger, not a deployment trigger.
 
 | Version | Plugin Creator release ID | Published | GitHub archive | Notes |
 |---|---|---|---|---|
-| 2.1.26 | Candidate | Pending coordinated release | [Planned tag](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/tag/v2.1.26) | Conversation-first copy and exact saved BEAT handoff. Rollback: existing 2.1.25 package and hosted deployment. |
+| 2.1.26 | Personal plugin version 2.1.26 | 2026-12-17 (Toronto) | [Public release](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/tag/v2.1.26) | Restores the approved Elara screen; adds conversation-first guidance and the exact saved BEAT handoff. Site version 149. Public ZIP and checksum verified. Rollback: hosted Site version 148 and plugin 2.1.25. See [PR #190](https://github.com/BryanHarrisScripts/PlotPickle-Studio/pull/190). |
 | 2.1.25 | Personal plugin version 2.1.25 | 2026-12-16 (Toronto) | [Public release](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/tag/v2.1.25) | Four-area Storyboard navigation. Hosted Site version 144; roll back to version 143 if needed. See [PR #187](https://github.com/BryanHarrisScripts/PlotPickle-Studio/pull/187). |
 | 2.1.8 | Verified private release | 2026-12-14 (Toronto) | [Public 2.1.8 release](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/tag/v2.1.8) | Page-linked coaching and a setup, choice, and payoff check. Retains existing score and report-saving path. |
 | 2.1.6 | Verified private release | 2026-12-13 (Toronto) | [Public 2.1.6 release](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/tag/v2.1.6) | Scored Chat reports and rubric. Workspace displays explicitly saved reviews. |
