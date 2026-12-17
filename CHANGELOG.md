@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.1.28
+
+- Align Storyboard view names across Chat and Studio: First Read, Treatment, Screenplay, Narration, and Create Video. Chat hands off to signed-in Studio for editing.
+- Read the screenplay by Story Location or filter action and dialogue. Keep narration separate from picture-only editing.
+- The public ZIP installs privately and retains the existing Studio connection.
+
 [Back to current versions and downloads](README.md#current-release-versions)
 
 ## 2.1.27

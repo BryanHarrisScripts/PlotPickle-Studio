@@ -1,6 +1,6 @@
 {
   "schema": "plotpickle.engineering.release-index.v1",
-  "currentVersion": "2.1.27",
+  "currentVersion": "2.1.28",
   "storagePolicy": {
     "customArchivesPerRelease": 0,
     "bundlePrivateProjectAssets": false,
@@ -1605,6 +1605,30 @@
       "deploymentVerified": false,
       "evidence": "Public candidate 271019501975482f3a36ad6e9c7b6c9d86021307 passed all three GitHub checks and a local real build/readback including lesson #100, Actor Pass and unchanged OAuth. Hosted Site v150 source dc537bc8dfcf45a39828f3c515d7fcd4bb1bdf18 passed 34 focused tests, including signed-in-fixture Reports (empty and saved), signed-out access, rubric parity, Learn 100 and Structure 28, navigation and scoped project data. Hosted archive readback passed. Live authenticated production verification remains pending deployment.",
       "recordDigest": "e4bbe743e823f4761f42caa8746f7afb1d316b93901d7be49732b03ef21aa7ce"
+    },
+    {
+      "version": "2.1.28",
+      "state": "LOCKED",
+      "change": "Align Chat Storyboard view choices, Workspace, version guidance and the public personal-installation ZIP.",
+      "surfaceLockRefs": [
+        "PP-SKIN-V2-HOME-LOCK-2026-12-11-02"
+      ],
+      "patternRefs": [
+        "skills/plotpickle-studio/SKILL.md"
+      ],
+      "inventionRefs": [],
+      "patentFilingRefs": [],
+      "checks": {
+        "unit": true,
+        "integration": true,
+        "preservation": true
+      },
+      "sourceFingerprint": "c97ef399cffaa8a7fc61bb1d04a46540e5219e3c7df4bc0f8d85b33ceda8ee22",
+      "ownerReleaseApproval": "December 17, 2026: Bryan approved updating all release surfaces after the system health check identified stale Storyboard release documentation and a Chat/Workspace difference.",
+      "rollbackRef": "Hosted Site 170, source 3f93bbffa740369793ba84c1819fab9e18cc08a3; private plugin 2.1.27 and the verified GitHub v2.1.27 ZIP and checksum remain available.",
+      "deploymentVerified": false,
+      "evidence": "Hosted candidate Site 171, source 2c890eab949ea5246cba20cf32c77f67da510dec. 25 automated tests and the browser fixture verified persistent Workspace tabs, Screenplay scopes and all five Chat iframe destinations with zero story writes. Real installed Chat acceptance is a separate check.",
+      "recordDigest": "6c735d2c83bc0fb98d7ba49d80c5b605792ef8586fc2c4d0375eb4912e9743ce"
     }
   ]
 }

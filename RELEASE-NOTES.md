@@ -1,5 +1,11 @@
 # PlotPickle Studio 2.1.27 release notes
 
+## 2.1.28
+
+- Align Storyboard view names across Chat and Studio: First Read, Treatment, Screenplay, Narration, and Create Video. Chat hands off to signed-in Studio for editing.
+- Read the screenplay by Story Location or filter action and dialogue. Keep narration separate from picture-only editing.
+- The public ZIP installs privately and retains the existing Studio connection.
+
 Learn adds Visual Storytelling lesson #100, Stage the Shot, Check the Clip. The optional Actor Pass tests one playable adjustment before rewriting; Structure lesson #28 adds an optional escalation exercise. In hosted Workspace, Reports → Show rubric is a read-only reference, not screenplay intake or scoring. This ZIP is for personal plugin installation, not a marketplace listing. No private stories or media included.
 
 [Open Studio Workspace](https://plotpickle.com/studio) · [GitHub ZIP and checksum](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/tag/v2.1.27)
