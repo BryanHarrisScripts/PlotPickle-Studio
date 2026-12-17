@@ -4,7 +4,7 @@
 
 # PlotPickle Studio
 
-PlotPickle Studio is an open-source film school where you learn by making something of your own. Bring a story idea or a script, and work with Elara, your AI creative partner, to shape the story, storyboard key scenes, and build a visual pitch you can share.
+**Develop your screenplay through conversation.** PlotPickle Studio is an open-source film school and storytelling workspace. Bring Elara an idea, a scene or a draft. Talk through what’s working, try an alternative, and decide what belongs in your story.
 
 **Quick install:** [Install with Elara](#install-with-elara) · [Install from ZIP](#install-from-zip) · [Release history](CHANGELOG.md)
 
@@ -16,7 +16,7 @@ If you can select `@PlotPickle Studio` in ChatGPT, start in Chat. If you don’t
 
 Bring Elara a rough idea, a scene that isn’t working, or a story choice you’re stuck on. Work it out together: talk through the options, use a PlotPickle Learn lesson to see how each choice might land with the audience, and capture what you decide as a beat in your outline. Use those beats to draft pages, then come back to the conversation when you want to revise.
 
-**Try asking:** “Here’s my opening. What will the audience want to know next? Which PlotPickle lesson could help me sharpen that question?”
+**Try asking:** “Help me find what’s missing from my opening scene.”
 
 **Choose where to start:**
 
@@ -58,7 +58,7 @@ The PlotPickle Slack community is a place to meet other storytellers, swap pitch
 
 ## Surface sitemap
 
-Elara in Chat and Elara in Workspace share the same Studio backend. Chat is for conversation and guidance. Workspace has the visual controls for checking, playing and editing your story. The two menus are not one-to-one.
+Start the creative conversation with Elara in ChatGPT. Open the saved story in Studio Workspace when you want to see, review or edit it. Both connect to the same Studio backend; not every chat action is available directly in Workspace.
 
 Choose **REEL** to develop a fictional story or **ONCE** to explore personal memories and life stories. Both encourage learning by doing. The curriculum and Elara's creative guidance can expand as storytelling techniques, research and AI capabilities evolve.
 
