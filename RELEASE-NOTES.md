@@ -1,5 +1,9 @@
 # PlotPickle Studio 2.1.27 release notes
 
+## 2.1.29
+
+Chat and Workspace share six Storyboard choices, with Audio separate from Caden narration. Create Video shows the preview, six tracks, and the silent MP4 cutter. Image Review is under Treatment, pacing is in the Beat Sheet, and pitch and production references are under Screenplay. The ZIP is for personal installation; no private story files are included.
+
 ## 2.1.28
 
 - Align Storyboard view names across Chat and Studio: First Read, Treatment, Screenplay, Narration, and Create Video. Chat hands off to signed-in Studio for editing.
