@@ -18,6 +18,8 @@ Bring Elara a rough idea, a scene that isn’t working, or a story choice you’
 
 **Try asking:** “Help me find what’s missing from my opening scene.” With a saved Studio story explicitly selected, ask about a saved beat and then say, “Show me that beat in Studio.” Elara can link to the exact saved beat when verified; an unsaved idea stays in Chat.
 
+**Try the Actor Pass:** Ask Elara to check what a character wants, what they’re trying not to show, and what changes their tactic. Try one playable adjustment before rewriting.
+
 **Choose where to start:**
 
 - **Elara in Chat:** In ChatGPT, select `@PlotPickle Studio` and ask to open **Home**. Stay in the conversation to brainstorm, get feedback, or work through a lesson. The plugin reaches Studio tools through hosted MCP. Available panels depend on your ChatGPT account and where you’re using it.
@@ -134,9 +136,9 @@ The architecture includes two complementary feedback loops: the creator learns t
 
 | Surface | Version | Scope |
 | --- | --- | --- |
-| Private ChatGPT plugin | **2.1.26** | Conversation-first guidance and exact saved BEAT handoff; existing motion, review and writing skills retained |
-| Hosted Workspace | **2.1.26** | After asking Elara about a saved beat, follow the read-only Studio handoff. Storyboard groups Write, Board & Review, Edit & Play and Production. Each area returns to Storyboard. Pitch Edit retains picture-only cutting. Studio starts at /studio; old /home links redirect. Meet Elara offers REEL and ONCE and a copyable six-question story starter. Library separates Studio stories from ChatGPT Space references. [Workspace Reports](https://plotpickle.com/studio/reports) displays the latest saved review; Learn includes the revised Dialogue lesson #99 |
-| MCP connection | **2.1.26** | Same Studio connection; read-only handoff to the exact saved BEAT. |
+| Private ChatGPT plugin | **2.1.27** | Conversation-first guidance and exact saved BEAT handoff; existing motion, review and writing skills retained |
+| Hosted Workspace | **2.1.27** | After asking Elara about a saved beat, follow the read-only Studio handoff. Storyboard groups Write, Board & Review, Edit & Play and Production. Each area returns to Storyboard. Pitch Edit retains picture-only cutting. Studio starts at /studio; old /home links redirect. Meet Elara offers REEL and ONCE and a copyable six-question story starter. Library separates Studio stories from ChatGPT Space references. [Workspace Reports](https://plotpickle.com/studio/reports) displays the latest saved review and offers a read-only scoring reference under **Show rubric**; Learn includes Visual Storytelling lesson #100, Stage the Shot, Check the Clip |
+| MCP connection | **2.1.27** | Same Studio connection; read-only handoff to the exact saved BEAT. |
 
 Ask Elara for a scored screenplay review in ChatGPT. The headline shows the score out of 100 and its band. Ask **Show rubric** for all six criteria, weights, grading examples and five bands. Placement uses the exact weighted score before rounding. For example, 8.575 gives **86/100 · SOLID PICK** and 8.600 gives **86/100 · STRONG PICK**. [Read the rubric](skills/plotpickle-reports/references/rubric.md).
 
@@ -152,9 +154,9 @@ Download the plug-in ZIP and its matching checksum from the release's Assets. Th
 
 | Release surface | Version | Scope |
 | --- | --- | --- |
-| Private PlotPickle Studio plugin | **2.1.26** | Conversation-first guidance and exact saved BEAT handoff |
-| Hosted PlotPickle Studio and MCP | **2.1.26** | Open the exact saved BEAT from Chat; four focused areas still return to Storyboard. Pitch Edit retains local silent MP4 cuts. Library opens saved stories by title and hands off reference-only files to ChatGPT. Reports displays the latest saved review; Learn includes the revised Dialogue lesson #99 |
-| Public GitHub ZIP | **2.1.26** | [Download the ZIP](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/v2.1.26/PlotPickle-Studio-2.1.26.zip) · [SHA-256](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/v2.1.26/SHA256SUMS.txt) |
+| Private PlotPickle Studio plugin | **2.1.27** | Conversation-first guidance and exact saved BEAT handoff |
+| Hosted PlotPickle Studio and MCP | **2.1.27** | Open the exact saved BEAT from Chat; four focused areas still return to Storyboard. Pitch Edit retains local silent MP4 cuts. Library opens saved stories by title and hands off reference-only files to ChatGPT. Reports displays the latest saved review and offers a read-only scoring reference under **Show rubric**; Learn includes Visual Storytelling lesson #100, Stage the Shot, Check the Clip |
+| Public GitHub ZIP | **2.1.27** | [Download the ZIP](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/v2.1.27/PlotPickle-Studio-2.1.27.zip) · [SHA-256](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/v2.1.27/SHA256SUMS.txt) |
 
 [View release history](CHANGELOG.md)
 
@@ -168,7 +170,7 @@ Open your Dot in ChatGPT (called Elara in this guide) and paste the prompt below
 
 ```text
 Help me install PlotPickle Studio as a personal ChatGPT plugin. Use the official release:
-https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/tag/v2.1.26
+https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/tag/v2.1.27
 Show me which plugin ZIP and SHA-256 checksum to download from Assets, not GitHub’s
 “Source code” ZIP. Help me verify the checksum before installing.
 
@@ -195,9 +197,9 @@ If PlotPickle Studio is already listed under **Plugins → Personal → Created 
 5. Open **Plugins → Personal** and select **PlotPickle Studio** under **Created by you**. Choose **Install plugin** or **+**, if shown. Review the permissions and follow the sign-in prompts to authorize the Studio connection if asked.
 6. Start a fresh ChatGPT conversation. Type `@PlotPickle Studio`, select the plugin, and ask **Open Studio HOME**.
 
-The v2.0.57 and v2.0.58 releases are superseded by v2.0.59. The archived v2.0.55 ZIP uses a retired Studio connection and should not be used for new installations. Check GitHub Releases for future updates. ([GitHub Releases](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/tag/v2.1.26))
+The v2.0.57 and v2.0.58 releases are superseded by v2.0.59. The archived v2.0.55 ZIP uses a retired Studio connection and should not be used for new installations. Check GitHub Releases for future updates. ([GitHub Releases](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/tag/v2.1.27))
 
-The current downloadable package uses the existing Studio connection. The latest published release includes the package version and checksum. Ordinary Chat verification of exact approved-reference delivery and Save → Lock is pending post-install testing. Connected Services lists PlotPickle Studio and ChatGPT Space; optional providers are managed through their own ChatGPT plugins. Save → Lock is designed to verify the exact PPF and original image in the private Studio working copy. Read the release notes for checks that ran and any remaining host-specific limits. Setup depends on account permissions and access to the Studio connection. ([Public ZIP release v2.1.26](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/tag/v2.1.26))
+The current downloadable package uses the existing Studio connection. The latest published release includes the package version and checksum. Ordinary Chat verification of exact approved-reference delivery and Save → Lock is pending post-install testing. Connected Services lists PlotPickle Studio and ChatGPT Space; optional providers are managed through their own ChatGPT plugins. Save → Lock is designed to verify the exact PPF and original image in the private Studio working copy. Read the release notes for checks that ran and any remaining host-specific limits. Setup depends on account permissions and access to the Studio connection. ([Public ZIP release v2.1.27](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/tag/v2.1.27))
 
 [OpenAI’s plugin installation and setup instructions](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt)
 

@@ -1,6 +1,6 @@
 {
   "schema": "plotpickle.engineering.release-index.v1",
-  "currentVersion": "2.1.26",
+  "currentVersion": "2.1.27",
   "storagePolicy": {
     "customArchivesPerRelease": 0,
     "bundlePrivateProjectAssets": false,
@@ -1580,6 +1580,31 @@
       "deploymentVerified": false,
       "evidence": "The exact public candidate a0178003fbed88364e9e4221192cda054fff4bf0 passed download build, release sync and production design CI; packaging verified content/checksum and kept the existing OAuth connection. Hosted candidate 4c3f7dc97c50034e9e35cf3871c881de401ec5d9 passed 35 focused tests, including approved Elara route, fresh project-free navigation, exact saved-BEAT handoff contract, public link alignment and a stale-build rejection. Private plugin overlay preserves existing scope and connection. The version is locked for controlled release, not yet verified on all live surfaces; native Chat panel rendering remains unverified.",
       "recordDigest": "63a22f5a16ab48b3ab1cec12be675675e0a756bab535c26415c70f202e0d1d36"
+    },
+    {
+      "version": "2.1.27",
+      "state": "DRAFT",
+      "change": "Ship Visual Storytelling lesson 100 and the optional Actor Pass, with a read-only screenplay scoring reference in hosted Workspace Reports.",
+      "surfaceLockRefs": [
+        "PP-SKIN-V2-HOME-LOCK-2026-12-11-02"
+      ],
+      "patternRefs": [
+        "skills/plotpickle-reports/references/rubric.md",
+        "skills/plotpickle-director/references/actor-pass.md"
+      ],
+      "inventionRefs": [],
+      "patentFilingRefs": [],
+      "checks": {
+        "unit": false,
+        "integration": false,
+        "preservation": false
+      },
+      "sourceFingerprint": "",
+      "ownerReleaseApproval": "",
+      "rollbackRef": "Known-good Site v149 and private plugin v2.1.26; use the verified public v2.1.26 ZIP and matching checksum.",
+      "deploymentVerified": false,
+      "evidence": "Candidate only; owner scope and exact hosted/private acceptance must be recorded before locking.",
+      "recordDigest": "96a8a423839b6ab0605f48304ebedb120f5dd99690515c82ebbb464dff612ff9"
     }
   ]
 }

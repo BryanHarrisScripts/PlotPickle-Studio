@@ -1,4 +1,12 @@
-# PlotPickle Studio 2.1.26 release notes
+# PlotPickle Studio 2.1.27 release notes
+
+Learn adds Visual Storytelling lesson #100, Stage the Shot, Check the Clip. The optional Actor Pass tests one playable adjustment before rewriting; Structure lesson #28 adds an optional escalation exercise. In hosted Workspace, Reports → Show rubric is a read-only reference, not screenplay intake or scoring. This ZIP is for personal plugin installation, not a marketplace listing. No private stories or media included.
+
+[Open Studio Workspace](https://plotpickle.com/studio) · [GitHub ZIP and checksum](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/tag/v2.1.27)
+
+Rollback: retain the [2.1.26 public ZIP and checksum](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/tag/v2.1.26) and the known-good private and hosted 2.1.26 deployments.
+
+## Historical release note: PlotPickle Studio 2.1.26
 
 Develop your screenplay through conversation with Elara. In ChatGPT, use a saved Studio story you've explicitly selected and ask about a saved beat. When the beat readback verifies the exact selection, “Show me that beat in Studio” can take you to the matching Image Review / BEAT view, without changing the story. An unsaved idea or stale beat cannot generate that link.
 
