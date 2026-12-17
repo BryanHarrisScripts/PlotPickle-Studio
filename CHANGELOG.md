@@ -2,6 +2,12 @@
 
 [Back to current versions and downloads](README.md#current-release-versions)
 
+## 2.1.25
+
+- Storyboard now opens into Write, Board & Review, Edit & Play, and Production. Each area has its own tools and returns to Storyboard to switch.
+- Keeps the selected mini-block, original stills and approvals intact. Pitch Edit retains silent MP4 review and export.
+- Updates the personal plugin and the public GitHub ZIP to use the existing Studio connection. Native ChatGPT panel rendering depends on host availability.
+
 ## 2.1.15
 
 - Adds Vela for short, silent, image-to-video storyboard previews using available private cloud CPU. Ships the workflow and verified runner in the GitHub ZIP for personal-plugin installation, not model weights, a paid service, a marketplace listing, or a hosted render endpoint.

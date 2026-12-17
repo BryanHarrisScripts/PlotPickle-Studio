@@ -31,6 +31,9 @@ For routine HOME requests in ChatGPT, use the branded chat HOME template in `../
 | Explicit Open Film | `studio_check_project`, `studio_get_state`, guarded `studio_open_project` and readback | Selection must be explicit; exact source/revision |
 | Learn | `studio_list_lessons`, `studio_get_lesson` | Current published inventory; see [curriculum and capability checks](references/curriculum-and-capabilities.md) |
 | Storyboard / Review | `studio_get_state`, `studio_get_image`, `studio_get_beat` | Exact image + BEAT provenance; no fabricated media |
+
+**Storyboard navigation (2.1.25).** For the current explicitly loaded story, request the real `open_storyboard_workspace` panel when available. It opens Write (Outline and Story Map), Board & Review (Mini-Block Grid, Review Queue, Image Review), Edit & Play (Pitch Edit and Pitch Package), and Production (readiness, asset inventory and handoff). Do not switch areas silently; return to Storyboard and let the creator choose. If no story is loaded, ask them to pick a saved story in Library. If the Chat host does not render the panel, report that plainly and use only the Workspace fallback returned by the tool, or the existing Studio entry if the tool is unexposed. A tool receipt alone is not a rendered panel. Do not introduce a save, generation or approval when opening a view.
+
 | Approve / Lock / Undo | revision-guarded `studio_apply_action`, independent readback | Native Library PPF never silently changed |
 | Editor / Render | `studio_get_state`, `studio_prepare_render`, `studio_get_render` | 6 lanes, 24 fps, real draft evidence only |
 | Image / motion / music | authorized provider calls only after current prices and explicit job consent | No spend from view navigation |

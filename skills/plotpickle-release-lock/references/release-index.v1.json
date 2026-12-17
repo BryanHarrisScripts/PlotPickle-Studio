@@ -1,6 +1,6 @@
 {
   "schema": "plotpickle.engineering.release-index.v1",
-  "currentVersion": "2.1.23",
+  "currentVersion": "2.1.25",
   "storagePolicy": {
     "customArchivesPerRelease": 0,
     "bundlePrivateProjectAssets": false,
@@ -1532,6 +1532,30 @@
       "deploymentVerified": false,
       "evidence": "29 tests passed, including the six questions, mode-specific handoffs, compact commands, no automatic sends and existing Studio routes. Hosted build retained 52 marketing files. No story data, MCP package or ZIP changes.",
       "recordDigest": "fe5cd8222ad229b3368a48e08a6548991e1b1670e6bd2c6b4af99632293e478f"
+    },
+    {
+      "version": "2.1.25",
+      "state": "LOCKED",
+      "change": "Make the four-area Storyboard navigation the default in hosted Studio; update current Studio connector and the existing personal plugin and GitHub download.",
+      "surfaceLockRefs": [
+        "PP-SKIN-V2-HOME-LOCK-2026-12-11-02"
+      ],
+      "patternRefs": [
+        "skills/plotpickle-studio/SKILL.md"
+      ],
+      "inventionRefs": [],
+      "patentFilingRefs": [],
+      "checks": {
+        "unit": true,
+        "integration": true,
+        "preservation": true
+      },
+      "sourceFingerprint": "baa94a8ce7bbbfab4216419974a9c0eb0be99c8f6b99d5cb7eac6c876e07c94a",
+      "ownerReleaseApproval": "December 16, 2026: Bryan explicitly approved production and requested synchronized versions, README, ZIP, websites, and a post-release health check.",
+      "rollbackRef": "Sites version 143, source 7a927932920e1988727210a6d40507372af87c48; private plug-in 2.1.15 and GitHub v2.1.15 remain intact.",
+      "deploymentVerified": false,
+      "evidence": "Four-area integration and fixture navigation/cut verified; signed-in production pilot had no screenplay, still or Studio revision changes. This lock does not assert native ChatGPT panel rendering on every client; the exact final builds and their deployment are checked separately.",
+      "recordDigest": "880478d7d3a54dda4bef529b69a11278cb5dccfc0a01b158ed946a2aa76aa69b"
     }
   ]
 }
