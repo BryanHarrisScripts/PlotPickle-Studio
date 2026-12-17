@@ -4,8 +4,8 @@
     "id": "visual-storytelling",
     "title": "Visual Storytelling"
   },
-  "lessonCount": 5,
-  "sourceCount": 5,
+  "lessonCount": 6,
+  "sourceCount": 6,
   "lessons": [
     {
       "id": "early-visual-development",
@@ -475,6 +475,101 @@
           "title": "Watch A and B: The Lighthouse",
           "url": "https://plotpickle.com/learn/hold-or-cut/",
           "content": "Original silent comparison with a separate timing reveal."
+        }
+      ]
+    },
+    {
+      "id": "stage-the-shot-check-the-clip",
+      "number": 100,
+      "topic": "visual-storytelling",
+      "title": "Stage the Shot, Check the Clip",
+      "duration": "10–15 min",
+      "overview": "Turn a fictional hotel-key handoff into a ten-second scene. Make one change to who sees the room number, then check what the resulting clip actually communicates.",
+      "objectives": [
+        "Name one thing the audience should understand by the end of a beat.",
+        "Plan an opening frame and timed changes in performance, camera and sound.",
+        "Compare two versions against their different story intentions without changing everything at once."
+      ],
+      "sections": [
+        {
+          "heading": "1. Decide what the beat does",
+          "paragraphs": [
+            "At a quiet hotel desk, a clerk slides a key toward a guest and covers the number on its tag. In both versions the audience glimpses room 214; the question is whether the guest saw it too. If the guest saw it, their stillness can read as a decision not to reveal what they know. If they missed it, the clerk controls the information.",
+            "Before planning the shot, write one sentence: By the end, the viewer should know that the guest did (or did not) see the room number."
+          ]
+        },
+        {
+          "heading": "2. Stage ten seconds",
+          "points": [
+            "0–3 seconds: Start in a steady angle that can show the clerk's hand, the tag and the guest's eyeline. The guest is looking at the clerk.",
+            "3–6 seconds: The key slides into view. Give the audience a readable glimpse of 214. In A, the guest looks down just before the clerk covers it. In B, the guest looks down just after. Keep the framing, length and clerk's timing the same.",
+            "6–10 seconds: Hold long enough to see where the guest looks next. Keep the key and the clerk's hand in the same position. End on the consequence of who knows, not on an explanation."
+          ]
+        },
+        {
+          "heading": "3. Give sound one job",
+          "paragraphs": [
+            "Use one foreground sound: the key scraping on the counter, at the same moment in both versions. If you use room tone, keep it constant. Leave dialogue and music out on the first pass. Foley makes the physical action audible; ambience makes the room feel occupied; a line or a score can change what the audience infers. Add one only if it serves a purpose the picture and the key sound don't already serve."
+          ]
+        },
+        {
+          "heading": "4. Watch before you explain",
+          "paragraphs": [
+            "Film two quick takes with a phone or make two motion drafts. If you only have storyboard frames or a timed read-through, use them to test the plan and mark playback as untested. Show the versions without explaining the difference. Ask: Did the guest see the number? What made you think so, and when? Watch once muted to see whether the eyelines alone tell the story; then replay with sound and note what the scrape draws your attention to.",
+            "Record a time and the visible or audible evidence. If both versions read the same, change just the timing of the guest's glance, the clarity of the tag or the hold. Retest before changing the script or adding narration."
+          ]
+        }
+      ],
+      "definitions": [
+        {
+          "term": "Eyeline",
+          "meaning": "Where a character appears to be looking on screen."
+        },
+        {
+          "term": "Foley",
+          "meaning": "A performed or recreated sound matched to an action on screen."
+        },
+        {
+          "term": "Room tone",
+          "meaning": "The quiet background sound of a space when no one is speaking."
+        }
+      ],
+      "example": {
+        "title": "The hotel key",
+        "text": "Version A: The guest looks down before the clerk covers the room tag. Version B: The guest looks down after it is covered. The key, room, camera and scrape are unchanged."
+      },
+      "checklist": [
+        "State the intended viewer takeaway before watching.",
+        "Change only when the guest looks.",
+        "Record one time and one piece of visible or audible evidence."
+      ],
+      "mistakes": [
+        "Assuming the audience saw a prop merely because it was in frame.",
+        "Changing the performance, camera and sound simultaneously.",
+        "Giving a storyboard credit for motion you haven't watched."
+      ],
+      "exercise": "Make or sketch both ten-second versions. For each, note the planned beat, what a viewer actually noticed, and the one change you would test next.",
+      "apply": "Visual Storytelling in REEL or ONCE. Fictional exercise; no saved project required.",
+      "tags": [
+        "visual storytelling",
+        "motion",
+        "blocking",
+        "Foley",
+        "continuity",
+        "clip review"
+      ],
+      "original": {
+        "number": 100,
+        "path": "PlotPickle Studio original exercises"
+      },
+      "sources": [
+        {
+          "id": "scriptflow-draft-craft-reference",
+          "title": "ScriptFlow: Draft Craft",
+          "url": "https://github.com/taruma/ScriptFlow/blob/main/.agents/skills/auteur-script/references/draft-craft.md",
+          "content": "Workflow reference for separating a scene's staging from its timed execution. The hotel-key scene and lesson are original PlotPickle material; no source code, syntax, media or provider integration is used.",
+          "usage": "reference only",
+          "evidenceLimit": "Not evidence of what an audience saw, or a dependency for this lesson."
         }
       ]
     }
