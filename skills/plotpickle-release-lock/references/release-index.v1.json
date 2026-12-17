@@ -1,6 +1,6 @@
 {
   "schema": "plotpickle.engineering.release-index.v1",
-  "currentVersion": "2.1.30",
+  "currentVersion": "2.1.31",
   "storagePolicy": {
     "customArchivesPerRelease": 0,
     "bundlePrivateProjectAssets": false,
@@ -165,7 +165,7 @@
     {
       "version": "2.0.68",
       "state": "TESTED",
-      "change": "Expand LEARN with Screenplay Study and add Elara’s six creative disciplines",
+      "change": "Expand LEARN with Screenplay Study and add Elara\u2019s six creative disciplines",
       "surfaceLockRefs": [
         "PP-SKIN-V2-HOME-LOCK-2026-11-13-01"
       ],
@@ -1677,6 +1677,31 @@
       "evidence": "Candidate Site 175, 27 automated tests, seven Chat iframe destinations, browser readback of attached and missing MP4, 73 second silent Flight Deck cut and registered two-shot assembly in a fictional workspace.",
       "recordDigest": "8593b3ed5a6c2ada25fa24d9f32ba6e9eb5ed5c7fb4f22be03f99f0f926140ee",
       "ownerReleaseApproval": "December 17, 2026: Bryan selected Publish and verify the final Storyboard (Sentinel_a3fb8c2a77008191a8fd1eac22cbd4a7)."
+    },
+    {
+      "version": "2.1.31",
+      "state": "LOCKED",
+      "change": "Caden II stock-voice table reads in ChatGPT Work and a Workspace Narration handoff.",
+      "surfaceLockRefs": [
+        "PP-SKIN-V2-HOME-LOCK-2026-12-11-02"
+      ],
+      "patternRefs": [
+        "skills/plotpickle-caden-ii/SKILL.md",
+        "skills/plotpickle-studio/SKILL.md"
+      ],
+      "inventionRefs": [],
+      "patentFilingRefs": [],
+      "checks": {
+        "unit": true,
+        "integration": true,
+        "preservation": true
+      },
+      "sourceFingerprint": "d269e8a5c9619afd9411802223f2d992d0d5fbeec26e83ea67a546270256750b",
+      "ownerReleaseApproval": "December 17, 2026: Bryan requested moving the tested Kitten voice feature into production in the existing plugin (Sentinel_36d4ce10b42c8191b52aeb39ba720685) and named the separate option Caden II (Sentinel_9d9e51708a6c81918765cfffb87b9829).",
+      "rollbackRef": "Hosted Site 175 source 286faaec2c3746fd23694a821275e7aae6b0f5b3; private plugin and public ZIP v2.1.30.",
+      "deploymentVerified": false,
+      "evidence": "Pinned CPU KittenTTS synthetic three-voice five-line WAV clean decode; invalid and uncast cues rejected; hosted source 36aefbeee995d725e47d813f810d0f179b696513 browser fixture preserved original Caden preview and seven handoffs and copied only a generic prompt with no project writes.",
+      "recordDigest": "e61e1947650b97826f4d65367569dc8f6269cee61569434219fb063313461672"
     }
   ]
 }

@@ -1,0 +1,30 @@
+{
+  "schema": "plotpickle.caden-ii.v1",
+  "cast": {
+    "Action": "Eleanor",
+    "Mira": "Iris",
+    "Leon": "Vincent"
+  },
+  "cues": [
+    {
+      "speaker": "Action",
+      "text": "At the empty station, Mira sets a paper cup on the bench."
+    },
+    {
+      "speaker": "Mira",
+      "text": "You said the last train would wait."
+    },
+    {
+      "speaker": "Leon",
+      "text": "I said I would."
+    },
+    {
+      "speaker": "Mira",
+      "text": "Then why are you still standing on the other side?"
+    },
+    {
+      "speaker": "Action",
+      "text": "Leon steps over the painted line."
+    }
+  ]
+}
