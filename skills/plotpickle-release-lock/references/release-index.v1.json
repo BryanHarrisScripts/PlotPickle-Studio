@@ -1,6 +1,6 @@
 {
   "schema": "plotpickle.engineering.release-index.v1",
-  "currentVersion": "2.1.28",
+  "currentVersion": "2.1.29",
   "storagePolicy": {
     "customArchivesPerRelease": 0,
     "bundlePrivateProjectAssets": false,
@@ -1629,6 +1629,30 @@
       "deploymentVerified": false,
       "evidence": "Hosted candidate Site 171, source 2c890eab949ea5246cba20cf32c77f67da510dec. 25 automated tests and the browser fixture verified persistent Workspace tabs, Screenplay scopes and all five Chat iframe destinations with zero story writes. Real installed Chat acceptance is a separate check.",
       "recordDigest": "6c735d2c83bc0fb98d7ba49d80c5b605792ef8586fc2c4d0375eb4912e9743ce"
+    },
+    {
+      "version": "2.1.29",
+      "state": "LOCKED",
+      "change": "Make Audio its own Storyboard view and keep Create Video focused on the preview, six tracks, and silent picture trim; coordinate distribution and documentation.",
+      "surfaceLockRefs": [
+        "PP-SKIN-V2-HOME-LOCK-2026-12-11-02"
+      ],
+      "patternRefs": [
+        "skills/plotpickle-studio/SKILL.md"
+      ],
+      "inventionRefs": [],
+      "patentFilingRefs": [],
+      "checks": {
+        "unit": true,
+        "integration": true,
+        "preservation": true
+      },
+      "sourceFingerprint": "c4852661bb99e1bca90bfe2af9b6a19c115e73bd95e31daf485510b51434c5b9",
+      "ownerReleaseApproval": "December 17, 2026: Bryan selected Publish and sync the simpler Storyboard (Sentinel_33fb9b2a6c7c8191afb5c43b22582286).",
+      "rollbackRef": "Hosted Site revision 172 commit 3d5b492c51941e46c43712488ff35e0fd1408e23; private package and verified GitHub ZIP v2.1.28 remain separately available.",
+      "deploymentVerified": false,
+      "evidence": "25 hosted tests, fixture walkthrough of six Chat handoffs and Workspace navigation, verified 73-second silent Flight Deck export with no project writes, and version-only hosted re-test against Site 174 candidate 3f88fbcf46a23184903ef235a0ab84b49ac497ed.",
+      "recordDigest": "985c8f7a1e6b048a0d01d7fe369cd2d33879b4dcd94d65122e1d15d490fc5a39"
     }
   ]
 }
