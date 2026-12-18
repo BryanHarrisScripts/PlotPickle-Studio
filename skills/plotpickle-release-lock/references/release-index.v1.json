@@ -1,6 +1,6 @@
 {
   "schema": "plotpickle.engineering.release-index.v1",
-  "currentVersion": "2.1.33",
+  "currentVersion": "2.1.34",
   "storagePolicy": {
     "customArchivesPerRelease": 0,
     "bundlePrivateProjectAssets": false,
@@ -1753,6 +1753,32 @@
       "deploymentVerified": false,
       "evidence": "Hosted candidate f7986e676a3aa0fe0faf32d36464385e574256ed passed 24 tests; signed-in QA passed desktop layout, grouped routes, and synthetic Block edit/isolation/undo. Chat Workspace handoff contract tested locally; deploy and native Chat client not yet verified.",
       "recordDigest": "59605a463878c42e0c917fa8ec1151fd61f2178228ca05054cc1cc1172288043"
+    },
+    {
+      "version": "2.1.34",
+      "state": "LOCKED",
+      "change": "Screenplay reader sections, compact shot review and paired Storyboard header controls",
+      "surfaceLockRefs": [
+        "PP-SKIN-V2-HOME-LOCK-2026-12-11-02",
+        "PP-SKIN-V1-STORYBOARD-APPROVAL-2026-11-09-01"
+      ],
+      "patternRefs": [
+        "PP-ENG-UI-001",
+        "skills/plotpickle-surface-library/references/registry.v1.json"
+      ],
+      "inventionRefs": [],
+      "patentFilingRefs": [],
+      "checks": {
+        "unit": true,
+        "integration": true,
+        "preservation": true
+      },
+      "sourceFingerprint": "c4ae8ca8e2bb50ab8f852326b06c058f28e121339cc143dfc97e998dc1baa788",
+      "ownerReleaseApproval": "2026-12-18 15:50 America/Toronto: Bryan requested version 2.1.34 with less scrolling, screenplay page navigation, and paired header controls.",
+      "rollbackRef": "Hosted Site v182 at f7986e676a3aa0fe0faf32d36464385e574256ed; private splugrel_6b2595da153c8191a433200caafe702b; public v2.1.33.",
+      "deploymentVerified": false,
+      "evidence": "Host candidate a437ede08fc631ccef6162fee574e5ab88a1f500, 26 automated checks. Signed-in synthetic QA verified pager empty boundary, unchanged tools, paired header positions, relevant shot tabs and expandable details. Multi-section coverage passed automated tests; release state not yet verified.",
+      "recordDigest": "e4a03390c7af89fec689680c1bfccaff45118bd215d5d747b907f2b81f4996c0"
     }
   ]
 }

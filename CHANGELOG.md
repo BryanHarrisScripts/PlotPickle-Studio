@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.1.34
+
+Studio makes it easier to read a screenplay and review a shot without scrolling through the whole page. Use Previous and Next in the Screenplay reader. The reader labels these chunks as numbered reading sections, not printed screenplay pages. Beat, Prompt, and Continuity keep their main information in view and place longer supporting detail behind disclosures. On Storyboard, the Studio logo sits above Back, and the Storyboard label sits above Refresh. Existing project-wide Editor, Block still holds and Undo, and browser-only silent MP4 cutter are unchanged. Chat continues to hand off to signed-in Studio.
+
 ## 2.1.33
 
 Storyboard now groups work into Develop, Make, Edit, and Share in signed-in Studio. Start by choosing a saved story in Library. Chat hands off to Workspace; it does not edit natively. Edit adds a separate Block still draft with hold lengths and Undo. The project-wide Editor and browser-local silent cutter remain available separately. This release does not add Block motion, audio mixing, or MP4 export. The ZIP installs privately and contains no private project files.
