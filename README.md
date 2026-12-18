@@ -110,7 +110,7 @@ ELARA IN WORKSPACE · plotpickle.com/studio
 
 Existing saved links remain available: [Beat Sheet / Story Map](https://plotpickle.com/studio?surface=map) · [Shot Grid / Image Review](https://plotpickle.com/studio?surface=grid) · [Beat Sheet](https://plotpickle.com/studio?surface=outline).
 
-The selected story and its saved revision are shown in Workspace. First Read is optional under Story. Existing Treatment, Beat Sheet, and production references remain accessible. The Block picture draft changes registered still hold lengths with its own Undo, without changing the old timeline. Use the separate project-wide Editor or browser-only silent MP4 cutter for their existing workflows. Chat opens signed-in Workspace for these views; Elara’s question can be copied without automatically sending the script.
+The selected story and its saved revision are shown in Workspace. Screenplay has Previous and Next controls. Shot review keeps the selected Beat, Prompt, or Continuity information up front, with supporting details available on demand. First Read is optional under Story. Existing Treatment, Beat Sheet, and production references remain accessible. The Block picture draft changes registered still hold lengths with its own Undo, without changing the old timeline. Use the separate project-wide Editor or browser-only silent MP4 cutter for their existing workflows. Chat opens signed-in Workspace for these views; Elara’s question can be copied without automatically sending the script.
 
 <a name="plotpickle-studio-architecture--workflow"></a>
 
@@ -136,9 +136,9 @@ The architecture includes two complementary feedback loops: the creator learns t
 
 | Surface | Version | Scope |
 | --- | --- | --- |
-| Private ChatGPT plugin | **2.1.33** | Storyboard handoff to signed-in Studio; Learn coaching is retained |
-| Hosted Workspace | **2.1.33** | Develop, Make, Edit, Share; existing tools retained. |
-| MCP connection | **2.1.33** | Verified Workspace link; no native Chat editing. |
+| Private ChatGPT plugin | **2.1.34** | Storyboard handoff to signed-in Studio; Learn coaching is retained |
+| Hosted Workspace | **2.1.34** | Develop, Make, Edit, Share; existing tools retained. |
+| MCP connection | **2.1.34** | Verified Workspace link; no native Chat editing. |
 
 Ask Elara for a scored screenplay review in ChatGPT. The headline shows the score out of 100 and its band. Ask **Show rubric** for all six criteria, weights, grading examples and five bands. Placement uses the exact weighted score before rounding. For example, 8.575 gives **86/100 · SOLID PICK** and 8.600 gives **86/100 · STRONG PICK**. [Read the rubric](skills/plotpickle-reports/references/rubric.md).
 
@@ -158,9 +158,9 @@ Download the plug-in ZIP and its matching checksum from the release's Assets. Th
 
 | Release surface | Version | Scope |
 | --- | --- | --- |
-| Private PlotPickle Studio plugin | **2.1.33** | Same private package and Studio connection |
-| Hosted PlotPickle Studio and MCP | **2.1.33** | Grouped navigation in Workspace; read-only launch in Chat. |
-| Public GitHub ZIP | **2.1.33** | [Download the ZIP](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/v2.1.33/PlotPickle-Studio-2.1.33.zip) · [SHA-256](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/v2.1.33/SHA256SUMS.txt) |
+| Private PlotPickle Studio plugin | **2.1.34** | Same private package and Studio connection |
+| Hosted PlotPickle Studio and MCP | **2.1.34** | Grouped navigation in Workspace; read-only launch in Chat. |
+| Public GitHub ZIP | **2.1.34** | [Download the ZIP](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/v2.1.34/PlotPickle-Studio-2.1.34.zip) · [SHA-256](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/v2.1.34/SHA256SUMS.txt) |
 
 [View release history](CHANGELOG.md)
 
@@ -174,7 +174,7 @@ Open your Dot in ChatGPT (called Elara in this guide) and paste the prompt below
 
 ```text
 Help me install PlotPickle Studio as a personal ChatGPT plugin. Use the official release:
-https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/tag/v2.1.33
+https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/tag/v2.1.34
 Show me which plugin ZIP and SHA-256 checksum to download from Assets, not GitHub’s
 “Source code” ZIP. Help me verify the checksum before installing.
 
@@ -201,9 +201,9 @@ If PlotPickle Studio is already listed under **Plugins → Personal → Created 
 5. Open **Plugins → Personal** and select **PlotPickle Studio** under **Created by you**. Choose **Install plugin** or **+**, if shown. Review the permissions and follow the sign-in prompts to authorize the Studio connection if asked.
 6. Start a fresh ChatGPT conversation. Type `@PlotPickle Studio`, select the plugin, and ask **Open Studio HOME**.
 
-The v2.0.57 and v2.0.58 releases are superseded by v2.0.59. The archived v2.0.55 ZIP uses a retired Studio connection and should not be used for new installations. Check GitHub Releases for future updates. ([GitHub Releases](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/tag/v2.1.33))
+The v2.0.57 and v2.0.58 releases are superseded by v2.0.59. The archived v2.0.55 ZIP uses a retired Studio connection and should not be used for new installations. Check GitHub Releases for future updates. ([GitHub Releases](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/tag/v2.1.34))
 
-The current downloadable package uses the existing Studio connection. The latest published release includes the package version and checksum. Ordinary Chat verification of exact approved-reference delivery and Save → Lock is pending post-install testing. Connected Services lists PlotPickle Studio and ChatGPT Space; optional providers are managed through their own ChatGPT plugins. Save → Lock is designed to verify the exact PPF and original image in the private Studio working copy. Read the release notes for checks that ran and any remaining host-specific limits. Setup depends on account permissions and access to the Studio connection. ([Public ZIP release v2.1.33](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/tag/v2.1.33))
+The current downloadable package uses the existing Studio connection. The latest published release includes the package version and checksum. Ordinary Chat verification of exact approved-reference delivery and Save → Lock is pending post-install testing. Connected Services lists PlotPickle Studio and ChatGPT Space; optional providers are managed through their own ChatGPT plugins. Save → Lock is designed to verify the exact PPF and original image in the private Studio working copy. Read the release notes for checks that ran and any remaining host-specific limits. Setup depends on account permissions and access to the Studio connection. ([Public ZIP release v2.1.34](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/tag/v2.1.34))
 
 [OpenAI’s plugin installation and setup instructions](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt)
 
