@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.1.32
+
+Learn adds opt-in conversational coaching with Elara. Start with Hold or Cut? Elara asks one question at a time and helps you test your own choices, without grading, rewriting, or opening a project. Caden, Caden II, and Storyboard remain unchanged.
+
 ## 2.1.31
 
 Caden II adds a private, multi-voice scene table read via KittenTTS 2 Mini on cloud CPU. Workspace Narration has a safe, text-only handoff to the existing plugin in ChatGPT Work. Caden narration is unchanged. No new paid API or project writes.

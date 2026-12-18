@@ -1,6 +1,6 @@
 {
   "schema": "plotpickle.engineering.release-index.v1",
-  "currentVersion": "2.1.31",
+  "currentVersion": "2.1.32",
   "storagePolicy": {
     "customArchivesPerRelease": 0,
     "bundlePrivateProjectAssets": false,
@@ -165,7 +165,7 @@
     {
       "version": "2.0.68",
       "state": "TESTED",
-      "change": "Expand LEARN with Screenplay Study and add Elara\u2019s six creative disciplines",
+      "change": "Expand LEARN with Screenplay Study and add Elara’s six creative disciplines",
       "surfaceLockRefs": [
         "PP-SKIN-V2-HOME-LOCK-2026-11-13-01"
       ],
@@ -1702,6 +1702,31 @@
       "deploymentVerified": false,
       "evidence": "Pinned CPU KittenTTS synthetic three-voice five-line WAV clean decode; invalid and uncast cues rejected; hosted source 36aefbeee995d725e47d813f810d0f179b696513 browser fixture preserved original Caden preview and seven handoffs and copied only a generic prompt with no project writes.",
       "recordDigest": "e61e1947650b97826f4d65367569dc8f6269cee61569434219fb063313461672"
+    },
+    {
+      "version": "2.1.32",
+      "state": "LOCKED",
+      "change": "Add opt-in conversational Elara coaching to Learn without project access or grading.",
+      "surfaceLockRefs": [
+        "PP-SKIN-V2-HOME-LOCK-2026-12-11-02"
+      ],
+      "patternRefs": [
+        "skills/plotpickle-creative/references/learn-coaching.md",
+        "skills/plotpickle-elara/SKILL.md"
+      ],
+      "inventionRefs": [],
+      "patentFilingRefs": [],
+      "checks": {
+        "unit": true,
+        "integration": true,
+        "preservation": true
+      },
+      "sourceFingerprint": "33a8e79ba28d5fbbbc86436caf1946d7711b892899d2a034de1752c438999ae7",
+      "ownerReleaseApproval": "December 18, 2026: Bryan approved production once coaching verification is ready, followed by coordinated health checks (Sentinel_aae275c924ec819192ac7750ba60f48a).",
+      "rollbackRef": "Sites 177 source bdfc2ba76a4aa229080436d9dc0e84fb56509542; private plugin release splugrel_6b2463dfed5c81919fd8e5d1a946803b and public GitHub ZIP 2.1.31.",
+      "deploymentVerified": false,
+      "evidence": "Exact published Hold or Cut? lesson read-only; independent synthetic conversation tested learner choice, hints, pivots, no scoring, fallback, and opt-out; package validation and curriculum checks; isolated Site routes and auth checks passed, saved Site 178 cb15001dc88410d67c67acec141127ef97161c52. Native installed Chat and authenticated live verification remain post-publication checks; neither is represented as passed.",
+      "recordDigest": "179bf75c33b45abb925967a32a2ae8320e95d1a7fd702d7e1a7aefbf03bf2386"
     }
   ]
 }
