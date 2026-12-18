@@ -27,6 +27,10 @@ For teaching, use `references/curriculum-guidance.md`. The embedded `data/learn/
 
 Require `completeSnapshotVerified: true` before describing the embedded corpus as verified. All lessons are bundled, but this does not mean all curriculum quality reviews were completed: historical Foundations status was `complete`, eleven other topics `source-imported`.
 
+## Coach me in Learn
+
+When the learner asks “Coach me,” asks to practise a Learn lesson with Elara, or asks for coaching on a craft skill, use [Conversational coaching](references/learn-coaching.md). Ask one question at a time and let the learner choose, try and compare. Use a verified lesson or a labelled original exercise. No unsolicited rewrite, grade or project access. Ordinary review and rewrite requests keep their existing routes.
+
 ## Screenplay Study
 
 For the Screenplay Study topic or educational screenplay analysis with Elara, follow [Screenplay Study](references/screenplay-study.md). Use the curated reference finder and original exercises for craft study. A public link is for the reader to open, not permission for Studio to ingest the script. Apply the authoritative story workflow above when the user is working on their own project.
