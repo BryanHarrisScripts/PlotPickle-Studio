@@ -1,4 +1,8 @@
-# PlotPickle Studio 2.1.27 release notes
+# PlotPickle Studio 2.1.32 release notes
+
+## 2.1.32
+
+Learn adds opt-in conversational coaching with Elara. Start with Hold or Cut? Elara asks one question at a time and helps you test your own choices, without grading, rewriting, or opening a project. Caden, Caden II, and Storyboard remain unchanged.
 
 ## 2.1.31
 
