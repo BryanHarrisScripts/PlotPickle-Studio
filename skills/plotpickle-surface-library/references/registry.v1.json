@@ -70,13 +70,13 @@
       "dataSources": [
         "studio_list_projects",
         "studio_get_state (only if current project actually loaded)",
-        "real source PPF after authorized selection"
+        "real source PPF after authorized selection",
+        "open_studio_surface",
+        "open_storyboard_workspace"
       ],
       "template": "templates/STORYBOARD.dil.md",
       "spec": "references/surfaces/STORYBOARD.md",
       "children": [
-        "REEL",
-        "ONCE",
         "STORY_MAP",
         "MINI_BLOCK_SHOT_GRID",
         "REVIEW",
@@ -84,7 +84,7 @@
       ],
       "readOnlyEntry": true,
       "validation": [
-        "equal-weight REEL and ONCE",
+        "exact authenticated Workspace handoff, no native Chat editing",
         "actual stories only",
         "25 slots not assumed existing media"
       ]

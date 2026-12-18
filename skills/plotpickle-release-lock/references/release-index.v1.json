@@ -1,6 +1,6 @@
 {
   "schema": "plotpickle.engineering.release-index.v1",
-  "currentVersion": "2.1.32",
+  "currentVersion": "2.1.33",
   "storagePolicy": {
     "customArchivesPerRelease": 0,
     "bundlePrivateProjectAssets": false,
@@ -1727,6 +1727,32 @@
       "deploymentVerified": false,
       "evidence": "Exact published Hold or Cut? lesson read-only; independent synthetic conversation tested learner choice, hints, pivots, no scoring, fallback, and opt-out; package validation and curriculum checks; isolated Site routes and auth checks passed, saved Site 178 cb15001dc88410d67c67acec141127ef97161c52. Native installed Chat and authenticated live verification remain post-publication checks; neither is represented as passed.",
       "recordDigest": "179bf75c33b45abb925967a32a2ae8320e95d1a7fd702d7e1a7aefbf03bf2386"
+    },
+    {
+      "version": "2.1.33",
+      "state": "LOCKED",
+      "change": "Grouped Storyboard Workspace, separate Block still draft and scoped Elara handoff",
+      "surfaceLockRefs": [
+        "PP-SKIN-V2-HOME-LOCK-2026-12-11-02",
+        "PP-SKIN-V1-STORYBOARD-APPROVAL-2026-11-09-01"
+      ],
+      "patternRefs": [
+        "PP-ENG-UI-001",
+        "skills/plotpickle-surface-library/references/registry.v1.json"
+      ],
+      "inventionRefs": [],
+      "patentFilingRefs": [],
+      "checks": {
+        "unit": true,
+        "integration": true,
+        "preservation": true
+      },
+      "sourceFingerprint": "a66141d7fd4996cecb9e6b4ed4d3f4d880e7aa6451cc31d496dd31f1e3ab96d1",
+      "ownerReleaseApproval": "2026-12-18 15:14 America/Toronto: owner approved tested incremental release 2.1.33 and deferred remaining issues.",
+      "rollbackRef": "Hosted v181 73b70dfd9205ade0ebf8a7536c007648813b611c; private splugrel_6b25250c0a9081918a86c811e8800356; public v2.1.32.",
+      "deploymentVerified": false,
+      "evidence": "Hosted candidate f7986e676a3aa0fe0faf32d36464385e574256ed passed 24 tests; signed-in QA passed desktop layout, grouped routes, and synthetic Block edit/isolation/undo. Chat Workspace handoff contract tested locally; deploy and native Chat client not yet verified.",
+      "recordDigest": "59605a463878c42e0c917fa8ec1151fd61f2178228ca05054cc1cc1172288043"
     }
   ]
 }

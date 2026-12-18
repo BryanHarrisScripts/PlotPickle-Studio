@@ -1,5 +1,9 @@
 # PlotPickle Studio — Version Archive
 
+## 2.1.33
+
+Storyboard now groups work into Develop, Make, Edit, and Share in signed-in Studio. Start by choosing a saved story in Library. Chat hands off to Workspace; it does not edit natively. Edit adds a separate Block still draft with hold lengths and Undo. The project-wide Editor and browser-local silent cutter remain available separately. This release does not add Block motion, audio mixing, or MP4 export. The ZIP installs privately and contains no private project files.
+
 ## 2.1.32
 
 Learn adds opt-in conversational coaching with Elara. Start with Hold or Cut? Elara asks one question at a time and helps you test your own choices, without grading, rewriting, or opening a project. Caden, Caden II, and Storyboard remain unchanged.

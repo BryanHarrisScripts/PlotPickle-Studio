@@ -1,4 +1,8 @@
-# PlotPickle Studio 2.1.32 release notes
+# PlotPickle Studio 2.1.33 release notes
+
+## 2.1.33
+
+Storyboard now groups work into Develop, Make, Edit, and Share in signed-in Studio. Start by choosing a saved story in Library. Chat hands off to Workspace; it does not edit natively. Edit adds a separate Block still draft with hold lengths and Undo. The project-wide Editor and browser-local silent cutter remain available separately. This release does not add Block motion, audio mixing, or MP4 export. The ZIP installs privately and contains no private project files.
 
 ## 2.1.32
 
