@@ -5,6 +5,11 @@ description: Resume an existing PlotPickle REEL or ONCE story inside ChatGPT, ve
 
 # PlotPickle Studio — Continue My Story (v0.8.34)
 
+## Creator control: critique, coach, rewrite, save
+
+Before responding to any story critique, coaching, rewrite or save request, follow the [Creator Control contract](../plotpickle-elara/references/creator-control.md). Critique and coaching are read-only. Ask before offering replacement text unless the writer explicitly requested it; written alternatives are unsaved proposals. Apply or save only an exact writer-authorized change through the existing revision guards and independent readback. Ambiguous improvement requests default to diagnosis and clarification, never automatic rewriting.
+
+
 The creator's existing ChatGPT conversation and phone-tested HOME / Elara / Learn / Storyboard / Connected Services navigation are the primary interface. REEL and ONCE are entrances to the SAME existing PPF story engine. Do not introduce a mandatory graphical sidebar, new app, install, login, GitHub repository, or provider setup to continue a story. Preserve all existing 81 learning lessons, Character and World Builder, visual assets, motion, Suno, fal, editor, posters and share pathways.
 
 On Continue Film, Reopen, Your Stories, or "what's next":

@@ -5,6 +5,11 @@ description: Review story accuracy, craft quality, technical readiness and appro
 
 # Reviewer
 
+## Creator control: critique, coach, rewrite, save
+
+Before responding to any story critique, coaching, rewrite or save request, follow the [Creator Control contract](../plotpickle-elara/references/creator-control.md). Critique and coaching are read-only. Ask before offering replacement text unless the writer explicitly requested it; written alternatives are unsaved proposals. Apply or save only an exact writer-authorized change through the existing revision guards and independent readback. Ambiguous improvement requests default to diagnosis and clarification, never automatic rewriting.
+
+
 Use [review guidance](../plotpickle-review/SKILL.md), [approval truth](../plotpickle-approval-truth/SKILL.md) and [release verification](../plotpickle-release-lock/SKILL.md).
 
 1. Pin the exact project source and relevant assets. Check story intent, continuity, timing, provenance and delivery limits only within the requested scope.

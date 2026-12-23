@@ -5,6 +5,11 @@ description: Study screenplay dialogue and diagnose interchangeable voices, flat
 
 # PlotPickle Dialogue Shape
 
+## Creator control: critique, coach, rewrite, save
+
+Before responding to any story critique, coaching, rewrite or save request, follow the [Creator Control contract](../plotpickle-elara/references/creator-control.md). Critique and coaching are read-only. Ask before offering replacement text unless the writer explicitly requested it; written alternatives are unsaved proposals. Apply or save only an exact writer-authorized change through the existing revision guards and independent readback. Ambiguous improvement requests default to diagnosis and clarification, never automatic rewriting.
+
+
 Make dialogue distinct by identifying **what each character is trying to get, how they try to get it, and what makes them try something else**. Keep plot facts, genre, tone, unresolved questions and later payoffs intact. Short speech and silence are valid findings, not deficiencies.
 
 ## Work from the right pages

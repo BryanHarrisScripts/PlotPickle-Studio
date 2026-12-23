@@ -5,6 +5,11 @@ description: "Use for scored screenplay reviews, Show rubric, rubrik, screenplay
 
 # PlotPickle — Reports (v0.8.21)
 
+## Creator control: critique, coach, rewrite, save
+
+Before responding to any story critique, coaching, rewrite or save request, follow the [Creator Control contract](../plotpickle-elara/references/creator-control.md). Critique and coaching are read-only. Ask before offering replacement text unless the writer explicitly requested it; written alternatives are unsaved proposals. Apply or save only an exact writer-authorized change through the existing revision guards and independent readback. Ambiguous improvement requests default to diagnosis and clarification, never automatic rewriting.
+
+
 For scored screenplay reports and requests for the rubric, rubrik or scoring chart, follow [Screenplay rubric](references/rubric.md). Lead with score /100 and uppercase band from the exact weighted result. Offer “Show rubric” and show the full matrix on request, even without a draft. Keep standalone Cold Read ungraded. Use the rubric’s revision-coaching format for the ranked recommendations in a scored screenplay report. Run the rubric’s setup → choice → payoff check on one major turn; show it on request or within an existing ranked recommendation when it helps the writer.
 
 
