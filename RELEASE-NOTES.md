@@ -1,4 +1,8 @@
-# PlotPickle Studio 2.1.34 release notes
+# PlotPickle Studio 2.1.35 release notes
+
+## 2.1.35
+
+Learn adds three optional conversational coaching exercises: Challenge the obvious (lesson 5), Reverse the question (lesson 9), and Earn the ending (lesson 26). Elara asks one focused question at a time, gives a hint when needed, and leaves creative decisions with the writer. Critique remains read-only; alternatives and rewrites are opt-in, and nothing is saved automatically. The 100-lesson curriculum, Storyboard, Caden, and existing project records are preserved.
 
 ## 2.1.34
 

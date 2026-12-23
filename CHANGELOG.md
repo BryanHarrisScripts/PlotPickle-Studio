@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.1.35
+
+Learn adds three optional conversational coaching exercises: Challenge the obvious (lesson 5), Reverse the question (lesson 9), and Earn the ending (lesson 26). Elara asks one focused question at a time, gives a hint when needed, and leaves creative decisions with the writer. Critique remains read-only; alternatives and rewrites are opt-in, and nothing is saved automatically. The 100-lesson curriculum, Storyboard, Caden, and existing project records are preserved.
+
 ## 2.1.34
 
 Studio makes it easier to read a screenplay and review a shot without scrolling through the whole page. Use Previous and Next in the Screenplay reader. The reader labels these chunks as numbered reading sections, not printed screenplay pages. Beat, Prompt, and Continuity keep their main information in view and place longer supporting detail behind disclosures. On Storyboard, the Studio logo sits above Back, and the Storyboard label sits above Refresh. Existing project-wide Editor, Block still holds and Undo, and browser-only silent MP4 cutter are unchanged. Chat continues to hand off to signed-in Studio.

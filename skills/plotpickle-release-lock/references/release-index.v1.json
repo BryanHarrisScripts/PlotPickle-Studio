@@ -1,6 +1,6 @@
 {
   "schema": "plotpickle.engineering.release-index.v1",
-  "currentVersion": "2.1.34",
+  "currentVersion": "2.1.35",
   "storagePolicy": {
     "customArchivesPerRelease": 0,
     "bundlePrivateProjectAssets": false,
@@ -1779,6 +1779,31 @@
       "deploymentVerified": false,
       "evidence": "Host candidate a437ede08fc631ccef6162fee574e5ab88a1f500, 26 automated checks. Signed-in synthetic QA verified pager empty boundary, unchanged tools, paired header positions, relevant shot tabs and expandable details. Multi-section coverage passed automated tests; release state not yet verified.",
       "recordDigest": "e4a03390c7af89fec689680c1bfccaff45118bd215d5d747b907f2b81f4996c0"
+    },
+    {
+      "version": "2.1.35",
+      "state": "LOCKED",
+      "change": "Three original optional Learn coaching exercises in lessons 5, 9 and 26; no project mutation or unsolicited rewrite.",
+      "surfaceLockRefs": [
+        "PP-SKIN-V2-HOME-LOCK-2026-12-11-02"
+      ],
+      "patternRefs": [
+        "skills/plotpickle-creative/references/learn-coaching.md",
+        "skills/plotpickle-elara/SKILL.md"
+      ],
+      "inventionRefs": [],
+      "patentFilingRefs": [],
+      "checks": {
+        "unit": true,
+        "integration": true,
+        "preservation": true
+      },
+      "sourceFingerprint": "d3c8fb1b195f31d07c73ada57e4a65cca9743560a6b434dd461125000fdafdcc",
+      "ownerReleaseApproval": "2026-12-23 01:57 America/Toronto: Bryan selected Publish the Learn update.",
+      "rollbackRef": "Hosted Site 185 at 1213dcb4dcaefe06d55e4dde30d5c25b15aaddd1; private splugrel_6b25a00ee9b481919eea025723fd96d3; public v2.1.34.",
+      "deploymentVerified": false,
+      "evidence": "PR #201 b879b452a0c5094980295bddcf07d54fd581431d: 24 curriculum tests and complete 100-lesson/128-source integrity check. Saved Site 186 at 4aa8917db4baacc4d2fece118732d6074bc27817: 15 Learn tests and 9 Storyboard/media preservation tests passed, source build succeeded. Live authenticated lesson readback and fresh Chat behavior are not yet verified.",
+      "recordDigest": "8c6319a02757639f14c78c76afb9dc98dadbbaf0db3d80dbf4222a35ccfe7771"
     }
   ]
 }
