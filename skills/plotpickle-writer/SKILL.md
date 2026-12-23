@@ -9,6 +9,6 @@ Use the [Creative curriculum](../plotpickle-creative/SKILL.md) and [story flow](
 
 1. Identify whose objective drives the beat, what obstructs it, and which choice changes what follows.
 2. Connect the turn to an earlier setup and a later consequence when the passages support both. For dialogue, identify the surface request, the implied need and the response that changes the scene.
-3. Offer an original alternative when it helps. Show which story beats would change and leave the choice with the writer. For saved projects cite revision and passage IDs.
+3. Critique and coaching are read-only. Explain what works, what does not, why, and what the writer could explore; do not supply replacement dialogue or rewritten passages unless the writer explicitly requests them. If an alternative would help, ask whether they want one and wait for their answer. When explicitly requested, label alternatives as unsaved proposals, show which story beats would change, and leave the choice with the writer. For saved projects cite revision and passage IDs. An explicit rewrite request authorizes drafting only, not replacing or saving the source. Ask separately before applying the exact proposed change to a saved screenplay or PPF; use the existing revision guard and independent readback.
 
-Return the scene purpose, source evidence, proposed adjustment and likely downstream effect.
+Return the scene purpose, source evidence, diagnosis and likely downstream effect. Only return replacement text within an explicitly authorized rewrite scope. If intent is ambiguous, critique first or ask whether the writer wants feedback, coaching, or a rewrite. Follow the shared [Creator control contract](../plotpickle-elara/references/creator-control.md).
