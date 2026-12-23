@@ -138,6 +138,30 @@ class EmbeddedCurriculumAcceptance(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Missing or unsupported"):
                 bridge.verified_library(bridge.load_manifest(index), library)
 
+    def test_original_story_craft_coaching_exercises(self):
+        rec = bridge.verified_library(self.index, self.base)
+        lookup = {(topic['id'], lesson['id']): lesson
+                  for topic, data in rec for lesson in data['lessons']}
+        cases = [
+            ('drafting', 'concept-to-draft', 5, 'Challenge the obvious', 'six distinct possibilities'),
+            ('drafting', 'pickle-draft', 9, 'Reverse the question', 'would never reasonably do next'),
+            ('structure', '24b-reflection', 26, 'Earn the ending', 'removing luck'),
+        ]
+        for topic, lesson_id, number, title, phrase in cases:
+            lesson = lookup[(topic, lesson_id)]
+            self.assertEqual(lesson['number'], number)
+            sections = [section for section in lesson['sections']
+                        if section['heading'] == 'Coaching exercise: ' + title]
+            self.assertEqual(len(sections), 1)
+            content = ' '.join(sections[0]['paragraphs'] + sections[0]['points'])
+            self.assertIn(phrase, content)
+            self.assertIn('Original practice:', content)
+        guide = (ROOT / 'references' / 'learn-coaching.md').read_text(encoding='utf-8')
+        for _, _, _, title, _ in cases:
+            self.assertIn(title, guide)
+        self.assertIn('Critique requests remain read-only', guide)
+        self.assertIn('never unsolicited story or dialogue replacement', guide)
+
     def test_partial_library_fail_closed(self):
         with tempfile.TemporaryDirectory() as tmp:
             d=Path(tmp)

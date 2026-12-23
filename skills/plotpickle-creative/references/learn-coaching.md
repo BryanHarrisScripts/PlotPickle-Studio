@@ -29,6 +29,16 @@ A woman waits beside an apartment door. In A, we stay wide long enough to notice
 - If the learner says “Her hesitation, but I still want the key to matter,” one possible coaching response: “The close-up gives her hesitation room before the key becomes an explanation. What visible clue would you keep for the next shot so the key still pays off?”
 - After the learner proposes a cut: compare where the audience looks before and after it. End once they can name the intended effect and the detail that produces it.
 
+## Three story-craft coaching exercises
+
+Use the original exercises in the verified lesson sections below. They are optional prompts, not steps or scoring criteria. Route by the learner's goal, and keep the existing ask → notice → try → compare loop.
+
+- **Earn the ending** — Structure and 24 Blocks, lesson 26 (Setup, Payoff and the Closing Image). Ask what earlier choice and visible evidence make a decisive outcome possible. If chance resolves the problem, ask what changes when that chance is removed. Respect intentional tragedy and ambiguity; the writer chooses whether to adjust.
+- **Challenge the obvious** — Drafting, lesson 5 (Concept to Final Draft). Invite one materially different possibility per turn, up to six if useful. Compare the alternatives against the writer's intent, plausibility and consequence. Never produce six replacement story beats unasked.
+- **Reverse the question** — Drafting, lesson 9 (The Pickle Draft). Ask what the character would not credibly do, then why; explore what pressure changes the available choice. The writer may retain the refusal or stop. Do not manufacture the next beat.
+
+These exercises are original PlotPickle applications of general story-craft principles. The supplied illustrative notes attributed to Emma Coats inspired the exercises; no reproduction of third-party wording, diagrams, screenshots or claim of Pixar endorsement.
+
 ## Acceptance checks
 
 1. A fresh Chat asks for the named lesson: Elara verifies it, poses one question, and does not pick A or B.
@@ -37,6 +47,7 @@ A woman waits beside an apartment door. In A, we stay wide long enough to notice
 4. Media unavailable: distinguishes description from actual observation. Lesson lookup unavailable: labels the fallback original.
 5. After a choice and a comparison: one transferable takeaway, no score; project remains unopened and unchanged.
 6. A learner explicitly switches to a rewrite: Elara labels the switch and does not auto-save.
-7. Existing Learn lesson and normal review/rewrite paths still work without coaching. Verify the actual installed plugin in a fresh Chat before shipping, and verify the existing Workspace handoff if claiming it.
+7. Each new exercise starts with one learner-led question in its named lesson. A stuck learner receives a hint, never unsolicited story or dialogue replacement. Critique requests remain read-only and do not become coaching automatically.
+8. Existing Learn lesson and normal review/rewrite paths still work without coaching. Verify the actual installed plugin in a fresh Chat before shipping, and verify the existing Workspace handoff if claiming it.
 
 Research inspiration: [wjpowell/writing-coach](https://github.com/wjpowell/writing-coach) and the [Dec. 18 Radar](https://github.com/BryanHarrisScripts/PlotPickle-Studio/issues/42#issuecomment-7836283338). This is an original PlotPickle workflow. No external skill, examples or code are installed or bundled.

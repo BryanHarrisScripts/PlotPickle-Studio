@@ -53,9 +53,9 @@
     },
     "structure": {
       "file": "structure.json",
-      "sha256": "991ab0643a7f1c5606b58a571ae7cbc50bc0ac3583b856e31ae5a5a74a8845c8",
-      "gitBlobSha1": "ac364838481d3d3bee4ea6f8bd7b6bcaedeb2f91",
-      "sizeBytes": 141688,
+      "sha256": "7f18f26c1278f9f4c52bb98035439616985de5fc798746109b139c8724f9fb4e",
+      "gitBlobSha1": "2d23a8fbe8531d4de626719a94c5721868289914",
+      "sizeBytes": 142973,
       "lessons": 13,
       "sources": 16,
       "curationStatus": "source-imported"
@@ -80,9 +80,9 @@
     },
     "drafting": {
       "file": "drafting.json",
-      "sha256": "3547061dcf26e1541670fefc8039ac554a994997823865cbfe64f703ad382f20",
-      "gitBlobSha1": "f327188c6396fda8a963e0a3df3cf3be17f0db86",
-      "sizeBytes": 82913,
+      "sha256": "bcec12573f04808576314fe441dbb37b26c5393000d5cdff99e697bcc8e3de30",
+      "gitBlobSha1": "078fcfb603c91bb076b9fe2c3e1567d246cbdd85",
+      "sizeBytes": 85320,
       "lessons": 8,
       "sources": 8,
       "curationStatus": "source-imported"
