@@ -83,7 +83,7 @@ Download assets from the [3.0.0 release](https://github.com/BryanHarrisScripts/P
 
 | Release surface | Version | Scope |
 | --- | --- | --- |
-| Private PlotPickle Studio plugin | **3.0.0** runtime; **3.0.1** skill package | Original private native cloud app verified in ChatGPT web; the skill-only clarity patch is installed in the original private account. Separate-user acceptance pending. |
+| Private PlotPickle Studio plugin | **3.0.0** | Original coordinated release baseline; current owner-private skill-only patch is described below. Separate-user acceptance pending. |
 | Hosted PlotPickle Studio and MCP | **3.0.0** | Native Studio with authenticated legacy fallback retained. |
 | Public GitHub ZIP | **3.0.0** | Original portable plugin with legacy MCP connection: [Download the ZIP](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/v3.0.0/PlotPickle-Studio-3.0.0.zip) · [SHA-256](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/v3.0.0/SHA256SUMS.txt) |
 | Cloud installation kit (preview) | **3.0.0** | Clean-start native runtime, 49 skills and independent setup instructions: [Download preview ZIP](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/v3.0.0/PlotPickle-Studio-3.0.0-cloud-install-kit-preview.zip) · [Preview SHA-256](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/v3.0.0/SHA256SUMS-cloud-install-kit-preview.txt) |
