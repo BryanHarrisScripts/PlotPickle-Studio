@@ -15,6 +15,10 @@
 | Set up a new private cloud workspace | Follow [cloud setup](#clean-cloud-installation-kit-preview). A fresh independent Plus-account cloud installation has NOT been verified. |
 | Use the stable portable plugin | The stable public release remains 3.0.0. [Get the original ZIP and checksum](#stable-downloads). |
 
+### Check your version
+
+**PlotPickle Studio 3.0.5** appears above the logo when you open Home. After you choose a card, look beneath the PlotPickle wordmark in the sidebar and in the workspace header. On a narrow screen the version stays visible with the Menu button. If you still see an older version, start a new conversation with the updated Studio and open Home again. Ask for **/systemhealth** to compare your installed version with the live service and the published downloads.
+
 ## What is PlotPickle?
 
 PlotPickle is an independent open-source project. It combines a conversational creative partner, a film-school curriculum and a visual production workspace. It's intended to help a creator learn by doing, not to replace the writer or promise a finished movie.

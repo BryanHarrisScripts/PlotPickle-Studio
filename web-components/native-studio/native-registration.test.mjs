@@ -63,3 +63,17 @@ test('discovery supplies both server identities and preserves unrelated capabili
   assert.deepEqual(result.capabilities.extensions.other,{});
   assert.equal(result._meta.other,true);
 });
+
+import panel from './native-panel.mjs';
+import {STUDIO_RELEASE} from './release.mjs';
+test('Home, sidebar and workspace show the same version as the server and both launchers',()=>{
+  const title='PlotPickle Studio '+STUDIO_RELEASE;
+  assert.equal(registerNativeServer({},'initialize').serverInfo.title,title);
+  for (const tool of [chatTool,globalTool]) assert.equal(tool.title,title);
+  for (const html of ['<title>'+title+'</title>',
+      '<section class="home-hero"><div class="kicker studio-version">'+title+'</div>',
+      '<div class="kicker studio-version">Studio '+STUDIO_RELEASE+'</div>',
+      '<span class="flag studio-version">'+title+'</span>',
+      '<strong>'+title+'</strong>']) assert.ok(panel.includes(html),html);
+  assert.ok(panel.includes('releases/tag/v'+STUDIO_RELEASE+'-preview.1'));
+});
