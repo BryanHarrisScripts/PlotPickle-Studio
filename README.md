@@ -83,12 +83,14 @@ Download assets from the [3.0.0 release](https://github.com/BryanHarrisScripts/P
 
 | Release surface | Version | Scope |
 | --- | --- | --- |
-| Private PlotPickle Studio plugin | **3.0.0** | Original private native cloud app verified in ChatGPT web; separate-user acceptance pending. |
+| Private PlotPickle Studio plugin | **3.0.0** runtime; **3.0.1** skill package | Original private native cloud app verified in ChatGPT web; the skill-only clarity patch is installed in the original private account. Separate-user acceptance pending. |
 | Hosted PlotPickle Studio and MCP | **3.0.0** | Native Studio with authenticated legacy fallback retained. |
 | Public GitHub ZIP | **3.0.0** | Original portable plugin with legacy MCP connection: [Download the ZIP](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/v3.0.0/PlotPickle-Studio-3.0.0.zip) · [SHA-256](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/v3.0.0/SHA256SUMS.txt) |
 | Cloud installation kit (preview) | **3.0.0** | Clean-start native runtime, 49 skills and independent setup instructions: [Download preview ZIP](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/v3.0.0/PlotPickle-Studio-3.0.0-cloud-install-kit-preview.zip) · [Preview SHA-256](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/v3.0.0/SHA256SUMS-cloud-install-kit-preview.txt) |
 
 The preview kit is **16.7 MB** with 417 entries. It was rebuilt from the current 3.0.0 runtime, reopened, checked against its per-file manifest, and verified after downloading from GitHub. Its local clean-start tests passed; this does not establish that a new personal account can provision and use the full app. The original published portable ZIP and its checksum are unchanged.
+
+**December 24 source update:** [PR #210](https://github.com/BryanHarrisScripts/PlotPickle-Studio/pull/210) adds the [sequence production board](skills/plotpickle-design/references/sequence-production-board.md) and [scoring understanding](skills/plotpickle-reports/references/scoring-understanding.md) references. The original private plugin received these as a **3.0.1 skill-only patch**; its Site runtime, six-choice Home, rubric arithmetic, lesson count and project data remain unchanged. The 3.0.0 download archives remain historical snapshots; the new references are available in the current GitHub source, not in those previously published ZIPs. This is not a new native app or a verified universal installer.
 
 ## Installation
 
