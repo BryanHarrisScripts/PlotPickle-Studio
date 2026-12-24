@@ -5,7 +5,7 @@ description: "Continue PlotPickle Script → Storyboard → Visuals → Produce 
 
 # PlotPickle — Story Flow / Continue Film (v0.8.25)
 
-PlotPickle is an on-demand creative production system. Preserve four HOME choices and keep **Continue Film** the default helpful action inside Storyboard. Script → Storyboard → Visuals → Produce are logical stages, not automatic sequential charging or a requirement to work through 2400 reserved positions. The creator can review, revise and jump to Character/World design, Reports, Assets, Posters and Pitch Deck at any time.
+PlotPickle is an on-demand creative production system. Preserve the [six-choice native Home](../plotpickle-studio/references/native-studio-v3.md), with Library for explicit story selection and Storyboard for resuming the selected story. Script → Storyboard → Visuals → Produce are logical stages, not automatic sequential charging or a requirement to work through 2400 reserved positions. The creator can review, revise and jump to Character/World design, Reports, Assets, Posters and Pitch Deck at any time.
 
 1. Identify the current actual PPF/screenplay or verified ChatGPT Project. Read `../plotpickle-story-workspace/SKILL.md` and `../read-plotpickle-project/SKILL.md`. Chat memory alone cannot certify latest source state. If no file is present, help creatively as **idea-only** instead of inventing persisted state.
 2. Read the exact scoped Act/Sequence/Block/Mini-Block and real source passage IDs. If an accessible `.ppf.json` exists, `scripts/story-flow.py` can generate a **read-only** evidence packet; it never writes source. Summarize where the story is, what is verified, one sensible next action, and what remains for review.
