@@ -1,16 +1,11 @@
-// Candidate same-installation MCP adapter for 3.0.0.
-// This is not a deployed production worker. The existing engine and env are
-// authoritative; no QA DB, credential proxy, or alternate storage is created.
+// Same-installation MCP adapter for 3.0.0. Original Studio owns all storage.
 // Existing non-native HTTP and MCP operations retain their original handlers.
 import {nativeLaunch} from './native-launch.mjs';
 import {learnClipTool,readLearnClip} from './native-learn-media.mjs';
 import {readLatestReport} from '../latest-screenplay-report.mjs';
 import {projectNativeWorkspace} from './native-engine-projection.mjs';
 import {readStoryboardV7Source} from '../storyboard-v7-source.mjs';
-const MIME='text/html;profile=mcp-app',URI='ui://plotpickle/native-studio/v3.html';
-const binding={uri:URI,name:'PlotPickle Studio',mimeType:MIME,description:'Unified native PlotPickle workspace'};
-const meta={ui:{prefersBorder:true,csp:{connectDomains:[],resourceDomains:[]}},'openai/widgetCSP':{connect_domains:[],resource_domains:[]}};
-const initial=new Set(['open_chat_home','open_studio_home','open_studio_surface','open_studio_review_editor','open_storyboard_workspace']);
+import {nativeEntries as initial,nativeResource,registerNativeResources,registerNativeServer,registerNativeTool} from './native-registration.mjs';
 const readTool={name:'studio_native_workspace',title:'Read current native Studio workspace',description:'Read the current authenticated Studio project and original PPF projection. No source changes, catalogue switches or generation.',inputSchema:{type:'object',properties:{projectId:{type:'string'},ppfSha256:{type:'string'},sourceRevision:{type:'integer'},expectedRevision:{type:'integer'}},required:['projectId','ppfSha256','sourceRevision','expectedRevision'],additionalProperties:false},annotations:{readOnlyHint:true,destructiveHint:false,openWorldHint:false},_meta:{ui:{visibility:['app','model']}}};
 const treatmentPin={projectId:{type:'string'},ppfSha256:{type:'string',pattern:'^[a-f0-9]{64}$'},sourceRevision:{type:'integer'},expectedRevision:{type:'integer'},block:{type:'integer',minimum:1,maximum:24},miniBlock:{type:'integer',minimum:1,maximum:4}};
 const treatmentTools=[false,true].map(write=>{const properties={...treatmentPin,...(write?{expectedTreatmentRevision:{type:'integer',minimum:0},prose:{type:'string',minLength:1,maxLength:10000},confirmed:{type:'boolean',const:true}}:{})};return {name:write?'studio_native_save_treatment':'studio_native_read_treatment',title:write?'Save selected treatment':'Read selected treatment',description:write?'Explicit creator-confirmed treatment prose save only, with exact source and treatment revision; never changes screenplay or PPF.':'Read treatment prose for exact selected source and Mini-block.',inputSchema:{type:'object',properties,required:Object.keys(properties),additionalProperties:false},annotations:{readOnlyHint:!write,destructiveHint:false,openWorldHint:false},_meta:{ui:{visibility:['app']}}};});
@@ -26,10 +21,15 @@ function rpc(id,result){return json({jsonrpc:'2.0',id,result:complete(result)})}
 function error(id,message){return rpc(id,{isError:true,content:[{type:'text',text:message}]})}
 export function createProductionNativeWorker(engine,panel){
  if(typeof engine?.fetch!=='function'||typeof panel!=='string'||!panel.includes('data-native-mode="production"'))throw Error('Explicit production candidate panel and original engine required');
+ const panelBytes=new TextEncoder().encode(panel).length;
  return {async fetch(request,env){
   const url=new URL(request.url);
   if(url.pathname==='/MCP'&&request.method==='POST'){url.pathname='/mcp';request=new Request(url,request);}
   if(url.pathname!=='/mcp'||request.method!=='POST')return engine.fetch(request,env);
+  // The original server enforces this origin policy before dispatch. Preserve
+  // it for every intercepted request, including cached resource descriptors.
+  const origin=request.headers.get('origin');
+  if(origin&&origin!==url.origin&&origin!=='https://chatgpt.com')return engine.fetch(request,env);
   // Clone only to inspect JSON-RPC. Original request and identity headers are
   // passed unchanged to the existing engine for every unhandled operation.
   let q;try{q=await request.clone().json()}catch{return engine.fetch(request,env)}
@@ -42,9 +42,11 @@ export function createProductionNativeWorker(engine,panel){
    if(!r.ok||j.result?.isError||!j.result?.structuredContent)throw Error(j.result?.content?.[0]?.text||'Original Studio operation unavailable');
    return j.result.structuredContent;
   }
-  if(q.method==='resources/read'&&p.uri===URI){
-   if(!uid)return error(id,'Sign-in required');
-   return rpc(id,{contents:[{uri:URI,mimeType:MIME,text:panel,_meta:meta}]});
+  const resource=q.method==='resources/read'&&nativeResource(p.uri,env);
+  if(resource){
+   if(!uid)return engine.fetch(request,env);
+   console.info('plotpickle.native.resource served',resource.uri,panelBytes);
+   return rpc(id,{contents:[{...resource,text:panel}]});
   }
   if(q.method==='tools/call'&&(initial.has(p.name)||toolNames.has(p.name))){
    if(!uid)return error(id,'Sign-in required');
@@ -163,15 +165,17 @@ export function createProductionNativeWorker(engine,panel){
   const response=await engine.fetch(request,env);
   if(response.status===202||!response.headers.get('content-type')?.includes('json'))return response;
   let j;try{j=await response.clone().json()}catch{return response}
+  if(q.method==='resources/templates/list'&&uid&&response.ok&&j.error?.code===-32601){
+   return rpc(id,{resourceTemplates:[]});
+  }
   if(!j.result||j.error)return response;
   if(q.method==='tools/list'){
-   j.result.tools=j.result.tools.map(t=>initial.has(t.name)?{...t,_meta:{ui:{resourceUri:URI,visibility:t.name==='open_studio_home'?['app']:['model','app']},...(t.name==='open_studio_home'?{'openai/ui':{entrypoints:[{type:'global'}]}}:{'ui/resourceUri':URI,'openai/outputTemplate':URI})}}:t);
+   j.result.tools=j.result.tools.map(registerNativeTool);
    j.result.tools.push(readTool,...treatmentTools,...beatTools,...reviewTools,...mediaTools,latestReportTool,learnClipTool);
   }else if(q.method==='resources/list'){
-   j.result.resources=[...j.result.resources,{...binding,_meta:meta}];
+   j.result.resources=registerNativeResources(j.result.resources,env);
   }else if(q.method==='server/discover'||q.method==='initialize'){
-   j.result.capabilities={...j.result.capabilities,extensions:{...j.result.capabilities?.extensions,'io.modelcontextprotocol/ui':{mimeTypes:[MIME]}}};
-   j.result.serverInfo={...j.result.serverInfo,name:'plotpickle-studio',title:'PlotPickle Studio',version:'3.0.0'};
+   j.result=registerNativeServer(j.result,q.method);
   }
   // Required current MCP completion/cache fields; every original account
   // operation retains its own data, permission and revision checks.
