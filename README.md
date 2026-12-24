@@ -20,7 +20,7 @@ PlotPickle combines a conversational creative partner, a film-school curriculum 
 - **Make:** Explore characters, worlds, storyboard images, motion and poster concepts.
 - **Edit:** Assemble and review scoped picture, narration, dialogue, Foley and music tracks using existing or explicitly authorized media.
 - **Share:** Prepare pitch material and reports that communicate your creative vision.
-- **Learn:** Explore 100 published lessons across 15 topics, with 49 packaged skills for creative work, guidance and Studio operations.
+- **Learn:** Explore 100 published lessons across 15 topics, with 50 skill definitions in the current owner-private 3.0.2 package for creative work, guidance and Studio operations (the historical 3.0.0 install kit includes 49).
 
 Bring Elara a rough idea, a scene that isn't working, or a story choice you're stuck on. Try asking: **“Help me find what's missing from my opening scene.”** Ask for coaching, a critique or alternatives. Decide what to keep before changing a draft.
 
@@ -91,6 +91,8 @@ Download assets from the [3.0.0 release](https://github.com/BryanHarrisScripts/P
 The preview kit is **16.7 MB** with 417 entries. It was rebuilt from the current 3.0.0 runtime, reopened, checked against its per-file manifest, and verified after downloading from GitHub. Its local clean-start tests passed; this does not establish that a new personal account can provision and use the full app. The original published portable ZIP and its checksum are unchanged.
 
 **December 24 source update:** [PR #210](https://github.com/BryanHarrisScripts/PlotPickle-Studio/pull/210) adds the [sequence production board](skills/plotpickle-design/references/sequence-production-board.md) and [scoring understanding](skills/plotpickle-reports/references/scoring-understanding.md) references. The original private plugin received these as a **3.0.1 skill-only patch**; its Site runtime, six-choice Home, rubric arithmetic, lesson count and project data remain unchanged. The 3.0.0 download archives remain historical snapshots; the new references are available in the current GitHub source, not in those previously published ZIPs. This is not a new native app or a verified universal installer.
+
+**December 24 design guidance update:** [PR #212](https://github.com/BryanHarrisScripts/PlotPickle-Studio/pull/212) retains Skin V1 and Skin V2, resolves conflicting older navigation rules, and adds [Studio Design](skills/plotpickle-studio-design/SKILL.md) as the 50th packaged skill. The original owner-private plugin was updated to **3.0.2** with all 50 definitions and both skins verified in the package; live discovery in a fresh ChatGPT session remains a separate check. The native runtime and six-choice layout remain 3.0.0, with the same source and approval safeguards. This is a skill-only patch; the previous downloadable ZIPs and checksums are unchanged. The current GitHub source includes the new skill and references.
 
 ## Installation
 
