@@ -4,13 +4,13 @@ description: "ChatGPT-native PlotPickle Produce and six-track 24fps Timeline Edi
 ---
 ## Live Review / Editor — v0.8.48
 
-For the live review/editor interface, use `../plotpickle-review/references/live-review-editor.md` before legacy prototype guidance below. The deployed existing PlotPickle Transfer app now serves a real MCP App and signed-in `/studio` page with private per-user workspaces, backed by server-persisted Studio drafts. Do not describe it as a native Library PPF writer. Opening does not approve anything. When the new tools have not refreshed in this chat, link the authenticated workspace and report host tool availability separately.
+For the current review/editor interface, follow [native Studio 3.0.0](../plotpickle-studio/references/native-studio-v3.md) first. The earlier `../plotpickle-review/references/live-review-editor.md` is a historical implementation reference, not the current app identity or navigation. Preserve server-persisted Studio working-copy evidence separate from native Library PPF writes. Opening does not approve anything. If host tools or rendering are unavailable, report that separately and offer the existing authorized fallback.
 
 
 
 # PlotPickle Studio — Produce and Timeline Editor (v0.8.44)
 
-Route Storyboard → REEL/ONCE → Produce → Timeline Editor here. The existing PlotPickle HOME, Storyboard, REEL/ONCE, source-authored 24-Block Story Map, Mini-Block shot grid, official graphic-novel reader, approvals, and Skin V1 layouts are unchanged. This release is an on-demand, ChatGPT-native workflow: no mandatory Windows app, local service, GitHub CI, or local tunnel. A standalone runtime for the complete six-track graphical editor is not automatically installed by a skill-only release. Render a live in-chat timeline when the host supports interaction; otherwise use revision-safe JSON patches and file-backed media, never pretend that a displayed preview wrote the project.
+Route the selected story's [native Edit → Editor](../plotpickle-studio/references/native-studio-v3.md) here. The earlier Produce path is historical; REEL/ONCE story identity, source-authored 24-Block Story Map, Mini-Block shot grid, official graphic-novel reader, approvals, and nonconflicting Skin V1 child safeguards are unchanged. This release is an on-demand, ChatGPT-native workflow: no mandatory Windows app, local service, GitHub CI, or local tunnel. A standalone runtime for the complete six-track graphical editor is not automatically installed by a skill-only release. Render a live in-chat timeline when the host supports interaction; otherwise use revision-safe JSON patches and file-backed media, never pretend that a displayed preview wrote the project.
 
 ## First: recover actual media and approval truth
 
