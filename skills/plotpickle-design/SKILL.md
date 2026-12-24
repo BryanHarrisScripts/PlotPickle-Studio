@@ -86,3 +86,6 @@ Run python3 scripts/test-design-kit.py and python3 scripts/test-design-review.py
 ## v0.8.43 — creator-approved reference Save/Lock
 
 Route explicit approval, Save/Lock, 50-shot scope audits and actual design reference registration to `../plotpickle-approval/SKILL.md`. Creator approval starts a verified Save→Lock transaction: it is not itself a completed PPF write. Keep character/world reference locks separate from native storyboard shot locks. Never count a five-panel composite as five individual native shot images. Use Plugin Creator to update the plugin; do not embed private PPFs or artwork or claim GitHub CI verification.
+
+## Sequence production board (optional read-only export)
+For a requested compact character-sheet plus shot-sequence reference, use [Sequence production board](references/sequence-production-board.md). Place existing source-linked identity and world anchors beside the selected ordered storyboard records; clearly distinguish proposed or verified media, planned and measured duration, and intentional versus unexplained changes. Use the existing Make → Characters, Storyboard or Motion workflow; no new Home item, provider action, asset registry, or Save/Lock. Use the optional archetype craft exercise as flexible dramatic functions, never gender-based scores or canon.
