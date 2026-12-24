@@ -5,7 +5,7 @@ description: "Use for PlotPickle Assets: character, world, collectible, poster, 
 
 # PlotPickle — Assets (v0.8.21)
 
-Entry: **Storyboard → Assets**. Inspired by the original desktop **ASSETS** menu. Show the following internal catalogue in the project's human workflow: **Characters**, **World**, **Collectibles**, **Posters**, and **Sounds** with **Foley**, **Narration**, **Music**. Also expose associated storyboard frames and motion clips as project-linked media views, not a new competing registry. Posters route to `../plotpickle-posters/SKILL.md`; Character/World creation and Layout Sheets route to `../plotpickle-design/SKILL.md`; soundtrack briefs route to `../plotpickle-creative/SKILL.md` and current authorized music provider when requested.
+Use [current native Studio](../plotpickle-studio/references/native-studio-v3.md): Make → Characters, World, Storyboard, Motion and Posters; Edit → Voices, Foley and Music. The historical Assets catalogue (including Collectibles and Sounds) remains an internal reference and can be queried on request; it is not a standalone native menu or a competing registry. Expose associated storyboard frames and motion clips in their proper existing project-linked surfaces. Posters route to `../plotpickle-posters/SKILL.md`; Character/World creation and Layout Sheets route to `../plotpickle-design/SKILL.md`; soundtrack briefs route to `../plotpickle-creative/SKILL.md` and current authorized music provider when requested.
 
 ## Asset identity and media boundaries
 

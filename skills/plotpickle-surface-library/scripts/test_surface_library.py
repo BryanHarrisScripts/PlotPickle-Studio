@@ -12,6 +12,16 @@ class TestSurfaceLibrary(unittest.TestCase):
     def test_five_main_cards_order(self):
         self.assertEqual(DATA['lockedHomeOrder'],['MEET_ELARA','LEARN','STORYBOARD','LIBRARY_YOUR_STORIES','CONNECTED_SERVICES'])
         self.assertEqual(DATA['lockedHomeOrder'].index('LIBRARY_YOUR_STORIES'),3)
+    def test_current_home_resolver(self):
+        for alias in ['Home','Studio','Open Studio','Open Studio HOME','/home']:
+            result=resolve(alias)
+            self.assertEqual([c['label'] for c in result['cards']], ['Elara','Learn','Storyboard','Library','Plugins','Reports'])
+            self.assertEqual(result['authority'],'PP-SKIN-V2-HOME-LOCK-2026-12-11-02')
+            self.assertEqual(result['template'],'templates/HOME-v2.1.dil.md')
+            self.assertIn('open_chat_home (native app)',result['dataSources'])
+            self.assertTrue(result['readOnlyEntry'])
+            self.assertFalse(result['privateStoryDataBundled'])
+            self.assertTrue((ROOT/result['template']).is_file())
     def test_home_skin_v2_authority(self):
         self.assertEqual(DATA['surfaces']['HOME']['authority'],'PP-SKIN-V2-HOME-LOCK-2026-11-13-01')
         self.assertEqual(DATA['surfaces']['HOME']['approval'],'owner-locked')

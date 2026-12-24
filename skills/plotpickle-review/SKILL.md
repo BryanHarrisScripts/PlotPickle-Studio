@@ -5,7 +5,7 @@ description: "Review exact source-backed PlotPickle storyboard image candidates 
 ---
 ## Live Review / Editor — v0.8.48
 
-For the live review/editor interface, use `../plotpickle-review/references/live-review-editor.md` before legacy prototype guidance below. The deployed existing PlotPickle Transfer app now serves a real MCP App and signed-in `/studio` page with private per-user workspaces, backed by server-persisted Studio drafts. Do not describe it as a native Library PPF writer. Opening does not approve anything. When the new tools have not refreshed in this chat, link the authenticated workspace and report host tool availability separately.
+For the current review/editor interface, follow [native Studio 3.0.0](../plotpickle-studio/references/native-studio-v3.md) first. The earlier `../plotpickle-review/references/live-review-editor.md` is a historical implementation reference, not the current app identity or navigation. Preserve server-persisted Studio working-copy evidence separate from native Library PPF writes. Opening does not approve anything. If host tools or rendering are unavailable, report that separately and offer the existing authorized fallback.
 
 
 ## Before review: Script-to-board change check
@@ -23,7 +23,7 @@ Research inspiration only: [Inkadra's storyboard revision workflow](https://gith
 
 # Image Review — published Skin V1
 
-**Presentation:** render Image Review strictly from `../plotpickle-skin-v1/references/skin-v1.json` → `fixedSurfaceLayouts.IMAGE_REVIEW`. Reuse the approved shared matte-black PLOTPICKLE STUDIO header, breadcrumb, pinned source bar, real selected shot image/candidate distinctions, separate Human Approved / PPF Saved / PPF Locked / Media Verified rows, Script/Prompt/Continuity/Audit tabs and clear read-only/operation footer. The approved Save/Lock transaction *design* is in `../plotpickle-skin-v1/references/save-lock-transaction.v1.json`. No other unauthorised operation buttons or invented persistent layout.
+**Presentation:** follow [current native Studio](../plotpickle-studio/references/native-studio-v3.md) navigation; retain the nonconflicting approved child-layout evidence and status rows from `../plotpickle-skin-v1/references/skin-v1.json` → `fixedSurfaceLayouts.IMAGE_REVIEW`. Reuse the approved shared matte-black PLOTPICKLE STUDIO header, breadcrumb, pinned source bar, real selected shot image/candidate distinctions, separate Human Approved / PPF Saved / PPF Locked / Media Verified rows, Script/Prompt/Continuity/Audit tabs and clear read-only/operation footer. The approved Save/Lock transaction *design* is in `../plotpickle-skin-v1/references/save-lock-transaction.v1.json`. No other unauthorised operation buttons or invented persistent layout.
 
 **Source evidence:** open the latest authorized actual saved PPF in ChatGPT Project/Library and matching portable media. Pin project ID, revision, SHA-256, exact candidate/shot, screenplay passages. Use canonical inspector and independently verify actual image bytes, SHA-256, dimensions and decoded content. Source concept art, later generated variations and finally selected candidates remain different assets. If bytes unavailable or project state uncertain, show `Unknown` / `Not Verified`; never fabricate an image or infer Lock from a filename.
 

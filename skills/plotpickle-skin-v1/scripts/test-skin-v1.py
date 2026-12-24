@@ -26,7 +26,7 @@ assert d['graphicNovelReadingFormat']['plannedPagesForFullScaffold']==480
 for n in d['approvedNestedLayouts']:
     view.surface(n)
 for n in d['approvedSurfaces']:
- a=view.surface(n); b=view.surface(n); assert a==b and a['readOnlyProjection']
+ a=view.surface(n); b=view.surface(n); assert a==b and a['readOnlyProjection'] and a['historicalContract']
 try: view.surface('PRODUCTION_HANDOFF')
 except ValueError: pass
 else: raise AssertionError('unapproved surface must be refused')

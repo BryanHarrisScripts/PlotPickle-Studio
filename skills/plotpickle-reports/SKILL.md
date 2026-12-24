@@ -13,7 +13,7 @@ Before responding to any story critique, coaching, rewrite or save request, foll
 For scored screenplay reports and requests for the rubric, rubrik or scoring chart, follow [Screenplay rubric](references/rubric.md). Lead with score /100 and uppercase band from the exact weighted result. Offer “Show rubric” and show the full matrix on request, even without a draft. Keep standalone Cold Read ungraded. Use the rubric’s revision-coaching format for the ranked recommendations in a scored screenplay report. Run the rubric’s setup → choice → payoff check on one major turn; show it on request or within an existing ranked recommendation when it helps the writer.
 
 
-For production reports only, entry: **Storyboard → Reports**. Preserve existing four HOME categories: Meet Elara, Learn, Storyboard, Connected Services. Under Reports show **Project, Story, Characters, Scenes, Dialogue, Production, Feedback, Connections**, matching original desktop PlotPickle `docs/issue-118-consolidated-reports.md`; Production further includes Overview, Locations, Shot Types, Shoot Groups, Actor Schedule, Shooting Timeline, Production Requirements and AI Systems per `docs/issue-119-production-reports.md`.
+Use [native Studio](../plotpickle-studio/references/native-studio-v3.md) **Home → Reports** (sixth card) for reports, on explicit request and authorized source. Project, Story, Characters, Scenes, Dialogue, Production, Feedback and Connections are report types available on request, not additional required native menus; original desktop production-report references remain historical.
 
 ## Source and truth
 

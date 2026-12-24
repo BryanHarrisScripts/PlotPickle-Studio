@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Return permanent Skin V1 section and controls specification, no user data/writes."""
+"""Return historical Skin V1 approval records, no user data/writes; not current Home routing."""
 import argparse,json
 from pathlib import Path
 
@@ -11,7 +11,7 @@ def surface(name):
             'surface':name,'shell':d['shell'],'tokens':{'colors':d['colors'],'spacing':d['spacing'],'typography':d['typography']},
             'layout':d['fixedSurfaceLayouts'][name],
             'nestedApproval':name in d.get('approvedNestedLayouts',[]),
-            'readOnlyProjection':True,'sourceData':'MUST be supplied by verified authorized PPF/Library; NOT embedded'}
+            'historicalContract':True,'currentNavigation':'follow native Studio 3.0.0; HOME through Skin V2 six-card contract','readOnlyProjection':True,'sourceData':'MUST be supplied by verified authorized PPF/Library; NOT embedded'}
 
 if __name__=='__main__':
     p=argparse.ArgumentParser()
