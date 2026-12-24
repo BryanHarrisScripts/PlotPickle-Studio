@@ -79,7 +79,14 @@ Each private story and its files belong to its creator. Keep the current PlotPic
 
 ## Public downloads
 
-**Unpublished 3.0.1 candidate:** coordinated stable release remains unpublished. The 3.0.1 public prerelease is intentionally experimental: the portable candidate includes 50 skills and 102 lessons with the existing OAuth MCP fallback only, not native cloud provisioning; the separate cloud developer preview is a source/setup kit and requires your own account and private Site. See [3.0.1 preview release evidence and scope](docs/developer-briefs/3.0.1-owner-preview.md). The historical stable downloads below remain unchanged. The public preview becomes available only when the explicit preview release gate passes; see [3.0.1 developer preview](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/tag/v3.0.1-preview.1) when published.
+**Unpublished 3.0.1 candidate:** coordinated stable release remains unpublished. The 3.0.1 public prerelease is intentionally experimental: the portable candidate includes 50 skills and 102 lessons with the existing OAuth MCP fallback only, not native cloud provisioning; the separate cloud developer preview is a source/setup kit and requires your own account and private Site. See [3.0.1 preview release evidence and scope](docs/developer-briefs/3.0.1-owner-preview.md). The historical stable downloads below remain unchanged. The explicit preview release gate passed and [3.0.1 developer preview](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/tag/v3.0.1-preview.1) is published as a prerelease, not latest stable.
+
+| Public developer-preview assets | Download |
+| --- | --- |
+| 3.0.1 cloud setup kit (experimental, not a direct plugin install) | [Cloud preview ZIP](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/v3.0.1-preview.1/PlotPickle-Studio-3.0.1-cloud-install-kit-preview.zip) · [Preview SHA-256](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/v3.0.1-preview.1/SHA256SUMS-cloud-install-kit-preview.txt) |
+| 3.0.1 portable legacy OAuth candidate (not cloud provisioning) | [Portable candidate ZIP](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/v3.0.1-preview.1/PlotPickle-Studio-3.0.1.zip) · [Portable SHA-256](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/v3.0.1-preview.1/SHA256SUMS.txt) |
+
+The first independent-account native install remains unverified. Do not use either preview file as proof of universal native launch.
 
 Download stable assets from the [3.0.0 release](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/tag/v3.0.0), not GitHub's automatically generated source-code ZIP files. Choose the correct package for your purpose.
 
@@ -106,7 +113,7 @@ In [ChatGPT](https://chatgpt.com/), select your authorized PlotPickle Studio fro
 
 For a new personal Plus account with ChatGPT Sites and Plugin Creator available, the intended path is to create a **separate, empty, owner-private Site and associated app**, not share the original creator's private app. The preview kit is a source/setup archive, **not a direct Plugin Creator upload**. Follow its included `README.md` in ChatGPT Work or Codex:
 
-1. Download the **cloud installation kit preview ZIP** and matching checksum above, and verify the downloaded bytes.
+1. Download the **3.0.1 cloud installation kit preview ZIP** and matching preview checksum above, and verify the downloaded bytes. Choose historical 3.0.0 only if reproducing that earlier snapshot.
 2. Extract the kit and use its README to provision a new private Site with its own storage and MCP capability. Configure the newly issued Site origin and build the runtime using the documented script. Publish it privately.
 3. Install the newly generated associated plugin and use its own app identity to configure its native launcher. Add the matching preview overlay (49 skills in historical 3.0.0; 50 in 3.0.1) to the same canonical private plugin, preserving that account's generated binding.
 4. In ChatGPT web, verify the Studio sidebar opens, the library starts empty, the matching kit’s skills are available, and the Home, Learn and Storyboard workflows work. Test privacy, explicit save/lock and media with original or synthetic test files before relying on the app for real work.
@@ -120,7 +127,7 @@ For help with the **preview**, paste the following into a ChatGPT Work conversat
 ```text
 Help me test a clean, personal installation of PlotPickle Studio using the developer preview.
 Use the cloud installation kit preview and its matching SHA-256 from:
-https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases
+https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/tag/v3.0.1-preview.1
 Choose the exact preview asset, not the legacy portable plugin ZIP. Verify the checksum and follow the kit's README. Provision my own new private
 Site and associated app, with empty storage. Do not connect to another person's
 private Studio or import their files. Preserve my new App ID, add the matching skill overlay
