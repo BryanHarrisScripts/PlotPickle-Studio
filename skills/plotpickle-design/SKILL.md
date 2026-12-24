@@ -5,7 +5,7 @@ description: Build screenplay-backed character profiles, world/location designs 
 
 # PlotPickle — Character, World and Layout Sheets (v0.8.42)
 
-ChatGPT is the creative workspace. Storyboard contains a **Production Design** path with **Character Builder**, **World Builder** and **Layout Sheets**. Keep Meet Elara, Learn, Storyboard, Connected Services as the four top-level home choices. A user may choose any production-design action without completing another path first.
+ChatGPT is the creative workspace. Follow the [native Studio contract](../plotpickle-studio/references/native-studio-v3.md): after explicit Library story selection, Make → Characters and World are the existing design surfaces; Layout Sheets is an optional read-only export, not a menu. The six Home choices remain unchanged. A user may choose any design action without completing another path first.
 
 ## Source first, design second
 
@@ -66,7 +66,7 @@ Run `python3 scripts/test-design-kit.py`. Tests cover screenplay indexing/normal
 
 ## v0.8.42 — practical visual production and verification
 
-Storyboard → REEL or ONCE → Production Design presents three child choices: **Characters**, **Worlds**, **Layout Sheets**. Characters and Worlds start from the actual latest authorized saved source, not memory. Show source passage ID(s), project ID, revision and raw SHA-256, and label unscripted visual decisions as proposed. Do not invent a new Home tab.
+In current Studio use Make → **Characters** or **World**; offer **Layout Sheets** on request within that design workflow. Earlier Production Design menus are historical. Characters and Worlds start from the actual latest authorized saved source, not memory. Show source passage ID(s), project ID, revision and raw SHA-256, and label unscripted visual decisions as proposed. Do not invent a new Home tab.
 
 A design brief from design-kit.py drives design-review.py:
 
