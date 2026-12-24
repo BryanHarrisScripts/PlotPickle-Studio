@@ -1,0 +1,98 @@
+#!/usr/bin/env python3
+"""Validate an explicitly unpublished PlotPickle package candidate, never a release.
+
+The strict verify_release_sync.py gate remains independent and mandatory. This
+tool checks only the draft source and local ZIP; it must never return release
+coordination success.
+"""
+import argparse
+import json
+from pathlib import Path
+import sys
+from zipfile import BadZipFile
+
+from package_studio_download import ROOT
+from verify_release_sync import (
+    LEDGER, audit, release_paths, require, strictly_json, verify_manifests,
+    verify_readme, verify_zip,
+)
+
+
+def audit_candidate(root, artifacts, version):
+    report = {
+        "schema": "plotpickle.unpublished-candidate-evidence.v1",
+        "version": version, "source": "not_run", "candidate": "not_run",
+        "coordinatedRelease": "blocked", "privatePlugin": "not_checked",
+        "hostedMcp": "not_checked", "githubRelease": "not_checked",
+        "publicDownload": "not_checked", "website": "not_checked",
+        "historicalPackageVersion": None, "packageSha256": None, "errors": {},
+    }
+
+    def check(key, fn):
+        try:
+            out = fn()
+        except (ValueError, TypeError, OSError, KeyError, IndexError, RuntimeError, BadZipFile) as exc:
+            report[key] = "failed"
+            report["errors"][key] = str(exc)
+        else:
+            report[key] = "verified"
+            return out
+
+    def check_draft_source():
+        ledger = strictly_json((root / LEDGER).read_bytes())
+        latest = ledger["releases"][-1]
+        packages = [r for r in ledger["releases"] if r.get("scope") != "hosted-site"]
+        require(len(packages) >= 2 and latest == packages[-1],
+                "candidate must be the latest package entry, not a hosted-only release")
+        require(ledger["currentVersion"] == latest["version"] == version,
+                "draft package version differs from ledger")
+        require(latest.get("state") == "TESTED" and latest.get("deploymentVerified") is False,
+                "candidate must explicitly be TESTED and not deployment verified")
+        historical = packages[-2]
+        require(historical.get("state") in ("LOCKED", "RELEASED"),
+                "prior historical package was not release-locked")
+        old_version = historical["version"]
+        require(old_version != version, "historical and draft version must differ")
+        readme = (root / "README.md").read_text(encoding="utf-8")
+        require(f"**Unpublished {version} candidate:**" in readme,
+                "README must explicitly label the package candidate as unpublished")
+        _, old_zip, old_sums = release_paths(old_version)
+        # Existing coordinated baseline link rows must stay intact while the draft
+        # is not published. This says nothing about fresh live installation.
+        verify_readme(readme, old_version, old_zip, old_sums)
+        verify_manifests(lambda path: (root / path).read_bytes(), version)
+        report["historicalPackageVersion"] = old_version
+
+    check("source", check_draft_source)
+    filename, _, _ = release_paths(version)
+    # Use exactly the same archive validator as the coordinated release gate.
+    report["packageSha256"] = check("candidate", lambda: verify_zip(
+        (artifacts / filename).read_bytes(), (artifacts / "SHA256SUMS.txt").read_bytes(),
+        filename, version))
+
+    # An unpublished source cannot be represented as release-coordinated by this
+    # path. Independently confirm the strict source/coordination gates reject it.
+    strict = audit(root, artifacts, version, require_coordinated=True)
+    report["strictSource"] = strict["source"]
+    report["strictCoordination"] = strict["coordination"]
+    if strict["source"] != "failed" or strict["coordination"] != "failed":
+        report["errors"]["releaseBoundary"] = "unpublished candidate must not pass the strict source or coordination gate"
+    return report
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--version", required=True)
+    parser.add_argument("--artifacts", type=Path, default=ROOT / "dist")
+    parser.add_argument("--report", type=Path)
+    args = parser.parse_args()
+    report = audit_candidate(ROOT, args.artifacts, args.version)
+    output = json.dumps(report, indent=2) + "\n"
+    print(output, end="")
+    if args.report:
+        args.report.write_text(output, encoding="utf-8")
+    return int(bool(report["errors"]))
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -53,3 +53,33 @@ jobs:
           path: dist/release-sync.json
           retention-days: 7
           if-no-files-found: error
+  unpublished-candidate:
+    # Separate, deliberately non-release lane. A passing candidate does not
+    # make the strict release-sync job green or authorize a merge/tag.
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Validate explicitly unpublished package candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          version=$(python3 -c 'import json; print(json.load(open("plugin.json"))["version"])')
+          state=$(python3 -c 'import json; print(json.load(open("skills/plotpickle-release-lock/references/release-index.v1.json"))["releases"][-1]["state"])')
+          if [[ "$state" != TESTED ]]; then
+            echo "No TESTED unpublished package candidate; strict release-sync applies." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          python3 skills/plotpickle-release-lock/scripts/release_lock.py validate
+          python3 scripts/package_studio_download.py --tag "v$version"
+          python3 scripts/verify_release_candidate.py --version "$version" --report dist/unpublished-candidate.json >> "$GITHUB_STEP_SUMMARY"
+      - name: Retain only draft candidate evidence
+        if: always() && hashFiles('dist/unpublished-candidate.json') != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: plotpickle-unpublished-candidate-evidence
+          path: dist/unpublished-candidate.json
+          retention-days: 7
+          if-no-files-found: error
