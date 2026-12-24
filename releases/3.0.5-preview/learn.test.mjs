@@ -71,3 +71,22 @@ test('116 unique lessons are read-only and the new coaching drafts preserve cont
   }
   assert.equal(storage,0);
 });
+
+test('authenticated browser routes and the connection page identify this exact build',async()=>{
+  const headers={'oai-authenticated-user-id':'preview-fixture'};
+  for(const path of ['/studio','/studio?surface=learn','/studio?surface=editor','/MCP']){
+    const response=await worker.fetch(new Request('https://fixture.invalid'+path,{headers}),env);
+    assert.equal(response.status,200,path);
+    const text=await response.text();
+    assert.ok(text.includes('<title>PlotPickle Studio 3.0.5'),path);
+    assert.ok(!text.includes('__STUDIO_RELEASE__'),path);
+    assert.ok(text.includes('v3.0.5-preview.1'),path);
+    if(path!=='/MCP'){
+      assert.ok(text.includes('<span id="studioRelease">PlotPickle Studio 3.0.5</span>'),path);
+      assert.ok(text.includes('id="appVersion">v3.0.5'),path);
+    }
+  }
+  const signedOut=await worker.fetch(new Request('https://fixture.invalid/studio'),env);
+  assert.equal(signedOut.status,302);
+  assert.equal(new URL(signedOut.headers.get('location')).pathname,'/signin-with-chatgpt');
+});
