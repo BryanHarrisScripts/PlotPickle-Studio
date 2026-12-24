@@ -15,7 +15,7 @@
 | Set up a new private cloud workspace | Follow [cloud setup](#clean-cloud-installation-kit-preview). A fresh independent Plus-account cloud installation has NOT been verified. |
 | Use the stable portable plugin | The stable public release remains 3.0.0. [Get the original ZIP and checksum](#stable-downloads). |
 
-**3.0.6 developer preview:** This release carries current-version reference updates. The [3.0.5 developer preview](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/tag/v3.0.5-preview.1) remains unchanged, and 3.0.0 remains stable.
+**3.0.6 developer preview:** This release carries current-version reference updates. Existing authorized Studio installations can remain at 3.0.5; a GitHub download does not automatically update an installed private app. The [3.0.5 developer preview](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/tag/v3.0.5-preview.1) remains unchanged, and 3.0.0 remains stable.
 
 ### Check your version
 
@@ -167,11 +167,11 @@ The Studio navigation has six Home choices and 16 story surfaces including Wardr
 
 ### Architecture and release workflow
 
-![PlotPickle Studio 3.0.5 architecture and workflow: build and verify in GitHub; Sites and Plugin Creator release the authorized private app; creators use one native ChatGPT Studio, with independent cloud setup still in preview.](assets/plotpickle-studio-architecture-workflow.svg)
+![PlotPickle Studio 3.0.6 architecture and workflow: build and verify in GitHub; Sites and Plugin Creator release the authorized private app; creators use one native ChatGPT Studio, with independent cloud setup still in preview.](assets/plotpickle-studio-architecture-workflow.svg)
 
 ### Developer architecture
 
-![PlotPickle Studio 3.0.5: human creative control, curated skill and curriculum evolution, native ChatGPT interface, account-scoped Site backend and optional authorized services.](assets/plotpickle-developer-architecture.svg)
+![PlotPickle Studio 3.0.6: human creative control, curated skill and curriculum evolution, native ChatGPT interface, account-scoped Site backend and optional authorized services.](assets/plotpickle-developer-architecture.svg)
 
 For contributions, see [CONTRIBUTING.md](CONTRIBUTING.md), [release notes](RELEASE-NOTES.md) and the [native Studio components](web-components/native-studio/README.md). Private stories are not a shared development dataset. Proposed system improvements are reviewed and approved separately.
 

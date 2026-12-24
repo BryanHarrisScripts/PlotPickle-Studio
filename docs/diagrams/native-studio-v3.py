@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Render the three version 3.0.5 documentation diagrams as accessible SVGs.
+"""Render the three version 3.0.6 documentation diagrams as accessible SVGs.
 
 Only documented release facts and generic product labels are included. The SVGs
 are editable, and the legacy raster workflow filename is a derived export.
@@ -53,7 +53,7 @@ class Figure:
         self.e.extend(['</g>','</svg>']);(A/self.filename).write_text('\n'.join(self.e)+'\n',encoding='utf-8')
 
 # 1. Human creative workflow (actual app sections, not backend architecture).
-f=Figure('plotpickle-creative-workflow.svg','PlotPickle Studio 3.0.5','A conversational learning and storytelling workspace inside ChatGPT',1200,765,'Elara collaborates; Learn, Develop, Make, Edit, and Pitch are an iterative human-controlled process.','YOUR STORY. YOUR DECISIONS. YOUR CUT.')
+f=Figure('plotpickle-creative-workflow.svg','PlotPickle Studio 3.0.6','A conversational learning and storytelling workspace inside ChatGPT',1200,765,'Elara collaborates; Learn, Develop, Make, Edit, and Pitch are an iterative human-controlled process.','YOUR STORY. YOUR DECISIONS. YOUR CUT.')
 f.rect(43,135,1114,103,CARD,EDGE,12)
 f.text(65,173,'You lead. Elara collaborates.',25,bold=True)
 f.text(65,206,'Critique and coaching are read-only. You choose proposals and explicitly authorize saved changes.',17,MUTED)
@@ -71,7 +71,7 @@ f.text(43,686,'51 skills · One native workspace · Optional media tools · No s
 f.text(1157,721,'The human remains the author.',19,TEAL,True,'end');f.save()
 
 # 2. Build/release + actual single user path. Explicitly distinguish preview distribution.
-f=Figure('plotpickle-studio-architecture-workflow.svg','PlotPickle Studio','Architecture & workflow · version 3.0.5',1280,1000,'Build and release through Elara, Codex, GitHub, Plugin Creator and Sites. Storytellers use one native ChatGPT app, with account-scoped data and an experimental clean install path.','3.0.5 · DECEMBER 2026')
+f=Figure('plotpickle-studio-architecture-workflow.svg','PlotPickle Studio','Architecture & workflow · version 3.0.6',1280,1000,'Build and release through Elara, Codex, GitHub, Plugin Creator and Sites. Storytellers use one native ChatGPT app, with account-scoped data and an experimental clean install path.','3.0.6 · DECEMBER 2026')
 f.section(43,132,1194,165,'01','Build and review')
 for x,t,l in [(66,'Creator / contributor',['Goal and approval']),(300,'Elara (Dot)',['Plan, review, coordinate']),(534,'Codex / Work',['Implement and test']),(768,'GitHub',['Source, PR and CI']),(1002,'Verified release',['Tested changes only'])]:f.box(x,191,210,82,t,l,center=True,size=20)
 for x in [276,510,744,978]:f.path(f'M{x+2} 232H{x+19}')
@@ -80,7 +80,7 @@ for x,t,l in [(66,'Sites',['Private hosted runtime + MCP','Per-Site storage']),(
 f.section(43,499,1194,293,'03','Use PlotPickle in ChatGPT','teal')
 f.box(66,562,226,78,'Storyteller',['Your authorized account'],center=True,kind='teal',size=20)
 f.path('M293 601H324',color='#92d7c7');f.rect(328,551,550,105,PANEL,TE)
-f.text(603,581,'ONE NATIVE STUDIO 3.0.5',22,TEAL,True,'middle')
+f.text(603,581,'ONE NATIVE STUDIO 3.0.6',22,TEAL,True,'middle')
 for x,t,l in [(341,'Navigation','Six Home choices'),(519,'Workspace','16 story surfaces'),(697,'Conversation','Elara in ChatGPT')]:
     f.rect(x,596,166,45,CARD,EDGE,7);f.text(x+83,614,t,15,TEXT,True,'middle');f.text(x+83,631,l,13,MUTED,anchor='middle')
 f.path('M879 601H910',color='#92d7c7');f.box(914,562,298,78,'Hosted MCP / Sites',['Private Studio data + media'],kind='teal',center=True,size=20)
@@ -93,7 +93,7 @@ f.text(43,954,'Legacy browser workspace is retained as a fallback, not a second 
 f.save()
 
 # 3. Technical layers and both feedback loops.
-f=Figure('plotpickle-developer-architecture.svg','PlotPickle Studio 3.0.5','Developer architecture · one human-led creative system',1200,1060,'Human control and two distinct feedback loops. Native ChatGPT workspace and account-owned private backend, with optional integrations.','DEVELOPER ARCHITECTURE')
+f=Figure('plotpickle-developer-architecture.svg','PlotPickle Studio 3.0.6','Developer architecture · one human-led creative system',1200,1060,'Human control and two distinct feedback loops. Native ChatGPT workspace and account-owned private backend, with optional integrations.','DEVELOPER ARCHITECTURE')
 f.rect(43,134,1114,78,CARD,EDGE,12);f.text(65,167,'THE CREATOR',22,bold=True);f.text(65,193,'Story, creative decisions, ownership and explicit consent',18,MUTED)
 f.path('M397 213V231')
 f.rect(43,235,748,247,PANEL,EDGE,13);f.text(63,269,'CREATIVE CORE',23,PURPLE,True)
