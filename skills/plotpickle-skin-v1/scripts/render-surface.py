@@ -11,7 +11,7 @@ def surface(name):
             'surface':name,'shell':d['shell'],'tokens':{'colors':d['colors'],'spacing':d['spacing'],'typography':d['typography']},
             'layout':d['fixedSurfaceLayouts'][name],
             'nestedApproval':name in d.get('approvedNestedLayouts',[]),
-            'historicalContract':True,'currentNavigation':'follow native Studio 3.0.0; HOME through Skin V2 six-card contract','readOnlyProjection':True,'sourceData':'MUST be supplied by verified authorized PPF/Library; NOT embedded'}
+            'historicalContract':True,'currentNavigation':'follow native Studio 3.0.5; HOME through Skin V2 six-card contract','readOnlyProjection':True,'sourceData':'MUST be supplied by verified authorized PPF/Library; NOT embedded'}
 
 if __name__=='__main__':
     p=argparse.ArgumentParser()
