@@ -89,3 +89,5 @@ Route explicit approval, Save/Lock, 50-shot scope audits and actual design refer
 
 ## Sequence production board (optional read-only export)
 For a requested compact character-sheet plus shot-sequence reference, use [Sequence production board](references/sequence-production-board.md). Place existing source-linked identity and world anchors beside the selected ordered storyboard records; clearly distinguish proposed or verified media, planned and measured duration, and intentional versus unexplained changes. Use the existing Make → Characters, Storyboard or Motion workflow; no new Home item, provider action, asset registry, or Save/Lock. Use the optional archetype craft exercise as flexible dramatic functions, never gender-based scores or canon.
+
+For the updated native gallery, Wardrobe and source-scoped unsent sound prompts, follow [Native Characters, Wardrobe and Sound](../plotpickle-studio/references/native-character-wardrobe-sound.md). This guidance grants no automatic save, lock, generation or provider spend.

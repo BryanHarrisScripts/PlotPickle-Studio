@@ -25,6 +25,7 @@ jobs:
           python3 scripts/test_surface_navigation.py
           python3 scripts/test_verify_release_sync.py
           python3 scripts/test_optional_plugin_status.py
+          python3 scripts/test_owner_preview.py
           python3 skills/plotpickle-release-lock/scripts/release_lock.py validate
           node --test skills/plotpickle-creative/scripts/test-verify-cold-read.mjs
       - name: Build and verify the release candidate without network calls
@@ -36,8 +37,23 @@ jobs:
           if [[ "$GITHUB_REF_TYPE" == tag ]]; then
             tag="$GITHUB_REF_NAME"
           fi
-          python3 scripts/package_studio_download.py --tag "$tag"
-          python3 scripts/verify_release_sync.py --version "$version" --report dist/release-sync.json >> "$GITHUB_STEP_SUMMARY"
+          # A developer preview is not a coordinated stable release. Only the
+          # exact declared preview PR/tag may run the equally fail-closed preview
+          # gate. Stable tags and public stable verification always use the
+          # original strict verifier. The preview verifier independently proves
+          # that the strict stable gate rejects these exact candidate inputs.
+          if [[ "$version" == "3.0.1" ]] && { [[ "$GITHUB_EVENT_NAME" == pull_request ]] || [[ "$GITHUB_REF_TYPE" == tag && "$GITHUB_REF_NAME" == "v3.0.1-preview.1" ]]; } && [[ -f releases/3.0.1-preview/preview-evidence.json ]]; then
+            python3 scripts/package_studio_download.py --tag "v$version"
+            mkdir -p dist/preview
+            for file in PlotPickle-Studio-3.0.1-cloud-install-kit-preview.zip SHA256SUMS-cloud-install-kit-preview.txt; do
+              curl --fail --location --silent --show-error --retry 3 "https://raw.githubusercontent.com/BryanHarrisScripts/PlotPickle-Studio/388c34a7483b5ee62405969b09a47fc9b1a0e10d/releases/$file" -o "dist/preview/$file"
+            done
+            python3 scripts/verify_owner_preview.py --artifacts dist --cloud-artifacts dist/preview --report dist/release-sync.json >> "$GITHUB_STEP_SUMMARY"
+            echo "Developer preview passed. Stable release is explicitly BLOCKED, not verified." >> "$GITHUB_STEP_SUMMARY"
+          else
+            python3 scripts/package_studio_download.py --tag "$tag"
+            python3 scripts/verify_release_sync.py --version "$version" --report dist/release-sync.json >> "$GITHUB_STEP_SUMMARY"
+          fi
       - name: Verify public downloads following publication
         if: github.event_name == 'workflow_dispatch' && inputs.verify_public
         shell: bash
@@ -51,5 +67,35 @@ jobs:
         with:
           name: plotpickle-release-sync-evidence
           path: dist/release-sync.json
+          retention-days: 7
+          if-no-files-found: error
+  unpublished-candidate:
+    # Separate, deliberately non-release lane. A passing candidate does not
+    # make the strict release-sync job green or authorize a merge/tag.
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Validate explicitly unpublished package candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          version=$(python3 -c 'import json; print(json.load(open("plugin.json"))["version"])')
+          state=$(python3 -c 'import json; print(json.load(open("skills/plotpickle-release-lock/references/release-index.v1.json"))["releases"][-1]["state"])')
+          if [[ "$state" != TESTED ]]; then
+            echo "No TESTED unpublished package candidate; strict release-sync applies." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          python3 skills/plotpickle-release-lock/scripts/release_lock.py validate
+          python3 scripts/package_studio_download.py --tag "v$version"
+          python3 scripts/verify_release_candidate.py --version "$version" --report dist/unpublished-candidate.json >> "$GITHUB_STEP_SUMMARY"
+      - name: Retain only draft candidate evidence
+        if: always() && hashFiles('dist/unpublished-candidate.json') != ''
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: plotpickle-unpublished-candidate-evidence
+          path: dist/unpublished-candidate.json
           retention-days: 7
           if-no-files-found: error

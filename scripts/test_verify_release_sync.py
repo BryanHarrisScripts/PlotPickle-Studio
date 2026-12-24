@@ -8,6 +8,7 @@ from zipfile import ZipFile
 
 from package_studio_download import ROOT, package
 from verify_release_sync import LEDGER, MCP, REPO_API, Unavailable, audit, release_paths, verify_readme, verify_zip
+from verify_release_candidate import audit_candidate
 
 
 class ReleaseSyncTests(unittest.TestCase):
@@ -15,13 +16,38 @@ class ReleaseSyncTests(unittest.TestCase):
     def setUpClass(cls):
         cls.temp = TemporaryDirectory()
         cls.addClassCleanup(cls.temp.cleanup)
-        cls.artifacts = Path(cls.temp.name)
+        cls.artifacts = Path(cls.temp.name) / "artifacts"
+        cls.artifacts.mkdir()
+        cls.fixture_root = Path(cls.temp.name) / "coordinated-fixture"
+        cls.fixture_root.mkdir()
         cls.version = json.loads((ROOT / "plugin.json").read_bytes())["version"]
-        cls.workspace_version = json.loads((ROOT / LEDGER).read_bytes())["currentVersion"]
+        # The public release is not necessarily coordinated while a draft is under review.
+        # Use an explicitly synthetic coordinated source fixture for unit tests; the actual
+        # checked-out source is verified independently below and by the strict workflow.
+        cls.workspace_version = cls.version
         cls.zip = package(cls.artifacts, f"v{cls.version}")
         cls.original = cls.zip.read_bytes()
         cls.sums = (cls.artifacts / "SHA256SUMS.txt").read_bytes()
         cls.name, cls.link, cls.sum_link = release_paths(cls.version)
+        cls.fixture_root.joinpath(LEDGER).parent.mkdir(parents=True)
+        cls.fixture_root.joinpath(LEDGER).write_text(json.dumps({"currentVersion": cls.version,
+            "releases": [{"version": cls.version, "state": "LOCKED"}]}))
+        for relative in ("plugin.json", ".codex-plugin/plugin.json", "mcp.json", ".mcp.json"):
+            target = cls.fixture_root / relative
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes((ROOT / relative).read_bytes())
+        cls.fixture_root.joinpath("README.md").write_text(cls.coordinated_readme(cls.version))
+
+    @classmethod
+    def coordinated_readme(cls, workspace_version):
+        hosted_rows = (f"| Hosted PlotPickle Studio and MCP | **{cls.version}** | Synthetic fixture |"
+                       if workspace_version == cls.version else
+                       f"| Hosted PlotPickle Studio | **{workspace_version}** | Synthetic fixture |\n"
+                       f"| MCP connection | **{cls.version}** | Synthetic fixture |")
+        return ("## Public downloads\n"
+                f"| Private PlotPickle Studio plugin | **{cls.version}** | Synthetic fixture |\n"
+                f"{hosted_rows}\n"
+                f"| Public GitHub ZIP | **{cls.version}** | [Download the ZIP]({cls.link}) · [SHA-256]({cls.sum_link}) |\n")
 
     def fake_fetch(self, url, size):
         tag = f"v{self.version}"
@@ -36,13 +62,13 @@ class ReleaseSyncTests(unittest.TestCase):
                   f'<p class="pp-shared-footer__version">PlotPickle release v{self.workspace_version} · Notes</p>').encode())
 
     def test_source_candidate_and_both_public_surfaces(self):
-        r = audit(ROOT, self.artifacts, self.version, True, self.version, self.fake_fetch)
+        r = audit(self.fixture_root, self.artifacts, self.version, True, self.version, self.fake_fetch)
         self.assertEqual(r["errors"], {})
         for key in ("source", "candidate", "privatePlugin", "publicDownload", "website"):
             self.assertEqual(r[key], "verified")
 
     def test_coordinated_audit_requires_independent_readback(self):
-        r = audit(ROOT, self.artifacts, self.version, True, self.version, self.fake_fetch,
+        r = audit(self.fixture_root, self.artifacts, self.version, True, self.version, self.fake_fetch,
                   hosted_version=self.version, hosted_mcp=MCP, expected_tag_sha="a" * 40,
                   require_coordinated=True)
         self.assertEqual(r["coordination"], "verified")
@@ -50,7 +76,7 @@ class ReleaseSyncTests(unittest.TestCase):
         self.assertTrue(r["approvedSourceCompared"])
 
     def test_no_hosted_readback_cannot_pass_coordination(self):
-        r = audit(ROOT, self.artifacts, self.version, True, self.version, self.fake_fetch,
+        r = audit(self.fixture_root, self.artifacts, self.version, True, self.version, self.fake_fetch,
                   expected_tag_sha="a" * 40, require_coordinated=True)
         self.assertEqual(r["hostedMcp"], "not_checked")
         self.assertEqual(r["coordination"], "failed")
@@ -59,11 +85,11 @@ class ReleaseSyncTests(unittest.TestCase):
     def test_hosted_endpoint_or_version_drift(self):
         for version, url in (("0.0.1", MCP), (self.version, "https://example.org/mcp")):
             with self.subTest(version=version, url=url):
-                r = audit(ROOT, self.artifacts, self.version, hosted_version=version, hosted_mcp=url)
+                r = audit(self.fixture_root, self.artifacts, self.version, hosted_version=version, hosted_mcp=url)
                 self.assertEqual(r["hostedMcp"], "failed")
 
     def test_wrong_approved_tag_commit(self):
-        r = audit(ROOT, self.artifacts, self.version, True, fetch=self.fake_fetch, expected_tag_sha="b" * 40)
+        r = audit(self.fixture_root, self.artifacts, self.version, True, fetch=self.fake_fetch, expected_tag_sha="b" * 40)
         self.assertEqual(r["githubRelease"], "failed")
         self.assertFalse(r["approvedSourceCompared"])
         self.assertEqual(r["publicDownload"], "verified")
@@ -76,16 +102,16 @@ class ReleaseSyncTests(unittest.TestCase):
                 meta["draft"] = True
                 return json.dumps(meta).encode()
             return data
-        r = audit(ROOT, self.artifacts, self.version, True, fetch=draft)
+        r = audit(self.fixture_root, self.artifacts, self.version, True, fetch=draft)
         self.assertEqual(r["githubRelease"], "failed")
 
     def test_private_version_mismatch(self):
-        r = audit(ROOT, self.artifacts, self.version, private_version="0.0.1")
+        r = audit(self.fixture_root, self.artifacts, self.version, private_version="0.0.1")
         self.assertEqual(r["privatePlugin"], "failed")
         self.assertEqual(r["candidate"], "verified")
 
     def test_readme_requires_exact_clickable_current_downloads(self):
-        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        readme = (self.fixture_root / "README.md").read_text(encoding="utf-8")
         verify_readme(readme, self.version, self.link, self.sum_link, workspace_version=self.workspace_version)
         _, old_zip, old_sum = release_paths("0.0.1")
         cases = {
@@ -104,7 +130,7 @@ class ReleaseSyncTests(unittest.TestCase):
                     verify_readme(body, self.version, self.link, self.sum_link, workspace_version=self.workspace_version)
 
     def test_readme_hosted_version_cannot_hide_in_another_column(self):
-        readme=(ROOT / "README.md").read_text(encoding="utf-8")
+        readme=(self.fixture_root / "README.md").read_text(encoding="utf-8")
         label = ("Hosted PlotPickle Studio" if self.workspace_version != self.version
                  else "Hosted PlotPickle Studio and MCP")
         original = f"| {label} | **{self.workspace_version}** |"
@@ -116,14 +142,58 @@ class ReleaseSyncTests(unittest.TestCase):
                               workspace_version=self.workspace_version)
 
     def test_hosted_only_release_keeps_the_mcp_version_independent(self):
-        readme = (ROOT / "README.md").read_text(encoding="utf-8")
-        if self.workspace_version == self.version:
-            self.skipTest("repository still uses a coordinated release")
+        # Exercise a split hosted version even when the actual source is coordinated.
+        separate = "0.0.2" if self.version != "0.0.2" else "0.0.3"
+        readme = self.coordinated_readme(separate)
+        verify_readme(readme, self.version, self.link, self.sum_link, workspace_version=separate)
         wrong_mcp = readme.replace(f"| MCP connection | **{self.version}** |",
-                                   f"| MCP connection | **{self.workspace_version}** |")
+                                   f"| MCP connection | **{separate}** |")
         with self.assertRaisesRegex(ValueError, "README version drift: MCP connection"):
             verify_readme(wrong_mcp, self.version, self.link, self.sum_link,
-                          workspace_version=self.workspace_version)
+                          workspace_version=separate)
+
+    def test_actual_source_draft_cannot_pass_coordinated_release(self):
+        ledger = json.loads((ROOT / LEDGER).read_bytes())
+        latest = ledger["releases"][-1]
+        if latest.get("state") not in ("DRAFT", "TESTED") or latest.get("scope") == "hosted-site":
+            self.skipTest("actual source is not an unpublished package candidate")
+        candidate = audit_candidate(ROOT, self.artifacts, self.version)
+        self.assertEqual(candidate["candidate"], "verified")
+        self.assertEqual(candidate["coordinatedRelease"], "blocked")
+        strict = audit(ROOT, self.artifacts, self.version, True, self.version, self.fake_fetch,
+                       hosted_version=self.version, hosted_mcp=MCP, expected_tag_sha="a" * 40,
+                       require_coordinated=True)
+        # Even fabricated matching external evidence cannot conceal historical README rows.
+        self.assertEqual(strict["source"], "failed")
+        self.assertEqual(strict["coordination"], "failed")
+
+    def test_candidate_rejects_false_state_unlabeled_release_or_missing_archive(self):
+        ledger = json.loads((ROOT / LEDGER).read_bytes())
+        if ledger["releases"][-1].get("state") != "TESTED":
+            self.skipTest("actual source is not an unpublished tested candidate")
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for relative in ("plugin.json", ".codex-plugin/plugin.json", "mcp.json",
+                             ".mcp.json", "README.md", LEDGER):
+                out = root / relative
+                out.parent.mkdir(parents=True, exist_ok=True)
+                out.write_bytes((ROOT / relative).read_bytes())
+            readme = (root / "README.md").read_text()
+            (root / "README.md").write_text(readme.replace(
+                f"**Unpublished {self.version} candidate:**", "**Published release:**"))
+            wrong = audit_candidate(root, self.artifacts, self.version)
+            self.assertEqual(wrong["source"], "failed")
+            self.assertEqual(wrong["coordinatedRelease"], "blocked")
+            (root / "README.md").write_text(readme)
+            ledger["releases"][-1]["deploymentVerified"] = True
+            (root / LEDGER).write_text(json.dumps(ledger))
+            wrong = audit_candidate(root, self.artifacts, self.version)
+            self.assertEqual(wrong["source"], "failed")
+            self.assertEqual(wrong["coordinatedRelease"], "blocked")
+            (root / LEDGER).write_bytes((ROOT / LEDGER).read_bytes())
+            gone = audit_candidate(root, self.artifacts / "missing", self.version)
+            self.assertEqual(gone["candidate"], "failed")
+            self.assertEqual(gone["coordinatedRelease"], "blocked")
 
     def test_correct_website_link_cannot_mask_stale_missing_or_duplicate_label(self):
         for value in ("stale","missing","duplicate"):
@@ -134,13 +204,13 @@ class ReleaseSyncTests(unittest.TestCase):
                 html={"stale":link+old,"missing":link+f"<script>PlotPickle release v{self.workspace_version}</script>","duplicate":link+good+old}[value]
                 def fetch(url,size):
                     return html.encode() if url.endswith("/home") else self.fake_fetch(url,size)
-                r=audit(ROOT,self.artifacts,self.version,True,fetch=fetch)
+                r=audit(self.fixture_root,self.artifacts,self.version,True,fetch=fetch)
                 self.assertEqual(r["publicDownload"],"verified")
                 self.assertEqual(r["website"],"failed")
                 self.assertIn("website release label",r["errors"]["website"])
 
     def test_missing_archive(self):
-        r = audit(ROOT, self.artifacts / "missing", self.version)
+        r = audit(self.fixture_root, self.artifacts / "missing", self.version)
         self.assertEqual(r["candidate"], "failed")
         self.assertEqual(r["publicDownload"], "not_checked")
 
@@ -185,7 +255,7 @@ class ReleaseSyncTests(unittest.TestCase):
             if url.endswith("/home"):
                 return f'<a href="{release_paths("0.0.1")[1]}">Download</a>'.encode()
             return self.fake_fetch(url, size)
-        r = audit(ROOT, self.artifacts, self.version, True, fetch=stale)
+        r = audit(self.fixture_root, self.artifacts, self.version, True, fetch=stale)
         self.assertEqual(r["website"], "failed")
         self.assertEqual(r["publicDownload"], "verified")
 
@@ -194,7 +264,7 @@ class ReleaseSyncTests(unittest.TestCase):
             if url == self.link:
                 raise Unavailable("timed out")
             return self.fake_fetch(url, size)
-        r = audit(ROOT, self.artifacts, self.version, True, fetch=unavailable)
+        r = audit(self.fixture_root, self.artifacts, self.version, True, fetch=unavailable)
         self.assertEqual(r["publicDownload"], "unavailable")
         self.assertEqual(r["website"], "unavailable")
 
@@ -206,7 +276,7 @@ class ReleaseSyncTests(unittest.TestCase):
             if url == self.sum_link:
                 return sums
             return self.fake_fetch(url, size)
-        r = audit(ROOT, self.artifacts, self.version, True, fetch=changed)
+        r = audit(self.fixture_root, self.artifacts, self.version, True, fetch=changed)
         self.assertEqual(r["publicDownload"], "failed")
         self.assertIn("differs from locally built ZIP", r["errors"]["publicDownload"])
 

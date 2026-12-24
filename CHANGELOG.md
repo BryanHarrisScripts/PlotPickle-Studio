@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.0.1 public package candidate — not published
+
+- Preserve 50 skills and both skins; add exact original wardrobe Learn lessons 101 and 102 and source-pinned Characters/Wardrobe/sound guidance.
+- Owner-private Site v8 native browser sidebar and all 102 lessons verified; existing project records unchanged. Private guidance stays 3.0.2, runtime identity stays 3.0.0.
+- The portable 3.0.1 candidate does not provide a new cloud app binding; separate-account native installer is not verified. Historical public v3.0.0 downloads remain unchanged.
+
+
 ## 3.0.0
 
 - Unify the six-card Home and grouped Storyboard inside ChatGPT using the existing authenticated Studio engine; retain hosted Workspace fallback.

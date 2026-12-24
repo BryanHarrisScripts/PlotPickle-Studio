@@ -27,3 +27,5 @@ Use these original scenarios for a bounded design review, a mockup or a read-onl
 - Remaining unknowns and retest:
 
 Do not set or imply lock or release status; follow Release Lock separately.
+
+For the updated native gallery, Wardrobe and source-scoped unsent sound prompts, follow [Native Characters, Wardrobe and Sound](../../plotpickle-studio/references/native-character-wardrobe-sound.md). This guidance grants no automatic save, lock, generation or provider spend.

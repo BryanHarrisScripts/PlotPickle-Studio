@@ -1,0 +1,25 @@
+{
+  "schema": "plotpickle.owner-preview.v1",
+  "productVersion": "3.0.1",
+  "releaseTag": "v3.0.1-preview.1",
+  "releaseType": "developer-preview",
+  "ownerObserved": {
+    "runtimeVersion": "3.0.1",
+    "productionDeployObserved": true,
+    "nativeSidebarObserved": true,
+    "nativeHomeObserved": true,
+    "lessonCount": 102,
+    "topicCount": 15,
+    "catalogUnchanged": true,
+    "localRuntimeTestsPassed": 24
+  },
+  "independentAccountVerified": false,
+  "stableReleaseVerified": false,
+  "legacyOAuthCoordinated": false,
+  "latestStable": "3.0.0",
+  "assets": {
+    "PlotPickle-Studio-3.0.1.zip": "954a3e548aed5828d48cd7ae33ea52320f1c5eb54c826a30628ce65804467eb2",
+    "PlotPickle-Studio-3.0.1-cloud-install-kit-preview.zip": "5dcf47a3e31aac889c2230a7e86385dfb4ef4768cd2ba1c77a4d29c9be60821a"
+  },
+  "assetSourceCommit": "388c34a7483b5ee62405969b09a47fc9b1a0e10d"
+}
