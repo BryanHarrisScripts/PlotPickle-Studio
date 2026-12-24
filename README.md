@@ -2,7 +2,7 @@
   <img src="assets/studio-logo.png" alt="PlotPickle Studio" width="320">
 </p>
 
-# PlotPickle Studio 3.0.0
+# PlotPickle Studio 3.0.1 — public package candidate
 
 **Develop your screenplay through conversation.** PlotPickle Studio is an independent, open-source personal ChatGPT plugin for screenwriters, filmmaking students and independent storytellers. Work with Elara, your creative collaborator, to develop an idea, learn the craft, explore alternatives, make storyboards and assemble a pitch. Your story. Your decisions. Your cut.
 
@@ -10,7 +10,7 @@
 
 **Links:** [PlotPickle.com](https://plotpickle.com/) · [Open Studio for an authorized account](https://plotpickle.com/) · [GitHub Releases](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases) · [Legacy browser workspace](https://plotpickle.com/studio)
 
-> **3.0.0 release status:** The native ChatGPT Studio is live and verified for the original private installation. The new cloud installation kit is a developer preview for independently provisioning your own private app; a separate Plus-account installation is still being tested. The existing portable ZIP remains available. Do not mistake the preview kit for a one-click plugin installer.
+> **3.0.1 candidate status (not published):** The original owner-private ChatGPT Studio 3.0.0 Site v8 is live and its 102-lesson catalogue verified. The original private skill package remains 3.0.2; do not downgrade it. The public 3.0.1 portable package is an unpublished candidate with 50 skill definitions and 102 lessons. The new cloud installation kit is a developer preview for independently provisioning your own private app; a separate Plus-account installation is still being tested. The existing portable ZIP remains available. Do not mistake the preview kit for a one-click plugin installer.
 
 ## What is PlotPickle?
 
@@ -20,7 +20,7 @@ PlotPickle combines a conversational creative partner, a film-school curriculum 
 - **Make:** Explore characters, worlds, storyboard images, motion and poster concepts.
 - **Edit:** Assemble and review scoped picture, narration, dialogue, Foley and music tracks using existing or explicitly authorized media.
 - **Share:** Prepare pitch material and reports that communicate your creative vision.
-- **Learn:** Explore 100 published lessons across 15 topics, with 50 skill definitions in the current owner-private 3.0.2 package for creative work, guidance and Studio operations (the historical 3.0.0 install kit includes 49).
+- **Learn:** Explore 102 lessons across 15 topics in the candidate archive (50 skill definitions). Historical 3.0.0 cloud kit includes 49 skills and 100 lessons; the installed private guidance 3.0.2 remains separate.
 
 Bring Elara a rough idea, a scene that isn't working, or a story choice you're stuck on. Try asking: **“Help me find what's missing from my opening scene.”** Ask for coaching, a critique or alternatives. Decide what to keep before changing a draft.
 
@@ -51,7 +51,7 @@ PLOTPICKLE STUDIO 3.0.0 · CHATGPT + ELARA
 │   └── 6. Reports · run a review with Elara or reopen a saved review
 ├── Storyboard · after selecting a saved story
 │   ├── Develop: Story (First Read), Structure, Bible, Treatment, Screenplay
-│   ├── Make: Characters, World, Storyboard, Motion, Posters
+│   ├── Make: Characters, Wardrobe, World, Storyboard, Motion, Posters
 │   ├── Edit: Editor, Voices, Foley, Music
 │   └── Share: Pitch
 └── Elara · the native ChatGPT conversation alongside the workspace
@@ -78,6 +78,8 @@ Each private story and its files belong to its creator. Keep the current PlotPic
 <a name="current-release-versions"></a>
 
 ## Public downloads
+
+**Unpublished 3.0.1 candidate:** portable skills and guidance with 102 lessons and 50 skills; existing OAuth MCP fallback only, not native cloud provisioning. Historical downloads below remain current published archives; no 3.0.1 download link until its release gate passes.
 
 Download assets from the [3.0.0 release](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/tag/v3.0.0), not GitHub's automatically generated source-code ZIP files. Choose the correct package for your purpose.
 

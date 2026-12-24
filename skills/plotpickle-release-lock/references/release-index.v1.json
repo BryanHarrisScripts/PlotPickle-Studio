@@ -1,6 +1,6 @@
 {
   "schema": "plotpickle.engineering.release-index.v1",
-  "currentVersion": "3.0.0",
+  "currentVersion": "3.0.1",
   "storagePolicy": {
     "customArchivesPerRelease": 0,
     "bundlePrivateProjectAssets": false,
@@ -1831,6 +1831,32 @@
       "deploymentVerified": false,
       "evidence": "Owner-private QA 0.4.36 exact commit 282125d4db0692254ad50087c5f77fc6cff2529d: 85 checks, actual signed-in treatment and beat save/readback, selected source report, 72-frame saved audiovisual draft playback in Editor and Pitch and SHA-matched native download, mobile navigation. Six Creator Control and nine Theme Tone Motif fictional cases passed. Final source Site candidate 2fe40f2a44323f01af7b0646c83f53b463c9124a: 27 original regressions, same original authenticated storage, 63/63 original tools and 78 total, 5 native aliases, private cache and denial of anonymous read, no QA artifact included. Production deployment and final CI independently pending; not claimed released. Exact source package, manifest/README/ZIP coordination and original package regression checks passed locally; archive-backed original Site source staged successfully without changing current deployment.",
       "recordDigest": "faf49fad91db2e381338f1abd2d3687cf074950295f6f0f182f42c28b5404408"
+    },
+    {
+      "version": "3.0.1",
+      "state": "TESTED",
+      "change": "Public portable package candidate with 50 skills, 102 lessons and native Characters/Wardrobe/Sound guidance; no public native binding or deployment.",
+      "surfaceLockRefs": [
+        "PP-SKIN-V2-HOME-LOCK-2026-12-11-02",
+        "PP-SKIN-V1-STORYBOARD-APPROVAL-2026-11-09-01"
+      ],
+      "patternRefs": [
+        "PP-ENG-UI-001",
+        "skills/plotpickle-studio/references/native-character-wardrobe-sound.md"
+      ],
+      "inventionRefs": [],
+      "patentFilingRefs": [],
+      "checks": {
+        "unit": true,
+        "integration": false,
+        "preservation": true
+      },
+      "sourceFingerprint": "910181be38aaf22ddff7088d8ff71ae10af3291b6aa5d184bd078adf742874f2",
+      "ownerReleaseApproval": null,
+      "rollbackRef": "Original public v3.0.0 immutable release assets; owner-private Site v8 and guidance 3.0.2 separate.",
+      "deploymentVerified": false,
+      "evidence": "Exact two live read-only lesson readbacks recovered, canonical JSON SHA-256 a11c3e5a0a0d799dc6731a6378674866e155857d75249a006521b738a29f108e; local candidate only, no clean account installation or publication.",
+      "recordDigest": "a17d2fe67d7f36a15f62f61430ad2174da7866bd0c7333dc34a9a87d22231824"
     }
   ]
 }

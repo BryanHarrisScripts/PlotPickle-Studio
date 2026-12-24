@@ -72,3 +72,5 @@ Use `plotpickle-caden-ii` for a private multi-character scene reading, not origi
 ## Studio interface design and review
 
 If the creator asks for a wireframe, menu redesign, layout review, mobile usability or a new Studio surface, use [Studio Design](../plotpickle-studio-design/SKILL.md). This is a proposal and acceptance workflow, not another skin or permission to change the approved interface. Ordinary navigation stays here; preserve Skin V1 and Skin V2 roles and require explicit approval before a protected UI change or release.
+
+For the updated native gallery, Wardrobe and source-scoped unsent sound prompts, follow [Native Characters, Wardrobe and Sound](references/native-character-wardrobe-sound.md). This guidance grants no automatic save, lock, generation or provider spend.

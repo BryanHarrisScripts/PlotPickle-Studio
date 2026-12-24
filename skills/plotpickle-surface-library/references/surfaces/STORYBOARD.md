@@ -3,7 +3,7 @@
 Open the grouped Storyboard in signed-in Workspace using the exact link returned by the Studio tool. Do not fabricate a link or show a native editor in Chat. Ask the creator to select a saved story in Library if none is loaded.
 
 - Develop: Story (optional First Read), Structure, Bible, Screenplay.
-- Make: Characters, World, Storyboard, Motion.
+- Make: Characters, Wardrobe, World, Storyboard, Motion, Posters.
 - Edit: Editor, Voices, Foley, Music.
 - Share: Pitch.
 

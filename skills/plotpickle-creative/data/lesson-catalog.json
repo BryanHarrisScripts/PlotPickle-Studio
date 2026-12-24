@@ -2,7 +2,7 @@
   "schemaVersion": "1.0",
   "origin": "PlotPickle Studio curriculum inventory; navigation metadata",
   "lessonTextEmbedded": false,
-  "lessonCount": 100,
+  "lessonCount": 102,
   "lessons": [
     {
       "topic": "foundations",
@@ -129,6 +129,12 @@
       "id": "characters-cast-system",
       "number": 64,
       "title": "Design the Cast as a Dramatic System"
+    },
+    {
+      "topic": "character",
+      "id": "female-wardrobe-style-archetypes",
+      "number": 102,
+      "title": "Female Wardrobe Archetypes: Four Style Lenses"
     },
     {
       "topic": "world",
@@ -591,6 +597,12 @@
       "id": "stage-the-shot-check-the-clip",
       "number": 100,
       "title": "Stage the Shot, Check the Clip"
+    },
+    {
+      "topic": "visual-storytelling",
+      "id": "wardrobe-as-story-evidence",
+      "number": 101,
+      "title": "Wardrobe as Story Evidence"
     },
     {
       "topic": "structure",

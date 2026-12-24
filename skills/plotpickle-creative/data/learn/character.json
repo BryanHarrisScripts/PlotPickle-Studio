@@ -4,7 +4,7 @@
     "id": "character",
     "title": "Character"
   },
-  "lessonCount": 10,
+  "lessonCount": 11,
   "sourceCount": 14,
   "lessons": [
     {
@@ -1158,6 +1158,115 @@
       "original": {
         "number": 51,
         "path": "Development"
+      },
+      "sources": []
+    },
+    {
+      "id": "female-wardrobe-style-archetypes",
+      "number": 102,
+      "topic": "character",
+      "title": "Female Wardrobe Archetypes: Four Style Lenses",
+      "duration": "20–30 min",
+      "overview": "Explore four women's fashion-style archetypes as optional costume-design vocabularies. Combine or contrast them without reducing appearance, gender, age or body type to a fixed dramatic identity.",
+      "objectives": [
+        "Distinguish a wardrobe style lens from a character's dramatic function or psychological identity.",
+        "Translate each style lens into adaptable silhouette, palette, materials and accessories.",
+        "Compare two wardrobe variations for the same person and situation using scene purpose, continuity and creator intent."
+      ],
+      "sections": [
+        {
+          "heading": "1. An optional vocabulary, not a rule about women",
+          "paragraphs": [
+            "Women in stories are individuals with competing goals, skills, relationships and constraints. A fashion archetype groups aesthetic choices; it cannot determine a person's morals, desirability, age, gender identity, competence or power. Learn #7 and #64 address characters as playable individuals and flexible dramatic functions; this lesson concerns clothing only.",
+            "The following four style-lens names were inspired by a supplied visual reference. They are not universal psychology or an exhaustive taxonomy of women. Any person can borrow, combine, reject or create their own lenses appropriate to a story and world."
+          ]
+        },
+        {
+          "heading": "2. Four style lenses",
+          "points": [
+            "Lover: an aesthetic of softness and deliberate ease. Adapt drape, curved lines, flowing layers, warm or nuanced colour and tactile fabrics. It does not imply romance or attraction.",
+            "Queen: an aesthetic of composed polish. Adapt structured lines, precise fit, a considered palette and restrained details. Formality alone does not establish power or wealth.",
+            "Maiden: an aesthetic of freshness and lightness. Adapt playful patterns, comfortable shapes, cheerful colour choices and simple layers. This is not an instruction to depict youth, innocence or helplessness.",
+            "Huntress: an aesthetic of movement and practical self-direction. Adapt sturdy layers, useful details, bold shapes and durable footwear. Utility does not require aggression, masculinity or a certain occupation."
+          ]
+        },
+        {
+          "heading": "3. Blend, contrast and test",
+          "paragraphs": [
+            "A structured layer can be paired with a soft scarf, or a flowing jacket with practical shoes. A controlled departure from an established visual language can draw attention to a scene turn. A person can also dress against expectations as a deliberate choice."
+          ],
+          "points": [
+            "Choose elements worth retaining from a lens or blend.",
+            "Adapt to location, work, period, climate, body and character preference.",
+            "Hold the action fixed; compare one useful wardrobe variable at a time.",
+            "Log the intended look or proposed version and scope, leaving unknowns unresolved. Compare what reads rather than assuming an audience interpretation."
+          ]
+        },
+        {
+          "heading": "4. Apply to wardrobe, not identity scoring",
+          "paragraphs": [
+            "Learn #101 connects wardrobe choices to continuity and the Visual Bible. The Wardrobe surface should offer these lenses as optional tags or coaching prompts alongside custom tags, never required labels or scored traits. Existing character art and approved looks remain unchanged without a separate decision.",
+            "Ask what needs to be readable in the scene and what existing details should stay consistent. Offer a fictional example or unsaved proposal only if requested. Do not infer a style lens from a person's appearance or automatically generate art."
+          ]
+        },
+        {
+          "heading": "Coaching exercise: Same character, two looks",
+          "paragraphs": [
+            "Ask what the person needs to do, what must be readable and which one detail might change the reading. Compare versions against the learner's intention without diagnosing identity, grading taste or saving a change."
+          ]
+        }
+      ],
+      "definitions": [
+        {
+          "term": "Style lens",
+          "meaning": "An optional aesthetic vocabulary to guide visual choices without defining a person's identity."
+        },
+        {
+          "term": "Dramatic archetype",
+          "meaning": "An optional description of a character's changing role within the story; distinct from clothing."
+        },
+        {
+          "term": "Blend",
+          "meaning": "A custom combination of design elements from multiple aesthetic approaches."
+        },
+        {
+          "term": "Visual contrast",
+          "meaning": "A difference between looks that gains meaning through action, context or an established baseline."
+        }
+      ],
+      "example": {
+        "title": "A curator at an after-hours opening",
+        "text": "A curator must quietly repair a fallen frame while guests are entering. Version A uses a structured jacket and practical shoes. Version B keeps the same shirt, trousers and shoes but substitutes a soft flowing layer. Both are plausible choices for the same capable person. Compare the outline on camera while keeping the repair, performance, lighting and relationships identical. Neither look determines confidence, kindness or power."
+      },
+      "checklist": [
+        "Use optional aesthetic prompts, not identity judgments.",
+        "Name the scene purpose and character circumstances.",
+        "Preserve established identity and practical continuity.",
+        "Compare one visual variable between two plausible looks.",
+        "Trace references and decisions; keep proposals separate from approvals."
+      ],
+      "mistakes": [
+        "Assigning required archetypes to every woman.",
+        "Equating Queen with entitlement, Lover with availability, Maiden with naivety, or Huntress with aggression.",
+        "Using a lens to prescribe someone's body or copy a commercial outfit.",
+        "Replacing established wardrobe merely because another lens seems attractive.",
+        "Scoring femininity, identity or character quality through dress."
+      ],
+      "exercise": "For the fictional curator, pick two style lenses or a blend. Describe one alternate outer layer in visual and practical terms; keep other costume details and action fixed. What changed in the frame, and does it help the scene? If neither helps, choose another or retain the original.",
+      "apply": "Learn → Character; see #101 Visual Storytelling. Storyboard → Make → Wardrobe can offer optional labels and custom tags. No project edits without separate authorization.",
+      "tags": [
+        "female wardrobe archetypes",
+        "fashion",
+        "style lenses",
+        "wardrobe",
+        "character design",
+        "agency",
+        "representation",
+        "creator control"
+      ],
+      "original": {
+        "number": 102,
+        "path": "PlotPickle Studio original exercises"
       },
       "sources": []
     }
