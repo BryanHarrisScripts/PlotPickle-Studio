@@ -122,10 +122,10 @@ For a new personal Plus account with ChatGPT Sites and Plugin Creator available,
 
 1. Download the **3.0.5 cloud setup kit preview ZIP** and matching preview checksum above, and verify the downloaded bytes. Choose historical 3.0.0 only if reproducing that earlier snapshot.
 2. Extract the kit and use its README to provision a new private Site with its own storage and MCP capability. Configure the newly issued Site origin and build the runtime using the documented script. Publish it privately.
-3. Install the newly generated associated plugin and use its own app identity to configure its native launcher. Add the matching preview overlay (51 skills in the 3.0.5 preview) to the same canonical private plugin, preserving that account's generated binding.
+3. After the Site owner publishes the Site with its MCP server, review the generated plugin card, select **Install**, and complete the connection flow for your account. Use that newly generated plugin's own app identity to configure its native launcher. Add the matching preview overlay (51 skills in the 3.0.5 preview) to the same canonical private plugin, preserving that account's generated binding.
 4. In ChatGPT web, verify the Studio sidebar opens, the library starts empty, the matching kit’s skills are available, and the Home, Learn and Storyboard workflows work. Test privacy, explicit save/lock and media with original or synthetic test files before relying on the app for real work.
 
-OpenAI's current [Sites plugin hosting guidance](https://help.openai.com/en/articles/20001547-hosting-a-plugin-with-chatgpt-sites) explains that personal Site-hosted plugins cannot be directly shared with other personal accounts. [Plugin import guidance](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt) also explains that ZIP import does not grant access to included apps. The independently provisioned cloud flow remains experimental; no marketplace listing or new paid API is required by the proposed setup, and account capabilities may differ.
+OpenAI's current [Sites plugin hosting guidance](https://help.openai.com/en/articles/20001547-hosting-a-plugin-with-chatgpt-sites) explains that personal Site-hosted plugins cannot be directly shared with other personal accounts. [Plugin import guidance](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt) also explains that ZIP import does not grant access to included apps. The independently provisioned cloud flow remains experimental and has not been independently verified end to end. OpenAI's generic guidance does not validate this project's kit, runtime, launcher, or overlay. The proposed setup does not require a marketplace listing or a new paid API, and account capabilities may differ.
 
 ### Install with Elara
 
@@ -150,7 +150,7 @@ fallback a successful native installation.
 Use a portable ZIP only with a compatible connection. It includes the raw hosted MCP configuration and does **not** create the new private cloud app or guarantee a ChatGPT web sidebar launcher. Some account configurations may label it Desktop only. For compatible accounts:
 
 1. Pick **PlotPickle-Studio-3.0.5.zip** for the preview or **PlotPickle-Studio-3.0.0.zip** for stable. Get `SHA256SUMS.txt` from the same release and verify the checksum.
-2. Follow the available **Plugins → Add ZIP file** or Plugin Creator import workflow. Keep the plugin personal. Complete required connection permissions if prompted.
+2. On ChatGPT web, open **Plugins**, select **Add ZIP file**, and choose the portable ZIP. Keep the plugin personal. The imported plugin is a copy: it does not carry over the original audience or public URL, or receive ongoing updates from the creator. You still need access to included apps and must complete any required app authorization; importing does not grant access.
 3. Choose the installed plugin in a fresh conversation and ask **Open Studio Home**. Verify the actual interface and account access before opening a story. If it cannot open natively, do not assume that installing the ZIP fixed the connection.
 
 The supplied version and hash apply to the selected package only. Use the matching checksum, not the other archive's hash. See [release history](RELEASES.md) for historical versions and [OpenAI's installation instructions](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt).
