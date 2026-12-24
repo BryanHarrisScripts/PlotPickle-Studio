@@ -1,4 +1,11 @@
-# PlotPickle Studio 2.1.35 release notes
+# PlotPickle Studio 3.0.0 release notes
+
+## 3.0.0
+
+- Unify the six-card Home and grouped Storyboard inside ChatGPT using the existing authenticated Studio engine; retain hosted Workspace fallback.
+- Add Creator Control consent boundaries and the read-only Theme, Tone & Motif skill.
+- Save and reopen source-pinned treatment/beat records, run read-only reports, and play/export verified MP4 drafts through the same Editor and Pitch.
+- Verification: 85 native checks, 27 original host checks, six private consent cases and nine craft cases. Existing creator material and permissions are preserved; coordinated production readback follows deployment.
 
 ## 2.1.35
 

@@ -1,6 +1,6 @@
 {
   "schema": "plotpickle.engineering.release-index.v1",
-  "currentVersion": "2.1.35",
+  "currentVersion": "3.0.0",
   "storagePolicy": {
     "customArchivesPerRelease": 0,
     "bundlePrivateProjectAssets": false,
@@ -1804,6 +1804,33 @@
       "deploymentVerified": false,
       "evidence": "PR #201 b879b452a0c5094980295bddcf07d54fd581431d: 24 curriculum tests and complete 100-lesson/128-source integrity check. Saved Site 186 at 4aa8917db4baacc4d2fece118732d6074bc27817: 15 Learn tests and 9 Storyboard/media preservation tests passed, source build succeeded. Live authenticated lesson readback and fresh Chat behavior are not yet verified.",
       "recordDigest": "8c6319a02757639f14c78c76afb9dc98dadbbaf0db3d80dbf4222a35ccfe7771"
+    },
+    {
+      "version": "3.0.0",
+      "state": "LOCKED",
+      "change": "One native ChatGPT Studio workspace, existing authenticated backend; Creator Control and Theme Tone Motif; verified editorial, treatment, beat and reports.",
+      "surfaceLockRefs": [
+        "PP-SKIN-V2-HOME-LOCK-2026-12-11-02",
+        "PP-SKIN-V1-STORYBOARD-APPROVAL-2026-11-09-01"
+      ],
+      "patternRefs": [
+        "PP-ENG-UI-001",
+        "skills/plotpickle-studio/references/native-studio-v3.md",
+        "skills/plotpickle-elara/references/creator-control.md"
+      ],
+      "inventionRefs": [],
+      "patentFilingRefs": [],
+      "checks": {
+        "unit": true,
+        "integration": true,
+        "preservation": true
+      },
+      "sourceFingerprint": "1c83cae1bbc7d4c7e8d707ec828f92b7511d72211d831911a68f678a091bce10",
+      "ownerReleaseApproval": "2026-12-23 21:28 America/Toronto: Bryan explicitly requested move to production, update all as planned.",
+      "rollbackRef": "Site v186 at 4aa8917db4baacc4d2fece118732d6074bc27817; private plugin release splugrel_6b2b72671f548191909885a64e7ec650; public v2.1.35 ZIP SHA-256 530bd0becade2a76d179b6185ae05cce60055ffedb8ae63d2c66372e78fff6e3.",
+      "deploymentVerified": false,
+      "evidence": "Owner-private QA 0.4.36 exact commit 282125d4db0692254ad50087c5f77fc6cff2529d: 85 checks, actual signed-in treatment and beat save/readback, selected source report, 72-frame saved audiovisual draft playback in Editor and Pitch and SHA-matched native download, mobile navigation. Six Creator Control and nine Theme Tone Motif fictional cases passed. Final source Site candidate 2fe40f2a44323f01af7b0646c83f53b463c9124a: 27 original regressions, same original authenticated storage, 63/63 original tools and 78 total, 5 native aliases, private cache and denial of anonymous read, no QA artifact included. Production deployment and final CI independently pending; not claimed released. Exact source package, manifest/README/ZIP coordination and original package regression checks passed locally; archive-backed original Site source staged successfully without changing current deployment.",
+      "recordDigest": "faf49fad91db2e381338f1abd2d3687cf074950295f6f0f182f42c28b5404408"
     }
   ]
 }

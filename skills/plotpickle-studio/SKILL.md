@@ -3,6 +3,8 @@ name: plotpickle-studio
 description: Owner-locked unified interactive PlotPickle HOME in the current ChatGPT conversation with Elara; Skin V2 six-choice Home, permanent versioned Surface Library, and authenticated MCP engine underneath.
 ---
 
+**Current release 3.0.0:** use the [native Studio interface contract](../plotpickle-studio/references/native-studio-v3.md) first for current navigation; earlier interface specifications are historical where they conflict. All approval and source safeguards remain in force.
+
 # PlotPickle Studio — unified in-chat application (plugin v2.0.41)
 
 ## Creator control: critique, coach, rewrite, save
@@ -25,19 +27,19 @@ For Meet Elara and discipline requests, use [Elara Creative Intelligence](../plo
 
 Use host-supported real in-chat controls and local selections; project/review/edit actions require exact authorized tool calls, version/hash guards and readback. A successful tool response by itself does not verify a rendered UI. HOME entry is read-only.
 
-For routine HOME requests in ChatGPT, use the branded chat HOME template in `../plotpickle-surface-library/templates/HOME-v2.1.dil.md` and accept a reply by number or name. The hosted Studio link is optional. Call `open_chat_home` only when the user explicitly requests interactive cards or the inline panel. Reserve `open_studio_home` for an explicitly requested sidebar. If the requested panel fails or its render is unconfirmed, keep the branded HOME available and describe the panel status accurately.
+For every ordinary HOME request in ChatGPT, call `open_chat_home` (or the existing `open_studio_home` alias). Both return the same native PlotPickle Studio app resource on the existing authenticated MCP connection. Use its six-choice Home, left navigation, centre work surface and ChatGPT conversation. If native rendering is unavailable or unconfirmed, show the branded chat HOME template in `../plotpickle-surface-library/templates/HOME-v2.1.dil.md` and offer the authenticated hosted Studio fallback link; never claim the native app actually rendered from a tool response alone.
 
 ## Intent → real authenticated source
 
 | Intent | Tool | Boundary |
 | --- | --- | --- |
-| HOME / Studio / aliases | Show the branded chat HOME; use `open_chat_home` on explicit request for embedded controls | No project switch or write |
+| HOME / Studio / aliases | `open_chat_home` or `open_studio_home`; both open the same native app | No project switch or write |
 | Library / Your Stories | `studio_list_projects` + `studio_get_state` | Saved catalogue vs unverified references; no live Library-wide scan |
 | Explicit Open Film | `studio_check_project`, `studio_get_state`, guarded `studio_open_project` and readback | Selection must be explicit; exact source/revision |
 | Learn | `studio_list_lessons`, `studio_get_lesson` | Current published inventory; see [curriculum and capability checks](references/curriculum-and-capabilities.md) |
 | Storyboard / Review | `studio_get_state`, `studio_get_image`, `studio_get_beat` | Exact image + BEAT provenance; no fabricated media |
 
-**Storyboard navigation (2.1.35; unchanged).** Use the authenticated Storyboard tool and its exact returned Workspace link. With a saved story loaded, Workspace groups Storyboard into Develop, Make, Edit, and Share. Without a story, send the creator to Library using the tool’s verified link. Chat does not edit the Workspace timeline natively. Story offers optional First Read. Workspace Screenplay uses Previous and Next; use source page numbers only when present. Beat, Prompt, and Continuity retain detailed evidence on demand; Edit can change registered still holds and Undo in a separate Block draft. The existing project-wide Editor and browser-only silent MP4 cutter remain separate. Opening a view does not save, generate, approve, or send source material.
+**Native Storyboard navigation (3.0.0).** Load the selected saved story from Library and use Develop (Story, Structure, Bible, Treatment, Screenplay), Make (Characters, World, Storyboard, Motion, Posters), Edit (Editor, Voices, Foley, Music), and Share (Pitch). Working on narrows the scope by act, sequence, block and mini-block; shot where relevant. Use the native editor for verified Block-scoped draft assembly, trim/undo, bound audio, saved MP4 preview and export. Pitch reviews the same cut, never a duplicate editor. No source or approval write without exact consent and independent readback. Story contains optional First Read. If the host cannot render a control or support playback/export, report that limitation and offer the existing verified hosted Studio link.
 
 | Approve / Lock / Undo | revision-guarded `studio_apply_action`, independent readback | Native Library PPF never silently changed |
 | Editor / Render | `studio_get_state`, `studio_prepare_render`, `studio_get_render` | 6 lanes, 24 fps, real draft evidence only |
