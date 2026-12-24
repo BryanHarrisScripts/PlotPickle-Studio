@@ -1,3 +1,4 @@
+import {playbackImportRoute,playbackInventory,readPlaybackChunk} from './library-playback.mjs';
 import {readLibraryReferences,libraryReferenceImport} from './library-references.mjs';
 // Same-installation MCP adapter for 3.0.0. Original Studio owns all storage.
 // Existing non-native HTTP and MCP operations retain their original handlers.
@@ -15,7 +16,8 @@ const beatTools=[false,true].map(write=>{const properties={...treatmentPin,shot:
 const reviewTools=[false,true].map(write=>{const properties={...treatmentPin,shot:{type:'integer',minimum:1,maximum:25},mediaSha256:{type:'string',pattern:'^[a-f0-9]{64}$'},...(write?{operation:{type:'string',enum:['approve-lock','unlock']},confirmed:{type:'boolean',const:true},reason:{type:'string',maxLength:1000}}:{})};return {name:write?'studio_native_set_image_lock':'studio_native_read_image_review',title:write?'Save and lock or unlock selected working-copy image':'Read exact selected image review',description:write?'Creator-confirmed working-copy image lock or unlock, exact source/address/original bytes and readback. Not a native PPF lock.':'Read exact original image review, independently verify working-copy lock if present.',inputSchema:{type:'object',properties,required:Object.keys(properties),additionalProperties:false},annotations:{readOnlyHint:!write,destructiveHint:false,openWorldHint:false},_meta:{ui:{visibility:['app']}}};});
 const mediaTools=['motion','picture'].map(kind=>{const properties={...treatmentPin,...(kind==='motion'?{shot:{type:'integer',minimum:1,maximum:25}}:{})};return {name:'studio_native_read_'+kind,title:kind==='motion'?'Review exact original motion':'Open exact PPF attached picture',description:'Read only original private media for exact source and selection; no generation, approval or timeline mutation.',inputSchema:{type:'object',properties,required:Object.keys(properties),additionalProperties:false},annotations:{readOnlyHint:true,destructiveHint:false,openWorldHint:false},_meta:{ui:{visibility:['app']}}};});
 const latestReportTool={name:'studio_native_latest_report',title:'Read latest saved private screenplay report',description:'Read the caller’s original saved account report and exact private Page link. This legacy account-level report has no PPF source pin; never claim it belongs to the selected project. No report generation or save.',inputSchema:{type:'object',properties:{},additionalProperties:false},annotations:{readOnlyHint:true,destructiveHint:false,openWorldHint:false},_meta:{ui:{visibility:['app']}}};
-const toolNames=new Set([readTool.name,...treatmentTools.map(t=>t.name),...beatTools.map(t=>t.name),...reviewTools.map(t=>t.name),...mediaTools.map(t=>t.name),latestReportTool.name,learnClipTool.name]);
+const playbackTool={name:'studio_native_read_library_chunk',title:'Read verified private Library playback range',description:'Read only bounded original detached media bytes for the signed-in account and exact current screenplay pin. No PPF, timeline, source, generation, or approval changes.',inputSchema:{type:'object',properties:{projectId:{type:'string'},ppfSha256:{type:'string',pattern:'^[a-f0-9]{64}$'},sourceRevision:{type:'integer'},expectedRevision:{type:'integer'},name:{type:'string',minLength:1,maxLength:240},sha256:{type:'string',pattern:'^[a-f0-9]{64}$'},offset:{type:'integer',minimum:0},length:{type:'integer',minimum:1,maximum:262144}},required:['projectId','ppfSha256','sourceRevision','expectedRevision','name','sha256','offset','length'],additionalProperties:false},annotations:{readOnlyHint:true,destructiveHint:false,openWorldHint:false},_meta:{ui:{visibility:['app']}}};
+const toolNames=new Set([playbackTool.name,readTool.name,...treatmentTools.map(t=>t.name),...beatTools.map(t=>t.name),...reviewTools.map(t=>t.name),...mediaTools.map(t=>t.name),latestReportTool.name,learnClipTool.name]);
 const json=x=>Response.json(x,{headers:{'cache-control':'private, no-store','x-content-type-options':'nosniff'}});
 const complete=x=>({...x,resultType:'complete',cacheScope:'private',ttlMs:0});
 function rpc(id,result){return json({jsonrpc:'2.0',id,result:complete(result)})}
@@ -26,7 +28,7 @@ export function createProductionNativeWorker(engine,panel){
  return {async fetch(request,env){
   const url=new URL(request.url);
   if(url.pathname==='/MCP'&&request.method==='POST'){url.pathname='/mcp';request=new Request(url,request);}
-  if(url.pathname==='/studio/library-reference-import')return libraryReferenceImport(request,env);
+  if(url.pathname==='/studio/library-playback-import')return playbackImportRoute(request,env);if(url.pathname==='/studio/library-reference-import')return libraryReferenceImport(request,env);
   if(url.pathname!=='/mcp'||request.method!=='POST')return engine.fetch(request,env);
   // The original server enforces this origin policy before dispatch. Preserve
   // it for every intercepted request, including cached resource descriptors.
@@ -54,6 +56,7 @@ export function createProductionNativeWorker(engine,panel){
    if(!uid)return error(id,'Sign-in required');
    try{
     const args=p.arguments??{};
+    if(p.name===playbackTool.name)return rpc(id,{content:[{type:"text",text:"Verified bounded private playback bytes; no source changes."}],structuredContent:await readPlaybackChunk(env?.BUCKET,uid,args)});
     if(initial.has(p.name)){
      if(p.name==='open_storyboard_workspace'&&env?.PLOTPICKLE_STORYBOARD_VERTICALS!=='1')return engine.fetch(request,env);
      const launch=nativeLaunch(p.name,args);
@@ -158,7 +161,7 @@ export function createProductionNativeWorker(engine,panel){
     if(Object.keys(args).sort().join(',')!=='expectedRevision,ppfSha256,projectId,sourceRevision')throw Error('Exact source and current revision required');
     const current=await callOriginal('studio_get_state');
     if(current.revision!==args.expectedRevision)throw Error('Studio revision changed; refresh the catalogue');
-    const workspace=await projectNativeWorkspace(current,args);workspace.media=await readLibraryReferences(env?.BUCKET,uid,args);
+    const workspace=await projectNativeWorkspace(current,args);workspace.media=await playbackInventory(env?.BUCKET,uid,args,await readLibraryReferences(env?.BUCKET,uid,args));
     const hashBytes=async bytes=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))].map(x=>x.toString(16).padStart(2,'0')).join('');
     const profile=await readStoryboardV7Source({state:current,args,hashBytes});if(!profile.verified)throw Error('Original story profile verification failed');workspace.profile=profile;
     return rpc(id,{content:[{type:'text',text:'Original Studio source and current timeline projection verified.'}],structuredContent:{integrationMode:'production',workspace,nativePpfModified:false}});
@@ -173,7 +176,7 @@ export function createProductionNativeWorker(engine,panel){
   if(!j.result||j.error)return response;
   if(q.method==='tools/list'){
    j.result.tools=j.result.tools.map(registerNativeTool);
-   j.result.tools.push(readTool,...treatmentTools,...beatTools,...reviewTools,...mediaTools,latestReportTool,learnClipTool);
+   j.result.tools.push(playbackTool,readTool,...treatmentTools,...beatTools,...reviewTools,...mediaTools,latestReportTool,learnClipTool);
   }else if(q.method==='resources/list'){
    j.result.resources=registerNativeResources(j.result.resources,env);
   }else if(q.method==='server/discover'||q.method==='initialize'){
