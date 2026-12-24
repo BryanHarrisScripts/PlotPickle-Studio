@@ -28,6 +28,24 @@ def replace_once(source, before, after):
     return source.replace(before, after)
 
 
+def template_replace(s,a,b,n=1):
+    require(s.count(a)==n,'unexpected browser template: '+a[:60])
+    return s.replace(a,b)
+
+
+def browser_headers(s):
+    s=template_replace(s,r'<title>PlotPickle Studio ',r'<title>PlotPickle Studio __STUDIO_RELEASE__ ',4)
+    s=template_replace(s,r'<span id=\"surfaceLabel\">',r'<span id=\"studioRelease\">PlotPickle Studio __STUDIO_RELEASE__</span><span id=\"surfaceLabel\">',2)
+    s=template_replace(s,r'#appVersion{font-size:11px',r'#studioRelease{color:#dfcff7;font-size:13px;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}#appVersion{font-size:11px',2)
+    s=template_replace(s,r'<h1>Your storytelling engine</h1>',r'<p>PlotPickle Studio __STUDIO_RELEASE__</p><h1>Your storytelling engine</h1>')
+    s=template_replace(s,'<small>PLOTPICKLE STUDIO · v2.0.39</small>','<small>PlotPickle Studio __STUDIO_RELEASE__</small>')
+    line=next(l for l in s.splitlines() if l.startswith('const PAGE='))
+    require(line.endswith(';'), 'unexpected landing page template')
+    s=template_replace(s,line,line[:-1]+".replaceAll('__STUDIO_RELEASE__',STUDIO_RELEASE);")
+    s=s.replace('Studio.PlotPickle.com/home','Studio Home').replace('Studio.PlotPickle.com/Studio','Browser workspace').replace('Studio.PlotPickle.com/MCP','Studio connection').replace('Studio.PlotPickle.com','Studio')
+    return s
+
+
 def build(base, artifacts):
     require(sha(base.read_bytes()) == BASE_DIGEST, 'clean-start base drift')
     with ZipFile(base) as source:
@@ -55,6 +73,7 @@ def build(base, artifacts):
         files[n] = files[n].replace(b'3.0.1', b'3.0.5')
     studio = replace_once(files['runtime/studio.mjs'], b'});\nexport const curriculumLessonCount',
                           b'}).concat(INTEGRATED_LEARN_TOPICS);\nexport const curriculumLessonCount')
+    studio = browser_headers(studio.decode('utf8')).encode('utf8')
     files['runtime/studio.mjs'] = b"import { INTEGRATED_LEARN_TOPICS } from './integrated-learn-lessons.mjs';\n"+studio
     files['runtime/original-index.mjs'] = replace_once(files['runtime/original-index.mjs'],
         b'const studio=createProductionNativeWorker(originalStudio,augmentNativePanel(nativePanel));',
