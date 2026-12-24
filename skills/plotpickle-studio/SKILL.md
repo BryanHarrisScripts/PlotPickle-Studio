@@ -17,11 +17,11 @@ For scored screenplay reports and requests for the rubric, rubrik or scoring cha
 
 ## Owner locks — mandatory
 
-Read `references/locked-interface-agreement-v1.2.md` and `../plotpickle-skin-v2/SKILL.md` before responding to `Home`, `Studio`, `Open Studio`, `Open Studio HOME`, or `/home`. All aliases open the SAME in-conversation interactive HOME. One plugin, one Elara, one account-bound backend. No mandatory panel, browser tab, website, Work mode, extra login or separate ChatGPT conversation.
+Read `references/native-studio-v3.md`, then `references/locked-interface-agreement-v1.2.md` and `../plotpickle-skin-v2/SKILL.md` before responding to `Home`, `Studio`, `Open Studio`, `Open Studio HOME`, or `/home`. All aliases open the SAME in-conversation interactive HOME. One plugin, one Elara, one account-bound backend. No mandatory panel, browser tab, website, Work mode, extra login or separate ChatGPT conversation.
 
 **Permanent fast-reference Surface Library:** read `../plotpickle-surface-library/SKILL.md` and its `references/home-navigation.v2.json` for current Home and `references/registry.v1.json` for other surfaces, then the requested surface spec/template. Library version 1.0.0 covers `HOME`, `STORYBOARD`, `LIBRARY_YOUR_STORIES`, `REVIEW` and `EDITOR`; reusable specs/templates do not independently deploy UI or authorize actions. Do not regenerate a conflicting layout.
 
-**Skin V2 HOME has six selectable cards:** 1 Elara; 2 Learn; 3 Storyboard; 4 Library; 5 Plugins; 6 Reports. Keep the small **Meet Elara** action. Follow the v1.2 amendment. Reports asks for the clean PDF in the current chat and uses the existing Cold Read workflow. [Latest Screenplay Report](references/latest-screenplay-report-v1.0.md) adds the signed-in browser view of the latest review the creator explicitly saves to Reports. Neither Home nor Reports entry opens a script or starts a review.
+**Skin V2 HOME has six selectable cards:** 1 Elara; 2 Learn; 3 Storyboard; 4 Library; 5 Plugins; 6 Reports. Keep the small **Meet Elara** action. Follow the v1.2 amendment. Reports uses an explicitly selected verified saved story or an attached exact clean PDF; run the requested read-only report only on explicit request. [Latest Screenplay Report](references/latest-screenplay-report-v1.0.md) adds the signed-in browser view of the latest review the creator explicitly saves to Reports. Neither Home nor Reports entry opens a script or starts a review.
 
 For Meet Elara and discipline requests, use [Elara Creative Intelligence](../plotpickle-elara/SKILL.md) in the same conversation. For Screenplay Study, use the Creative skill’s verified lesson inventory and the [Screenplay Study workflow](../plotpickle-creative/references/screenplay-study.md). When asked to find references from LEARN, use the packaged reference catalogue within Screenplay Study; reference-only entries are not lessons and do not change curriculum counts.
 
@@ -44,7 +44,7 @@ For every ordinary HOME request in ChatGPT, call `open_chat_home` (or the existi
 | Approve / Lock / Undo | revision-guarded `studio_apply_action`, independent readback | Native Library PPF never silently changed |
 | Editor / Render | `studio_get_state`, `studio_prepare_render`, `studio_get_render` | 6 lanes, 24 fps, real draft evidence only |
 | Image / motion / music | authorized provider calls only after current prices and explicit job consent | No spend from view navigation |
-| Reports | Ask for the exact clean PDF in this conversation, then follow Creative Cold Read when explicitly requested | Read only on opening; save a finished review only on request using Latest Screenplay Report |
+| Reports | Use an explicitly selected verified saved story or exact attached screenplay, then follow the requested report workflow | Read only on opening; save a finished review only on explicit request |
 | Connected Services / Plugins | `studio_get_core`, actual provider status if connected | Show the [capability registry and optional ChatGPT plugins](references/curriculum-and-capabilities.md) with current conversation evidence |
 
 ### Conversation → the exact saved BEAT in Studio
@@ -55,7 +55,7 @@ When the user asks about an exact saved beat and then says “show me that in St
 
 ## Guardrails
 
-Before any project-specific mutation read current project ID, source revision/SHA-256, media SHA and Studio expected revision. Do not infer active project from memory. Keep all existing story copies, media, BEATs, approvals and six-lane edits. No new provider charges or private files in plugin. Missing in-chat gestures/playback, automatic Library access and native PPF writeback are separate acceptance gaps. Read `references/chat-first-acceptance.md`, `../plotpickle-skin-v2/references/surface-sitemap.md` and the existing specialist reader/review/editor skills.
+Before any project-specific mutation read current project ID, source revision/SHA-256, media SHA and Studio expected revision. Do not infer active project from memory. Keep all existing story copies, media, BEATs, approvals and six-lane edits. No new provider charges or private files in plugin. Missing in-chat gestures/playback, automatic Library access and native PPF writeback are separate acceptance gaps. Read `references/native-studio-v3.md`, `references/chat-first-acceptance.md` and the existing specialist reader/review/editor skills. The original Skin V2 sitemap is historical approval evidence, not active routing.
 
 ## Engineering releases and storage (v2.0.41)
 
