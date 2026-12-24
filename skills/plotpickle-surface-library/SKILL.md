@@ -11,7 +11,7 @@ description: Reuse versioned in-chat PlotPickle Studio surfaces (HOME, Storyboar
 
 ## Fast reference (always use this route)
 
-1. For current HOME read `references/home-navigation.v2.json` first. For other surfaces use `references/registry.v1.json`.
+1. For current navigation follow the native Studio contract first. Read `references/home-navigation.v2.json` for six-card order. `references/registry.v1.json` preserves historical templates and child approvals, not current native navigation.
 2. Read only the requested `references/surfaces/<ID>.md`, then `templates/<ID>.dil.md`; do not reinvent layout/order.
 3. Before presenting private story contents, query real authenticated PlotPickle Studio tools as documented. Never render invented project names, counts, images, source hashes, locks, video or waveform data.
 4. Show responsive in-conversation controls where supported. **Local selection** changes only the card preview; actions requiring storage must issue a **normal explicit user-intent turn** for version-guarded tools and independent readback. A click is not proof of a saved change.
@@ -21,8 +21,8 @@ description: Reuse versioned in-chat PlotPickle Studio surfaces (HOME, Storyboar
 
 - HOME / Library: **creator-locked Skin V2**; original approval remains in history; the current Home order follows `PP-SKIN-V2-HOME-LOCK-2026-12-11-02`.
 - Storyboard / Review: **inherited previously approved Skin V1**. Preserve 4 Acts / 12 sequences / 24 blocks / 96 mini-blocks, 25 *positions* per mini-block, 5×5 grid and four independent review statuses; these are plans, not proof of media.
-- Editor: **registered draft view**, not an owner-approved visual lock. Its underlying six-lane 24 fps engine and guardrails remain preserved.
-- Existing `plotpickle-skin-v2`, `plotpickle-skin-v1`, `plotpickle-interactive-storyboard`, `plotpickle-review`, `plotpickle-editor`, `read-plotpickle-project` remain canonical for their specialist behavior. Conflicts resolve in favor of Skin V2 for HOME and Skin V1 for its approved child layouts.
+- Editor: the old Surface Library template remains a **historical registered draft view**. The current native editor follows the native Studio contract. Its underlying six-lane 24 fps engine and safeguards remain preserved.
+- Existing `plotpickle-skin-v2`, `plotpickle-skin-v1`, `plotpickle-interactive-storyboard`, `plotpickle-review`, `plotpickle-editor`, `read-plotpickle-project` remain canonical for their specialist behavior. Both skills stay active with distinct roles: Skin V2 for current HOME/Library, Skin V1 for nonconflicting approved child layouts; the current native contract supersedes older routes.
 - Store **no user PPF, project ID, screenplay, WebP/MP4/MP3, private session data, tokens or credentials** in this library. The logo stays at its existing approved locked asset path and is not duplicated.
 
 ## Safety gates
