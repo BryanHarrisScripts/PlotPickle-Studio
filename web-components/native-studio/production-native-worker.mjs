@@ -1,3 +1,4 @@
+import {readLibraryReferences,libraryReferenceImport} from './library-references.mjs';
 // Same-installation MCP adapter for 3.0.0. Original Studio owns all storage.
 // Existing non-native HTTP and MCP operations retain their original handlers.
 import {nativeLaunch} from './native-launch.mjs';
@@ -25,6 +26,7 @@ export function createProductionNativeWorker(engine,panel){
  return {async fetch(request,env){
   const url=new URL(request.url);
   if(url.pathname==='/MCP'&&request.method==='POST'){url.pathname='/mcp';request=new Request(url,request);}
+  if(url.pathname==='/studio/library-reference-import')return libraryReferenceImport(request,env);
   if(url.pathname!=='/mcp'||request.method!=='POST')return engine.fetch(request,env);
   // The original server enforces this origin policy before dispatch. Preserve
   // it for every intercepted request, including cached resource descriptors.
@@ -156,7 +158,7 @@ export function createProductionNativeWorker(engine,panel){
     if(Object.keys(args).sort().join(',')!=='expectedRevision,ppfSha256,projectId,sourceRevision')throw Error('Exact source and current revision required');
     const current=await callOriginal('studio_get_state');
     if(current.revision!==args.expectedRevision)throw Error('Studio revision changed; refresh the catalogue');
-    const workspace=await projectNativeWorkspace(current,args);
+    const workspace=await projectNativeWorkspace(current,args);workspace.media=await readLibraryReferences(env?.BUCKET,uid,args);
     const hashBytes=async bytes=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))].map(x=>x.toString(16).padStart(2,'0')).join('');
     const profile=await readStoryboardV7Source({state:current,args,hashBytes});if(!profile.verified)throw Error('Original story profile verification failed');workspace.profile=profile;
     return rpc(id,{content:[{type:'text',text:'Original Studio source and current timeline projection verified.'}],structuredContent:{integrationMode:'production',workspace,nativePpfModified:false}});

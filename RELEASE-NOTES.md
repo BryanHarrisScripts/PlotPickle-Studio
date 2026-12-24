@@ -6,6 +6,7 @@
 - Add Creator Control consent boundaries and the read-only Theme, Tone & Motif skill.
 - Save and reopen source-pinned treatment/beat records, run read-only reports, and play/export verified MP4 drafts through the same Editor and Pitch.
 - Verification: 85 native checks, 27 original host checks, six private consent cases and nine craft cases. Existing creator material and permissions are preserved; coordinated production readback follows deployment.
+- Follow-up acceptance: the refreshed owner-private cloud app and website launcher are verified in signed-in ChatGPT web. The original public ZIP remains unchanged; fresh-account cloud installation and embedded detached Library playback require separate verification. This is not a claim of universal browser-only install.
 
 ## 2.1.35
 

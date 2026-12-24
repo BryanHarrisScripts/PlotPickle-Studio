@@ -5,3 +5,5 @@ The native MCP resource, account-scoped adapter and public curriculum review ass
 Built from the accepted production-mode native QA 0.4.36 code, with release labels updated. The panel is the bundled browser resource; private fixtures, worker, data and tests are excluded. The original production worker supplies the project, review, timeline and source modules.
 
 No private PPF or user media is part of the plugin archive. Actual host rendering is checked separately.
+
+Detached private Library references are stored separately by the authenticated account and exact source pin; the reference manifest route is for the owner's explicit import only. This module includes no private project, media URLs or account credentials. Playback copies and final public cloud-install acceptance remain separate.
