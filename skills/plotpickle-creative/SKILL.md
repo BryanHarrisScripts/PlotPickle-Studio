@@ -5,7 +5,7 @@ description: Use PlotPickle's verified, extensible screenplay curriculum with so
 
 ## Current hosted core routing — November 11, 2026
 
-Use `../plotpickle-studio/references/hosted-core.md` for the current Sites-hosted core and Elara handoff. This routing supersedes older source-only, independent-host migration, and mandatory separate Transfer setup descriptions. Keep the original plugin and App connection, the approved Skin V1 hierarchy, and the existing project truth rules. Elara converses in this ChatGPT conversation while the application runs beside it; do not add a website chatbot or request an API key for chat.
+Use `../plotpickle-studio/references/hosted-core.md` for the current Sites-hosted core and Elara handoff. This routing supersedes older source-only, independent-host migration, and mandatory separate Transfer setup descriptions. Follow the [current native Studio](../plotpickle-studio/references/native-studio-v3.md) navigation (Skin V2 Home and nonconflicting Skin V1 child layouts), with the original project truth rules and current authenticated App connection. Elara converses in this ChatGPT conversation while the application runs beside it; do not add a website chatbot or request an API key for chat.
 
 
 # PlotPickle — Creative System (v0.8.25)
