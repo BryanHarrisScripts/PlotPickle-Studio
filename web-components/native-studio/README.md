@@ -6,4 +6,4 @@ Built from the accepted production-mode native QA 0.4.36 code, with release labe
 
 No private PPF or user media is part of the plugin archive. Actual host rendering is checked separately.
 
-Detached private Library references are stored separately by the authenticated account and exact source pin; the reference manifest route is for the owner's explicit import only. This module includes no private project, media URLs or account credentials. Playback copies and final public cloud-install acceptance remain separate.
+Detached private Library references are stored separately by the authenticated account and exact source pin; the reference manifest route is for the owner's explicit import only. This module includes no private project, media URLs or account credentials. Playback copies are stored using source-pinned authenticated, bounded original-byte reads with independent import and client SHA-256 verification. The owner-private browser tested all 20 original media files and playback in each of Motion, Voices, Editor and Pitch. Final public cloud-install acceptance remains separate.
