@@ -56,6 +56,13 @@ def audit_candidate(root, artifacts, version):
                     and packages[-2].get("state") == "TESTED"
                     and packages[-3].get("version") == "3.0.0", "unexpected preview history")
             historical = packages[-3]
+        elif version == "3.0.6":
+            require(len(packages) >= 4 and packages[-2].get("version") == "3.0.5"
+                    and packages[-2].get("state") == "TESTED"
+                    and packages[-3].get("version") == "3.0.1"
+                    and packages[-3].get("state") == "TESTED"
+                    and packages[-4].get("version") == "3.0.0", "unexpected preview history")
+            historical = packages[-4]
         require(historical.get("state") in ("LOCKED", "RELEASED"),
                 "prior historical package was not release-locked")
         old_version = historical["version"]

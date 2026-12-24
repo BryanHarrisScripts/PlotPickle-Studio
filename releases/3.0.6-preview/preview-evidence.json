@@ -1,0 +1,14 @@
+{
+  "version": "3.0.6",
+  "tag": "v3.0.6-preview.1",
+  "scope": "developer-preview",
+  "stable": "3.0.0",
+  "independentAccountVerified": false,
+  "stableReleaseVerified": false,
+  "baseSha256": "5dcf47a3e31aac889c2230a7e86385dfb4ef4768cd2ba1c77a4d29c9be60821a",
+  "assets": {
+    "PlotPickle-Studio-3.0.6-cloud-install-kit-preview.zip": "be853578944d9e2f9e466924a90957f60700878f398b827abc9655d0b37c399b",
+    "PlotPickle-Studio-3.0.6.zip": "b06a5f581c060789f197f1d57640aec34e539442ababa64b762770d532ffd60c"
+  },
+  "status": "unpublished-candidate"
+}

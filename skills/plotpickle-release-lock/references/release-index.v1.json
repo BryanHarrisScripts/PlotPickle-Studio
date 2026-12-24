@@ -1,6 +1,6 @@
 {
   "schema": "plotpickle.engineering.release-index.v1",
-  "currentVersion": "3.0.5",
+  "currentVersion": "3.0.6",
   "storagePolicy": {
     "customArchivesPerRelease": 0,
     "bundlePrivateProjectAssets": false,
@@ -1885,6 +1885,34 @@
       "deploymentVerified": false,
       "evidence": "Skill source SHA-256 map, excluding the ledger and test-only fixtures. Original 102 lesson files preserved. Curriculum, navigation, read-only lesson retrieval, resource compatibility and synthetic account checks. Independent-account cloud installation remains unverified.",
       "recordDigest": "057e59513df3ff743e16a09b8435b8cbd92da2b2bfc4f9f84a91c752a9f6c701"
+    },
+    {
+      "version": "3.0.6",
+      "state": "TESTED",
+      "change": "Carry current reference updates into an unpublished 3.0.6 preview candidate.",
+      "surfaceLockRefs": [
+        "PP-SKIN-V2-HOME-LOCK-2026-12-11-02",
+        "PP-SKIN-V1-STORYBOARD-APPROVAL-2026-11-09-01"
+      ],
+      "patternRefs": [
+        "PP-ENG-UI-001",
+        "skills/plotpickle-studio/references/native-studio-v3.md",
+        "skills/plotpickle-character-psychology/SKILL.md",
+        "skills/plotpickle-creative/data/curriculum-index.json"
+      ],
+      "inventionRefs": [],
+      "patentFilingRefs": [],
+      "checks": {
+        "unit": true,
+        "integration": false,
+        "preservation": false
+      },
+      "sourceFingerprint": "a8546286e633e3601a225ebd514312b7d6ca85a4b991dc6020d833917a0b08ba",
+      "ownerReleaseApproval": "Owner directed a new release carrying these updates while preserving 3.0.5 unchanged.",
+      "rollbackRef": "v3.0.5-preview.1 and stable v3.0.0, unchanged.",
+      "deploymentVerified": false,
+      "evidence": "Local unit tests passed; tracked skills differ from v3.0.5-preview.1 in five current-label lines. Fingerprint is SHA-256 of the sorted tracked skill sha256sum list excluding the ledger. Full preservation and independent cloud installation remain unverified.",
+      "recordDigest": "a4ce6881a15cbdfffd164413d06eb72952c1cc28f99870fa68e710312c833c03"
     }
   ]
 }
