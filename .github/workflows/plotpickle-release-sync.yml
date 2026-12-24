@@ -28,7 +28,7 @@ jobs:
           python3 scripts/test_owner_preview.py
           python3 skills/plotpickle-release-lock/scripts/release_lock.py validate
           node --test skills/plotpickle-creative/scripts/test-verify-cold-read.mjs
-      - name: Build and verify the release candidate without network calls
+      - name: Build and verify the release candidate
         shell: bash
         run: |
           set -euo pipefail
