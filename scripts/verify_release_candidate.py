@@ -68,8 +68,8 @@ def audit_candidate(root, artifacts, version):
         old_version = historical["version"]
         require(old_version != version, "historical and draft version must differ")
         readme = (root / "README.md").read_text(encoding="utf-8")
-        if version == '3.0.5':
-            require("**3.0.5 developer preview**" in readme and "stable public release remains 3.0.0" in readme
+        if version in ("3.0.5", "3.0.6"):
+            require(f"**{version} developer preview**" in readme and "stable public release remains 3.0.0" in readme
                     and "A fresh independent Plus-account cloud installation has NOT been verified" in readme,
                     "README must distinguish the preview from stable")
         else:
