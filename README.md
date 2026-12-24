@@ -8,7 +8,7 @@
 
 **Quick install:** [Install with Elara](#install-with-elara) · [Install from ZIP](#install-from-zip) · [Release history](CHANGELOG.md)
 
-**Quick links:** [Website](https://plotpickle.com) · [Studio HOME](https://plotpickle.com/studio) · [Studio Editor](https://plotpickle.com/studio) · [Downloads](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases)
+**Quick links:** [Website](https://plotpickle.com) · [Open Studio in ChatGPT](https://plotpickle.com/) · [Legacy browser workspace](https://plotpickle.com/studio) · [Downloads](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases)
 
 ### Build a Story Through Conversation
 
@@ -146,11 +146,20 @@ Scored reports give up to five page-linked revision notes in **Try → Listen fo
 
 Load a saved story from **Library**, then choose a Storyboard surface in Develop, Make, Edit or Share. Use Working on to select the act, sequence, block or mini-block. Treatment contains prose and authored beats; Screenplay reads the selected source.
 
-In ChatGPT, ask Elara to open PlotPickle Studio. The same native workspace shows the six-card Home, navigation and selected story surface, with the actual ChatGPT conversation alongside. Use the authenticated hosted fallback only if the native app cannot open. The GitHub ZIP installs as a personal plugin using the existing Studio connection; it does not bundle private app bindings or screenplays.
+In ChatGPT, ask Elara to open PlotPickle Studio. The same native workspace shows the six-card Home, navigation and selected story surface, with the actual ChatGPT conversation alongside. Use the authenticated hosted fallback only if the native app cannot open. The GitHub ZIP is the original personal-plugin package using the existing Studio connection; it does not bundle the new private app binding or screenplays.
 
 **Caden II table reads:** In ChatGPT Work with PlotPickle Studio selected, ask for a Caden II read of one scene. Get a private WAV with distinct stock voices, rendered on cloud CPU. In Studio, see **Edit → Voices → Caden II · Table Read** for the prompt. Original Caden narration stays separate.
 
 **Try Learn coaching:** In ChatGPT with PlotPickle Studio selected, ask “Coach me through Hold or Cut? Don’t choose for me.” Elara helps you try and compare one choice at a time, without grading, rewriting or opening your project. Ask “Coach me through Earn the ending,” “Challenge the obvious,” or “Reverse the question” for the new exercises.
+
+
+### Cloud browser launch and installation status
+
+The private cloud app is operational in ChatGPT web for the owner: its native Studio Home, project selection, source-pinned screenplay and storyboard, and 49 skills have been verified. The website's **Open Studio** link opens that native app for an account that already has access. The legacy browser workspace remains available at [plotpickle.com/studio](https://plotpickle.com/studio).
+
+**New personal accounts:** the published v3.0.0 ZIP is the original portable personal-plugin package. It retains its original Studio connection and checksum; importing it does **not** provision the new private cloud app or establish browser access. A recipient needs authorization for any included app. A Site-hosted private plugin cannot be made available to another personal account simply by sharing its link or ZIP. A separate, account-owned cloud installation path still needs acceptance testing, so do not assume browser-only installation or a marketplace listing. See [OpenAI's Sites plugin hosting guidance](https://help.openai.com/en/articles/20001547-hosting-a-plugin-with-chatgpt-sites) and [plugin import guidance](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt).
+
+No creator project data, private account binding, migration receipt, or Library media is part of a public download. No new paid API or separate subscription is required for the verified owner-side path.
 
 ## Public downloads
 
@@ -158,7 +167,7 @@ Download the plug-in ZIP and its matching checksum from the release's Assets. Th
 
 | Release surface | Version | Scope |
 | --- | --- | --- |
-| Private PlotPickle Studio plugin | **3.0.0** | Same private package and Studio connection |
+| Private PlotPickle Studio plugin | **3.0.0** | Verified owner cloud app; new-account distribution pending |
 | Hosted PlotPickle Studio and MCP | **3.0.0** | One native ChatGPT Studio app with hosted fallback. |
 | Public GitHub ZIP | **3.0.0** | [Download the ZIP](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/v3.0.0/PlotPickle-Studio-3.0.0.zip) · [SHA-256](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/v3.0.0/SHA256SUMS.txt) |
 
