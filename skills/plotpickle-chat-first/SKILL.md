@@ -10,7 +10,7 @@ description: Resume an existing PlotPickle REEL or ONCE story inside ChatGPT, ve
 Before responding to any story critique, coaching, rewrite or save request, follow the [Creator Control contract](../plotpickle-elara/references/creator-control.md). Critique and coaching are read-only. Ask before offering replacement text unless the writer explicitly requested it; written alternatives are unsaved proposals. Apply or save only an exact writer-authorized change through the existing revision guards and independent readback. Ambiguous improvement requests default to diagnosis and clarification, never automatic rewriting.
 
 
-The creator's existing ChatGPT conversation and phone-tested HOME / Elara / Learn / Storyboard / Connected Services navigation are the primary interface. REEL and ONCE are entrances to the SAME existing PPF story engine. Do not introduce a mandatory graphical sidebar, new app, install, login, GitHub repository, or provider setup to continue a story. Preserve all existing 81 learning lessons, Character and World Builder, visual assets, motion, Suno, fal, editor, posters and share pathways.
+The [current native Studio](../plotpickle-studio/references/native-studio-v3.md) and Elara's conversation are the primary interface, with six Home destinations. REEL and ONCE start the same existing PPF story engine. Select existing stories explicitly in Library; resume in Storyboard. The optional native sidebar shortcut is not a second app or mandatory new login. Preserve the verified published curriculum and all character, world, visual and editorial workflows.
 
 On Continue Film, Reopen, Your Stories, or "what's next":
 
@@ -23,7 +23,7 @@ On Continue Film, Reopen, Your Stories, or "what's next":
 
 Output terms must be precise: Source loaded vs native reader verified; portable media hashes verified vs hosted Plugin Creator media available; image saved vs locked vs accepted vs final creative approval; provider URL vs actual downloaded MP4; script planned vs completed shot.
 
-The supported in-chat Studio remains the normal experience. The source-only MCP sidebar pilot is optional and must NEVER be represented as hosted, installed, account-authenticated, or fully operational just because a skill or preview is present.
+Use the existing authenticated native Home and sidebar where supported. A historical source-only MCP pilot or successful tool return is not proof of current rendering, account access or installation.
 
 For The Third Bell, resume the private screenplay and first Mini-Block's 25 shot positions when actual authorized files are available; do not publish the story's private seed as part of this skill. For Brotherly Love, a past 131/131 media verification is historical context; rerun the check on current authorized files before claiming their current readiness.
 
