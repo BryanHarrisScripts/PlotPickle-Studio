@@ -5,6 +5,11 @@ description: Open or resume PlotPickle project exports, import a supplied Final 
 
 # Develop and inspect a PlotPickle story
 
+## Creator control: critique, coach, rewrite, save
+
+Before responding to any story critique, coaching, rewrite or save request, follow the [Creator Control contract](../plotpickle-elara/references/creator-control.md). Critique and coaching are read-only. Ask before offering replacement text unless the writer explicitly requested it; written alternatives are unsaved proposals. Apply or save only an exact writer-authorized change through the existing revision guards and independent readback. Ambiguous improvement requests default to diagnosis and clarification, never automatic rewriting.
+
+
 Route by the user's intent. Keep inspection read-only. Use the creation workflow
 only when the user requests story development, import, planning, or artwork changes.
 Do not require a Site, Factory tunnel, Windows startup, external account, or provider
@@ -51,12 +56,11 @@ Do not impose a two-hour runtime or fabricate a target when none was supplied.
 
 Learning accompanies decisions: assess the existing beginning, middle and ending;
 distinguish supported structure, possible gaps, useful ambiguity and opportunities.
-Offer synthetic additions when they help the story or student. Record their rationale,
+Offer synthetic additions only when requested or after the writer agrees to see them. Record their rationale,
 assumptions, evidence, effects on other work and a concrete learning question.
 Preserve useful ambiguity instead of automatically filling every apparent gap.
 
-Use assess to store proposals without rewriting the script. Adopt or reject only when
-the user explicitly requests that decision or has delegated those creative decisions.
+During critique or coaching, keep proposals and notes in the conversation. Use assess to store proposals only when explicitly asked to save those notes, without rewriting the script. Adopt or reject screenplay changes only after the writer explicitly approves the exact proposed text and target. Prior delegation of creative exploration does not authorize changing a saved screenplay.
 An adoption retains synthetic origin, adds unique synthetic passage IDs where
 applicable, and flags dependent work for review. Do not inherit image approval for
 changed story content. Record reported feedback and the next experiment; this is

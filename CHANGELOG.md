@@ -1,5 +1,12 @@
 # Changelog
 
+## 3.0.0
+
+- Unify the six-card Home and grouped Storyboard inside ChatGPT using the existing authenticated Studio engine; retain hosted Workspace fallback.
+- Add Creator Control consent boundaries and the read-only Theme, Tone & Motif skill.
+- Save and reopen source-pinned treatment/beat records, run read-only reports, and play/export verified MP4 drafts through the same Editor and Pitch.
+- Verification: 85 native checks, 27 original host checks, six private consent cases and nine craft cases. Existing creator material and permissions are preserved; coordinated production readback follows deployment.
+
 ## 2.1.35
 
 Learn adds three optional conversational coaching exercises: Challenge the obvious (lesson 5), Reverse the question (lesson 9), and Earn the ending (lesson 26). Elara asks one focused question at a time, gives a hint when needed, and leaves creative decisions with the writer. Critique remains read-only; alternatives and rewrites are opt-in, and nothing is saved automatically. The 100-lesson curriculum, Storyboard, Caden, and existing project records are preserved.

@@ -5,6 +5,11 @@ description: Translate story intention into performance, blocking and visual sto
 
 # Director
 
+## Creator control: critique, coach, rewrite, save
+
+Before responding to any story critique, coaching, rewrite or save request, follow the [Creator Control contract](../plotpickle-elara/references/creator-control.md). Critique and coaching are read-only. Ask before offering replacement text unless the writer explicitly requested it; written alternatives are unsaved proposals. Apply or save only an exact writer-authorized change through the existing revision guards and independent readback. Ambiguous improvement requests default to diagnosis and clarification, never automatic rewriting.
+
+
 Use [story development](../plotpickle-story-flow/SKILL.md), [design](../plotpickle-design/SKILL.md) and [motion guidance](../plotpickle-animation-motion-v1/SKILL.md).
 
 1. Identify the emotional shift the audience should experience and the character action that can convey it.

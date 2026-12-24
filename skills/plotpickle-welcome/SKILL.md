@@ -3,6 +3,8 @@ name: plotpickle-welcome
 description: Show the SAME approved six-card Skin V2 HOME in the current ChatGPT conversation, using the permanent PlotPickle Surface Library.
 ---
 
+**Current release 3.0.0:** use the [native Studio interface contract](../plotpickle-studio/references/native-studio-v3.md) first for current navigation; earlier interface specifications are historical where they conflict. All approval and source safeguards remain in force.
+
 # PlotPickle HOME — Surface Library v1.0.0 / plugin v2.0.40
 
 Owner lock: `PP-SKIN-V2-HOME-LOCK-2026-11-13-01` (2026-11-13). **Read `../plotpickle-surface-library/SKILL.md` and `../plotpickle-surface-library/references/home-navigation.v2.json`, then `../plotpickle-surface-library/templates/HOME-v2.1.dil.md` before rendering.** Lock authority is `../plotpickle-skin-v2/references/skin-v2.json` and `../plotpickle-studio/references/locked-interface-agreement-v1.2.md`.
@@ -11,7 +13,7 @@ Owner lock: `PP-SKIN-V2-HOME-LOCK-2026-11-13-01` (2026-11-13). **Read `../plotpi
 
 Real `studio_list_projects` distinguishes saved Studio projects and unverified reference-only entries; no automatic ChatGPT Library scan. For Learn, use the complete authenticated published catalogue for current totals. If it is unavailable, use the complete verified package and label the counts as packaged; otherwise omit the counts. The original Skin V2 lock’s numbers are historical, not display defaults. Keep the v1.2 six-card order unchanged. Entering HOME changes no project, status, approval or credits. Preserve source PPF, the published curriculum, 25-slot grids, six-track editor, private workspaces and all previous safeguards. If a host cannot render an interaction, say so and keep navigation in this conversation.
 
-For routine HOME requests in ChatGPT, use the branded chat HOME template in `../plotpickle-surface-library/templates/HOME-v2.1.dil.md` and accept a reply by number or name. The hosted Studio link is optional. Call `open_chat_home` only when the user explicitly requests interactive cards or the inline panel. Reserve `open_studio_home` for an explicitly requested sidebar. If the requested panel fails or its render is unconfirmed, keep the branded HOME available and describe the panel status accurately.
+For every ordinary HOME request in ChatGPT, call `open_chat_home` (or the existing `open_studio_home` alias). Both return the same native PlotPickle Studio app resource on the existing authenticated MCP connection. Use its six-choice Home, left navigation, centre work surface and ChatGPT conversation. If native rendering is unavailable or unconfirmed, show the branded chat HOME template in `../plotpickle-surface-library/templates/HOME-v2.1.dil.md` and offer the authenticated hosted Studio fallback link; never claim the native app actually rendered from a tool response alone.
 
 ## Image production routing (no UI change)
 
