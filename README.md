@@ -15,9 +15,11 @@
 | Set up a new private cloud workspace | Follow [cloud setup](#clean-cloud-installation-kit-preview). A fresh independent Plus-account cloud installation has NOT been verified. |
 | Use the stable portable plugin | The stable public release remains 3.0.0. [Get the original ZIP and checksum](#stable-downloads). |
 
+**Unpublished 3.0.6 candidate:** This source branch carries version-reference updates; it is not a release. The published 3.0.5 developer preview and stable 3.0.0 remain unchanged.
+
 ### Check your version
 
-**PlotPickle Studio 3.0.5** appears above the logo when you open Home. After you choose a card, look beneath the PlotPickle wordmark in the sidebar and in the workspace header. On a narrow screen the version stays visible with the Menu button. If you still see an older version, start a new conversation with the updated Studio and open Home again. Ask for **/systemhealth** to compare your installed version with the live service and the published downloads.
+In the published preview, **PlotPickle Studio 3.0.5** appears above the logo when you open Home. After you choose a card, look beneath the PlotPickle wordmark in the sidebar and in the workspace header. On a narrow screen the version stays visible with the Menu button. If you still see an older version, start a new conversation with the updated Studio and open Home again. Ask for **/systemhealth** to compare your installed version with the live service and the published downloads.
 
 ## What is PlotPickle?
 
@@ -48,7 +50,7 @@ If your account has an authorized native Studio installation, open **PlotPickle 
 The single **native ChatGPT Studio sitemap** is:
 
 ```text
-PLOTPICKLE STUDIO 3.0.5 · CHATGPT + ELARA
+PLOTPICKLE STUDIO 3.0.6 · CHATGPT + ELARA
 ├── Home
 │   ├── 1. Elara · creative conversation; REEL (fiction) or ONCE (personal stories)
 │   ├── 2. Learn · lessons, screenplay study and coaching
