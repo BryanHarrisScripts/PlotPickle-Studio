@@ -105,3 +105,6 @@ Only when explicitly asked for the **Structural Score** of the selected saved St
 ### Hold or Cut? (Visual Storytelling)
 
 Open canonical visual-storytelling/hold-or-cut with studio_get_lesson or the bundled lesson. Offer [the original A/B player](https://plotpickle.com/learn/hold-or-cut/). Ask which version drew the viewer in and for one visible detail before revealing timings. Discuss the alternative without grading. No active story or editor access is required.
+
+## Optional craft coaching: visual continuity and scoring literacy
+For a learner asking how the character sheet relates to sequential images, use the [Sequence production board](../plotpickle-design/references/sequence-production-board.md) as an original exercise. For a learner asking how a screenplay grade is calculated or how benchmarks inform review, use [Understanding PlotPickle's screenplay score](../plotpickle-reports/references/scoring-understanding.md). These are supplementary practice references, not new published lesson entries, grading requests or changes to the rubric. Preserve Creator Control and ask one question at a time.
