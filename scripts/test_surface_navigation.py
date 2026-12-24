@@ -1,4 +1,4 @@
-"""Check both documented HOME menus against the versioned Sites route contract."""
+"""Keep the single native Studio sitemap aligned with the versioned route contract."""
 import json
 import re
 import unittest
@@ -8,18 +8,28 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class SurfaceNavigationTest(unittest.TestCase):
-    def test_readme_sitemaps_use_contract_labels_and_order(self):
-        contract = json.loads((ROOT / "config/surface-navigation.v2.json").read_text())
-        readme = (ROOT / "README.md").read_text()
-        sitemaps = re.findall(r"```text\n(ELARA IN (?:CHAT|WORKSPACE).*?)```", readme, re.S)
-        self.assertEqual(len(sitemaps), 2)
-        names = [card["label"] for card in contract["cards"]]
-        for sitemap in sitemaps:
-            self.assertEqual(re.findall(r"│   [├└]── [0-9]+\. (.+?) · ", sitemap), names)
+    def test_single_readme_sitemap_uses_contract_labels_and_order(self):
+        contract = json.loads((ROOT / "config/surface-navigation.v2.json").read_text(encoding="utf-8"))
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        sitemaps = re.findall(r"```text\n(PLOTPICKLE STUDIO 3\.0\.0 · CHATGPT \+ ELARA.*?)```", readme, re.S)
+        self.assertEqual(len(sitemaps), 1)
+        self.assertNotIn("ELARA IN WORKSPACE ·", readme)
+        self.assertNotIn("ELARA IN CHAT ·", readme)
+        sitemap = sitemaps[0]
+        self.assertEqual(re.findall(r"│   [├└]── [0-9]+\. (.+?) · ", sitemap),
+                         [card["label"] for card in contract["cards"]])
+        expected = {
+            "Develop": "Story (First Read), Structure, Bible, Treatment, Screenplay",
+            "Make": "Characters, World, Storyboard, Motion, Posters",
+            "Edit": "Editor, Voices, Foley, Music",
+            "Share": "Pitch",
+        }
+        self.assertEqual(dict(re.findall(r"│   [├└]── (Develop|Make|Edit|Share): (.+)", sitemap)), expected)
+        self.assertIn("native ChatGPT conversation alongside the workspace", sitemap)
 
     def test_hosted_reports_and_public_v1_contract_remain_distinct(self):
-        public = json.loads((ROOT / "config/surface-navigation.v1.json").read_text())
-        hosted = json.loads((ROOT / "config/surface-navigation.v2.json").read_text())
+        public = json.loads((ROOT / "config/surface-navigation.v1.json").read_text(encoding="utf-8"))
+        hosted = json.loads((ROOT / "config/surface-navigation.v2.json").read_text(encoding="utf-8"))
         self.assertEqual([card["label"] for card in public["cards"]], [
             "Meet Elara", "Learn", "Storyboard", "Library / Your Stories", "Connected Services",
         ])
@@ -31,12 +41,21 @@ class SurfaceNavigationTest(unittest.TestCase):
         self.assertNotIn("reports", public["surfaces"])
         self.assertEqual(hosted["surfaces"]["reports"], "/studio/reports")
 
-    def test_signed_in_home_and_saved_story_links(self):
-        contract = json.loads((ROOT / "config/surface-navigation.v2.json").read_text())
-        readme = (ROOT / "README.md").read_text()
-        sitemap = readme.split("## Surface sitemap", 1)[1].split("## PlotPickle Studio:", 1)[0]
+    def test_legacy_saved_story_links_remain_fallback_only(self):
+        contract = json.loads((ROOT / "config/surface-navigation.v2.json").read_text(encoding="utf-8"))
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        fallback = readme.split("### Already installed?", 1)[1].split("### Clean cloud installation", 1)[0]
+        self.assertIn("separate fallback", fallback)
         for key in ("home", "map", "grid", "outline"):
-            self.assertIn("(https://plotpickle.com" + contract["surfaces"][key] + ")", sitemap)
+            self.assertIn("(https://plotpickle.com" + contract["surfaces"][key] + ")", fallback)
+
+    def test_cloud_preview_and_legacy_downloads_are_distinct(self):
+        readme = (ROOT / "README.md").read_text(encoding="utf-8")
+        self.assertIn("PlotPickle-Studio-3.0.0-cloud-install-kit-preview.zip", readme)
+        self.assertIn("SHA256SUMS-cloud-install-kit-preview.txt", readme)
+        self.assertIn("not a direct Plugin Creator upload", readme)
+        self.assertIn("separate Plus-account installation is still being tested", readme)
+        self.assertIn("does **not** create the new private cloud app", readme)
 
 
 if __name__ == "__main__":
