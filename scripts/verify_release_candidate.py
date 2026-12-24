@@ -48,14 +48,26 @@ def audit_candidate(root, artifacts, version):
                 "draft package version differs from ledger")
         require(latest.get("state") == "TESTED" and latest.get("deploymentVerified") is False,
                 "candidate must explicitly be TESTED and not deployment verified")
+        # A published prerelease is never the stable baseline. Preserve the
+        # exact prior stable record and reject any unknown intervening state.
         historical = packages[-2]
+        if version == "3.0.5":
+            require(len(packages) >= 3 and packages[-2].get("version") == "3.0.1"
+                    and packages[-2].get("state") == "TESTED"
+                    and packages[-3].get("version") == "3.0.0", "unexpected preview history")
+            historical = packages[-3]
         require(historical.get("state") in ("LOCKED", "RELEASED"),
                 "prior historical package was not release-locked")
         old_version = historical["version"]
         require(old_version != version, "historical and draft version must differ")
         readme = (root / "README.md").read_text(encoding="utf-8")
-        require(f"**Unpublished {version} candidate:**" in readme,
-                "README must explicitly label the package candidate as unpublished")
+        if version == '3.0.5':
+            require("**3.0.5 developer preview**" in readme and "stable public release remains 3.0.0" in readme
+                    and "A fresh independent Plus-account cloud installation has NOT been verified" in readme,
+                    "README must distinguish the preview from stable")
+        else:
+            require(f"**Unpublished {version} candidate:**" in readme,
+                    "README must explicitly label the package candidate as unpublished")
         _, old_zip, old_sums = release_paths(old_version)
         # Existing coordinated baseline link rows must stay intact while the draft
         # is not published. This says nothing about fresh live installation.

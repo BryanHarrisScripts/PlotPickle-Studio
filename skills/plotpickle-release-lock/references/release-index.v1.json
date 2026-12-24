@@ -1,6 +1,6 @@
 {
   "schema": "plotpickle.engineering.release-index.v1",
-  "currentVersion": "3.0.1",
+  "currentVersion": "3.0.5",
   "storagePolicy": {
     "customArchivesPerRelease": 0,
     "bundlePrivateProjectAssets": false,
@@ -1857,6 +1857,34 @@
       "deploymentVerified": false,
       "evidence": "Exact two live read-only lesson readbacks recovered, canonical JSON SHA-256 a11c3e5a0a0d799dc6731a6378674866e155857d75249a006521b738a29f108e; local candidate only, no clean account installation or publication.",
       "recordDigest": "a17d2fe67d7f36a15f62f61430ad2174da7866bd0c7333dc34a9a87d22231824"
+    },
+    {
+      "version": "3.0.5",
+      "state": "TESTED",
+      "change": "Synchronize 116 lessons, 17 topics, 51 skills, Character Psychology and versioned Studio panels. Public developer preview v3.0.5-preview.1. Stable remains 3.0.0.",
+      "surfaceLockRefs": [
+        "PP-SKIN-V2-HOME-LOCK-2026-12-11-02",
+        "PP-SKIN-V1-STORYBOARD-APPROVAL-2026-11-09-01"
+      ],
+      "patternRefs": [
+        "PP-ENG-UI-001",
+        "skills/plotpickle-studio/references/native-studio-v3.md",
+        "skills/plotpickle-character-psychology/SKILL.md",
+        "skills/plotpickle-creative/data/curriculum-index.json"
+      ],
+      "inventionRefs": [],
+      "patentFilingRefs": [],
+      "checks": {
+        "unit": true,
+        "integration": false,
+        "preservation": true
+      },
+      "sourceFingerprint": "a93dac7e4fca89c5b8cfacbe0e23e3f92e36220fce48d39df02e9d3f9c697ae6",
+      "ownerReleaseApproval": "Owner approved the updated public preview with 116 lessons and 51 skills on 2026-12-24. Cloud installation remains preview only.",
+      "rollbackRef": "v3.0.1-preview.1 and stable v3.0.0. Existing GitHub artifacts are unchanged.",
+      "deploymentVerified": false,
+      "evidence": "Skill source SHA-256 map, excluding the ledger and test-only fixtures. Original 102 lesson files preserved. Curriculum, navigation, read-only lesson retrieval, resource compatibility and synthetic account checks. Independent-account cloud installation remains unverified.",
+      "recordDigest": "057e59513df3ff743e16a09b8435b8cbd92da2b2bfc4f9f84a91c752a9f6c701"
     }
   ]
 }

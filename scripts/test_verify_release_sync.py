@@ -180,7 +180,7 @@ class ReleaseSyncTests(unittest.TestCase):
                 out.write_bytes((ROOT / relative).read_bytes())
             readme = (root / "README.md").read_text()
             (root / "README.md").write_text(readme.replace(
-                f"**Unpublished {self.version} candidate:**", "**Published release:**"))
+                f"**{self.version} developer preview**" if self.version=="3.0.5" else f"**Unpublished {self.version} candidate:**", "**Published release:**"))
             wrong = audit_candidate(root, self.artifacts, self.version)
             self.assertEqual(wrong["source"], "failed")
             self.assertEqual(wrong["coordinatedRelease"], "blocked")

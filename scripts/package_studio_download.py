@@ -93,12 +93,14 @@ def package(output, expected_tag=None, check_live=False):
     archive = output / f"PlotPickle-Studio-{version}.zip"
     with ZipFile(archive, "w") as zipped:
         for name, content in sorted(files.items()):
-            zipped.writestr(ZipInfo(name), content, compress_type=ZIP_DEFLATED)
+            entry = ZipInfo(name)
+            entry.create_system = 3  # Identical ZIP platform field on Windows and Linux.
+            zipped.writestr(entry, content, compress_type=ZIP_DEFLATED)
     with ZipFile(archive) as zipped:
         if zipped.testzip() or set(zipped.namelist()) != set(files):
             raise ValueError("ZIP verification failed")
     digest = hashlib.sha256(archive.read_bytes()).hexdigest()
-    (output / "SHA256SUMS.txt").write_text(f"{digest}  {archive.name}\n", encoding="utf-8")
+    (output / "SHA256SUMS.txt").write_bytes(f"{digest}  {archive.name}\n".encode("ascii"))
     return archive
 
 

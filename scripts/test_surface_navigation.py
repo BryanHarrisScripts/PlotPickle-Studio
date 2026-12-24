@@ -57,6 +57,10 @@ class SurfaceNavigationTest(unittest.TestCase):
         self.assertIn("not a direct Plugin Creator upload", readme)
         self.assertIn("A fresh independent Plus-account cloud installation has NOT been verified", readme)
         self.assertIn("v3.0.1-preview.1", readme)
+        self.assertIn("116 lessons, 17 topics and 51 skills", readme)
+        for asset in ("PlotPickle-Studio-3.0.5.zip", "PlotPickle-Studio-3.0.5-cloud-install-kit-preview.zip",
+                      "SHA256SUMS.txt", "SHA256SUMS-cloud-install-kit-preview.txt"):
+            self.assertEqual(readme.count("/releases/download/v3.0.5-preview.1/"+asset+")"), 1)
         self.assertIn("stable public release remains 3.0.0", readme)
         self.assertIn("does **not** create the new private cloud app", readme)
 

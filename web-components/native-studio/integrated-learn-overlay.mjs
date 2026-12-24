@@ -1,0 +1,102 @@
+// Owner runtime integration. Keep existing Home/Study/Storyboard controls and
+// read-only engine, no new tool, no app binding change and no project mutation.
+import {INTEGRATED_LEARN_TOPICS} from './integrated-learn-lessons.mjs';
+const LESSONS=INTEGRATED_LEARN_TOPICS.flatMap(t=>t.lessons);
+const YESC=['story','screenplay','block','mini-block','act','sequence'];
+export function scopeSnapshot(d,s,view){
+ const p=d?.pin;
+ if(!p||typeof p.title!=='string'||!p.title||typeof p.projectId!=='string'||!p.projectId||
+ !/^[a-f0-9]{64}$/i.test(p.ppfSha256||'')||!Number.isInteger(p.sourceRevision)||p.sourceRevision<0||!Number.isInteger(p.studioRevision)||p.studioRevision<0||p.sourceBytesVerified!==true)return null;
+ if(!s||!YESC.includes(s.scope))return null;
+ if(!Number.isInteger(s.block)||s.block<1||s.block>24)return null;
+ if(s.miniBlock!==null&&(!Number.isInteger(s.miniBlock)||s.miniBlock<1||s.miniBlock>4))return null;
+ if(s.act!=null&&s.act!==Math.ceil(s.block/6)||s.sequence!=null&&s.sequence!==Math.ceil(s.block/2))return null;
+ return Object.freeze({pin:Object.freeze({title:p.title,projectId:p.projectId,ppfSha256:p.ppfSha256,sourceRevision:p.sourceRevision,expectedRevision:p.studioRevision}),scope:Object.freeze({scope:s.miniBlock===null?'block':'mini-block',block:s.block,miniBlock:s.miniBlock}),view});
+}
+export function verifyCraftState(saved,state){
+ if(!saved||!state?.project)return false;
+ const p=saved.pin;
+ return state.project.id===p.projectId&&state.project.ppfSha256===p.ppfSha256&&state.project.sourceRevision===p.sourceRevision&&state.revision===p.expectedRevision;
+}
+export function craftPrompt(lesson,saved){
+ if(!lesson||!Number.isInteger(lesson.number)||lesson.number<103||lesson.number>116)return null;
+ const header='Elara, coach me through PlotPickle Learn lesson #'+lesson.number+' '+lesson.title+'. ';
+ const question=lesson.storyboardContext?.prompt||lesson.sections?.find(x=>x.heading==='Coach me')?.paragraphs?.[0]||'Ask one evidence-grounded question.';
+ const boundary=' Ask one question at a time. Critique or coach read-only. No replacement text, rewrite, Save, Lock, generation, provider spend or source changes without separate explicit instruction.';
+ if(!saved){
+  const example=lesson.topic==='writing-craft-lab'&&typeof lesson.example?.text==='string'&&lesson.example.text.trim()? 'Original fictional practice case: '+lesson.example.text+'\nExercise: ' : 'Use this original fictional exercise only: ';
+  const exercise=String(lesson.exercise??'').trim();
+  return header+example+exercise+(/[.!?]$/.test(exercise)?' ':'. ')+'Do not open a saved story. '+question+boundary;
+ }
+ const p=saved.pin,s=saved.scope,scope='Block '+s.block+(s.miniBlock===null?'':' · Mini-Block '+s.miniBlock);
+ // Metadata only. No screenplay or art data gets transferred by this route.
+ // On send, ChatGPT must reverify pin via authorized read or ask for an excerpt.
+ return header+'Use only the exact authorized selected story '+p.title+', project '+p.projectId+', PPF SHA-256 '+p.ppfSha256+', source revision '+p.sourceRevision+', Studio revision '+p.expectedRevision+', '+scope+'. Reverify the source and selected scope before reading; if unavailable or stale, ask for an authorized excerpt or use the fictional exercise with consent. '+question+boundary;
+}
+export async function prepareCraftDraft(host,lesson,saved,{confirmed=false,stage,stillCurrent=()=>true}={}){
+ if(!confirmed)return 'confirmation-required';
+ if(!stillCurrent())return 'stale';
+ if(saved){
+  if(!host?.callServerTool)return 'source-unverified';
+  const state=await host.callServerTool({name:'studio_get_state',arguments:{}});
+  if(state?.isError||!verifyCraftState(saved,state?.structuredContent)||!stillCurrent())return 'stale';
+ }
+ const text=craftPrompt(lesson,saved);if(!text)return 'unknown-lesson';
+ if(!stillCurrent())return 'stale';
+ if(typeof stage!=='function')return 'copy-only';
+ return stage(host,{role:'user',content:[{type:'text',text}],_meta:{'openai/message':{target:'active',send:false}}},true);
+}
+function installIntegratedLearn(api){
+ const $=s=>document.querySelector(s),text=(tag,t)=>{const e=document.createElement(tag);e.textContent=t;return e};
+ const ids=['precision-inference-lab','reader-expectation-lab','screen-evidence-lab','scene-hinge-lab','dialogue-breath-test-lab','draft-momentum-lab','revision-loss-test-lab','pitch-promise-lab'];
+ const selectByView={Story:[1,7],Structure:[1,3],Bible:[1],Treatment:[3,5],Screenplay:[0,3,4,5,6],Storyboard:[2,3],Motion:[2],Editor:[6],Voices:[4],Pitch:[7]};
+ let bound=null,epoch=0;
+ function reset(){bound=null;epoch++}
+ function capture(d,s,v,id){
+  const p=api.snapshot(d,s,v);if(!p)return false;
+  bound=p;epoch++;api.openLesson('writing-craft-lab',id);return true;
+ }
+ function mountStoryboard(d,s,v){
+  if(!(v in selectByView))return;
+  const root=$('#workSurface');if(!root)return;
+  const card=document.createElement('article');card.className='card pp-craft-entry';
+  const button=text('button','Craft Lab');button.type='button';button.dataset.ppCraftEntry='1';
+  const options=document.createElement('select');options.setAttribute('aria-label','Writing Craft Lab exercise');
+  for(const index of selectByView[v]){const lesson=api.lessons.find(l=>l.id===ids[index]);const opt=document.createElement('option');opt.value=lesson.id;opt.textContent='#'+lesson.number+' '+lesson.title;options.append(opt)}
+  const p=api.snapshot(d,s,v),note=text('p',p?'Open a practice lesson for this selected scope. No screenplay transferred.':'Select an exact Block or Mini-block before opening contextual practice.');note.className='dim';
+  button.disabled=!p;button.onclick=()=>{if(!capture(d,s,v,options.value))note.textContent='Selection invalid or stale. Select a current Block or Mini-block first.'};
+  card.append(text('h2','Writing Craft Lab'),options,button,note);root.prepend(card);
+ }
+ function lessonRendered(lesson){
+  epoch++;if(!api.lessons.some(l=>l.id===lesson?.id))return;
+  const content=$('#lessonContent');if(!content)return;
+  const card=document.createElement('article');card.className='card pp-craft-context';card.append(text('h3','Read-only coaching'));
+  const p=bound;card.append(text('p',p?p.pin.title+' · PPF revision '+p.pin.sourceRevision+' · Studio revision '+p.pin.expectedRevision+' · Block '+p.scope.block+(p.scope.miniBlock===null?'':' · Mini-block '+p.scope.miniBlock):'No story is selected for this exercise. Use the original fictional case. No saved story will be opened.'));
+  const detach=text('button','Use fictional exercise instead');detach.type='button';detach.hidden=!p;detach.onclick=()=>{reset();card.remove();lessonRendered(lesson)};
+  const box=document.createElement('textarea');box.readOnly=true;box.rows=7;box.value=api.prompt(lesson,p);
+  const copy=text('button','Copy prompt only');copy.type='button';const checkbox=document.createElement('input');checkbox.type='checkbox';checkbox.id='pp-craft-consent';const label=document.createElement('label');label.htmlFor=checkbox.id;label.append(checkbox,document.createTextNode(' I confirm my ChatGPT composer is empty; prepare an editable unsent draft only.'));
+  const button=text('button','Prepare editable draft');button.type='button';button.disabled=true;
+  const status=text('p','Nothing sent.');status.setAttribute('role','status');
+  copy.onclick=async()=>{try{await navigator.clipboard.writeText(box.value);status.textContent='Copied only. Nothing sent.'}catch{box.focus();box.select();status.textContent='Select and copy the text manually.'}};
+  checkbox.onchange=()=>button.disabled=!checkbox.checked;
+  button.onclick=async()=>{const stamp=epoch;const stillCurrent=()=>card.isConnected&&stamp===epoch&&api.currentLearn()===lesson.id&&bound===p;button.disabled=true;try{
+    const result=await api.prepare(api.host(),lesson,p,{confirmed:checkbox.checked,stage:api.stage,stillCurrent});
+    if(stillCurrent())status.textContent=result==='draft-staged'?'Editable draft staged. Nothing auto-sent.':result==='stale'?'Source changed. Return to Storyboard and reselect the current source.':result==='copy-only'?'Native stage unavailable; copy manually.':result==='source-unverified'?'Source could not be verified. Return to Storyboard or choose the fictional exercise.':'Nothing sent: '+result;
+   }catch(err){if(stillCurrent())status.textContent='Source or draft could not be verified. Nothing sent.'}finally{if(stillCurrent()){checkbox.checked=false;button.disabled=true}}};
+  card.append(detach,box,copy,label,button,status);content.prepend(card);
+ }
+ return {reset,mountStoryboard,lessonRendered};
+}
+export function augmentIntegratedLearnPanel(html){
+ const replace=(from,to)=>{if(html.split(from).length!==2)throw Error('Integrated Learn anchor changed: '+from.slice(0,80));html=html.replace(from,()=>to)};
+ replace('102 lessons \\xB7 15 topics. Read here and ask Elara questions in your ChatGPT conversation.','116 lessons \\xB7 17 topics. Read here and ask Elara questions in your ChatGPT conversation.');
+ // Existing rendering path; no second app and no new top-level Home menu.
+ replace('__ppWorkflow.mount(J,e,ne,G);return','__ppWorkflow.mount(J,e,ne,G);__ppIntegrated.mountStoryboard(J,e,ne);return');
+ replace('function nc(e){let t=F("#footerWorkspaceStatus");','function nc(e){if(e!=="Learn")__ppIntegrated.reset();let t=F("#footerWorkspaceStatus");');
+ replace('(_h=a,i.innerHTML=mP(a))','(_h=a,i.innerHTML=mP(a),__ppIntegrated.lessonRendered(a))');
+ // New lessons have explicit draft controls rather than old Coach me auto-request.
+ const data=JSON.stringify(INTEGRATED_LEARN_TOPICS).replace(/<\/script/gi,'<\\/script');
+ const injection='const __ppIntegratedTopics='+data+';const __ppIntegratedLessons=__ppIntegratedTopics.flatMap(t=>t.lessons);for(const t of __ppIntegratedTopics){if(aP.some(x=>x.id===t.topic.id))throw Error("Integrated Learn topic collision");aP.push({...t.topic,lessons:t.lessons.map(({id,number,title,duration,overview})=>({id,number,title,duration,overview}))})}const __ppIntegratedBase=fP;fP=async function(topic,id){return __ppIntegratedLessons.find(x=>x.topic===topic&&x.id===id)??__ppIntegratedBase(topic,id)};const __ppIntegratedRenderer=mP;mP=function(l){if(!__ppIntegratedLessons.some(x=>x.id===l?.id))return __ppIntegratedRenderer(l);const safe={...l};if(l.topic==="writers-through-history"){safe.sections=l.sections.filter(x=>x.heading!=="Original practice exercise");delete safe.example}return __ppIntegratedRenderer(safe).replace(\'<button data-coach-lesson>Coach me in chat</button><p id="coachLessonStatus" role="status"></p>\',"").replace("Verified packaged public curriculum \\xB7 2.1.35. No project writes.","PlotPickle Learn · Original practice. No project writes.")};const __ppScopeSnapshot=('+scopeSnapshot.toString()+');const YESC='+JSON.stringify(YESC)+';const __ppVerifyCraftState=('+verifyCraftState.toString()+');const __ppCraftPrompt=('+craftPrompt.toString()+');const __ppPrepare=('+prepareCraftDraft.toString().replace('verifyCraftState(saved','__ppVerifyCraftState(saved').replace('craftPrompt(lesson','__ppCraftPrompt(lesson')+');const __ppIntegrated=('+installIntegratedLearn.toString()+')({lessons:__ppIntegratedLessons,snapshot:__ppScopeSnapshot,prompt:__ppCraftPrompt,prepare:__ppPrepare,host:()=>Z,stage:_b,currentLearn:()=>Re==="Learn"&&!oe?_h?.id:null,openLesson:(topic,id)=>{vP=topic;kP=id;nc("Learn")}});';
+ replace('nc("Home");if(window.parent',injection+'nc("Home");if(window.parent');
+ return html;
+}

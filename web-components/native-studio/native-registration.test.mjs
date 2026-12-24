@@ -27,20 +27,23 @@ test('one app-only global entry and one thread entry have independent display mo
 });
 test('all cached resource names resolve exactly, with no extra network access',()=>{
   const resources=registerNativeResources(legacy.map(uri=>({uri,name:uri})),env);
-  assert.equal(resources.length,6);
+  assert.equal(resources.length,8);
   assert.deepEqual(registerNativeResources(resources,env),resources);
-  for(const uri of [...legacy,globalTool._meta.ui.resourceUri,chatTool._meta.ui.resourceUri]){
+  const oldThread='ui://plotpickle/native-studio/v3.html', oldHome='ui://plotpickle/native-studio/home-v3.html';
+  assert.equal(chatTool._meta.ui.resourceUri,'ui://plotpickle/native-studio/v3.0.5.html');
+  assert.equal(globalTool._meta.ui.resourceUri,'ui://plotpickle/native-studio/home-v3.0.5.html');
+  for(const uri of [...legacy,oldThread,oldHome,globalTool._meta.ui.resourceUri,chatTool._meta.ui.resourceUri]){
     const binding=nativeResource(uri,env);
     assert.equal(binding.uri,uri);
     assert.equal(binding.mimeType,'text/html;profile=mcp-app');
     const meta=binding._meta;
     assert.deepEqual(resources.find(r=>r.uri===uri)._meta,meta);
     assert.deepEqual(meta.ui.csp,{connectDomains:[],resourceDomains:[]});
-    if(uri===legacy[1]||uri===globalTool._meta.ui.resourceUri){
+    if(uri===legacy[1]||uri===oldHome||uri===globalTool._meta.ui.resourceUri){
       assert.deepEqual(meta['openai/ui'],{availableDisplayModes:['inline'],preferredDisplayMode:'inline'});
       assert.deepEqual(meta['openai/widgetCSP'],{connect_domains:[],resource_domains:[]});
     }else{
-      assert.equal(meta.ui.domain,'https://plotpickle.avairis.chatgpt.site');
+      assert.equal(meta.ui.domain,'__PP_SITE_ORIGIN__');
       assert.equal(meta['openai/widgetDomain'],meta.ui.domain);
       assert.equal(meta['openai/widgetPrefersBorder'],true);
       assert.equal(meta['openai/ui'].preferredDisplayMode,'fullscreen');
@@ -55,7 +58,7 @@ test('discovery supplies both server identities and preserves unrelated capabili
   const prior={capabilities:{tools:{},resources:{},extensions:{other:{}}},_meta:{other:true}};
   const result=registerNativeServer(prior,'server/discover');
   assert.deepEqual(result._meta['io.modelcontextprotocol/serverInfo'],result.serverInfo);
-  assert.equal(result.serverInfo.version,'3.0.0');
+  assert.equal(result.serverInfo.version,'3.0.5');
   assert.deepEqual(result.capabilities.extensions['io.modelcontextprotocol/ui'].mimeTypes,['text/html;profile=mcp-app']);
   assert.deepEqual(result.capabilities.extensions.other,{});
   assert.equal(result._meta.other,true);

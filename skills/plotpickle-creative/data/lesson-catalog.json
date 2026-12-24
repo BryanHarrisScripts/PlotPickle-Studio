@@ -2,7 +2,7 @@
   "schemaVersion": "1.0",
   "origin": "PlotPickle Studio curriculum inventory; navigation metadata",
   "lessonTextEmbedded": false,
-  "lessonCount": 102,
+  "lessonCount": 116,
   "lessons": [
     {
       "topic": "foundations",
@@ -615,6 +615,90 @@
       "id": "from-desire-to-dramatic-change",
       "number": 99,
       "title": "From Desire to Dramatic Change"
+    },
+    {
+      "topic": "writing-craft-lab",
+      "id": "precision-inference-lab",
+      "number": 103,
+      "title": "Precision Lab: What Actually Happened?"
+    },
+    {
+      "topic": "writing-craft-lab",
+      "id": "reader-expectation-lab",
+      "number": 104,
+      "title": "Reader Lab: Promise, Question, Payoff"
+    },
+    {
+      "topic": "writing-craft-lab",
+      "id": "screen-evidence-lab",
+      "number": 105,
+      "title": "Visual Lab: One Action, Two Readings"
+    },
+    {
+      "topic": "writing-craft-lab",
+      "id": "scene-hinge-lab",
+      "number": 106,
+      "title": "Scene Lab: Remove the Hinge"
+    },
+    {
+      "topic": "writing-craft-lab",
+      "id": "dialogue-breath-test-lab",
+      "number": 107,
+      "title": "Performance Lab: Breath, Pause and Intention"
+    },
+    {
+      "topic": "writing-craft-lab",
+      "id": "draft-momentum-lab",
+      "number": 108,
+      "title": "Draft Lab: Keep Moving Through the Unknown"
+    },
+    {
+      "topic": "writing-craft-lab",
+      "id": "revision-loss-test-lab",
+      "number": 109,
+      "title": "Revision Lab: Protect the Useful Detail"
+    },
+    {
+      "topic": "writing-craft-lab",
+      "id": "pitch-promise-lab",
+      "number": 110,
+      "title": "Pitch Lab: Two Promises, One Story"
+    },
+    {
+      "topic": "writers-through-history",
+      "id": "writers-history-page-stage",
+      "number": 111,
+      "title": "Page and Stage: Realism, Voice and Witness"
+    },
+    {
+      "topic": "writers-through-history",
+      "id": "writers-history-public-language",
+      "number": 112,
+      "title": "The Public Word: Essay, Journalism and Rhetoric"
+    },
+    {
+      "topic": "writers-through-history",
+      "id": "writers-history-persuasion",
+      "number": 113,
+      "title": "Commercial Writing: Promise, Audience and Testing"
+    },
+    {
+      "topic": "writers-through-history",
+      "id": "writers-history-genres",
+      "number": 114,
+      "title": "Imagined Worlds: Popular Fiction, Genre and Moral Pressure"
+    },
+    {
+      "topic": "writers-through-history",
+      "id": "writers-history-early-cinema",
+      "number": 115,
+      "title": "Writing for the Camera: Silent Film and the Studio Era"
+    },
+    {
+      "topic": "writers-through-history",
+      "id": "writers-history-global-screen",
+      "number": 116,
+      "title": "Stage to Screen and Global Cinema: Perspective, Society and Collaboration"
     }
   ]
 }

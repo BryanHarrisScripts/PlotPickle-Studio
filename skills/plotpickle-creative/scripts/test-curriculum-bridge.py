@@ -33,7 +33,8 @@ class CurriculumBridgeTests(unittest.TestCase):
                     sources=[{'id':f"{topic['id']}-source-{j}", 'content':f"Original source {j}"} for j in range(src_count)]
                     lessons.append({'id':f"{topic['id']}-lesson-{n}", 'title':f"Synthetic lesson {n}",
                                     'topic':topic['id'], 'number':n, 'sources':sources})
-                data={'schemaVersion':'2.0','topic':{'id':topic['id']},
+                schema = '1.0' if topic['id'] in {'writing-craft-lab','writers-through-history'} else '2.0'
+                data={'schemaVersion':schema,'topic':{'id':topic['id']},
                       'lessonCount':len(lessons),'sourceCount':topic['sources'],'lessons':lessons}
                 raw=(json.dumps(data,ensure_ascii=False)+'\n').encode('utf-8')
                 Path(folder,topic['file']).write_bytes(raw)

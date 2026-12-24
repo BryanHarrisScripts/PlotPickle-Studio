@@ -3,7 +3,7 @@ name: plotpickle-surface-library
 description: Reuse versioned in-chat PlotPickle Studio surfaces (HOME, Storyboard, Library / Your Stories, Review, Editor) with locked Skin V2 navigation, verified tool data, and safe interactive controls.
 ---
 
-**Current release 3.0.0:** use the [native Studio interface contract](../plotpickle-studio/references/native-studio-v3.md) first for current navigation; earlier interface specifications are historical where they conflict. All approval and source safeguards remain in force.
+**Current release 3.0.5:** use the [native Studio interface contract](../plotpickle-studio/references/native-studio-v3.md) first for current navigation; earlier interface specifications are historical where they conflict. All approval and source safeguards remain in force.
 
 # PlotPickle Studio — Surface Library v1.0.0 (plugin 2.0.40)
 

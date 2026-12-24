@@ -4,7 +4,7 @@ description: "ChatGPT-native PlotPickle Produce and six-track 24fps Timeline Edi
 ---
 ## Live Review / Editor — v0.8.48
 
-For the current review/editor interface, follow [native Studio 3.0.0](../plotpickle-studio/references/native-studio-v3.md) first. The earlier `../plotpickle-review/references/live-review-editor.md` is a historical implementation reference, not the current app identity or navigation. Preserve server-persisted Studio working-copy evidence separate from native Library PPF writes. Opening does not approve anything. If host tools or rendering are unavailable, report that separately and offer the existing authorized fallback.
+For the current review/editor interface, follow [native Studio 3.0.5](../plotpickle-studio/references/native-studio-v3.md) first. The earlier `../plotpickle-review/references/live-review-editor.md` is a historical implementation reference, not the current app identity or navigation. Preserve server-persisted Studio working-copy evidence separate from native Library PPF writes. Opening does not approve anything. If host tools or rendering are unavailable, report that separately and offer the existing authorized fallback.
 
 
 

@@ -16,9 +16,9 @@ export function nativeLaunch(name,args={}){
   surface=name==='open_studio_review_editor'?'editor':name==='open_storyboard_workspace'?'grid':'home';
  }else throw Error('Unknown Studio entry command');
  if(!Object.hasOwn(routes,surface))throw Error('Unknown Studio surface');
- return {integrationMode:'production',releaseTarget:'3.0.0',surface,...routes[surface]};
+ return {integrationMode:'production',releaseTarget:'3.0.5',surface,...routes[surface]};
 }
 export function safeNativeRoute(value){
- if(value?.integrationMode!=='production'||value.releaseTarget!=='3.0.0'||!Object.hasOwn(routes,value.surface))return null;
+ if(value?.integrationMode!=='production'||value.releaseTarget!=='3.0.5'||!Object.hasOwn(routes,value.surface))return null;
  const x=routes[value.surface];return value.page===x.page&&value.view===x.view&&value.intent===x.intent?x:null;
 }
