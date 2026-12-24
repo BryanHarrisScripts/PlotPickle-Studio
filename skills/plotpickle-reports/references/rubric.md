@@ -57,3 +57,5 @@ Use half points from 1 through 10. Grades 1–2 indicate severe breakdown, 6–6
 | Mixed Bag | Over +0.600 through +1.025 | 45 | 19.9% | Above 7.925 through 8.300 |
 | Tough Sell | Over +1.025 | 44 | 19.5% | 7.925 or below |
 
+## Understand the calculation and benchmark limits
+For a request about how to interpret or compare the score, use [Understanding PlotPickle's screenplay score](scoring-understanding.md). It contains two exact worked arithmetic examples, scope distinctions for episodes and feature drafts, and guidance for treating external scorecards as comparison context rather than answer keys. Use the existing weights, criteria, anchors, exact band intervals and score helper unchanged. A partial-source critique remains ungraded.
