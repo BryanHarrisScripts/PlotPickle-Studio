@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="765" viewBox="0 0 1200 765" role="img" aria-labelledby="title desc">
-<title id="title">PlotPickle Studio 3.0.0</title>
+<title id="title">PlotPickle Studio 3.0.5</title>
 <desc id="desc">Elara collaborates; Learn, Develop, Make, Edit, and Pitch are an iterative human-controlled process.</desc>
 <defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0L8 4.5L0 9" fill="#bca8ed"/></marker><marker id="arrow-teal" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0L8 4.5L0 9" fill="#92d7c7"/></marker></defs>
 <g font-family="Arial, Helvetica, sans-serif">
 <rect x="2" y="2" width="1196" height="761" rx="24" fill="#14131e" stroke="#39334b" stroke-width="1.5"/>
 <rect x="20" y="20" width="1160" height="725" rx="16" fill="none" stroke="#39334b" stroke-width="1.5"/>
-<text font-family="Helvetica, Arial, sans-serif" x="43" y="69" font-size="35" fill="#faf8ff" font-weight="700" text-anchor="start">PlotPickle Studio 3.0.0</text>
+<text font-family="Helvetica, Arial, sans-serif" x="43" y="69" font-size="35" fill="#faf8ff" font-weight="700" text-anchor="start">PlotPickle Studio 3.0.5</text>
 <text font-family="Helvetica, Arial, sans-serif" x="1157" y="61" font-size="15" fill="#c7b0f9" font-weight="700" text-anchor="end">YOUR STORY. YOUR DECISIONS. YOUR CUT.</text>
 <text font-family="Helvetica, Arial, sans-serif" x="43" y="105" font-size="21" fill="#d0c7e0" font-weight="400" text-anchor="start">A conversational learning and storytelling workspace inside ChatGPT</text>
 <rect x="43" y="135" width="1114" height="103" rx="12" fill="#28243a" stroke="#504567" stroke-width="1.5"/>
@@ -14,7 +14,7 @@
 <rect x="43" y="283" width="210" height="153" rx="12" fill="#28243a" stroke="#504567" stroke-width="1.5"/>
 <text font-family="Helvetica, Arial, sans-serif" x="58" y="311" font-size="14" fill="#c7b0f9" font-weight="700" text-anchor="start">01</text>
 <text font-family="Helvetica, Arial, sans-serif" x="58" y="350" font-size="29" fill="#faf8ff" font-weight="700" text-anchor="start">Learn</text>
-<text font-family="Helvetica, Arial, sans-serif" x="58" y="382" font-size="15" fill="#d0c7e0" font-weight="400" text-anchor="start">100 lessons · 15 topics</text>
+<text font-family="Helvetica, Arial, sans-serif" x="58" y="382" font-size="15" fill="#d0c7e0" font-weight="400" text-anchor="start">116 lessons · 17 topics</text>
 <text font-family="Helvetica, Arial, sans-serif" x="58" y="407" font-size="15" fill="#d0c7e0" font-weight="400" text-anchor="start">Coaching and craft</text>
 <path d="M255 359H265" fill="none" stroke="#bca8ed" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 <polygon points="265.0,359.0 257.0,363.0 257.0,355.0" fill="#bca8ed"/>
@@ -28,8 +28,8 @@
 <rect x="495" y="283" width="210" height="153" rx="12" fill="#28243a" stroke="#504567" stroke-width="1.5"/>
 <text font-family="Helvetica, Arial, sans-serif" x="510" y="311" font-size="14" fill="#c7b0f9" font-weight="700" text-anchor="start">03</text>
 <text font-family="Helvetica, Arial, sans-serif" x="510" y="350" font-size="29" fill="#faf8ff" font-weight="700" text-anchor="start">Make</text>
-<text font-family="Helvetica, Arial, sans-serif" x="510" y="382" font-size="15" fill="#d0c7e0" font-weight="400" text-anchor="start">Characters, world</text>
-<text font-family="Helvetica, Arial, sans-serif" x="510" y="407" font-size="15" fill="#d0c7e0" font-weight="400" text-anchor="start">Storyboard, motion, posters</text>
+<text font-family="Helvetica, Arial, sans-serif" x="510" y="382" font-size="15" fill="#d0c7e0" font-weight="400" text-anchor="start">Characters, wardrobe, world</text>
+<text font-family="Helvetica, Arial, sans-serif" x="510" y="407" font-size="15" fill="#d0c7e0" font-weight="400" text-anchor="start">Boards, motion, posters</text>
 <path d="M707 359H717" fill="none" stroke="#bca8ed" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 <polygon points="717.0,359.0 709.0,363.0 709.0,355.0" fill="#bca8ed"/>
 <rect x="721" y="283" width="210" height="153" rx="12" fill="#28243a" stroke="#504567" stroke-width="1.5"/>
@@ -58,7 +58,7 @@
 <text font-family="Helvetica, Arial, sans-serif" x="826" y="613" font-size="18" fill="#faf8ff" font-weight="700" text-anchor="middle">Feature film</text>
 <rect x="947" y="577" width="210" height="57" rx="8" fill="#201d2d" stroke="#504567" stroke-width="1.5"/>
 <text font-family="Helvetica, Arial, sans-serif" x="1052" y="613" font-size="18" fill="#faf8ff" font-weight="700" text-anchor="middle">Episodic series</text>
-<text font-family="Helvetica, Arial, sans-serif" x="43" y="686" font-size="18" fill="#d0c7e0" font-weight="400" text-anchor="start">49 skills · One native workspace · Optional media tools · No separate PlotPickle subscription</text>
+<text font-family="Helvetica, Arial, sans-serif" x="43" y="686" font-size="18" fill="#d0c7e0" font-weight="400" text-anchor="start">51 skills · One native workspace · Optional media tools · No separate PlotPickle subscription</text>
 <text font-family="Helvetica, Arial, sans-serif" x="1157" y="721" font-size="19" fill="#a6e7d9" font-weight="700" text-anchor="end">The human remains the author.</text>
 </g>
 </svg>

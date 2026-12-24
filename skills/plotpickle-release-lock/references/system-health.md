@@ -16,7 +16,7 @@ Use one row per surface with columns for live version, candidate version, target
 |---|---|
 | **Chat** | |
 | ChatGPT plugin | Current Plugin Creator release ID and both manifests. Verify the active Chat installation separately. |
-| Studio HOME in Chat | Tool response, five-card order and rendered panel version when requested. |
+| Studio HOME in Chat | Tool response, six-card order and rendered panel version when requested. |
 | **Web** | |
 | PlotPickle.com | Rendered homepage footer and release link. |
 | [Studio HOME on the web](https://plotpickle.com/home) | Verify the rendered release version. |

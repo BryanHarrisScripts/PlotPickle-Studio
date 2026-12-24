@@ -51,3 +51,7 @@ These exercises are original PlotPickle applications of general story-craft prin
 8. Existing Learn lesson and normal review/rewrite paths still work without coaching. Verify the actual installed plugin in a fresh Chat before shipping, and verify the existing Workspace handoff if claiming it.
 
 Research inspiration: [wjpowell/writing-coach](https://github.com/wjpowell/writing-coach) and the [Dec. 18 Radar](https://github.com/BryanHarrisScripts/PlotPickle-Studio/issues/42#issuecomment-7836283338). This is an original PlotPickle workflow. No external skill, examples or code are installed or bundled.
+
+## Writing Craft Lab and Writers Through History (native Studio 3.0.1)
+
+The current owner-private Learn includes Writing Craft Lab #103–110 and Writers Through History #111–116. The former is practical coaching; the latter distinguishes sourced history from original PlotPickle craft lenses. In the actual Storyboard context card, select an exact Block or Mini-block and open the lesson. Preparing an editable ChatGPT draft requires an explicit empty-composer confirmation and verified current source metadata; the action never auto-sends or transfers screenplay text. When a writer actually sends the drafted request and specifically authorizes its pinned source, reverify the account, project, PPF hash, revisions and scope before a permitted read; ask for the exact excerpt if unavailable. Otherwise use the lesson’s labelled original fictional case and exercise. Creator Control remains unchanged: no automatic rewrite, Save, Lock, generation, scoring or paid calls.

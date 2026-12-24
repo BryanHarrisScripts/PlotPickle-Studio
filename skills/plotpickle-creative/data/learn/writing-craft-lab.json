@@ -1,0 +1,635 @@
+{
+  "schemaVersion": "1.0",
+  "topic": {
+    "id": "writing-craft-lab",
+    "title": "Writing Craft Lab"
+  },
+  "lessonCount": 8,
+  "sourceCount": 0,
+  "lessons": [
+    {
+      "id": "precision-inference-lab",
+      "number": 103,
+      "topic": "writing-craft-lab",
+      "title": "Precision Lab: What Actually Happened?",
+      "duration": "10–15 min",
+      "overview": "Test the difference between exact observable evidence and a line that asks a reader to supply missing meaning.",
+      "objectives": [
+        "Separate observable evidence from an inferred state.",
+        "Locate one unnecessary ambiguity while preserving chosen mystery.",
+        "Describe a clarification goal without rewriting a sentence."
+      ],
+      "sections": [
+        {
+          "heading": "1. The lab",
+          "paragraphs": [
+            "Test the difference between exact observable evidence and a line that asks a reader to supply missing meaning.",
+            "Precision is not a ban on ambiguity. If two readings are both useful, retain both."
+          ]
+        },
+        {
+          "heading": "2. Follow the evidence",
+          "points": [
+            "Read one brief action passage as a reader with no private backstory.",
+            "List what can be observed, what can reasonably be inferred, and what is unknown.",
+            "Choose one uncertainty that matters to the next action; leave intentional mysteries intact."
+          ]
+        },
+        {
+          "heading": "3. Reflect and transfer",
+          "paragraphs": [
+            "A short evidence ledger and one clearly scoped readability question.",
+            "Related lessons: #37, #41, #78, #80. Use these as prior learning, not a replacement for their instruction."
+          ]
+        },
+        {
+          "heading": "Coach me",
+          "paragraphs": [
+            "Which detail is observable in the selected passage, and which meaning are you supplying yourself?",
+            "Ask one question at a time. Offer a hint only if needed. Critique or coach without rewriting."
+          ]
+        }
+      ],
+      "definitions": [
+        {
+          "term": "Evidence ledger",
+          "meaning": "A short, unsaved account of what the selected source establishes and what remains uncertain."
+        }
+      ],
+      "example": {
+        "title": "Original fictional practice case",
+        "text": "A bus ticket is folded beneath a chipped glass. At departure time, a passenger walks past the ticket counter. Decide what can and cannot be established from these details."
+      },
+      "checklist": [
+        "Choose an exact source scope or use the fictional case.",
+        "Separate observations, inferences and proposals.",
+        "Record the result as an unsaved note.",
+        "Preserve creator control: critique and coaching never rewrite or save."
+      ],
+      "mistakes": [
+        "Treating a craft heuristic as a mandatory writing law.",
+        "Inventing missing screenplay context or forcing a single interpretation.",
+        "Treating an unsaved exercise as an approved edit."
+      ],
+      "exercise": "Make a three-column evidence ledger (visible / inferred / unknown) for the passenger. Pick one unknown that is valuable to keep and one that might need clarification. Explain why; do not draft replacement prose.",
+      "apply": "Learn → Writing Craft Lab; contextual link: Develop → Screenplay. Choose Coach me or Open exercise explicitly. Recheck exact account, source revision and selected scope; stage an editable unsent draft only after explicit consent. Never change source, Save, Lock, generate or spend automatically.",
+      "tags": [
+        "original practice",
+        "writing craft lab",
+        "creator control",
+        "source evidence"
+      ],
+      "original": {
+        "number": 103,
+        "path": "PlotPickle Studio original Writing Craft Lab candidate"
+      },
+      "sources": []
+    },
+    {
+      "id": "reader-expectation-lab",
+      "number": 104,
+      "topic": "writing-craft-lab",
+      "title": "Reader Lab: Promise, Question, Payoff",
+      "duration": "10–15 min",
+      "overview": "Compare what readers are invited to expect at two scene boundaries, without treating a deliberate surprise as a defect.",
+      "objectives": [
+        "Record a reader expectation at an opening.",
+        "Distinguish a planted question from accidental confusion.",
+        "Test whether new evidence changes attention at the end."
+      ],
+      "sections": [
+        {
+          "heading": "1. The lab",
+          "paragraphs": [
+            "Compare what readers are invited to expect at two scene boundaries, without treating a deliberate surprise as a defect.",
+            "Unconventional ordering and withholding can work; ask what the reader is meant to understand now."
+          ]
+        },
+        {
+          "heading": "2. Follow the evidence",
+          "points": [
+            "At the first boundary, write one question you expect the next beat to answer.",
+            "At the second boundary, record whether the question was answered, transformed or deferred.",
+            "Compare two reader explanations against the exact evidence; do not require a single intended response."
+          ]
+        },
+        {
+          "heading": "3. Reflect and transfer",
+          "paragraphs": [
+            "A reader-question ledger with opening and closing evidence.",
+            "Related lessons: #23, #24, #26, #86, #87, #88, #89, #94. Use these as prior learning, not a replacement for their instruction."
+          ]
+        },
+        {
+          "heading": "Coach me",
+          "paragraphs": [
+            "Before seeing the next passage, what one question would you carry forward?",
+            "Ask one question at a time. Offer a hint only if needed. Critique or coach without rewriting."
+          ]
+        }
+      ],
+      "definitions": [
+        {
+          "term": "Evidence ledger",
+          "meaning": "A short, unsaved account of what the selected source establishes and what remains uncertain."
+        }
+      ],
+      "example": {
+        "title": "Original fictional practice case",
+        "text": "An envelope addressed to a closed station arrives on a morning train. The station manager puts it beneath a timetable. In the next passage the manager seals the lost-property cupboard instead of opening the envelope."
+      },
+      "checklist": [
+        "Choose an exact source scope or use the fictional case.",
+        "Separate observations, inferences and proposals.",
+        "Record the result as an unsaved note.",
+        "Preserve creator control: critique and coaching never rewrite or save."
+      ],
+      "mistakes": [
+        "Treating a craft heuristic as a mandatory writing law.",
+        "Inventing missing screenplay context or forcing a single interpretation.",
+        "Treating an unsaved exercise as an approved edit."
+      ],
+      "exercise": "Name the first audience question and the new question at the cupboard. Give two plausible readings, then identify the detail that licenses each. Say whether the delay helps the promise.",
+      "apply": "Learn → Writing Craft Lab; contextual link: Develop → Story / Structure. Choose Coach me or Open exercise explicitly. Recheck exact account, source revision and selected scope; stage an editable unsent draft only after explicit consent. Never change source, Save, Lock, generate or spend automatically.",
+      "tags": [
+        "original practice",
+        "writing craft lab",
+        "creator control",
+        "source evidence"
+      ],
+      "original": {
+        "number": 104,
+        "path": "PlotPickle Studio original Writing Craft Lab candidate"
+      },
+      "sources": []
+    },
+    {
+      "id": "screen-evidence-lab",
+      "number": 105,
+      "topic": "writing-craft-lab",
+      "title": "Visual Lab: One Action, Two Readings",
+      "duration": "10–15 min",
+      "overview": "Use an existing action and shot record to distinguish what the character does from the meaning created by framing or emphasis.",
+      "objectives": [
+        "Identify the observable choice in one scene.",
+        "Compare two plausible interpretations without inventing action.",
+        "Test how a shot emphasis supports or weakens the intended reading."
+      ],
+      "sections": [
+        {
+          "heading": "1. The lab",
+          "paragraphs": [
+            "Use an existing action and shot record to distinguish what the character does from the meaning created by framing or emphasis.",
+            "Do not generate, replace, approve or lock an image during this exercise."
+          ]
+        },
+        {
+          "heading": "2. Follow the evidence",
+          "points": [
+            "Read the selected screenplay passage and any registered shot reference.",
+            "State the action in neutral words; note what the image actually proves if available.",
+            "Compare two proposed framing emphases in words only, keeping the scripted action unchanged."
+          ]
+        },
+        {
+          "heading": "3. Reflect and transfer",
+          "paragraphs": [
+            "An unsaved shot-reading comparison with a source-linked question.",
+            "Related lessons: #17, #58, #78, #82, #95, #97, #100. Use these as prior learning, not a replacement for their instruction."
+          ]
+        },
+        {
+          "heading": "Coach me",
+          "paragraphs": [
+            "What does a viewer need to see in this exact action, and what should remain unseen?",
+            "Ask one question at a time. Offer a hint only if needed. Critique or coach without rewriting."
+          ]
+        }
+      ],
+      "definitions": [
+        {
+          "term": "Evidence ledger",
+          "meaning": "A short, unsaved account of what the selected source establishes and what remains uncertain."
+        }
+      ],
+      "example": {
+        "title": "Original fictional practice case",
+        "text": "A volunteer lays a spare key beneath a folded receipt before leaving a shop. Another worker sees the receipt but not the key. One emphasis might favour the hand; another might favour the worker’s eyeline."
+      },
+      "checklist": [
+        "Choose an exact source scope or use the fictional case.",
+        "Separate observations, inferences and proposals.",
+        "Record the result as an unsaved note.",
+        "Preserve creator control: critique and coaching never rewrite or save."
+      ],
+      "mistakes": [
+        "Treating a craft heuristic as a mandatory writing law.",
+        "Inventing missing screenplay context or forcing a single interpretation.",
+        "Treating an unsaved exercise as an approved edit."
+      ],
+      "exercise": "Describe the difference in reader/viewer knowledge between the two emphases. Which best supports a chosen intention? If no verified image is available, label these as planned alternatives, not observed frames.",
+      "apply": "Learn → Writing Craft Lab; contextual link: Storyboard → Make → Storyboard. Choose Coach me or Open exercise explicitly. Recheck exact account, source revision and selected scope; stage an editable unsent draft only after explicit consent. Never change source, Save, Lock, generate or spend automatically.",
+      "tags": [
+        "original practice",
+        "writing craft lab",
+        "creator control",
+        "source evidence"
+      ],
+      "original": {
+        "number": 105,
+        "path": "PlotPickle Studio original Writing Craft Lab candidate"
+      },
+      "sources": []
+    },
+    {
+      "id": "scene-hinge-lab",
+      "number": 106,
+      "topic": "writing-craft-lab",
+      "title": "Scene Lab: Remove the Hinge",
+      "duration": "10–15 min",
+      "overview": "Test a scene turn by imagining one consequence absent, rather than assuming every scene needs a louder conflict.",
+      "objectives": [
+        "Record a before-and-after state.",
+        "Identify the smallest meaningful hinge.",
+        "Explain a causal consequence lost if the hinge is removed."
+      ],
+      "sections": [
+        {
+          "heading": "1. The lab",
+          "paragraphs": [
+            "Test a scene turn by imagining one consequence absent, rather than assuming every scene needs a louder conflict.",
+            "A proposed counterfactual is not a replacement scene and must never alter canon."
+          ]
+        },
+        {
+          "heading": "2. Follow the evidence",
+          "points": [
+            "List the conditions before and after the selected scene.",
+            "Identify a choice or reveal that links the two states.",
+            "In an unsaved thought experiment, remove the hinge; predict the next condition and identify evidence needed to test the prediction."
+          ]
+        },
+        {
+          "heading": "3. Reflect and transfer",
+          "paragraphs": [
+            "A before / hinge / after ledger and a causal confidence question.",
+            "Related lessons: #21, #28, #30, #32, #58, #77, #83, #99. Use these as prior learning, not a replacement for their instruction."
+          ]
+        },
+        {
+          "heading": "Coach me",
+          "paragraphs": [
+            "If this one choice had not happened, what would the next scene lose?",
+            "Ask one question at a time. Offer a hint only if needed. Critique or coach without rewriting."
+          ]
+        }
+      ],
+      "definitions": [
+        {
+          "term": "Evidence ledger",
+          "meaning": "A short, unsaved account of what the selected source establishes and what remains uncertain."
+        }
+      ],
+      "example": {
+        "title": "Original fictional practice case",
+        "text": "A baker expects a delivery at closing. A neighbour brings a signed receipt for flour the baker never ordered. The baker decides to keep the receipt instead of dismissing the neighbour."
+      },
+      "checklist": [
+        "Choose an exact source scope or use the fictional case.",
+        "Separate observations, inferences and proposals.",
+        "Record the result as an unsaved note.",
+        "Preserve creator control: critique and coaching never rewrite or save."
+      ],
+      "mistakes": [
+        "Treating a craft heuristic as a mandatory writing law.",
+        "Inventing missing screenplay context or forcing a single interpretation.",
+        "Treating an unsaved exercise as an approved edit."
+      ],
+      "exercise": "Name the condition that changes and remove only the receipt-keeping decision in your hypothetical version. What later obligation or uncertainty might disappear? Is the hinge meaningful even without confrontation?",
+      "apply": "Learn → Writing Craft Lab; contextual link: Develop → Structure / Screenplay. Choose Coach me or Open exercise explicitly. Recheck exact account, source revision and selected scope; stage an editable unsent draft only after explicit consent. Never change source, Save, Lock, generate or spend automatically.",
+      "tags": [
+        "original practice",
+        "writing craft lab",
+        "creator control",
+        "source evidence"
+      ],
+      "original": {
+        "number": 106,
+        "path": "PlotPickle Studio original Writing Craft Lab candidate"
+      },
+      "sources": []
+    },
+    {
+      "id": "dialogue-breath-test-lab",
+      "number": 107,
+      "topic": "writing-craft-lab",
+      "title": "Performance Lab: Breath, Pause and Intention",
+      "duration": "10–15 min",
+      "overview": "Let the writer read an existing exchange aloud to discover performance friction and meaningful shifts in intention.",
+      "objectives": [
+        "Mark a possible natural breath or hesitation.",
+        "Separate character-specific speech from a reader stumbling on syntax.",
+        "Distinguish deliberate interruption from unplayable clutter."
+      ],
+      "sections": [
+        {
+          "heading": "1. The lab",
+          "paragraphs": [
+            "Let the writer read an existing exchange aloud to discover performance friction and meaningful shifts in intention.",
+            "No synthetic speech, recording, voice match, text modification, or provider action is required."
+          ]
+        },
+        {
+          "heading": "2. Follow the evidence",
+          "points": [
+            "Ask the learner to read the exact selected exchange aloud, or silently imagine an actor delivering it.",
+            "Mark one place of friction and one place where a pause creates meaning; no voice recording is needed.",
+            "Offer two performance intentions using the unchanged words, then ask which fits the scene."
+          ]
+        },
+        {
+          "heading": "3. Reflect and transfer",
+          "paragraphs": [
+            "An optional actor note, with the original exchange intact.",
+            "Related lessons: #34, #35, #63, #65, #66, #67, #69, #71, #72, #84. Use these as prior learning, not a replacement for their instruction."
+          ]
+        },
+        {
+          "heading": "Coach me",
+          "paragraphs": [
+            "Where does the exchange ask an actor to change intention, without changing a word?",
+            "Ask one question at a time. Offer a hint only if needed. Critique or coach without rewriting."
+          ]
+        }
+      ],
+      "definitions": [
+        {
+          "term": "Evidence ledger",
+          "meaning": "A short, unsaved account of what the selected source establishes and what remains uncertain."
+        }
+      ],
+      "example": {
+        "title": "Original fictional practice case",
+        "text": "Original practice exchange: Mara: “The window is open.” Len: “I know.” Mara: “Then why is the room still cold?” Len: “Look at the latch.”"
+      },
+      "checklist": [
+        "Choose an exact source scope or use the fictional case.",
+        "Separate observations, inferences and proposals.",
+        "Record the result as an unsaved note.",
+        "Preserve creator control: critique and coaching never rewrite or save."
+      ],
+      "mistakes": [
+        "Treating a craft heuristic as a mandatory writing law.",
+        "Inventing missing screenplay context or forcing a single interpretation.",
+        "Treating an unsaved exercise as an approved edit."
+      ],
+      "exercise": "Try a practical repair reading and a withheld-information reading. Mark one pause that changes what you believe the speakers want. Identify a performance question rather than writing alternative dialogue.",
+      "apply": "Learn → Writing Craft Lab; contextual link: Develop → Screenplay / Edit → Voices. Choose Coach me or Open exercise explicitly. Recheck exact account, source revision and selected scope; stage an editable unsent draft only after explicit consent. Never change source, Save, Lock, generate or spend automatically.",
+      "tags": [
+        "original practice",
+        "writing craft lab",
+        "creator control",
+        "source evidence"
+      ],
+      "original": {
+        "number": 107,
+        "path": "PlotPickle Studio original Writing Craft Lab candidate"
+      },
+      "sources": []
+    },
+    {
+      "id": "draft-momentum-lab",
+      "number": 108,
+      "topic": "writing-craft-lab",
+      "title": "Draft Lab: Keep Moving Through the Unknown",
+      "duration": "10–15 min",
+      "overview": "Practise making progress when one creative decision is unresolved, without confusing a temporary proposal with approved story material.",
+      "objectives": [
+        "Separate a blocking question from an optional open choice.",
+        "Use private draft notes to preserve momentum.",
+        "Identify the next bounded drafting task and a check-in point."
+      ],
+      "sections": [
+        {
+          "heading": "1. The lab",
+          "paragraphs": [
+            "Practise making progress when one creative decision is unresolved, without confusing a temporary proposal with approved story material.",
+            "A fast draft need not be good. Elara must not draft or apply screenplay text unless separately asked."
+          ]
+        },
+        {
+          "heading": "2. Follow the evidence",
+          "points": [
+            "Choose one blocked moment. Separate the decision needed now from a decision that can wait.",
+            "Make a private planning note describing the uncertainty, one risk and a proposed next moment.",
+            "Set an optional short time-box for the learner’s own writing; stop at the check-in and revisit the note before any integration."
+          ]
+        },
+        {
+          "heading": "3. Reflect and transfer",
+          "paragraphs": [
+            "A reversible draft plan with one explicit unresolved question.",
+            "Related lessons: #4, #5, #9, #12, #27, #53. Use these as prior learning, not a replacement for their instruction."
+          ]
+        },
+        {
+          "heading": "Coach me",
+          "paragraphs": [
+            "What is the smallest decision you can postpone without breaking the next beat?",
+            "Ask one question at a time. Offer a hint only if needed. Critique or coach without rewriting."
+          ]
+        }
+      ],
+      "definitions": [
+        {
+          "term": "Evidence ledger",
+          "meaning": "A short, unsaved account of what the selected source establishes and what remains uncertain."
+        }
+      ],
+      "example": {
+        "title": "Original fictional practice case",
+        "text": "A writer knows that a ferry must depart before a package arrives but has not chosen why the courier is late. They can explore the consequence of missing the ferry while leaving the reason unresolved."
+      },
+      "checklist": [
+        "Choose an exact source scope or use the fictional case.",
+        "Separate observations, inferences and proposals.",
+        "Record the result as an unsaved note.",
+        "Preserve creator control: critique and coaching never rewrite or save."
+      ],
+      "mistakes": [
+        "Treating a craft heuristic as a mandatory writing law.",
+        "Inventing missing screenplay context or forcing a single interpretation.",
+        "Treating an unsaved exercise as an approved edit."
+      ],
+      "exercise": "Record one working question, two plausible options in neutral terms and one small next task that does not depend on the answer. What would let you select an option later?",
+      "apply": "Learn → Writing Craft Lab; contextual link: Develop → Treatment / Screenplay. Choose Coach me or Open exercise explicitly. Recheck exact account, source revision and selected scope; stage an editable unsent draft only after explicit consent. Never change source, Save, Lock, generate or spend automatically.",
+      "tags": [
+        "original practice",
+        "writing craft lab",
+        "creator control",
+        "source evidence"
+      ],
+      "original": {
+        "number": 108,
+        "path": "PlotPickle Studio original Writing Craft Lab candidate"
+      },
+      "sources": []
+    },
+    {
+      "id": "revision-loss-test-lab",
+      "number": 109,
+      "topic": "writing-craft-lab",
+      "title": "Revision Lab: Protect the Useful Detail",
+      "duration": "10–15 min",
+      "overview": "Evaluate a potential cut by asking what information, rhythm or emotional preparation it removes.",
+      "objectives": [
+        "Identify the job of one apparently redundant detail.",
+        "Compare a hypothetical omission with the original.",
+        "Recommend retaining, questioning or testing the detail on evidence."
+      ],
+      "sections": [
+        {
+          "heading": "1. The lab",
+          "paragraphs": [
+            "Evaluate a potential cut by asking what information, rhythm or emotional preparation it removes.",
+            "No cut, trim, rewrite, lock or save from a diagnostic pass."
+          ]
+        },
+        {
+          "heading": "2. Follow the evidence",
+          "points": [
+            "Choose one repeated action, line, image or pause. Label the likely job of each occurrence.",
+            "Imagine one occurrence absent while preserving the surrounding scene.",
+            "Record gains, losses and uncertainty; stop before any alteration to a script, storyboard or cut."
+          ]
+        },
+        {
+          "heading": "3. Reflect and transfer",
+          "paragraphs": [
+            "A non-destructive retain / investigate / test note with tradeoffs.",
+            "Related lessons: #29, #36, #37, #41, #53, #72, #74, #81, #97. Use these as prior learning, not a replacement for their instruction."
+          ]
+        },
+        {
+          "heading": "Coach me",
+          "paragraphs": [
+            "What unique work might this repeated detail do at the second occurrence?",
+            "Ask one question at a time. Offer a hint only if needed. Critique or coach without rewriting."
+          ]
+        }
+      ],
+      "definitions": [
+        {
+          "term": "Evidence ledger",
+          "meaning": "A short, unsaved account of what the selected source establishes and what remains uncertain."
+        }
+      ],
+      "example": {
+        "title": "Original fictional practice case",
+        "text": "A dock worker checks a weather flag twice: once before a launch is announced and once after another worker turns away. The second glance looks repetitive but might communicate new stakes."
+      },
+      "checklist": [
+        "Choose an exact source scope or use the fictional case.",
+        "Separate observations, inferences and proposals.",
+        "Record the result as an unsaved note.",
+        "Preserve creator control: critique and coaching never rewrite or save."
+      ],
+      "mistakes": [
+        "Treating a craft heuristic as a mandatory writing law.",
+        "Inventing missing screenplay context or forcing a single interpretation.",
+        "Treating an unsaved exercise as an approved edit."
+      ],
+      "exercise": "Give one reason to retain and one reason to question the second flag check. Identify the evidence that would decide the matter. Keep both occurrences for now.",
+      "apply": "Learn → Writing Craft Lab; contextual link: Develop → Screenplay / Storyboard → Edit → Editor. Choose Coach me or Open exercise explicitly. Recheck exact account, source revision and selected scope; stage an editable unsent draft only after explicit consent. Never change source, Save, Lock, generate or spend automatically.",
+      "tags": [
+        "original practice",
+        "writing craft lab",
+        "creator control",
+        "source evidence"
+      ],
+      "original": {
+        "number": 109,
+        "path": "PlotPickle Studio original Writing Craft Lab candidate"
+      },
+      "sources": []
+    },
+    {
+      "id": "pitch-promise-lab",
+      "number": 110,
+      "topic": "writing-craft-lab",
+      "title": "Pitch Lab: Two Promises, One Story",
+      "duration": "10–15 min",
+      "overview": "Test two audience-facing descriptions that emphasize different truthful aspects of one premise, without changing the story to match a slogan.",
+      "objectives": [
+        "Extract a truthful audience promise from approved premise evidence.",
+        "Compare two emphasis strategies for the same story.",
+        "Identify a promise that overstates the source or misleads the audience."
+      ],
+      "sections": [
+        {
+          "heading": "1. The lab",
+          "paragraphs": [
+            "Test two audience-facing descriptions that emphasize different truthful aspects of one premise, without changing the story to match a slogan.",
+            "No new logline or marketing claim is authored, transmitted or saved without explicit request."
+          ]
+        },
+        {
+          "heading": "2. Follow the evidence",
+          "points": [
+            "Use the selected saved premise or a deliberately supplied logline. List protagonist, pressure, pursuit and uncertainty only if present.",
+            "Ask the learner to formulate two short descriptions emphasizing different existing strengths.",
+            "Compare the audience expectation each invites, identify an unsupported claim, and ask which promise the creator wants to test."
+          ]
+        },
+        {
+          "heading": "3. Reflect and transfer",
+          "paragraphs": [
+            "A truthful comparison of two creator-supplied pitch alternatives and one audience question.",
+            "Related lessons: #1, #15, #42, #73, #87, #94. Use these as prior learning, not a replacement for their instruction."
+          ]
+        },
+        {
+          "heading": "Coach me",
+          "paragraphs": [
+            "Which existing detail is doing the most work in the audience promise, and what might an audience wrongly expect?",
+            "Ask one question at a time. Offer a hint only if needed. Critique or coach without rewriting."
+          ]
+        }
+      ],
+      "definitions": [
+        {
+          "term": "Evidence ledger",
+          "meaning": "A short, unsaved account of what the selected source establishes and what remains uncertain."
+        }
+      ],
+      "example": {
+        "title": "Original fictional practice case",
+        "text": "Fictional premise: a night-shift archivist discovers that the city’s public clocks were stopped at different times and has one shift to identify the missing record before the building is sealed."
+      },
+      "checklist": [
+        "Choose an exact source scope or use the fictional case.",
+        "Separate observations, inferences and proposals.",
+        "Record the result as an unsaved note.",
+        "Preserve creator control: critique and coaching never rewrite or save."
+      ],
+      "mistakes": [
+        "Treating a craft heuristic as a mandatory writing law.",
+        "Inventing missing screenplay context or forcing a single interpretation.",
+        "Treating an unsaved exercise as an approved edit."
+      ],
+      "exercise": "Compare a mystery-focused and time-pressure-focused description in your own words. Identify one attractive but unsupported promise. Choose which emphasis to investigate; neither is saved.",
+      "apply": "Learn → Writing Craft Lab; contextual link: Develop → Story / Share → Pitch. Choose Coach me or Open exercise explicitly. Recheck exact account, source revision and selected scope; stage an editable unsent draft only after explicit consent. Never change source, Save, Lock, generate or spend automatically.",
+      "tags": [
+        "original practice",
+        "writing craft lab",
+        "creator control",
+        "source evidence"
+      ],
+      "original": {
+        "number": 110,
+        "path": "PlotPickle Studio original Writing Craft Lab candidate"
+      },
+      "sources": []
+    }
+  ]
+}

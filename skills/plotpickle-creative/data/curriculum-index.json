@@ -3,8 +3,8 @@
   "catalogueOrigin": "BryanHarrisScripts/PlotPickle learn/index.json and PlotPickle Studio additions",
   "sourceRef": "72e6f9e141b7a7c6b1ed3302bca49b16b1c060e8 (canonical PlotPickle main, 2026-11-05)",
   "canonicalCurriculumVersion": "2.0",
-  "lessonCount": 102,
-  "sourceCount": 128,
+  "lessonCount": 116,
+  "sourceCount": 160,
   "topics": [
     {
       "id": "foundations",
@@ -140,8 +140,26 @@
       "sources": 14,
       "gitBlobSha1": "5f60c8192fceabb4d49e702057a26272b73e926b",
       "completion": "complete"
+    },
+    {
+      "id": "writing-craft-lab",
+      "title": "Writing Craft Lab",
+      "file": "writing-craft-lab.json",
+      "lessons": 8,
+      "sources": 0,
+      "gitBlobSha1": "2738a39b4d8e4fe931e8e75e4af97c7fdd20f927",
+      "completion": "original-owner-private-verified"
+    },
+    {
+      "id": "writers-through-history",
+      "title": "Writers Through History",
+      "file": "writers-through-history.json",
+      "lessons": 6,
+      "sources": 32,
+      "gitBlobSha1": "b74c645a025d0ebdb2e7bf6fb985491a73afc5ad",
+      "completion": "original-owner-private-verified"
     }
   ],
   "fullArchiveBundledInV08": true,
-  "topicCount": 15
+  "topicCount": 17
 }

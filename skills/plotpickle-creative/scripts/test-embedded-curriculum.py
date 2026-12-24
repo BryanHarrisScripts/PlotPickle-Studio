@@ -60,7 +60,10 @@ class EmbeddedCurriculumAcceptance(unittest.TestCase):
         lookup = {(topic['id'], lesson['id']): lesson for topic, data in records for lesson in data['lessons']}
         audience = [lesson for (topic, _), lesson in lookup.items() if topic == 'audience-psychology']
         self.assertGreaterEqual(self.index['lessonCount'], 95)
-        self.assertEqual(self.index['topicCount'], 15)
+        self.assertEqual(self.index['topicCount'], 17)
+        self.assertEqual(self.index['lessonCount'], 116)
+        for topic, expected in [('writing-craft-lab', range(103,111)), ('writers-through-history', range(111,117))]:
+            self.assertEqual([l['number'] for (t,_),l in lookup.items() if t==topic], list(expected))
         self.assertEqual([lesson['number'] for lesson in audience], list(range(86, 95)))
         self.assertEqual(len(audience), 9)
         self.assertEqual(lookup[('audience-psychology','audience-information-gap')]['title'], 'A Question Worth Following')

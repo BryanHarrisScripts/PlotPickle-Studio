@@ -3,7 +3,7 @@ name: plotpickle-unified-application
 description: PlotPickle is one ChatGPT-native interactive storytelling application guided by Elara, with Skin V2 six-choice HOME and identical Home/Studio aliases.
 ---
 
-**Current release 3.0.0:** use the [native Studio interface contract](../plotpickle-studio/references/native-studio-v3.md) first for current navigation; earlier interface specifications are historical where they conflict. All approval and source safeguards remain in force.
+**Current release 3.0.5:** use the [native Studio interface contract](../plotpickle-studio/references/native-studio-v3.md) first for current navigation; earlier interface specifications are historical where they conflict. All approval and source safeguards remain in force.
 
 # PlotPickle unified application — owner-locked Skin V2
 
@@ -18,6 +18,6 @@ Read `../plotpickle-studio/references/locked-interface-agreement-v1.2.md` and `.
 
 For every ordinary HOME request in ChatGPT, call `open_chat_home` (or the existing `open_studio_home` alias). Both return the same native PlotPickle Studio app resource on the existing authenticated MCP connection. Use its six-choice Home, left navigation, centre work surface and ChatGPT conversation. If native rendering is unavailable or unconfirmed, show the branded chat HOME template in `../plotpickle-surface-library/templates/HOME-v2.1.dil.md` and offer the authenticated hosted Studio fallback link; never claim the native app actually rendered from a tool response alone.
 
-Preserve all 100 published lessons and 15 topics, 24 Blocks, 96 Mini-Blocks, 25 planned shot positions per Mini-Block, original PPF and media, source/Studio lock distinction, 5×5 storyboard and independently verified candidates, six-track 24 fps editor, BEATs, motion and sound, privacy and cost authorization. Project edits must pass revision/hash guards and independent readback. No automatic paid jobs, native PPF writeback or mandatory second login/website/tab/panel. Full desktop/phone UI acceptance is a separate gate. See `../plotpickle-studio/references/chat-first-acceptance.md`.
+Preserve all 116 published lessons and 17 topics, 24 Blocks, 96 Mini-Blocks, 25 planned shot positions per Mini-Block, original PPF and media, source/Studio lock distinction, 5×5 storyboard and independently verified candidates, six-track 24 fps editor, BEATs, motion and sound, privacy and cost authorization. Project edits must pass revision/hash guards and independent readback. No automatic paid jobs, native PPF writeback or mandatory second login/website/tab/panel. Full desktop/phone UI acceptance is a separate gate. See `../plotpickle-studio/references/chat-first-acceptance.md`.
 
 For the updated native gallery, Wardrobe and source-scoped unsent sound prompts, follow [Native Characters, Wardrobe and Sound](../plotpickle-studio/references/native-character-wardrobe-sound.md). This guidance grants no automatic save, lock, generation or provider spend.

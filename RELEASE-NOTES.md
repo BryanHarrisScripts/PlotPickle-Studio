@@ -1,11 +1,16 @@
-# PlotPickle Studio 3.0.0 release notes
+# PlotPickle Studio release notes
 
-## 3.0.1 public package candidate — not published
+## [3.0.5 developer preview](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/tag/v3.0.5-preview.1)
 
-- Preserve 50 skills and both skins; add exact original wardrobe Learn lessons 101 and 102 and source-pinned Characters/Wardrobe/sound guidance.
-- Owner-private Site v8 native browser sidebar and all 102 lessons verified; existing project records unchanged. Private guidance stays 3.0.2, runtime identity stays 3.0.0.
-- The portable 3.0.1 candidate does not provide a new cloud app binding; separate-account native installer is not verified. Historical public v3.0.0 downloads remain unchanged.
+- Explore 116 lessons across 17 topics. Lessons 103–110 are Writing Craft Lab. Lessons 111–116 cover 28 writers in Writers Through History.
+- Use the new Character Psychology skill for fictional motivation and behaviour. Both packages now include 51 skills.
+- Open Wardrobe from Make. In Storyboard, prepare an editable coaching question without sending it. The fictional exercise includes its original example.
+- The versioned Home and workspace panels retain older launch aliases. Native setup on an independent account still needs verification. The stable portable download remains 3.0.0.
+- [Download options and checksums](README.md#public-downloads) · [Installation instructions](README.md#installation)
 
+## [3.0.1 developer preview](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/tag/v3.0.1-preview.1)
+
+The first 3.0.1 preview contained 50 skills and 102 lessons. It introduced Wardrobe, the character reference gallery and editable sound prompts. The [sequence production board](skills/plotpickle-design/references/sequence-production-board.md), [scoring examples](skills/plotpickle-reports/references/scoring-understanding.md) and [Studio Design](skills/plotpickle-studio-design/SKILL.md) are included in the subsequent preview as well.
 
 ## 3.0.0
 

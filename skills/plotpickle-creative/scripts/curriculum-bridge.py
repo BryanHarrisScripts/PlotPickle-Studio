@@ -55,7 +55,12 @@ def verified_library(manifest, learn_dir):
         if git_blob_id(content) != topic["gitBlobSha1"]:
             raise ValueError(f"Canonical file identity mismatch: {topic['file']}")
         body = json.loads(content.decode("utf-8"))
-        if not isinstance(body, dict) or body.get("schemaVersion") != "2.0":
+        allowed_schemas = {"2.0"}
+        # The two approved original Learn topics preserve their exact authored envelope.
+        # Their bytes already passed the manifest Git blob identity check above.
+        if topic.get("id") in {"writing-craft-lab", "writers-through-history"}:
+            allowed_schemas.add("1.0")
+        if not isinstance(body, dict) or body.get("schemaVersion") not in allowed_schemas:
             raise ValueError(f"Unexpected schema version in {topic['file']}")
         obj = body.get("topic")
         if not isinstance(obj, dict) or obj.get("id") != topic["id"]:

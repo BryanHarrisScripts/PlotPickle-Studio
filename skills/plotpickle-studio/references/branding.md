@@ -4,7 +4,7 @@ Use PlotPickle Studio as the product name. Human-led storytelling in ChatGPT, gu
 
 Public introduction: https://plotpickle.com/ . Existing hosted workspace: https://studio.plotpickle.com/home . The website is not the required UI for ordinary ChatGPT HOME/Studio commands. Plugin skill updates alone do not prove Site redeployment, App listing changes or public directory publication.
 
-Preserve the verified current 100 published lessons across 15 topics, screenplay-linked BEATs, storyboard candidates, verified motion and six-track editorial drafts; require independent evidence for current connected services. Exact Studio media locking is creator approval for that version; no native PPF writeback implied. Originals stay in user-owned Library; private projects/media are never bundled. Provider generation requires explicit per-job price and spend authorization.
+Preserve the verified current 116 published lessons across 17 topics, screenplay-linked BEATs, storyboard candidates, verified motion and six-track editorial drafts; require independent evidence for current connected services. Exact Studio media locking is creator approval for that version; no native PPF writeback implied. Originals stay in user-owned Library; private projects/media are never bundled. Provider generation requires explicit per-job price and spend authorization.
 
 ## Exact creator-locked artwork — verified 2026-11-12
 
