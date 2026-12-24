@@ -11,7 +11,8 @@ class SurfaceNavigationTest(unittest.TestCase):
     def test_single_readme_sitemap_uses_contract_labels_and_order(self):
         contract = json.loads((ROOT / "config/surface-navigation.v2.json").read_text(encoding="utf-8"))
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
-        sitemaps = re.findall(r"```text\n(PLOTPICKLE STUDIO 3\.0\.0 · CHATGPT \+ ELARA.*?)```", readme, re.S)
+        version = json.loads((ROOT / "plugin.json").read_text(encoding="utf-8"))["version"]
+        sitemaps = re.findall(r"```text\n(PLOTPICKLE STUDIO " + re.escape(version) + r" · CHATGPT \+ ELARA.*?)```", readme, re.S)
         self.assertEqual(len(sitemaps), 1)
         self.assertNotIn("ELARA IN WORKSPACE ·", readme)
         self.assertNotIn("ELARA IN CHAT ·", readme)
@@ -54,7 +55,9 @@ class SurfaceNavigationTest(unittest.TestCase):
         self.assertIn("PlotPickle-Studio-3.0.0-cloud-install-kit-preview.zip", readme)
         self.assertIn("SHA256SUMS-cloud-install-kit-preview.txt", readme)
         self.assertIn("not a direct Plugin Creator upload", readme)
-        self.assertIn("separate Plus-account installation is still being tested", readme)
+        self.assertIn("A fresh independent Plus-account cloud installation has NOT been verified", readme)
+        self.assertIn("v3.0.1-preview.1", readme)
+        self.assertIn("stable public release remains 3.0.0", readme)
         self.assertIn("does **not** create the new private cloud app", readme)
 
 
