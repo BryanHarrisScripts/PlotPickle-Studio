@@ -25,7 +25,7 @@ PlotPickle combines a conversational creative partner, a film-school curriculum 
 Bring Elara a rough idea, a scene that isn't working, or a story choice you're stuck on. Try asking: **“Help me find what's missing from my opening scene.”** Ask for coaching, a critique or alternatives. Decide what to keep before changing a draft.
 
 <p align="center">
-  <img src="assets/plotpickle-creative-workflow.svg" alt="Learn, experiment, develop and pitch; the creative process is iterative and the creator retains control" width="100%">
+  <img src="assets/plotpickle-creative-workflow.svg" alt="Learn, Develop, Make, Edit and Pitch inside ChatGPT; Elara collaborates and the creator retains control." width="100%">
 </p>
 
 ### The 24 Blocks method
@@ -142,6 +142,14 @@ The supplied version and hash apply to the selected package only. Use the matchi
 Studio 3.0.0 brings its existing authenticated Studio engine and native MCP resources into the ChatGPT workspace. Elara uses the same selected source and scope; the graphical workspace does not embed a second chatbot. The original hosted browser workspace is preserved as a fallback. GitHub source, downloadable packages, per-account cloud deployments and installed plugin versions are separately verified; a GitHub merge alone does not deploy a user's app.
 
 The private release acceptance included all six Home choices and 15 story surfaces, mobile-width navigation, synthetic creator-control and save/lock tests, authenticated source preservation, and verified playback of 20 existing private media files in Motion, Voices, Editor and Pitch. Public preview setup remains a separate acceptance gate.
+
+### Architecture and release workflow
+
+![PlotPickle Studio 3.0.0 architecture and workflow: build and verify in GitHub; Sites and Plugin Creator release the authorized private app; creators use one native ChatGPT Studio, with independent cloud setup still in preview.](assets/plotpickle-studio-architecture-workflow.svg)
+
+### Developer architecture
+
+![PlotPickle Studio 3.0.0: human creative control, curated skill and curriculum evolution, native ChatGPT interface, account-scoped Site backend and optional authorized services.](assets/plotpickle-developer-architecture.svg)
 
 For contributions, see [CONTRIBUTING.md](CONTRIBUTING.md), [release notes](RELEASE-NOTES.md) and the [native Studio components](web-components/native-studio/README.md). Private stories are not a shared development dataset. Proposed system improvements are reviewed and approved separately.
 

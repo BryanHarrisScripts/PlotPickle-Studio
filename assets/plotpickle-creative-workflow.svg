@@ -1,22 +1,64 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="title desc">
-<title id="title">PlotPickle Studio — Learn. Experiment. Develop. Pitch.</title>
-<desc id="desc">A storytelling learning and development workflow for students and hobbyists, with Elara as a collaborator, an expanding learning library, visual trial and error, and a pitch package for books, comics, short stories, feature films or episodic series.</desc>
-<defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#181428"/><stop offset="1" stop-color="#10121d"/></linearGradient><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L7 4L0 8" fill="#b59aef"/></marker></defs>
-<g font-family="DejaVu Sans, Arial, sans-serif">
-<rect width="1200" height="760" rx="24" fill="url(#bg)"/>
-<rect x="24" y="24" width="1152" height="712" rx="18" fill="none" stroke="#393044"/>
-<text x="52" y="77" font-size="36" font-weight="700" fill="#faf7ff">PlotPickle Studio</text>
-<text x="1148" y="70" font-size="16" text-anchor="end" fill="#c5aaff">YOUR STORY. YOUR DECISIONS. YOUR CUT.</text>
-<text x="52" y="120" font-size="23" fill="#e7dff6">A creative learning environment for students and hobbyists</text>
-<rect x="52" y="144" width="1096" height="86" rx="12" fill="#251e35" stroke="#66518c"/>
-<text x="76" y="180" font-size="23" font-weight="700" fill="#f4efff">You lead. Elara collaborates.</text>
-<text x="76" y="208" font-size="18" fill="#d1c5e9">Your ideas, your creative decisions, your story. Learn by doing, with room to experiment.</text>
-<rect x="52" y="276" width="262" height="174" rx="14" fill="#242035" stroke="#7760a5"/><text x="69" y="305" fill="#c5aaff" font-size="15" font-weight="700">01</text><text x="69" y="341" font-size="28" font-weight="700" fill="#f5f0ff">Learn</text><text x="69" y="373" font-size="18" font-weight="700" fill="#e2daf4">Storytelling craft</text><text x="69" y="402" font-size="14" fill="#d0c8db">Structure, character, dialogue</text><text x="69" y="425" font-size="14" fill="#d0c8db">An expanding learning library</text><rect x="330" y="276" width="262" height="174" rx="14" fill="#242035" stroke="#7760a5"/><text x="347" y="305" fill="#c5aaff" font-size="15" font-weight="700">02</text><text x="347" y="341" font-size="28" font-weight="700" fill="#f5f0ff">Experiment</text><text x="347" y="373" font-size="18" font-weight="700" fill="#e2daf4">Visual trial and error</text><text x="347" y="402" font-size="14" fill="#d0c8db">Explore scenes and alternatives</text><text x="347" y="425" font-size="14" fill="#d0c8db">Discover what works</text><rect x="608" y="276" width="262" height="174" rx="14" fill="#242035" stroke="#7760a5"/><text x="625" y="305" fill="#c5aaff" font-size="15" font-weight="700">03</text><text x="625" y="341" font-size="28" font-weight="700" fill="#f5f0ff">Develop</text><text x="625" y="373" font-size="18" font-weight="700" fill="#e2daf4">Build a better story</text><text x="625" y="402" font-size="14" fill="#d0c8db">Refine narrative and continuity</text><text x="625" y="425" font-size="14" fill="#d0c8db">Review, rethink and improve</text><rect x="886" y="276" width="262" height="174" rx="14" fill="#1c3030" stroke="#64b6b0"/><text x="903" y="305" fill="#c5aaff" font-size="15" font-weight="700">04</text><text x="903" y="341" font-size="28" font-weight="700" fill="#f5f0ff">Pitch</text><text x="903" y="373" font-size="18" font-weight="700" fill="#e2daf4">Communicate your vision</text><text x="903" y="402" font-size="14" fill="#d0c8db">Written, visual or cinematic</text><text x="903" y="425" font-size="14" fill="#d0c8db">A compelling pitch package</text>
-<path d="M316 360H325 M594 360H603 M872 360H881" fill="none" stroke="#b59aef" stroke-width="2" marker-end="url(#arrow)"/>
-<path d="M728 456V479H183V456" fill="none" stroke="#b59aef" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
-<text x="456" y="507" font-size="17" text-anchor="middle" fill="#d1c5e9">Try again • Learn from mistakes • Improve the story</text>
-<text x="52" y="552" font-size="22" font-weight="700" fill="#f4efff">One creative process. Many storytelling formats.</text>
-<rect x="52" y="573" width="208" height="55" rx="8" fill="#222333" stroke="#515671"/><text x="156" y="607" text-anchor="middle" font-size="17" fill="#e7e1f3" font-weight="600">Book</text><rect x="274" y="573" width="208" height="55" rx="8" fill="#222333" stroke="#515671"/><text x="378" y="607" text-anchor="middle" font-size="17" fill="#e7e1f3" font-weight="600">Comic book</text><rect x="496" y="573" width="208" height="55" rx="8" fill="#222333" stroke="#515671"/><text x="600" y="607" text-anchor="middle" font-size="17" fill="#e7e1f3" font-weight="600">Short story</text><rect x="718" y="573" width="208" height="55" rx="8" fill="#222333" stroke="#515671"/><text x="822" y="607" text-anchor="middle" font-size="17" fill="#e7e1f3" font-weight="600">Feature film</text><rect x="940" y="573" width="208" height="55" rx="8" fill="#222333" stroke="#515671"/><text x="1044" y="607" text-anchor="middle" font-size="17" fill="#e7e1f3" font-weight="600">Episodic series</text>
-<text x="52" y="675" font-size="17" fill="#d0c8db">The goal is a better story and a compelling pitch — not a perfect finished film.</text>
-<text x="1148" y="710" font-size="18" font-weight="700" fill="#c5aaff" text-anchor="end">The human remains the author.</text>
-</g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="765" viewBox="0 0 1200 765" role="img" aria-labelledby="title desc">
+<title id="title">PlotPickle Studio 3.0.0</title>
+<desc id="desc">Elara collaborates; Learn, Develop, Make, Edit, and Pitch are an iterative human-controlled process.</desc>
+<defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0L8 4.5L0 9" fill="#bca8ed"/></marker><marker id="arrow-teal" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0L8 4.5L0 9" fill="#92d7c7"/></marker></defs>
+<g font-family="Arial, Helvetica, sans-serif">
+<rect x="2" y="2" width="1196" height="761" rx="24" fill="#14131e" stroke="#39334b" stroke-width="1.5"/>
+<rect x="20" y="20" width="1160" height="725" rx="16" fill="none" stroke="#39334b" stroke-width="1.5"/>
+<text font-family="Helvetica, Arial, sans-serif" x="43" y="69" font-size="35" fill="#faf8ff" font-weight="700" text-anchor="start">PlotPickle Studio 3.0.0</text>
+<text font-family="Helvetica, Arial, sans-serif" x="1157" y="61" font-size="15" fill="#c7b0f9" font-weight="700" text-anchor="end">YOUR STORY. YOUR DECISIONS. YOUR CUT.</text>
+<text font-family="Helvetica, Arial, sans-serif" x="43" y="105" font-size="21" fill="#d0c7e0" font-weight="400" text-anchor="start">A conversational learning and storytelling workspace inside ChatGPT</text>
+<rect x="43" y="135" width="1114" height="103" rx="12" fill="#28243a" stroke="#504567" stroke-width="1.5"/>
+<text font-family="Helvetica, Arial, sans-serif" x="65" y="173" font-size="25" fill="#faf8ff" font-weight="700" text-anchor="start">You lead. Elara collaborates.</text>
+<text font-family="Helvetica, Arial, sans-serif" x="65" y="206" font-size="17" fill="#d0c7e0" font-weight="400" text-anchor="start">Critique and coaching are read-only. You choose proposals and explicitly authorize saved changes.</text>
+<rect x="43" y="283" width="210" height="153" rx="12" fill="#28243a" stroke="#504567" stroke-width="1.5"/>
+<text font-family="Helvetica, Arial, sans-serif" x="58" y="311" font-size="14" fill="#c7b0f9" font-weight="700" text-anchor="start">01</text>
+<text font-family="Helvetica, Arial, sans-serif" x="58" y="350" font-size="29" fill="#faf8ff" font-weight="700" text-anchor="start">Learn</text>
+<text font-family="Helvetica, Arial, sans-serif" x="58" y="382" font-size="15" fill="#d0c7e0" font-weight="400" text-anchor="start">100 lessons · 15 topics</text>
+<text font-family="Helvetica, Arial, sans-serif" x="58" y="407" font-size="15" fill="#d0c7e0" font-weight="400" text-anchor="start">Coaching and craft</text>
+<path d="M255 359H265" fill="none" stroke="#bca8ed" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="265.0,359.0 257.0,363.0 257.0,355.0" fill="#bca8ed"/>
+<rect x="269" y="283" width="210" height="153" rx="12" fill="#28243a" stroke="#504567" stroke-width="1.5"/>
+<text font-family="Helvetica, Arial, sans-serif" x="284" y="311" font-size="14" fill="#c7b0f9" font-weight="700" text-anchor="start">02</text>
+<text font-family="Helvetica, Arial, sans-serif" x="284" y="350" font-size="29" fill="#faf8ff" font-weight="700" text-anchor="start">Develop</text>
+<text font-family="Helvetica, Arial, sans-serif" x="284" y="382" font-size="15" fill="#d0c7e0" font-weight="400" text-anchor="start">Story, structure, Bible</text>
+<text font-family="Helvetica, Arial, sans-serif" x="284" y="407" font-size="15" fill="#d0c7e0" font-weight="400" text-anchor="start">Treatment, screenplay</text>
+<path d="M481 359H491" fill="none" stroke="#bca8ed" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="491.0,359.0 483.0,363.0 483.0,355.0" fill="#bca8ed"/>
+<rect x="495" y="283" width="210" height="153" rx="12" fill="#28243a" stroke="#504567" stroke-width="1.5"/>
+<text font-family="Helvetica, Arial, sans-serif" x="510" y="311" font-size="14" fill="#c7b0f9" font-weight="700" text-anchor="start">03</text>
+<text font-family="Helvetica, Arial, sans-serif" x="510" y="350" font-size="29" fill="#faf8ff" font-weight="700" text-anchor="start">Make</text>
+<text font-family="Helvetica, Arial, sans-serif" x="510" y="382" font-size="15" fill="#d0c7e0" font-weight="400" text-anchor="start">Characters, world</text>
+<text font-family="Helvetica, Arial, sans-serif" x="510" y="407" font-size="15" fill="#d0c7e0" font-weight="400" text-anchor="start">Storyboard, motion, posters</text>
+<path d="M707 359H717" fill="none" stroke="#bca8ed" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="717.0,359.0 709.0,363.0 709.0,355.0" fill="#bca8ed"/>
+<rect x="721" y="283" width="210" height="153" rx="12" fill="#28243a" stroke="#504567" stroke-width="1.5"/>
+<text font-family="Helvetica, Arial, sans-serif" x="736" y="311" font-size="14" fill="#c7b0f9" font-weight="700" text-anchor="start">04</text>
+<text font-family="Helvetica, Arial, sans-serif" x="736" y="350" font-size="29" fill="#faf8ff" font-weight="700" text-anchor="start">Edit</text>
+<text font-family="Helvetica, Arial, sans-serif" x="736" y="382" font-size="15" fill="#d0c7e0" font-weight="400" text-anchor="start">Picture, voices</text>
+<text font-family="Helvetica, Arial, sans-serif" x="736" y="407" font-size="15" fill="#d0c7e0" font-weight="400" text-anchor="start">Foley and music</text>
+<path d="M933 359H943" fill="none" stroke="#bca8ed" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polygon points="943.0,359.0 935.0,363.0 935.0,355.0" fill="#bca8ed"/>
+<rect x="947" y="283" width="210" height="153" rx="12" fill="#213332" stroke="#59968e" stroke-width="1.5"/>
+<text font-family="Helvetica, Arial, sans-serif" x="962" y="311" font-size="14" fill="#c7b0f9" font-weight="700" text-anchor="start">05</text>
+<text font-family="Helvetica, Arial, sans-serif" x="962" y="350" font-size="29" fill="#a6e7d9" font-weight="700" text-anchor="start">Pitch</text>
+<text font-family="Helvetica, Arial, sans-serif" x="962" y="382" font-size="15" fill="#d0c7e0" font-weight="400" text-anchor="start">Share your vision</text>
+<text font-family="Helvetica, Arial, sans-serif" x="962" y="407" font-size="15" fill="#d0c7e0" font-weight="400" text-anchor="start">Review and export</text>
+<path d="M826 440V474H148V440" fill="none" stroke="#bca8ed" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<polygon points="148.0,440.0 152.0,448.0 144.0,448.0" fill="#bca8ed"/>
+<text font-family="Helvetica, Arial, sans-serif" x="487" y="505" font-size="19" fill="#c7b0f9" font-weight="700" text-anchor="middle">Try again · Compare choices · Learn from results</text>
+<text font-family="Helvetica, Arial, sans-serif" x="43" y="552" font-size="25" fill="#faf8ff" font-weight="700" text-anchor="start">One creative process. Many formats.</text>
+<rect x="43" y="577" width="210" height="57" rx="8" fill="#201d2d" stroke="#504567" stroke-width="1.5"/>
+<text font-family="Helvetica, Arial, sans-serif" x="148" y="613" font-size="18" fill="#faf8ff" font-weight="700" text-anchor="middle">Book</text>
+<rect x="269" y="577" width="210" height="57" rx="8" fill="#201d2d" stroke="#504567" stroke-width="1.5"/>
+<text font-family="Helvetica, Arial, sans-serif" x="374" y="613" font-size="18" fill="#faf8ff" font-weight="700" text-anchor="middle">Graphic novel</text>
+<rect x="495" y="577" width="210" height="57" rx="8" fill="#201d2d" stroke="#504567" stroke-width="1.5"/>
+<text font-family="Helvetica, Arial, sans-serif" x="600" y="613" font-size="18" fill="#faf8ff" font-weight="700" text-anchor="middle">Short story</text>
+<rect x="721" y="577" width="210" height="57" rx="8" fill="#201d2d" stroke="#504567" stroke-width="1.5"/>
+<text font-family="Helvetica, Arial, sans-serif" x="826" y="613" font-size="18" fill="#faf8ff" font-weight="700" text-anchor="middle">Feature film</text>
+<rect x="947" y="577" width="210" height="57" rx="8" fill="#201d2d" stroke="#504567" stroke-width="1.5"/>
+<text font-family="Helvetica, Arial, sans-serif" x="1052" y="613" font-size="18" fill="#faf8ff" font-weight="700" text-anchor="middle">Episodic series</text>
+<text font-family="Helvetica, Arial, sans-serif" x="43" y="686" font-size="18" fill="#d0c7e0" font-weight="400" text-anchor="start">49 skills · One native workspace · Optional media tools · No separate PlotPickle subscription</text>
+<text font-family="Helvetica, Arial, sans-serif" x="1157" y="721" font-size="19" fill="#a6e7d9" font-weight="700" text-anchor="end">The human remains the author.</text>
+</g>
+</svg>
