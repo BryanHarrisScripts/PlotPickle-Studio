@@ -338,6 +338,171 @@ def feedback(args):
     return wf.save_snapshot(args, project)
 
 
+# Optional, explicitly authorized continuity notes in the existing PPF ledger.
+# This is a portable snapshot helper, NOT a live Studio write or a semantic model.
+INTEGRITY_LANES = {'event': 'storyTimeline', 'audience': 'audienceTimeline',
+                   'character': 'characterStates', 'thread': 'openThreads'}
+INTEGRITY_LABELS = {'observed', 'claim', 'interpretation', 'planned', 'unknown'}
+THREAD_STATES = {'open', 'advanced', 'paid-off', 'intentionally-unresolved', 'unknown'}
+
+
+def integrity_scope(project, payload):
+    block, mini = payload.get('blockNumber'), payload.get('miniBlockNumber')
+    if type(block) is not int or not 1 <= block <= 24:
+        wf.fail('INVALID_INTEGRITY_BLOCK')
+    if mini is not None and (type(mini) is not int or not 1 <= mini <= 4):
+        wf.fail('INVALID_INTEGRITY_MINIBLOCK')
+    rows = wf.source(project)['passages']
+    if len({p['id'] for p in rows}) != len(rows):
+        wf.fail('DUPLICATE_SOURCE_PASSAGE')
+    selected = {p['id']: (i, p) for i, p in enumerate(rows, 1)
+                if p.get('blockNumber') == block and
+                (mini is None or p.get('miniBlockNumber') == mini)}
+    if not selected:
+        wf.fail('EMPTY_INTEGRITY_SCOPE')
+    return block, mini, selected
+
+
+def integrity_records(project):
+    # Read without creating or mutating a ledger.
+    return project.get('assetRegistry', {}).get('extensions', {}).get('projectModel', {}).get('integrityCheckpoints', [])
+
+
+def record_integrity(args):
+    project, ident = wf.pinned(args)
+    payload = wf.read_json(args.file)
+    require_snapshot(payload, ident)
+    allowed = {'project', 'blockNumber', 'miniBlockNumber', 'checkpointId', 'authority', 'reason', 'rows'}
+    if not isinstance(payload, dict) or set(payload) - allowed:
+        wf.fail('UNKNOWN_INTEGRITY_FIELD')
+    block, mini, selected = integrity_scope(project, payload)
+    cid = wf.nonblank(payload.get('checkpointId'), 160)
+    if any(x['id'] == cid for x in integrity_records(project)):
+        wf.fail('INTEGRITY_CHECKPOINT_ALREADY_EXISTS')
+    authority = wf.nonblank(payload.get('authority'), 2000)
+    reason = wf.nonblank(payload.get('reason'), 3000)
+    rows = payload.get('rows')
+    if not isinstance(rows, list) or not 1 <= len(rows) <= 64:
+        wf.fail('INVALID_INTEGRITY_ROWS')
+    normalized, seen = [], set()
+    for row in rows:
+        if not isinstance(row, dict) or set(row) - {'id', 'lane', 'subject', 'statement', 'basis', 'passageIds', 'storyTime', 'threadState'}:
+            wf.fail('INVALID_INTEGRITY_ROW')
+        rid = wf.nonblank(row.get('id'), 160)
+        if rid in seen:
+            wf.fail('DUPLICATE_INTEGRITY_ROW')
+        seen.add(rid)
+        lane, basis = row.get('lane'), row.get('basis')
+        if lane not in INTEGRITY_LANES or basis not in INTEGRITY_LABELS:
+            wf.fail('INVALID_INTEGRITY_LANE_OR_BASIS')
+        subject = wf.nonblank(row.get('subject'), 160)
+        statement = wf.nonblank(row.get('statement'), 1500)
+        refs = row.get('passageIds', [])
+        # All rows, even unknown/planning observations, need a scoped anchor.
+        check_ids(refs, set(selected), True)
+        # Spoken claims cannot be mechanically certified as story-world events.
+        if lane == 'event' and basis == 'observed' and not any(selected[x][1].get('type') == 'action' for x in refs):
+            wf.fail('OBSERVED_EVENT_REQUIRES_ACTION_EVIDENCE')
+        story_time = row.get('storyTime')
+        if story_time is not None:
+            if lane != 'event':
+                wf.fail('STORY_TIME_ONLY_FOR_EVENT_LANE')
+            story_time = wf.nonblank(story_time, 240)
+        thread_state = row.get('threadState')
+        if lane == 'thread':
+            if thread_state not in THREAD_STATES:
+                wf.fail('INVALID_THREAD_STATE')
+            if thread_state == 'paid-off' and basis not in {'observed','interpretation'}:
+                wf.fail('PAYOFF_REQUIRES_EVIDENCE_NOT_PLAN_OR_CLAIM')
+        elif thread_state is not None:
+            wf.fail('THREAD_STATE_ONLY_FOR_THREAD_LANE')
+        normalized.append({'id': rid, 'lane': lane, 'subject': subject, 'statement': statement,
+                           'basis': basis, 'passageIds': refs, 'presentationPositions': sorted(selected[x][0] for x in refs),
+                           'storyTime': story_time, 'threadState': thread_state,
+                           'semanticTruthIndependentlyVerified': False})
+    record = {'id': cid, 'version': 1, 'baseProject': ident, 'sourceFingerprint': fingerprint(project),
+              'blockNumber': block, 'miniBlockNumber': mini, 'rows': normalized,
+              'authority': authority, 'reason': reason, 'createdAt': wf.stamp(),
+              'status': 'creator-authorized-note-not-semantic-proof'}
+    m = model(project)
+    m.setdefault('integrityCheckpoints', []).append(record)
+    project['revision'] += 1
+    project['updatedAt'] = wf.stamp()
+    return wf.save_snapshot(args, project)
+
+
+def integrity_context(args):
+    project, ident = wf.pinned(args)
+    payload = wf.read_json(args.file)
+    require_snapshot(payload, ident)
+    allowed = {'project', 'blockNumber', 'miniBlockNumber', 'checkpointIds', 'subjects'}
+    if not isinstance(payload, dict) or set(payload) - allowed:
+        wf.fail('UNKNOWN_INTEGRITY_FIELD')
+    block, mini, selected = integrity_scope(project, payload)
+    all_records = integrity_records(project)
+    by_id = {x['id']: x for x in all_records}
+    if len(by_id) != len(all_records):
+        wf.fail('DUPLICATE_INTEGRITY_CHECKPOINT')
+    requested = payload.get('checkpointIds', [])
+    subjects = payload.get('subjects', [])
+    check_ids(requested, set(by_id))
+    if len(requested) > 24 or not isinstance(subjects, list) or len(subjects) > 24:
+        wf.fail('INTEGRITY_CONTEXT_TOO_WIDE')
+    if any(not isinstance(x,str) or not x.strip() or len(x)>160 for x in subjects) or len(set(subjects)) != len(subjects):
+        wf.fail('INVALID_INTEGRITY_SUBJECT')
+    if requested and not subjects:
+        wf.fail('FOCUSED_SUBJECTS_REQUIRED_FOR_CARRY_FORWARD')
+    current_fingerprint = fingerprint(project)
+    start_position = min(x[0] for x in selected.values())
+    lanes = {v: [] for v in INTEGRITY_LANES.values()}
+    current_notes = {v: [] for v in INTEGRITY_LANES.values()}
+    stale, future = [], []
+    for cid in requested:
+        cp = by_id[cid]
+        if cp.get('baseProject', {}).get('id') != ident['id']:
+            wf.fail('INTEGRITY_CHECKPOINT_PROJECT_MISMATCH')
+        if cp.get('sourceFingerprint') != current_fingerprint:
+            # No stale note content is emitted. Re-anchor explicitly after script changes.
+            stale.append(cid)
+            continue
+        _, _, cp_scope = integrity_scope(project, cp)
+        if not isinstance(cp.get('rows'), list) or len(cp['rows']) > 64:
+            wf.fail('INVALID_INTEGRITY_ROWS')
+        for row in cp['rows']:
+            if row.get('subject') not in subjects:
+                continue
+            refs = row.get('passageIds', [])
+            check_ids(refs, set(cp_scope), True)
+            pos = sorted(cp_scope[x][0] for x in refs)
+            if row.get('presentationPositions') != pos or row.get('lane') not in INTEGRITY_LANES or row.get('basis') not in INTEGRITY_LABELS:
+                wf.fail('INTEGRITY_STORED_EVIDENCE_MISMATCH')
+            # Re-project known fields only; do not trust caller-provided confirmation.
+            projected = {'checkpointId': cid, **{k: row.get(k) for k in ('id','lane','subject','statement','basis','passageIds','storyTime','threadState')},
+                         'presentationPositions': pos, 'semanticTruthIndependentlyVerified': False}
+            if all(x in selected for x in refs):
+                current_notes[INTEGRITY_LANES[row['lane']]].append(projected)
+                continue
+            # Never carry a later reveal backwards into an earlier selected block.
+            if any(x >= start_position for x in pos):
+                future.append({'checkpointId': cid, 'rowId': row['id']})
+                continue
+            lanes[INTEGRITY_LANES[row['lane']]].append(projected)
+    # Keep screenplay presentation order separate from creator-supplied storyTime.
+    # No fabricated chronological sort for unknown/inexact storyTime.
+    for lane in [*lanes.values(), *current_notes.values()]:
+        lane.sort(key=lambda r: (r['presentationPositions'][0], r['checkpointId'], r['id']))
+    if sum(len(x) for x in [*lanes.values(), *current_notes.values()]) > 128:
+        wf.fail('INTEGRITY_CONTEXT_TOO_WIDE')
+    return {'status': 'observed', 'project': ident, 'mode': 'read-only-focused-resume',
+            'sourceFingerprint': current_fingerprint, 'blockNumber': block, 'miniBlockNumber': mini,
+            'selectedPassages': [{'presentationPosition': i, 'id': p['id'], 'sceneId': p.get('sceneId'),
+                                  'type': p['type'], 'text': p['text']} for i,p in selected.values()],
+            'selectedCheckpointIds': requested, 'subjects': subjects, **lanes, 'selectedScopeNotes': current_notes,
+            'staleCheckpointIds': stale, 'futureRowsWithheld': len(future),
+            'worldTruthDerivedAutomatically': False, 'audienceKnowledgeDerivedAutomatically': False,
+            'projectMutated': False, 'note': 'Only selected scope and explicitly requested relevant current/earlier notes. StoryTime is a supplied label, presentationPositions follow exact source order. Claims/plans remain labelled; unknown outside scope is not failure. Stale notes need explicit re-review.'}
+
+
 def inspect(args):
     project, ident = wf.pinned(args)
     m = model(project)
@@ -352,7 +517,7 @@ def inspect(args):
 def parser():
     p = argparse.ArgumentParser(description=__doc__)
     sub = p.add_subparsers(dest='operation', required=True)
-    for name in ('assess', 'adopt-proposal', 'reject-proposal', 'runtime-plan', 'record-feedback', 'inspect'):
+    for name in ('assess', 'adopt-proposal', 'reject-proposal', 'runtime-plan', 'record-feedback', 'record-integrity-checkpoint', 'integrity-context', 'inspect'):
         s = sub.add_parser(name)
         s.add_argument('--project', required=True)
         s.add_argument('--project-id', required=True)
@@ -360,7 +525,8 @@ def parser():
         s.add_argument('--sha256', required=True)
         if name != 'inspect':
             s.add_argument('--file', required=True)
-            s.add_argument('--out', required=True)
+            if name != 'integrity-context':
+                s.add_argument('--out', required=True)
         if name in {'adopt-proposal', 'reject-proposal'}:
             s.add_argument('--proposal', required=True)
     return p
@@ -370,7 +536,8 @@ if __name__ == '__main__':
     try:
         args = parser().parse_args()
         handler = {'assess': assessment, 'adopt-proposal': decision, 'reject-proposal': decision,
-                   'runtime-plan': runtime, 'record-feedback': feedback, 'inspect': inspect}[args.operation]
+                   'runtime-plan': runtime, 'record-feedback': feedback, 'record-integrity-checkpoint': record_integrity,
+                   'integrity-context': integrity_context, 'inspect': inspect}[args.operation]
         print(json.dumps(handler(args), ensure_ascii=False))
     except (ValueError, KeyError, TypeError, OSError) as e:
         print(json.dumps({'status': 'blocked', 'code': str(e)[:600], 'inputFileMutated': False}), file=sys.stderr)

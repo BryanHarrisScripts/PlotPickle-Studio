@@ -187,3 +187,6 @@ not prove physical presence or resolve alternate names. An inferred link,
 reported claim, and creator-confirmed annotation are distinct. A missing payoff
 means no payoff was evidenced by this graph in this revision, not that the story
 has a plot hole. No approval, Save/Lock, import, or authoring is needed to read.
+
+## Optional long-form resume notes
+For explicit before/after Block review or continuity resume, use the existing [Long-form Story Integrity Check](../plotpickle-creative/references/long-form-story-integrity.md). The portable [project-model contract](references/project-model.md) provides source-pinned, scoped `integrity-context` and optional creator-authorized `record-integrity-checkpoint`. Notes, audience knowledge and author/story chronology stay distinct. No write without exact note approval; no native save or lock claim from a portable snapshot.

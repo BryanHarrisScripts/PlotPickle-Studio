@@ -23,7 +23,7 @@ test('fictional Learn coaching carries state, clues, after-state, optional lense
 });
 test('selected scope prompt asks before expanding and carries exact pin',()=>{
  const p=craftPrompt(lesson,selected);
- for(const s of [pin.projectId,pin.ppfSha256,'source revision 1','Studio revision 2','Block 10','ask before expanding earlier or later scope','unknown, not missing globally','Reverify the source and selected scope'])assert.ok(p.includes(s),s);
+ for(const s of [pin.projectId,pin.ppfSha256,'source revision 1','Studio revision 2','Block 10','ask before expanding earlier or later scope','unknown, not missing globally','Reverify the source and selected scope','explicitly selected relevant checkpoint IDs and subjects','withhold future reveals and stale notes','never claim a native save from a portable candidate'])assert.ok(p.includes(s),s);
 });
 test('existing prepare route requires consent and independently rejects mismatched source; stages only editable unsent draft',async()=>{
  let reads=0,stages=0;

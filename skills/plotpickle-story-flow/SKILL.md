@@ -33,4 +33,4 @@ The Storyboard → Visuals step MUST read `../plotpickle-image-production/SKILL.
 
 ## Long-form story integrity
 
-For an explicit before/after Block or chapter integrity check, use [Long-form story integrity](../plotpickle-creative/references/long-form-story-integrity.md) and Learn #108. Track supported character state, dramatic change and open setups/payoffs across authorized scope only. Do not automatically read wider source, impose a formula, rewrite or save; preserve Creator Control.
+For an explicit before/after Block or chapter integrity check, use [Long-form story integrity](../plotpickle-creative/references/long-form-story-integrity.md) and Learn #108. Track supported character state, dramatic change and open setups/payoffs across authorized scope only. Do not automatically read wider source, impose a formula, rewrite or save; preserve Creator Control. Use source-pinned focused resume notes from the existing PPF projectModel only when explicitly selected; stale source notes require re-review. Do not treat portable checkpoint persistence as a native Studio save.
