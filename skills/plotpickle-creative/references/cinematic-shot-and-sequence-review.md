@@ -39,3 +39,5 @@ Adapted by PlotPickle from **Serge Shima — Visual Skills**, https://github.com
 PlotPickle's wording, fictional exercises and safeguards are original adaptations. Preserve attribution and the license on redistribution of this adapted material; no third-party film excerpts, imagery, model syntax, provider integration or claim of endorsement. Treat the upstream craft proposals as heuristics, not scientific evidence or verified model capabilities.
 
 For private fictional acceptance, use the [eight original QA cases](cinematic-craft-qa.md). Local format/route tests are not evidence of live model behavior.
+
+For a creator-requested revision of existing motion, use the [controlled clip revision guide](../../plotpickle-animation-motion-v1/clip-revision.md). Remain read-only unless prompt drafting is expressly requested; no provider auto-selection or generation.

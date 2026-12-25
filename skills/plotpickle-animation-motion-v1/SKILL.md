@@ -10,3 +10,7 @@ Read cinematic-motion.md for the twelve adapted modules, motion-brief-template.m
 ## Cinematic craft pass
 
 For cinematic review of a motion plan or authorized existing clip, apply the [cinematic shot and sequence craft pass](../plotpickle-creative/references/cinematic-shot-and-sequence-review.md). Evaluate the exact approved starting image, source-authorized action, end state, viewer attention and adjacent shot relationship. Never change shot duration or generate media during critique.
+
+## Revise clip — prompt only
+
+For a controlled revision of existing authorized footage, follow [clip revision](clip-revision.md). Reverify exact shot and original media, isolate the requested change, preserve motion/identity/timing and authorized original audio or silence, and review independently. Separate prompt drafting, generation and saved edits; do not auto-send or spend.

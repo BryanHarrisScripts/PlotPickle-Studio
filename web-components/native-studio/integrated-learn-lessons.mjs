@@ -207,6 +207,14 @@ export const INTEGRATED_LEARN_TOPICS = [
             ]
           },
           {
+            "heading": "Optional controlled clip revision exercise",
+            "paragraphs": [
+              "When a creator wants a different look in existing footage, draft an unsent six-part prompt: exact source, preserved elements, one intended change, timing, original audio or silence, and continuity checks. Distinguish the supplied shot plan from verified footage. Ask for the exact authorized original if it is missing.",
+              "Fictional example: a cyclist coasts past a closed shop for three seconds. The aim is cooler evening lighting only. Preserve the planned action, clothing and camera relationship. Do not claim measured playback or audio without the actual file. Do not change duration, generate media, overwrite or save. A written request is not evidence that an editing model can preserve each frame.",
+              "Method adapted in original PlotPickle wording from the owner-supplied article How to edit video with Muse Video 2: one clip, 21 edits, every prompt (2026-12-24). No provider integration or original prompts copied."
+            ]
+          },
+          {
             "heading": "Coach me",
             "paragraphs": [
               "What does a viewer need to see in this exact action, and what should remain unseen?",
@@ -235,7 +243,7 @@ export const INTEGRATED_LEARN_TOPICS = [
           "Inventing missing screenplay context or forcing a single interpretation.",
           "Treating an unsaved exercise as an approved edit."
         ],
-        "exercise": "Describe the difference in reader/viewer knowledge between the two emphases. Which best supports a chosen intention? If no verified image is available, label these as planned alternatives, not observed frames. Optional extension: identify the shot’s contribution, one observable detail and how the frame directs attention. Compare a static frame to a planned move without changing the action or generating a frame.",
+        "exercise": "Describe the difference in reader/viewer knowledge between the two emphases. Which best supports a chosen intention? If no verified image is available, label these as planned alternatives, not observed frames. Optional extension: identify the shot’s contribution, one observable detail and how the frame directs attention. Compare a static frame to a planned move without changing the action or generating a frame. Optional motion revision: using only the fictional cyclist plan in the revision section, identify one permitted visual change and the source elements that must stay unchanged. Explain what a future reviewer would need to verify; no generation.",
         "apply": "Learn → Writing Craft Lab; contextual link: Storyboard → Make → Storyboard. Choose Coach me or Open exercise explicitly. Recheck exact account, source revision and selected scope; stage an editable unsent draft only after explicit consent. Never change source, Save, Lock, generate or spend automatically.",
         "tags": [
           "original practice",
@@ -261,6 +269,9 @@ export const INTEGRATED_LEARN_TOPICS = [
         ],
         "storyboardContext": {
           "prompt": "What does a viewer need to see in this exact action, what should remain unseen, and what dramatic contribution does the proposed or verified shot make? Distinguish observed source evidence from possible readings. Compare static framing with any motivated move; retain approved identity, wardrobe and geography. No media generation or modification."
+        },
+        "motionRevisionContext": {
+          "prompt": "Prepare an unsaved controlled clip-revision prompt only after identifying the exact authorized shot and original clip asset/version. Ask which single visual change is wanted and what must stay unchanged. If no exact original bytes and source pin are accessible, ask for the clip rather than inventing observed motion or timing. Use the six sections Source, Preserve, Change, Timing, Audio, Continuity and acceptance. Retain measured duration and 24 fps where applicable; do not pad a three-second shot. Default to retaining existing authorized original audio or silence; no reconstruction or new audio. No provider call, upload, render, Save, Lock, overwrite or generation; return editable prompt text only."
         }
       },
       {

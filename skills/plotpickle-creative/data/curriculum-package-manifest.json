@@ -143,9 +143,9 @@
     },
     "writing-craft-lab": {
       "file": "writing-craft-lab.json",
-      "sha256": "764a85d5adc2d35671dec413cad372520e20377c19567a8acbfc23588ae3c64a",
-      "gitBlobSha1": "cc1c0f80c80bcbf7ac666a6acca016f85b8cca09",
-      "sizeBytes": 35128,
+      "sha256": "9d1ac6922772efac61773370dc994068b7adc9f457590f8a370220c10eb99f79",
+      "gitBlobSha1": "b6c7e111a7a92e53a85ff62bdcfea5c3f52fba83",
+      "sizeBytes": 37228,
       "lessons": 8,
       "sources": 2,
       "curationStatus": "cinematic-supplements-candidate-local-tested"
@@ -163,5 +163,5 @@
   "validation": "canonical-Git-blob-plus-schema-count-ID-and-source-content",
   "declaration": "Byte and structural integrity only, not automatic pedagogical quality certification",
   "sourceCommit": "72e6f9e141b7a7c6b1ed3302bca49b16b1c060e8",
-  "bundlingProvenance": "GitHub Actions repomix diagnostic artifact: source reconstructed from numbered XML lines, each file verified against original Git blob SHA-1; new two original topic files from approved integrated Learn archive, verified against owner-private Studio Site v11 full-lesson readback. Public archive unchanged. Candidate only: lesson #105 and #109 supplements adapted from Serge Shima Visual Skills at df65a20f68f46ec36314a0b77fbf446da86b1f23; local schema and isolated native runtime tested, installed production acceptance pending. Historical release archive unchanged."
+  "bundlingProvenance": "GitHub Actions repomix diagnostic artifact: source reconstructed from numbered XML lines, each file verified against original Git blob SHA-1; new two original topic files from approved integrated Learn archive, verified against owner-private Studio Site v11 full-lesson readback. Public archive unchanged. Candidate only: lesson #105 and #109 supplements adapted from Serge Shima Visual Skills at df65a20f68f46ec36314a0b77fbf446da86b1f23; local schema and isolated native runtime tested, installed production acceptance pending. Historical release archive unchanged. Additional controlled motion revision exercise is owner-source-inspired, original, and private-QA only; source note included."
 }
