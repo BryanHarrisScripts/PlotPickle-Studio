@@ -15,11 +15,11 @@
 | Set up a new private cloud workspace | Follow [cloud setup](#clean-cloud-installation-kit-preview). A fresh independent Plus-account cloud installation has NOT been verified. |
 | Use the stable portable plugin | The stable public release remains 3.0.0. [Get the original ZIP and checksum](#stable-downloads). |
 
-**3.0.7 developer preview:** This candidate adds optional cinematic shot and sequence review, and controlled Motion → Revise clip (prompt only). No video editing provider or generation is included. The previous 3.0.6 developer preview remains immutable; existing authorized Studio installations remain unchanged until verified deployment; a GitHub download does not automatically update an installed private app. The [3.0.5 developer preview](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/tag/v3.0.5-preview.1) remains unchanged, and 3.0.0 remains stable.
+**3.0.7 developer preview:** This release adds optional cinematic shot and sequence review, and controlled Motion → Revise clip (prompt only). No video editing provider or generation is included. The previous 3.0.6 developer preview remains immutable; the original owner-private Studio 3.0.7 has been deployed and native launch verified. A GitHub download does not automatically update any installed private app. The [3.0.5 developer preview](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/tag/v3.0.5-preview.1) remains unchanged, and 3.0.0 remains stable.
 
 ### Check your version
 
-In the candidate build, **PlotPickle Studio 3.0.7** appears above the logo when you open Home. After you choose a card, look beneath the PlotPickle wordmark in the sidebar and in the workspace header. On a narrow screen the version stays visible with the Menu button. If you still see an older version, start a new conversation with the updated Studio and open Home again. Ask for **/systemhealth** to compare your installed version with the live service and the published downloads.
+In the published preview, **PlotPickle Studio 3.0.7** appears above the logo when you open Home. After you choose a card, look beneath the PlotPickle wordmark in the sidebar and in the workspace header. On a narrow screen the version stays visible with the Menu button. If you still see an older version, start a new conversation with the updated Studio and open Home again. Ask for **/systemhealth** to compare your installed version with the live service and the published downloads.
 
 ## What is PlotPickle?
 
