@@ -8,7 +8,7 @@ In the selected personal Studio plugin, call the existing bound PlotPickle Sites
 
 ## Production version register
 
-Read the installed manifest, installed ledger, GitHub ledger, hosted runtime and latest published ZIP independently. A bundled ledger can lag the installed manifest. If the advertised download returns an error or its checksum differs, mark public delivery **FAIL**. Treat a release tag and a source candidate as separate evidence. Verify the listing action in ordinary browser ChatGPT before reporting a browser launch or LOCKED acceptance.
+Read both installed manifests, installed ledger, GitHub ledger, each hosted runtime and the advertised downloads independently. Check the linked developer preview separately from GitHub Latest. A stable tag, hosted service and app listing can have different versions. Report stale listing descriptions separately from the live Home and package identity. A bundled ledger can lag the installed manifest. If the advertised download returns an error or its checksum differs, mark public delivery **FAIL**. Treat a release tag and a source candidate as separate evidence. Verify the listing action in ordinary browser ChatGPT before reporting a browser launch or LOCKED acceptance.
 
 Use one row per surface with columns for live version, candidate version, target, evidence and next action. Use **Unverified** when access or version readback is missing. Record backend, rendered UI, Git revision and deployment state separately. Group the Surface column under **Chat**, **Web**, and **Work/Codex**, in that order.
 
@@ -16,7 +16,7 @@ Use one row per surface with columns for live version, candidate version, target
 |---|---|
 | **Chat** | |
 | ChatGPT plugin | Current Plugin Creator release ID and both manifests. Verify the active Chat installation separately. |
-| Studio HOME in Chat | Tool response, six-card order and rendered panel version when requested. |
+| Studio HOME in Chat | Tool response, six-card order (Elara, Learn, Storyboard, Library, Plugins, Reports) and rendered panel version when requested. |
 | **Web** | |
 | PlotPickle.com | Rendered homepage footer and release link. |
 | [Studio HOME on the web](https://plotpickle.com/home) | Verify the rendered release version. |

@@ -3,7 +3,7 @@ name: plotpickle-unified-application
 description: PlotPickle is one ChatGPT-native interactive storytelling application guided by Elara, with Skin V2 six-choice HOME and identical Home/Studio aliases.
 ---
 
-**Current release 3.0.5:** use the [native Studio interface contract](../plotpickle-studio/references/native-studio-v3.md) first for current navigation; earlier interface specifications are historical where they conflict. All approval and source safeguards remain in force.
+**Current navigation:** use the [native Studio interface contract](../plotpickle-studio/references/native-studio-v3.md) first for current navigation; earlier interface specifications are historical where they conflict. All approval and source safeguards remain in force.
 
 # PlotPickle unified application — owner-locked Skin V2
 

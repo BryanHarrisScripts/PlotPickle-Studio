@@ -3,7 +3,7 @@ name: plotpickle-welcome
 description: Show the SAME approved six-card Skin V2 HOME in the current ChatGPT conversation, using the permanent PlotPickle Surface Library.
 ---
 
-**Current release 3.0.5:** use the [native Studio interface contract](../plotpickle-studio/references/native-studio-v3.md) first for current navigation; earlier interface specifications are historical where they conflict. All approval and source safeguards remain in force.
+**Current navigation:** use the [native Studio interface contract](../plotpickle-studio/references/native-studio-v3.md) first for current navigation; earlier interface specifications are historical where they conflict. All approval and source safeguards remain in force.
 
 # PlotPickle HOME — Surface Library v1.0.0 / plugin v2.0.40
 

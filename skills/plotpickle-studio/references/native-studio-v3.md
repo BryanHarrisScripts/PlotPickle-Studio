@@ -1,4 +1,6 @@
-# PlotPickle Studio 3.0.5 · current native navigation contract
+# PlotPickle Studio · current native navigation contract
+
+The installed version comes from the root plugin manifest. Check the authenticated service with `studio_get_core` before comparing a running workspace with the package or a download.
 
 Current design supersedes earlier five-card, data-only, and hosted-only handoff descriptions. Historical approved references remain intact. Native app uses the existing authenticated Studio engine and the same selected story, source revision, media, approvals and six-lane timeline. One Elara conversation; no additional AI subscription.
 
@@ -14,7 +16,7 @@ Skin V2 governs the current six-choice Home/Library and historical Home approval
 
 See [native Characters, Wardrobe and Sound](native-character-wardrobe-sound.md) for the source-pinned gallery, unsaved wardrobe notes and draft-only audio workflow.
 
-## Learn and character work in 3.0.5
+## Learn and character work
 
 The 116-lesson catalogue spans 17 topics. Writing Craft Lab (103–110) offers eight exercises. Writers Through History (111–116) covers 28 writers. Read a lesson in Learn or prepare a coaching question from Storyboard. Keep the draft editable and unsent until the creator chooses to send it. Use a fictional practice case unless the creator explicitly chooses and verifies a saved story and scope.
 

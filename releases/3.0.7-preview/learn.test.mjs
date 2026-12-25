@@ -38,8 +38,8 @@ test('both launchers and earlier paths return the full curriculum',async()=>{
       for(const needle of ['116 lessons','17 topics','Writing Craft Lab','Writers Through History',
           'Wardrobe','<title>PlotPickle Studio 3.0.7</title>','<div class="kicker studio-version">Studio 3.0.7</div>',
           '<span class="flag studio-version">PlotPickle Studio 3.0.7</span>',
-          '<section class="home-hero"><div class="kicker studio-version">PlotPickle Studio 3.0.7</div>','v3.0.7-preview.1','v3.0.0']) assert.ok(out.includes(needle),needle);
-      assert.doesNotMatch(out,/Published 2\.1\.35|102 lessons|PLOTPICKLE 3\.0\.1/);
+          '<section class="home-hero"><div class="kicker studio-version">PlotPickle Studio 3.0.7</div>','v3.0.7-preview.1/PlotPickle-Studio-3.0.7.zip','Revise clip']) assert.ok(out.includes(needle),needle);
+      assert.doesNotMatch(out,/3\.0\.[056]\b|Published 2\.1\.35|102 lessons|PLOTPICKLE 3\.0\.1/);
       assert.ok(!(await rpc('resources/read',{uri:path},false)).result?.contents);
     }
   }
