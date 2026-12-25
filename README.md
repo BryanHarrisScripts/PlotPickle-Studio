@@ -15,11 +15,15 @@
 | Set up a new private cloud workspace | Follow [cloud setup](#clean-cloud-installation-kit-preview). A fresh independent Plus-account cloud installation has NOT been verified. |
 | Use the stable portable plugin | The stable public release remains 3.0.0. [Get the original ZIP and checksum](#stable-downloads). |
 
-**3.0.7 developer preview:** This release adds optional cinematic shot and sequence review, and controlled Motion → Revise clip (prompt only). No video editing provider or generation is included. The previous 3.0.6 developer preview remains immutable; the original owner-private Studio 3.0.7 has been deployed and native launch verified. A GitHub download does not automatically update any installed private app. The [3.0.5 developer preview](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/tag/v3.0.5-preview.1) remains unchanged, and 3.0.0 remains stable.
+### Current Studio version
 
-### Check your version
+**PlotPickle Studio 3.0.7** is running on [PlotPickle.com](https://plotpickle.com/), in the [browser workspace](https://plotpickle.com/studio), and in the authorized native ChatGPT workspace. The connected service and both Home launchers report 3.0.7. Learn includes 116 lessons across 17 topics. The plugin includes 51 skills.
 
-In the published preview, **PlotPickle Studio 3.0.7** appears above the logo when you open Home. After you choose a card, look beneath the PlotPickle wordmark in the sidebar and in the workspace header. On a narrow screen the version stays visible with the Menu button. If you still see an older version, start a new conversation with the updated Studio and open Home again. Ask for **/systemhealth** to compare your installed version with the live service and the published downloads.
+The [3.0.7 developer preview](#public-downloads) adds cinematic shot and sequence review and **Motion → Revise clip**, which prepares an editable prompt. You choose whether to send it. Downloading a ZIP does not update your existing private installation.
+
+#### Check your version
+
+Open Home in a new conversation and look above the logo or in the workspace header. Ask for **/systemhealth** to compare the running service, installed package and download. An older open panel or listing description may still show a previous version. Check the authenticated service before making changes to a project.
 
 ## What is PlotPickle?
 
@@ -101,7 +105,9 @@ Check the ZIP before installation. In PowerShell run `Get-FileHash -Algorithm SH
 
 ### Stable downloads
 
-The [3.0.0 release](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/tag/v3.0.0) remains the stable portable baseline. Its separate cloud kit is still experimental. The table records what shipped in that release.
+The current hosted service runs **3.0.7**. The version table below records the original stable installation only.
+
+The [3.0.0 release](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/tag/v3.0.0) remains the stable portable baseline. Its separate cloud kit is still experimental.
 
 | Release surface | Version | What shipped |
 | --- | --- | --- |
@@ -116,7 +122,7 @@ For the previous 50-skill, 102-lesson build, see [v3.0.1-preview.1](https://gith
 
 ### Already installed?
 
-In [ChatGPT](https://chatgpt.com/), select your authorized PlotPickle Studio from the sidebar or under **Plugins → Personal / Installed**. If the app is unavailable, check the plugin's connection and account permissions. The **Open Studio** button at PlotPickle.com opens the original authorized native app; it is not a universal installer or a link to another user's personally provisioned app. The [legacy browser workspace](https://plotpickle.com/studio) is a separate fallback, not proof that the native app installed correctly. Existing legacy links are retained for [Home](https://plotpickle.com/home), [Story Map](https://plotpickle.com/studio?surface=map), [Shot Grid](https://plotpickle.com/studio?surface=grid), and [Beat Sheet](https://plotpickle.com/studio?surface=outline).
+In [ChatGPT](https://chatgpt.com/), select your authorized PlotPickle Studio from the sidebar or under **Plugins → Personal / Installed**. If the app is unavailable, check the plugin's connection and account permissions. The **PlotPickle Studio 3.0.7** button at PlotPickle.com opens the original authorized native app; it is not a universal installer or a link to another user's personally provisioned app. The [legacy browser workspace](https://plotpickle.com/studio) is a separate fallback, not proof that the native app installed correctly. Existing legacy links are retained for [Home](https://plotpickle.com/home), [Story Map](https://plotpickle.com/studio?surface=map), [Shot Grid](https://plotpickle.com/studio?surface=grid), and [Beat Sheet](https://plotpickle.com/studio?surface=outline).
 
 ### Clean cloud installation kit (preview)
 

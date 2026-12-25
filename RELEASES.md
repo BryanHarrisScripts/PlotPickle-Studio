@@ -2,9 +2,13 @@
 
 ## [3.0.7 developer preview](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/tag/v3.0.7-preview.1)
 
-- Cinematic craft and source-scoped clip revision prompt only.
-- 116 lessons, 17 topics, 51 skills; existing story and media preserved.
-- Native Motion acceptance, owner private installation and public asset byte readback passed. Independent-account cloud setup remains unverified.
+- The public service and owner Studio now run 3.0.7 with 116 lessons across 17 topics. Home and Meet Elara link to the verified 3.0.7 preview files.
+- Cinematic shot and sequence review and prompt-only clip revision are available. The plugin contains 51 skills.
+- The [service update](releases/3.0.7-preview/service-update.md) preserves the original downloads. Independent-account setup still needs verification.
+
+## [3.0.6 developer preview](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/tag/v3.0.6-preview.1)
+
+This earlier preview updated version references and retained 116 lessons, 17 topics and 51 skills.
 
 ## [3.0.5 developer preview](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/tag/v3.0.5-preview.1)
 

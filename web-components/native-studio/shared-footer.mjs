@@ -35,10 +35,15 @@ export const sharedFooter = `
   <p class="pp-shared-footer__tagline">Your story. Your decisions. Your cut.</p>
   <nav aria-label="PlotPickle navigation">
     <a href="https://plotpickle.com/">Website</a>
-    <a href="/studio">Studio</a>
-    <a href="https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/v__PUBLIC_RELEASE__/PlotPickle-Studio-__PUBLIC_RELEASE__.zip">Stable ZIP</a>
+    <a href="/studio">PlotPickle Studio __STUDIO_RELEASE__</a>
     <a href="https://github.com/BryanHarrisScripts/PlotPickle-Studio">${githubIcon} GitHub</a>
     ${slackLink}
+  </nav>
+  <nav aria-label="Studio __STUDIO_RELEASE__ developer preview downloads">
+    <a href="__ASSETS__PlotPickle-Studio-__PUBLIC_RELEASE__.zip">Portable ZIP v__PUBLIC_RELEASE__ (preview)</a>
+    <a href="__ASSETS__SHA256SUMS.txt">Portable checksum</a>
+    <a href="__ASSETS__PlotPickle-Studio-__PUBLIC_RELEASE__-cloud-install-kit-preview.zip">Cloud setup ZIP v__PUBLIC_RELEASE__ (preview)</a>
+    <a href="__ASSETS__SHA256SUMS-cloud-install-kit-preview.txt">Cloud checksum</a>
   </nav>
   <nav aria-label="Support and policies">
     <a href="https://plotpickle.com/support/">Support</a>
@@ -47,6 +52,10 @@ export const sharedFooter = `
     <a href="https://plotpickle.com/legal/">Licence</a>
   </nav>
   <p class="pp-shared-footer__meta">© 2026 PlotPickle · Independent creative project</p>
-  <p class="pp-shared-footer__version">PlotPickle release v__STUDIO_RELEASE__ · <a href="https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/tag/v__PUBLIC_RELEASE__">Stable download v__PUBLIC_RELEASE__ notes</a> · <a href="https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/tag/__PUBLIC_PREVIEW_TAG__">3.0.7 developer preview</a> (independent-account install unverified)</p>
+  <p class="pp-shared-footer__version">PlotPickle release v__STUDIO_RELEASE__ · <a href="https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/tag/__PUBLIC_PREVIEW_TAG__">Developer preview notes</a> · <a href="https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases">Release history</a></p>
+  <p class="pp-shared-footer__version">Setup on a new independent account still needs verification.</p>
 </footer>
-`.trim().replaceAll('__STUDIO_RELEASE__', STUDIO_RELEASE).replaceAll('__PUBLIC_RELEASE__', PUBLIC_DOWNLOAD_RELEASE).replaceAll('__PUBLIC_PREVIEW_TAG__', PUBLIC_PREVIEW_TAG);
+`.trim().replaceAll('__STUDIO_RELEASE__', STUDIO_RELEASE)
+  .replaceAll('__PUBLIC_RELEASE__', PUBLIC_DOWNLOAD_RELEASE)
+  .replaceAll('__ASSETS__', 'https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/'+PUBLIC_PREVIEW_TAG+'/')
+  .replaceAll('__PUBLIC_PREVIEW_TAG__', PUBLIC_PREVIEW_TAG);

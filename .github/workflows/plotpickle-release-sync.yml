@@ -46,7 +46,18 @@ jobs:
             python3 scripts/package_studio_download.py --tag "v$version"
             curl --fail --location --silent --show-error --retry 3 "https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/v3.0.1-preview.1/PlotPickle-Studio-3.0.1-cloud-install-kit-preview.zip" -o "$RUNNER_TEMP/clean-base.zip"
             python3 scripts/build_cloud_preview_307.py --base "$RUNNER_TEMP/clean-base.zip"
-            python3 scripts/verify_preview_307.py --report dist/release-sync.json >> "$GITHUB_STEP_SUMMARY"
+            if [[ "$GITHUB_EVENT_NAME" == pull_request ]]; then
+              # Keep both distribution hashes immutable. PR builds include only
+              # source maintenance and have their own independent byte pins.
+              published="$RUNNER_TEMP/published-307"
+              mkdir -p "$published"
+              for asset in PlotPickle-Studio-3.0.7.zip PlotPickle-Studio-3.0.7-cloud-install-kit-preview.zip SHA256SUMS.txt SHA256SUMS-cloud-install-kit-preview.txt; do
+                curl --fail --location --silent --show-error --retry 3 "https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/v3.0.7-preview.1/$asset" -o "$published/$asset"
+              done
+              python3 scripts/verify_preview_307.py --compare-published "$published" --report dist/release-sync.json >> "$GITHUB_STEP_SUMMARY"
+            else
+              python3 scripts/verify_preview_307.py --report dist/release-sync.json >> "$GITHUB_STEP_SUMMARY"
+            fi
             node --test web-components/native-studio/*.test.mjs scripts/test_cinematic_craft_candidate.mjs scripts/test_motion_revision_candidate.mjs
             python3 -m zipfile -e dist/PlotPickle-Studio-3.0.7-cloud-install-kit-preview.zip "$RUNNER_TEMP/trial"
             (cd "$RUNNER_TEMP/trial" && node --test clean-worker.test.mjs learn.test.mjs)

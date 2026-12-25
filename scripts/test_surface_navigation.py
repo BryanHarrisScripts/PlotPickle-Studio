@@ -42,6 +42,18 @@ class SurfaceNavigationTest(unittest.TestCase):
         self.assertNotIn("reports", public["surfaces"])
         self.assertEqual(hosted["surfaces"]["reports"], "/studio/reports")
 
+    def test_current_navigation_uses_manifest_instead_of_previous_preview(self):
+        import runpy
+        resolver = runpy.run_path(str(ROOT / "skills/plotpickle-surface-library/scripts/resolve_surface.py"))
+        version = json.loads((ROOT / "plugin.json").read_bytes())["version"]
+        self.assertEqual(resolver["resolve"]("HOME")["pluginRelease"], version)
+        for path in (ROOT / "skills").glob("*/SKILL.md"):
+            self.assertNotRegex(path.read_text(encoding="utf-8"),
+                                r"(?:Current release|native Studio) 3\.0\.[056]\b", str(path))
+        health = (ROOT / "skills/plotpickle-release-lock/references/system-health.md").read_text(encoding="utf-8")
+        self.assertIn("six-card order", health)
+        self.assertIn("developer preview separately", health)
+
     def test_legacy_saved_story_links_remain_fallback_only(self):
         contract = json.loads((ROOT / "config/surface-navigation.v2.json").read_text(encoding="utf-8"))
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
