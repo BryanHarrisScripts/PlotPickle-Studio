@@ -179,8 +179,14 @@ class ReleaseSyncTests(unittest.TestCase):
                 out.parent.mkdir(parents=True, exist_ok=True)
                 out.write_bytes((ROOT / relative).read_bytes())
             readme = (root / "README.md").read_text()
-            (root / "README.md").write_text(readme.replace(
-                f"**{self.version} developer preview**" if self.version in ("3.0.5", "3.0.6", "3.0.7") else f"**Unpublished {self.version} candidate:**", "**Published release:**"))
+            if self.version == "3.0.8":
+                marker = f"**Unpublished {self.version} candidate**"
+            elif self.version in ("3.0.5", "3.0.6", "3.0.7"):
+                marker = f"**{self.version} developer preview**"
+            else:
+                marker = f"**Unpublished {self.version} candidate:**"
+            self.assertEqual(readme.count(marker), 1)
+            (root / "README.md").write_text(readme.replace(marker, "**Published release**"))
             wrong = audit_candidate(root, self.artifacts, self.version)
             self.assertEqual(wrong["source"], "failed")
             self.assertEqual(wrong["coordinatedRelease"], "blocked")

@@ -1962,12 +1962,12 @@
         "integration": false,
         "preservation": false
       },
-      "sourceFingerprint": "c61d71f746a0b283bb29c47983bc7fe0cf7bafba7fcecd050064bf6f9d5363f5",
+      "sourceFingerprint": "5cef7abf0e4020391b6bf52fdf9921b91028c34591696fcebd2bbb32fccf3ec1",
       "ownerReleaseApproval": "",
       "rollbackRef": "Keep v3.0.7-preview.1 and stable v3.0.0 unchanged. No deployment authorized.",
       "deploymentVerified": false,
       "evidence": "SHA-256 of the sorted portable skill sha256sum list, excluding the ledger. Fictional source-only validation, scene grouping, conversation draft and portable checkpoint checks passed. Hosted 3.0.8 acceptance, creator release approval and an independent account are pending.",
-      "recordDigest": "ace4d6bcb3f22ba2fd9fa4d685df3481434dda3f8aed417571284c6a41010933"
+      "recordDigest": "b73ec7e26291138c94f5c32a08e22b1275e9f93ffefea142b3d873da547efb4a"
     }
   ]
 }

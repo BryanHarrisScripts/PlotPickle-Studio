@@ -30,4 +30,4 @@ Use the existing portable `produce_editor.py audit-render --timeline TIMELINE --
 
 ## Apply within the established routes
 
-Make → Characters/Wardrobe/World/Storyboard and Motion; Edit → Editor/Voices/Foley/Music; Share → Pitch. Optional practice within existing Learn #105 and #109; review only the selected authorized source scope. No new menus, no second provider or extra API subscription. No generation from Learn, no file writes unless explicitly authorized, and no extra skill package. 
+Make → Characters/Wardrobe/World/Storyboard and Motion; Edit → Editor/Voices/Foley/Music; Share → Pitch. Optional practice within existing Learn #105 and #109; review only the selected authorized source scope. No new menus, no second provider or extra API subscription. No generation from Learn, no file writes unless explicitly authorized, and no extra skill package.
