@@ -24,3 +24,7 @@ Use this workflow only when both `studio_read_continuity_scenes` and `studio_com
 
 ## Sequence at a glance
 When the creator asks for a combined character and shot review, follow the [Sequence production board](../plotpickle-design/references/sequence-production-board.md). Compare character identity, wardrobe and prop transitions across the selected ordered shots using existing references and source evidence. Label intentional changes, review-required differences, and missing evidence separately. Do not force identical appearance through a source-supported change or fabricate a reference. The board is read-only, not approval or a new registry.
+
+## Long-form story integrity
+
+For an explicit before/after Block or chapter integrity check, use [Long-form story integrity](../plotpickle-creative/references/long-form-story-integrity.md) and Learn #108. Track supported character state, dramatic change and open setups/payoffs across authorized scope only. Do not automatically read wider source, impose a formula, rewrite or save; preserve Creator Control.

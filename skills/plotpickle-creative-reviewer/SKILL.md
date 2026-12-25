@@ -29,3 +29,7 @@ Let the creator select either candidate or neither and specify or approve a shor
 ## Screenplay craft calibration
 
 For screenplay craft critique, use the relevant lanes in [Screenplay craft calibration](../plotpickle-creative/references/screenplay-craft-calibration.md): revelation/evidence, choice/cost/consequence, visual meaning, repetition, dialogue leverage and intentional form. Protect a working creative choice; do not invent a flaw.
+
+## Long-form story integrity
+
+For an explicit before/after Block or chapter integrity check, use [Long-form story integrity](../plotpickle-creative/references/long-form-story-integrity.md) and Learn #108. Track supported character state, dramatic change and open setups/payoffs across authorized scope only. Do not automatically read wider source, impose a formula, rewrite or save; preserve Creator Control.

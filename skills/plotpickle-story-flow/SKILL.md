@@ -30,3 +30,7 @@ At generation completion, after transfer or approved image changes, and before P
 ## Mandatory image truth gate (v2.0.43)
 
 The Storyboard → Visuals step MUST read `../plotpickle-image-production/SKILL.md` and `../plotpickle-truth-gate/SKILL.md` before continuing a shot or five-shot batch. First reopen actual screenplay/PPF, approved reference image bytes and preceding shot; run source/shot preflight. Never combine five requested shots into one generated storyboard image. Inspect each returned original for identity, action, vehicle, location, single-frame composition and source alignment before listing it as usable. A drifted attempt never advances the continuation pointer; a Library filename is never a native PPF Lock receipt. This is production logic only; it changes no approved HOME or Surface Library layout.
+
+## Long-form story integrity
+
+For an explicit before/after Block or chapter integrity check, use [Long-form story integrity](../plotpickle-creative/references/long-form-story-integrity.md) and Learn #108. Track supported character state, dramatic change and open setups/payoffs across authorized scope only. Do not automatically read wider source, impose a formula, rewrite or save; preserve Creator Control.

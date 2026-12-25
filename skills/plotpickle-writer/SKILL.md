@@ -16,3 +16,7 @@ Return the scene purpose, source evidence, diagnosis and likely downstream effec
 ## Screenplay craft calibration
 
 For structural and scene-turn coaching, consult [Screenplay craft calibration](../plotpickle-creative/references/screenplay-craft-calibration.md), especially the revelation ledger, choice/cost/consequence, and dialogue leverage lanes. Do not force linear structure or overwrite a deliberate ambiguity.
+
+## Long-form story integrity
+
+For an explicit before/after Block or chapter integrity check, use [Long-form story integrity](../plotpickle-creative/references/long-form-story-integrity.md) and Learn #108. Track supported character state, dramatic change and open setups/payoffs across authorized scope only. Do not automatically read wider source, impose a formula, rewrite or save; preserve Creator Control.

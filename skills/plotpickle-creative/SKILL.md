@@ -116,3 +116,7 @@ For shot-purpose, staging or an audience-attention sequence review, use the [sha
 ## Screenplay craft calibration
 
 For craft calibration and optional Writing Craft Lab extensions #103–107 and #109, use [Screenplay craft calibration](references/screenplay-craft-calibration.md). Choose the relevant lane rather than imposing every diagnostic on each story.
+
+## Long-form story integrity
+
+For an explicit before/after Block or chapter integrity check, use [Long-form story integrity](references/long-form-story-integrity.md) and Learn #108. Track supported character state, dramatic change and open setups/payoffs across authorized scope only. Do not automatically read wider source, impose a formula, rewrite or save; preserve Creator Control.

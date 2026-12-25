@@ -34,3 +34,7 @@ Use [synthetic acceptance cases](references/acceptance-cases.md) to evaluate the
 ## Screenplay craft calibration
 
 For reveal fairness and changing visual/sonic motifs, use lanes 1 and 3 of [Screenplay craft calibration](../plotpickle-creative/references/screenplay-craft-calibration.md). Track what viewers know versus character beliefs, and how an observable echo earns new meaning.
+
+## Long-form story integrity
+
+For an explicit before/after Block or chapter integrity check, use [Long-form story integrity](../plotpickle-creative/references/long-form-story-integrity.md) and Learn #108. Track supported character state, dramatic change and open setups/payoffs across authorized scope only. Do not automatically read wider source, impose a formula, rewrite or save; preserve Creator Control.

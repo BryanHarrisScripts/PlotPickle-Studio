@@ -519,6 +519,21 @@ export const INTEGRATED_LEARN_TOPICS = [
             ]
           },
           {
+            "heading": "Optional practice: Long-form Story Integrity Check",
+            "paragraphs": [
+              "For a long screenplay, series, or novel, use the Story Bible and selected source to keep character state, pacing, open setups and consequences coherent across units. Choose a structure lens only when it helps the intended story: a broad act arc, return-with-change loop, tension curve, journey or flexible beat map. No obligatory twist, cliffhanger, fixed pacing marks or single formula.",
+              "Before the selected Block or chapter, note source revision and scope, the current goal/knowledge/relationship of each relevant character, one open setup, intended resistance and consequential turn. After it, compare actual changes, what the audience now knows, whether repetition earns its space, which promises are advanced or paid off, and what the next unit inherits. Preserve intentional ambiguity, quiet recovery and earned character change.",
+              "Use existing Story Bible and outline evidence only within authorized scope. Mark unsupported history, payoff or relationship as unknown; distinguish a stated claim, depicted action, proposal and confirmed fact. If earlier/later evidence is needed, ask before expanding scope. No automatic project scans, edits, scores, duplicate required files or source writes."
+            ]
+          },
+          {
+            "heading": "Original two-unit integrity scenario",
+            "paragraphs": [
+              "A caretaker refuses to surrender the only key to a community hall because a memorial gathering was promised. Later, they hand someone the key after learning the building may flood. Another volunteer claims the basement has been cleared, but no one has seen it. A fragile photograph was shown on a basement shelf; no later scene is available.",
+              "Track what changed, what cost or tension remains, which claim is not confirmed and which setup is still open. What is the smallest evidence-grounded question for the next scene? A motivated change is not automatically inconsistency, and no ending evidence means payoff is unknown."
+            ]
+          },
+          {
             "heading": "Coach me",
             "paragraphs": [
               "What is the smallest decision you can postpone without breaking the next beat?",
@@ -547,8 +562,8 @@ export const INTEGRATED_LEARN_TOPICS = [
           "Inventing missing screenplay context or forcing a single interpretation.",
           "Treating an unsaved exercise as an approved edit."
         ],
-        "exercise": "Record one working question, two plausible options in neutral terms and one small next task that does not depend on the answer. What would let you select an option later?",
-        "apply": "Learn → Writing Craft Lab; contextual link: Develop → Treatment / Screenplay. Choose Coach me or Open exercise explicitly. Recheck exact account, source revision and selected scope; stage an editable unsent draft only after explicit consent. Never change source, Save, Lock, generate or spend automatically.",
+        "exercise": "Record one working question, two plausible options in neutral terms and one small next task that does not depend on the answer. What would let you select an option later? Optional long-form Story Integrity Check: for the original two-unit caretaker case, record the opening state, observed change, unverified claim, open photograph setup and possible next-unit question. Preserve the motivated key handoff; do not decide its payoff without evidence.",
+        "apply": "Learn → Writing Craft Lab #108; contextual link: Storyboard → Develop → Story / Structure / Bible / Treatment / Screenplay. Select #108 Long-form Story Integrity Check explicitly within the existing Craft Lab. Reverify exact account/source/scope, stage editable unsent draft only after explicit consent. No automatic rewrite, Save, Lock, generation or spend.",
         "tags": [
           "original practice",
           "writing craft lab",
@@ -559,7 +574,10 @@ export const INTEGRATED_LEARN_TOPICS = [
           "number": 108,
           "path": "PlotPickle Studio original Writing Craft Lab candidate"
         },
-        "sources": []
+        "sources": [],
+        "storyboardContext": {
+          "prompt": "Optional Long-form Story Integrity Check: do not replace earlier choices; begin with the #108 blocked-decision exercise if desired. Fictional optional case: A caretaker guards a community hall key for a promised memorial, then gives it away after a flood warning. A volunteer claims the basement is clear, but no one sees it; an earlier fragile photograph on a basement shelf has no later scene yet. For a selected real Block, use only the authorized scope and existing permitted Story Bible evidence; ask before expanding earlier or later scope. Before: identify a suitable flexible structure lens, current character goal/voice/knowledge/relationship, open setup, resistance and intended consequence. After: compare actual changes in character, tension, pacing and audience knowledge; distinguish claims from facts, track open/advanced/paid-off/intentionally unresolved/unknown promises, and the next-unit handoff. Preserve earned changes, quiet beats and nonlinear presentation; no forced cliffhanger or beat timing. If prior/future evidence is absent, label it unknown, not missing globally. Return an unsaved Protect/Test/Ask note; no replacement text or save."
+        }
       },
       {
         "id": "revision-loss-test-lab",
