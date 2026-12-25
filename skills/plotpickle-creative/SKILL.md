@@ -112,3 +112,7 @@ For a learner asking how the character sheet relates to sequential images, use t
 ## Cinematic craft pass
 
 For shot-purpose, staging or an audience-attention sequence review, use the [shared craft pass](references/cinematic-shot-and-sequence-review.md). Writing Craft Lab #105 and #109 contain optional linked exercises. Keep source integrity, creator control and the established scoring rubric unchanged.
+
+## Screenplay craft calibration
+
+For craft calibration and optional Writing Craft Lab extensions #103–107 and #109, use [Screenplay craft calibration](references/screenplay-craft-calibration.md). Choose the relevant lane rather than imposing every diagnostic on each story.

@@ -42,3 +42,7 @@ Run `python3 scripts/test-reports.py` for structural and safety coverage; also c
 ## Production > Handoff and asset completeness
 
 Route asset storage, transfer gaps, source/character/world review and readiness questions to `../plotpickle-assets/references/asset-handoff.md`. Generate a current scoped report with `../plotpickle-assets/scripts/asset-handoff.py`. Show transfer completeness separately from approval, Save/Lock and editor readiness. Read the newest actual receipts; historical bundled The Third Bell inventories are not live status. Explain each blocker and the exact shot/cue needing attention. Unknown visual continuity requires review; do not invent a wrong-character diagnosis from a file hash.
+
+## Screenplay craft calibration
+
+When explicitly scoring a screenplay, use [Screenplay craft calibration](../plotpickle-creative/references/screenplay-craft-calibration.md) for evidence and form-aware diagnostics, not as an additional score or weight. Keep the existing rubric exact; mark familiar-reader limits, incomplete evidence and avoid double-counting.

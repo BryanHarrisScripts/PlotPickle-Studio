@@ -30,3 +30,7 @@ Use Elara's [Creator Control contract](../plotpickle-elara/references/creator-co
 State pinned scope/revision or excerpt status. For each selected lane provide concise evidence (page, passage/scene if available), diagnosis, why it matters, and one question for the writer. Distinguish credible strengths, actual problems, and limits. For coaching choose one question, wait for an answer, then guide with hints; do not grade or prescribe a replacement. For full audits include a compact theme argument map, tone progression, and motif/echo ledger only where supported. If material is missing, say so and ask what to examine next. No numerical scores, no invented canon, no unsolicited rewriting, no project mutations.
 
 Use [synthetic acceptance cases](references/acceptance-cases.md) to evaluate the read-only boundary and craft judgment. They are tests, not screenplay source material.
+
+## Screenplay craft calibration
+
+For reveal fairness and changing visual/sonic motifs, use lanes 1 and 3 of [Screenplay craft calibration](../plotpickle-creative/references/screenplay-craft-calibration.md). Track what viewers know versus character beliefs, and how an observable echo earns new meaning.

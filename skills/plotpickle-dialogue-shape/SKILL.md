@@ -46,3 +46,7 @@ Open [the block map and readback sheet](references/block-map.md) for a multi-Blo
 - For examples, see [original practice fixtures](references/practice-fixtures.md). In PlotPickle, this complements Learn 34 (Voiceprint), 65–72 (Dialogue), and 99 (dramatic change). It is a reading and revision tool, separate from the scoring rubric.
 
 For a rehearsal on the existing words, use the Director’s [Actor Pass](../plotpickle-director/references/actor-pass.md). It tests performance, not voice distinctiveness, and does not replace this dialogue diagnosis.
+
+## Screenplay craft calibration
+
+For a dialogue diagnostic that goes beyond distinctive voices or length, use lane 5 of [Screenplay craft calibration](../plotpickle-creative/references/screenplay-craft-calibration.md). Map competing intentions, changing leverage, withheld information, nonverbal replies and the effect of a recurring exchange before judging or proposing any change. Learn #107 provides a read-only practice pass.

@@ -44,10 +44,18 @@ export const INTEGRATED_LEARN_TOPICS = [
             ]
           },
           {
+            "heading": "Optional craft calibration: observation, belief and testimony",
+            "points": [
+              "Separate what physically happens from a witness or character’s account and the audience’s inference. Compare event chronology with order of disclosure.",
+              "In the fictional ticket exercise, what is observed, what is merely plausible and what later evidence would distinguish the possibilities? Leave useful uncertainty intact."
+            ]
+          },
+          {
             "heading": "Coach me",
             "paragraphs": [
               "Which detail is observable in the selected passage, and which meaning are you supplying yourself?",
-              "Ask one question at a time. Offer a hint only if needed. Critique or coach without rewriting."
+              "Ask one question at a time. Offer a hint only if needed. Critique or coach without rewriting.",
+              "Optional craft calibration: Which part is an observed fact, a character’s belief, a witness claim or a viewer inference, and what evidence would resolve a consequential gap?"
             ]
           }
         ],
@@ -72,7 +80,7 @@ export const INTEGRATED_LEARN_TOPICS = [
           "Inventing missing screenplay context or forcing a single interpretation.",
           "Treating an unsaved exercise as an approved edit."
         ],
-        "exercise": "Make a three-column evidence ledger (visible / inferred / unknown) for the passenger. Pick one unknown that is valuable to keep and one that might need clarification. Explain why; do not draft replacement prose.",
+        "exercise": "Make a three-column evidence ledger (visible / inferred / unknown) for the passenger. Pick one unknown that is valuable to keep and one that might need clarification. Explain why; do not draft replacement prose. Optional craft calibration: Which part is an observed fact, a character’s belief, a witness claim or a viewer inference, and what evidence would resolve a consequential gap?",
         "apply": "Learn → Writing Craft Lab; contextual link: Develop → Screenplay. Choose Coach me or Open exercise explicitly. Recheck exact account, source revision and selected scope; stage an editable unsent draft only after explicit consent. Never change source, Save, Lock, generate or spend automatically.",
         "tags": [
           "original practice",
@@ -84,7 +92,10 @@ export const INTEGRATED_LEARN_TOPICS = [
           "number": 103,
           "path": "PlotPickle Studio original Writing Craft Lab candidate"
         },
-        "sources": []
+        "sources": [],
+        "storyboardContext": {
+          "prompt": "Which detail is observable in the selected passage, and which meaning are you supplying yourself? Optional craft calibration: Which part is an observed fact, a character’s belief, a witness claim or a viewer inference, and what evidence would resolve a consequential gap? Use exact selected source or the original fictional case. Read-only; no replacement text or save."
+        }
       },
       {
         "id": "reader-expectation-lab",
@@ -122,10 +133,18 @@ export const INTEGRATED_LEARN_TOPICS = [
             ]
           },
           {
+            "heading": "Optional craft calibration: earned revelation and unconventional form",
+            "points": [
+              "Build a brief ledger of event, character knowledge, audience knowledge or suspicion, later reveal and changed meaning. A later answer should make earlier clues coherent without necessarily being obvious.",
+              "Distinguish purposeful nonlinear order, contested viewpoints, deliberate ambiguity and installment closure from a genuine missing causal link. Name the local promise and what must remain unresolved."
+            ]
+          },
+          {
             "heading": "Coach me",
             "paragraphs": [
               "Before seeing the next passage, what one question would you carry forward?",
-              "Ask one question at a time. Offer a hint only if needed. Critique or coach without rewriting."
+              "Ask one question at a time. Offer a hint only if needed. Critique or coach without rewriting.",
+              "Optional craft calibration: What does the audience know or suspect now, what do the characters believe, and how could later evidence fairly change that reading without forcing chronology or eliminating deliberate ambiguity?"
             ]
           }
         ],
@@ -150,7 +169,7 @@ export const INTEGRATED_LEARN_TOPICS = [
           "Inventing missing screenplay context or forcing a single interpretation.",
           "Treating an unsaved exercise as an approved edit."
         ],
-        "exercise": "Name the first audience question and the new question at the cupboard. Give two plausible readings, then identify the detail that licenses each. Say whether the delay helps the promise.",
+        "exercise": "Name the first audience question and the new question at the cupboard. Give two plausible readings, then identify the detail that licenses each. Say whether the delay helps the promise. Optional craft calibration: What does the audience know or suspect now, what do the characters believe, and how could later evidence fairly change that reading without forcing chronology or eliminating deliberate ambiguity?",
         "apply": "Learn → Writing Craft Lab; contextual link: Develop → Story / Structure. Choose Coach me or Open exercise explicitly. Recheck exact account, source revision and selected scope; stage an editable unsent draft only after explicit consent. Never change source, Save, Lock, generate or spend automatically.",
         "tags": [
           "original practice",
@@ -162,7 +181,10 @@ export const INTEGRATED_LEARN_TOPICS = [
           "number": 104,
           "path": "PlotPickle Studio original Writing Craft Lab candidate"
         },
-        "sources": []
+        "sources": [],
+        "storyboardContext": {
+          "prompt": "Before seeing the next passage, what one question would you carry forward? Optional craft calibration: What does the audience know or suspect now, what do the characters believe, and how could later evidence fairly change that reading without forcing chronology or eliminating deliberate ambiguity? Use exact selected source or the original fictional case. Read-only; no replacement text or save."
+        }
       },
       {
         "id": "screen-evidence-lab",
@@ -215,10 +237,18 @@ export const INTEGRATED_LEARN_TOPICS = [
             ]
           },
           {
+            "heading": "Optional craft calibration: nonverbal meaning and visual echoes",
+            "points": [
+              "Track one observable gesture, garment, prop, silence or action and the possible information or feeling it conveys. A later occurrence may change its meaning rather than repeat it.",
+              "Compare the visible action with an explanatory line: what would words add, and what might they merely repeat? Do not infer a universal symbol or claim a planned shot has been rendered."
+            ]
+          },
+          {
             "heading": "Coach me",
             "paragraphs": [
               "What does a viewer need to see in this exact action, and what should remain unseen?",
-              "Ask one question at a time. Offer a hint only if needed. Critique or coach without rewriting."
+              "Ask one question at a time. Offer a hint only if needed. Critique or coach without rewriting.",
+              "Optional craft calibration: Which gesture, object, wardrobe detail or silence communicates the choice or relationship, and how could a later occurrence change its meaning? Separate source, inference, planned framing and verified shot."
             ]
           }
         ],
@@ -243,7 +273,7 @@ export const INTEGRATED_LEARN_TOPICS = [
           "Inventing missing screenplay context or forcing a single interpretation.",
           "Treating an unsaved exercise as an approved edit."
         ],
-        "exercise": "Describe the difference in reader/viewer knowledge between the two emphases. Which best supports a chosen intention? If no verified image is available, label these as planned alternatives, not observed frames. Optional extension: identify the shot’s contribution, one observable detail and how the frame directs attention. Compare a static frame to a planned move without changing the action or generating a frame. Optional motion revision: using only the fictional cyclist plan in the revision section, identify one permitted visual change and the source elements that must stay unchanged. Explain what a future reviewer would need to verify; no generation.",
+        "exercise": "Describe the difference in reader/viewer knowledge between the two emphases. Which best supports a chosen intention? If no verified image is available, label these as planned alternatives, not observed frames. Optional extension: identify the shot’s contribution, one observable detail and how the frame directs attention. Compare a static frame to a planned move without changing the action or generating a frame. Optional motion revision: using only the fictional cyclist plan in the revision section, identify one permitted visual change and the source elements that must stay unchanged. Explain what a future reviewer would need to verify; no generation. Optional craft calibration: Which gesture, object, wardrobe detail or silence communicates the choice or relationship, and how could a later occurrence change its meaning? Separate source, inference, planned framing and verified shot.",
         "apply": "Learn → Writing Craft Lab; contextual link: Storyboard → Make → Storyboard. Choose Coach me or Open exercise explicitly. Recheck exact account, source revision and selected scope; stage an editable unsent draft only after explicit consent. Never change source, Save, Lock, generate or spend automatically.",
         "tags": [
           "original practice",
@@ -268,7 +298,7 @@ export const INTEGRATED_LEARN_TOPICS = [
           }
         ],
         "storyboardContext": {
-          "prompt": "What does a viewer need to see in this exact action, what should remain unseen, and what dramatic contribution does the proposed or verified shot make? Distinguish observed source evidence from possible readings. Compare static framing with any motivated move; retain approved identity, wardrobe and geography. No media generation or modification."
+          "prompt": "What does a viewer need to see in this exact action, what should remain unseen, and what dramatic contribution does the proposed or verified shot make? Distinguish observed source evidence from possible readings. Compare static framing with any motivated move; retain approved identity, wardrobe and geography. No media generation or modification. Optional craft calibration: Which gesture, object, wardrobe detail or silence communicates the choice or relationship, and how could a later occurrence change its meaning? Separate source, inference, planned framing and verified shot. Use exact selected source or the original fictional case. Read-only; no replacement text or save."
         },
         "motionRevisionContext": {
           "prompt": "Prepare an unsaved controlled clip-revision prompt only after identifying the exact authorized shot and original clip asset/version. Ask which single visual change is wanted and what must stay unchanged. If no exact original bytes and source pin are accessible, ask for the clip rather than inventing observed motion or timing. Use the six sections Source, Preserve, Change, Timing, Audio, Continuity and acceptance. Retain measured duration and 24 fps where applicable; do not pad a three-second shot. Default to retaining existing authorized original audio or silence; no reconstruction or new audio. No provider call, upload, render, Save, Lock, overwrite or generation; return editable prompt text only."
@@ -310,10 +340,18 @@ export const INTEGRATED_LEARN_TOPICS = [
             ]
           },
           {
+            "heading": "Optional craft calibration: choice, price and downstream consequence",
+            "points": [
+              "For the hinge, identify goal, resistance, actual choice, cost or risk, and changed condition. Ask what would still happen without that choice.",
+              "Who else has an independent objective and makes a real decision? Do not assume a character has agency merely because the event happens to them."
+            ]
+          },
+          {
             "heading": "Coach me",
             "paragraphs": [
               "If this one choice had not happened, what would the next scene lose?",
-              "Ask one question at a time. Offer a hint only if needed. Critique or coach without rewriting."
+              "Ask one question at a time. Offer a hint only if needed. Critique or coach without rewriting.",
+              "Optional craft calibration: Who chooses what, at what cost, how does it change their or another character’s options, and what downstream result would disappear if that choice were removed?"
             ]
           }
         ],
@@ -338,7 +376,7 @@ export const INTEGRATED_LEARN_TOPICS = [
           "Inventing missing screenplay context or forcing a single interpretation.",
           "Treating an unsaved exercise as an approved edit."
         ],
-        "exercise": "Name the condition that changes and remove only the receipt-keeping decision in your hypothetical version. What later obligation or uncertainty might disappear? Is the hinge meaningful even without confrontation?",
+        "exercise": "Name the condition that changes and remove only the receipt-keeping decision in your hypothetical version. What later obligation or uncertainty might disappear? Is the hinge meaningful even without confrontation? Optional craft calibration: Who chooses what, at what cost, how does it change their or another character’s options, and what downstream result would disappear if that choice were removed?",
         "apply": "Learn → Writing Craft Lab; contextual link: Develop → Structure / Screenplay. Choose Coach me or Open exercise explicitly. Recheck exact account, source revision and selected scope; stage an editable unsent draft only after explicit consent. Never change source, Save, Lock, generate or spend automatically.",
         "tags": [
           "original practice",
@@ -350,7 +388,10 @@ export const INTEGRATED_LEARN_TOPICS = [
           "number": 106,
           "path": "PlotPickle Studio original Writing Craft Lab candidate"
         },
-        "sources": []
+        "sources": [],
+        "storyboardContext": {
+          "prompt": "If this one choice had not happened, what would the next scene lose? Optional craft calibration: Who chooses what, at what cost, how does it change their or another character’s options, and what downstream result would disappear if that choice were removed? Use exact selected source or the original fictional case. Read-only; no replacement text or save."
+        }
       },
       {
         "id": "dialogue-breath-test-lab",
@@ -388,10 +429,19 @@ export const INTEGRATED_LEARN_TOPICS = [
             ]
           },
           {
+            "heading": "Optional craft calibration: dialogue as changing leverage",
+            "points": [
+              "Map each speaker’s immediate objective, what they can control or withhold, the spoken request versus private need, resistance, changed tactic and changed relationship or next action. Distinctive voices are about priorities, not catchphrases.",
+              "An avoidance, refusal, action or meaningful pause can answer without speech. Ask whether a technical fact or explicit explanation changes a decision, or merely repeats what is already evident.",
+              "If the same conversation returns later, compare each speaker’s knowledge, strategy and intention. Keep deliberate silence or delay where it creates dramatic work; do not require a turn on every line."
+            ]
+          },
+          {
             "heading": "Coach me",
             "paragraphs": [
               "Where does the exchange ask an actor to change intention, without changing a word?",
-              "Ask one question at a time. Offer a hint only if needed. Critique or coach without rewriting."
+              "Ask one question at a time. Offer a hint only if needed. Critique or coach without rewriting.",
+              "Optional craft calibration: What does each speaker want, hide or control; how do words, avoidance, gesture or silence shift leverage; and what changes by the end? If repeated later, what new intention or knowledge changes the exchange?"
             ]
           }
         ],
@@ -416,7 +466,7 @@ export const INTEGRATED_LEARN_TOPICS = [
           "Inventing missing screenplay context or forcing a single interpretation.",
           "Treating an unsaved exercise as an approved edit."
         ],
-        "exercise": "Try a practical repair reading and a withheld-information reading. Mark one pause that changes what you believe the speakers want. Identify a performance question rather than writing alternative dialogue.",
+        "exercise": "Try a practical repair reading and a withheld-information reading. Mark one pause that changes what you believe the speakers want. Identify a performance question rather than writing alternative dialogue. Optional craft calibration: What does each speaker want, hide or control; how do words, avoidance, gesture or silence shift leverage; and what changes by the end? If repeated later, what new intention or knowledge changes the exchange?",
         "apply": "Learn → Writing Craft Lab; contextual link: Develop → Screenplay / Edit → Voices. Choose Coach me or Open exercise explicitly. Recheck exact account, source revision and selected scope; stage an editable unsent draft only after explicit consent. Never change source, Save, Lock, generate or spend automatically.",
         "tags": [
           "original practice",
@@ -428,7 +478,10 @@ export const INTEGRATED_LEARN_TOPICS = [
           "number": 107,
           "path": "PlotPickle Studio original Writing Craft Lab candidate"
         },
-        "sources": []
+        "sources": [],
+        "storyboardContext": {
+          "prompt": "Where does the exchange ask an actor to change intention, without changing a word? Optional craft calibration: What does each speaker want, hide or control; how do words, avoidance, gesture or silence shift leverage; and what changes by the end? If repeated later, what new intention or knowledge changes the exchange? Use exact selected source or the original fictional case. Read-only; no replacement text or save."
+        }
       },
       {
         "id": "draft-momentum-lab",
@@ -551,10 +604,18 @@ export const INTEGRATED_LEARN_TOPICS = [
             ]
           },
           {
+            "heading": "Optional craft calibration: dramatic repetition and changed state",
+            "points": [
+              "Compare repeated beats across knowledge, objective, tactic, stake, emotional condition, allegiance or meaning. A repeated scene can be purposeful when its dramatic job changes.",
+              "Test a hypothetical omission only in words. Record what would be lost, including setup, rhythm and emotional preparation. Judge action by consequence rather than activity or fixed retention percentages."
+            ]
+          },
+          {
             "heading": "Coach me",
             "paragraphs": [
               "What unique work might this repeated detail do at the second occurrence?",
-              "Ask one question at a time. Offer a hint only if needed. Critique or coach without rewriting."
+              "Ask one question at a time. Offer a hint only if needed. Critique or coach without rewriting.",
+              "Optional craft calibration: Compare each occurrence for changed knowledge, intention, stakes, relationship or meaning. What would removing it lose? Preserve useful repetition or deliberate holds; do not cut or change source."
             ]
           }
         ],
@@ -579,7 +640,7 @@ export const INTEGRATED_LEARN_TOPICS = [
           "Inventing missing screenplay context or forcing a single interpretation.",
           "Treating an unsaved exercise as an approved edit."
         ],
-        "exercise": "Give one reason to retain and one reason to question the second flag check. Identify the evidence that would decide the matter. Keep both occurrences for now. Optional extension: make an opening/transition/ending attention ledger. Identify one deliberate repetition or hold and compare the potential gain and loss of removing it in words only.",
+        "exercise": "Give one reason to retain and one reason to question the second flag check. Identify the evidence that would decide the matter. Keep both occurrences for now. Optional extension: make an opening/transition/ending attention ledger. Identify one deliberate repetition or hold and compare the potential gain and loss of removing it in words only. Optional craft calibration: Compare each occurrence for changed knowledge, intention, stakes, relationship or meaning. What would removing it lose? Preserve useful repetition or deliberate holds; do not cut or change source.",
         "apply": "Learn → Writing Craft Lab; contextual link: Develop → Screenplay / Storyboard → Edit → Editor. Choose Coach me or Open exercise explicitly. Recheck exact account, source revision and selected scope; stage an editable unsent draft only after explicit consent. Never change source, Save, Lock, generate or spend automatically.",
         "tags": [
           "original practice",
@@ -604,7 +665,7 @@ export const INTEGRATED_LEARN_TOPICS = [
           }
         ],
         "storyboardContext": {
-          "prompt": "What unique work might this repeated detail do? Review the selected sequence in its exact order, record the opening question, the information or emotional change at a transition, and the end state. Compare the gains and losses of a hypothetical omission; preserve deliberate holds, ambiguity and repetition. Mark timing unknown without actual footage; do not cut or modify media."
+          "prompt": "What unique work might this repeated detail do? Review the selected sequence in its exact order, record the opening question, the information or emotional change at a transition, and the end state. Compare the gains and losses of a hypothetical omission; preserve deliberate holds, ambiguity and repetition. Mark timing unknown without actual footage; do not cut or modify media. Optional craft calibration: Compare each occurrence for changed knowledge, intention, stakes, relationship or meaning. What would removing it lose? Preserve useful repetition or deliberate holds; do not cut or change source. Use exact selected source or the original fictional case. Read-only; no replacement text or save."
         }
       },
       {

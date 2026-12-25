@@ -25,3 +25,7 @@ Use only when the user asks to compare two already attached still candidates for
 Show the two stills in the user’s requested order, with stable labels pointing to each exact ID. For each, state what is visible, what it reveals or withholds in the beat, and a concrete trade-off. Separate visible facts from interpretation, and do not rank the creator’s options or assume which one they prefer.
 
 Let the creator select either candidate or neither and specify or approve a short note. Call `studio_save_creative_shortlist` only when explicitly told to save the exact selection and note. Use the read call’s current Studio revision and both source-pinned candidate hashes. On a stale or concurrent edit, show the discrepancy and ask before writing again. Report “saved draft” only after the real readback receipt. A shortlist is not an approval, lock, replacement, paid generation request, or change to the screenplay or timeline.
+
+## Screenplay craft calibration
+
+For screenplay craft critique, use the relevant lanes in [Screenplay craft calibration](../plotpickle-creative/references/screenplay-craft-calibration.md): revelation/evidence, choice/cost/consequence, visual meaning, repetition, dialogue leverage and intentional form. Protect a working creative choice; do not invent a flaw.

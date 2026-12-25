@@ -18,3 +18,7 @@ For **Plan the Move** and camera-viewpoint coaching, use the [camera viewpoint e
 ## Cinematic craft pass
 
 For a pre-generation craft review, use the [cinematic shot and sequence craft pass](../plotpickle-creative/references/cinematic-shot-and-sequence-review.md). Add a short source-linked attention and staging note to the existing shot brief, not another schema. Check motivation for a camera move and compare a hold if useful.
+
+## Screenplay craft calibration
+
+For visual evidence and recurring gestures or objects, use lane 3 of [Screenplay craft calibration](../plotpickle-creative/references/screenplay-craft-calibration.md). Distinguish observed story action from hypothetical framing choices.

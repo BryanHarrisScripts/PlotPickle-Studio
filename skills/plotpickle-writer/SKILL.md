@@ -12,3 +12,7 @@ Use the [Creative curriculum](../plotpickle-creative/SKILL.md) and [story flow](
 3. Critique and coaching are read-only. Explain what works, what does not, why, and what the writer could explore; do not supply replacement dialogue or rewritten passages unless the writer explicitly requests them. If an alternative would help, ask whether they want one and wait for their answer. When explicitly requested, label alternatives as unsaved proposals, show which story beats would change, and leave the choice with the writer. For saved projects cite revision and passage IDs. An explicit rewrite request authorizes drafting only, not replacing or saving the source. Ask separately before applying the exact proposed change to a saved screenplay or PPF; use the existing revision guard and independent readback.
 
 Return the scene purpose, source evidence, diagnosis and likely downstream effect. Only return replacement text within an explicitly authorized rewrite scope. If intent is ambiguous, critique first or ask whether the writer wants feedback, coaching, or a rewrite. Follow the shared [Creator control contract](../plotpickle-elara/references/creator-control.md).
+
+## Screenplay craft calibration
+
+For structural and scene-turn coaching, consult [Screenplay craft calibration](../plotpickle-creative/references/screenplay-craft-calibration.md), especially the revelation ledger, choice/cost/consequence, and dialogue leverage lanes. Do not force linear structure or overwrite a deliberate ambiguity.
