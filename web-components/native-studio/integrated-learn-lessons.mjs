@@ -6,7 +6,7 @@ export const INTEGRATED_LEARN_TOPICS = [
       "title": "Writing Craft Lab"
     },
     "lessonCount": 8,
-    "sourceCount": 0,
+    "sourceCount": 2,
     "lessons": [
       {
         "id": "precision-inference-lab",
@@ -200,6 +200,13 @@ export const INTEGRATED_LEARN_TOPICS = [
             ]
           },
           {
+            "heading": "Optional cinematic shot pass",
+            "paragraphs": [
+              "Before requesting a frame or directing motion, identify the dramatic contribution of this action: what changes for the viewer, if anything? Choose a source-backed physical detail and an attention target. Compare a moving camera with a static frame; a move must serve the intended experience, not just decorate the shot.",
+              "If the character’s intent or the image is unknown, label it unknown. Screen evidence supports an interpretation; it does not prove psychology. Preserve exact approved identity, wardrobe, geography and action. A purposeful hold or opening orientation may be enough. These are proposals only."
+            ]
+          },
+          {
             "heading": "Coach me",
             "paragraphs": [
               "What does a viewer need to see in this exact action, and what should remain unseen?",
@@ -228,7 +235,7 @@ export const INTEGRATED_LEARN_TOPICS = [
           "Inventing missing screenplay context or forcing a single interpretation.",
           "Treating an unsaved exercise as an approved edit."
         ],
-        "exercise": "Describe the difference in reader/viewer knowledge between the two emphases. Which best supports a chosen intention? If no verified image is available, label these as planned alternatives, not observed frames.",
+        "exercise": "Describe the difference in reader/viewer knowledge between the two emphases. Which best supports a chosen intention? If no verified image is available, label these as planned alternatives, not observed frames. Optional extension: identify the shot’s contribution, one observable detail and how the frame directs attention. Compare a static frame to a planned move without changing the action or generating a frame.",
         "apply": "Learn → Writing Craft Lab; contextual link: Storyboard → Make → Storyboard. Choose Coach me or Open exercise explicitly. Recheck exact account, source revision and selected scope; stage an editable unsent draft only after explicit consent. Never change source, Save, Lock, generate or spend automatically.",
         "tags": [
           "original practice",
@@ -240,7 +247,21 @@ export const INTEGRATED_LEARN_TOPICS = [
           "number": 105,
           "path": "PlotPickle Studio original Writing Craft Lab candidate"
         },
-        "sources": []
+        "sources": [
+          {
+            "id": "craft-lab-visual-skills-dramaturgy",
+            "title": "Visual Skills: cinematic dramaturgy",
+            "publisher": "Serge Shima — Visual Skills",
+            "kind": "teaching",
+            "url": "https://github.com/smixs/visual-skills/blob/df65a20f68f46ec36314a0b77fbf446da86b1f23/video/references/dramaturgy.md",
+            "scopeNote": "CC BY 4.0 adaptation; craft guidance, not evidence of model capability or a mandatory rule.",
+            "content": "Informed the optional shot-purpose and camera/staging review. PlotPickle adapts the approach for source-pinned planning and intentional stillness.",
+            "usage": "Adapted with attribution: Serge Shima — https://github.com/smixs/visual-skills; CC BY 4.0 https://creativecommons.org/licenses/by/4.0/."
+          }
+        ],
+        "storyboardContext": {
+          "prompt": "What does a viewer need to see in this exact action, what should remain unseen, and what dramatic contribution does the proposed or verified shot make? Distinguish observed source evidence from possible readings. Compare static framing with any motivated move; retain approved identity, wardrobe and geography. No media generation or modification."
+        }
       },
       {
         "id": "scene-hinge-lab",
@@ -512,6 +533,13 @@ export const INTEGRATED_LEARN_TOPICS = [
             ]
           },
           {
+            "heading": "Optional sequence attention pass",
+            "paragraphs": [
+              "Review the actual selected sequence in order, or label it as a plan when footage is absent. At the opening, transitions and final action, record what a viewer may know, anticipate or feel. Compare emotion and narrative function first, then rhythm, attention and geographic clarity.",
+              "Test in words what removing a detail or hold might gain and what it could cost. Do not assume repeated images or deliberate pauses are flaws. Identify the intended high point and final action only if evidence supports them. Do not cut, trim, overwrite or invent media; measured timing requires actual footage."
+            ]
+          },
+          {
             "heading": "Coach me",
             "paragraphs": [
               "What unique work might this repeated detail do at the second occurrence?",
@@ -540,7 +568,7 @@ export const INTEGRATED_LEARN_TOPICS = [
           "Inventing missing screenplay context or forcing a single interpretation.",
           "Treating an unsaved exercise as an approved edit."
         ],
-        "exercise": "Give one reason to retain and one reason to question the second flag check. Identify the evidence that would decide the matter. Keep both occurrences for now.",
+        "exercise": "Give one reason to retain and one reason to question the second flag check. Identify the evidence that would decide the matter. Keep both occurrences for now. Optional extension: make an opening/transition/ending attention ledger. Identify one deliberate repetition or hold and compare the potential gain and loss of removing it in words only.",
         "apply": "Learn → Writing Craft Lab; contextual link: Develop → Screenplay / Storyboard → Edit → Editor. Choose Coach me or Open exercise explicitly. Recheck exact account, source revision and selected scope; stage an editable unsent draft only after explicit consent. Never change source, Save, Lock, generate or spend automatically.",
         "tags": [
           "original practice",
@@ -552,7 +580,21 @@ export const INTEGRATED_LEARN_TOPICS = [
           "number": 109,
           "path": "PlotPickle Studio original Writing Craft Lab candidate"
         },
-        "sources": []
+        "sources": [
+          {
+            "id": "craft-lab-visual-skills-retention",
+            "title": "Visual Skills: sequence audience attention",
+            "publisher": "Serge Shima — Visual Skills",
+            "kind": "teaching",
+            "url": "https://github.com/smixs/visual-skills/blob/df65a20f68f46ec36314a0b77fbf446da86b1f23/video/references/retention.md",
+            "scopeNote": "CC BY 4.0 adaptation; craft guidance, not evidence of model capability or a mandatory rule.",
+            "content": "Informed the optional sequence-level attention and redundancy comparison. PlotPickle does not impose retention formulas, editing percentages or an automatic deletion rule.",
+            "usage": "Adapted with attribution: Serge Shima — https://github.com/smixs/visual-skills; CC BY 4.0 https://creativecommons.org/licenses/by/4.0/."
+          }
+        ],
+        "storyboardContext": {
+          "prompt": "What unique work might this repeated detail do? Review the selected sequence in its exact order, record the opening question, the information or emotional change at a transition, and the end state. Compare the gains and losses of a hypothetical omission; preserve deliberate holds, ambiguity and repetition. Mark timing unknown without actual footage; do not cut or modify media."
+        }
       },
       {
         "id": "pitch-promise-lab",

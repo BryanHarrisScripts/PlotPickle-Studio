@@ -49,7 +49,7 @@ export async function prepareCraftDraft(host,lesson,saved,{confirmed=false,stage
 function installIntegratedLearn(api){
  const $=s=>document.querySelector(s),text=(tag,t)=>{const e=document.createElement(tag);e.textContent=t;return e};
  const ids=['precision-inference-lab','reader-expectation-lab','screen-evidence-lab','scene-hinge-lab','dialogue-breath-test-lab','draft-momentum-lab','revision-loss-test-lab','pitch-promise-lab'];
- const selectByView={Story:[1,7],Structure:[1,3],Bible:[1],Treatment:[3,5],Screenplay:[0,3,4,5,6],Storyboard:[2,3],Motion:[2],Editor:[6],Voices:[4],Pitch:[7]};
+ const selectByView={Story:[1,7],Structure:[1,3],Bible:[1],Treatment:[3,5],Screenplay:[0,3,4,5,6],Characters:[2],Storyboard:[2,3,6],Motion:[2,6],Editor:[6],Voices:[4],Pitch:[7]};
  let bound=null,epoch=0;
  function reset(){bound=null;epoch++}
  function capture(d,s,v,id){

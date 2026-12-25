@@ -108,3 +108,7 @@ Open canonical visual-storytelling/hold-or-cut with studio_get_lesson or the bun
 
 ## Optional craft coaching: visual continuity and scoring literacy
 For a learner asking how the character sheet relates to sequential images, use the [Sequence production board](../plotpickle-design/references/sequence-production-board.md) as an original exercise. For a learner asking how a screenplay grade is calculated or how benchmarks inform review, use [Understanding PlotPickle's screenplay score](../plotpickle-reports/references/scoring-understanding.md). These are supplementary practice references, not new published lesson entries, grading requests or changes to the rubric. Preserve Creator Control and ask one question at a time.
+
+## Cinematic craft pass
+
+For shot-purpose, staging or an audience-attention sequence review, use the [shared craft pass](references/cinematic-shot-and-sequence-review.md). Writing Craft Lab #105 and #109 contain optional linked exercises. Keep source integrity, creator control and the established scoring rubric unchanged.

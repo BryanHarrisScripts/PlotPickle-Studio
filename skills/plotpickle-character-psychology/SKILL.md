@@ -44,3 +44,7 @@ This skill supplies a behavioural hypothesis and evidence trail, not a competing
 - Reuse approved images and wardrobe references; any proposed visual change remains a separate candidate until the creator decides.
 
 If these PlotPickle capabilities are unavailable, keep the conversation read-only and label suggestions as hypotheses. A standalone psychology discussion does not open or modify the project.
+
+## Cinematic craft pass
+
+When translating a plausible reading into screen evidence, use the [cinematic shot and sequence craft pass](../plotpickle-creative/references/cinematic-shot-and-sequence-review.md). A visible action, environment or clothing can support a possible reading; it does not prove an inferred feeling, personality or diagnosis.
