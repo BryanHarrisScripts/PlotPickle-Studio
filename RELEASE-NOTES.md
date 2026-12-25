@@ -1,10 +1,10 @@
 # PlotPickle Studio release notes
 
-## 3.0.7 developer preview candidate
+## [3.0.7 developer preview](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/tag/v3.0.7-preview.1)
 
 - Cinematic craft and source-scoped clip revision prompt only.
 - 116 lessons, 17 topics, 51 skills; existing story and media preserved.
-- Native UI acceptance and independent-account setup are separate gates.
+- Native Motion acceptance, owner private installation and public asset byte readback passed. Independent-account cloud setup remains unverified.
 
 ## [3.0.5 developer preview](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/tag/v3.0.5-preview.1)
 
