@@ -14,3 +14,7 @@ For cinematic review of a motion plan or authorized existing clip, apply the [ci
 ## Revise clip — prompt only
 
 For a controlled revision of existing authorized footage, follow [clip revision](clip-revision.md). Reverify exact shot and original media, isolate the requested change, preserve motion/identity/timing and authorized original audio or silence, and review independently. Separate prompt drafting, generation and saved edits; do not auto-send or spend.
+
+## Production handoff and recovery
+
+For explicit shot handoff, reference-role review, interrupted motion recovery or draft technical acceptance, use [source-linked production handoff](../plotpickle-creative/references/drama-production-handoff.md). Apply only the relevant lane; verified reference bytes, source pin, actual media, native Save/Lock and exact spend approval remain separate. No silent provider switch, retry, rewrite or native mutation.

@@ -120,3 +120,7 @@ For craft calibration and optional Writing Craft Lab extensions #103–107 and #
 ## Long-form story integrity
 
 For an explicit before/after Block or chapter integrity check, use [Long-form story integrity](references/long-form-story-integrity.md) and Learn #108. Track supported character state, dramatic change and open setups/payoffs across authorized scope only. Do not automatically read wider source, impose a formula, rewrite or save; preserve Creator Control.
+
+## Production handoff and recovery
+
+For explicit shot handoff, reference-role review, interrupted motion recovery or draft technical acceptance, use [source-linked production handoff](references/drama-production-handoff.md). Apply only the relevant lane; verified reference bytes, source pin, actual media, native Save/Lock and exact spend approval remain separate. No silent provider switch, retry, rewrite or native mutation.

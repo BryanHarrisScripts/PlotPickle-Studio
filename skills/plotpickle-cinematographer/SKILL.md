@@ -22,3 +22,7 @@ For a pre-generation craft review, use the [cinematic shot and sequence craft pa
 ## Screenplay craft calibration
 
 For visual evidence and recurring gestures or objects, use lane 3 of [Screenplay craft calibration](../plotpickle-creative/references/screenplay-craft-calibration.md). Distinguish observed story action from hypothetical framing choices.
+
+## Production handoff and recovery
+
+For explicit shot handoff, reference-role review, interrupted motion recovery or draft technical acceptance, use [source-linked production handoff](../plotpickle-creative/references/drama-production-handoff.md). Apply only the relevant lane; verified reference bytes, source pin, actual media, native Save/Lock and exact spend approval remain separate. No silent provider switch, retry, rewrite or native mutation.

@@ -33,3 +33,7 @@ For screenplay craft critique, use the relevant lanes in [Screenplay craft calib
 ## Long-form story integrity
 
 For an explicit before/after Block or chapter integrity check, use [Long-form story integrity](../plotpickle-creative/references/long-form-story-integrity.md) and Learn #108. Track supported character state, dramatic change and open setups/payoffs across authorized scope only. Do not automatically read wider source, impose a formula, rewrite or save; preserve Creator Control.
+
+## Production handoff and recovery
+
+For explicit shot handoff, reference-role review, interrupted motion recovery or draft technical acceptance, use [source-linked production handoff](../plotpickle-creative/references/drama-production-handoff.md). Apply only the relevant lane; verified reference bytes, source pin, actual media, native Save/Lock and exact spend approval remain separate. No silent provider switch, retry, rewrite or native mutation.

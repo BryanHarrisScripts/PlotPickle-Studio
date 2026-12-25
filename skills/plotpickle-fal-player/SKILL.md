@@ -35,3 +35,7 @@ It refuses stale source ID/revision/SHA, nonconsecutive shots, unverifiable sour
 For the Three-Shot reference, a conform receipt is a `verified-draft-sidecar`, not `native-imported-draft` or creative approval. The Windows v0.8.31 editor cannot yet render multi-shot timelines, so keep its status *not-connected / multi-shot import pending* unless later validated. Individual verified clips may be reviewed and registered via separately supported editor intake. Export the combined MP4 as an editable source-linked draft, not an approved picture lock. Do not tell users they must install Windows merely to watch fal's native player.
 
 Run `python3 scripts/test-assemble-shot-batch.py` for offline synthetic coverage. A passing test does not establish live fal-to-ChatGPT byte transport or editor acceptance. For one completed clip use `../plotpickle-fal-production/SKILL.md`; for creative timeline editing use `../plotpickle-editor/SKILL.md`. Preserve the approved Skin V1 shell and do not introduce an unapproved Production Handoff layout.
+
+## Production handoff and recovery
+
+For explicit shot handoff, reference-role review, interrupted motion recovery or draft technical acceptance, use [source-linked production handoff](../plotpickle-creative/references/drama-production-handoff.md). Apply only the relevant lane; verified reference bytes, source pin, actual media, native Save/Lock and exact spend approval remain separate. No silent provider switch, retry, rewrite or native mutation.

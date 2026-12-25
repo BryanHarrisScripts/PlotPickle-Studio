@@ -104,7 +104,50 @@ def prepare(project_bytes, block, mini, start_shot, end_shot, motion_cue, assets
             'generationSubmitted':False,'costApproved':False,'providerAccountVerified':False,'videoBytesVerified':False,'mediaImported':False,'projectModified':False,
             'nextAction':'Review source images and Save/Lock, then inspect connected fal model capabilities and actual per-job quote; generation requires explicit approval.'}
 
+def recovery_advice(job, receipt=None, provider_observation=None):
+    """Offline decision aid. Never polls providers, reuses approval or submits.
+    The caller supplies a real prior receipt and a freshly verified same-account
+    provider observation; a status string here cannot prove a provider check."""
+    if not isinstance(job,dict) or not job:
+        raise ValueError('Exact authorized motion-job specification required')
+    required=('projectId','sourceSha256','shotAddress','model','duration','resolution','audioMode','priceEstimate')
+    if any(k not in job for k in required):
+        raise ValueError('Incomplete motion-job specification')
+    if not isinstance(job.get('sourceSha256'),str) or len(job['sourceSha256'])!=64 or any(c not in '0123456789abcdef' for c in job['sourceSha256']):
+        raise ValueError('Exact source hash required')
+    fingerprint=digest(json.dumps(job,ensure_ascii=False,sort_keys=True,separators=(',',':'),allow_nan=False).encode())
+    result={'jobFingerprint':fingerprint,'provider':'fal','providerCheckedByThisHelper':False,
+            'generationSubmitted':False,'costApproved':False,'retryAuthorized':False,'mediaVerified':False}
+    if not isinstance(receipt,dict) or not isinstance(receipt.get('requestId'),str) or not receipt['requestId'].strip():
+        return {**result,'action':'reconcile-existing-history-before-new-submit','reason':'No recoverable request ID in supplied receipt; do not infer that no prior request exists.'}
+    request_id=receipt['requestId']
+    result['requestId']=request_id
+    if receipt.get('jobFingerprint') != fingerprint:
+        return {**result,'action':'review-existing-request-and-changed-spec','reason':'Exact job specification differs; do not reuse approval or submit duplicate.'}
+    if not isinstance(provider_observation,dict) or provider_observation.get('requestId')!=request_id or provider_observation.get('jobFingerprint')!=fingerprint:
+        return {**result,'action':'check-existing-request','reason':'Use connected account check_job for this exact request; no new Submit.'}
+    status=provider_observation.get('status')
+    if status in ('queued','running','pending'):
+        return {**result,'action':'resume-status-check','reason':'Existing request has not completed; never submit another merely because the chat ended.'}
+    if status in ('completed','succeeded'):
+        return {**result,'action':'collect-existing-result','reason':'Retrieve original result, then verify actual bytes/source mapping; do not resubmit.'}
+    if status in ('failed','cancelled') and provider_observation.get('recoverableResult') is False:
+        return {**result,'action':'review-failure-and-request-new-specific-approval','reason':'Only after independently verifying terminal failure and no recoverable result; this helper authorizes no retry.'}
+    return {**result,'action':'check-and-reconcile-existing-request','reason':'Provider status or recovery outcome uncertain; no new Submit.'}
+
+
 def main():
+    if len(sys.argv)>1 and sys.argv[1]=='recovery-advice':
+        rp=argparse.ArgumentParser(description='Offline recovery decision; never submit or poll.')
+        rp.add_argument('--job',type=Path,required=True);rp.add_argument('--receipt',type=Path);rp.add_argument('--observation',type=Path)
+        a=rp.parse_args(sys.argv[2:])
+        try:
+            load=lambda p: json.loads(p.read_text(encoding='utf8')) if p else None
+            print(json.dumps(recovery_advice(load(a.job),load(a.receipt),load(a.observation)),indent=2))
+            return 0
+        except (ValueError,TypeError,KeyError,OSError) as e:
+            print(json.dumps({'status':'fail-closed','error':str(e),'generationSubmitted':False}))
+            return 2
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--project',type=Path,required=True)
     p.add_argument('--block',type=int,required=True)

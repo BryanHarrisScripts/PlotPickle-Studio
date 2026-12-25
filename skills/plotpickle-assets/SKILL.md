@@ -34,3 +34,7 @@ For where files are stored, missing transfers, provider-versus-Library reconcili
 For movie dialogue, Foley, ambience and music, use `../plotpickle-editor/references/audio-workflow.md`. Original MP3/PCM WAV candidates can be imported with exact-byte/full-decode evidence, independently reopened, creator-locked (lock includes approval), attached to the four sound tracks and included in a verified 48-kHz mix using the ChatGPT media runtime. Read the actual current Studio state; do not infer candidate approval, Library ingestion or complete film loading from this release. Action remains a marker lane. Native PPF writeback remains separate.
 
 For the updated native gallery, Wardrobe and source-scoped unsent sound prompts, follow [Native Characters, Wardrobe and Sound](../plotpickle-studio/references/native-character-wardrobe-sound.md). This guidance grants no automatic save, lock, generation or provider spend.
+
+## Production handoff and recovery
+
+For explicit shot handoff, reference-role review, interrupted motion recovery or draft technical acceptance, use [source-linked production handoff](../plotpickle-creative/references/drama-production-handoff.md). Apply only the relevant lane; verified reference bytes, source pin, actual media, native Save/Lock and exact spend approval remain separate. No silent provider switch, retry, rewrite or native mutation.

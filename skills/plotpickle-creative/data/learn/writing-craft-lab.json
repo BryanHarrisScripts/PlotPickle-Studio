@@ -243,6 +243,13 @@
           ]
         },
         {
+          "heading": "Optional practice: source-linked shot handoff",
+          "paragraphs": [
+            "Separate the first visible moment, source-supported action and intended ending state. State why the camera holds or moves and whether the sound is dialogue, Foley, planned ambience or deliberate silence. Use only exact approved and verified reference bytes; specify which reference controls identity, wardrobe, prop or location, and which aspects it must not control. Planned or unavailable reference is not verified. Keep hidden clues offscreen; use unchanged approved phrases only for visible details.",
+            "When a generation was interrupted, recover the existing request before considering another. Do not submit jobs or change the saved source in Learn."
+          ]
+        },
+        {
           "heading": "Coach me",
           "paragraphs": [
             "What does a viewer need to see in this exact action, and what should remain unseen?",
@@ -297,7 +304,7 @@
         }
       ],
       "storyboardContext": {
-        "prompt": "What does a viewer need to see in this exact action, what should remain unseen, and what dramatic contribution does the proposed or verified shot make? Distinguish observed source evidence from possible readings. Compare static framing with any motivated move; retain approved identity, wardrobe and geography. No media generation or modification. Optional craft calibration: Which gesture, object, wardrobe detail or silence communicates the choice or relationship, and how could a later occurrence change its meaning? Separate source, inference, planned framing and verified shot. Use exact selected source or the original fictional case. Read-only; no replacement text or save."
+        "prompt": "What does a viewer need to see in this exact action, what should remain unseen, and what dramatic contribution does the proposed or verified shot make? Distinguish observed source evidence from possible readings. Compare static framing with any motivated move; retain approved identity, wardrobe and geography. No media generation or modification. Optional craft calibration: Which gesture, object, wardrobe detail or silence communicates the choice or relationship, and how could a later occurrence change its meaning? Separate source, inference, planned framing and verified shot. Use exact selected source or the original fictional case. Read-only; no replacement text or save. Optional production handoff: distinguish opening frame, action, ending state, camera motivation and sound intent; list actual reference role and missing or verified status without inventing assets. Preserve visible approved details and withhold hidden clues. No generation; recover prior request before any proposed retry."
       },
       "motionRevisionContext": {
         "prompt": "Prepare an unsaved controlled clip-revision prompt only after identifying the exact authorized shot and original clip asset/version. Ask which single visual change is wanted and what must stay unchanged. If no exact original bytes and source pin are accessible, ask for the clip rather than inventing observed motion or timing. Use the six sections Source, Preserve, Change, Timing, Audio, Continuity and acceptance. Retain measured duration and 24 fps where applicable; do not pad a three-second shot. Default to retaining existing authorized original audio or silence; no reconstruction or new audio. No provider call, upload, render, Save, Lock, overwrite or generation; return editable prompt text only."
@@ -629,6 +636,12 @@
           ]
         },
         {
+          "heading": "Optional practice: technical cut acceptance",
+          "paragraphs": [
+            "Inspect exact actual cut frame and neighbouring decoded frames, audio and picture playback, planned versus measured duration and cues; compare an earlier version without replacing it. Audible dialogue and actual word timing require listening; metadata and a technical receipt are not proof. Measure loudness and true peak if the actual draft is available, do not automatically normalize or trim. Missing media is unknown, not a failed creative choice."
+          ]
+        },
+        {
           "heading": "Coach me",
           "paragraphs": [
             "What unique work might this repeated detail do at the second occurrence?",
@@ -683,7 +696,7 @@
         }
       ],
       "storyboardContext": {
-        "prompt": "What unique work might this repeated detail do? Review the selected sequence in its exact order, record the opening question, the information or emotional change at a transition, and the end state. Compare the gains and losses of a hypothetical omission; preserve deliberate holds, ambiguity and repetition. Mark timing unknown without actual footage; do not cut or modify media. Optional craft calibration: Compare each occurrence for changed knowledge, intention, stakes, relationship or meaning. What would removing it lose? Preserve useful repetition or deliberate holds; do not cut or change source. Use exact selected source or the original fictional case. Read-only; no replacement text or save."
+        "prompt": "What unique work might this repeated detail do? Review the selected sequence in its exact order, record the opening question, the information or emotional change at a transition, and the end state. Compare the gains and losses of a hypothetical omission; preserve deliberate holds, ambiguity and repetition. Mark timing unknown without actual footage; do not cut or modify media. Optional craft calibration: Compare each occurrence for changed knowledge, intention, stakes, relationship or meaning. What would removing it lose? Preserve useful repetition or deliberate holds; do not cut or change source. Use exact selected source or the original fictional case. Read-only; no replacement text or save. Optional technical acceptance: compare actual cut points, full picture/audio decode, planned cues versus actual spoken timing, loudness and previous version only when exact media and receipt are available. Mark listening/playback unverified unless performed; no automatic trim, mix or save."
       }
     },
     {

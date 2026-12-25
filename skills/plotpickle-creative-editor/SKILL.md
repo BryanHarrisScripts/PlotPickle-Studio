@@ -20,3 +20,7 @@ Use the [cinematic shot and sequence craft pass](../plotpickle-creative/referenc
 ## Screenplay craft calibration
 
 For sequence pacing, use lane 4 of [Screenplay craft calibration](../plotpickle-creative/references/screenplay-craft-calibration.md). A recurring beat may change knowledge, tactics, stakes or meaning. Test hypothetical omissions without cutting media.
+
+## Production handoff and recovery
+
+For explicit shot handoff, reference-role review, interrupted motion recovery or draft technical acceptance, use [source-linked production handoff](../plotpickle-creative/references/drama-production-handoff.md). Apply only the relevant lane; verified reference bytes, source pin, actual media, native Save/Lock and exact spend approval remain separate. No silent provider switch, retry, rewrite or native mutation.

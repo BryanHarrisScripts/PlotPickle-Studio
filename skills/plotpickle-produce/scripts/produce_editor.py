@@ -8,6 +8,7 @@ import hashlib
 import json
 import math
 import os
+import re
 from pathlib import Path
 import subprocess
 import tempfile
@@ -84,6 +85,10 @@ def media_path(root, rel):
     full=(r/p).resolve()
     if not full.is_relative_to(r) or not full.is_file():raise FileNotFoundError(f'Media unavailable: {rel}')
     return full
+
+
+def timeline_fingerprint(d):
+    return hashlib.sha256(json.dumps(d,sort_keys=True,separators=(',',':'),ensure_ascii=False,allow_nan=False).encode()).hexdigest()
 
 
 def ensure_source(d, ppf):
@@ -222,9 +227,89 @@ def render(d, root, ppf, target):
             if q['frames']!=frames or abs(q['fps']-24)>0.001 or (q['width'],q['height'])!=(width,height):raise ValueError('Final frame/fps/resolution mismatch')
             os.replace(out,target)
         finally:out.unlink(missing_ok=True)
-    receipt={'schema':'plotpickle.editor-render-receipt.v1','status':'verified-draft-not-approved-master','sourcePPFSha256':d['ppfSha256'],'timelineRevision':d['revision'],'tracks':list(TRACKS),'frames':frames,'fps':24,'durationSeconds':duration,'mediaSha256':sha(target),'mediaBytes':target.stat().st_size,'media':'draft rough cut / animatic','validation':verified,'nativePpfModified':False,'saveLockModified':False}
+    receipt={'schema':'plotpickle.editor-render-receipt.v1','status':'verified-draft-not-approved-master','sourcePPFSha256':d['ppfSha256'],'projectId':d['projectId'],'timelineRevision':d['revision'],'timelineSha256':timeline_fingerprint(d),'tracks':list(TRACKS),'frames':frames,'fps':24,'durationSeconds':duration,'mediaSha256':sha(target),'mediaBytes':target.stat().st_size,'media':'draft rough cut / animatic','validation':verified,'nativePpfModified':False,'saveLockModified':False}
     write_new(str(target)+'.receipt.json',receipt)
     return receipt
+
+
+def audit_render(d, ppf, media, receipt, previous=None):
+    """Read-only exact-receipt acceptance. Measure, never auto-trim/mix/approve.
+    The user/agent must still visually inspect sampled cut points and listen."""
+    ensure_source(d,ppf)
+    media=Path(media);receipt=Path(receipt)
+    r=json.loads(receipt.read_text(encoding='utf8'))
+    if r.get('schema')!='plotpickle.editor-render-receipt.v1' or r.get('sourcePPFSha256')!=d['ppfSha256'] or r.get('timelineRevision')!=d['revision']:
+        raise ValueError('Stale or mismatched render receipt')
+    timeline_digest=timeline_fingerprint(d)
+    if r.get('projectId') is not None and r['projectId']!=d['projectId']:
+        raise ValueError('Render receipt has wrong project identity')
+    if r.get('timelineSha256') is not None and r['timelineSha256']!=timeline_digest:
+        raise ValueError('Exact timeline digest differs from render receipt')
+    if r.get('mediaSha256')!=sha(media) or r.get('mediaBytes')!=media.stat().st_size:
+        raise ValueError('Rendered media bytes do not match receipt')
+    q=probe(media)
+    if q['frames']!=d['totalFrames'] or r.get('frames')!=q['frames'] or abs(q['fps']-FPS)>0.001 or (q['width'],q['height'])!=(d['width'],d['height']) or abs(q['duration']-d['totalFrames']/FPS)>2/FPS:
+        raise ValueError('Actual frame count, rate, resolution or duration mismatch')
+    streams=json.loads(run(['ffprobe','-v','error','-show_entries','stream=codec_type,sample_rate,channels','-of','json',str(media)])).get('streams',[])
+    audio=[x for x in streams if x.get('codec_type')=='audio']
+    if len(audio)!=1 or int(audio[0].get('sample_rate',0))!=48000 or audio[0].get('channels')!=2:
+        raise ValueError('Expected one 48kHz stereo audio stream (silence permitted)')
+    # Full decode picture AND sound; stream presence/length alone is insufficient.
+    run(['ffmpeg','-v','error','-xerror','-i',str(media),'-map','0:v:0','-map','0:a:0','-f','null','-'])
+    loud=subprocess.run(['ffmpeg','-hide_banner','-nostats','-i',str(media),'-map','0:a:0','-af','ebur128=peak=true','-vn','-f','null','-'],capture_output=True,text=True)
+    if loud.returncode: raise RuntimeError('Audio measurement failed')
+    summary=loud.stderr.rsplit('Summary:',1)[-1]
+    def measured(pattern):
+        hits=re.findall(pattern,summary)
+        if not hits:return None
+        value=float(hits[-1])
+        return value if math.isfinite(value) else None
+    integrated=measured(r'\bI:\s*(-?[\d.]+|[-+]?inf)\s+LUFS')
+    peak=measured(r'\bPeak:\s*(-?[\d.]+|[-+]?inf)\s+dBFS')
+    # Exact planned timeline cut points; actual adjacent-frame decode hashes
+    # plus independently verified render duration, not a semantic quality grade.
+    clips=sorted([c for c in d['tracks']['video'] if c.get('enabled',True)],key=lambda c:c['startFrame'])
+    if not clips or clips[0]['startFrame']!=0 or any(a['startFrame']+a['durationFrames']!=b['startFrame'] for a,b in zip(clips,clips[1:])) or clips[-1]['startFrame']+clips[-1]['durationFrames']!=q['frames']:
+        raise ValueError('Timeline has gaps or overlaps')
+    boundaries=[{'cutFrame':b['startFrame'],'beforeClip':a['id'],'afterClip':b['id']} for a,b in zip(clips,clips[1:])]
+    samples=boundaries[:64]
+    wanted=sorted({f for b in samples for f in (b['cutFrame']-1,b['cutFrame'])})
+    if wanted:
+        expression='+'.join('eq(n\\,'+str(f)+')' for f in wanted)
+        # passthrough preserves one decoded frame per selected position.
+        hashes=run(['ffmpeg','-v','error','-xerror','-i',str(media),'-map','0:v:0','-vf','select='+expression,'-fps_mode','passthrough','-an','-f','framemd5','-'])
+        rows=[line.split(',')[-1].strip() for line in hashes.splitlines() if line and not line.startswith('#')]
+        if len(rows)!=len(wanted): raise ValueError('Cut-point frame sampling incomplete')
+        by_frame=dict(zip(wanted,rows))
+        for b in samples:
+            b['beforeDecodedFrameMd5']=by_frame[b['cutFrame']-1];b['afterDecodedFrameMd5']=by_frame[b['cutFrame']]
+    cues=[]
+    for lane in AUDIO_TRACKS:
+        for c in d['tracks'][lane]:
+            if c.get('muted') or not c.get('path'): continue
+            start,length=c['startFrame'],c['durationFrames']
+            if type(start) is not int or type(length) is not int or start<0 or length<=0 or start+length>q['frames']:
+                raise ValueError('Audio cue exceeds rendered bounds')
+            cues.append({'lane':lane,'cueId':c['id'],'inFrame':start,'outFrameExclusive':start+length})
+    result={'status':'verified-technical-draft-review-required','sourcePPFSha256':d['ppfSha256'],'timelineRevision':d['revision'],
+            'mediaSha256':r['mediaSha256'],'measurement':q,'pictureAndAudioFullDecode':True,
+            'timelineSha256':timeline_digest,'timelineDigestMatchesReceipt':r.get('timelineSha256')==timeline_digest,
+            'timelinePinStatus':'exact-digest' if r.get('timelineSha256')==timeline_digest else 'legacy-revision-only; cut points are planned',
+            'audio':{'integratedLufs':integrated,'truePeakDbfs':peak,'measurementAvailable':integrated is not None,
+                     'reviewWarnings':['Check high true peak; no automatic gain correction.'] if peak is not None and peak>-1 else [],
+                     'silentOrQuietMayBeIntentional':True,'spokenWordSyncVerified':False},
+            'plannedAudioCues':cues,'cutPoints':samples,'totalCutPoints':len(boundaries),
+            'sampledCutPoints':len(samples),'visualPlaybackReviewed':False,'humanListeningReviewed':False,
+            'nativePpfModified':False,'approvedMaster':False}
+    if previous is not None:
+        pd,pm,pr=previous
+        if pd['projectId']!=d['projectId'] or pd['ppfSha256']!=d['ppfSha256'] or pd['revision']>=d['revision']:
+            raise ValueError('Previous version must be earlier and same source/project')
+        old=audit_render(pd,ppf,pm,pr)
+        result['previousDraft']={'timelineRevision':old['timelineRevision'],'mediaSha256':old['mediaSha256'],
+            'frames':old['measurement']['frames'],'integratedLufs':old['audio']['integratedLufs'],
+            'sameBytes':old['mediaSha256']==r['mediaSha256'],'comparisonRequiresPlayback':True}
+    return result
 
 
 def main():
@@ -234,6 +319,7 @@ def main():
     check=sp.add_parser('validate');check.add_argument('--timeline',required=True);check.add_argument('--media-root',required=True);check.add_argument('--project')
     edit=sp.add_parser('edit');edit.add_argument('--timeline',required=True);edit.add_argument('--expected-revision',type=int,required=True);edit.add_argument('--op',choices=['move','trim','mute','add-cue','undo'],required=True);edit.add_argument('--lane',choices=TRACKS,default='action');edit.add_argument('--clip-id');edit.add_argument('--id');edit.add_argument('--start-frame',type=int);edit.add_argument('--duration-frames',type=int);edit.add_argument('--label');edit.add_argument('--value',type=int)
     rend=sp.add_parser('render');rend.add_argument('--timeline',required=True);rend.add_argument('--media-root',required=True);rend.add_argument('--project',required=True);rend.add_argument('--out',required=True)
+    audit=sp.add_parser('audit-render');audit.add_argument('--timeline',required=True);audit.add_argument('--project',required=True);audit.add_argument('--media',required=True);audit.add_argument('--receipt',required=True);audit.add_argument('--previous-timeline');audit.add_argument('--previous-media');audit.add_argument('--previous-receipt')
     a=p.parse_args()
     if a.action=='conform':ans=conform(a.source,a.out,a.frames,a.width,a.height)
     elif a.action=='init':
@@ -241,6 +327,10 @@ def main():
     elif a.action=='validate':ans=validate(load(a.timeline),a.media_root,a.project)
     elif a.action=='edit':
         d=load(a.timeline);apply_edit(d,a.op,a.lane,a.clip_id,a.expected_revision,id=a.id,startFrame=a.start_frame,durationFrames=a.duration_frames,label=a.label,value=a.value);atomic_replace(a.timeline,d);ans={'revision':d['revision'],'renderStatus':d['renderStatus']}
+    elif a.action=='audit-render':
+        prev=(a.previous_timeline,a.previous_media,a.previous_receipt)
+        if any(prev) and not all(prev):raise ValueError('Previous comparison requires exact timeline, media and receipt')
+        ans=audit_render(load(a.timeline),a.project,a.media,a.receipt,(load(prev[0]),prev[1],prev[2]) if all(prev) else None)
     else:ans=render(load(a.timeline),a.media_root,a.project,a.out)
     print(json.dumps(ans,indent=2))
 if __name__=='__main__':main()
