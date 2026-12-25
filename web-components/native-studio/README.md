@@ -1,4 +1,4 @@
-# Native PlotPickle Studio 3.0.6
+# Native PlotPickle Studio 3.0.7
 
 The native MCP resource, account-scoped adapter and public curriculum review assets. The existing Studio worker and authenticated R2 BUCKET remain authoritative. The adapter is installed beside the original Studio server modules, not a separate service or private project store.
 

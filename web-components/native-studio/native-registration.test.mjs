@@ -30,8 +30,8 @@ test('all cached resource names resolve exactly, with no extra network access',(
   assert.equal(resources.length,8);
   assert.deepEqual(registerNativeResources(resources,env),resources);
   const oldThread='ui://plotpickle/native-studio/v3.html', oldHome='ui://plotpickle/native-studio/home-v3.html';
-  assert.equal(chatTool._meta.ui.resourceUri,'ui://plotpickle/native-studio/v3.0.6.html');
-  assert.equal(globalTool._meta.ui.resourceUri,'ui://plotpickle/native-studio/home-v3.0.6.html');
+  assert.equal(chatTool._meta.ui.resourceUri,'ui://plotpickle/native-studio/v3.0.7.html');
+  assert.equal(globalTool._meta.ui.resourceUri,'ui://plotpickle/native-studio/home-v3.0.7.html');
   for(const uri of [...legacy,oldThread,oldHome,globalTool._meta.ui.resourceUri,chatTool._meta.ui.resourceUri]){
     const binding=nativeResource(uri,env);
     assert.equal(binding.uri,uri);
@@ -50,6 +50,10 @@ test('all cached resource names resolve exactly, with no extra network access',(
       assert.deepEqual(meta.ui.availableDisplayModes,['inline','fullscreen']);
     }
   }
+  for(const v of ['3.0.5','3.0.6']){
+    assert.equal(nativeResource('ui://plotpickle/native-studio/v'+v+'.html',env)._meta['openai/ui'].preferredDisplayMode,'fullscreen');
+    assert.equal(nativeResource('ui://plotpickle/native-studio/home-v'+v+'.html',env)._meta['openai/ui'].preferredDisplayMode,'inline');
+  }
   assert.equal(nativeResource(legacy[3],{}),null);
   assert.equal(nativeResource(legacy[0]+'?other',env),null);
   assert.equal(nativeResource('ui://plotpickle/website/v1.html',env),null);
@@ -58,7 +62,7 @@ test('discovery supplies both server identities and preserves unrelated capabili
   const prior={capabilities:{tools:{},resources:{},extensions:{other:{}}},_meta:{other:true}};
   const result=registerNativeServer(prior,'server/discover');
   assert.deepEqual(result._meta['io.modelcontextprotocol/serverInfo'],result.serverInfo);
-  assert.equal(result.serverInfo.version,'3.0.6');
+  assert.equal(result.serverInfo.version,'3.0.7');
   assert.deepEqual(result.capabilities.extensions['io.modelcontextprotocol/ui'].mimeTypes,['text/html;profile=mcp-app']);
   assert.deepEqual(result.capabilities.extensions.other,{});
   assert.equal(result._meta.other,true);

@@ -1,5 +1,11 @@
 # PlotPickle Studio — Version Archive
 
+## 3.0.7 developer preview candidate
+
+- Cinematic craft and source-scoped clip revision prompt only.
+- 116 lessons, 17 topics, 51 skills; existing story and media preserved.
+- Native UI acceptance and independent-account setup are separate gates.
+
 ## [3.0.5 developer preview](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/tag/v3.0.5-preview.1)
 
 - Explore 116 lessons across 17 topics. Lessons 103–110 are Writing Craft Lab. Lessons 111–116 cover 28 writers in Writers Through History.
