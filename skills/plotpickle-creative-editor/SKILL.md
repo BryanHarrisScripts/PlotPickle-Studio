@@ -12,3 +12,7 @@ Use the [existing editor workflow](../plotpickle-editor/SKILL.md) and [editor co
 3. Use the existing six-track assignments and 24 fps timebase for project edit proposals. Flag missing media and distinguish a proposed trim from a committed timeline change.
 
 Return current cut evidence, proposed timing, reason and a way to audition the change.
+
+## Cinematic craft pass
+
+Use the [cinematic shot and sequence craft pass](../plotpickle-creative/references/cinematic-shot-and-sequence-review.md) for a sequence-level review: compare audience information and emotion at the actual cut points, test what a hypothetical omission would lose, and preserve the source. Do not trim or score automatically.

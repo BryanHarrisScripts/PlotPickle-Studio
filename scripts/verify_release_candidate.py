@@ -63,12 +63,18 @@ def audit_candidate(root, artifacts, version):
                     and packages[-3].get("state") == "TESTED"
                     and packages[-4].get("version") == "3.0.0", "unexpected preview history")
             historical = packages[-4]
+        elif version == "3.0.7":
+            require(len(packages) >= 5 and
+                    [(r.get("version"), r.get("state")) for r in packages[-5:-1]] ==
+                    [("3.0.0", "LOCKED"), ("3.0.1", "TESTED"), ("3.0.5", "TESTED"), ("3.0.6", "TESTED")],
+                    "unexpected preview history")
+            historical = packages[-5]
         require(historical.get("state") in ("LOCKED", "RELEASED"),
                 "prior historical package was not release-locked")
         old_version = historical["version"]
         require(old_version != version, "historical and draft version must differ")
         readme = (root / "README.md").read_text(encoding="utf-8")
-        if version in ("3.0.5", "3.0.6"):
+        if version in ("3.0.5", "3.0.6", "3.0.7"):
             require(f"**{version} developer preview**" in readme and "stable public release remains 3.0.0" in readme
                     and "A fresh independent Plus-account cloud installation has NOT been verified" in readme,
                     "README must distinguish the preview from stable")

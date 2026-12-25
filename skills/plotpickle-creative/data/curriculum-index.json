@@ -4,7 +4,7 @@
   "sourceRef": "72e6f9e141b7a7c6b1ed3302bca49b16b1c060e8 (canonical PlotPickle main, 2026-11-05)",
   "canonicalCurriculumVersion": "2.0",
   "lessonCount": 116,
-  "sourceCount": 160,
+  "sourceCount": 162,
   "topics": [
     {
       "id": "foundations",
@@ -146,9 +146,9 @@
       "title": "Writing Craft Lab",
       "file": "writing-craft-lab.json",
       "lessons": 8,
-      "sources": 0,
-      "gitBlobSha1": "2738a39b4d8e4fe931e8e75e4af97c7fdd20f927",
-      "completion": "original-owner-private-verified"
+      "sources": 2,
+      "gitBlobSha1": "b6c7e111a7a92e53a85ff62bdcfea5c3f52fba83",
+      "completion": "cinematic-supplements-candidate-local-tested"
     },
     {
       "id": "writers-through-history",

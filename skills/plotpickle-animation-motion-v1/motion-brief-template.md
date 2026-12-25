@@ -12,3 +12,4 @@ Proposed conversational command; no new MCP endpoint implied.
 - Preserve: identity, age, anatomy, wardrobe, geometry, palette, lighting, props, setting
 - Avoid: morphing, unmotivated cuts, extra people/objects, collages, text, invented speech
 - Output: one concise provider-neutral motion prompt, assumptions and missing references; no automatic generation.
+- For revisions to an existing authorized clip, use [the six-section clip revision prompt](clip-revision.md) instead of inferring new motion from a still. A prompt does not guarantee exact playback or continuity.

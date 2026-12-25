@@ -21,3 +21,7 @@ Return scene intention, performance beats, blocking and relevant continuity cons
 ## Actor Pass
 
 Once the scene’s job and turn are clear, use the [Actor Pass](references/actor-pass.md) to read it once from each character’s point of view, including anyone who listens or stays silent. First try a playable action on the existing words. No score, rewrite, or render unless separately requested.
+
+## Cinematic craft pass
+
+For a shot-purpose or sequence-intention question, use the [cinematic shot and sequence craft pass](../plotpickle-creative/references/cinematic-shot-and-sequence-review.md). For the selected passage, connect dramatic pressure to observable performance and what the viewer should understand; preserve deliberate stillness and ambiguity.

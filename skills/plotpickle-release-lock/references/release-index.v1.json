@@ -1,6 +1,6 @@
 {
   "schema": "plotpickle.engineering.release-index.v1",
-  "currentVersion": "3.0.6",
+  "currentVersion": "3.0.7",
   "storagePolicy": {
     "customArchivesPerRelease": 0,
     "bundlePrivateProjectAssets": false,
@@ -1913,6 +1913,32 @@
       "deploymentVerified": false,
       "evidence": "Local unit tests passed; tracked skills differ from v3.0.5-preview.1 in five current-label lines. Fingerprint is SHA-256 of the sorted tracked skill sha256sum list excluding the ledger. Full preservation and independent cloud installation remain unverified.",
       "recordDigest": "a4ce6881a15cbdfffd164413d06eb72952c1cc28f99870fa68e710312c833c03"
+    },
+    {
+      "version": "3.0.7",
+      "state": "TESTED",
+      "change": "Cinematic shot and sequence review; controlled source-scoped clip revision prompt only; 116 lessons, 17 topics, 51 skills.",
+      "surfaceLockRefs": [
+        "PP-SKIN-V2-HOME-LOCK-2026-12-11-02",
+        "PP-SKIN-V1-STORYBOARD-APPROVAL-2026-11-09-01"
+      ],
+      "patternRefs": [
+        "skills/plotpickle-creative/references/cinematic-shot-and-sequence-review.md",
+        "skills/plotpickle-animation-motion-v1/clip-revision.md"
+      ],
+      "inventionRefs": [],
+      "patentFilingRefs": [],
+      "checks": {
+        "unit": true,
+        "integration": false,
+        "preservation": false
+      },
+      "sourceFingerprint": "4073cc0348b0c830811f277d6e5ce58f1be4988987ca38fe42f583707e8559ca",
+      "ownerReleaseApproval": "2026-12-24 21:23 America/Toronto: approved 3.0.7 release after checks pass.",
+      "rollbackRef": "Owner private Site v14 3.0.5; public v3.0.6-preview.1 and stable v3.0.0 unchanged.",
+      "deploymentVerified": false,
+      "evidence": "PR #224 candidate passed 39 automated and 14 installed fictional QA cases. New version native acceptance and coordinated release pending.",
+      "recordDigest": "0451f1d82aa693c14c7a0b514a8bc8aee3b276df20230a50566fd6d61d327d49"
     }
   ]
 }

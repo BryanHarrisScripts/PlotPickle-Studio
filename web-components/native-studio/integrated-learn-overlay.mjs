@@ -20,8 +20,10 @@ export function verifyCraftState(saved,state){
 }
 export function craftPrompt(lesson,saved){
  if(!lesson||!Number.isInteger(lesson.number)||lesson.number<103||lesson.number>116)return null;
- const header='Elara, coach me through PlotPickle Learn lesson #'+lesson.number+' '+lesson.title+'. ';
- const question=lesson.storyboardContext?.prompt||lesson.sections?.find(x=>x.heading==='Coach me')?.paragraphs?.[0]||'Ask one evidence-grounded question.';
+ const revision=saved?.view==='MotionRevision';
+ if(revision&&(lesson.number!==105||!lesson.motionRevisionContext?.prompt))return null;
+ const header=revision?'Elara, help me plan a controlled clip revision (prompt only). ':'Elara, coach me through PlotPickle Learn lesson #'+lesson.number+' '+lesson.title+'. ';
+ const question=(revision?lesson.motionRevisionContext.prompt:lesson.storyboardContext?.prompt)||lesson.sections?.find(x=>x.heading==='Coach me')?.paragraphs?.[0]||'Ask one evidence-grounded question.';
  const boundary=' Ask one question at a time. Critique or coach read-only. No replacement text, rewrite, Save, Lock, generation, provider spend or source changes without separate explicit instruction.';
  if(!saved){
   const example=lesson.topic==='writing-craft-lab'&&typeof lesson.example?.text==='string'&&lesson.example.text.trim()? 'Original fictional practice case: '+lesson.example.text+'\nExercise: ' : 'Use this original fictional exercise only: ';
@@ -46,10 +48,10 @@ export async function prepareCraftDraft(host,lesson,saved,{confirmed=false,stage
  if(typeof stage!=='function')return 'copy-only';
  return stage(host,{role:'user',content:[{type:'text',text}],_meta:{'openai/message':{target:'active',send:false}}},true);
 }
-function installIntegratedLearn(api){
+export function installIntegratedLearn(api){
  const $=s=>document.querySelector(s),text=(tag,t)=>{const e=document.createElement(tag);e.textContent=t;return e};
  const ids=['precision-inference-lab','reader-expectation-lab','screen-evidence-lab','scene-hinge-lab','dialogue-breath-test-lab','draft-momentum-lab','revision-loss-test-lab','pitch-promise-lab'];
- const selectByView={Story:[1,7],Structure:[1,3],Bible:[1],Treatment:[3,5],Screenplay:[0,3,4,5,6],Storyboard:[2,3],Motion:[2],Editor:[6],Voices:[4],Pitch:[7]};
+ const selectByView={Story:[1,7],Structure:[1,3],Bible:[1],Treatment:[3,5],Screenplay:[0,3,4,5,6],Characters:[2],Storyboard:[2,3,6],Motion:[2,6],Editor:[6],Voices:[4],Pitch:[7]};
  let bound=null,epoch=0;
  function reset(){bound=null;epoch++}
  function capture(d,s,v,id){
@@ -65,12 +67,18 @@ function installIntegratedLearn(api){
   for(const index of selectByView[v]){const lesson=api.lessons.find(l=>l.id===ids[index]);const opt=document.createElement('option');opt.value=lesson.id;opt.textContent='#'+lesson.number+' '+lesson.title;options.append(opt)}
   const p=api.snapshot(d,s,v),note=text('p',p?'Open a practice lesson for this selected scope. No screenplay transferred.':'Select an exact Block or Mini-block before opening contextual practice.');note.className='dim';
   button.disabled=!p;button.onclick=()=>{if(!capture(d,s,v,options.value))note.textContent='Selection invalid or stale. Select a current Block or Mini-block first.'};
-  card.append(text('h2','Writing Craft Lab'),options,button,note);root.prepend(card);
+  card.append(text('h2','Writing Craft Lab'),options,button,note);
+  if(v==='Motion'){
+   const revise=text('button','Revise clip (prompt only)');revise.type='button';revise.dataset.ppMotionRevision='1';revise.disabled=!p;
+   revise.onclick=()=>{if(!capture(d,s,'MotionRevision','screen-evidence-lab'))note.textContent='Selection invalid or stale. Select a current Block or Mini-block first.'};
+   card.append(revise,text('p','Prepare a controlled revision brief. Elara will verify the exact original clip and ask what to change. No media is generated.'));
+  }
+  root.prepend(card);
  }
  function lessonRendered(lesson){
-  epoch++;if(!api.lessons.some(l=>l.id===lesson?.id))return;
+  epoch++;if(bound?.view==='MotionRevision'&&lesson?.number!==105)reset();if(!api.lessons.some(l=>l.id===lesson?.id))return;
   const content=$('#lessonContent');if(!content)return;
-  const card=document.createElement('article');card.className='card pp-craft-context';card.append(text('h3','Read-only coaching'));
+  const card=document.createElement('article');card.className='card pp-craft-context';card.append(text('h3',bound?.view==='MotionRevision'?'Revise clip · prompt only':'Read-only coaching'));
   const p=bound;card.append(text('p',p?p.pin.title+' · PPF revision '+p.pin.sourceRevision+' · Studio revision '+p.pin.expectedRevision+' · Block '+p.scope.block+(p.scope.miniBlock===null?'':' · Mini-block '+p.scope.miniBlock):'No story is selected for this exercise. Use the original fictional case. No saved story will be opened.'));
   const detach=text('button','Use fictional exercise instead');detach.type='button';detach.hidden=!p;detach.onclick=()=>{reset();card.remove();lessonRendered(lesson)};
   const box=document.createElement('textarea');box.readOnly=true;box.rows=7;box.value=api.prompt(lesson,p);

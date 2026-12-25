@@ -38,3 +38,7 @@ This routes ALL visual production requests through `../plotpickle-truth-gate/SKI
 ## Test / integration boundary
 
 Offline Python `../plotpickle-truth-gate/scripts/test_production_guard.py` verifies preflight, wrong project/shot, missing source/ref bytes, montage prompts, duplicates, image decoding and false green states. Live Studio must separately add server-side checks defined in `../plotpickle-truth-gate/references/backend-enforcement-contract.v1.md`. Changing packaged skills does not update the deployed Studio MCP, Site UI or public plugin publication state.
+
+## Cinematic craft pass
+
+When preparing a Shot Truth Card, use the [cinematic shot and sequence craft pass](../plotpickle-creative/references/cinematic-shot-and-sequence-review.md) for an optional short dramatic-purpose and screen-evidence note. It cannot supersede the truth gate, exact source, approved references, single-shot generation discipline or creator approval. Critique alone does not begin generation.

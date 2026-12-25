@@ -47,6 +47,6 @@ export const sharedFooter = `
     <a href="https://plotpickle.com/legal/">Licence</a>
   </nav>
   <p class="pp-shared-footer__meta">© 2026 PlotPickle · Independent creative project</p>
-  <p class="pp-shared-footer__version">PlotPickle release v__STUDIO_RELEASE__ · <a href="https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/tag/v__PUBLIC_RELEASE__">Stable download v__PUBLIC_RELEASE__ notes</a> · <a href="https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/tag/__PUBLIC_PREVIEW_TAG__">3.0.6 developer preview</a> (independent-account install unverified)</p>
+  <p class="pp-shared-footer__version">PlotPickle release v__STUDIO_RELEASE__ · <a href="https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/tag/v__PUBLIC_RELEASE__">Stable download v__PUBLIC_RELEASE__ notes</a> · <a href="https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/tag/__PUBLIC_PREVIEW_TAG__">3.0.7 developer preview</a> (independent-account install unverified)</p>
 </footer>
 `.trim().replaceAll('__STUDIO_RELEASE__', STUDIO_RELEASE).replaceAll('__PUBLIC_RELEASE__', PUBLIC_DOWNLOAD_RELEASE).replaceAll('__PUBLIC_PREVIEW_TAG__', PUBLIC_PREVIEW_TAG);
