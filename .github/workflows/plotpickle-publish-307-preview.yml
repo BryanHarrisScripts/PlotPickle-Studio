@@ -1,0 +1,98 @@
+name: Publish exact PlotPickle 3.0.7 developer preview
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+concurrency:
+  group: plotpickle-public-3-0-7-preview-1-only
+  cancel-in-progress: false
+jobs:
+  publish-exact-preview:
+    if: github.repository == 'BryanHarrisScripts/PlotPickle-Studio' && github.event.before == '8d0798393f9cd64c736ed655260b176dae18b3fe'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: BryanHarrisScripts/PlotPickle-Studio
+      APPROVED: 8d0798393f9cd64c736ed655260b176dae18b3fe
+      TREE: 2319b235a4a08e6aee6fce1891abe79b44941a3e
+      TAG: v3.0.7-preview.1
+      PORTABLE: PlotPickle-Studio-3.0.7.zip
+      CLOUD: PlotPickle-Studio-3.0.7-cloud-install-kit-preview.zip
+      SOURCE_BRANCH: release/3.0.7-preview-sanitized-source
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: 8d0798393f9cd64c736ed655260b176dae18b3fe
+          fetch-depth: 1
+      - name: Rebuild and verify the pinned approved candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$APPROVED"
+          test "$(git rev-parse HEAD^{tree})" = "$TREE"
+          gh api "repos/$GH_REPO/actions/runs/51709341535" | jq -e '.conclusion == "success" and .head_sha == "723f3725d142ffef45ca20652a2a00e70b13de43"'
+          python3 scripts/package_studio_download.py --tag v3.0.7
+          curl --fail --location --silent --show-error --retry 3 "https://github.com/$GH_REPO/releases/download/v3.0.1-preview.1/PlotPickle-Studio-3.0.1-cloud-install-kit-preview.zip" -o "$RUNNER_TEMP/clean-base.zip"
+          python3 scripts/build_cloud_preview_307.py --base "$RUNNER_TEMP/clean-base.zip"
+          python3 scripts/verify_preview_307.py
+          node --test web-components/native-studio/*.test.mjs scripts/test_cinematic_craft_candidate.mjs scripts/test_motion_revision_candidate.mjs
+          python3 -m zipfile -e "dist/$CLOUD" "$RUNNER_TEMP/trial"
+          (cd "$RUNNER_TEMP/trial" && node --test clean-worker.test.mjs learn.test.mjs)
+          test "$(gh release view --json tagName --jq '.tagName')" = v3.0.0
+          if gh release view "$TAG" >/dev/null 2>&1; then exit 1; fi
+          set +e
+          git ls-remote --exit-code --tags origin "refs/tags/$TAG" >/dev/null
+          tag_status=$?
+          git ls-remote --exit-code --heads origin "refs/heads/$SOURCE_BRANCH" >/dev/null
+          branch_status=$?
+          set -e
+          test "$tag_status" = 2 && test "$branch_status" = 2
+      - name: Produce sanitized detached source snapshot
+        shell: bash
+        run: |
+          set -euo pipefail
+          git switch --detach "$APPROVED"
+          git rm -r --ignore-unmatch education/screenplays
+          git rm --ignore-unmatch docs/demos/afterglow/Afterglow-Rooftop-Orbit-10s.mp4
+          git ls-files -z -- '*.[pP][dD][fF]' '*.[pP][pP][fF]' '*.[fF][dD][xX]' | xargs -0 -r git rm --
+          test -z "$(git ls-files -- '*.[pP][dD][fF]' '*.[pP][pP][fF]' '*.[fF][dD][xX]' education/screenplays)"
+          git -c user.name=github-actions -c user.email=41898282+github-actions[bot]@users.noreply.github.com commit -m 'Sanitized source snapshot for 3.0.7 developer preview'
+          SOURCE=$(git rev-parse HEAD)
+          test "$(git rev-parse HEAD^)" = "$APPROVED"
+          python3 scripts/package_studio_download.py --tag v3.0.7 --output "$RUNNER_TEMP/rebuilt"
+          cmp "dist/$PORTABLE" "$RUNNER_TEMP/rebuilt/$PORTABLE"
+          cmp dist/SHA256SUMS.txt "$RUNNER_TEMP/rebuilt/SHA256SUMS.txt"
+          python3 scripts/build_cloud_preview_307.py --base "$RUNNER_TEMP/clean-base.zip" --artifacts "$RUNNER_TEMP/rebuilt"
+          cmp "dist/$CLOUD" "$RUNNER_TEMP/rebuilt/$CLOUD"
+          cmp dist/SHA256SUMS-cloud-install-kit-preview.txt "$RUNNER_TEMP/rebuilt/SHA256SUMS-cloud-install-kit-preview.txt"
+          git push origin "HEAD:refs/heads/$SOURCE_BRANCH"
+          test "$(git ls-remote origin "refs/heads/$SOURCE_BRANCH" | cut -f1)" = "$SOURCE"
+          echo "SOURCE=$SOURCE" >> "$GITHUB_ENV"
+      - name: Publish only the verified new preview; do not overwrite
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat > "$RUNNER_TEMP/notes.md" <<'NOTES'
+          **Developer preview, not the stable public release or a verified one-click install.**
+
+          Cinematic shot and sequence craft and Motion / Revise clip (prompt only), with 116 lessons, 17 topics and 51 skills. Native fictional Motion acceptance verified an explicit editable unsent prompt and stale source rejection. No new generation provider or video editing model. Private owner Studio 3.0.7 was deployed separately.
+
+          The portable ZIP is for compatible legacy OAuth connections. The cloud install kit is for provisioning a new private Site and its associated app; it is not a direct plugin upload. Independent-account installation and cross-account acceptance remain unverified. Stable 3.0.0 and past previews retain their original bytes. See the [current installation guide](https://github.com/BryanHarrisScripts/PlotPickle-Studio/blob/main/README.md). The tagged source omits educational screenplay PDFs and demo MP4.
+          NOTES
+          gh release create "$TAG" --target "$SOURCE" --title 'PlotPickle Studio 3.0.7 — Developer Preview' --draft --prerelease --latest=false --notes-file "$RUNNER_TEMP/notes.md" "dist/$PORTABLE" dist/SHA256SUMS.txt "dist/$CLOUD" dist/SHA256SUMS-cloud-install-kit-preview.txt
+          gh release view "$TAG" --json isDraft,isPrerelease,targetCommitish,assets | jq -e --arg sha "$SOURCE" --arg p "$PORTABLE" --arg c "$CLOUD" '.isDraft and .isPrerelease and .targetCommitish == $sha and ([.assets[].name]|sort) == ([$p,$c,"SHA256SUMS.txt","SHA256SUMS-cloud-install-kit-preview.txt"]|sort)'
+          gh release download "$TAG" --dir "$RUNNER_TEMP/draft-check"
+          for file in "$PORTABLE" SHA256SUMS.txt "$CLOUD" SHA256SUMS-cloud-install-kit-preview.txt; do cmp "dist/$file" "$RUNNER_TEMP/draft-check/$file"; done
+          gh release edit "$TAG" --draft=false --prerelease --latest=false
+          test "$(gh api "repos/$GH_REPO/git/ref/tags/$TAG" --jq '.object.sha')" = "$SOURCE"
+          gh release view "$TAG" --json isDraft,isPrerelease,tagName,url | jq -e --arg tag "$TAG" '(.isDraft|not) and .isPrerelease and .tagName == $tag'
+          test "$(gh release view --json tagName --jq '.tagName')" = v3.0.0
+          mkdir "$RUNNER_TEMP/public-check"
+          for file in "$PORTABLE" SHA256SUMS.txt "$CLOUD" SHA256SUMS-cloud-install-kit-preview.txt; do
+            curl --fail --location --silent --show-error --retry 3 "https://github.com/$GH_REPO/releases/download/$TAG/$file" -o "$RUNNER_TEMP/public-check/$file"
+            cmp "dist/$file" "$RUNNER_TEMP/public-check/$file"
+          done
+          echo "Public preview assets verified byte-for-byte; stable remains 3.0.0." >> "$GITHUB_STEP_SUMMARY"
