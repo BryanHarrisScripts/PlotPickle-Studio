@@ -1,0 +1,18 @@
+{
+  "version": "3.0.8",
+  "tag": "v3.0.8-preview.1",
+  "scope": "developer-preview-candidate",
+  "status": "unpublished",
+  "stable": "3.0.0",
+  "ownerReleaseApproval": false,
+  "deploymentVerified": false,
+  "independentAccountVerified": false,
+  "stableReleaseVerified": false,
+  "baseSha256": "a758b5fea96833a6cb8f369537903bc3b2393b104f4c4570bc616647d3d8f021",
+  "assets": {
+    "PlotPickle-Studio-3.0.8.zip": "0f317996d46835e1d837465e28698ca9b64af1b761e73f1a3d034b3d8417e25e",
+    "PlotPickle-Studio-3.0.8-cloud-install-kit-preview.zip": "76a028a63b465a61c476de732b78d35a229f5eec946f1c44beda9152ed8ed3b1",
+    "SHA256SUMS.txt": "0d498b53d6f3efa72aa73964de4f563403f4f94d421bdf818494ea5b700f111a",
+    "SHA256SUMS-cloud-install-kit-preview.txt": "b7cca03bec863a546e395041352649635b25e6d480399041add99d77f3996509"
+  }
+}

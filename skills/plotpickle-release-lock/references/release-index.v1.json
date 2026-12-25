@@ -1,6 +1,6 @@
 {
   "schema": "plotpickle.engineering.release-index.v1",
-  "currentVersion": "3.0.7",
+  "currentVersion": "3.0.8",
   "storagePolicy": {
     "customArchivesPerRelease": 0,
     "bundlePrivateProjectAssets": false,
@@ -1939,6 +1939,35 @@
       "deploymentVerified": false,
       "evidence": "PR #224 candidate passed 39 automated and 14 installed fictional QA cases. New version native acceptance and coordinated release pending.",
       "recordDigest": "0451f1d82aa693c14c7a0b514a8bc8aee3b276df20230a50566fd6d61d327d49"
+    },
+    {
+      "version": "3.0.8",
+      "state": "TESTED",
+      "change": "Unpublished native resume and screenplay preview, craft calibration, long-form review, portable chronology and production handoff audit. 51 skills and 116 lessons in 17 topics.",
+      "surfaceLockRefs": [
+        "PP-SKIN-V2-HOME-LOCK-2026-12-11-02",
+        "PP-SKIN-V1-STORYBOARD-APPROVAL-2026-11-09-01"
+      ],
+      "patternRefs": [
+        "skills/plotpickle-studio/references/resume-and-screenplay.md",
+        "skills/plotpickle-creative/references/screenplay-craft-calibration.md",
+        "skills/plotpickle-creative/references/long-form-story-integrity.md",
+        "skills/read-plotpickle-project/references/project-model.md",
+        "skills/plotpickle-creative/references/drama-production-handoff.md"
+      ],
+      "inventionRefs": [],
+      "patentFilingRefs": [],
+      "checks": {
+        "unit": true,
+        "integration": false,
+        "preservation": false
+      },
+      "sourceFingerprint": "c61d71f746a0b283bb29c47983bc7fe0cf7bafba7fcecd050064bf6f9d5363f5",
+      "ownerReleaseApproval": "",
+      "rollbackRef": "Keep v3.0.7-preview.1 and stable v3.0.0 unchanged. No deployment authorized.",
+      "deploymentVerified": false,
+      "evidence": "SHA-256 of the sorted portable skill sha256sum list, excluding the ledger. Fictional source-only validation, scene grouping, conversation draft and portable checkpoint checks passed. Hosted 3.0.8 acceptance, creator release approval and an independent account are pending.",
+      "recordDigest": "ace4d6bcb3f22ba2fd9fa4d685df3481434dda3f8aed417571284c6a41010933"
     }
   ]
 }

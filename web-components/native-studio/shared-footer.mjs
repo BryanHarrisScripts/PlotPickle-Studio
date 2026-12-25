@@ -35,7 +35,7 @@ export const sharedFooter = `
   <p class="pp-shared-footer__tagline">Your story. Your decisions. Your cut.</p>
   <nav aria-label="PlotPickle navigation">
     <a href="https://plotpickle.com/">Website</a>
-    <a href="/studio">PlotPickle Studio __STUDIO_RELEASE__</a>
+    <a href="__PP_APP_LAUNCH__">PlotPickle Studio __STUDIO_RELEASE__</a>
     <a href="https://github.com/BryanHarrisScripts/PlotPickle-Studio">${githubIcon} GitHub</a>
     ${slackLink}
   </nav>

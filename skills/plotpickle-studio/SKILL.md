@@ -53,7 +53,7 @@ For every ordinary HOME request in ChatGPT, call `open_chat_home` (or the existi
 
 For a new idea, develop it in chat without loading the active Studio story. A new scene plan is unsaved; do not offer a saved BEAT link or silently switch projects.
 
-When the user asks about an exact saved beat and then says “show me that in Studio,” confirm the explicitly selected Studio story is the active one and that the requested shot belongs to the selected block and mini-block. Reopen that exact shot using `studio_get_beat`. Respect the readback's source revision and address, and use `studioHandoff.url` verbatim only when the tool returns a saved, verified match and `studioHandoff.readOnly` is true. Never make up a URL, reuse a handoff from a different beat, switch the active story, or write anything merely because the user asked to see it. If no verified handoff comes back (including an unsaved or stale beat), say why the link is unavailable and point to [Studio](https://plotpickle.com/studio) if helpful. A link is not proof that a native ChatGPT panel rendered.
+When asked to show an exact saved beat, confirm that the explicitly selected Studio story is active and the shot belongs to the selected block and mini-block. Reopen the beat with `studio_get_beat`. Match its source revision and address. Use the native Storyboard in this conversation. If an exact native selection cannot be confirmed, show the verified address and explain how to select it. Do not invent a deep link, offer a retired workspace URL, switch stories or write anything to satisfy a view request.
 
 ## Guardrails
 

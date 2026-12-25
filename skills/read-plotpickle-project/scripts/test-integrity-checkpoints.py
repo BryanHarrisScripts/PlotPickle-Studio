@@ -3,6 +3,7 @@ import copy
 import json
 from pathlib import Path
 import subprocess
+import sys
 import tempfile
 import unittest
 import importlib.util
@@ -28,7 +29,7 @@ class CheckpointTests(unittest.TestCase):
             '<Paragraph Type="Scene Heading"><Text>EXT. HALL - DAWN</Text></Paragraph>'
             '<Paragraph Type="Action"><Text>A letter reveals who left the key.</Text></Paragraph>'
             '</Content></FinalDraft>')
-        result=subprocess.run(['python3',str(HERE/'story-workflow.py'),'import-fdx','--file',str(fdx),'--title','Fictional keys','--out',str(self.root/'imported')],capture_output=True,text=True)
+        result=subprocess.run([sys.executable,str(HERE/'story-workflow.py'),'import-fdx','--file',str(fdx),'--title','Fictional keys','--out',str(self.root/'imported')],capture_output=True,text=True)
         self.assertEqual(result.returncode,0,result.stderr)
         p=json.loads((self.root/'imported/project.ppf.json').read_text())
         # The fixture explicitly maps each scene to a distinct planning Block.
