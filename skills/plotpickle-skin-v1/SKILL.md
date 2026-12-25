@@ -5,7 +5,7 @@ description: Preserve the original approved Skin V1 child-layout and transaction
 
 # PlotPickle Studio Skin V1 — published v0.8.38
 
-**Current precedence:** read [native Studio 3.0.5](../plotpickle-studio/references/native-studio-v3.md) first and [Skin V2](../plotpickle-skin-v2/SKILL.md) for Home and Library. `references/skin-v1.json` is an immutable approval-era reference. Use its nonconflicting approved child layouts, visual tokens, 4-Act rail, 5×5 shot grid and evidence safeguards. Its HOME, older shell/navigation and old REEL entry describe historical designs, not the current native app. Read `references/save-lock-transaction.v1.json` for transaction *design*, not proof that writes work.
+**Current precedence:** read [native Studio](../plotpickle-studio/references/native-studio-v3.md) first and [Skin V2](../plotpickle-skin-v2/SKILL.md) for Home and Library. `references/skin-v1.json` is an immutable approval-era reference. Use its nonconflicting approved child layouts, visual tokens, 4-Act rail, 5×5 shot grid and evidence safeguards. Its HOME, older shell/navigation and old REEL entry describe historical designs, not the current native app. Read `references/save-lock-transaction.v1.json` for transaction *design*, not proof that writes work.
 
 ## Approved v0.8.38 child layouts
 

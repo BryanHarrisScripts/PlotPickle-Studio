@@ -81,3 +81,21 @@ test('Home, sidebar and workspace show the same version as the server and both l
       '<strong>'+title+'</strong>']) assert.ok(panel.includes(html),html);
   assert.ok(panel.includes('releases/tag/v'+STUDIO_RELEASE+'-preview.1'));
 });
+
+import {MCP_RELEASE, PUBLIC_DOWNLOAD_RELEASE, PUBLIC_PREVIEW_TAG} from './release.mjs';
+import {sharedFooter} from './shared-footer.mjs';
+test('the active server, UI and current download all use the manifest release',async()=>{
+  const {readFile}=await import('node:fs/promises');
+  for(const path of ['plugin.json','.codex-plugin/plugin.json']){
+    const manifest=JSON.parse(await readFile(new URL('../../'+path,import.meta.url),'utf8'));
+    assert.equal(manifest.version,STUDIO_RELEASE);
+  }
+  assert.equal(MCP_RELEASE,STUDIO_RELEASE);
+  assert.equal(PUBLIC_DOWNLOAD_RELEASE,STUDIO_RELEASE);
+  assert.equal(PUBLIC_PREVIEW_TAG,'v'+STUDIO_RELEASE+'-preview.1');
+  for(const html of [panel,sharedFooter]){
+    assert.ok(html.includes('/download/'+PUBLIC_PREVIEW_TAG+'/PlotPickle-Studio-'+STUDIO_RELEASE+'.zip'));
+    assert.ok(html.includes('PlotPickle release v'+STUDIO_RELEASE));
+    assert.doesNotMatch(html,/3\.0\.[056]\b|releases\/latest/);
+  }
+});
