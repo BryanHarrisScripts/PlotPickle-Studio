@@ -1,6 +1,6 @@
 # PlotPickle Studio — Plugin Surface Sitemap
 
-> **Historical November 13 approval reference.** The original five-item specification below is retained unchanged as approval evidence. For current six-item Home and native story navigation follow [native Studio 3.0.7](../../plotpickle-studio/references/native-studio-v3.md) and the December 11 amendment.
+> **Historical November 13 approval reference.** The original five-item specification below is retained unchanged as approval evidence. For current six-item Home and native story navigation follow [native Studio](../../plotpickle-studio/references/native-studio-v3.md) and the December 11 amendment.
 
 **Design:** Skin V2 — Interactive In-Chat Design  
 **Skin revision:** 2.0.0  

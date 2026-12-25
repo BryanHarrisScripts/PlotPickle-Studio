@@ -5,6 +5,8 @@ description: Open or resume PlotPickle project exports, import a supplied Final 
 
 # Develop and inspect a PlotPickle story
 
+For an existing story, REEL continuation or selected script, follow [Returning to a screenplay](../plotpickle-studio/references/resume-and-screenplay.md) before the new-story questions. Lead with the known title and last decision. Ask for a missing source once. Previewing a script requires no artwork and never changes the active story.
+
 ## Creator control: critique, coach, rewrite, save
 
 Before responding to any story critique, coaching, rewrite or save request, follow the [Creator Control contract](../plotpickle-elara/references/creator-control.md). Critique and coaching are read-only. Ask before offering replacement text unless the writer explicitly requested it; written alternatives are unsaved proposals. Apply or save only an exact writer-authorized change through the existing revision guards and independent readback. Ambiguous improvement requests default to diagnosis and clarification, never automatic rewriting.

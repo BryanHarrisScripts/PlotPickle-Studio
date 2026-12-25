@@ -10,6 +10,10 @@ Treatment and beat edits are separate from the PPF, with explicit creator consen
 
 Creator Control governs every critique, coaching, proposal and save: no unsolicited rewrites, no implicit approved or saved changes, no private-project sharing. Preserve older Skin V1 image/shot safeguards and Skin V2 six-card design; this document resolves current interface conflicts, not authority to change locked assets or sources.
 
+## Continuing a screenplay
+
+Start with [Returning to a screenplay](resume-and-screenplay.md). Use the native conversation and file selection. Keep a different active project intact. If rendering fails, continue in chat and explain what could be verified.
+
 ## Skin precedence (both skills retained)
 
 Skin V2 governs the current six-choice Home/Library and historical Home approval continuity. Skin V1 governs the nonconflicting Story Map, 25-shot / 5×5 grid, Image Review, mobile child-layout and separately approved Save/Lock safeguards. The original `skin-v1.json` four-card Home, original `skin-v2.json` five-card Home, approval IDs, historical templates and registry stay intact as release evidence; neither historic Home is a current choice. The current six-card contract is `../../plotpickle-surface-library/references/home-navigation.v2.json` (v1.2 amendment); the current fallback is `../../plotpickle-surface-library/templates/HOME-v2.1.dil.md`. Use the actual authenticated native Home tool by default; the supported sidebar shortcut is optional, not a second application or extra login. Elara starts REEL or ONCE; Library selects a verified saved story; Storyboard resumes that story. Reports routes to an explicitly chosen saved story or attached exact screenplay; opening it starts no review and never saves. This precedence clarification changes no UI code, layouts, project data, provider permissions or approval locks.

@@ -15,7 +15,7 @@
         "logo": "./assets/branding-locked/listing-icon-256.png",
         "longDescription": "Develop your screenplay through conversation with Elara in PlotPickle Studio.",
         "shortDescription": "Develop your screenplay through conversation",
-        "websiteURL": "https://plotpickle.com/studio"
+        "websiteURL": "https://plotpickle.com/"
       },
       "onboardingSkill": "./skills/plotpickle-welcome/SKILL.md"
     }
@@ -31,5 +31,5 @@
     "naming standard v1"
   ],
   "name": "plotpickle-studio",
-  "version": "3.0.7"
+  "version": "3.0.8"
 }

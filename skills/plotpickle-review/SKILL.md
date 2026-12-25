@@ -1,6 +1,7 @@
 ---
 name: plotpickle-review
-version: 0.8.38
+metadata:
+  version: "0.8.38"
 description: "Review exact source-backed PlotPickle storyboard image candidates in the approved Skin V1 Image Review presentation, with honest guarded Save/Lock/Unlock support."
 ---
 ## Live Review / Editor — v0.8.48

@@ -1,7 +1,6 @@
 ---
 name: plotpickle-editor
-summary: Source-linked, non-destructive PlotPickle film timeline editing in ChatGPT with an optional local Windows FFmpeg media worker. Supports interactive timeline planning, verified video intake, and honest local-connection states.
-description: Use for Open Editor, timeline, cut, trim, dialogue/foley/music cues, preview, undo and render requests. Do not infer Windows connection or claim unsupported audio mixing.
+description: "Use for Open Editor, timeline, cut, trim, dialogue/foley/music cues, preview, undo and render requests. Do not infer Windows connection or claim unsupported audio mixing. Source-linked, non-destructive PlotPickle film timeline editing in ChatGPT with an optional local Windows FFmpeg media worker. Supports interactive timeline planning, verified video intake, and honest local-connection states."
 ---
 ## Hosted audio workflow — v2.0.18
 

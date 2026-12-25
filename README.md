@@ -11,13 +11,24 @@
 | I want to… | Start here |
 | --- | --- |
 | Use my installed Studio | Select PlotPickle Studio in ChatGPT and ask **Open Studio Home**. See [Already installed?](#already-installed). |
-| Try the newest tools | [3.0.7 developer preview](#public-downloads) includes **116 lessons, 17 topics and 51 skills**. |
+| Review the draft | [3.0.8 candidate](#308-candidate) includes **116 lessons, 17 topics and 51 skills**. |
+| Install the current preview | [3.0.7 downloads and checksums](#public-downloads) remain available. |
 | Set up a new private cloud workspace | Follow [cloud setup](#clean-cloud-installation-kit-preview). A fresh independent Plus-account cloud installation has NOT been verified. |
 | Use the stable portable plugin | The stable public release remains 3.0.0. [Get the original ZIP and checksum](#stable-downloads). |
 
+### 3.0.8 candidate
+
+**Unpublished 3.0.8 candidate** · [Validation and release destinations](releases/3.0.8-preview/README.md)
+
+**Return to a screenplay.** In Elara, choose **Continue this conversation** or the named story if its title is available. Check the last decision and next step. When a different Studio story is active, leave it open. **Start a new REEL story** is the separate route for a fresh premise.
+
+**Open existing screenplay** reads a selected Final Draft, PlotPickle JSON, Fountain, Markdown or plain text file in the panel without requiring pictures. Review scenes in screenplay order, including lines split across planning slots. An optional picture and shot choice form a proposal. Closing the preview clears it. The writer reviews any prompt and decides whether to send it.
+
+This draft also updates dialogue and long-form coaching, portable continuity checkpoints, story and audience chronology, shot handoff, recovery guidance and technical render checks. It adds no service, provider or charge. A technical check cannot approve a cut.
+
 ### Current Studio version
 
-**PlotPickle Studio 3.0.7** is running on [PlotPickle.com](https://plotpickle.com/), in the [browser workspace](https://plotpickle.com/studio), and in the authorized native ChatGPT workspace. The connected service and both Home launchers report 3.0.7. Learn includes 116 lessons across 17 topics. The plugin includes 51 skills.
+**PlotPickle Studio 3.0.7** is the current service version. Use the authorized native app in ChatGPT. The [website](https://plotpickle.com/) offers the published files. Installing a portable package does not upgrade the remote service.
 
 The [3.0.7 developer preview](#public-downloads) adds cinematic shot and sequence review and **Motion → Revise clip**, which prepares an editable prompt. You choose whether to send it. Downloading a ZIP does not update your existing private installation.
 
@@ -51,15 +62,15 @@ A common story language connects **4 Acts → 12 Sequences → 24 Blocks → 96 
 
 If your account has an authorized native Studio installation, open **PlotPickle Studio** from the ChatGPT sidebar. Alternatively, select `@PlotPickle Studio` in ChatGPT and ask **Open Studio Home**. The interface combines a navigation column, the selected work surface and ChatGPT's own conversation with Elara. On small screens the menu collapses.
 
-The single **native ChatGPT Studio sitemap** is:
+The **native ChatGPT Studio sitemap** below describes the candidate.
 
 ```text
-PLOTPICKLE STUDIO 3.0.7 · CHATGPT + ELARA
+PLOTPICKLE STUDIO 3.0.8 · CHATGPT + ELARA
 ├── Home
-│   ├── 1. Elara · creative conversation; REEL (fiction) or ONCE (personal stories)
+│   ├── 1. Elara · resume, open a screenplay, start REEL or explore ONCE
 │   ├── 2. Learn · lessons, screenplay study and coaching
 │   ├── 3. Storyboard · resume a selected story
-│   ├── 4. Library · saved stories and explicit project import
+│   ├── 4. Library · saved stories, file preview and explicit project import
 │   ├── 5. Plugins · connected and optional creative services
 │   └── 6. Reports · run a review with Elara or reopen a saved review
 ├── Storyboard · after selecting a saved story
@@ -122,7 +133,7 @@ For the previous 50-skill, 102-lesson build, see [v3.0.1-preview.1](https://gith
 
 ### Already installed?
 
-In [ChatGPT](https://chatgpt.com/), select your authorized PlotPickle Studio from the sidebar or under **Plugins → Personal / Installed**. If the app is unavailable, check the plugin's connection and account permissions. The **PlotPickle Studio 3.0.7** button at PlotPickle.com opens the original authorized native app; it is not a universal installer or a link to another user's personally provisioned app. The [legacy browser workspace](https://plotpickle.com/studio) is a separate fallback, not proof that the native app installed correctly. Existing legacy links are retained for [Home](https://plotpickle.com/home), [Story Map](https://plotpickle.com/studio?surface=map), [Shot Grid](https://plotpickle.com/studio?surface=grid), and [Beat Sheet](https://plotpickle.com/studio?surface=outline).
+In [ChatGPT](https://chatgpt.com/), select your authorized PlotPickle Studio from the sidebar or **Plugins → Personal / Installed**. Choose **Open Studio Home**. If the panel is unavailable, check the connection and continue in chat. The website launcher opens the original authorized native app. A separate personal installation uses its own launcher.
 
 ### Clean cloud installation kit (preview)
 
@@ -173,11 +184,11 @@ The Studio navigation has six Home choices and 16 story surfaces including Wardr
 
 ### Architecture and release workflow
 
-![PlotPickle Studio 3.0.7 architecture and workflow: build and verify in GitHub; Sites and Plugin Creator release the authorized private app; creators use one native ChatGPT Studio, with independent cloud setup still in preview.](assets/plotpickle-studio-architecture-workflow.svg)
+![PlotPickle Studio 3.0.8 candidate architecture and native workflow, with independent installation pending.](assets/plotpickle-studio-architecture-workflow.svg)
 
 ### Developer architecture
 
-![PlotPickle Studio 3.0.7: human creative control, curated skill and curriculum evolution, native ChatGPT interface, account-scoped Site backend and optional authorized services.](assets/plotpickle-developer-architecture.svg)
+![PlotPickle Studio 3.0.8 candidate with human creative control, curated skill and curriculum evolution, native ChatGPT interface, account-scoped Site backend and optional authorized services.](assets/plotpickle-developer-architecture.svg)
 
 For contributions, see [CONTRIBUTING.md](CONTRIBUTING.md), [release notes](RELEASE-NOTES.md) and the [native Studio components](web-components/native-studio/README.md). Private stories are not a shared development dataset. Proposed system improvements are reviewed and approved separately.
 

@@ -5,7 +5,9 @@ description: At the start of any new PlotPickle story, ask once whether to organ
 
 # Story workspaces — project-first organization (v0.8.13)
 
-A ChatGPT Project is the preferred conversation-and-file home for each distinct story. Do not confuse it with a local output directory, a GitHub repository, a PlotPickle PPF snapshot or the PlotPickle plugin itself. No GitHub account is required. Maintain existing top-level choices (Meet Elara, Learn, Storyboard, Connected Services). This workflow is invoked from Storyboard when a user starts or resumes a named story; it is not a fifth home tab.
+For an existing story, REEL continuation or selected script, follow [Returning to a screenplay](../plotpickle-studio/references/resume-and-screenplay.md) before the new-story questions. Lead with the known title and last decision. Ask for a missing source once. Previewing a script requires no artwork and never changes the active story.
+
+A ChatGPT Project is the preferred conversation-and-file home for each distinct story. Do not confuse it with a local output directory, a GitHub repository, a PlotPickle PPF snapshot or the PlotPickle plugin itself. No GitHub account is required. Use the existing six-card Home. Resume an existing story through Elara, Library or Storyboard.
 
 ## First-time story flow
 

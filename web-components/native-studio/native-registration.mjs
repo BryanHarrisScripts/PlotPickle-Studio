@@ -1,17 +1,17 @@
-// PlotPickle 3.0.7 viewer registration. Installed ChatGPT clients can keep the
+// PlotPickle 3.0.8 viewer registration. Installed ChatGPT clients can keep the
 // v2 Home and v1 editor descriptors after refreshing tools. Retain their exact
 // resource identities until these clients have migrated to the native URIs.
-const studioVersion = '3.0.7';
+const studioVersion = '3.0.8';
 const studioTitle = 'PlotPickle Studio '+studioVersion;
 const mimeType = 'text/html;profile=mcp-app';
 const domain = '__PP_SITE_ORIGIN__';
 const priorThread = 'ui://plotpickle/native-studio/v3.html';
 const priorHome = 'ui://plotpickle/native-studio/home-v3.html';
 // Change both advertised resource paths when the bundled UI changes.
-const thread = 'ui://plotpickle/native-studio/v3.0.7.html';
-const globalHome = 'ui://plotpickle/native-studio/home-v3.0.7.html';
-const versionedThreadAliases = ['3.0.5','3.0.6'].map(v=>'ui://plotpickle/native-studio/v'+v+'.html');
-const versionedHomeAliases = ['3.0.5','3.0.6'].map(v=>'ui://plotpickle/native-studio/home-v'+v+'.html');
+const thread = 'ui://plotpickle/native-studio/v3.0.8.html';
+const globalHome = 'ui://plotpickle/native-studio/home-v3.0.8.html';
+const versionedThreadAliases = ['3.0.5','3.0.6','3.0.7'].map(v=>'ui://plotpickle/native-studio/v'+v+'.html');
+const versionedHomeAliases = ['3.0.5','3.0.6','3.0.7'].map(v=>'ui://plotpickle/native-studio/home-v'+v+'.html');
 const cachedHome = 'ui://plotpickle/studio/home/v2.html';
 const cachedSidebar = 'ui://plotpickle/studio/sidebar-home/v2.html';
 const cachedEditor = 'ui://plotpickle/studio/review-editor/v1.html';
@@ -41,6 +41,15 @@ export function registerNativeTool(tool) {
     ui:{resourceUri:globalHome,visibility:['app']},
     'openai/ui':{entrypoints:[{type:'global'}]}
   }};
+  if (tool.name==='open_studio_surface' && tool.inputSchema) {
+    const resume={type:'object',additionalProperties:false,required:['title'],properties:{
+      title:{type:'string',minLength:1,maxLength:140},
+      lastDecision:{type:'string',minLength:1,maxLength:300},
+      next:{type:'string',minLength:1,maxLength:200}
+    }};
+    tool={...tool,description:tool.description+' For REEL only, optionally supply resume with the exact title, last decision and next step already stated in this chat. Omit uncertain fields. Display only. Never include a script, IDs, links or private file paths.',
+      inputSchema:{...tool.inputSchema,properties:{...tool.inputSchema.properties,resume}}};
+  }
   const entrypoints = tool.name==='open_chat_home' ? [{type:'thread'}] : undefined;
   return {...tool,...(entrypoints && {title:studioTitle}),_meta:{
     ui:{resourceUri:thread,visibility:['model','app'],...(entrypoints && {entrypoints})},

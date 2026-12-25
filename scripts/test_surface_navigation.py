@@ -49,18 +49,24 @@ class SurfaceNavigationTest(unittest.TestCase):
         self.assertEqual(resolver["resolve"]("HOME")["pluginRelease"], version)
         for path in (ROOT / "skills").glob("*/SKILL.md"):
             self.assertNotRegex(path.read_text(encoding="utf-8"),
-                                r"(?:Current release|native Studio) 3\.0\.[056]\b", str(path))
+                                r"(?:Current release|native Studio) 3\.0\.[0567]\b", str(path))
         health = (ROOT / "skills/plotpickle-release-lock/references/system-health.md").read_text(encoding="utf-8")
         self.assertIn("six-card order", health)
         self.assertIn("developer preview separately", health)
 
-    def test_legacy_saved_story_links_remain_fallback_only(self):
-        contract = json.loads((ROOT / "config/surface-navigation.v2.json").read_text(encoding="utf-8"))
+    def test_installed_path_keeps_users_in_chat_and_draft_downloads_off_live_links(self):
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
-        fallback = readme.split("### Already installed?", 1)[1].split("### Clean cloud installation", 1)[0]
-        self.assertIn("separate fallback", fallback)
-        for key in ("home", "map", "grid", "outline"):
-            self.assertIn("(https://plotpickle.com" + contract["surfaces"][key] + ")", fallback)
+        installed = readme.split("### Already installed?", 1)[1].split("### Clean cloud installation", 1)[0]
+        self.assertIn("Open Studio Home", installed)
+        self.assertIn("continue in chat", installed)
+        self.assertNotRegex(readme, r"https://plotpickle\.com/(?:studio|home)\b")
+        self.assertIn("**Unpublished 3.0.8 candidate**", readme)
+        self.assertNotIn("/releases/download/v3.0.8", readme)
+        for path in ("plotpickle-developer-architecture", "plotpickle-studio-architecture-workflow",
+                     "plotpickle-creative-workflow"):
+            svg = (ROOT / "assets" / (path+".svg")).read_text(encoding="utf-8")
+            self.assertIn("3.0.8", svg)
+            self.assertNotIn("3.0.7", svg)
 
     def test_cloud_preview_and_legacy_downloads_are_distinct(self):
         readme = (ROOT / "README.md").read_text(encoding="utf-8")

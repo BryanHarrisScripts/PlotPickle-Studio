@@ -5,7 +5,9 @@ description: Owner-locked unified interactive PlotPickle HOME in the current Cha
 
 **Current navigation:** use the [native Studio interface contract](../plotpickle-studio/references/native-studio-v3.md) first for current navigation; earlier interface specifications are historical where they conflict. All approval and source safeguards remain in force.
 
-# PlotPickle Studio — unified in-chat application (plugin v2.0.41)
+# PlotPickle Studio — unified in-chat application
+
+For an existing story, REEL continuation or selected script, follow [Returning to a screenplay](references/resume-and-screenplay.md) before the new-story questions. Lead with the known title and last decision. Ask for a missing source once. Previewing a script requires no artwork and never changes the active story.
 
 ## Creator control: critique, coach, rewrite, save
 
@@ -27,7 +29,7 @@ For Meet Elara and discipline requests, use [Elara Creative Intelligence](../plo
 
 Use host-supported real in-chat controls and local selections; project/review/edit actions require exact authorized tool calls, version/hash guards and readback. A successful tool response by itself does not verify a rendered UI. HOME entry is read-only.
 
-For every ordinary HOME request in ChatGPT, call `open_chat_home` (or the existing `open_studio_home` alias). Both return the same native PlotPickle Studio app resource on the existing authenticated MCP connection. Use its six-choice Home, left navigation, centre work surface and ChatGPT conversation. If native rendering is unavailable or unconfirmed, show the branded chat HOME template in `../plotpickle-surface-library/templates/HOME-v2.1.dil.md` and offer the authenticated hosted Studio fallback link; never claim the native app actually rendered from a tool response alone.
+For every ordinary HOME request in ChatGPT, call `open_chat_home` (or the existing `open_studio_home` alias). Both return the same native PlotPickle Studio app resource on the existing authenticated MCP connection. Use its six-choice Home, left navigation, centre work surface and ChatGPT conversation. If native rendering is unavailable or unconfirmed, show the branded chat HOME template in `../plotpickle-surface-library/templates/HOME-v2.1.dil.md` and continue in this conversation. Keep retired workspace links out of the flow. A tool response alone cannot establish that a panel rendered.
 
 ## Intent → real authenticated source
 
