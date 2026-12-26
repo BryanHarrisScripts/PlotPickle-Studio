@@ -1,3 +1,4 @@
+import {canSaveSourceOnly} from './source-only-import.mjs';
 import {conversationHint} from './native-launch.mjs';
 import {indexScreenplay, readDraftPpf, proposeSourceLink} from './screenplay-source.mjs';
 
@@ -152,7 +153,7 @@ export function renderStoryCatalogue(catalogue, saved, checked) {
     const s=g.saved,r=g.source,source=r?.source??{},revision=s?.sourceRevision??source.revision;
     let h='<article class="card"><h2>'+esc(s?.title??r?.title)+'</h2><p>'+rev(revision)+'</p>';
     if(s){
-      h+='<p><strong>PlotPickle Space — Saved Studio project</strong> · '+esc(s.registeredShots)+' registered shots · '+esc(s.verifiedImages)+' verified originals'+(s.active?' · Active story':'')+'</p><button data-prod-catalog="'+(s.active?'resume':'verify')+'" data-prod-id="'+esc(s.catalogId)+'">'+(s.active?'Resume story':'Verify source')+'</button>';
+      h+='<p><strong>PlotPickle Space — Saved Studio project</strong>'+(s.sourceOnly?' · Source-only, artwork not imported':'')+' · '+esc(s.registeredShots)+' registered shots · '+esc(s.verifiedImages)+' verified originals'+(s.active?' · Active story':'')+'</p><button data-prod-catalog="'+(s.active?'resume':'verify')+'" data-prod-id="'+esc(s.catalogId)+'">'+(s.active?'Resume story':'Verify source')+'</button>';
       if(checked?.target?.catalogId===s.catalogId)h+='<p>'+esc(checked.validation.status)+'</p><button data-prod-catalog="open" data-prod-id="'+esc(s.catalogId)+'">Open verified story</button>';
     } else {
       h+='<p><strong>Source only — not saved in Studio</strong> · '+(r.readiness==='needs-ppf'?'PPF needed':'Needs import')+'</p>';
@@ -230,6 +231,46 @@ export function makeStoryReader(api) {
     return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),
       n=>n.toString(16).padStart(2,'0')).join('');
   }
+  // The first click is a read-only server-side review. A second explicit
+  // confirmation is required to save and open. Exact source text stays pinned.
+  function sourceSave(parent, source, sha256, text) {
+    const box=el('section'),status=el('p','Preview only. Nothing saved.'),actions=el('div');
+    status.setAttribute('role','status');
+    const clickPrepare=button('Prepare save and open',async()=>{
+      const id=sequence;clickPrepare.disabled=true;actions.replaceChildren();
+      try{
+        const host=api.host();
+        if(typeof host?.callServerTool!=='function')throw Error('Private Studio connection unavailable.');
+        const catalog=await host.callServerTool({name:'studio_list_projects',arguments:{}});
+        if(catalog?.isError||!Number.isSafeInteger(catalog?.structuredContent?.studioRevision))throw Error('Refresh Studio and try again.');
+        const current=catalog.structuredContent,revision=current.studioRevision;
+        const review=await host.callServerTool({name:'studio_validate_project',arguments:{expectedRevision:revision,sourceText:text,files:[]}});
+        const p=review?.structuredContent;
+        if(review?.isError||p?.status!=='draft-only'||p?.readOnly!==true||p?.selectedSource?.id!==source.projectId||p?.selectedSource?.revision!==source.revision||p?.selectedSource?.sha256!==sha256||p?.studioRevision!==revision)throw Error('The exact private source review did not pass. Nothing saved.');
+        if(sequence!==id||!box.isConnected)return;
+        const active=current.projects?.find(x=>x.active),label=el('label'),check=el('input');
+        check.type='checkbox';label.append(check,document.createTextNode(' I authorize saving and opening this exact PPF in my private Studio. '+(active?'The active story '+active.title+' will be preserved for resuming. ':'')+'No original file or picture approval will change.'));
+        const save=button('Save and open exact PPF',async()=>{
+          if(sequence!==id||!box.isConnected||!check.checked||save.disabled)return;
+          save.disabled=true;check.disabled=true;check.checked=false;
+          try{
+            const result=await host.callServerTool({name:'studio_save_source_only_project',arguments:{confirmed:true,expectedRevision:revision,sourceText:text,projectId:source.projectId,sourceRevision:source.revision,ppfSha256:sha256}});
+            const data=result?.structuredContent,receipt=data?.receipt,project=data?.state?.project;
+            if(result?.isError||receipt?.readbackVerified!==true||receipt?.nativePpfModified!==false||receipt?.providerJobSubmitted!==false||receipt?.sourceRevision!==source.revision||receipt?.ppfSha256!==sha256||project?.id!==source.projectId||project?.sourceRevision!==source.revision||project?.ppfSha256!==sha256)throw Error(result?.content?.[0]?.text||'Save readback not confirmed. Refresh Library before retrying.');
+            status.textContent='Saved Studio source revision '+source.revision+'. No artwork or approvals created. Refreshing Library.';
+            api.library();
+          }catch(e){status.textContent=e.message;check.disabled=false;clickPrepare.disabled=false;}
+        });
+        save.disabled=true;check.onchange=()=>save.disabled=!check.checked;
+        actions.append(label,save);
+        status.textContent='Exact PPF reviewed. Source revision '+source.revision+'. Approve explicitly to save and open.';
+      }catch(e){if(sequence===id)status.textContent=e.message;}
+      finally{if(sequence===id)clickPrepare.disabled=false;}
+    });
+    box.append(el('h4','Save a resumable Studio story'),el('p','A source-only Studio copy preserves the exact original PPF, with no registered artwork or locks. An existing saved copy is reopened, not overwritten.'),clickPrepare,actions,status);
+    parent.append(box);
+  }
+
   function reader(parent, expected) {
     const content = el('div'), message = el('p','The file stays in this panel. Closing the preview clears it. No Studio story will be switched.');
     message.setAttribute('role','status');
@@ -242,13 +283,14 @@ export function makeStoryReader(api) {
       try {
         if (!file.size || file.size > 4194304) throw Error('Choose a file up to 4 MiB.');
         const bytes = await file.arrayBuffer();
-        const text = new TextDecoder('utf-8',{fatal:true}).decode(bytes);
+        const text = new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(bytes);
         const source = api.read(file.name,text,api.index,api.ppf,s=>new DOMParser().parseFromString(s,'application/xml'));
         const sha256 = await fingerprint(bytes);
         if (expected && (sha256!==expected.sha256 || source.projectId!==expected.projectId || source.revision!==expected.revision)) throw Error('This file does not match the registered project revision and fingerprint. Choose the exact source.');
         if (sequence !== id || !content.isConnected) return;
         message.textContent = 'Read-only preview. No artwork required. Your active Studio story is unchanged.';
         showScenes(content, source, sha256);
+        if(source.projectId&&!text.startsWith('\uFEFF')&&bytes.byteLength<=2000000&&api.canSaveSourceOnly?.(JSON.parse(text)))sourceSave(content,source,sha256,text);
       } catch (error) {
         if (id === sequence) message.textContent = error instanceof TypeError ?
           'Use a UTF-8 file, or attach the original in this chat.' : error.message;
@@ -451,7 +493,7 @@ export function withStoryIntake(html) {
   once('e.intent&&Re==="Elara"','e.intent==="ONCE"&&Re==="Elara"');
   const inject='const __ppReader=('+makeStoryReader.toString()+')({host:()=>Z,stage:_b,library:()=>nc("Library"),'+
     'link:'+proposeSourceLink.toString()+',hint:'+conversationHint.toString()+',prompt:'+storyPrompt.toString()+',index:'+indexScreenplay.toString()+',ppf:'+readDraftPpf.toString()+
-    ',read:'+readSelectedScript.toString()+',preview:'+previewPicture.toString()+',describe:'+describePlacement.toString()+'});';
+    ',canSaveSourceOnly:'+canSaveSourceOnly.toString()+',read:'+readSelectedScript.toString()+',preview:'+previewPicture.toString()+',describe:'+describePlacement.toString()+'});';
   once('nc("Home");if(window.parent',inject+'nc("Home");if(window.parent');
   once('</head>','<style>.pp-intake{overflow-wrap:anywhere;min-width:0}.pp-intake [hidden]{display:none!important}.pp-intake pre{white-space:pre-wrap;overflow-wrap:anywhere}.pp-intake-actions{display:flex;gap:.5rem;flex-wrap:wrap}'+
     '.pp-intake label,.pp-intake summary{display:block;margin:.7rem 0}.pp-intake select,.pp-intake input[type=file],.pp-intake input:not([type]),.pp-intake textarea{display:block;max-width:100%;width:100%;box-sizing:border-box;margin:.35rem 0}'+
