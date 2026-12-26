@@ -64,6 +64,7 @@ jobs:
             python3 scripts/build_cloud_preview_311.py --base "$published/PlotPickle-Studio-3.0.10-cloud-install-kit-preview.zip"
             python3 scripts/verify_preview_311.py --compare-published "$published" --report dist/release-sync.json >> "$GITHUB_STEP_SUMMARY"
             python3 -m zipfile -e dist/PlotPickle-Studio-3.0.11-cloud-install-kit-preview.zip "$RUNNER_TEMP/trial"
+            if ! command -v ffmpeg >/dev/null; then sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends ffmpeg; fi
             (cd "$RUNNER_TEMP/trial" && node --test clean-worker.test.mjs learn.test.mjs intake.test.mjs library-catalog.test.mjs source-only-candidate.test.mjs)
             git diff --exit-code
             echo "3.0.11 preview verified. Stable promotion and independent-account installation are unverified." >> "$GITHUB_STEP_SUMMARY"
