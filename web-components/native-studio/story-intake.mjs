@@ -411,6 +411,61 @@ export function makeStoryReader(api) {
     };
     select.onchange();
   }
+  async function firstDraft(parent, active) {
+    const id=sequence, status=el('p','Reading the exact active PPF. No changes.'), section=el('section');
+    status.setAttribute('role','status');section.append(el('h3','First image draft (not a storyboard shot or lock)'),status);parent.append(section);
+    try{
+      const host=api.host(),out=await host.callServerTool({name:'studio_get_state',arguments:{}}),state=out?.structuredContent;
+      if(out?.isError||!state?.project?.sourceOnly||state.project.id!==active.projectId||state.project.ppfSha256!==active.ppfSha256||state.project.sourceRevision!==active.sourceRevision||typeof state.sourceDocument!=='string')throw Error('Refresh the active source-only story first.');
+      if(sequence!==id||!section.isConnected)return;
+      const p=JSON.parse(state.sourceDocument),sha=await fingerprint(new TextEncoder().encode(state.sourceDocument));
+      if(sha!==active.ppfSha256||p.id!==active.projectId||p.revision!==active.sourceRevision)throw Error('Exact PPF changed.');
+      const pin={projectId:p.id,sourceRevision:p.revision,ppfSha256:sha,expectedRevision:state.revision};
+      const source=p.sourceEvidence?.screenplay?.passages??[];
+      for(const r of state.firstImageDrafts??[]){
+        const card=el('div'),preview=el('div');card.append(el('p','Saved detached draft: B'+r.block+' / MB'+r.miniBlock+' / S'+r.shot+' - '+r.label+' · not approved or locked'),button('View original draft',async()=>{
+          try{const result=await host.callServerTool({name:'studio_read_first_image_draft',arguments:{...pin,id:r.id}}),d=result?.structuredContent;
+            if(result?.isError||d?.readbackVerified!==true||d.record?.sha256!==r.sha256||!/^data:image\/(?:png|webp);base64,/.test(d.dataUrl))throw Error('Draft readback unavailable.');
+            const image=el('img');image.src=d.dataUrl;image.alt=r.label;preview.replaceChildren(image);
+          }catch(e){preview.textContent=e.message;}
+        }),preview);section.append(card);
+      }
+      if((state.firstImageDrafts??[]).length>=2){status.textContent='Two initial drafts saved. Approval, native registration and editing are separate; no film-ready claims.';return;}
+      const fields=el('div'),scope=el('select'),shot=el('select'),passages=el('div'),media=el('div'),confirm=el('input'),confirmation=el('label'),save=button('Register detached draft',async()=>{
+        if(!selected||!confirm.checked||save.disabled||sequence!==id||!section.isConnected)return;
+        const [block,miniBlock]=scope.value.split('/').map(Number),chosen=[...passages.querySelectorAll('input:checked')].map(x=>x.value);
+        save.disabled=true;confirm.checked=false;confirm.disabled=true;
+        try{
+          const payload={...pin,block,miniBlock,shot:Number(shot.value),passageIds:chosen,sha256:selected.sha,mime:selected.mime,base64:selected.base64,label:selected.name.slice(0,160),confirmed:true};
+          const result=await host.callServerTool({name:'studio_register_first_image_draft',arguments:payload}),d=result?.structuredContent;
+          if(result?.isError||d?.receipt?.readbackVerified!==true||d?.receipt?.nativePpfModified!==false||d?.receipt?.timelineModified!==false||d?.record?.sha256!==selected.sha||d?.record?.nativePpfRegistered!==false)throw Error(result?.content?.[0]?.text||'Draft readback not confirmed. Refresh before retrying.');
+          status.textContent='Original draft saved and read back. Nothing approved, locked or placed in the timeline. Refreshing Library.';
+          api.library();
+        }catch(e){status.textContent=e.message;confirm.disabled=false;update();}
+      });
+      let selected=null;
+      const scopes=[...new Set(source.filter(x=>Number.isInteger(x.blockNumber)&&x.blockNumber>=1&&x.blockNumber<=24&&Number.isInteger(x.miniBlockNumber)&&x.miniBlockNumber>=1&&x.miniBlockNumber<=4).map(x=>x.blockNumber+'/'+x.miniBlockNumber))];
+      for(const s of scopes){const [b,m]=s.split('/'),o=el('option','Block '+b+' / Mini-Block '+m);o.value=s;scope.append(o);}
+      for(let n=1;n<=25;n++){const o=el('option','Shot '+n);o.value=n;shot.append(o);}
+      const reset=()=>{confirm.checked=false;update();};
+      const update=()=>{save.disabled=!selected||!confirm.checked||!passages.querySelector('input:checked')||!scope.value||confirm.disabled;};
+      scope.onchange=()=>{passages.replaceChildren();const [b,m]=scope.value.split('/').map(Number);
+        for(const x of source.filter(v=>v.blockNumber===b&&v.miniBlockNumber===m)){const label=el('label'),cb=el('input');cb.type='checkbox';cb.value=x.id;cb.onchange=reset;label.append(cb,document.createTextNode(' '+x.id+' · '+x.text));passages.append(label);}reset();};
+      shot.onchange=reset;confirm.type='checkbox';confirm.onchange=update;confirmation.append(confirm,document.createTextNode(' I confirm this exact address, selected screenplay passages and this original image. Store only a detached draft, not approval, native PPF mapping, lock or timeline placement.'));
+      fields.append(el('p','Choose the exact production address and passages.'),scope,shot,passages);
+      selectFile(fields,'Select original image bytes (PNG, WebP if trusted decoder available)','.png,.webp',async file=>{
+        selected=null;reset();media.replaceChildren();if(!file)return;
+        try{if(!file.size||file.size>6*1024*1024)throw Error('Select an original image up to 6 MiB.');const bytes=await file.arrayBuffer(),u=new Uint8Array(bytes);
+          const mime=u[0]===137&&u[1]===80?'image/png':String.fromCharCode(...u.subarray(0,4))==='RIFF'?'image/webp':null;
+          if(!mime)throw Error('Select a PNG or WebP original.');
+          let binary='';for(let i=0;i<u.length;i+=32768)binary+=String.fromCharCode(...u.subarray(i,i+32768));
+          const base64=btoa(binary),image=el('img');image.src='data:'+mime+';base64,'+base64;image.alt=file.name;
+          if(sequence!==id||!section.isConnected)return;selected={mime,base64,sha:await fingerprint(bytes),name:file.name};media.append(image,el('p',file.name));reset();
+        }catch(e){media.textContent=e.message;}
+      });
+      fields.append(media,confirmation,save);section.append(fields);scope.onchange();status.textContent='Exact source rev'+String(p.revision).padStart(3,'0')+' reviewed. Your original PPF and prior stories remain unchanged.';
+    }catch(e){status.textContent=e.message;}
+  }
   function mount(root, name, active) {
     if (!['Elara','Library','Storyboard'].includes(name)) { discard(); return; }
     // A catalog refresh may redraw this page while a file is being read.
@@ -445,6 +500,8 @@ export function makeStoryReader(api) {
     card.children[1].textContent = active?.title ?
       'Active in Studio · '+active.title+'. You can read a different screenplay here without closing it.' :
       'Resume from this chat or review an FDX, PlotPickle file, Fountain, Markdown or text screenplay.';
+    card.querySelector("[data-first-draft]")?.remove();
+    if(active?.sourceOnly){const b=button("Attach first image draft",()=>{sequence++;card.lastElementChild.replaceChildren();firstDraft(card.lastElementChild,active);});b.dataset.firstDraft="true";card.querySelector(".pp-intake-actions").append(b);}
     const hero = name==='Elara' && root.querySelector('section');
     if (hero) hero.after(card); else root.prepend(card);
     (root.querySelectorAll?.('[data-pp-review-source]')||[]).forEach(b=>b.onclick=()=>{card.run('file',JSON.parse(b.dataset.ppReviewSource));});
