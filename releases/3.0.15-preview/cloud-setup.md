@@ -1,0 +1,40 @@
+# PlotPickle Studio 3.0.15 · Personal cloud setup
+
+**Developer preview.** This kit contains source files for a new private Studio. It requires ChatGPT Sites and Plugin Creator access. A fresh independent account installation and cross-account isolation still need verification. Keep real stories out of the workspace until those checks pass.
+
+## Before you begin
+
+- Verify the downloaded ZIP against SHA256SUMS-cloud-install-kit-preview.txt from the same v3.0.15-preview.1 release. Extract it into an empty folder. Use Node.js 24 and FFmpeg on PATH for the local checks (FFmpeg decodes the synthetic PCM fixture).
+- Do not upload this ZIP as a plugin. For an existing compatible OAuth installation, follow the separate portable instructions in the GitHub README.
+- Run `node --test clean-worker.test.mjs learn.test.mjs intake.test.mjs library-catalog.test.mjs source-only-candidate.test.mjs test_studio_still_render_candidate.mjs test_scene_pass_candidate.mjs story-design.test.mjs private-export-host.test.mjs continue-film.test.mjs history-checkpoint.test.mjs` from this folder. FFmpeg must be installed for the synthetic full-media decode tests. The tests use synthetic identities. They do not register a Site or contact a provider.
+
+## Set up a separate private installation
+
+1. In ChatGPT Work or Codex, ask Sites to create a new owner-private Site with empty storage, R2 binding `BUCKET` and MCP capability. Keep the generated project ID in `.openai/hosting.json`. Use hosting.example.json only as a configuration guide. Never copy another person's project, account ID, storage or credentials.
+2. Copy site-config.example.json to site-config.json. Set siteOrigin to the new Site's assigned HTTPS origin, without a trailing slash. Leave appId out for the first build.
+3. Run `node build.mjs`. Publish the build privately using the Sites workflow. Verify the generated app belongs to this Site. Install or connect that app in your own account.
+4. Enter the newly generated App ID in the appId field of site-config.json. Rebuild and publish privately again. The launcher must open the same new app.
+5. Ask Plugin Creator to add the 51 skills from skills-overlay/skills to that Site's existing plugin. Keep the generated app binding, metadata and private audience. Do not replace its manifests with those from the portable ZIP.
+6. Start a new ChatGPT conversation. Open the native Studio Home. Check all six cards and confirm Library is empty. Learn should show 116 lessons in 17 topics. Open lessons 103, 105, 109 and 116. Open Overnight screenplay benchmarks and expand both dated reports; confirm 32 scored drafts. Check the new REEL and ONCE prompt previews mention relevant benchmark lenses. In a fictional Motion selection, confirm Revise clip (prompt only) opens lesson 105 and stages an unsent request, without calling a provider. Check that coaching drafts stay unsent until you choose to send them.
+
+7. With fictional material, open Elara and choose Continue this conversation. Inspect and cancel the unsent prompt. Then open an existing screenplay with no pictures. Check one scene across planning slots. Preview a PNG named `B01-MB01-S01.png` on an action in B01 MB02. Confirm the image is visible, the conflict is explained and the destination stays blank. Enter the filename’s coordinates as a proposed shot and check that the picture remains unassigned. Remove the picture and check the proposal clears. Select Start a new REEL story separately and cancel. The active project and approvals must stay intact.
+
+8. Using only fictional PPFs, register exact matching copies in both PlotPickle Space and My ChatGPT Space; confirm one card shows both locations, the same revision, and needs-import until separately approved. Verify rev000 remains zero, a different revision remains separate, and choosing a mismatched PPF is rejected. The exact PPF can be reviewed without changing the active saved project.
+
+9. Explicitly save one original fictional source-only PPF. Confirm the previous story remains resumable. Register four original stills with exact creator-confirmed addresses and passages; approve/lock each separately as a Studio working copy, not a native PPF lock. Assemble the first two locked stills into a Block picture draft. Import exact globally numbered audio from a later Mini-Block, verify and lock it, attach it, then append two later independently locked stills. Confirm the original frames and audio placement are preserved and the previous render is stale. Confirm the original PPF source revision and SHA remain unchanged after switching away and resuming.
+
+10. In the fictional saved Block, use the installed Editor Scene Pass guidance for an unsaved sound audition and one explicit creator decision covering exact additional Foley, Ambience or Music. Import, lock and attach only those reviewed candidates; verify the unchanged picture/voice, exact current render and safe resume without duplicate writes. The test audio is only a technical PCM signal.
+
+11. In a fictional active story, navigate all eighteen loaded-story routes and confirm the active title/revisions persist. Save only explicitly approved Story/Lookbook fields and reopen; Pitch must reflect the same saved values. Verify matching shared asset bytes and keyboard Escape. Prepare and download the private package, checking CRC, source pin and member digests; reject stale source. List absent originals as missing. No public links or real project data.
+
+12. In fictional Editor, confirm only an exact later image hash and duration; verify existing picture/audio, PPF, approvals and stale prior render. Preview and explicitly confirm an immutable private history checkpoint. Reopen exact archived entries and source revision; reject changed scope and unrelated picture undo. Plan short segments and verify frame boundaries; do not claim a native attachment or rendered result.
+
+## Record acceptance
+
+Use only an original fictional test project. Check all 16 story views, account separation, deliberate Save, independent reopen, Lock and readback. Test an editor preview with authorized sample media. Report the versions, counts and pass/fail results without sharing credentials or story data. Stop if an account sees another person's material.
+
+## Source and attribution
+
+This preview uses the digest-pinned 3.0.14 clean-start runtime. It retains the dated screenplay benchmark archive and adds exact source-only PPF save/resume, source-linked working-copy stills, including continued registration and bounded append, separate creator lock, and bounded Block editing. Code is under AGPLv3-or-later. Educational materials are licensed CC BY-SA 4.0 unless otherwise noted. See LICENSE, LICENSES.md, NOTICE.md, the voice runtime and third-party notices. The original author’s private installer and current Site deployment are not present. Original public plugin source: https://github.com/BryanHarrisScripts/PlotPickle-Studio/tree/ff662dfcfa1e626ae8b4aa86013d3b6c13f409e3 . The changes in this preview comprise a clean-start wrapper, per-Site origin/launcher binding, removal of account migration and original app identity, and a minimal root landing page.
+
+OpenAI hosting docs: https://help.openai.com/en/articles/20001547-hosting-a-plugin-with-chatgpt-sites
