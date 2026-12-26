@@ -1,6 +1,6 @@
 {
   "schema": "plotpickle.engineering.release-index.v1",
-  "currentVersion": "3.0.8",
+  "currentVersion": "3.0.9",
   "storagePolicy": {
     "customArchivesPerRelease": 0,
     "bundlePrivateProjectAssets": false,
@@ -1969,6 +1969,34 @@
       "evidence": "PR #228 ebf1e6f3761f7e4692bd41abb2628e8da451b109. Native ChatGPT fictional acceptance verified REEL resume, screenplay intake, picture display, coordinate conflicts and preserved active revision. Isolated worker verified save, reopen, lock and access denials. Independent-account installation remains unverified. Fingerprint excludes this ledger.",
       "recordDigest": "0fae9bf03ff322195c330eaebb9e876419b36a47065cd142e68693e149d1e992",
       "testedPanelSha256": "a586f3da65ff01609afe6dc5a8520a006c5e9c5d6e94c60f689fff81e8d5dfb1"
+    },
+    {
+      "version": "3.0.9",
+      "state": "LOCKED",
+      "change": "Dated screenplay benchmark archive and cumulative daily study projection, plus Elara new-story craft guidance. 51 skills, 116 lessons and 17 topics unchanged.",
+      "surfaceLockRefs": [
+        "PP-SKIN-V2-HOME-LOCK-2026-12-11-02",
+        "PP-SKIN-V1-STORYBOARD-APPROVAL-2026-11-09-01"
+      ],
+      "patternRefs": [
+        "skills/plotpickle-creative/references/overnight-benchmark-index.md",
+        "skills/plotpickle-creative/references/screenplay-craft-calibration.md",
+        "skills/plotpickle-studio/references/resume-and-screenplay.md"
+      ],
+      "inventionRefs": [],
+      "patentFilingRefs": [],
+      "checks": {
+        "unit": true,
+        "integration": true,
+        "preservation": true
+      },
+      "sourceFingerprint": "305080364b05bd4fa5627e619bfb134bff637dbbdf1c629c651b78230c114f16",
+      "ownerReleaseApproval": "2026-12-26 15:44 UTC. Owner approved Studio 3.0.9 after checks pass, matching versioned developer preview and website. Stable 3.0.0 and independent account installation remain separate.",
+      "rollbackRef": "Private Studio Site v17 and personal plugin 3.0.8, public Site v201, v3.0.8-preview.1 and stable v3.0.0.",
+      "deploymentVerified": false,
+      "evidence": "Exact candidate ce3365f82048edd545c45d0ece6adbc1ee851732. Native fictional QA displayed both reports; REEL, ONCE and resume verified with nothing sent. 3.0.9 panel normalizes to identical tested 3.0.8-base QA UI apart from version labels; 52 source tests, 11 clean-host tests, 51 private and 44 public hosted tests pass. No source story or media writes. Fingerprint excludes this ledger.",
+      "testedPanelSha256": "cd92e9fd710aad98db1b3dafa337a2ad12b718587cc44d7ebdb079bca362f5d9",
+      "recordDigest": "a2f85fd437d8bd58ffb3534d64450fe64ae014820ba26f0b04489d7a02ef926f"
     }
   ]
 }

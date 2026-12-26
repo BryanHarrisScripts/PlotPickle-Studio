@@ -1,5 +1,11 @@
 # Changelog
 
+## [3.0.9 hosted Studio and developer preview](releases/3.0.9-preview/README.md)
+
+- Learn includes the two complete dated screenplay craft benchmark reports, with 32 scored drafts and original exercises.
+- Elara's new REEL and ONCE prompts use relevant craft lenses; existing story resumption remains unchanged. The archive supports future daily studies without duplicating skills.
+- Retain 51 skills, 116 lessons and 17 topics. Independent-account installation remains unverified; stable public release remains 3.0.0.
+
 ## [3.0.8 hosted Studio and developer preview](releases/3.0.8-preview/README.md)
 
 - Continue an existing story from a known decision, review a screenplay without pictures or start a new REEL story deliberately. The writer controls every draft and proposed link.
