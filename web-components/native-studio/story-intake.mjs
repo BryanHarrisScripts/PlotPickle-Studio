@@ -137,9 +137,9 @@ export function renderStoryCatalogue(catalogue, saved, checked) {
     g.saved=row;
   }
   for(const row of (catalogue?.availableStories??[])){
-    if(row.entryType==='studio'&&row.sourceReference){
+    if(row.entryType==='studio'&&(row.sourceReference||row.sourceReferences)){
       const g=groups.get(pin(row.projectId,row.sourceRevision,row.ppfSha256));
-      if(g&&pin(row.projectId,row.sourceReference.revision,row.sourceReference.sha256)===pin(row.projectId,row.sourceRevision,row.ppfSha256))addRef(g,sourceRef(row.sourceReference));
+      for(const ref of row.sourceReferences??[row.sourceReference])if(g&&ref&&pin(row.projectId,ref.revision,ref.sha256)===pin(row.projectId,row.sourceRevision,row.ppfSha256))addRef(g,sourceRef(ref));
     }else if(row.entryType==='source-reference'){
       const source=row.source||{},id=pin(row.projectId,source.revision,source.sha256),g=group(id);
       if(!g.source)g.source=row;

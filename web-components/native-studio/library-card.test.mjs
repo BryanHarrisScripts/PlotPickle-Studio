@@ -29,3 +29,17 @@ test('matching saved project retains verified open controls; different source re
 test('actual panel uses the rendering function and exact source verification',()=>{
  for(const term of ['function renderStoryCatalogue','data-pp-review-source','source.projectId!==expected.projectId','source.revision!==expected.revision','sha256!==expected.sha256'])assert.ok(panel.includes(term),term);
 });
+import {mergeKnownStories} from './story-catalog.mjs';
+test('backend preserves every exact location and refuses mismatching or unknown revision',()=>{
+ const entries=[plot,personal,source('/My Projects/other',1),source('/My Projects/no revision',null),source('/My Projects/conflict',0,'b'.repeat(64))].map((x,i)=>({...x,entryId:'id'+i}));
+ const result=mergeKnownStories([saved],{entries,observedAt:'2026-12-26'});
+ const s=result.find(x=>x.entryType==='studio');
+ assert.equal(s.sourceReferences.length,2);
+ assert.equal(result.filter(x=>x.entryType==='source-reference').length,3);
+ const html=renderStoryCatalogue({availableStories:result},[saved],null);
+ assert.equal((html.match(/<article/g)||[]).length,4);
+ assert.ok(html.includes('My ChatGPT Space'));
+ assert.ok(html.includes('PlotPickle Space'));
+ assert.equal((html.match(/Resume story/g)||[]).length,1);
+ assert.deepEqual(saved,{title:'Fictional Lantern',catalogId:'catalogue1',projectId:plot.projectId,sourceRevision:0,ppfSha256:p,active:true,registeredShots:0,verifiedImages:0});
+});
