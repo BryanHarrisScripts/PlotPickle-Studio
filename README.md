@@ -83,9 +83,10 @@ PLOTPICKLE STUDIO 3.0.13 · CHATGPT + ELARA
 │   └── 6. Reports · run a review with Elara or reopen a saved review
 ├── Storyboard · after selecting a saved story
 │   ├── Develop: Story (First Read), Structure, Bible, Treatment, Screenplay
-│   ├── Make: Characters, Wardrobe, World, Storyboard, Motion, Posters
+│   ├── Design: Lookbook, Characters, Wardrobe, World
+│   ├── Make: Storyboard, Motion
 │   ├── Edit: Editor, Voices, Foley, Music
-│   └── Share: Pitch
+│   └── Share: Posters, Pitch, Export / Package
 └── Elara · the native ChatGPT conversation alongside the workspace
 ```
 

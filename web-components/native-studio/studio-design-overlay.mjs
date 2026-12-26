@@ -1,0 +1,180 @@
+// Owner-approved loaded-story information architecture; existing Home and
+// sixteen original surfaces remain in the native panel, no new chatbot.
+import {buildPrivateExportZip} from './private-export-zip.mjs';
+
+export const studioDesignGroups=Object.freeze([
+ ['Develop',['Story','Structure','Bible','Treatment','Screenplay']],
+ ['Design',['Lookbook','Characters','Wardrobe','World']],
+ ['Make',['Storyboard','Motion']],
+ ['Edit',['Editor','Voices','Foley','Music']],
+ ['Share',['Posters','Pitch','Export / Package']]
+]);
+
+export function installStudioDesign(api,zipBuilder){
+ const $=s=>document.querySelector(s),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const storyFields=[['title','Title (Studio presentation title)'],['logline','Logline'],['hook','Hook'],['tone','Tone'],['comps','Comps'],['targetAudience','Target audience'],['whyNow','Why now']];
+ const lookFields=[['palette','Palette'],['lighting','Lighting'],['camera','Camera reference / language'],['notes','Notes']];
+ const hex=x=>typeof x==='string'&&/^[a-f0-9]{64}$/.test(x);
+ const pin=d=>({projectId:d.pin.projectId,ppfSha256:d.pin.ppfSha256,sourceRevision:d.pin.sourceRevision,expectedRevision:d.pin.studioRevision});
+ const key=d=>d?JSON.stringify(pin(d)):'';
+ const same=(a,b)=>a&&b&&a.projectId===b.projectId&&a.ppfSha256===b.ppfSha256&&a.sourceRevision===b.sourceRevision;
+ const hash=async bytes=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))].map(b=>b.toString(16).padStart(2,'0')).join('');
+ const from64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+ let stateKey='',record=null,loading=false,notice='',draft={},exportResult=null,exportBusy=false,exportIncludeDraft=false,lookAttempted=false,drawerEpoch=0,drawerUrl=null,drawerReturn=null,drawerEntries=[];
+ const call=async(name,args)=>{const host=api.host();if(!host?.callServerTool)throw Error('Native Studio connection unavailable');const r=await host.callServerTool({name,arguments:args});if(r.isError||!r.structuredContent)throw Error(r.content?.[0]?.text||'Exact source request failed');return r.structuredContent};
+ const current=()=>api.snapshot();
+ function reset(d){const k=key(d);if(k!==stateKey){stateKey=k;record=null;loading=false;notice='';draft={};exportResult=null;exportBusy=false;exportIncludeDraft=false;lookAttempted=false;closeDrawer();}}
+ function validRead(r,d){const p=pin(d),s=r.source;return same(p,s)&&(s?.expectedRevision??s?.studioRevision)===p.expectedRevision&&r.nativePpfModified===false&&r.story&&r.lookbook}
+ const refOptions=r=>r?.eligibleReferences??r?.references??[];
+ function sectionCard(d,section,readonly=false){
+  const title=section==='story'?(readonly?'Shared story foundation · read-only' :'Story foundation'):'Lookbook';
+  if(!record)return '<article class="card" data-design-card><h2>'+title+'</h2><p role="status">'+esc(notice||'Read the exact saved source fields.')+'</p><button type="button" data-pp-design="read">Read saved '+(section==='story'?'foundation':'lookbook')+'</button></article>';
+  const vals=readonly?record[section]:draft[section]??record[section],fields=section==='story'?storyFields:lookFields;
+  let html='<article class="card pp-design-card" data-design-card><h2>'+title+'</h2><p class="dim">'+(section==='story'?'One stored Studio foundation, used by Story and Pitch. Original PPF title and screenplay remain unchanged.':'Exact source-backed visual notes; empty fields remain unfilled. Referenced originals are not new shot assignments or approvals.')+'</p>';
+  if(readonly){
+   html+='<dl class="pp-design-readonly">'+fields.map(([k,label])=>'<dt>'+esc(label)+'</dt><dd>'+esc(Array.isArray(vals[k])?vals[k].join(', '):vals[k]||'Not saved')+'</dd>').join('')+'</dl><button type="button" data-view="Story">Edit in Story</button>';
+  }else{
+   html+='<div class="pp-design-fields">'+fields.map(([k,label])=>'<label>'+esc(label)+'<textarea rows="'+(k==='title'||k==='tone'||k==='palette'?2:3)+'" maxlength="'+(k==='title'?240:3000)+'" data-design-field="'+k+'">'+esc(Array.isArray(vals[k])?vals[k].join('\n'):vals[k]??'')+'</textarea></label>').join('')+'</div>';
+   if(section==='lookbook'){
+    const entries=refOptions(record),selected=vals.references??[];if(record.referenceInventory&&!record.referenceInventory.complete)html+='<p class="dim">Showing '+esc(record.referenceInventory.examined)+' of '+esc(record.referenceInventory.total)+' eligible-source inventory records; only verified originals are selectable.</p>';
+    html+='<fieldset class="pp-design-refs"><legend>Reuse verified references</legend>'+ (entries.length?entries.map((r,i)=>'<label><input type="checkbox" data-design-ref="'+i+'" '+(selected.some(x=>x.id===r.id&&x.sha256===r.sha256)?'checked':'')+'> '+esc(r.label??r.id)+' · '+esc(r.kind??r.type??'reference')+' · '+esc(r.sha256?.slice(0,16))+'</label>').join(''):'<p>No independently verified reference originals exposed for this source.</p>')+'</fieldset>';
+    if(selected.some(r=>!entries.some(x=>x.id===r.id&&x.sha256===r.sha256)))html+='<p role="status">A previously selected reference is unavailable. Reopen it before saving; nothing is silently removed.</p>';
+   }
+   html+='<div class="bar"><label><input type="checkbox" data-design-confirm> I approve these exact '+(section==='story'?'foundation values':'Lookbook notes and references')+'</label><button type="button" data-pp-design="save" disabled>Save '+(section==='story'?'foundation':'Lookbook')+'</button><button type="button" data-pp-design="reset">Discard unsaved changes</button></div>';
+  }
+  return html+'<button type="button" data-pp-design="read">Refresh saved values</button><p role="status" data-design-notice>'+esc(notice||'Saved source only. No automatic update.')+'</p></article>';
+ }
+ function exportCard(d){
+  const r=exportResult;
+  return '<article class="card pp-design-card" data-design-card><h2>Export / Package</h2><p>Prepare a private downloadable ZIP from exact verified existing story evidence. Missing and unapproved items remain listed; no file is created merely because a label exists.</p><label><input type="checkbox" id="ppExportDraft" '+(exportIncludeDraft?'checked':'')+'> Include current editorial draft reel if available (not an approved master)</label><div class="bar"><button type="button" data-pp-export="prepare" '+(exportBusy?'disabled':'')+'>Prepare private package</button>'+(r?'<button type="button" data-pp-export="download">Download verified ZIP</button>':'')+'</div><p role="status" data-export-notice>'+esc(exportBusy?'Checking exact originals…':r?'Private ZIP prepared · '+r.zip.bytes.length+' bytes · SHA-256 '+r.zip.sha256:notice||'Nothing prepared yet.')+'</p>'+(r?'<ul class="pp-export-items">'+r.pkg.manifest.items.map(i=>'<li><strong>'+esc(i.label)+'</strong> · '+esc(i.status)+'<br><small>'+esc(i.reason)+(i.filename?' · '+esc(i.filename):'')+'</small></li>').join('')+'</ul>':'')+'<p class="dim">Private local download only. No remote link, password, expiration or revocation is claimed. Public sharing needs a separate explicit creator decision.</p></article>';
+ }
+ function render(d,view){
+  reset(d);if(!d)return '';
+  if(view==='Story')return sectionCard(d,'story');
+  if(view==='Pitch')return sectionCard(d,'story',true);
+  if(view==='Lookbook')return sectionCard(d,'lookbook');
+  if(view==='Export / Package')return exportCard(d);
+  if(view==='Structure')return '<article class="card"><h2>Story structure lens</h2><p>Four acts · twelve sequences · twenty-four blocks remain the source system.</p><details><summary>Optional three-act lens</summary><p>Discuss setup, escalating conflict and payoff with Elara as a craft perspective only. No remapping, renumbering, rewrite or save occurs; the original four-act structure remains intact.</p></details></article>';
+  return '';
+ }
+ async function read(d,refresh=false){
+  if(!d||loading||record&&!refresh)return;
+  const k=key(d);loading=true;if(api.view()==='Lookbook')lookAttempted=true;notice='Reading exact saved Studio design…';
+  try{const r=await call('studio_native_read_story_design',{...pin(d),...(api.view()==='Lookbook'?{includeReferences:true}:{})});if(key(current())!==k||stateKey!==k)return;if(!validRead(r,d))throw Error('Exact saved design source did not match');record=r;notice='Saved fields reopened. Unsaved changes are not used by Pitch.';}
+  catch(e){if(key(current())===k)notice=e.message}
+  finally{if(stateKey===k){loading=false;if(['Story','Pitch','Lookbook'].includes(api.view()))api.render();}}
+ }
+ function fieldValues(section){
+  const original=draft[section]??record?.[section];if(!original)throw Error('Read saved design before editing');
+  const values={...original};document.querySelectorAll('[data-design-field]').forEach(el=>{values[el.dataset.designField]=el.value;});
+  if(section==='lookbook'){const choices=refOptions(record),checked=[...document.querySelectorAll('[data-design-ref]:checked')].map(el=>choices[Number(el.dataset.designRef)]).filter(Boolean).map(({id,sha256})=>({id,sha256}));const unknown=(original.references??[]).filter(r=>!choices.some(x=>x.id===r.id&&x.sha256===r.sha256));values.references=[...checked,...unknown];}
+  return values;
+ }
+ async function save(d,section,button){
+  if(!button.isConnected||!$('[data-design-confirm]')?.checked||!record||!validRead(record,d))return;
+  const k=key(d),values=fieldValues(section);button.disabled=true;const status=$('[data-design-notice]');status.textContent='Saving exact explicitly approved values…';
+  try{
+   const r=await call('studio_native_save_story_design',{...pin(d),section,values,confirmed:true});
+   if(key(current())!==k)return;
+   const s=r.source;if(r.nativePpfModified!==false||!same(s,pin(d))||!Number.isSafeInteger(s.expectedRevision??s.studioRevision)||(s.expectedRevision??s.studioRevision)<=d.pin.studioRevision||r.receipt?.readbackVerified!==true)throw Error('Save not independently verified; reopen before retrying');
+   await api.reload(d);notice='Saved and independently reopened. Original PPF, media and timeline preserved.';if(current()){await read(current(),true);}
+  }catch(e){if(key(current())===k&&status.isConnected)status.textContent=e.message}
+  finally{if(button.isConnected)button.disabled=false}
+ }
+ function mount(d,view){
+  reset(d);const header=$('#ppAssetsButton');if(header)header.hidden=!d;
+  if(!d)return;
+  const card=$('[data-design-card]');if(!card)return;
+  if(['Story','Pitch','Lookbook'].includes(view)){
+   const section=view==='Lookbook'?'lookbook':'story';
+   card.querySelector('[data-pp-design="read"]')?.addEventListener('click',()=>read(d,true));
+   card.querySelectorAll('[data-design-field],[data-design-ref]').forEach(el=>el.addEventListener('input',()=>{draft[section]=fieldValues(section);const status=$('[data-design-notice]');if(status)status.textContent='Unsaved draft. Pitch still uses the last saved values.';const check=$('[data-design-confirm]'),saveButton=$('[data-pp-design="save"]');if(check)check.checked=false;if(saveButton)saveButton.disabled=true;}));
+   card.querySelector('[data-design-confirm]')?.addEventListener('change',e=>{$('[data-pp-design="save"]').disabled=!e.target.checked});
+   card.querySelector('[data-pp-design="save"]')?.addEventListener('click',e=>save(d,section,e.currentTarget));
+   card.querySelector('[data-pp-design="reset"]')?.addEventListener('click',()=>{delete draft[section];notice='Unsaved changes discarded.';api.render()});
+   if(!loading&&(!record&&!notice||view==='Lookbook'&&record&&!record.referenceInventory&&!lookAttempted))read(d,view==='Lookbook');
+  }else if(view==='Export / Package'){
+   card.querySelector('[data-pp-export="prepare"]')?.addEventListener('click',()=>prepareExport(d));
+   card.querySelector('[data-pp-export="download"]')?.addEventListener('click',e=>downloadExport(d,e.currentTarget));
+   card.querySelector('#ppExportDraft')?.addEventListener('change',()=>{exportIncludeDraft=$('#ppExportDraft').checked;exportResult=null;notice='Scope changed. Prepare a fresh package before download.';api.render()});
+  }
+ }
+ async function prepareExport(d){
+  if(exportBusy)return;const k=key(d),includeDraft=exportIncludeDraft;
+  exportBusy=true;exportResult=null;notice='';api.render();
+  try{const pkg=await call('studio_native_export_package',{...pin(d),includeDraftReel:includeDraft}),zip=await zipBuilder(pkg,pin(d));if(key(current())!==k||api.view()!=='Export / Package')return;exportResult={pkg,zip,includeDraft};}
+  catch(e){if(key(current())===k)notice=e.message}
+  finally{if(key(current())===k){exportBusy=false;if(api.view()==='Export / Package')api.render()}}
+ }
+ async function downloadExport(d,btn){
+  const r=exportResult,k=key(d),status=$('[data-export-notice]');if(!r||!status)return;
+  const host=api.host();if(!host?.capabilities?.downloadFile||typeof host.downloadFile!=='function'){status.textContent='This client does not support native private download. The package was prepared, but no file was delivered.';return}
+  btn.disabled=true;
+  try{
+   const checked=await call('studio_native_export_package',{...pin(d),includeDraftReel:r.includeDraft}),zip=await zipBuilder(checked,pin(d));
+   if(key(current())!==k||api.view()!=='Export / Package'||zip.sha256!==r.zip.sha256)throw Error('Source or package changed; prepare again.');
+   let binary='';for(let i=0;i<zip.bytes.length;i+=32766)binary+=String.fromCharCode(...zip.bytes.subarray(i,i+32766));
+   const ack=await host.downloadFile({contents:[{type:'resource',resource:{uri:'file:///'+zip.filename,mimeType:'application/zip',blob:btoa(binary)}}]});
+   if(status.isConnected)status.textContent=ack?.isError?'Private download not confirmed.':'Private ZIP download request accepted. No remote sharing.';
+  }catch(e){if(status.isConnected)status.textContent=e.message}
+  finally{if(btn.isConnected)btn.disabled=false}
+ }
+ function closeDrawer(){
+  drawerEpoch++;if(drawerUrl){URL.revokeObjectURL(drawerUrl);drawerUrl=null}const dialog=$('#ppAssetsDrawer');if(dialog?.open)dialog.close();drawerEntries=[];if(drawerReturn?.isConnected)drawerReturn.focus();drawerReturn=null;
+ }
+ const row=(r,i)=>'<li><strong>'+esc(r.label)+'</strong><small>'+esc(r.info)+' · '+esc(r.sha256.slice(0,16))+'</small><div class="bar"><button data-drawer-open="'+i+'" type="button">Open original</button><button type="button" data-drawer-copy="'+i+'">Use exact reference</button></div></li>';
+ async function openDrawer(button){
+  const d=current();if(!d)return;const dialog=$('#ppAssetsDrawer');if(!dialog?.showModal)return;
+  closeDrawer();drawerReturn=button;const epoch=drawerEpoch,k=key(d);
+  const entries=[...d.shots.filter(s=>s.storageVerified&&hex(s.sha256)).map(s=>({kind:'shot',item:s,label:s.label,sha256:s.sha256,info:'Block '+s.block+' · Mini '+s.mini+' · Shot '+s.shot+' · '+(s.verifiedHumanApproval?'creator reviewed':'review only')})),...d.audio.filter(a=>hex(a.sha256)).map(a=>({kind:'audio',item:a,label:a.label,sha256:a.sha256,info:'Registered audio · original check on open'})),...(d.media??[]).filter(m=>m.playback&&hex(m.playback.sha256)).map(m=>({kind:'library',item:m.playback,label:m.name,sha256:m.playback.sha256,info:'Detached Library copy · no approval claimed'}))];
+  drawerEntries=entries;dialog.showModal();$('#ppDrawerBody').innerHTML='<p role="status">Checking current project reference gallery…</p>'+entriesHtml(entries);
+  try{const r=await call('studio_native_reference_catalog',pin(d));if(epoch!==drawerEpoch||k!==key(current()))return;if(!same(r.source,pin(d))||r.source.expectedRevision!==pin(d).expectedRevision)throw Error('Reference source changed');drawerEntries=[...entries,...r.references.filter(x=>hex(x.sha256)).map(x=>({kind:'reference',item:x,label:x.label,sha256:x.sha256,info:x.kind==='registered'?'Approved visual reference, not shot lock':'Detached review reference'}))];$('#ppDrawerBody').innerHTML=entriesHtml(drawerEntries)}
+  catch(e){if(epoch===drawerEpoch&&k===key(current()))$('#ppDrawerBody').innerHTML='<p role="status">'+esc(e.message)+'</p>'+entriesHtml(entries)}
+ }
+ function entriesHtml(entries){return (entries.length?'<ul class="pp-drawer-list">'+entries.map(row).join('')+'</ul>':'<p>No exact registered media in this active story.</p>')+'<div id="ppDrawerPreview" role="status">Choose an original. Nothing will be linked or approved automatically.</div>'}
+ async function previewDrawer(index){
+  const r=drawerEntries[index],d=current(),area=$('#ppDrawerPreview'),epoch=++drawerEpoch,k=key(d);if(!r||!d||!area)return;
+  if(drawerUrl){URL.revokeObjectURL(drawerUrl);drawerUrl=null}area.textContent='Reopening exact bytes…';
+  const active=()=>epoch===drawerEpoch&&key(current())===k&&area.isConnected&&$('#ppAssetsDrawer')?.open;
+  try{
+   let bytes,mime;
+   if(r.kind==='shot'){const data=await api.image(r.item);mime=data.slice(5,data.indexOf(';'));bytes=from64(data.split(',')[1]);}
+   else if(r.kind==='audio'){const result=await call('studio_get_audio',{audioAssetId:r.item.id});if(result.asset?.sha256!==r.sha256||result.asset?.ppfSha256!==d.pin.ppfSha256||result.asset?.projectId!==d.pin.projectId||result.readbackVerified!==true)throw Error('Audio source mismatch');bytes=from64(result.dataUrl.split(',')[1]);mime=result.asset.mime;}
+   else if(r.kind==='reference'){const result=await call('studio_native_read_reference',{...pin(d),id:r.item.id,kind:r.item.kind,sha256:r.sha256});if(!same(result.source,pin(d))||result.source.expectedRevision!==pin(d).expectedRevision||result.reference?.sha256!==r.sha256)throw Error('Reference source mismatch');bytes=from64(result.reference.base64);mime='image/png';}
+   else{const item=r.item;if(!Number.isSafeInteger(item.bytes)||item.bytes<1||item.bytes>16000000)throw Error('Playback exceeds supported bound');bytes=new Uint8Array(item.bytes);mime=item.mime;for(let offset=0;offset<item.bytes;offset+=262144){if(!active())return;const request={...pin(d),name:item.name,sha256:item.sha256,offset,length:Math.min(262144,item.bytes-offset)},result=await call('studio_native_read_library_chunk',request);if(Object.keys(request).some(key=>result[key]!==request[key])||result.totalBytes!==item.bytes||result.mime!==mime)throw Error('Original range mismatch');const piece=from64(result.base64);if(piece.length!==request.length)throw Error('Range length mismatch');bytes.set(piece,offset);}}
+   if(!active())return;if(await hash(bytes)!==r.sha256||!active())throw Error('Original hash mismatch');
+   const img=/^image\/(png|webp)$/.test(mime),sound=/^audio\/(wav|mpeg|mp3)$/.test(mime),video=mime==='video/mp4';if(!img&&!sound&&!video)throw Error('Unsupported original format');
+   drawerUrl=URL.createObjectURL(new Blob([bytes],{type:mime}));area.textContent='Exact original verified · SHA-256 '+r.sha256;const el=document.createElement(img?'img':sound?'audio':'video');if(img)el.alt=r.label;else{el.controls=true;el.preload='metadata';el.playsInline=true;}el.src=drawerUrl;area.append(el);
+  }catch(e){if(active())area.textContent=e.message}
+ }
+ function copyDrawer(index){
+  const r=drawerEntries[index],d=current(),area=$('#ppDrawerPreview');if(!r||!d||!area)return;
+  const text='Existing PlotPickle original reference only: '+d.pin.title+' | project '+d.pin.projectId+' | PPF rev '+d.pin.sourceRevision+' | source SHA-256 '+d.pin.ppfSha256+' | '+r.label+' | '+r.info+' | original SHA-256 '+r.sha256+'. Reopen exact bytes before any reuse. No automatic assignment, generation, save or lock.';
+  area.textContent='Copy into Elara conversation to discuss reuse. Nothing sent or saved.';const input=document.createElement('textarea');input.readOnly=true;input.value=text;input.rows=5;area.append(input);input.focus();input.select();
+ }
+ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='ppAssetsButton')openDrawer(b);else if(b.id==='ppDrawerClose')closeDrawer();else if(b.dataset.drawerOpen!==undefined)previewDrawer(Number(b.dataset.drawerOpen));else if(b.dataset.drawerCopy!==undefined)copyDrawer(Number(b.dataset.drawerCopy));});
+ $('#ppAssetsDrawer')?.addEventListener('cancel',e=>{e.preventDefault();closeDrawer()});
+ return {render,mount,closeDrawer};
+}
+
+export function augmentStudioDesignPanel(html){
+ const replace=(a,b)=>{if(html.split(a).length!==2)throw Error('Studio Design anchor changed: '+a.slice(0,100));html=html.replace(a,()=>b)};
+ replace('Dh=Object.freeze([["Develop",["Story","Structure","Bible","Treatment","Screenplay"]],["Make",["Characters","Wardrobe","World","Storyboard","Motion","Posters"]],["Edit",["Editor","Voices","Foley","Music"]],["Share",["Pitch"]]])','Dh=Object.freeze('+JSON.stringify(studioDesignGroups)+')');
+ replace("var fM=Object.freeze({Home:","var fM=Object.freeze({Lookbook:'<rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><circle cx=\"8\" cy=\"8\" r=\"2\"/><path d=\"m4 18 6-7 4 4 3-3 3 4\"/>','Export / Package':'<path d=\"M3 7h18v14H3zM3 7l3-4h12l3 4M8 12h8M12 10v7m-3-3 3 3 3-3\"/>',Home:");
+ replace('Pinned, read-only story source. No poster asset linked in this QA view.','Pinned, read-only story source. Existing verified originals can be reviewed from Assets; no poster approval is inferred.');
+ replace('case"Pitch":return db(e,t)','case"Lookbook":case"Export / Package":return "";case"Pitch":return db(e,t)');
+ replace('<span class="flag studio-version">','<div class="pp-top-actions"><button id="ppAssetsButton" type="button" hidden aria-haspopup="dialog">Assets</button><span class="flag studio-version">');
+ replace('</span></header><section id="page"','</span></div></header><section id="page"');
+ replace('<section id="workSurface" aria-live="polite"></section>','<section id="workSurface" aria-live="polite"></section><dialog id="ppAssetsDrawer" aria-label="Active story assets"><header class="pp-drawer-head"><h2>Story assets</h2><button type="button" id="ppDrawerClose" autofocus>Close</button></header><p class="dim">Current story only. Verified originals and separate review copies, never a personal Space scan.</p><div id="ppDrawerBody"></div></dialog>');
+ // Retain separate original renderer and workflow mounts.
+ const anchor='__ppWorkflow.mount(J,e,ne,G);return';
+ replace(anchor,'F("#workSurface").insertAdjacentHTML("afterbegin",__ppStudioDesign.render(J,ne));__ppStudioDesign.mount(J,ne);__ppWorkflow.mount(J,e,ne,G);return');
+ replace('function nc(e){let t=F("#footerWorkspaceStatus");','function nc(e){let t=F("#footerWorkspaceStatus");__ppStudioDesign.closeDrawer();F("#ppAssetsButton").hidden=true;');
+ replace('function Ns(e){__ppReader.remember(null);','function Ns(e){__ppStudioDesign.closeDrawer();__ppReader.remember(null);');
+ replace('+" \\xB7 PPF revision "+J.pin.sourceRevision+" \\xB7 "+J.pin.sourceUpdatedAt.slice(0,10)', '+" \\xB7 PPF revision "+J.pin.sourceRevision+" \\xB7 Studio revision "+J.pin.studioRevision+" \\xB7 "+J.pin.sourceUpdatedAt.slice(0,10)');
+ const inject='const __ppStudioDesign=('+installStudioDesign.toString()+')({host:()=>Z,snapshot:()=>oe&&ue?J:null,view:()=>ne,render:()=>Ve(),image:r=>Ae.image(r),reload:async old=>{const cat=await Ae.refresh(),selected=cat.projects.find(p=>p.active);if(!selected||selected.projectId!==old.pin.projectId||selected.ppfSha256!==old.pin.ppfSha256||selected.sourceRevision!==old.pin.sourceRevision)throw Error("Active source changed; reopen story");const fresh=await Ae.resume(selected.catalogId);if(J!==old)throw Error("View changed; reopen story");J=fresh;Bt={kind:"real",...fresh.pin};Tt=fresh.pin;Ns(ne);}},('+zipBuilderString()+'));';
+ replace('nc("Home");if(window.parent',inject+'nc("Home");if(window.parent');
+ replace('</head>','<style id="pp-studio-design-style">.pp-top-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.pp-top-actions [hidden]{display:none!important}.pp-design-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.pp-design-fields label{display:grid;gap:5px;min-width:0}.pp-design-fields textarea{width:100%;min-width:0;resize:vertical}.pp-design-readonly{display:grid;grid-template-columns:minmax(100px,1fr) 2fr;gap:8px;overflow-wrap:anywhere}.pp-design-readonly dd{margin:0;white-space:pre-wrap}.pp-design-refs{border:1px solid var(--line);margin-block:12px;padding:12px}.pp-design-refs label{display:block;overflow-wrap:anywhere}.pp-export-items li,.pp-drawer-list li{margin:8px 0;padding:8px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.pp-drawer-list{list-style:none;padding:0}.pp-drawer-list small{display:block}.pp-drawer-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.pp-drawer-head h2{margin:0}#ppAssetsDrawer{z-index:9;margin:0 0 0 auto;height:100%;max-height:100vh;width:min(440px,100%);max-width:100%;overflow:auto;border:1px solid var(--line);background:#19151f;color:inherit;padding:16px;box-sizing:border-box}#ppAssetsDrawer::backdrop{background:#0008}#ppDrawerPreview img,#ppDrawerPreview video,#ppDrawerPreview audio,#ppDrawerPreview textarea{width:100%;max-width:100%;max-height:420px;object-fit:contain}#ppDrawerPreview{overflow-wrap:anywhere}@media(max-width:640px){.pp-design-fields{grid-template-columns:minmax(0,1fr)}.pp-design-readonly{grid-template-columns:minmax(0,1fr)}#ppAssetsDrawer{height:100%;width:100%}}</style></head>');
+ return html;
+}
+const zipBuilderString=()=>buildPrivateExportZip.toString();
