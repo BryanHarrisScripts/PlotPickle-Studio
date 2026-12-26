@@ -1,5 +1,11 @@
 # PlotPickle Studio release notes
 
+## [3.0.12 hosted Studio and developer preview](releases/3.0.12-preview/README.md)
+
+- Continue source-linked working-copy image registration and append up to four later independently locked stills to an existing Block cut without altering earlier frames or audio.
+- Import audio using exact global shot addresses, including later Mini-Blocks; show honest current or stale render status and contain the native preview player. No native PPF mapping or full-film render claim.
+- Retain 51 skills, 116 lessons and 17 topics. Stable public release remains 3.0.0; independent-account setup remains unverified.
+
 ## [3.0.11 hosted Studio and developer preview](releases/3.0.11-preview/README.md)
 
 - Explicit save and resume for exact source-only PPF files; preserve the previous story and original PPF revision and bytes.
