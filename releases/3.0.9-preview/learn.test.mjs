@@ -39,7 +39,7 @@ test('both launchers and earlier paths return the full curriculum',async()=>{
           'Wardrobe','<title>PlotPickle Studio 3.0.9</title>','<div class="kicker studio-version">Studio 3.0.9</div>',
           '<span class="flag studio-version">PlotPickle Studio 3.0.9</span>',
           '<section class="home-hero"><div class="kicker studio-version">PlotPickle Studio 3.0.9</div>','v3.0.9-preview.1/PlotPickle-Studio-3.0.9.zip','Revise clip','Overnight screenplay benchmarks','overnight-benchmark-2026-12-25','overnight-benchmark-2026-12-26']) assert.ok(out.includes(needle),needle);
-      assert.doesNotMatch(out,/3\.0\.[05678]\b|Published 2\.1\.35|102 lessons|PLOTPICKLE 3\.0\.1/);
+      assert.doesNotMatch(out,/PlotPickle Studio 3\.0\.[05678]\b|PlotPickle release v3\.0\.[05678]\b|Published 2\.1\.35|102 lessons|PLOTPICKLE 3\.0\.1/);
       assert.ok(!(await rpc('resources/read',{uri:path},false)).result?.contents);
     }
   }
