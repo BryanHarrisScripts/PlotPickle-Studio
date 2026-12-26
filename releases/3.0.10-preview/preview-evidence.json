@@ -11,9 +11,9 @@
   "baseSha256": "d4521cf4e499b5d971e8e47e83fde72f6efef79e484e70d19a180f8df95331a9",
   "assets": {
     "PlotPickle-Studio-3.0.10.zip": "5639d0f3fb9d22df31c0e4eda1cb70d6f4cac54ac5ab5ee81e36a965ea276997",
-    "PlotPickle-Studio-3.0.10-cloud-install-kit-preview.zip": "59489fb76fd6ceb6fc844787757d4099402e6860cf8549e79a6787818aa08432",
+    "PlotPickle-Studio-3.0.10-cloud-install-kit-preview.zip": "e722312bf7af76c00ced0eae67f4268720b50a055fa7f97f5677ea6875fc8d2f",
     "SHA256SUMS.txt": "bd512699806b43c21b452a78e1070ffdd388d1ffcd48e8af86c61c974a1240cf",
-    "SHA256SUMS-cloud-install-kit-preview.txt": "111cf271dd5fff9387e43d6bab56568285ad156a354759a610476f11b92564be"
+    "SHA256SUMS-cloud-install-kit-preview.txt": "f5f2984d29c229fb8c395aeed341138dbeca56bac1d788d4155295025333df9f"
   },
   "approvedRecordDigest": "306b258496759fc6a73c23fc4f5c9376e98d3bee8524b3ed0f91082e732d0362",
   "testedSource": "63381f62540b9ba57da71aefdd644c0eb9601715",
