@@ -38,3 +38,7 @@ For the updated native gallery, Wardrobe and source-scoped unsent sound prompts,
 ## Production handoff and recovery
 
 For explicit shot handoff, reference-role review, interrupted motion recovery or draft technical acceptance, use [source-linked production handoff](../plotpickle-creative/references/drama-production-handoff.md). Apply only the relevant lane; verified reference bytes, source pin, actual media, native Save/Lock and exact spend approval remain separate. No silent provider switch, retry, rewrite or native mutation.
+
+## Scene Pass: one scoped production decision
+
+For [Scene Pass](../plotpickle-editor/references/scene-pass.md), reopen existing originals, independently verify exact hashes and full decode and distinguish proposed candidates from registered and creator-locked assets. Reuse an exact imported candidate on retry; never regenerate or duplicate a placement.

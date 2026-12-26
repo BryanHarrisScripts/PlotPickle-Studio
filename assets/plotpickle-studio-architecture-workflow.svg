@@ -6,8 +6,8 @@
 <rect x="2" y="2" width="1276" height="996" rx="24" fill="#14131e" stroke="#39334b" stroke-width="1.5"/>
 <rect x="20" y="20" width="1240" height="960" rx="16" fill="none" stroke="#39334b" stroke-width="1.5"/>
 <text font-family="Helvetica, Arial, sans-serif" x="43" y="69" font-size="35" fill="#faf8ff" font-weight="700" text-anchor="start">PlotPickle Studio</text>
-<text font-family="Helvetica, Arial, sans-serif" x="1237" y="61" font-size="15" fill="#c7b0f9" font-weight="700" text-anchor="end">3.0.12 · DECEMBER 2026</text>
-<text font-family="Helvetica, Arial, sans-serif" x="43" y="105" font-size="21" fill="#d0c7e0" font-weight="400" text-anchor="start">Architecture &amp; workflow · version 3.0.12</text>
+<text font-family="Helvetica, Arial, sans-serif" x="1237" y="61" font-size="15" fill="#c7b0f9" font-weight="700" text-anchor="end">3.0.13 · DECEMBER 2026</text>
+<text font-family="Helvetica, Arial, sans-serif" x="43" y="105" font-size="21" fill="#d0c7e0" font-weight="400" text-anchor="start">Architecture &amp; workflow · version 3.0.13</text>
 <rect x="43" y="132" width="1194" height="165" rx="13" fill="#201d2d" stroke="#504567" stroke-width="1.5"/>
 <text font-family="Helvetica, Arial, sans-serif" x="61" y="161" font-size="15" fill="#c7b0f9" font-weight="700" text-anchor="start">01</text>
 <text font-family="Helvetica, Arial, sans-serif" x="103" y="163" font-size="23" fill="#faf8ff" font-weight="700" text-anchor="start">Build and review</text>
@@ -58,7 +58,7 @@
 <path d="M293 601H324" fill="none" stroke="#92d7c7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 <polygon points="324.0,601.0 316.0,605.0 316.0,597.0" fill="#92d7c7"/>
 <rect x="328" y="551" width="550" height="105" rx="11" fill="#201d2d" stroke="#59968e" stroke-width="1.5"/>
-<text font-family="Helvetica, Arial, sans-serif" x="603" y="581" font-size="22" fill="#a6e7d9" font-weight="700" text-anchor="middle">ONE NATIVE STUDIO 3.0.12</text>
+<text font-family="Helvetica, Arial, sans-serif" x="603" y="581" font-size="22" fill="#a6e7d9" font-weight="700" text-anchor="middle">ONE NATIVE STUDIO 3.0.13</text>
 <rect x="341" y="596" width="166" height="45" rx="7" fill="#28243a" stroke="#504567" stroke-width="1.5"/>
 <text font-family="Helvetica, Arial, sans-serif" x="424" y="614" font-size="15" fill="#faf8ff" font-weight="700" text-anchor="middle">Navigation</text>
 <text font-family="Helvetica, Arial, sans-serif" x="424" y="631" font-size="13" fill="#d0c7e0" font-weight="400" text-anchor="middle">Six Home choices</text>
