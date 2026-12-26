@@ -1,6 +1,6 @@
 {
   "schema": "plotpickle.engineering.release-index.v1",
-  "currentVersion": "3.0.14",
+  "currentVersion": "3.0.15",
   "storagePolicy": {
     "customArchivesPerRelease": 0,
     "bundlePrivateProjectAssets": false,
@@ -2137,6 +2137,37 @@
       "evidence": "Exact versioned candidate bb3102727f56fa7fc55452b5efb770af6e8c6acd. Native signed-in private QA 0.4.50 fictional-only: all 18 loaded-story surfaces and six original Home cards; Story explicit save + independent reopen, Pitch same saved record, Lookbook exact reference; native 430px responsive view without horizontal overflow; Assets exact SHA and Escape focus restoration; Storyboard to Reports and back retained source. Private package real download 31478 bytes CRC and member hashes verified, stale source rejects before download. Actual source-only JSON and explicitly opted-in editorial draft MP4 only; missing approved pitch deck, original screenplay document and approved poster not fabricated; no remote sharing or privacy link claims. 67 source, 25 extracted clean-host and 5 navigation checks pass. Versioned private actual host 61/61 and public actual host 128/128 pass; both normalized integrated panel exactly matches canonical d604d7a49ead25fe3bc25ca81cc071ed5e0946ad2dfc155548a52e25eed1707f. Actual isolated host export CRC/hashes and exact MP4 and JSON verified. Prior source locks retained. No real project writes, no source/approval/timeline changes. Fingerprint excludes ledger.",
       "testedPanelSha256": "d604d7a49ead25fe3bc25ca81cc071ed5e0946ad2dfc155548a52e25eed1707f",
       "recordDigest": "913ed5344dc2213442364321298ae420528b0b933518ac5aa5ede4d8a5ee5a76"
+    },
+    {
+      "version": "3.0.15",
+      "state": "LOCKED",
+      "change": "Creator-confirmed Continue Film in existing Editor, exact source/Studio/timeline scoped later locked still append across Blocks. Immutable private history checkpoint before bounded active history is shortened; guarded Undo and exact source/review preservation. Read-only source-pinned short segment preview ranges, editable request and structural receipt boundary only. No multipart native attachment, generated media, final film approval or native PPF rewrite.",
+      "surfaceLockRefs": [
+        "PP-SKIN-V2-HOME-LOCK-2026-12-11-02",
+        "PP-SKIN-V1-STORYBOARD-APPROVAL-2026-11-09-01"
+      ],
+      "patternRefs": [
+        "skills/plotpickle-studio/references/resume-and-screenplay.md",
+        "skills/plotpickle-creative/references/overnight-benchmark-index.md",
+        "skills/plotpickle-editor/references/scene-pass.md",
+        "skills/plotpickle-editor/references/audio-workflow.md",
+        "skills/plotpickle-studio-design/references/loaded-story-design.md",
+        "skills/plotpickle-editor/references/continue-film.md"
+      ],
+      "inventionRefs": [],
+      "patentFilingRefs": [],
+      "checks": {
+        "unit": true,
+        "integration": true,
+        "preservation": true
+      },
+      "sourceFingerprint": "e1c5af6003244975eebc07e778a24dd551de7a192fe6399e5a8e52e678113504",
+      "ownerReleaseApproval": "2026-12-26. Owner explicitly approved release 3.0.15 after checks pass; Sentinel_533d64401ca88191baf195569c562365. Stable 3.0.0 and independent-account installation remain separate.",
+      "rollbackRef": "Preserve private Studio 3.0.14, public Site 3.0.14, personal plugin 3.0.14, v3.0.14-preview.1 and stable v3.0.0.",
+      "deploymentVerified": false,
+      "evidence": "Exact versioned candidate f403d6ba4a822a9e2982d0247cb082a0046100b2. Native signed-in private QA 0.4.51 source ad73af1753e4bc31832e5f20b59e2f588eab4aa8 and QA fixture panel 8d83e1e913a2797a09a05789f4c541461898552f1501aadf0f64f9aa49e09beb: only fictional memory data, locked later still enabled, unlocked disabled, changed duration revokes confirmation; exact 84-frame append 162 to 246, old render stale, source rev0 unchanged; separate explicit 100-entry checkpoint, then read-only segment plan and editable request, native composer empty, stale scope rejects, 430px mobile no overflow. Actual integrated clean worker: 112 independent registered/creator-locked synthetic PNGs and source-pinned 12600-frame timeline, guard at 14400; immutable history archive and exact undo with corrupt/CAS rejection, project switch/resume, prior picture/audio/PPF/reviews preserved. A render plan is not a finished film or native attachment. 69 source, 31 extracted versioned clean-host, 5 navigation and 3 isolated resource checks pass. Versioned actual private host 67/67 and public host 141/141 pass including exact real synthetic 112 registered creator-locked stills and 12600-frame timeline/checkpoint, Scene Pass and CRC-export. Both normalized integrated panels match canonical 6f203be45431f48a8a213791b5796d0b56601fa19acf38a12f55365270774924. Prior tool contracts and source preserved. No actual owner project writes. Fingerprint excludes ledger.",
+      "testedPanelSha256": "6f203be45431f48a8a213791b5796d0b56601fa19acf38a12f55365270774924",
+      "recordDigest": "515afac0e17be9e76f86a20a06f2210377d6662ffc85defccbd276e6b230ec94"
     }
   ]
 }

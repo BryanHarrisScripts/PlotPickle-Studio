@@ -1,5 +1,10 @@
 # PlotPickle Studio — Version Archive
 
+## [3.0.15 hosted Studio and developer preview](releases/3.0.15-preview/README.md)
+
+- Continue Film in the existing Editor: review exact later creator-locked working-copy stills, explicitly confirm their timings, and append across Blocks without moving existing picture or sound. Source and native PPF unchanged. An explicitly confirmed immutable private history checkpoint preserves earlier undo entries rather than discarding them; unrelated picture boundaries cannot be silently undone. Short segment review plans carry exact source, timeline and frame boundaries. They are planned, not rendered: actual local/private segment media requires independent byte and decode verification. Multipart native attachment is not supported. Existing same-Block workflow, six-card Home and eighteen loaded-story routes remain intact.
+- Retains 51 skills, 116 lessons and 17 topics. Stable public release remains 3.0.0; independent-account setup remains unverified.
+
 ## [3.0.14 hosted Studio and developer preview](releases/3.0.14-preview/README.md)
 
 - Five loaded-story groups: Develop, Design, Make, Edit, Share; same six-choice Home and native ChatGPT conversation. Story presentation and Lookbook values are explicitly saved and source-pinned; Pitch reads the same stored values. Shared Assets shows verified current-project originals. Export / Package privately downloads a manifest and verified available source passages and explicitly included editorial-draft MP4; unavailable original screenplay, approved poster and pitch deck are listed, not fabricated. No public sharing, remote link, password or expiry claims. Four-act source structure and previously saved materials are preserved.
