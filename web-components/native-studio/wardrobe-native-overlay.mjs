@@ -1,5 +1,6 @@
 // Preserve the exact released native panel and existing launcher/playback code.
 // Narrow, fail-closed augmentation at unique compiled anchors; retain the unmodified base artifact.
+import {augmentStudioDesignPanel} from './studio-design-overlay.mjs';
 import {wardrobeStoryLesson,wardrobeStyleLensLesson} from './wardrobe-lessons.mjs';
 const WARDROBE_LESSONS=[wardrobeStoryLesson,wardrobeStyleLensLesson];
 function installWorkflow(api){
@@ -52,5 +53,5 @@ export function augmentNativePanel(html){
  const injection='const __ppLessons='+lesson+';for(const l of __ppLessons){const t=aP.find(x=>x.id===l.topic);if(!t)throw Error("Missing canonical lesson topic");if(!t.lessons.some(x=>x.id===l.id)){const {id,number,title,duration,overview}=l,idx=t.lessons.findIndex(x=>x.number===(l.number===102?64:100));t.lessons.splice(idx<0?t.lessons.length:idx+1,0,{id,number,title,duration,overview})}}const __ppBaseLesson=fP;fP=async function(topic,id){return __ppLessons.find(x=>x.topic===topic&&x.id===id)??__ppBaseLesson(topic,id)};const __ppWorkflow=('+installWorkflow.toString()+')({host:()=>Z,scopeLabel:be,stage:_b,changeShot:n=>{if(Number.isInteger(n)&&n>=1&&n<=25){G.shot=n;ci()}}});';
  replace('nc("Home");if(window.parent',injection+'nc("Home");if(window.parent');
  replace('</head>','<style id="pp-wardrobe-style">.pp-gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}.pp-gallery button{display:grid;text-align:left;gap:4px;min-width:0}.pp-gallery button[aria-pressed=true],.pp-enhance button[aria-pressed=true]{border-color:var(--accent)}.pp-gallery img{width:100%;height:145px;object-fit:contain}.pp-gallery small{font-size:12px;color:var(--dim)}.pp-full-ref{width:100%;max-height:720px;object-fit:contain}.pp-no-image{min-height:80px;display:grid;place-items:center}.pp-enhance audio{width:100%;max-width:100%}.pp-enhance input[type=file]{max-width:100%}@media(max-width:640px){.pp-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}</style></head>');
- return html;
+ return augmentStudioDesignPanel(html);
 }

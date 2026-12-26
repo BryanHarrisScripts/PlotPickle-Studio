@@ -26,3 +26,7 @@ Use [interface acceptance cases](references/interface-acceptance.md) to plan or 
 ## Boundaries
 
 For character/world/sequence production boards, use [Production Design](../plotpickle-design/SKILL.md), not Studio Design. For actual storyboard approvals or story edits use their specialist skills and Creator Control. For ordinary Home navigation use [Studio](../plotpickle-studio/SKILL.md), not a design audit.
+
+## Owner-approved loaded-story navigation amendment
+
+Follow the [loaded-story design contract](references/loaded-story-design.md). The six-card Home, original Skin V1 child safeguards, native conversation and brand persist, with explicit Design grouping and shared current-story Assets drawer. The amendment does not authorize any screenplay, reference, asset or production write; each exact Story/Lookbook save still uses explicit creator consent and readback.
