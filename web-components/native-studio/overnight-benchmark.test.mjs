@@ -10,11 +10,11 @@ import {storyPrompt} from './story-intake.mjs';
 const read=(p)=>readFileSync(new URL('../../'+p,import.meta.url),'utf8');
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 test('both complete teaching reports match the Markdown bundled in the Creative skill and expose no account identifiers',()=>{
- assert.equal(OVERNIGHT_BENCHMARK_REPORTS.length,2);
+ assert.ok(OVERNIGHT_BENCHMARK_REPORTS.length>=2);
  for(const r of OVERNIGHT_BENCHMARK_REPORTS){
   assert.equal(r.markdown,read('skills/plotpickle-creative/references/'+r.id+'.md'));
   const rows=r.markdown.split(/## (?:Ranked|Complete) scorecard/)[1].split('\n## ')[0].split('\n').filter(l=>/^\|\s*\d+\s*\|/.test(l));
-  assert.equal(rows.length,16);
+  assert.equal(rows.length,r.scoredDrafts);
   assert.doesNotMatch(r.markdown,/libfile_|chatgpt\.com\/library|Bryan Harris|appgprj_|asdk_app_sites_/);
  }
  assert.match(OVERNIGHT_BENCHMARK_REPORTS[0].markdown,/2,107 PDF pages/);
@@ -41,6 +41,9 @@ test('new-story and existing-review routes share the nine lenses without expandi
   assert.match(read('skills/'+name+'/SKILL.md'),/screenplay-craft-calibration\.md/);
  }
  assert.match(guidance,/not all nine by default/);
+ assert.match(guidance,/turning point changes available choices or stakes/);
+ assert.match(guidance,/familiar world from the new rules or pressures/);
+ assert.match(guidance,/conflict between incompatible objectives/);
  assert.match(guidance,/six existing rubric dimensions remain unchanged/);
  assert.match(guidance,/no replacement text without an explicit rewrite request/);
  assert.equal(JSON.parse(read('skills/plotpickle-creative/data/curriculum-index.json')).lessonCount,116);
@@ -68,4 +71,11 @@ test('executed native overlay resolves both reports through the actual Learn rou
  for(const r of OVERNIGHT_BENCHMARK_REPORTS)assert.ok(result.includes(esc(r.markdown)));
  assert.match(result,/Original lesson/);
  assert.doesNotMatch(ctx.actualRenderer({id:'other'}),/Overnight screenplay benchmarks/);
+});
+
+test('future dated studies expand the archive count without changing the reader',()=>{
+ const reports=[...OVERNIGHT_BENCHMARK_REPORTS,{title:'Next fictional study',scoredDrafts:1,markdown:'Original teaching notes only.'}];
+ const out=renderBenchmarkReader(reports,esc);
+ assert.match(out,new RegExp(String(reports.reduce((n,r)=>n+r.scoredDrafts,0))+' scored drafts across '+reports.length+' dated studies'));
+ assert.match(out,/Next fictional study/);
 });

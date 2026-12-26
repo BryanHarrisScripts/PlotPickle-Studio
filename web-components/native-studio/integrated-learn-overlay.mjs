@@ -97,7 +97,7 @@ export function installIntegratedLearn(api){
 }
 export function renderBenchmarkReader(reports,escape){
  const report=(r)=>'<details class="card pp-benchmark-document"><summary>'+escape(r.title)+'</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;max-width:100%;margin-top:1rem">'+escape(r.markdown)+'</pre></details>';
- return '<section class="card" aria-label="Overnight screenplay benchmarks"><h2>Overnight screenplay benchmarks</h2><p>32 scored drafts across two nights. Read the original PlotPickle analyses, scorecards and practice exercises. These are familiar-reader craft judgments, not commercial ratings or proof of model superiority. Spoilers follow.</p>'+reports.map(report).join('')+'</section>';
+ return '<section class="card" aria-label="Overnight screenplay benchmarks"><h2>Overnight screenplay benchmarks</h2><p>'+escape(String(reports.reduce((sum,r)=>sum+(r.scoredDrafts||0),0)))+' scored drafts across '+escape(String(reports.length))+' dated studies. Read the original PlotPickle analyses, scorecards and practice exercises. These are familiar-reader craft judgments, not commercial ratings or proof of model superiority. Spoilers follow.</p>'+reports.map(report).join('')+'</section>';
 }
 
 export function augmentIntegratedLearnPanel(html){

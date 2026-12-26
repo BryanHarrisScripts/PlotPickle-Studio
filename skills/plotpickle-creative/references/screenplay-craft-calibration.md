@@ -33,7 +33,7 @@ Return one useful **Protect** (working choice), one **Test** (evidence-backed un
 These exercises are wholly original, not reconstructed scenes from source films. No comparison experiment, new rubric, new skill, or external model is required.
 
 ## Overnight benchmarks and nine craft lenses (supplementary Learn reader)
-Read the [December 25 report](overnight-benchmark-2026-12-25.md) or [December 26 report](overnight-benchmark-2026-12-26.md) for the scorecards, evidence caveats, transferable observations and original exercises. Open Learn → Overnight screenplay benchmarks for the same Markdown reading. The six existing rubric dimensions remain unchanged. The reports are reference material, not screenplays, examples to imitate, a grading mandate, or permanent facts about the creator's story.
+Consult the [dated benchmark archive](overnight-benchmark-index.md) for the scorecards, evidence caveats, transferable observations and original exercises. Open Learn → Overnight screenplay benchmarks for the same Markdown reading. The six existing rubric dimensions remain unchanged. The reports are reference material, not screenplays, examples to imitate, a grading mandate, or permanent facts about the creator's story.
 
 For a **new story**, begin with the user's premise and desired experience; ask one focused question about the dramatic promise, central desire or intended form. Select one or two relevant lenses, not all nine by default. Use the examples as transferable craft principles rather than transplanting a plot, dialogue, distinctive voice or scene. When the creator wants drafting, suggest original choices within the requested scope; label as unsaved proposals. Keep approval and source boundaries.
 
@@ -42,7 +42,7 @@ For a **new story**, begin with the user's premise and desired experience; ask o
 3. Writing style: test precision, point of view and sensory selection, distinguishing ambiguity from purposeful lyrical voice. Do not imitate a specific author.
 4. Action language: ask whether actor, observable sequence, target, geography and consequence can be followed by the audience.
 5. Character psychology: trace evidence for belief, choice, cost and context; keep independent secondary goals; no age, gender or culture stereotypes.
-6. Scene purpose: entry state, desire, resistance, exit state, downstream effect. Protect small relational and thematic changes.
+6. Scene purpose: entry state, desire, conflict between incompatible objectives, resistance, exit state, downstream effect. A turning point changes available choices or stakes through an observable event or decision. Protect small relational and thematic changes; distinguish the character's familiar world from the new rules or pressures introduced by a transition, without forcing a mandatory beat structure.
 7. Audience knowledge: separate event chronology, presentation order and character/audience knowledge; identify depicted facts, claims, hypothetical events and inference.
 8. Setup and payoff: distinguish causal and informational plants from emotional, thematic, visual or sonic echoes. Track open obligations, choice and cost.
 9. Visual and sonic storytelling: test what an object, gesture, framing, movement, sound or silence communicates; distinguish source evidence from candidate design. No sound or media generation unless requested.
