@@ -17,10 +17,10 @@ from verify_release_sync import (
     LEDGER, ORIGIN, ROOT, audit, release_paths, require, strictly_json, verify_manifests, verify_readme,
 )
 
-TESTED = 'bb3102727f56fa7fc55452b5efb770af6e8c6acd'
-PANEL = 'd604d7a49ead25fe3bc25ca81cc071ed5e0946ad2dfc155548a52e25eed1707f'
-RUNTIME = '74fceeed08246b34552981a08368aa8d271e53652cbf1b73a5055fdf30bb30f0'
-LOCK = '913ed5344dc2213442364321298ae420528b0b933518ac5aa5ede4d8a5ee5a76'
+TESTED = 'f403d6ba4a822a9e2982d0247cb082a0046100b2'
+PANEL = '6f203be45431f48a8a213791b5796d0b56601fa19acf38a12f55365270774924'
+RUNTIME = '23f4e67d9becf67fb8a12baa198f600252f23f209bb8b3208e180fe94ad989bf'
+LOCK = '515afac0e17be9e76f86a20a06f2210377d6662ffc85defccbd276e6b230ec94'
 
 OLD_PORTABLE = 'PlotPickle-Studio-3.0.14.zip'
 OLD_CLOUD = 'PlotPickle-Studio-3.0.14-cloud-install-kit-preview.zip'
