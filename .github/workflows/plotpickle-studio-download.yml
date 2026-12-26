@@ -20,6 +20,11 @@ on:
     tags:
       - 'v*.*.*'
   workflow_dispatch:
+    inputs:
+      verify_preview_308:
+        description: Verify the original 3.0.8 developer preview source and public download bytes
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -29,6 +34,9 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.verify_preview_308 && 'v3.0.8-preview.1' || github.sha }}
+          persist-credentials: false
       - name: Test the complete embedded curriculum
         run: python3 skills/plotpickle-creative/scripts/test-embedded-curriculum.py
       - name: Test audience review evidence
@@ -39,14 +47,35 @@ jobs:
         run: |
           python3 skills/plotpickle-release-lock/scripts/release_lock.py validate
           node --test scripts/screenplay-intelligence/*.test.mjs
-          if [[ "$GITHUB_REF_TYPE" != "tag" ]] && [[ -f skills/plotpickle-creative/data/educational-screenplay-inventory.v1.json ]]; then
+          if [[ "$GITHUB_REF_TYPE" != "tag" && "${{ inputs.verify_preview_308 }}" != "true" ]] && [[ -f skills/plotpickle-creative/data/educational-screenplay-inventory.v1.json ]]; then
             index=skills/plotpickle-creative/data/educational-screenplay-inventory.v1.json
             pin=$(node -p "require('./$index').revision")
             node scripts/screenplay-intelligence/build-pdf-inventory.mjs "$pin" "$index" --check-current
           fi
       - name: Verify the connection and build the ZIP
         run: |
-          if [[ "$GITHUB_REF_TYPE" == "tag" && "$GITHUB_REF_NAME" == "v3.0.5-preview.1" ]]; then
+          if [[ "${{ inputs.verify_preview_308 }}" == "true" || ( "$GITHUB_REF_TYPE" == "tag" && "$GITHUB_REF_NAME" == "v3.0.8-preview.1" ) ]]; then
+            # Explicit historical preview only. Do not rewrite the release tag or
+            # loosen the stable version guard. Rebuild portable ZIP from the tag.
+            test "$(git rev-parse HEAD)" = "68536bc70440f9342a899765f12b13ced0a565b3"
+            test "$(python3 -c 'import json; print(json.load(open("plugin.json"))["version"])')" = "3.0.8"
+            test -f releases/3.0.8-preview/preview-evidence.json
+            python3 scripts/package_studio_download.py --check-live --tag v3.0.8
+            mkdir -p "$RUNNER_TEMP/preview308"
+            for asset in PlotPickle-Studio-3.0.8.zip PlotPickle-Studio-3.0.8-cloud-install-kit-preview.zip SHA256SUMS.txt SHA256SUMS-cloud-install-kit-preview.txt; do
+              curl --fail --location --silent --show-error --retry 3 "https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/v3.0.8-preview.1/$asset" -o "$RUNNER_TEMP/preview308/$asset"
+            done
+            python3 - "$RUNNER_TEMP/preview308" <<'PY'
+          import hashlib,json,pathlib,sys
+          p=pathlib.Path(sys.argv[1])
+          record=json.loads(pathlib.Path('releases/3.0.8-preview/preview-evidence.json').read_text())
+          for name,digest in record['assets'].items():
+              assert hashlib.sha256((p/name).read_bytes()).hexdigest()==digest,name
+          print('All four published 3.0.8 preview assets match the pinned hashes.')
+          PY
+            cmp dist/PlotPickle-Studio-3.0.8.zip "$RUNNER_TEMP/preview308/PlotPickle-Studio-3.0.8.zip"
+            cmp dist/SHA256SUMS.txt "$RUNNER_TEMP/preview308/SHA256SUMS.txt"
+          elif [[ "$GITHUB_REF_TYPE" == "tag" && "$GITHUB_REF_NAME" == "v3.0.5-preview.1" ]]; then
             test -f releases/3.0.5-preview/preview-evidence.json
             python3 scripts/package_studio_download.py --check-live --tag v3.0.5
           elif [[ "$GITHUB_REF_TYPE" == "tag" && "$GITHUB_REF_NAME" == "v3.0.1-preview.1" ]]; then
