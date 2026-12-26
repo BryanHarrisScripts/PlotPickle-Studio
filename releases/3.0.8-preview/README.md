@@ -5,7 +5,7 @@
 ## What to try
 
 1. Open Elara with a fictional story already discussed. Confirm the title and last choice when available. A different active title stays intact. With an ambiguous title, ask for the matching revision. Ask for a missing file once. Only the explicit new REEL route should ask for a premise.
-2. Open an existing screenplay with no art from Elara, Library or Storyboard. Review a scene that crosses source planning slots. Select a picture if desired. Leave its destination blank or enter a proposed shot. The preview must grant no import permission. Close it, check the active story again, and verify that saved data did not change.
+2. Open an existing screenplay with no art from Elara, Library or Storyboard. Review a scene that crosses source planning slots. Preview a PNG or WebP. Check the source heading and selected action separately. If the filename suggests a different shot, Studio should flag the mismatch and leave the picture unassigned. Test a blank destination, a proposed shot and Remove picture from preview. The preview must grant no import permission. Close it, check the active story again, and verify that saved data did not change.
 3. Compare the prompts for a current story and a new one. Check the empty-composer safeguard, unsent draft and copy fallback. Opening, selecting and cancelling must not send a message.
 4. Use Writing Craft Lab to review action, dialogue, exposition and long-form choices. Keep story changes optional. Check the portable integrity checkpoints with unknown dates and incomplete evidence. Examine a production handoff and a failed job without authorizing a retry. A technical draft audit still requires human playback and listening.
 

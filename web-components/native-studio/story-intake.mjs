@@ -47,10 +47,84 @@ export function storyPrompt(intent, source) {
     JSON.stringify(source)+' Check the exact authorized file against its fingerprint before using it. This preview does not attach files. If unavailable, ask for the named source once. Keep the selected scene together across planning slots. Confirm any proposed picture link separately.'+rule;
 }
 
+// This code also runs in the native sandbox. A local bitmap avoids depending
+// on permission to load an object URL into an image element.
+export async function previewPicture(bytes, env = globalThis) {
+  const signature = String.fromCharCode(...new Uint8Array(bytes,0,Math.min(12,bytes.byteLength)));
+  const mime = signature.startsWith('\x89PNG\r\n\x1a\n') ? 'image/png' :
+    signature.startsWith('RIFF') && signature.slice(8,12)==='WEBP' ? 'image/webp' : null;
+  if (!mime) throw Error('Choose a PNG or WebP picture. The screenplay is still open.');
+  const blob = new env.Blob([bytes], {type:mime});
+  let bitmap;
+  if (typeof env.createImageBitmap === 'function') {
+    try {
+      bitmap = await env.createImageBitmap(blob);
+      if (bitmap.width && bitmap.height) {
+        const picture = env.document.createElement('canvas');
+        const scale = Math.min(1, 1280 / Math.max(bitmap.width,bitmap.height));
+        picture.width = Math.max(1, Math.round(bitmap.width*scale));
+        picture.height = Math.max(1, Math.round(bitmap.height*scale));
+        const ctx = picture.getContext('2d');
+        if (ctx) {
+          ctx.drawImage(bitmap,0,0,picture.width,picture.height);
+          picture.setAttribute('role','img');
+          picture.setAttribute('aria-label','Selected picture for review');
+          return {picture,width:bitmap.width,height:bitmap.height};
+        }
+      }
+    } catch {
+      // A host can lack bitmap support even when the method is present.
+    } finally { bitmap?.close?.(); }
+  }
+  try {
+    const data = await new Promise((resolve,reject)=>{
+      const reader = new env.FileReader();
+      reader.onload = ()=>resolve(reader.result);
+      reader.onerror = reader.onabort = ()=>reject(Error('Local read failed'));
+      reader.readAsDataURL(blob);
+    });
+    const picture = env.document.createElement('img');
+    picture.alt = 'Selected picture for review';
+    picture.src = data;
+    await picture.decode();
+    if (picture.naturalWidth && picture.naturalHeight) {
+      return {picture,width:picture.naturalWidth,height:picture.naturalHeight};
+    }
+  } catch { /* Keep this failure separate from file and fingerprint failures. */ }
+  throw Error('Studio couldn’t display this picture here. Try another PNG or WebP. Your screenplay stays open and the picture is unassigned.');
+}
+
+// A filename is a visual cue for the reviewer, never a destination. Keep it
+// outside the proposal and outside any conversation or server payload.
+export function describePlacement(group,index,fileName,proposal) {
+  const chosen=group.passages[index];
+  const format=c=>'B'+String(c.block).padStart(2,'0')+' MB'+String(c.miniBlock).padStart(2,'0');
+  const filenameSlot=String(fileName||'').match(/(?:^|[^a-z0-9])(B(?:0[1-9]|1\d|2[0-4]))[-_ ](MB0[1-4])[-_ ](S(?:0[1-9]|1\d|2[0-5]))(?=$|[^a-z0-9])/i);
+  const hint=filenameSlot?.slice(1,4).join('-').toUpperCase();
+  const target=proposal?.proposedDestination;
+  const heading=group.passages[0];
+  const source=chosen.coordinate ? format(chosen.coordinate) : null;
+  const where=chosen.type==='action' ? 'Action' : chosen.type==='heading' ? 'Heading' : 'Passage';
+  const lines=[];
+  if (heading.type==='heading' && heading!==chosen && heading.coordinate) lines.push('Heading '+format(heading.coordinate));
+  lines.push(where+' '+(source||'has no planning slot'));
+  if (hint) lines.push('Filename '+hint);
+  if (target) lines.push('Proposed shot '+target);
+  const match=slot=>slot && slot.split('-').slice(0,2).join(' ');
+  const conflict=Boolean(source && ((target && match(target)!==source)||(hint && match(hint)!==source)));
+  let message='';
+  if (conflict) {
+    const proposed=target && match(target)!==source;
+    message=(proposed?'The proposed shot':'The filename')+' points to '+match(proposed?target:hint)+', but the selected '+where.toLowerCase()+' is in '+source+'. ';
+  } else if (hint && target && hint!==target) message='The filename and proposed shot differ. ';
+  if (fileName) message+=(target ? 'Proposal only. ' : 'No shot chosen. ')+'Picture unassigned. Nothing attached or approved.';
+  return {line:lines.join(' · '),message,warning:conflict||Boolean(hint && target && hint!==target)};
+}
+
 // These methods run in the existing MCP panel closure, with its guarded
 // composer adapter. No local storage or model context is used.
 export function makeStoryReader(api) {
-  let card, page, sequence = 0, url, resume;
+  let card, page, sequence = 0, resume;
   const el = (tag, text) => {
     const node = document.createElement(tag);
     if (text !== undefined) node.textContent = text;
@@ -62,13 +136,8 @@ export function makeStoryReader(api) {
     b.onclick = fn;
     return b;
   }
-  function releaseImage() {
-    if (url) URL.revokeObjectURL(url);
-    url = null;
-  }
   function discard() {
     sequence++;
-    releaseImage();
     card?.remove();
     card = null;
     page = null;
@@ -112,6 +181,7 @@ export function makeStoryReader(api) {
     input.onchange = () => callback(input.files?.[0]);
     label.append(input);
     parent.append(label);
+    return input;
   }
   async function fingerprint(bytes) {
     return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),
@@ -123,7 +193,6 @@ export function makeStoryReader(api) {
     parent.append(message);
     selectFile(parent,'Choose a screenplay or project', '.fdx,.json,.ppf,.fountain,.txt,.md', async file => {
       const id = ++sequence;
-      releaseImage();
       content.replaceChildren();
       if (!file) { message.textContent = 'Choose a screenplay to begin.'; return; }
       message.textContent = 'Reading your selection…';
@@ -152,7 +221,6 @@ export function makeStoryReader(api) {
     select.selectedIndex = Math.max(0,source.scenes.findIndex(s=>s.passages[0].type==='heading'));
     select.onchange = () => {
       sequence++;
-      releaseImage();
       pageView.replaceChildren();
       const group = source.scenes[select.selectedIndex];
       const pageText = el('div'), pickLabel = el('label','Passage for this picture'), pick = el('select');
@@ -175,19 +243,42 @@ export function makeStoryReader(api) {
       destination.hidden=true;
       note.append(el('summary','Source details'),el('p','SHA-256 '+sha256),links);
       const meta = {title:source.title,projectId:source.projectId,revision:source.revision,sha256};
-      let imageHash;
+      const coordinates = el('p'), clear = button('Remove picture from preview',()=>{
+        ++sequence;
+        fileInput.value='';
+        resetPicture();
+      });
+      coordinates.className='pp-coordinates';
+      evidence.setAttribute('role','status');
+      let imageHash, pictureName;
+      function resetPicture() {
+        imageHash=pictureName=undefined;
+        slot.value='';
+        media.replaceChildren();
+        build();
+      }
       const build = () => {
         compose.replaceChildren();
         const p=group.passages[pick.selectedIndex], first=group.passages[0];
         const ids = first.type==='heading' && first.id!==p.id ? [first.id,p.id] : [p.id];
         destination.hidden=!imageHash;
+        clear.hidden=!fileInput.files?.length;
+        const showPlacement = proposal => {
+          const info=api.describe(group,pick.selectedIndex,pictureName,proposal);
+          coordinates.textContent=info.line;
+          evidence.textContent=info.message || 'The scene stays together across planning slots.';
+          evidence.className=info.warning?'pp-slot-warning':'';
+        };
         links.textContent='';
         let proposal;
         try {
           if (imageHash) proposal=api.link(group,pick.selectedIndex,sha256,imageHash,slot.value);
-        } catch (err) { evidence.textContent=err.message; return; }
-        evidence.textContent=imageHash?'Proposed link · '+(proposal.proposedDestination||'No shot chosen')+
-          '. Nothing attached or approved.':'The scene stays together across planning slots.';
+        } catch (err) {
+          showPlacement();
+          evidence.textContent=err.message+' Picture unassigned.';
+          return;
+        }
+        showPlacement(proposal);
         links.textContent=proposal ? JSON.stringify(proposal,null,2) : ids.join(' + ');
         compose.append(button('Review continuation prompt',()=>draft(compose,api.prompt('file',
           {...meta,passages:ids,proposal}))));
@@ -195,36 +286,41 @@ export function makeStoryReader(api) {
       pick.onchange = build;
       slot.oninput = build;
       pageView.append(pageText,pickLabel);
-      selectFile(pageView,'Optional picture for this scene','.png,.webp,image/png,image/webp',async file=>{
+      const fileInput=selectFile(pageView,'Optional picture for this scene','.png,.webp,image/png,image/webp',async file=>{
         const id=++sequence;
-        releaseImage();
-        imageHash=undefined;
-        slot.value='';
-        media.replaceChildren();
-        build();
+        resetPicture();
         if (!file) return;
-        try {
-          if (file.size > 16*1024*1024 || !file.size) throw Error('Choose a PNG or WebP up to 16 MiB.');
-          const bytes=await file.arrayBuffer(), head=new Uint8Array(bytes,0,Math.min(12,bytes.byteLength));
-          const sig=String.fromCharCode(...head);
-          const mime=sig.startsWith('\x89PNG\r\n\x1a\n')?'image/png':
-            sig.startsWith('RIFF')&&sig.slice(8,12)==='WEBP'?'image/webp':null;
-          if (!mime) throw Error('Choose an original PNG or WebP picture.');
-          if (id!==sequence || !media.isConnected) return;
-          const picture=el('img');
-          url=URL.createObjectURL(new Blob([bytes],{type:mime}));
-          picture.src=url;
-          picture.alt='Selected picture for review';
-          const [hash]=await Promise.all([fingerprint(bytes),picture.decode()]);
-          if (id!==sequence || !media.isConnected) return;
-          imageHash=hash;
-          media.append(picture,el('p',file.name+' · '+picture.naturalWidth+' × '+picture.naturalHeight));
-          build();
-        } catch {
-          if (id===sequence) { releaseImage(); media.textContent='Choose a readable PNG or WebP up to 16 MiB. The screenplay is still open.'; }
+        const current=()=>id===sequence && media.isConnected;
+        const fail=message=>{
+          if (!current()) return;
+          fileInput.value='';
+          clear.hidden=true;
+          media.textContent=message;
+        };
+        if (file.size > 16*1024*1024 || !file.size) {
+          fail('Choose a nonempty PNG or WebP up to 16 MiB. The screenplay is still open.');
+          return;
         }
+        media.textContent='Reading picture locally…';
+        let bytes;
+        try { bytes=await file.arrayBuffer(); }
+        catch { fail('Studio couldn’t read this file. Choose a local copy. The screenplay is still open.'); return; }
+        if (!current()) return;
+        let preview;
+        try { preview=await api.preview(bytes); }
+        catch (err) { fail(err.message); return; }
+        if (!current()) return;
+        let hash;
+        try { hash=await fingerprint(bytes); }
+        catch { fail('Studio couldn’t verify the picture fingerprint. No link was made.'); return; }
+        if (!current()) return;
+        imageHash=hash;
+        pictureName=file.name;
+        media.replaceChildren(preview.picture,el('p',file.name+' · '+preview.width+' × '+preview.height));
+        build();
       });
-      pageView.append(media,destination,evidence,note,compose);
+      media.setAttribute('role','status');
+      pageView.append(media,clear,coordinates,destination,evidence,note,compose);
       build();
     };
     select.onchange();
@@ -241,13 +337,11 @@ export function makeStoryReader(api) {
       actions.className = 'pp-intake-actions';
       const run = intent => {
         sequence++;
-        releaseImage();
         body.replaceChildren();
         if (intent === 'file') reader(body);
         else draft(body,api.prompt(intent, intent==='continue' ? resume : undefined));
         body.append(button('Close preview',()=>{
           sequence++;
-          releaseImage();
           body.replaceChildren();
           actions.querySelector('button').focus();
         }));
@@ -308,10 +402,10 @@ export function withStoryIntake(html) {
   once('e.intent&&Re==="Elara"','e.intent==="ONCE"&&Re==="Elara"');
   const inject='const __ppReader=('+makeStoryReader.toString()+')({host:()=>Z,stage:_b,library:()=>nc("Library"),'+
     'link:'+proposeSourceLink.toString()+',hint:'+conversationHint.toString()+',prompt:'+storyPrompt.toString()+',index:'+indexScreenplay.toString()+',ppf:'+readDraftPpf.toString()+
-    ',read:'+readSelectedScript.toString()+'});';
+    ',read:'+readSelectedScript.toString()+',preview:'+previewPicture.toString()+',describe:'+describePlacement.toString()+'});';
   once('nc("Home");if(window.parent',inject+'nc("Home");if(window.parent');
   once('</head>','<style>.pp-intake{overflow-wrap:anywhere;min-width:0}.pp-intake [hidden]{display:none!important}.pp-intake pre{white-space:pre-wrap;overflow-wrap:anywhere}.pp-intake-actions{display:flex;gap:.5rem;flex-wrap:wrap}'+
     '.pp-intake label,.pp-intake summary{display:block;margin:.7rem 0}.pp-intake select,.pp-intake input[type=file],.pp-intake input:not([type]),.pp-intake textarea{display:block;max-width:100%;width:100%;box-sizing:border-box;margin:.35rem 0}'+
-    '.pp-intake input[type=checkbox]{width:auto}.pp-intake img{max-width:100%;max-height:300px;object-fit:contain}.pp-source-pages{max-height:17rem;overflow:auto;padding:.6rem;border-left:3px solid currentColor}</style></head>');
+    '.pp-intake input[type=checkbox]{width:auto}.pp-intake img,.pp-intake canvas{display:block;max-width:100%;max-height:300px;width:auto;height:auto;object-fit:contain;margin:.65rem auto}.pp-coordinates{font-variant-numeric:tabular-nums}.pp-slot-warning{padding:.6rem .8rem;border-inline-start:3px solid #db9630;background:rgba(218,142,30,.1)}.pp-source-pages{max-height:17rem;overflow:auto;padding:.6rem;border-left:3px solid currentColor}</style></head>');
   return html;
 }

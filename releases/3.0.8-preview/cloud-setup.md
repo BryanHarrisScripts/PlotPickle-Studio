@@ -17,7 +17,7 @@
 5. Ask Plugin Creator to add the 51 skills from skills-overlay/skills to that Site's existing plugin. Keep the generated app binding, metadata and private audience. Do not replace its manifests with those from the portable ZIP.
 6. Start a new ChatGPT conversation. Open the native Studio Home. Check all six cards and confirm Library is empty. Learn should show 116 lessons in 17 topics. Open lessons 103, 105, 109 and 116. In a fictional Motion selection, confirm Revise clip (prompt only) opens lesson 105 and stages an unsent request, without calling a provider. Check that coaching drafts stay unsent until you choose to send them.
 
-7. With fictional material, open Elara and choose Continue this conversation. Inspect and cancel the unsent prompt. Then open an existing screenplay with no pictures. Check one scene across planning slots. Verify any optional picture link is a proposal only. Select Start a new REEL story separately and cancel. The active project and approvals must stay intact.
+7. With fictional material, open Elara and choose Continue this conversation. Inspect and cancel the unsent prompt. Then open an existing screenplay with no pictures. Check one scene across planning slots. Preview a PNG named `B01-MB01-S01.png` on an action in B01 MB02. Confirm the image is visible, the conflict is explained and the destination stays blank. Enter the filename’s coordinates as a proposed shot and check that the picture remains unassigned. Remove the picture and check the proposal clears. Select Start a new REEL story separately and cancel. The active project and approvals must stay intact.
 
 ## Record acceptance
 

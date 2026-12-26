@@ -2,12 +2,15 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import core from './runtime/studio.mjs';
+import {previewPicture,describePlacement} from './runtime/native/story-intake.mjs';
+import {indexScreenplay,proposeSourceLink} from './runtime/native/screenplay-source.mjs';
 import panel from './runtime/native/native-panel.mjs';
 import {augmentNativePanel} from './runtime/native/wardrobe-native-overlay.mjs';
 import {augmentIntegratedLearnPanel} from './runtime/native/integrated-learn-overlay.mjs';
 import {createProductionNativeWorker} from './runtime/native/production-native-worker.mjs';
 
-const app=createProductionNativeWorker(core,augmentIntegratedLearnPanel(augmentNativePanel(panel)));
+const integrated=augmentIntegratedLearnPanel(augmentNativePanel(panel));
+const app=createProductionNativeWorker(core,integrated);
 const hash=v=>createHash('sha256').update(v).digest('hex');
 const source={
   id:'fictional-ferry',title:'The Spare Ferry',revision:3,assetRegistry:{assets:[]},
@@ -198,4 +201,15 @@ test('each synthetic account reads its own workspace only and sign-out blocks va
   }
   assert.equal(anon.audit.reads.length+anon.audit.fetches,0);
   anon.intact();
+});
+
+test('the packaged reader flags a filename conflict without choosing a destination',()=>{
+  for (const fn of [previewPicture,describePlacement]) assert.ok(integrated.includes(fn.toString()));
+  const group=indexScreenplay(source.sourceEvidence.screenplay.passages)[0];
+  const link=proposeSourceLink(group,1,hash(sourceText),hash('fictional picture'));
+  const view=describePlacement(group,1,'B02-MB03-S01.png',link);
+  assert.equal(view.warning,true);
+  assert.match(view.message,/B02 MB03.*action.*B02 MB04.*unassigned/);
+  assert.equal(link.proposedDestination,null);
+  assert.equal(link.status,'proposal-only');
 });
