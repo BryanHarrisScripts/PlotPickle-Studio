@@ -121,6 +121,49 @@ export function describePlacement(group,index,fileName,proposal) {
   return {line:lines.join(' · '),message,warning:conflict||Boolean(hint && target && hint!==target)};
 }
 
+// Keep location labels and source identity separate from saved project readiness.
+export function renderStoryCatalogue(catalogue, saved, checked) {
+  const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+  const pin=(id,revision,sha)=>typeof id==='string'&&id&&Number.isSafeInteger(revision)&&revision>=0&&/^[a-f0-9]{64}$/.test(sha||'') ? JSON.stringify([id,revision,sha]):null;
+  const location=path=>/^\/PlotPickle\/Stories(?:\/|$)/i.test(path||'')?'PlotPickle Space':'My ChatGPT Space';
+  const sourceRef=(ref, fallbackPath)=>({location:location(ref?.path||fallbackPath),path:ref?.path||fallbackPath||'',fileId:ref?.libraryFileId});
+  const groups=new Map(),cards=[];
+  function group(id){if(id&&groups.has(id))return groups.get(id);const g={refs:[]};cards.push(g);if(id)groups.set(id,g);return g}
+  function addRef(g,ref){if(!g.refs.some(x=>x.path===ref.path&&x.fileId===ref.fileId))g.refs.push(ref)}
+  for(const row of saved) {
+    const id=pin(row.projectId,row.sourceRevision,row.ppfSha256),g=group(id);
+    // Preserve explicit saved catalogue entries, even if a legacy server returns identical pins.
+    if(g.saved){cards.push({saved:row,refs:[]});continue}
+    g.saved=row;
+  }
+  for(const row of (catalogue?.availableStories??[])){
+    if(row.entryType==='studio'&&(row.sourceReference||row.sourceReferences)){
+      const g=groups.get(pin(row.projectId,row.sourceRevision,row.ppfSha256));
+      for(const ref of row.sourceReferences??[row.sourceReference])if(g&&ref&&pin(row.projectId,ref.revision,ref.sha256)===pin(row.projectId,row.sourceRevision,row.ppfSha256))addRef(g,sourceRef(ref));
+    }else if(row.entryType==='source-reference'){
+      const source=row.source||{},id=pin(row.projectId,source.revision,source.sha256),g=group(id);
+      if(!g.source)g.source=row;
+      addRef(g,sourceRef(source,row.libraryPath));
+    }
+  }
+  const rev=n=>Number.isSafeInteger(n)&&n>=0?'PPF revision '+n+' (rev'+String(n).padStart(3,'0')+')':'PPF revision unknown';
+  const renderRef=r=>'<p><strong>'+esc(r.location)+'</strong> — '+esc(r.path)+( /^libfile_[a-z0-9]+$/.test(r.fileId||'')?' · <a target="_blank" rel="noopener noreferrer" href="https://chatgpt.com/space/file/'+r.fileId+'">Open source file</a>':'')+'</p>';
+  return '<h2>Your stories</h2><p class="dim">PlotPickle Space holds saved Studio stories and registered sources. My ChatGPT Space holds other registered sources. This is not a live scan of all your Space files. Picture versions are separate from PPF revisions.</p><button data-prod-catalog="refresh">Refresh stories</button>'+cards.map(g=>{
+    const s=g.saved,r=g.source,source=r?.source??{},revision=s?.sourceRevision??source.revision;
+    let h='<article class="card"><h2>'+esc(s?.title??r?.title)+'</h2><p>'+rev(revision)+'</p>';
+    if(s){
+      h+='<p><strong>PlotPickle Space — Saved Studio project</strong> · '+esc(s.registeredShots)+' registered shots · '+esc(s.verifiedImages)+' verified originals'+(s.active?' · Active story':'')+'</p><button data-prod-catalog="'+(s.active?'resume':'verify')+'" data-prod-id="'+esc(s.catalogId)+'">'+(s.active?'Resume story':'Verify source')+'</button>';
+      if(checked?.target?.catalogId===s.catalogId)h+='<p>'+esc(checked.validation.status)+'</p><button data-prod-catalog="open" data-prod-id="'+esc(s.catalogId)+'">Open verified story</button>';
+    } else {
+      h+='<p><strong>Source only — not saved in Studio</strong> · '+(r.readiness==='needs-ppf'?'PPF needed':'Needs import')+'</p>';
+    }
+    h+=g.refs.map(renderRef).join('');
+    if(!s&&pin(r.projectId,source.revision,source.sha256))h+='<p>Open the registered source file, then review the exact PPF. Import and save require separate approval.</p><button type="button" data-pp-review-source="'+esc(JSON.stringify({projectId:r.projectId,revision:source.revision,sha256:source.sha256}))+'">Review exact PPF</button>';
+    else if(!s)h+='<p>Choose the original PPF in ChatGPT before importing.</p>';
+    return h+'</article>';
+  }).join('')+(!catalogue?'<p>Connect to your existing Studio catalogue.</p>':'')+(saved.some(s=>s.active)?'<button data-prod-catalog="close">Save and close active story</button>':'')+'<p id="prodCatalogStatus" role="status"></p>';
+}
+
 // These methods run in the existing MCP panel closure, with its guarded
 // composer adapter. No local storage or model context is used.
 export function makeStoryReader(api) {
@@ -187,7 +230,7 @@ export function makeStoryReader(api) {
     return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),
       n=>n.toString(16).padStart(2,'0')).join('');
   }
-  function reader(parent) {
+  function reader(parent, expected) {
     const content = el('div'), message = el('p','The file stays in this panel. Closing the preview clears it. No Studio story will be switched.');
     message.setAttribute('role','status');
     parent.append(message);
@@ -202,6 +245,7 @@ export function makeStoryReader(api) {
         const text = new TextDecoder('utf-8',{fatal:true}).decode(bytes);
         const source = api.read(file.name,text,api.index,api.ppf,s=>new DOMParser().parseFromString(s,'application/xml'));
         const sha256 = await fingerprint(bytes);
+        if (expected && (sha256!==expected.sha256 || source.projectId!==expected.projectId || source.revision!==expected.revision)) throw Error('This file does not match the registered project revision and fingerprint. Choose the exact source.');
         if (sequence !== id || !content.isConnected) return;
         message.textContent = 'Read-only preview. No artwork required. Your active Studio story is unchanged.';
         showScenes(content, source, sha256);
@@ -335,10 +379,10 @@ export function makeStoryReader(api) {
       card.className = 'card pp-intake';
       const actions = el('div'), body = el('div');
       actions.className = 'pp-intake-actions';
-      const run = intent => {
+      const run = (intent,expected) => {
         sequence++;
         body.replaceChildren();
-        if (intent === 'file') reader(body);
+        if (intent === 'file') reader(body,expected);
         else draft(body,api.prompt(intent, intent==='continue' ? resume : undefined));
         body.append(button('Close preview',()=>{
           sequence++;
@@ -361,6 +405,7 @@ export function makeStoryReader(api) {
       'Resume from this chat or review an FDX, PlotPickle file, Fountain, Markdown or text screenplay.';
     const hero = name==='Elara' && root.querySelector('section');
     if (hero) hero.after(card); else root.prepend(card);
+    (root.querySelectorAll?.('[data-pp-review-source]')||[]).forEach(b=>b.onclick=()=>{card.run('file',JSON.parse(b.dataset.ppReviewSource));});
   }
   return {mount, discard, remember(value) {
     discard();
@@ -390,6 +435,10 @@ export function withStoryIntake(html) {
        '</pre></details></details><details class="card"><summary>Explore more as the story takes shape');
   once('Source references require explicit PPF import; these are not a live enumeration of Space.',
        'Select a saved story below. Choose a file above to review a separate screenplay.');
+  const catalogStart=html.indexOf('function xb(e,t,r,{includeTestFixtures:i=!1}={}){');
+  const catalogEnd=html.indexOf('function zn(e,',catalogStart);
+  if(catalogStart<0||catalogEnd<=catalogStart||!html.slice(catalogStart,catalogEnd).includes('Space source references'))throw Error('Catalogue anchor changed');
+  once(html.slice(catalogStart,catalogEnd),'function xb(e,t,r,{includeTestFixtures:i=!1}={}){return ('+renderStoryCatalogue.toString()+')(e,Sb(e,{includeTestFixtures:i}),r)}');
   const start=html.indexOf('async function dO(e){let t=e.dataset.startStory;');
   const end=html.indexOf('async function uO(e){',start);
   const old=html.slice(start,end);
