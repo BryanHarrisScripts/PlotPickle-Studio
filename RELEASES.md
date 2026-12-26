@@ -1,5 +1,11 @@
 # PlotPickle Studio — Version Archive
 
+## [3.0.11 hosted Studio and developer preview](releases/3.0.11-preview/README.md)
+
+- Explicit save and resume for exact source-only PPF files; preserve the previous story and original PPF revision and bytes.
+- Two initial, creator-confirmed, fully decoded Studio working-copy stills, separately reviewed and locked; assemble and edit a bounded Block picture draft and attach verified, separately locked audio. No native PPF mapping, lock or provider-generation claim.
+- Retain 51 skills, 116 lessons and 17 topics. Stable public release remains 3.0.0; independent-account installation remains unverified.
+
 ## [3.0.10 hosted Studio and developer preview](releases/3.0.10-preview/README.md)
 
 - Library labels exact PPF revisions including rev000 and distinguishes PlotPickle Space and My ChatGPT Space.

@@ -155,7 +155,7 @@ class ReleaseSyncTests(unittest.TestCase):
     def test_actual_source_draft_cannot_pass_coordinated_release(self):
         ledger = json.loads((ROOT / LEDGER).read_bytes())
         latest = ledger["releases"][-1]
-        preview = self.version in ("3.0.8", "3.0.9", "3.0.10") and latest.get("state") == "LOCKED"
+        preview = self.version in ("3.0.8", "3.0.9", "3.0.10", "3.0.11") and latest.get("state") == "LOCKED"
         if not preview and (latest.get("state") not in ("DRAFT", "TESTED") or latest.get("scope") == "hosted-site"):
             self.skipTest("actual source is not an unpublished package candidate")
         candidate = audit_candidate(ROOT, self.artifacts, self.version)
@@ -173,7 +173,7 @@ class ReleaseSyncTests(unittest.TestCase):
 
     def test_candidate_rejects_false_state_unlabeled_release_or_missing_archive(self):
         ledger = json.loads((ROOT / LEDGER).read_bytes())
-        preview = self.version in ("3.0.8", "3.0.9", "3.0.10") and ledger["releases"][-1].get("state") == "LOCKED"
+        preview = self.version in ("3.0.8", "3.0.9", "3.0.10", "3.0.11") and ledger["releases"][-1].get("state") == "LOCKED"
         if preview:
             ledger["releases"][-1].update(state="TESTED", ownerReleaseApproval="")
         if ledger["releases"][-1].get("state") != "TESTED":
@@ -186,7 +186,7 @@ class ReleaseSyncTests(unittest.TestCase):
                 out.parent.mkdir(parents=True, exist_ok=True)
                 out.write_bytes((ROOT / relative).read_bytes())
             readme = (root / "README.md").read_text()
-            if self.version in ("3.0.8", "3.0.9", "3.0.10"):
+            if self.version in ("3.0.8", "3.0.9", "3.0.10", "3.0.11"):
                 marker = f"**Unpublished {self.version} candidate**"
             elif self.version in ("3.0.5", "3.0.6", "3.0.7"):
                 marker = f"**{self.version} developer preview**"
