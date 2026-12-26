@@ -10,10 +10,10 @@
   "stableReleaseVerified": false,
   "baseSha256": "c89dc76bf72c7efbaf2252c59b45420532c042504fdb71783f9711bd7af7b9df",
   "assets": {
-    "PlotPickle-Studio-3.0.9.zip": "ee7c59261a06306408fea830eb7166686a6dd58ced303d14a1d9e21c62e781a0",
-    "PlotPickle-Studio-3.0.9-cloud-install-kit-preview.zip": "ad1658908975e32f39b78da75254f1f4f5755219a9e7712354966cd00ab0fee4",
-    "SHA256SUMS.txt": "208a358ba26fcb012b7683b90b80508dc9ece1084f9796ef13a0d3697fe1b300",
-    "SHA256SUMS-cloud-install-kit-preview.txt": "f301d81edf7d741eaffc831c1e5c9afdcfa4b7b202e4210f73e62bee61f0506c"
+    "PlotPickle-Studio-3.0.9.zip": "5bf01db6a15c75bc4eda7b5140298934d3e080977f36a0990da70c19d6381cd4",
+    "PlotPickle-Studio-3.0.9-cloud-install-kit-preview.zip": "d4521cf4e499b5d971e8e47e83fde72f6efef79e484e70d19a180f8df95331a9",
+    "SHA256SUMS.txt": "a005cb3256a21415a5193016944498131157df235685c995580aaf7c64cc5982",
+    "SHA256SUMS-cloud-install-kit-preview.txt": "6eddad7a2585a44cd9523b7c628c5e369913b2d5a191ebcb62ca19ca1dd0d8b9"
   },
   "approvedRecordDigest": "a2f85fd437d8bd58ffb3534d64450fe64ae014820ba26f0b04489d7a02ef926f",
   "testedSource": "ce3365f82048edd545c45d0ece6adbc1ee851732",
