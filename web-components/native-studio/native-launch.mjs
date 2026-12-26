@@ -32,9 +32,9 @@ export function nativeLaunch(name,args={}){
  if(typeof surface!=='string'||!Object.hasOwn(routes,surface))throw Error('Unknown Studio surface');
  const resume=surface==='reel' && conversationHint(args.resume);
  if(Object.hasOwn(args,'resume')&&!resume)throw Error('Use only a title and short conversation notes with REEL');
- return {...(resume?{resume}:{}),integrationMode:'production',releaseTarget:'3.0.8',surface,...routes[surface]};
+ return {...(resume?{resume}:{}),integrationMode:'production',releaseTarget:'3.0.9',surface,...routes[surface]};
 }
 export function safeNativeRoute(value){
- if(value?.integrationMode!=='production'||value.releaseTarget!=='3.0.8'||!Object.hasOwn(routes,value.surface))return null;
+ if(value?.integrationMode!=='production'||value.releaseTarget!=='3.0.9'||!Object.hasOwn(routes,value.surface))return null;
  const x=routes[value.surface];return value.page===x.page&&value.view===x.view&&value.intent===x.intent?x:null;
 }
