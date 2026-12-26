@@ -1,4 +1,4 @@
-"""Negative checks for the unpublished candidate. No requests or release writes."""
+"""Negative checks for the approved preview. No requests or release writes."""
 from pathlib import Path
 import tempfile
 import unittest
@@ -25,16 +25,21 @@ class PreviewTests(unittest.TestCase):
         (self.root/name).write_bytes(data)
         self.record['assets'][name] = check.sha(data)
 
-    def test_fabricated_approval_or_deployment_is_rejected(self):
+    def test_missing_approval_or_fabricated_deployment_is_rejected(self):
         for k in ('ownerReleaseApproval', 'stableReleaseVerified', 'independentAccountVerified', 'deploymentVerified'):
             with self.subTest(k=k), self.assertRaisesRegex(ValueError, 'incorrect preview'):
-                check.validate_inputs(self.root, dict(self.record, **{k: True}))
+                check.validate_inputs(self.root, dict(self.record, **{k: not self.record[k]}))
         with self.assertRaisesRegex(ValueError, 'incorrect preview'):
             check.validate_inputs(self.root, dict(self.record, status='published'))
 
+    def test_release_authorization_cannot_transfer_to_a_different_build(self):
+        for k in ('testedSource', 'testedPanelSha256', 'testedRuntimeSha256', 'approvedRecordDigest'):
+            with self.subTest(k=k), self.assertRaisesRegex(ValueError, 'incorrect preview'):
+                check.validate_inputs(self.root, dict(self.record, **{k: '0' * len(self.record[k])}))
+
     def test_wrong_bytes_or_relabeled_digest_cannot_pass(self):
         (self.root/check.PORTABLE).write_bytes(b'wrong')
-        with self.assertRaisesRegex(ValueError, 'pinned draft'):
+        with self.assertRaisesRegex(ValueError, 'pinned preview'):
             check.validate_inputs(self.root, self.record)
         self.put_asset(check.PORTABLE, b'wrong')
         with self.assertRaisesRegex(ValueError, 'checksum does not'):

@@ -1942,8 +1942,8 @@
     },
     {
       "version": "3.0.8",
-      "state": "TESTED",
-      "change": "Unpublished native resume and screenplay preview, craft calibration, long-form review, portable chronology and production handoff audit. 51 skills and 116 lessons in 17 topics.",
+      "state": "LOCKED",
+      "change": "Native resume and screenplay preview, craft calibration, long-form review, portable chronology and production handoff audit. 51 skills and 116 lessons in 17 topics.",
       "surfaceLockRefs": [
         "PP-SKIN-V2-HOME-LOCK-2026-12-11-02",
         "PP-SKIN-V1-STORYBOARD-APPROVAL-2026-11-09-01"
@@ -1959,15 +1959,16 @@
       "patentFilingRefs": [],
       "checks": {
         "unit": true,
-        "integration": false,
-        "preservation": false
+        "integration": true,
+        "preservation": true
       },
       "sourceFingerprint": "5cef7abf0e4020391b6bf52fdf9921b91028c34591696fcebd2bbb32fccf3ec1",
-      "ownerReleaseApproval": "",
-      "rollbackRef": "Keep v3.0.7-preview.1 and stable v3.0.0 unchanged. No deployment authorized.",
+      "ownerReleaseApproval": "2026-12-26 11:22 UTC. Owner approved production Studio 3.0.8 and the matching developer preview. Stable and independent installation remain separate.",
+      "rollbackRef": "Private Studio v16 and private plugin 3.0.7, public Site v200, v3.0.7-preview.1 and stable v3.0.0.",
       "deploymentVerified": false,
-      "evidence": "SHA-256 of the sorted portable skill sha256sum list, excluding the ledger. Fictional source-only validation, scene grouping, conversation draft and portable checkpoint checks passed. Hosted 3.0.8 acceptance, creator release approval and an independent account are pending.",
-      "recordDigest": "b73ec7e26291138c94f5c32a08e22b1275e9f93ffefea142b3d873da547efb4a"
+      "evidence": "PR #228 ebf1e6f3761f7e4692bd41abb2628e8da451b109. Native ChatGPT fictional acceptance verified REEL resume, screenplay intake, picture display, coordinate conflicts and preserved active revision. Isolated worker verified save, reopen, lock and access denials. Independent-account installation remains unverified. Fingerprint excludes this ledger.",
+      "recordDigest": "0fae9bf03ff322195c330eaebb9e876419b36a47065cd142e68693e149d1e992",
+      "testedPanelSha256": "a586f3da65ff01609afe6dc5a8520a006c5e9c5d6e94c60f689fff81e8d5dfb1"
     }
   ]
 }

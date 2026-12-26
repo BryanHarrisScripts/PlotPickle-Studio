@@ -1,10 +1,10 @@
 # PlotPickle Studio 3.0.8 · Personal cloud setup
 
-**Unpublished developer preview candidate.** This kit contains source files for a new private Studio. It requires ChatGPT Sites and Plugin Creator access. A fresh independent account installation and cross-account isolation still need verification. Keep real stories out of the workspace until those checks pass.
+**Developer preview.** This kit contains source files for a new private Studio. It requires ChatGPT Sites and Plugin Creator access. A fresh independent account installation and cross-account isolation still need verification. Keep real stories out of the workspace until those checks pass.
 
 ## Before you begin
 
-- Verify the downloaded ZIP against SHA256SUMS-cloud-install-kit-preview.txt in the same candidate bundle. The intended tag is v3.0.8-preview.1. Extract it into an empty folder. Use Node.js 24 for the local checks.
+- Verify the downloaded ZIP against SHA256SUMS-cloud-install-kit-preview.txt from the same v3.0.8-preview.1 release. Extract it into an empty folder. Use Node.js 24 for the local checks.
 - Do not upload this ZIP as a plugin. For an existing compatible OAuth installation, follow the separate portable instructions in the GitHub README.
 - Run `node --test clean-worker.test.mjs learn.test.mjs intake.test.mjs` from this folder. The tests use synthetic identities. They do not register a Site or contact a provider.
 

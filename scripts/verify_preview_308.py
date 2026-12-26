@@ -1,18 +1,26 @@
-"""Check the unpublished 3.0.8 PR build and preserve the prior public artifacts.
+"""Validate the locked Studio 3.0.8 developer preview against its tested code.
 
-A successful result is explicitly insufficient to tag, publish or deploy.
+This verifies package inputs. Deployment, public readback and installation on a
+second account each require their own evidence. Stable release checks still apply.
 """
 import argparse
 import json
 from pathlib import Path
 import re
+import runpy
 import subprocess
 from zipfile import ZipFile
 
 from build_cloud_preview_308 import BASE_DIGEST, CLOUD, PORTABLE, PREVIEW, SUM, TAG, VERSION, sha
 from package_studio_download import FILES, tracked_skills
-from verify_release_candidate import audit_candidate
-from verify_release_sync import LEDGER, ROOT, require, strictly_json
+from verify_release_sync import (
+    LEDGER, ORIGIN, ROOT, audit, release_paths, require, strictly_json, verify_manifests, verify_readme,
+)
+
+TESTED = 'ebf1e6f3761f7e4692bd41abb2628e8da451b109'
+PANEL = 'a586f3da65ff01609afe6dc5a8520a006c5e9c5d6e94c60f689fff81e8d5dfb1'
+RUNTIME = 'f014623fd96a82bf9822ea8cfa4f7412a65f14714ec7f498d0a4eb933a626a8d'
+LOCK = '0fae9bf03ff322195c330eaebb9e876419b36a47065cd142e68693e149d1e992'
 
 OLD_PORTABLE = 'PlotPickle-Studio-3.0.7.zip'
 OLD_CLOUD = 'PlotPickle-Studio-3.0.7-cloud-install-kit-preview.zip'
@@ -48,21 +56,28 @@ def compare_public(published):
 
 def validate_inputs(artifacts, record):
     require(record['version'] == VERSION and record['tag'] == TAG and record['stable'] == '3.0.0'
-            and record['status'] == 'unpublished' and record['scope'] == 'developer-preview-candidate'
-            and record['baseSha256'] == BASE_DIGEST and record['ownerReleaseApproval'] is False
+            and record['status'] == 'approved' and record['scope'] == 'hosted-studio-and-developer-preview'
+            and record['testedSource'] == TESTED and record['testedPanelSha256'] == PANEL
+            and record['testedRuntimeSha256'] == RUNTIME and record['approvedRecordDigest'] == LOCK
+            and record['baseSha256'] == BASE_DIGEST and record['ownerReleaseApproval'] is True
             and record['independentAccountVerified'] is False and record['stableReleaseVerified'] is False
             and record['deploymentVerified'] is False, 'incorrect preview status, version or base')
     hashes = {name: sha((artifacts/name).read_bytes()) for name in CANDIDATE}
-    require(hashes == record['assets'], 'candidate differs from pinned draft bytes')
+    require(hashes == record['assets'], 'candidate differs from pinned preview bytes')
     for name, checksum in [(PORTABLE, 'SHA256SUMS.txt'), (CLOUD, SUM)]:
         require((artifacts/checksum).read_bytes() == (hashes[name]+'  '+name+'\n').encode(),
                 'checksum does not describe this candidate: '+name)
     names = tracked_skills() - {Path(LEDGER).as_posix()}
     tree = ''.join(sha((ROOT/n).read_bytes())+'  '+n+'\n' for n in sorted(names))
-    ledger = strictly_json((ROOT/LEDGER).read_bytes())['releases'][-1]
-    require(ledger['sourceFingerprint'] == sha(tree.encode()) and not ledger['ownerReleaseApproval']
-            and ledger['deploymentVerified'] is False and ledger['state'] == 'TESTED'
-            and ledger['checks'] == {'unit': True, 'integration': False, 'preservation': False},
+    index = strictly_json((ROOT/LEDGER).read_bytes())
+    gate = runpy.run_path(str(ROOT/'skills/plotpickle-release-lock/scripts/release_lock.py'))
+    gate['validate'](index)
+    ledger = index['releases'][-1]
+    require(ledger['version'] == VERSION and ledger['recordDigest'] == LOCK
+            and ledger['sourceFingerprint'] == sha(tree.encode()) and ledger['ownerReleaseApproval']
+            and ledger['testedPanelSha256'] == PANEL and TESTED in ledger['evidence']
+            and ledger['deploymentVerified'] is False and ledger['state'] == 'LOCKED'
+            and ledger['checks'] == {'unit': True, 'integration': True, 'preservation': True},
             'candidate skill fingerprint or release gate changed')
     require(all((ROOT/p).is_file() for p in ledger['patternRefs']), 'engineering references missing')
     return hashes
@@ -97,7 +112,11 @@ def validate_members(artifacts, published):
                 'cloud manifest mismatch')
         require(strictly_json(files['site-config.example.json']) == {'siteOrigin':'REPLACE_WITH_NEW_PRIVATE_SITE_ORIGIN'},
                 'account identity in example')
-        require(b'Unpublished developer preview' in files['README.md'] and
+        runtime = ''.join(sha(files[n])+'  '+n[len('runtime/'):]+'\n'
+                          for n in sorted(files) if n.startswith('runtime/'))
+        require(sha(runtime.encode()) == RUNTIME, 'runtime differs from native acceptance build')
+        require(b'**Developer preview.**' in files['README.md'] and
+                b'independent account installation and cross-account isolation still need verification' in files['README.md'] and
                 b'Do not upload this ZIP' in files['README.md'], 'cloud warning missing')
         for name in expected:
             if name.startswith('skills/'):
@@ -118,15 +137,26 @@ def validate(artifacts, published):
     record = strictly_json((PREVIEW/'preview-evidence.json').read_bytes())
     compare_public(published)
     validate_inputs(artifacts, record)
-    review = audit_candidate(ROOT, artifacts, VERSION)
-    require(not review['errors'] and review['source'] == review['candidate'] == 'verified'
-            and review['strictSource'] == review['strictCoordination'] == 'failed'
-            and review['coordinatedRelease'] == 'blocked', 'incorrect candidate or stable-release status')
+    readme = (ROOT/'README.md').read_text(encoding='utf-8')
+    _, stable_zip, stable_sum = release_paths(record['stable'])
+    verify_readme(readme, record['stable'], stable_zip, stable_sum)
+    verify_manifests(lambda path: (ROOT/path).read_bytes(), VERSION)
+    require('**3.0.8 developer preview**' in readme and 'stable public release remains 3.0.0' in readme
+            and 'A fresh independent Plus-account cloud installation has NOT been verified' in readme,
+            'missing release boundary')
+    require(all(readme.count(']('+ORIGIN+'/'+TAG+'/'+name+')') == 1 for name in CANDIDATE)
+            and readme.count(ORIGIN+'/v'+VERSION) == 4, 'incorrect preview links')
+    review = audit(ROOT, artifacts, VERSION, require_coordinated=True)
+    require(review['candidate'] == 'verified' and review['packageSha256'] == record['assets'][PORTABLE]
+            and review['source'] == review['coordination'] == 'failed'
+            and set(review['errors']) == {'source', 'coordination'}
+            and 'README version drift' in review['errors']['source'],
+            'incorrect portable or stable-release status')
     counts = validate_members(artifacts, published)
     head = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
     return dict(record, **counts, head=head, priorPublishedAssets='verified', coordinatedRelease='blocked',
-                candidate='verified', strictSource=review['strictSource'],
-                strictCoordination=review['strictCoordination'])
+                candidate='verified', strictSource=review['source'],
+                strictCoordination=review['coordination'])
 
 
 if __name__ == '__main__':

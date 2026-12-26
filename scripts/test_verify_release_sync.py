@@ -155,9 +155,13 @@ class ReleaseSyncTests(unittest.TestCase):
     def test_actual_source_draft_cannot_pass_coordinated_release(self):
         ledger = json.loads((ROOT / LEDGER).read_bytes())
         latest = ledger["releases"][-1]
-        if latest.get("state") not in ("DRAFT", "TESTED") or latest.get("scope") == "hosted-site":
+        preview = self.version == "3.0.8" and latest.get("state") == "LOCKED"
+        if not preview and (latest.get("state") not in ("DRAFT", "TESTED") or latest.get("scope") == "hosted-site"):
             self.skipTest("actual source is not an unpublished package candidate")
         candidate = audit_candidate(ROOT, self.artifacts, self.version)
+        if preview:
+            self.assertEqual(candidate["source"], "failed")
+            self.assertIn("must explicitly be TESTED", candidate["errors"]["source"])
         self.assertEqual(candidate["candidate"], "verified")
         self.assertEqual(candidate["coordinatedRelease"], "blocked")
         strict = audit(ROOT, self.artifacts, self.version, True, self.version, self.fake_fetch,
@@ -169,6 +173,9 @@ class ReleaseSyncTests(unittest.TestCase):
 
     def test_candidate_rejects_false_state_unlabeled_release_or_missing_archive(self):
         ledger = json.loads((ROOT / LEDGER).read_bytes())
+        preview = self.version == "3.0.8" and ledger["releases"][-1].get("state") == "LOCKED"
+        if preview:
+            ledger["releases"][-1].update(state="TESTED", ownerReleaseApproval="")
         if ledger["releases"][-1].get("state") != "TESTED":
             self.skipTest("actual source is not an unpublished tested candidate")
         with TemporaryDirectory() as tmp:
@@ -185,6 +192,13 @@ class ReleaseSyncTests(unittest.TestCase):
                 marker = f"**{self.version} developer preview**"
             else:
                 marker = f"**Unpublished {self.version} candidate:**"
+            if preview:
+                # Recreate an explicitly unpublished fixture without changing the actual checkout.
+                readme = readme.replace("**3.0.8 developer preview**", marker)
+                readme = readme.replace("/releases/download/v3.0.8-preview.1/", "/fixture/")
+                (root / LEDGER).write_text(json.dumps(ledger))
+                (root / "README.md").write_text(readme)
+                self.assertEqual(audit_candidate(root, self.artifacts, self.version)["source"], "verified")
             self.assertEqual(readme.count(marker), 1)
             (root / "README.md").write_text(readme.replace(marker, "**Published release**"))
             wrong = audit_candidate(root, self.artifacts, self.version)

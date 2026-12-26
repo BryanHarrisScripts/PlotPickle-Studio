@@ -43,11 +43,11 @@ jobs:
           # gate. Stable tags and public stable verification always use the
           # original strict verifier. The preview verifier independently proves
           # that the strict stable gate rejects these exact candidate inputs.
-          if [[ "$version" == "3.0.8" && "$GITHUB_EVENT_NAME" == pull_request ]]; then
-            # Unpublished PRs only. A release tag or manual public verification
-            # still reaches the original stable verifier and release lock.
-            test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha }}"
-            echo "Testing exact draft commit $(git rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
+          if [[ "$version" == "3.0.8" ]] && { [[ "$GITHUB_EVENT_NAME" == pull_request ]] || [[ "$GITHUB_REF_TYPE" == tag && "$GITHUB_REF_NAME" == "v3.0.8-preview.1" ]]; }; then
+            test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha || github.sha }}"
+            echo "Testing exact preview commit $(git rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
+            python3 skills/plotpickle-release-lock/scripts/test_release_lock.py
+            python3 skills/plotpickle-release-lock/scripts/release_lock.py check --version 3.0.8
             python3 scripts/test_preview_308.py
             python3 scripts/test_draft_audit.py
             python3 skills/read-plotpickle-project/scripts/test-integrity-checkpoints.py
@@ -65,12 +65,8 @@ jobs:
             python3 scripts/verify_preview_308.py --compare-published "$published" --report dist/release-sync.json >> "$GITHUB_STEP_SUMMARY"
             python3 -m zipfile -e dist/PlotPickle-Studio-3.0.8-cloud-install-kit-preview.zip "$RUNNER_TEMP/trial"
             (cd "$RUNNER_TEMP/trial" && node --test clean-worker.test.mjs learn.test.mjs intake.test.mjs)
-            if python3 skills/plotpickle-release-lock/scripts/release_lock.py check --version 3.0.8; then
-              echo "Unexpected release authority in an unpublished draft" >&2
-              exit 1
-            fi
             git diff --exit-code
-            echo "Unpublished 3.0.8 candidate. Release blocked. No deployment or independent account verified." >> "$GITHUB_STEP_SUMMARY"
+            echo "3.0.8 preview verified. Stable promotion and independent-account installation are unverified." >> "$GITHUB_STEP_SUMMARY"
           elif [[ "$version" == "3.0.7" ]] && { [[ "$GITHUB_EVENT_NAME" == pull_request ]] || [[ "$GITHUB_REF_TYPE" == tag && "$GITHUB_REF_NAME" == "v3.0.7-preview.1" ]]; }; then
             python3 scripts/package_studio_download.py --tag "v$version"
             curl --fail --location --silent --show-error --retry 3 "https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/v3.0.1-preview.1/PlotPickle-Studio-3.0.1-cloud-install-kit-preview.zip" -o "$RUNNER_TEMP/clean-base.zip"
