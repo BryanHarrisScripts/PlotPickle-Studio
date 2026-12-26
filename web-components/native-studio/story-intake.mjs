@@ -430,7 +430,7 @@ export function makeStoryReader(api) {
           }catch(e){preview.textContent=e.message;}
         }),preview);section.append(card);
       }
-      if((state.firstImageDrafts??[]).length>=2){status.textContent='Two initial drafts saved. Open Storyboard to review and lock an exact working-copy image. Native PPF remains unchanged.';return;}
+      if((state.firstImageDrafts??[]).length>=240){status.textContent='240 working-copy originals saved. Open Storyboard to review and lock each exact image. Native PPF remains unchanged.';return;}
       const fields=el('div'),scope=el('select'),shot=el('select'),passages=el('div'),media=el('div'),confirm=el('input'),confirmation=el('label'),save=button('Register Studio working-copy image',async()=>{
         if(!selected||!confirm.checked||save.disabled||sequence!==id||!section.isConnected)return;
         const [block,miniBlock]=scope.value.split('/').map(Number),chosen=[...passages.querySelectorAll('input:checked')].map(x=>x.value);
@@ -501,7 +501,7 @@ export function makeStoryReader(api) {
       'Active in Studio · '+active.title+'. You can read a different screenplay here without closing it.' :
       'Resume from this chat or review an FDX, PlotPickle file, Fountain, Markdown or text screenplay.';
     card.querySelector("[data-first-draft]")?.remove();
-    if(active?.sourceOnly){const b=button("Attach first image draft",()=>{sequence++;card.lastElementChild.replaceChildren();firstDraft(card.lastElementChild,active);});b.dataset.firstDraft="true";card.querySelector(".pp-intake-actions").append(b);}
+    if(active?.sourceOnly){const b=button("Attach working-copy image",()=>{sequence++;card.lastElementChild.replaceChildren();firstDraft(card.lastElementChild,active);});b.dataset.firstDraft="true";card.querySelector(".pp-intake-actions").append(b);}
     const hero = name==='Elara' && root.querySelector('section');
     if (hero) hero.after(card); else root.prepend(card);
     (root.querySelectorAll?.('[data-pp-review-source]')||[]).forEach(b=>b.onclick=()=>{card.run('file',JSON.parse(b.dataset.ppReviewSource));});

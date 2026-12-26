@@ -1,4 +1,4 @@
-export const STUDIO_RELEASE = '3.0.11';
+export const STUDIO_RELEASE = '3.0.12';
 export const MCP_RELEASE = STUDIO_RELEASE;
 export const PUBLIC_DOWNLOAD_RELEASE = STUDIO_RELEASE;
 export const PUBLIC_PREVIEW_TAG = 'v'+PUBLIC_DOWNLOAD_RELEASE+'-preview.1';

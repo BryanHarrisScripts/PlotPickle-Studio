@@ -60,17 +60,17 @@ class SurfaceNavigationTest(unittest.TestCase):
         self.assertIn("Open Studio Home", installed)
         self.assertIn("continue in chat", installed)
         self.assertNotRegex(readme, r"https://plotpickle\.com/(?:studio|home)\b")
-        self.assertIn("**3.0.11 developer preview**", readme)
-        self.assertIn("**PlotPickle Studio 3.0.11** is the current service version", readme)
-        self.assertNotIn("Unpublished 3.0.11", readme)
-        self.assertEqual(readme.count("/releases/download/v3.0.11"), 4)
-        self.assertIn("/releases/tag/v3.0.10-preview.1", readme)
-        self.assertNotIn("/releases/download/v3.0.10", readme)
+        self.assertIn("**3.0.12 developer preview**", readme)
+        self.assertIn("**PlotPickle Studio 3.0.12** is the current service version", readme)
+        self.assertNotIn("Unpublished 3.0.12", readme)
+        self.assertEqual(readme.count("/releases/download/v3.0.12"), 4)
+        self.assertIn("/releases/tag/v3.0.11-preview.1", readme)
+        self.assertNotIn("/releases/download/v3.0.11", readme)
         for path in ("plotpickle-developer-architecture", "plotpickle-studio-architecture-workflow",
                      "plotpickle-creative-workflow"):
             svg = (ROOT / "assets" / (path+".svg")).read_text(encoding="utf-8")
-            self.assertIn("3.0.11", svg)
-            self.assertNotIn("3.0.10", svg)
+            self.assertIn("3.0.12", svg)
+            self.assertNotIn("3.0.11", svg)
 
     def test_cloud_preview_and_legacy_downloads_are_distinct(self):
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
@@ -80,9 +80,9 @@ class SurfaceNavigationTest(unittest.TestCase):
         self.assertIn("A fresh independent Plus-account cloud installation has NOT been verified", readme)
         self.assertIn("v3.0.1-preview.1", readme)
         self.assertIn("116 lessons, 17 topics and 51 skills", readme)
-        for asset in ("PlotPickle-Studio-3.0.11.zip", "PlotPickle-Studio-3.0.11-cloud-install-kit-preview.zip",
+        for asset in ("PlotPickle-Studio-3.0.12.zip", "PlotPickle-Studio-3.0.12-cloud-install-kit-preview.zip",
                       "SHA256SUMS.txt", "SHA256SUMS-cloud-install-kit-preview.txt"):
-            self.assertEqual(readme.count("/releases/download/v3.0.11-preview.1/"+asset+")"), 1)
+            self.assertEqual(readme.count("/releases/download/v3.0.12-preview.1/"+asset+")"), 1)
         self.assertIn("stable public release remains 3.0.0", readme)
         self.assertIn("does **not** create the new private cloud app", readme)
 
