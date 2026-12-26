@@ -1,6 +1,6 @@
 {
   "schema": "plotpickle.engineering.release-index.v1",
-  "currentVersion": "3.0.12",
+  "currentVersion": "3.0.13",
   "storagePolicy": {
     "customArchivesPerRelease": 0,
     "bundlePrivateProjectAssets": false,
@@ -2078,6 +2078,35 @@
       "evidence": "Exact versioned candidate 679568817ef05e0c78f54e8c98a04ee6cf56c394. Native QA 0.4.47 and 0.4.48 verified fictional MB02 global audio 26/27 import, exact 162-frame preview playback containment, creator-confirmed append 162 to 324 with unchanged first frames, honest stale render and no load for stale attachment. Isolated hosted synthetic backend independently verified immutable original PPF, registered PNGs, PCM full decode, creator lock and audio placement, append, switch/resume and rejection of stale, duplicate, foreign, missing lock and wrong source. 62 canonical source, 19 extracted clean-host, 59 isolated private-host and 3 isolated native QA protocol checks pass. Exact versioned private host 59 and public host 126 passed, integrated panels normalize to canonical byte-identical output. No real story data or writes; current saved project catalogue preserved. Fingerprint excludes ledger.",
       "testedPanelSha256": "a549212c5600ab67e3d4cb09600d89b4dddd21bc7133d9a9245e85889ca0d4fe",
       "recordDigest": "1d72af81ec86fff8abb2898fc33b9bfd626141651e3c797c30942a626040f453"
+    },
+    {
+      "version": "3.0.13",
+      "state": "LOCKED",
+      "change": "Scene Pass one scoped conversation-led audition and one explicit reviewed sound-bundle decision. Guarded import, creator audio lock, placement and final editorial draft render with independent readback and resume of exact completed prefix. Original picture/voice and PPF unchanged. Reusable renderer verifies exact working-copy PNG holds and preserves motion input.",
+      "surfaceLockRefs": [
+        "PP-SKIN-V2-HOME-LOCK-2026-12-11-02",
+        "PP-SKIN-V1-STORYBOARD-APPROVAL-2026-11-09-01"
+      ],
+      "patternRefs": [
+        "skills/plotpickle-studio/references/resume-and-screenplay.md",
+        "skills/plotpickle-creative/references/overnight-benchmark-index.md",
+        "skills/plotpickle-editor/references/scene-pass.md",
+        "skills/plotpickle-editor/references/audio-workflow.md"
+      ],
+      "inventionRefs": [],
+      "patentFilingRefs": [],
+      "checks": {
+        "unit": true,
+        "integration": true,
+        "preservation": true
+      },
+      "sourceFingerprint": "d9637fc8d52517a911a8770309544e1aa3f93f69509d97d3f82f2e6acacccbdf",
+      "ownerReleaseApproval": "2026-12-26. Owner approved Studio 3.0.13 after checks pass and matching developer preview. Stable 3.0.0 and independent-account installation remain separate.",
+      "rollbackRef": "Preserve private Studio 3.0.12, public Site 3.0.12, personal plugin 3.0.12, v3.0.12-preview.1 and stable v3.0.0.",
+      "deploymentVerified": false,
+      "evidence": "Exact versioned candidate 9b8fd27f0ebe185f470ed85a043ed5141706808e. Actual isolated clean hosted worker Scene Pass test: source-only PPF rev0, two independently creator-locked PNGs, existing dialogue, 162-frame unsaved playable audition, one fictional scoped approval, six guarded candidate import/lock/attach writes and one verified native editorial draft attachment; unchanged original picture, voice, PPF and saved cue placement, exact independent readback and idempotent resume. Reject unauthorized, changed source/hash/fingerprint, unrelated revision, duplicate, and preview attachment. Actual 24fps H264 still hold and original PCM 48k AAC render, exact frame72 cut, audio sample 84003 through 131997 for frame42 placement, unclipped peak 6377/32767, motion trim unchanged. 62 canonical source and 23 extracted versioned clean-host checks pass. Exact versioned private 59 and public 126 host checks passed, integrated panels normalize byte-identical to canonical. No real project data or writes; prior 3.0.12 hosted backend behavior and protected navigation unchanged. Fingerprint excludes ledger.",
+      "testedPanelSha256": "f42c736c78e5776fb14382576d65cf440e646c5414b6cfc4fd1b81ba0b27446a",
+      "recordDigest": "fe653e501a0123b4a6acf4aa4b56f18c364ec595a16f019546134c633490c88d"
     }
   ]
 }
