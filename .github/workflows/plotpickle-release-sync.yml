@@ -43,7 +43,9 @@ jobs:
           # gate. Stable tags and public stable verification always use the
           # original strict verifier. The preview verifier independently proves
           # that the strict stable gate rejects these exact candidate inputs.
-          if [[ "$version" == "3.0.13" ]] && { [[ "$GITHUB_EVENT_NAME" == pull_request ]] || [[ "$GITHUB_REF_TYPE" == tag && "$GITHUB_REF_NAME" == "v3.0.13-preview.1" ]]; }; then
+          if [[ "$version" == "3.0.14" ]] && { [[ "$GITHUB_EVENT_NAME" == pull_request ]] || [[ "$GITHUB_REF_TYPE" == tag && "$GITHUB_REF_NAME" == "v3.0.14-preview.1" ]]; }; then
+            bash scripts/verify_release_314_ci.sh "${{ github.event.pull_request.head.sha || github.sha }}"
+          elif [[ "$version" == "3.0.13" ]] && { [[ "$GITHUB_EVENT_NAME" == pull_request ]] || [[ "$GITHUB_REF_TYPE" == tag && "$GITHUB_REF_NAME" == "v3.0.13-preview.1" ]]; }; then
             test "$(git rev-parse HEAD)" = "${{ github.event.pull_request.head.sha || github.sha }}"
             echo "Testing exact preview commit $(git rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
             python3 skills/plotpickle-release-lock/scripts/test_release_lock.py

@@ -72,5 +72,51 @@
     "grid",
     "records"
   ],
-  "hostedStudioVersion": "2.1.6"
+  "hostedStudioVersion": "2.1.6",
+  "loadedStoryGroups": [
+    {
+      "label": "Develop",
+      "items": [
+        "Story",
+        "Structure",
+        "Bible",
+        "Treatment",
+        "Screenplay"
+      ]
+    },
+    {
+      "label": "Design",
+      "items": [
+        "Lookbook",
+        "Characters",
+        "Wardrobe",
+        "World"
+      ]
+    },
+    {
+      "label": "Make",
+      "items": [
+        "Storyboard",
+        "Motion"
+      ]
+    },
+    {
+      "label": "Edit",
+      "items": [
+        "Editor",
+        "Voices",
+        "Foley",
+        "Music"
+      ]
+    },
+    {
+      "label": "Share",
+      "items": [
+        "Posters",
+        "Pitch",
+        "Export / Package"
+      ]
+    }
+  ],
+  "sharedStoryDrawer": "Assets"
 }
