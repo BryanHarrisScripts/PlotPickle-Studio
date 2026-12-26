@@ -31,3 +31,22 @@ test('panel is executable, current saved render status does not assert no attach
  for(const x of ['Verified current editorial render attached','No current render attached to this timeline revision','audio track present; narration not inferred','#editorSavedDraftPreview{height:auto','Append selected approved stills','confirmAppendPicture','Attach working-copy image'])assert.ok(panel.includes(x),x);
  assert.ok(!panel.includes('Original engine prepared a 72-frame plan. No render or attachment has been made.'));
 });
+test('render readiness distinguishes current attachment from stale prior render and only shows Load for current',()=>{
+ const a=panel.indexOf('F6=(e,w)=>'),b=panel.indexOf(';function iP',a);
+ const readiness=runInNewContext('('+panel.slice(a+'F6='.length,b)+')',{Ie:(title,body)=>title+body,le:x=>x,Te:x=>x});
+ const ui={originalEngine:{renderReadiness:{status:'ready',frames:162,fps:24}}};
+ const current=readiness(ui,{timeline:{revision:2,renderStatus:'current',attachedRender:{timelineRevision:2,frames:162,fps:24}}});
+ assert.match(current,/Verified current editorial render attached/);assert.match(current,/Load saved render/);assert.doesNotMatch(current,/No current render/);
+ const stale=readiness(ui,{timeline:{revision:3,renderStatus:'stale',attachedRender:{timelineRevision:2,frames:162,fps:24}}});
+ assert.match(stale,/Previous render is stale/);assert.doesNotMatch(stale,/Load saved render|Verified current editorial render attached/);
+});
+test('append UI counts only later selectable originals and hides append when no later eligible still exists',()=>{
+ const a=panel.indexOf('function pb(e,t,r)'),b=panel.indexOf('function Mh(',a);
+ const view=runInNewContext('('+panel.slice(a,b)+')',{za:x=>String(x??'')});
+ const ws={pin:{studioRevision:9},clips:{video:[]},shots:[]},selected={block:1};
+ const existing=[{engineShot:26,miniBlock:2,shot:1,label:'Used',eligible:true,appendEligible:false},{engineShot:27,miniBlock:2,shot:2,label:'Next',eligible:true,appendEligible:true}];
+ const html=view(ws,selected,{blockPictureCheck:{source:{block:1,studioRevision:9},candidates:existing,existingPicturePreserved:true,canAppend:true}});
+ assert.match(html,/1 append-eligible/);assert.match(html,/1 already placed or unavailable/);assert.match(html,/Append selected approved stills/);
+ const none=view(ws,selected,{blockPictureCheck:{source:{block:1,studioRevision:9},candidates:existing.map(x=>({...x,appendEligible:false})),existingPicturePreserved:true,canAppend:true}});
+ assert.match(none,/0 append-eligible/);assert.doesNotMatch(none,/Append selected approved stills/);
+});
