@@ -1,0 +1,37 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {Script} from 'node:vm';
+import {createHash} from 'node:crypto';
+import panel from './native-panel.mjs';
+import {augmentNativePanel} from './wardrobe-native-overlay.mjs';
+import {augmentIntegratedLearnPanel} from './integrated-learn-overlay.mjs';
+import {planFilmSegments,checkFilmSegmentReceipt,installContinueFilm} from './continue-film-overlay.mjs';
+const S='a'.repeat(64);
+const picture=(id,startFrame,durationFrames)=>({id,kind:'image',sha256:S,startFrame,durationFrames,sourceInFrame:0,enabled:true});
+test('exact 12600-frame segmented plan covers all frames and clips with no gaps, preserves audio sample offset across boundaries',()=>{
+ const plan={fps:24,totalFrames:12600,tracks:{video:[picture('a',0,1440),picture('b',1440,11160)],dialogue:[{id:'voice',audioAssetId:'v',sha256:S,startFrame:1700,durationFrames:400,sourceInFrame:12,gainDb:-2}],action:[],foley:[],ambience:[],music:[]}};
+ const rows=planFilmSegments(plan,75);
+ assert.equal(rows.length,7);assert.equal(rows[0].startFrame,0);assert.equal(rows.at(-1).endFrameExclusive,12600);assert.equal(rows.reduce((n,x)=>n+x.frames,0),12600);
+ assert.equal(rows[0].tracks.video[1].durationFrames,360);assert.equal(rows[1].tracks.video[0].sourceInFrame,0);
+ assert.deepEqual(rows[0].tracks.dialogue.map(x=>[x.startFrame,x.durationFrames,x.sourceInFrame]),[[1700,100,12]]);
+ assert.deepEqual(rows[1].tracks.dialogue.map(x=>[x.startFrame,x.durationFrames,x.sourceInFrame]),[[0,300,112]]);
+ for(let i=1;i<rows.length;i++)assert.equal(rows[i-1].endFrameExclusive,rows[i].startFrame);
+ for(const x of rows)assert.equal(x.status,'planned-not-rendered');
+ assert.throws(()=>planFilmSegments({...plan,totalFrames:14401},75));
+ assert.throws(()=>planFilmSegments({...plan,tracks:{video:[picture('a',0,72),picture('b',73,12527)]}},75),/contiguous/);
+ assert.throws(()=>planFilmSegments(plan,15));
+ const r={schema:'plotpickle.film-segment-receipt.v1',planFingerprint:S,index:1,startFrame:0,endFrameExclusive:1800,frames:1800,fps:24,fullDecode:true,sha256:'b'.repeat(64),bytes:12345,approval:'editorial-draft-only',nativeAttachmentClaimed:false};
+ assert.deepEqual(checkFilmSegmentReceipt(r,rows[0],S),{structuralReceiptMatches:true,originalBytesVerified:false,nativeAttached:false});
+ for(const extra of [{startFrame:1},{frames:1799},{fullDecode:false},{planFingerprint:'f'.repeat(64)},{nativeAttachmentClaimed:true}])assert.throws(()=>checkFilmSegmentReceipt({...r,...extra},rows[0],S));
+});
+test('Continue Film only inside Editor, no automatic write or rendering on mounting; original menu untouched',()=>{
+ const html=augmentIntegratedLearnPanel(augmentNativePanel(panel));for(const m of html.matchAll(/<script(?:[^>]*)>([\s\S]*?)<\/script>/g))if(m[1].trim())new Script(m[1]);
+ for(const s of ['Continue Film','Review next Block','I confirm these exact stills and durations only','Save verified checkpoint','Plan exact segments','planned, not rendered','Nothing sent or rendered','studio_continue_film_picture','studio_checkpoint_history'])assert.ok(html.includes(s),s);
+ assert.match(html,/Same-Block editing remains below/);
+ assert.match(html,/Multipart native attachment is not available/);
+ assert.match(html,/if\(view==='Editor'\)return film\.render/);
+ assert.match(html,/Dh=Object\.freeze\(\[\["Develop".*?"Share",\["Posters","Pitch","Export \/ Package"\]\]\]\)/);
+ const d={pin:{projectId:'fictional',ppfSha256:S,sourceRevision:0,studioRevision:7,title:'Paper Film'},timeline:{revision:2},clips:{video:[{engineShot:27}]}};
+ let calls=0;const f=installContinueFilm({host:()=>{calls++;throw Error('no service call on render')},snapshot:()=>d,view:()=> 'Editor'},planFilmSegments);
+ assert.equal(f.render(d,'Pitch'),'');assert.match(f.render(d,'Editor'),/Review next Block/);assert.match(f.render(d,'Editor'),/Block 2<\/option>/);assert.equal(calls,0);
+});
