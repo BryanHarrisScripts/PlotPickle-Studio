@@ -5,11 +5,14 @@ import {installContinueFilm,planFilmSegments} from './continue-film-overlay.mjs'
 
 export const studioDesignGroups=Object.freeze([
  ['Develop',['Story','Structure','Bible','Treatment','Screenplay']],
- ['Design',['Lookbook','Characters','Wardrobe','World']],
- ['Make',['Storyboard','Motion']],
+ ['Design',['Lookbook','Characters','Wardrobe','World','Storyboard']],
+ ['Make',['Motion']],
  ['Edit',['Editor','Voices','Foley','Music']],
- ['Share',['Posters','Pitch','Export / Package']]
+ ['Share',['Posters','Pitch','Export']]
 ]);
+
+export const studioDesignSubtitles=Object.freeze({Lookbook:'PicklePalette',Characters:'PicklePsyche',Wardrobe:'PickleStyle',World:'PickledWorld',Storyboard:'PickleProof'});
+export function studioDesignSubtitle(view,loaded){return loaded===true?studioDesignSubtitles[view]??'':'';}
 
 export function installStudioDesign(api,zipBuilder,continueFilmFactory,segmentPlanner){
  const film=continueFilmFactory(api,segmentPlanner);
@@ -48,7 +51,7 @@ export function installStudioDesign(api,zipBuilder,continueFilmFactory,segmentPl
  }
  function exportCard(d){
   const r=exportResult;
-  return '<article class="card pp-design-card" data-design-card><h2>Export / Package</h2><p>Prepare a private downloadable ZIP from exact verified existing story evidence. Missing and unapproved items remain listed; no file is created merely because a label exists.</p><label><input type="checkbox" id="ppExportDraft" '+(exportIncludeDraft?'checked':'')+'> Include current editorial draft reel if available (not an approved master)</label><div class="bar"><button type="button" data-pp-export="prepare" '+(exportBusy?'disabled':'')+'>Prepare private package</button>'+(r?'<button type="button" data-pp-export="download">Download verified ZIP</button>':'')+'</div><p role="status" data-export-notice>'+esc(exportBusy?'Checking exact originalsÃ¢â‚¬Â¦':r?'Private ZIP prepared Ã‚Â· '+r.zip.bytes.length+' bytes Ã‚Â· SHA-256 '+r.zip.sha256:notice||'Nothing prepared yet.')+'</p>'+(r?'<ul class="pp-export-items">'+r.pkg.manifest.items.map(i=>'<li><strong>'+esc(i.label)+'</strong> Ã‚Â· '+esc(i.status)+'<br><small>'+esc(i.reason)+(i.filename?' Ã‚Â· '+esc(i.filename):'')+'</small></li>').join('')+'</ul>':'')+'<p class="dim">Private local download only. No remote link, password, expiration or revocation is claimed. Public sharing needs a separate explicit creator decision.</p></article>';
+  return '<article class="card pp-design-card" data-design-card><h2>Export</h2><p>Prepare a private downloadable ZIP from exact verified existing story evidence. Missing and unapproved items remain listed; no file is created merely because a label exists.</p><label><input type="checkbox" id="ppExportDraft" '+(exportIncludeDraft?'checked':'')+'> Include current editorial draft reel if available (not an approved master)</label><div class="bar"><button type="button" data-pp-export="prepare" '+(exportBusy?'disabled':'')+'>Prepare private package</button>'+(r?'<button type="button" data-pp-export="download">Download verified ZIP</button>':'')+'</div><p role="status" data-export-notice>'+esc(exportBusy?'Checking exact originalsÃ¢â‚¬Â¦':r?'Private ZIP prepared Ã‚Â· '+r.zip.bytes.length+' bytes Ã‚Â· SHA-256 '+r.zip.sha256:notice||'Nothing prepared yet.')+'</p>'+(r?'<ul class="pp-export-items">'+r.pkg.manifest.items.map(i=>'<li><strong>'+esc(i.label)+'</strong> Ã‚Â· '+esc(i.status)+'<br><small>'+esc(i.reason)+(i.filename?' Ã‚Â· '+esc(i.filename):'')+'</small></li>').join('')+'</ul>':'')+'<p class="dim">Private local download only. No remote link, password, expiration or revocation is claimed. Public sharing needs a separate explicit creator decision.</p></article>';
  }
  function render(d,view){
   reset(d);if(view!=='Editor'||!d)film.leave();if(!d)return '';
@@ -56,7 +59,7 @@ export function installStudioDesign(api,zipBuilder,continueFilmFactory,segmentPl
   if(view==='Story')return sectionCard(d,'story');
   if(view==='Pitch')return sectionCard(d,'story',true);
   if(view==='Lookbook')return sectionCard(d,'lookbook');
-  if(view==='Export / Package')return exportCard(d);
+  if(view==='Export')return exportCard(d);
   if(view==='Structure')return '<article class="card"><h2>Story structure lens</h2><p>Four acts Ã‚Â· twelve sequences Ã‚Â· twenty-four blocks remain the source system.</p><details><summary>Optional three-act lens</summary><p>Discuss setup, escalating conflict and payoff with Elara as a craft perspective only. No remapping, renumbering, rewrite or save occurs; the original four-act structure remains intact.</p></details></article>';
   return '';
  }
@@ -97,7 +100,7 @@ export function installStudioDesign(api,zipBuilder,continueFilmFactory,segmentPl
    card.querySelector('[data-pp-design="save"]')?.addEventListener('click',e=>save(d,section,e.currentTarget));
    card.querySelector('[data-pp-design="reset"]')?.addEventListener('click',()=>{delete draft[section];notice='Unsaved changes discarded.';api.render()});
    if(!loading&&(!record&&!notice||view==='Lookbook'&&record&&!record.referenceInventory&&!lookAttempted))read(d,view==='Lookbook');
-  }else if(view==='Export / Package'){
+  }else if(view==='Export'){
    card.querySelector('[data-pp-export="prepare"]')?.addEventListener('click',()=>prepareExport(d));
    card.querySelector('[data-pp-export="download"]')?.addEventListener('click',e=>downloadExport(d,e.currentTarget));
    card.querySelector('#ppExportDraft')?.addEventListener('change',()=>{exportIncludeDraft=$('#ppExportDraft').checked;exportResult=null;notice='Scope changed. Prepare a fresh package before download.';api.render()});
@@ -106,9 +109,9 @@ export function installStudioDesign(api,zipBuilder,continueFilmFactory,segmentPl
  async function prepareExport(d){
   if(exportBusy)return;const k=key(d),includeDraft=exportIncludeDraft;
   exportBusy=true;exportResult=null;notice='';api.render();
-  try{const pkg=await call('studio_native_export_package',{...pin(d),includeDraftReel:includeDraft}),zip=await zipBuilder(pkg,pin(d));if(key(current())!==k||api.view()!=='Export / Package')return;exportResult={pkg,zip,includeDraft};}
+  try{const pkg=await call('studio_native_export_package',{...pin(d),includeDraftReel:includeDraft}),zip=await zipBuilder(pkg,pin(d));if(key(current())!==k||api.view()!=='Export')return;exportResult={pkg,zip,includeDraft};}
   catch(e){if(key(current())===k)notice=e.message}
-  finally{if(key(current())===k){exportBusy=false;if(api.view()==='Export / Package')api.render()}}
+  finally{if(key(current())===k){exportBusy=false;if(api.view()==='Export')api.render()}}
  }
  async function downloadExport(d,btn){
   const r=exportResult,k=key(d),status=$('[data-export-notice]');if(!r||!status)return;
@@ -116,7 +119,7 @@ export function installStudioDesign(api,zipBuilder,continueFilmFactory,segmentPl
   btn.disabled=true;
   try{
    const checked=await call('studio_native_export_package',{...pin(d),includeDraftReel:r.includeDraft}),zip=await zipBuilder(checked,pin(d));
-   if(key(current())!==k||api.view()!=='Export / Package'||zip.sha256!==r.zip.sha256)throw Error('Source or package changed; prepare again.');
+   if(key(current())!==k||api.view()!=='Export'||zip.sha256!==r.zip.sha256)throw Error('Source or package changed; prepare again.');
    let binary='';for(let i=0;i<zip.bytes.length;i+=32766)binary+=String.fromCharCode(...zip.bytes.subarray(i,i+32766));
    const ack=await host.downloadFile({contents:[{type:'resource',resource:{uri:'file:///'+zip.filename,mimeType:'application/zip',blob:btoa(binary)}}]});
    if(status.isConnected)status.textContent=ack?.isError?'Private download not confirmed.':'Private ZIP download request accepted. No remote sharing.';
@@ -164,9 +167,11 @@ export function installStudioDesign(api,zipBuilder,continueFilmFactory,segmentPl
 export function augmentStudioDesignPanel(html){
  const replace=(a,b)=>{if(html.split(a).length!==2)throw Error('Studio Design anchor changed: '+a.slice(0,100));html=html.replace(a,()=>b)};
  replace('Dh=Object.freeze([["Develop",["Story","Structure","Bible","Treatment","Screenplay"]],["Make",["Characters","Wardrobe","World","Storyboard","Motion","Posters"]],["Edit",["Editor","Voices","Foley","Music"]],["Share",["Pitch"]]])','Dh=Object.freeze('+JSON.stringify(studioDesignGroups)+')');
- replace("var fM=Object.freeze({Home:","var fM=Object.freeze({Lookbook:'<rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><circle cx=\"8\" cy=\"8\" r=\"2\"/><path d=\"m4 18 6-7 4 4 3-3 3 4\"/>','Export / Package':'<path d=\"M3 7h18v14H3zM3 7l3-4h12l3 4M8 12h8M12 10v7m-3-3 3 3 3-3\"/>',Home:");
+ replace("var fM=Object.freeze({Home:","var fM=Object.freeze({Lookbook:'<rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><circle cx=\"8\" cy=\"8\" r=\"2\"/><path d=\"m4 18 6-7 4 4 3-3 3 4\"/>','Export':'<path d=\"M3 7h18v14H3zM3 7l3-4h12l3 4M8 12h8M12 10v7m-3-3 3 3 3-3\"/>',Home:");
  replace('Pinned, read-only story source. No poster asset linked in this QA view.','Pinned, read-only story source. Existing verified originals can be reviewed from Assets; no poster approval is inferred.');
- replace('case"Pitch":return db(e,t)','case"Lookbook":case"Export / Package":return "";case"Pitch":return db(e,t)');
+ replace('case"Pitch":return db(e,t)','case"Lookbook":case"Export":return "";case"Pitch":return db(e,t)');
+ replace('<h1 id="title">What will you create today?</h1>','<h1 id="title">What will you create today?</h1><p id="ppDesignSubtitle" class="pp-design-subtitle" hidden></p>');
+ replace('function Gg(e,t){F("#title").textContent=e,F("#eyebrow").textContent=t}','function Gg(e,t){F("#title").textContent=e,F("#eyebrow").textContent=t;const subtitle=('+JSON.stringify(studioDesignSubtitles)+')[e]||"",node=F("#ppDesignSubtitle");node.textContent=oe&&ue?subtitle:"";node.hidden=!node.textContent}');
  replace('<span class="flag studio-version">','<div class="pp-top-actions"><button id="ppAssetsButton" type="button" hidden aria-haspopup="dialog">Assets</button><span class="flag studio-version">');
  replace('</span></header><section id="page"','</span></div></header><section id="page"');
  replace('<section id="workSurface" aria-live="polite"></section>','<section id="workSurface" aria-live="polite"></section><dialog id="ppAssetsDrawer" aria-label="Active story assets"><header class="pp-drawer-head"><h2>Story assets</h2><button type="button" id="ppDrawerClose" autofocus>Close</button></header><p class="dim">Current story only. Verified originals and separate review copies, never a personal Space scan.</p><div id="ppDrawerBody"></div></dialog>');
@@ -174,11 +179,11 @@ export function augmentStudioDesignPanel(html){
  const anchor='__ppWorkflow.mount(J,e,ne,G);return';
  replace(anchor,'F("#workSurface").insertAdjacentHTML("afterbegin",__ppStudioDesign.render(J,ne));__ppStudioDesign.mount(J,ne);__ppWorkflow.mount(J,e,ne,G);return');
  replace('function nc(e){let t=F("#footerWorkspaceStatus");','function nc(e){let t=F("#footerWorkspaceStatus");__ppStudioDesign.closeDrawer();F("#ppAssetsButton").hidden=true;');
- replace('function Ns(e){__ppReader.remember(null);','function Ns(e){__ppStudioDesign.closeDrawer();__ppReader.remember(null);');
+ replace('function Ns(e){__ppReader.remember(null);','function Ns(e){if(e==="Export / Package")e="Export";__ppStudioDesign.closeDrawer();__ppReader.remember(null);');
  replace('+" \\xB7 PPF revision "+J.pin.sourceRevision+" \\xB7 "+J.pin.sourceUpdatedAt.slice(0,10)', '+" \\xB7 PPF revision "+J.pin.sourceRevision+" \\xB7 Studio revision "+J.pin.studioRevision+" \\xB7 "+J.pin.sourceUpdatedAt.slice(0,10)');
  const inject='const __ppStudioDesign=('+installStudioDesign.toString()+')({host:()=>Z,snapshot:()=>oe&&ue?J:null,view:()=>ne,render:()=>Ve(),image:r=>Ae.image(r),reload:async old=>{const cat=await Ae.refresh(),selected=cat.projects.find(p=>p.active);if(!selected||selected.projectId!==old.pin.projectId||selected.ppfSha256!==old.pin.ppfSha256||selected.sourceRevision!==old.pin.sourceRevision)throw Error("Active source changed; reopen story");const fresh=await Ae.resume(selected.catalogId);if(J!==old)throw Error("View changed; reopen story");J=fresh;Bt={kind:"real",...fresh.pin};Tt=fresh.pin;Ns(ne);}},('+zipBuilderString()+'),('+installContinueFilm.toString()+'),('+planFilmSegments.toString()+'));';
  replace('nc("Home");if(window.parent',inject+'nc("Home");if(window.parent');
- replace('</head>','<style id="pp-studio-design-style">.pp-top-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.pp-top-actions [hidden]{display:none!important}.pp-design-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.pp-design-fields label{display:grid;gap:5px;min-width:0}.pp-design-fields textarea{width:100%;min-width:0;resize:vertical}.pp-design-readonly{display:grid;grid-template-columns:minmax(100px,1fr) 2fr;gap:8px;overflow-wrap:anywhere}.pp-design-readonly dd{margin:0;white-space:pre-wrap}.pp-design-refs{border:1px solid var(--line);margin-block:12px;padding:12px}.pp-design-refs label{display:block;overflow-wrap:anywhere}.pp-export-items li,.pp-drawer-list li{margin:8px 0;padding:8px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.pp-drawer-list{list-style:none;padding:0}.pp-drawer-list small{display:block}.pp-drawer-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.pp-drawer-head h2{margin:0}#ppAssetsDrawer{z-index:9;margin:0 0 0 auto;height:100%;max-height:100vh;width:min(440px,100%);max-width:100%;overflow:auto;border:1px solid var(--line);background:#19151f;color:inherit;padding:16px;box-sizing:border-box}#ppAssetsDrawer::backdrop{background:#0008}#ppDrawerPreview img,#ppDrawerPreview video,#ppDrawerPreview audio,#ppDrawerPreview textarea{width:100%;max-width:100%;max-height:420px;object-fit:contain}#ppDrawerPreview{overflow-wrap:anywhere}@media(max-width:640px){.work select,.work input,.work textarea{max-width:100%;min-width:0}.pp-design-fields{grid-template-columns:minmax(0,1fr)}.pp-design-readonly{grid-template-columns:minmax(0,1fr)}#ppAssetsDrawer{height:100%;width:100%}}</style></head>');
+ replace('</head>','<style id="pp-studio-design-style">.pp-design-subtitle{margin:3px 0 0;color:var(--accent);font-size:.95rem;font-weight:600;overflow-wrap:anywhere}.pp-design-subtitle[hidden]{display:none!important}.pp-top-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.pp-top-actions [hidden]{display:none!important}.pp-design-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.pp-design-fields label{display:grid;gap:5px;min-width:0}.pp-design-fields textarea{width:100%;min-width:0;resize:vertical}.pp-design-readonly{display:grid;grid-template-columns:minmax(100px,1fr) 2fr;gap:8px;overflow-wrap:anywhere}.pp-design-readonly dd{margin:0;white-space:pre-wrap}.pp-design-refs{border:1px solid var(--line);margin-block:12px;padding:12px}.pp-design-refs label{display:block;overflow-wrap:anywhere}.pp-export-items li,.pp-drawer-list li{margin:8px 0;padding:8px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.pp-drawer-list{list-style:none;padding:0}.pp-drawer-list small{display:block}.pp-drawer-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.pp-drawer-head h2{margin:0}#ppAssetsDrawer{z-index:9;margin:0 0 0 auto;height:100%;max-height:100vh;width:min(440px,100%);max-width:100%;overflow:auto;border:1px solid var(--line);background:#19151f;color:inherit;padding:16px;box-sizing:border-box}#ppAssetsDrawer::backdrop{background:#0008}#ppDrawerPreview img,#ppDrawerPreview video,#ppDrawerPreview audio,#ppDrawerPreview textarea{width:100%;max-width:100%;max-height:420px;object-fit:contain}#ppDrawerPreview{overflow-wrap:anywhere}@media(max-width:640px){.work select,.work input,.work textarea{max-width:100%;min-width:0}.pp-design-fields{grid-template-columns:minmax(0,1fr)}.pp-design-readonly{grid-template-columns:minmax(0,1fr)}#ppAssetsDrawer{height:100%;width:100%}}</style></head>');
  html=html.replace('</head>','<style>.pp-film-candidates{display:grid;gap:8px}.pp-film-candidate{border:1px solid var(--line);border-radius:8px;padding:10px;display:grid;gap:5px;overflow-wrap:anywhere}.pp-film-candidate input[type=number]{max-width:9rem}.pp-continue-film details{margin-top:10px}.pp-continue-film code{overflow-wrap:anywhere}.pp-continue-film textarea{width:100%}.pp-continue-film select{max-width:100%}</style></head>');
  return html;
 }

@@ -90,13 +90,13 @@
         "Lookbook",
         "Characters",
         "Wardrobe",
-        "World"
+        "World",
+        "Storyboard"
       ]
     },
     {
       "label": "Make",
       "items": [
-        "Storyboard",
         "Motion"
       ]
     },
@@ -114,9 +114,16 @@
       "items": [
         "Posters",
         "Pitch",
-        "Export / Package"
+        "Export"
       ]
     }
   ],
-  "sharedStoryDrawer": "Assets"
+  "sharedStoryDrawer": "Assets",
+  "designSubtitles": {
+    "Lookbook": "PicklePalette",
+    "Characters": "PicklePsyche",
+    "Wardrobe": "PickleStyle",
+    "World": "PickledWorld",
+    "Storyboard": "PickleProof"
+  }
 }

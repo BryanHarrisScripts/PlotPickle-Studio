@@ -24,13 +24,13 @@ test('exact 12600-frame segmented plan covers all frames and clips with no gaps,
  assert.deepEqual(checkFilmSegmentReceipt(r,rows[0],S),{structuralReceiptMatches:true,originalBytesVerified:false,nativeAttached:false});
  for(const extra of [{startFrame:1},{frames:1799},{fullDecode:false},{planFingerprint:'f'.repeat(64)},{nativeAttachmentClaimed:true}])assert.throws(()=>checkFilmSegmentReceipt({...r,...extra},rows[0],S));
 });
-test('Continue Film only inside Editor, no automatic write or rendering on mounting; original menu untouched',()=>{
+test('Continue Film only inside Editor, no automatic write or rendering on mounting; approved menu preserves existing routes',()=>{
  const html=augmentIntegratedLearnPanel(augmentNativePanel(panel));for(const m of html.matchAll(/<script(?:[^>]*)>([\s\S]*?)<\/script>/g))if(m[1].trim())new Script(m[1]);
  for(const s of ['Continue Film','Review next Block','I confirm these exact stills and durations only','Save verified checkpoint','Plan exact segments','planned, not rendered','Nothing sent or rendered','studio_continue_film_picture','studio_checkpoint_history'])assert.ok(html.includes(s),s);
  assert.match(html,/Same-Block editing remains below/);
  assert.match(html,/Multipart native attachment is not available/);
  assert.match(html,/if\(view==='Editor'\)return film\.render/);
- assert.match(html,/Dh=Object\.freeze\(\[\["Develop".*?"Share",\["Posters","Pitch","Export \/ Package"\]\]\]\)/);
+ assert.match(html,/Dh=Object\.freeze\(\[\["Develop".*?"Share",\["Posters","Pitch","Export"\]\]\]\)/);
  const d={pin:{projectId:'fictional',ppfSha256:S,sourceRevision:0,studioRevision:7,title:'Paper Film'},timeline:{revision:2},clips:{video:[{engineShot:27}]}};
  let calls=0;const f=installContinueFilm({host:()=>{calls++;throw Error('no service call on render')},snapshot:()=>d,view:()=> 'Editor'},planFilmSegments);
  assert.equal(f.render(d,'Pitch'),'');assert.match(f.render(d,'Editor'),/Review next Block/);assert.match(f.render(d,'Editor'),/Block 2<\/option>/);assert.equal(calls,0);

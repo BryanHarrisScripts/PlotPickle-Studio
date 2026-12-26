@@ -21,10 +21,10 @@ class SurfaceNavigationTest(unittest.TestCase):
                          [card["label"] for card in contract["cards"]])
         expected = {
             "Develop": "Story (First Read), Structure, Bible, Treatment, Screenplay",
-            "Design": "Lookbook, Characters, Wardrobe, World",
-            "Make": "Storyboard, Motion",
+            "Design": "Lookbook, Characters, Wardrobe, World, Storyboard",
+            "Make": "Motion",
             "Edit": "Editor, Voices, Foley, Music",
-            "Share": "Posters, Pitch, Export / Package",
+            "Share": "Posters, Pitch, Export",
         }
         self.assertEqual(dict(re.findall(r"│   [├└]── (Develop|Design|Make|Edit|Share): (.+)", sitemap)), expected)
         self.assertIn("native ChatGPT conversation alongside the workspace", sitemap)

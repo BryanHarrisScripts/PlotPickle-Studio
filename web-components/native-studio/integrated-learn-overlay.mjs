@@ -67,7 +67,7 @@ export function installIntegratedLearn(api){
   for(const index of selectByView[v]){const lesson=api.lessons.find(l=>l.id===ids[index]);const opt=document.createElement('option');opt.value=lesson.id;opt.textContent='#'+lesson.number+' '+(lesson.number===108?'Long-form Story Integrity Check / '+lesson.title:lesson.title);options.append(opt)}
   const p=api.snapshot(d,s,v),note=text('p',p?'Open a practice lesson for this selected scope. No screenplay transferred.':'Select an exact Block or Mini-block before opening contextual practice.');note.className='dim';
   button.disabled=!p;button.onclick=()=>{if(!capture(d,s,v,options.value))note.textContent='Selection invalid or stale. Select a current Block or Mini-block first.'};
-  card.append(text('h2','Writing Craft Lab'),options,button,note);
+  card.append(text('h2',['Story','Structure','Bible','Treatment','Screenplay'].includes(v)?v:'Writing Craft Lab'),options,button,note);
   if(v==='Motion'){
    const revise=text('button','Revise clip (prompt only)');revise.type='button';revise.dataset.ppMotionRevision='1';revise.disabled=!p;
    revise.onclick=()=>{if(!capture(d,s,'MotionRevision','screen-evidence-lab'))note.textContent='Selection invalid or stale. Select a current Block or Mini-block first.'};

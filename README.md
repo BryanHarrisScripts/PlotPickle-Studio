@@ -20,7 +20,7 @@
 
 Continue Film in the existing Editor: review exact later creator-locked working-copy stills, explicitly confirm their timings, and append across Blocks without moving existing picture or sound. Source and native PPF unchanged. An explicitly confirmed immutable private history checkpoint preserves earlier undo entries rather than discarding them; unrelated picture boundaries cannot be silently undone. Short segment review plans carry exact source, timeline and frame boundaries. They are planned, not rendered: actual local/private segment media requires independent byte and decode verification. Multipart native attachment is not supported. Existing same-Block workflow, six-card Home and eighteen loaded-story routes remain intact.
 
-Five loaded-story groups: Develop, Design, Make, Edit, Share; same six-choice Home and native ChatGPT conversation. Story presentation and Lookbook values are explicitly saved and source-pinned; Pitch reads the same stored values. Shared Assets shows verified current-project originals. Export / Package privately downloads a manifest and verified available source passages and explicitly included editorial-draft MP4; unavailable original screenplay, approved poster and pitch deck are listed, not fabricated. No public sharing, remote link, password or expiry claims. Four-act source structure and previously saved materials are preserved.
+Five loaded-story groups: Develop, Design, Make, Edit, Share; same six-choice Home and native ChatGPT conversation. Story presentation and Lookbook values are explicitly saved and source-pinned; Pitch reads the same stored values. Shared Assets shows verified current-project originals. Design subtitles: PicklePalette (Lookbook), PicklePsyche (Characters), PickleStyle (Wardrobe), PickledWorld (World), and PickleProof (Storyboard). Export privately downloads a manifest and verified available source passages and explicitly included editorial-draft MP4; unavailable original screenplay, approved poster and pitch deck are listed, not fabricated. No public sharing, remote link, password or expiry claims. Four-act source structure and previously saved materials are preserved.
 
 **Scene Pass:** shape additional Foley, ambience or music for an existing source-backed Block conversationally, hear an unsaved audition, and explicitly approve one exact sound bundle. The existing picture and voice stay unchanged. The guarded import, creator audio lock, placement and new editorial render can continue from a verified partial prefix without duplicated actions. Verified working-copy PNGs now render via exact 24-fps still holds with independently decoded audio. No native PPF write or final film approval is inferred.
 
@@ -87,10 +87,10 @@ PLOTPICKLE STUDIO 3.0.15 · CHATGPT + ELARA
 │   └── 6. Reports · run a review with Elara or reopen a saved review
 ├── Storyboard · after selecting a saved story
 │   ├── Develop: Story (First Read), Structure, Bible, Treatment, Screenplay
-│   ├── Design: Lookbook, Characters, Wardrobe, World
-│   ├── Make: Storyboard, Motion
+│   ├── Design: Lookbook, Characters, Wardrobe, World, Storyboard
+│   ├── Make: Motion
 │   ├── Edit: Editor, Voices, Foley, Music
-│   └── Share: Posters, Pitch, Export / Package
+│   └── Share: Posters, Pitch, Export
 └── Elara · the native ChatGPT conversation alongside the workspace
 ```
 
