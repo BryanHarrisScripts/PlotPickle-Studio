@@ -1,0 +1,54 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {Script} from 'node:vm';
+import {INTEGRATED_LEARN_TOPICS, OVERNIGHT_BENCHMARK_REPORTS} from './integrated-learn-lessons.mjs';
+import {renderBenchmarkReader, augmentIntegratedLearnPanel, craftPrompt} from './integrated-learn-overlay.mjs';
+import {augmentNativePanel} from './wardrobe-native-overlay.mjs';
+import panel from './native-panel.mjs';
+import {storyPrompt} from './story-intake.mjs';
+const read=(p)=>readFileSync(new URL('../../'+p,import.meta.url),'utf8');
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+test('both complete teaching reports match the Markdown bundled in the Creative skill and expose no account identifiers',()=>{
+ assert.equal(OVERNIGHT_BENCHMARK_REPORTS.length,2);
+ for(const r of OVERNIGHT_BENCHMARK_REPORTS){
+  assert.equal(r.markdown,read('skills/plotpickle-creative/references/'+r.id+'.md'));
+  const rows=r.markdown.split(/## (?:Ranked|Complete) scorecard/)[1].split('\n## ')[0].split('\n').filter(l=>/^\|\s*\d+\s*\|/.test(l));
+  assert.equal(rows.length,16);
+  assert.doesNotMatch(r.markdown,/libfile_|chatgpt\.com\/library|Bryan Harris|appgprj_|asdk_app_sites_/);
+ }
+ assert.match(OVERNIGHT_BENCHMARK_REPORTS[0].markdown,/2,107 PDF pages/);
+ assert.match(OVERNIGHT_BENCHMARK_REPORTS[1].markdown,/2,190 assessed PDF pages/);
+});
+test('read-only native Learn navigation and rendering use the existing lesson route',()=>{
+ const html=augmentIntegratedLearnPanel(augmentNativePanel(panel));
+ const script=html.match(/<script type="module">([\s\S]*?)<\/script>/)[1];
+ assert.doesNotThrow(()=>new Script(script));
+ assert.match(script,/data-topic="writing-craft-lab" data-lesson="precision-inference-lab">Overnight screenplay benchmarks/);
+ assert.match(script,/l\.id==="precision-inference-lab"\?__ppBenchmarkReader/);
+ const rendered=renderBenchmarkReader(OVERNIGHT_BENCHMARK_REPORTS,esc);
+ for(const r of OVERNIGHT_BENCHMARK_REPORTS)assert.ok(rendered.includes(esc(r.markdown)));
+ assert.doesNotMatch(rendered,/<script|<iframe|<form|<button|data-coach-lesson/);
+ assert.match(renderBenchmarkReader([{markdown:'<script>alert(1)</script>',title:'<img>'}],esc),/&lt;script&gt;/);
+ const lesson=INTEGRATED_LEARN_TOPICS.flatMap(t=>t.lessons).find(l=>l.id==='precision-inference-lab');
+ assert.match(craftPrompt(lesson,null),/Do not open a saved story/);
+});
+test('new-story and existing-review routes share the nine lenses without expanding the rubric or skills',()=>{
+ const guidance=read('skills/plotpickle-creative/references/screenplay-craft-calibration.md');
+ for(const label of ['Pacing','Dialogue','Writing style','Action language','Character psychology','Scene purpose','Audience knowledge','Setup and payoff','Visual and sonic storytelling']) assert.match(guidance,new RegExp(label));
+ for(const name of ['plotpickle-elara','plotpickle-writer','plotpickle-creative']){
+  assert.match(read('skills/'+name+'/SKILL.md'),/new.story|new premise/i);
+  assert.match(read('skills/'+name+'/SKILL.md'),/screenplay-craft-calibration\.md/);
+ }
+ assert.match(guidance,/not all nine by default/);
+ assert.match(guidance,/six existing rubric dimensions remain unchanged/);
+ assert.match(guidance,/no replacement text without an explicit rewrite request/);
+ assert.equal(JSON.parse(read('skills/plotpickle-creative/data/curriculum-index.json')).lessonCount,116);
+});
+
+
+test('new and life-story prompts use optional benchmark guidance; resume never starts a premise',()=>{
+ for(const intent of ['new','once']){const p=storyPrompt(intent,null); assert.match(p,/one or two relevant lenses/);assert.match(p,/overnight screenplay craft calibration/);assert.match(p,/Ask one question at a time/);assert.match(p,/without separate approval/);}
+ assert.doesNotMatch(storyPrompt('continue',null),/overnight screenplay craft calibration/);
+ assert.match(storyPrompt('continue',null),/Do not start a premise interview/);
+});

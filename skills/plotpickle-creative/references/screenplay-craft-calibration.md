@@ -1,6 +1,6 @@
 # Source-aware screenplay craft calibration
 
-These are optional craft diagnostics distilled from PlotPickle's December 2026 full-draft study of sixteen screenplays. This is original PlotPickle teaching, not copied dialogue, a formula, an industry score calibration, or evidence of skill lift. Use the existing rubric unchanged when a scored report is requested; standalone critique is ungraded. Apply only the relevant lanes to the selected authorized draft, revision and scene or page locators. Follow Creator Control: observations and coaching are read-only, no replacement text without an explicit rewrite request, and no saving without separate exact authorization.
+These are optional craft diagnostics distilled from PlotPickle's December 2026 two-night study of thirty-two distinct scored screenplays. This is original PlotPickle teaching, not copied dialogue, a formula, an industry score calibration, or evidence of skill lift. Use the existing rubric unchanged when a scored report is requested; standalone critique is ungraded. Apply only the relevant lanes to the selected authorized draft, revision and scene or page locators. Follow Creator Control: observations and coaching are read-only, no replacement text without an explicit rewrite request, and no saving without separate exact authorization.
 
 ## 1. Revelation and evidence ledger
 Learn #103, #104, #83, #87–89. Track event chronology separately from presentation order. For each key beat record: observed action or fact; character knowledge/belief; audience knowledge/suspicion; later revelation; changed meaning or consequence. Mark testimony as claimed rather than witnessed, and distinguish contested accounts, subjective perception and unknowns. A valid delayed reveal should allow earlier evidence to remain coherent on reread without giving the reveal away. Test whether an unsupported conclusion needs a planted clue, not whether a story is chronological. Mystery, unreliable viewpoints, parallel accounts, discontinuous timelines and unresolved ambiguity are not automatically errors. For installments, distinguish the local dramatic promise from the intentionally open larger arc.
@@ -31,3 +31,20 @@ Return one useful **Protect** (working choice), one **Test** (evidence-backed un
 - A visitor requests access to a record, the librarian avoids answering, and the visitor puts down their own signed form. Who holds leverage now? What remains withheld? Test a pause instead of a new line. (#107)
 
 These exercises are wholly original, not reconstructed scenes from source films. No comparison experiment, new rubric, new skill, or external model is required.
+
+## Overnight benchmarks and nine craft lenses (supplementary Learn reader)
+Read the [December 25 report](overnight-benchmark-2026-12-25.md) or [December 26 report](overnight-benchmark-2026-12-26.md) for the scorecards, evidence caveats, transferable observations and original exercises. Open Learn → Overnight screenplay benchmarks for the same Markdown reading. The six existing rubric dimensions remain unchanged. The reports are reference material, not screenplays, examples to imitate, a grading mandate, or permanent facts about the creator's story.
+
+For a **new story**, begin with the user's premise and desired experience; ask one focused question about the dramatic promise, central desire or intended form. Select one or two relevant lenses, not all nine by default. Use the examples as transferable craft principles rather than transplanting a plot, dialogue, distinctive voice or scene. When the creator wants drafting, suggest original choices within the requested scope; label as unsaved proposals. Keep approval and source boundaries.
+
+1. Pacing: identify what changes in each beat; preserve useful quiet and intentional repetition, flag only unchanged dramatic function.
+2. Dialogue: compare objective, tactic, resistance, private need, status and changed leverage; voice is behavior; pauses and omissions can answer.
+3. Writing style: test precision, point of view and sensory selection, distinguishing ambiguity from purposeful lyrical voice. Do not imitate a specific author.
+4. Action language: ask whether actor, observable sequence, target, geography and consequence can be followed by the audience.
+5. Character psychology: trace evidence for belief, choice, cost and context; keep independent secondary goals; no age, gender or culture stereotypes.
+6. Scene purpose: entry state, desire, resistance, exit state, downstream effect. Protect small relational and thematic changes.
+7. Audience knowledge: separate event chronology, presentation order and character/audience knowledge; identify depicted facts, claims, hypothetical events and inference.
+8. Setup and payoff: distinguish causal and informational plants from emotional, thematic, visual or sonic echoes. Track open obligations, choice and cost.
+9. Visual and sonic storytelling: test what an object, gesture, framing, movement, sound or silence communicates; distinguish source evidence from candidate design. No sound or media generation unless requested.
+
+At each milestone, offer one Protect, one Test, and one question, or a concise optional original story proposal when requested. Do not grade a premise or incomplete source as a full screenplay; do not force a structure or auto-rewrite, create, save, lock or change selected story. Read only authorized story material and confirm a revision before source-bound critique.
