@@ -165,3 +165,32 @@ decisions, learning and runtime calculations from the pinned file in a new proce
 It reports runtimePlanMatchesCurrentSource separately from measured runtime. Use the
 original reader for actual image candidate/Save/Lock state and story-workflow resume
 for available image hashes. A fresh process is not proof of a fresh ChatGPT chat.
+
+## Optional long-form continuity checkpoint and focused resume
+
+This extends the existing `assetRegistry.extensions.projectModel` ledger; no second database or compulsory files. The curriculum's Long-form Story Integrity Check is read-only by default. For an explicitly authorized **saved review note** in a portable copy (not a screenplay rewrite, not a native Studio write, and not automatic approval), run:
+
+    python3 scripts/project-model.py record-integrity-checkpoint <identity-args> --file checkpoint.json --out checkpointed
+
+The payload is a temporary input, not another required project document:
+
+    {
+      "project":{"id":"...","title":"...","revision":0,"sha256":"..."},
+      "blockNumber":1,"miniBlockNumber":null,
+      "checkpointId":"block-01-notes","authority":"Creator explicitly asks to save these exact review notes",
+      "reason":"Preserve reviewed observations for resuming.",
+      "rows":[
+        {"id":"event-1","lane":"event","subject":"door","statement":"The door opens.","basis":"observed","passageIds":["screenplay-2"],"storyTime":"Monday evening"},
+        {"id":"audience-1","lane":"audience","subject":"door","statement":"The viewer sees the open door, not its cause.","basis":"interpretation","passageIds":["screenplay-2"]},
+        {"id":"state-1","lane":"character","subject":"courier","statement":"Waiting; motive unresolved.","basis":"unknown","passageIds":["screenplay-2"]},
+        {"id":"thread-1","lane":"thread","subject":"door","statement":"Cause of opening remains a question.","basis":"unknown","passageIds":["screenplay-2"],"threadState":"open"}
+      ]
+    }
+
+Use actual source refs within the exact Block/optional Mini-Block. One to 64 rows, unique IDs; lanes event, audience, character, thread. Basis observed, claim, interpretation, planned, unknown. Event observation requires action evidence, not dialogue alone. Story time is a supplied label, separate from mechanically ordered presentation positions; never guess chronology. Thread state open, advanced, paid-off, intentionally-unresolved or unknown; a planned or claimed payoff is not an observed payoff. The helper checks evidence binding, not semantic correctness. "Authority" records why authorized, not independent identity/authentication. Source identity, screenplay, media and approvals remain unchanged apart from the local snapshot's revision/ledger addition. Save the candidate through authorized durable file service only after independently reopening it; never claim a native save from this helper.
+
+For a read-only resume from that persisted PPF:
+
+    python3 scripts/project-model.py integrity-context <identity-args> --file scope.json
+
+Supply the exact current project identity, `blockNumber`, optional `miniBlockNumber`, explicit `checkpointIds` and exact relevant `subjects`. Empty IDs means no historical notes. Example: `{"project":{...},"blockNumber":2,"miniBlockNumber":null,"checkpointIds":["block-01-notes"],"subjects":["door","courier"]}`. No automatic full story read, current unrelated story switch or native tool invocation. Returns selected passages and separate storyTimeline/audienceTimeline/characterStates/openThreads, with selectedScopeNotes kept apart from carry-forward. Later presentation rows are withheld; only explicit relevant subject IDs pass. Source changes mark old checkpoints stale and withhold their content until the writer re-reviews and records a newly authorized checkpoint. Unchanged screenplay with a metadata-only revision can resume. No auto inference of audience knowledge, no global quality score, no unapproved rewrite. Use the smallest useful scope and return next creative question.

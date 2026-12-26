@@ -5,6 +5,8 @@ description: Open or resume PlotPickle project exports, import a supplied Final 
 
 # Develop and inspect a PlotPickle story
 
+For an existing story, REEL continuation or selected script, follow [Returning to a screenplay](../plotpickle-studio/references/resume-and-screenplay.md) before the new-story questions. Lead with the known title and last decision. Ask for a missing source once. Previewing a script requires no artwork and never changes the active story.
+
 ## Creator control: critique, coach, rewrite, save
 
 Before responding to any story critique, coaching, rewrite or save request, follow the [Creator Control contract](../plotpickle-elara/references/creator-control.md). Critique and coaching are read-only. Ask before offering replacement text unless the writer explicitly requested it; written alternatives are unsaved proposals. Apply or save only an exact writer-authorized change through the existing revision guards and independent readback. Ambiguous improvement requests default to diagnosis and clarification, never automatic rewriting.
@@ -187,3 +189,6 @@ not prove physical presence or resolve alternate names. An inferred link,
 reported claim, and creator-confirmed annotation are distinct. A missing payoff
 means no payoff was evidenced by this graph in this revision, not that the story
 has a plot hole. No approval, Save/Lock, import, or authoring is needed to read.
+
+## Optional long-form resume notes
+For explicit before/after Block review or continuity resume, use the existing [Long-form Story Integrity Check](../plotpickle-creative/references/long-form-story-integrity.md). The portable [project-model contract](references/project-model.md) provides source-pinned, scoped `integrity-context` and optional creator-authorized `record-integrity-checkpoint`. Notes, audience knowledge and author/story chronology stay distinct. No write without exact note approval; no native save or lock claim from a portable snapshot.

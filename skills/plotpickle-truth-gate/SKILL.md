@@ -61,3 +61,7 @@ Creator approval is an instruction to attempt a guarded Save → Lock transactio
 The live `studio_get_state` can be older than creator Library; use project-catalog and verified current source to detect version mismatches. `studio_import_project` is a separate Studio workspace action and **does not write the native Library PPF**. No provider spend without explicit current job-specific approval. Never package a private screenplay, character sheet or photograph into this plugin.
 
 Run `python3 scripts/test_production_guard.py`, `python3 scripts/test_drift_review.py`. Synthetic/offline checks do not certify the deployed MCP, remote reference attachments, pixel semantics, active Studio importer or public-account isolation. Never call a private plugin update an approved live Studio deployment.
+
+## Production handoff and recovery
+
+For explicit shot handoff, reference-role review, interrupted motion recovery or draft technical acceptance, use [source-linked production handoff](../plotpickle-creative/references/drama-production-handoff.md). Apply only the relevant lane; verified reference bytes, source pin, actual media, native Save/Lock and exact spend approval remain separate. No silent provider switch, retry, rewrite or native mutation.

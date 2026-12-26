@@ -49,3 +49,7 @@ The helper is standard-library Python plus installed FFmpeg and ffprobe, and doe
 ## Optional Windows editor intake (v0.8.28)
 
 If chat cannot fetch original MP4 bytes, do not regenerate video. Route to `../plotpickle-editor/SKILL.md` for a local-only Windows receiver that can fetch a completed fal CDN MP4, decode it and conform to 24 fps, then expose an editable draft timeline. This receiver is not automatically installed or MCP-connected; no public listener is permitted.
+
+## Production handoff and recovery
+
+For explicit shot handoff, reference-role review, interrupted motion recovery or draft technical acceptance, use [source-linked production handoff](../plotpickle-creative/references/drama-production-handoff.md). Apply only the relevant lane; verified reference bytes, source pin, actual media, native Save/Lock and exact spend approval remain separate. No silent provider switch, retry, rewrite or native mutation.

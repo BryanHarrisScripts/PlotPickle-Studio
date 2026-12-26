@@ -73,4 +73,27 @@ with tempfile.TemporaryDirectory() as tmp:
     assert out['shots'][0]['candidateInspectable'] is False
     bad=copy.deepcopy(valid);bad['shots'][0]['usableForProduction']=True;assert call('review',root,packet,bad)[0]!=0
     bad=copy.deepcopy(valid);bad['sourceSha256']='a'*64;assert call('review',root,packet,bad)[0]!=0
-    print('PASS: 15 guarded preflight/postflight tests, correct pending vs production-ready states, no private data')
+    # Optional handoff uses exactly the same source, exact approved original bytes
+    # and explicit planned frame duration; not evidence of generated footage.
+    h=copy.deepcopy(packet);h['shots'][0]['imagePrompt'] += ' Wearing an indigo cotton jacket.'
+    h['shots'][0]['shotHandoff']={
+      'openingState':'Person sitting still', 'action':'Opens eyes', 'endingState':'Looks toward console',
+      'cameraMotivation':'Static close-up protects the reaction', 'soundIntent':'Preserve intended pause',
+      'editorialFrames':72, 'referenceBindings':[{'referenceId':'character-test','purpose':'identity','order':1,
+      'controls':'Identity and face','doesNotControl':'Camera and background','status':'verified-reference'}],
+      'continuityLocks':[{'id':'coat','subject':'jacket','referenceId':'character-test','fixedPhrase':'indigo cotton jacket','visibility':'visible'}]}
+    rc,out=call('preflight',root,h);assert rc==0,out
+    assert out['shotHandoffs'][0]['attachmentOrder']==['character-test'] and out['shotHandoffs'][0]['hostAttachmentVerified'] is False
+    assert out['shotHandoffs'][0]['editorialFrames']==72 and out['shotHandoffs'][0]['mediaMeasured'] is False
+    bad=copy.deepcopy(h);bad['shots'][0]['shotHandoff']['referenceBindings'][0]['status']='planned';assert call('preflight',root,bad)[0]!=0
+    bad=copy.deepcopy(h);bad['shots'][0]['shotHandoff']['referenceBindings'][0]['order']=2;assert call('preflight',root,bad)[0]!=0
+    bad=copy.deepcopy(h);bad['shots'][0]['shotHandoff']['referenceBindings'][0]['referenceId']='unknown';assert call('preflight',root,bad)[0]!=0
+    bad=copy.deepcopy(h);bad['shots'][0]['shotHandoff']['continuityLocks'][0]['fixedPhrase']='off-white wool vest';assert call('preflight',root,bad)[0]!=0
+    bad=copy.deepcopy(h);bad['shots'][0]['shotHandoff']['referenceBindings'][0]['purpose']='end-frame';assert call('preflight',root,bad)[0]!=0
+    bad=copy.deepcopy(h);bad['shots'][0]['shotHandoff']['editorialFrames']=0;assert call('preflight',root,bad)[0]!=0
+    withheld=copy.deepcopy(h);withheld['shots'][0]['shotHandoff']['continuityLocks'][0]['visibility']='deliberately-withheld'
+    withheld['shots'][0]['imagePrompt']=packet['shots'][0]['imagePrompt']
+    assert call('preflight',root,withheld)[0]==0
+    warned=copy.deepcopy(h);warned['shots'][0]['shotHandoff']['referenceBindings'][0]['purpose']='location'
+    rc,out=call('preflight',root,warned);assert rc==0 and out['warnings'],out
+    print('PASS: existing preflight/postflight and 9 optional handoff cases; no private data, provider calls or native updates')

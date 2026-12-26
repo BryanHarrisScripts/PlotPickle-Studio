@@ -48,3 +48,11 @@ If these PlotPickle capabilities are unavailable, keep the conversation read-onl
 ## Cinematic craft pass
 
 When translating a plausible reading into screen evidence, use the [cinematic shot and sequence craft pass](../plotpickle-creative/references/cinematic-shot-and-sequence-review.md). A visible action, environment or clothing can support a possible reading; it does not prove an inferred feeling, personality or diagnosis.
+
+## Screenplay craft calibration
+
+For character agency and observable choices, use lane 2 of [Screenplay craft calibration](../plotpickle-creative/references/screenplay-craft-calibration.md). Note plausible alternatives, cost, downstream consequences and the independent agency of others without inferring clinical or demographic causes.
+
+## Long-form story integrity
+
+For an explicit before/after Block or chapter integrity check, use [Long-form story integrity](../plotpickle-creative/references/long-form-story-integrity.md) and Learn #108. Track supported character state, dramatic change and open setups/payoffs across authorized scope only. Do not automatically read wider source, impose a formula, rewrite or save; preserve Creator Control.

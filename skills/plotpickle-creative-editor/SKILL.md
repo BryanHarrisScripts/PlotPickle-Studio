@@ -16,3 +16,11 @@ Return current cut evidence, proposed timing, reason and a way to audition the c
 ## Cinematic craft pass
 
 Use the [cinematic shot and sequence craft pass](../plotpickle-creative/references/cinematic-shot-and-sequence-review.md) for a sequence-level review: compare audience information and emotion at the actual cut points, test what a hypothetical omission would lose, and preserve the source. Do not trim or score automatically.
+
+## Screenplay craft calibration
+
+For sequence pacing, use lane 4 of [Screenplay craft calibration](../plotpickle-creative/references/screenplay-craft-calibration.md). A recurring beat may change knowledge, tactics, stakes or meaning. Test hypothetical omissions without cutting media.
+
+## Production handoff and recovery
+
+For explicit shot handoff, reference-role review, interrupted motion recovery or draft technical acceptance, use [source-linked production handoff](../plotpickle-creative/references/drama-production-handoff.md). Apply only the relevant lane; verified reference bytes, source pin, actual media, native Save/Lock and exact spend approval remain separate. No silent provider switch, retry, rewrite or native mutation.

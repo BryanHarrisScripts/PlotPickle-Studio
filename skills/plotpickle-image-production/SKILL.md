@@ -42,3 +42,7 @@ Offline Python `../plotpickle-truth-gate/scripts/test_production_guard.py` verif
 ## Cinematic craft pass
 
 When preparing a Shot Truth Card, use the [cinematic shot and sequence craft pass](../plotpickle-creative/references/cinematic-shot-and-sequence-review.md) for an optional short dramatic-purpose and screen-evidence note. It cannot supersede the truth gate, exact source, approved references, single-shot generation discipline or creator approval. Critique alone does not begin generation.
+
+## Production handoff and recovery
+
+For explicit shot handoff, reference-role review, interrupted motion recovery or draft technical acceptance, use [source-linked production handoff](../plotpickle-creative/references/drama-production-handoff.md). Apply only the relevant lane; verified reference bytes, source pin, actual media, native Save/Lock and exact spend approval remain separate. No silent provider switch, retry, rewrite or native mutation.

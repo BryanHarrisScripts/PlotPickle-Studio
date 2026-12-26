@@ -25,3 +25,15 @@ Use only when the user asks to compare two already attached still candidates for
 Show the two stills in the user’s requested order, with stable labels pointing to each exact ID. For each, state what is visible, what it reveals or withholds in the beat, and a concrete trade-off. Separate visible facts from interpretation, and do not rank the creator’s options or assume which one they prefer.
 
 Let the creator select either candidate or neither and specify or approve a short note. Call `studio_save_creative_shortlist` only when explicitly told to save the exact selection and note. Use the read call’s current Studio revision and both source-pinned candidate hashes. On a stale or concurrent edit, show the discrepancy and ask before writing again. Report “saved draft” only after the real readback receipt. A shortlist is not an approval, lock, replacement, paid generation request, or change to the screenplay or timeline.
+
+## Screenplay craft calibration
+
+For screenplay craft critique, use the relevant lanes in [Screenplay craft calibration](../plotpickle-creative/references/screenplay-craft-calibration.md): revelation/evidence, choice/cost/consequence, visual meaning, repetition, dialogue leverage and intentional form. Protect a working creative choice; do not invent a flaw.
+
+## Long-form story integrity
+
+For an explicit before/after Block or chapter integrity check, use [Long-form story integrity](../plotpickle-creative/references/long-form-story-integrity.md) and Learn #108. Track supported character state, dramatic change and open setups/payoffs across authorized scope only. Do not automatically read wider source, impose a formula, rewrite or save; preserve Creator Control.
+
+## Production handoff and recovery
+
+For explicit shot handoff, reference-role review, interrupted motion recovery or draft technical acceptance, use [source-linked production handoff](../plotpickle-creative/references/drama-production-handoff.md). Apply only the relevant lane; verified reference bytes, source pin, actual media, native Save/Lock and exact spend approval remain separate. No silent provider switch, retry, rewrite or native mutation.

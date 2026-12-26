@@ -1,6 +1,6 @@
 # HOME — owner-locked Skin V2
 
-> **Historical five-card approval reference.** This is not current Home. Follow [native Studio 3.0.7](../../../plotpickle-studio/references/native-studio-v3.md), `../home-navigation.v2.json` and `../../templates/HOME-v2.1.dil.md` for the current six-choice layout.
+> **Historical five-card approval reference.** This is not current Home. Follow [native Studio](../../../plotpickle-studio/references/native-studio-v3.md), `../home-navigation.v2.json` and `../../templates/HOME-v2.1.dil.md` for the current six-choice layout.
 
 **Authority:** `PP-SKIN-V2-HOME-LOCK-2026-11-13-01`, design version 2.0.0. **No design changes authorized by packaging.**
 

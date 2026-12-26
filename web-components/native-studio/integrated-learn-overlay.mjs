@@ -51,7 +51,7 @@ export async function prepareCraftDraft(host,lesson,saved,{confirmed=false,stage
 export function installIntegratedLearn(api){
  const $=s=>document.querySelector(s),text=(tag,t)=>{const e=document.createElement(tag);e.textContent=t;return e};
  const ids=['precision-inference-lab','reader-expectation-lab','screen-evidence-lab','scene-hinge-lab','dialogue-breath-test-lab','draft-momentum-lab','revision-loss-test-lab','pitch-promise-lab'];
- const selectByView={Story:[1,7],Structure:[1,3],Bible:[1],Treatment:[3,5],Screenplay:[0,3,4,5,6],Characters:[2],Storyboard:[2,3,6],Motion:[2,6],Editor:[6],Voices:[4],Pitch:[7]};
+ const selectByView={Story:[1,5,7],Structure:[1,3,5],Bible:[1,5],Treatment:[3,5],Screenplay:[0,3,4,5,6],Characters:[2],Storyboard:[2,3,6],Motion:[2,6],Editor:[6],Voices:[4],Pitch:[7]};
  let bound=null,epoch=0;
  function reset(){bound=null;epoch++}
  function capture(d,s,v,id){
@@ -64,7 +64,7 @@ export function installIntegratedLearn(api){
   const card=document.createElement('article');card.className='card pp-craft-entry';
   const button=text('button','Craft Lab');button.type='button';button.dataset.ppCraftEntry='1';
   const options=document.createElement('select');options.setAttribute('aria-label','Writing Craft Lab exercise');
-  for(const index of selectByView[v]){const lesson=api.lessons.find(l=>l.id===ids[index]);const opt=document.createElement('option');opt.value=lesson.id;opt.textContent='#'+lesson.number+' '+lesson.title;options.append(opt)}
+  for(const index of selectByView[v]){const lesson=api.lessons.find(l=>l.id===ids[index]);const opt=document.createElement('option');opt.value=lesson.id;opt.textContent='#'+lesson.number+' '+(lesson.number===108?'Long-form Story Integrity Check / '+lesson.title:lesson.title);options.append(opt)}
   const p=api.snapshot(d,s,v),note=text('p',p?'Open a practice lesson for this selected scope. No screenplay transferred.':'Select an exact Block or Mini-block before opening contextual practice.');note.className='dim';
   button.disabled=!p;button.onclick=()=>{if(!capture(d,s,v,options.value))note.textContent='Selection invalid or stale. Select a current Block or Mini-block first.'};
   card.append(text('h2','Writing Craft Lab'),options,button,note);

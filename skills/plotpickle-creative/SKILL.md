@@ -112,3 +112,15 @@ For a learner asking how the character sheet relates to sequential images, use t
 ## Cinematic craft pass
 
 For shot-purpose, staging or an audience-attention sequence review, use the [shared craft pass](references/cinematic-shot-and-sequence-review.md). Writing Craft Lab #105 and #109 contain optional linked exercises. Keep source integrity, creator control and the established scoring rubric unchanged.
+
+## Screenplay craft calibration
+
+For craft calibration and optional Writing Craft Lab extensions #103–107 and #109, use [Screenplay craft calibration](references/screenplay-craft-calibration.md). Choose the relevant lane rather than imposing every diagnostic on each story.
+
+## Long-form story integrity
+
+For an explicit before/after Block or chapter integrity check, use [Long-form story integrity](references/long-form-story-integrity.md) and Learn #108. Track supported character state, dramatic change and open setups/payoffs across authorized scope only. Do not automatically read wider source, impose a formula, rewrite or save; preserve Creator Control.
+
+## Production handoff and recovery
+
+For explicit shot handoff, reference-role review, interrupted motion recovery or draft technical acceptance, use [source-linked production handoff](references/drama-production-handoff.md). Apply only the relevant lane; verified reference bytes, source pin, actual media, native Save/Lock and exact spend approval remain separate. No silent provider switch, retry, rewrite or native mutation.

@@ -43,3 +43,22 @@ Contains `schema`, exact `packetSha256`, `projectId`, `sourceSha256` and `shots[
 ## Output states
 
 `preflight.gate = BLOCKED`: do not generate or spend credits. `preflight.gate = PASS`: mechanical source/byte/shot validation passed; still need actual host image-reference delivery. `postflight.gate = PASS` and candidateInspectable: an image may be presented for human review; it is not PPF-locked. `DRIFTED` means preserve the original and mark only a review derivative. Never use a rendered montage, even a visually attractive one, as five independent shots.
+
+## Optional ordered shot handoff extension
+
+Each selected shot may include `shotHandoff` for explicit production planning. Existing packets remain valid without this extension. The precise optional contract:
+
+    "shotHandoff": {
+      "openingState":"Creator-reviewed starting composition",
+      "action":"Script-supported change",
+      "endingState":"Intended final visible condition",
+      "cameraMotivation":"Static hold serves the reaction",
+      "soundIntent":"Deliberate silence; audio not yet generated",
+      "editorialFrames":72,
+      "referenceBindings":[{"referenceId":"character-approved-v1","purpose":"identity","order":1,
+         "controls":"Appearance only","doesNotControl":"Camera or setting","status":"verified-reference"}],
+      "continuityLocks":[{"id":"jacket","referenceId":"character-approved-v1","subject":"wardrobe",
+         "fixedPhrase":"the actual exact approved appearance phrase","visibility":"visible"}]
+    }
+
+Bindings cover exactly the shot's approved reference IDs in contiguous listed order. Primary purposes: identity, wardrobe, prop, location, start-frame, end-frame, style. Planned/missing references may be described in a proposal but must block actual image generation. If an optional visible continuity instruction is supplied, its exact phrase must occur in the image prompt; offscreen/deliberately-withheld details need not be mentioned. A withheld detail mentioned in a prompt is a warning for visual review, not proof of a spoiler. One start frame and one end frame maximum; ending reference requires starting reference. `editorialFrames` is a planned 24 fps duration and may be omitted. Actual provider attachment/visual performance, timing, and native persistence are independently unverified; these continuity instructions never create Save/Lock receipts. See [source-linked shot handoff](../../plotpickle-creative/references/drama-production-handoff.md).

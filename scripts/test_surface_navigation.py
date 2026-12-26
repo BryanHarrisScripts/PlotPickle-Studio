@@ -49,18 +49,28 @@ class SurfaceNavigationTest(unittest.TestCase):
         self.assertEqual(resolver["resolve"]("HOME")["pluginRelease"], version)
         for path in (ROOT / "skills").glob("*/SKILL.md"):
             self.assertNotRegex(path.read_text(encoding="utf-8"),
-                                r"(?:Current release|native Studio) 3\.0\.[056]\b", str(path))
+                                r"(?:Current release|native Studio) 3\.0\.[0567]\b", str(path))
         health = (ROOT / "skills/plotpickle-release-lock/references/system-health.md").read_text(encoding="utf-8")
         self.assertIn("six-card order", health)
         self.assertIn("developer preview separately", health)
 
-    def test_legacy_saved_story_links_remain_fallback_only(self):
-        contract = json.loads((ROOT / "config/surface-navigation.v2.json").read_text(encoding="utf-8"))
+    def test_installed_path_keeps_users_in_chat_and_downloads_on_exact_preview(self):
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
-        fallback = readme.split("### Already installed?", 1)[1].split("### Clean cloud installation", 1)[0]
-        self.assertIn("separate fallback", fallback)
-        for key in ("home", "map", "grid", "outline"):
-            self.assertIn("(https://plotpickle.com" + contract["surfaces"][key] + ")", fallback)
+        installed = readme.split("### Already installed?", 1)[1].split("### Clean cloud installation", 1)[0]
+        self.assertIn("Open Studio Home", installed)
+        self.assertIn("continue in chat", installed)
+        self.assertNotRegex(readme, r"https://plotpickle\.com/(?:studio|home)\b")
+        self.assertIn("**3.0.8 developer preview**", readme)
+        self.assertIn("**PlotPickle Studio 3.0.8** is the current service version", readme)
+        self.assertNotIn("Unpublished 3.0.8", readme)
+        self.assertEqual(readme.count("/releases/download/v3.0.8"), 4)
+        self.assertIn("/releases/tag/v3.0.7-preview.1", readme)
+        self.assertNotIn("/releases/download/v3.0.7", readme)
+        for path in ("plotpickle-developer-architecture", "plotpickle-studio-architecture-workflow",
+                     "plotpickle-creative-workflow"):
+            svg = (ROOT / "assets" / (path+".svg")).read_text(encoding="utf-8")
+            self.assertIn("3.0.8", svg)
+            self.assertNotIn("3.0.7", svg)
 
     def test_cloud_preview_and_legacy_downloads_are_distinct(self):
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
@@ -70,9 +80,9 @@ class SurfaceNavigationTest(unittest.TestCase):
         self.assertIn("A fresh independent Plus-account cloud installation has NOT been verified", readme)
         self.assertIn("v3.0.1-preview.1", readme)
         self.assertIn("116 lessons, 17 topics and 51 skills", readme)
-        for asset in ("PlotPickle-Studio-3.0.7.zip", "PlotPickle-Studio-3.0.7-cloud-install-kit-preview.zip",
+        for asset in ("PlotPickle-Studio-3.0.8.zip", "PlotPickle-Studio-3.0.8-cloud-install-kit-preview.zip",
                       "SHA256SUMS.txt", "SHA256SUMS-cloud-install-kit-preview.txt"):
-            self.assertEqual(readme.count("/releases/download/v3.0.7-preview.1/"+asset+")"), 1)
+            self.assertEqual(readme.count("/releases/download/v3.0.8-preview.1/"+asset+")"), 1)
         self.assertIn("stable public release remains 3.0.0", readme)
         self.assertIn("does **not** create the new private cloud app", readme)
 

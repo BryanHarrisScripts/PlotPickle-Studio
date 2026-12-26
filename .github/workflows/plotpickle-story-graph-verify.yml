@@ -32,3 +32,7 @@ jobs:
           node --test skills/read-plotpickle-project/scripts/test-story-knowledge-graph.mjs \
             docs/developer-briefs/story-graph-studio-integration/test-story-graph-qa-worker.mjs \
             docs/developer-briefs/camera-movement-pilot/camera-guidance.test.mjs
+      - name: Verify portable continuity ledger and scoped resume
+        run: |
+          python3 skills/read-plotpickle-project/scripts/test-project-model.py
+          python3 skills/read-plotpickle-project/scripts/test-integrity-checkpoints.py

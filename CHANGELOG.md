@@ -1,5 +1,11 @@
 # Changelog
 
+## [3.0.8 hosted Studio and developer preview](releases/3.0.8-preview/README.md)
+
+- Continue an existing story from a known decision, review a screenplay without pictures or start a new REEL story deliberately. The writer controls every draft and proposed link.
+- Keep scenes together across planning slots. Review dialogue, long-form structure and chronology. Preserve portable source checkpoints and production handoff, recovery and draft audit checks.
+- Retain all 51 skills and 116 lessons in 17 topics. The [3.0.8 preview](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/tag/v3.0.8-preview.1) has separate portable and cloud downloads. Installation on an independent account remains unverified.
+
 ## [3.0.7 developer preview](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/tag/v3.0.7-preview.1)
 
 - The public service and owner Studio now run 3.0.7 with 116 lessons across 17 topics. Home and Meet Elara link to the verified 3.0.7 preview files.
