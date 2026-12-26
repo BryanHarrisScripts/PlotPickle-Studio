@@ -78,3 +78,7 @@ For explicit shot handoff, reference-role review, interrupted motion recovery or
 ## Scene Pass: one scoped production decision
 
 Use [Scene Pass](references/scene-pass.md) and the offline scene-pass helper for a source-pinned audition and reviewed sound bundle; preview MP4 is unsaved, and explicit creator approval applies only to the exact candidates/placements. Use current tool revisions and independent readback to resume a verified partial prefix; do not attach the preview or claim a final accepted film.
+
+## Continue Film
+
+For a saved editorial cut spanning more than one Block, review `references/continue-film.md` and follow its exact source, timing, creator decision, immutable history checkpoint and bounded segment preview rules. Existing same-Block controls remain supported; no automatic append, generation, native PPF edit, or final approval.
