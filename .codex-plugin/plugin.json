@@ -17,7 +17,7 @@
     }
   },
   "name": "plotpickle-studio",
-  "version": "3.0.8",
+  "version": "3.0.9",
   "description": "Develop your screenplay through conversation with Elara in PlotPickle Studio.",
   "author": {
     "name": "App developer"

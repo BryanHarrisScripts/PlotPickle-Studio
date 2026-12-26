@@ -1,0 +1,30 @@
+# PlotPickle Studio 3.0.9 · Personal cloud setup
+
+**Developer preview.** This kit contains source files for a new private Studio. It requires ChatGPT Sites and Plugin Creator access. A fresh independent account installation and cross-account isolation still need verification. Keep real stories out of the workspace until those checks pass.
+
+## Before you begin
+
+- Verify the downloaded ZIP against SHA256SUMS-cloud-install-kit-preview.txt from the same v3.0.9-preview.1 release. Extract it into an empty folder. Use Node.js 24 for the local checks.
+- Do not upload this ZIP as a plugin. For an existing compatible OAuth installation, follow the separate portable instructions in the GitHub README.
+- Run `node --test clean-worker.test.mjs learn.test.mjs intake.test.mjs` from this folder. The tests use synthetic identities. They do not register a Site or contact a provider.
+
+## Set up a separate private installation
+
+1. In ChatGPT Work or Codex, ask Sites to create a new owner-private Site with empty storage, R2 binding `BUCKET` and MCP capability. Keep the generated project ID in `.openai/hosting.json`. Use hosting.example.json only as a configuration guide. Never copy another person's project, account ID, storage or credentials.
+2. Copy site-config.example.json to site-config.json. Set siteOrigin to the new Site's assigned HTTPS origin, without a trailing slash. Leave appId out for the first build.
+3. Run `node build.mjs`. Publish the build privately using the Sites workflow. Verify the generated app belongs to this Site. Install or connect that app in your own account.
+4. Enter the newly generated App ID in the appId field of site-config.json. Rebuild and publish privately again. The launcher must open the same new app.
+5. Ask Plugin Creator to add the 51 skills from skills-overlay/skills to that Site's existing plugin. Keep the generated app binding, metadata and private audience. Do not replace its manifests with those from the portable ZIP.
+6. Start a new ChatGPT conversation. Open the native Studio Home. Check all six cards and confirm Library is empty. Learn should show 116 lessons in 17 topics. Open lessons 103, 105, 109 and 116. Open Overnight screenplay benchmarks and expand both dated reports; confirm 32 scored drafts. Check the new REEL and ONCE prompt previews mention relevant benchmark lenses. In a fictional Motion selection, confirm Revise clip (prompt only) opens lesson 105 and stages an unsent request, without calling a provider. Check that coaching drafts stay unsent until you choose to send them.
+
+7. With fictional material, open Elara and choose Continue this conversation. Inspect and cancel the unsent prompt. Then open an existing screenplay with no pictures. Check one scene across planning slots. Preview a PNG named `B01-MB01-S01.png` on an action in B01 MB02. Confirm the image is visible, the conflict is explained and the destination stays blank. Enter the filename’s coordinates as a proposed shot and check that the picture remains unassigned. Remove the picture and check the proposal clears. Select Start a new REEL story separately and cancel. The active project and approvals must stay intact.
+
+## Record acceptance
+
+Use only an original fictional test project. Check all 16 story views, account separation, deliberate Save, independent reopen, Lock and readback. Test an editor preview with authorized sample media. Report the versions, counts and pass/fail results without sharing credentials or story data. Stop if an account sees another person's material.
+
+## Source and attribution
+
+This preview uses the digest-pinned 3.0.8 clean-start runtime. It adds the dated screenplay benchmark archive and new-story craft guidance. Code is under AGPLv3-or-later. Educational materials are licensed CC BY-SA 4.0 unless otherwise noted. See LICENSE, LICENSES.md, NOTICE.md, the voice runtime and third-party notices. The original author’s private installer and current Site deployment are not present. Original public plugin source: https://github.com/BryanHarrisScripts/PlotPickle-Studio/tree/ff662dfcfa1e626ae8b4aa86013d3b6c13f409e3 . The changes in this preview comprise a clean-start wrapper, per-Site origin/launcher binding, removal of account migration and original app identity, and a minimal root landing page.
+
+OpenAI hosting docs: https://help.openai.com/en/articles/20001547-hosting-a-plugin-with-chatgpt-sites

@@ -75,6 +75,15 @@ jobs:
           PY
             cmp dist/PlotPickle-Studio-3.0.8.zip "$RUNNER_TEMP/preview308/PlotPickle-Studio-3.0.8.zip"
             cmp dist/SHA256SUMS.txt "$RUNNER_TEMP/preview308/SHA256SUMS.txt"
+          elif [[ "$GITHUB_REF_TYPE" == "tag" && "$GITHUB_REF_NAME" == "v3.0.9-preview.1" ]]; then
+            test "$(python3 -c 'import json; print(json.load(open("plugin.json"))["version"])')" = "3.0.9"
+            python3 scripts/package_studio_download.py --check-live --tag v3.0.9
+            python3 - <<'PY'
+          import hashlib,json,pathlib
+          record=json.loads(pathlib.Path('releases/3.0.9-preview/preview-evidence.json').read_text())
+          for name in ('PlotPickle-Studio-3.0.9.zip','SHA256SUMS.txt'):
+              assert hashlib.sha256((pathlib.Path('dist')/name).read_bytes()).hexdigest()==record['assets'][name],name
+          PY
           elif [[ "$GITHUB_REF_TYPE" == "tag" && "$GITHUB_REF_NAME" == "v3.0.5-preview.1" ]]; then
             test -f releases/3.0.5-preview/preview-evidence.json
             python3 scripts/package_studio_download.py --check-live --tag v3.0.5

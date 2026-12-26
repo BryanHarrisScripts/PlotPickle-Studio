@@ -115,7 +115,7 @@ For shot-purpose, staging or an audience-attention sequence review, use the [sha
 
 ## Screenplay craft calibration
 
-For craft calibration and optional Writing Craft Lab extensions #103–107 and #109, use [Screenplay craft calibration](references/screenplay-craft-calibration.md). Choose the relevant lane rather than imposing every diagnostic on each story.
+For craft calibration and optional Writing Craft Lab extensions #103–107 and #109, use [Screenplay craft calibration](references/screenplay-craft-calibration.md). Choose the relevant lane rather than imposing every diagnostic on each story. Both overnight studies are available in Learn → Overnight screenplay benchmarks; their nine-lens guidance is also an optional starting point when Elara helps develop a new premise. Use original exercises and never treat a score as proof of skill lift.
 
 ## Long-form story integrity
 

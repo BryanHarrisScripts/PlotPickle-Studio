@@ -69,6 +69,9 @@ def audit_candidate(root, artifacts, version):
                     [("3.0.0", "LOCKED"), ("3.0.1", "TESTED"), ("3.0.5", "TESTED"), ("3.0.6", "TESTED")],
                     "unexpected preview history")
             historical = packages[-5]
+        elif version == "3.0.9":
+            require(len(packages) >= 7 and packages[-2]["version"] == "3.0.8" and packages[-2]["state"] == "LOCKED" and packages[-7]["version"] == "3.0.0", "unexpected preview history")
+            historical = packages[-7]
         elif version == "3.0.8":
             require(len(packages) >= 6 and
                     [(r.get("version"), r.get("state")) for r in packages[-6:-1]] ==
@@ -81,10 +84,10 @@ def audit_candidate(root, artifacts, version):
         old_version = historical["version"]
         require(old_version != version, "historical and draft version must differ")
         readme = (root / "README.md").read_text(encoding="utf-8")
-        if version == "3.0.8":
-            require("**Unpublished 3.0.8 candidate**" in readme and "stable public release remains 3.0.0" in readme
+        if version in ("3.0.8", "3.0.9"):
+            require(f"**Unpublished {version} candidate**" in readme and "stable public release remains 3.0.0" in readme
                     and "A fresh independent Plus-account cloud installation has NOT been verified" in readme
-                    and "/releases/download/v3.0.8" not in readme and not latest.get("ownerReleaseApproval"),
+                    and f"/releases/download/v{version}" not in readme and not latest.get("ownerReleaseApproval"),
                     "unpublished candidate cannot imply release approval or live downloads")
         elif version in ("3.0.5", "3.0.6", "3.0.7"):
             require(f"**{version} developer preview**" in readme and "stable public release remains 3.0.0" in readme
