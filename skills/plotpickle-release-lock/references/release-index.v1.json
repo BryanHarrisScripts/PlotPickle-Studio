@@ -1,6 +1,6 @@
 {
   "schema": "plotpickle.engineering.release-index.v1",
-  "currentVersion": "3.0.11",
+  "currentVersion": "3.0.12",
   "storagePolicy": {
     "customArchivesPerRelease": 0,
     "bundlePrivateProjectAssets": false,
@@ -2051,6 +2051,33 @@
       "evidence": "Exact versioned candidate 796f1bcf940653838296b7fc6c867e2e1703dacc. Owner-private synthetic native QA 0.4.45 and 0.4.46 verified source-only save, two original PNG working copies, explicit creator working-copy locks, no native PPF registration or lock, and separate review status. Hosted synthetic exact pipeline assembled and edited a 186-frame Block picture, resumed source rev0 with locks and original PPF unchanged, imported independently decoded PCM, rejected unlocked audio placement and verified editorial draft render plan. 57 source, 18 extracted clean-host, 58 versioned private host and 125 versioned public host checks, plus 3 private QA protocol checks pass. No real data enters preview. Fingerprint excludes ledger.",
       "testedPanelSha256": "b91ff487741ad1e3be78faaacdae8b7a4d2c9cd96d5ed2c7b76242963153637f",
       "recordDigest": "d0513054b51c673fbc30fe453a0a1fffdd3f04f0d85579deabb304fb3f5890ed"
+    },
+    {
+      "version": "3.0.12",
+      "state": "LOCKED",
+      "change": "Continue source-pinned working-copy registration one at a time, up to 240 per story; global audio addresses 1-2400; confirmed bounded Block append of up to four later locked originals, preserving prior frames/audio, current render truth and responsive playback.",
+      "surfaceLockRefs": [
+        "PP-SKIN-V2-HOME-LOCK-2026-12-11-02",
+        "PP-SKIN-V1-STORYBOARD-APPROVAL-2026-11-09-01"
+      ],
+      "patternRefs": [
+        "skills/plotpickle-studio/references/resume-and-screenplay.md",
+        "skills/plotpickle-creative/references/overnight-benchmark-index.md"
+      ],
+      "inventionRefs": [],
+      "patentFilingRefs": [],
+      "checks": {
+        "unit": true,
+        "integration": true,
+        "preservation": true
+      },
+      "sourceFingerprint": "b5acd0f475debde2889b7557f01791a12a7a0aaddc4276aec7b1914bee60b624",
+      "ownerReleaseApproval": "2026-12-26. Owner approved Studio 3.0.12 after checks pass and matching developer preview. Stable 3.0.0 and independent-account installation remain separate.",
+      "rollbackRef": "Preserve private Studio 3.0.11, public Site 3.0.11, personal plugin 3.0.11, v3.0.11-preview.1 and stable v3.0.0.",
+      "deploymentVerified": false,
+      "evidence": "Exact versioned candidate 679568817ef05e0c78f54e8c98a04ee6cf56c394. Native QA 0.4.47 and 0.4.48 verified fictional MB02 global audio 26/27 import, exact 162-frame preview playback containment, creator-confirmed append 162 to 324 with unchanged first frames, honest stale render and no load for stale attachment. Isolated hosted synthetic backend independently verified immutable original PPF, registered PNGs, PCM full decode, creator lock and audio placement, append, switch/resume and rejection of stale, duplicate, foreign, missing lock and wrong source. 62 canonical source, 19 extracted clean-host, 59 isolated private-host and 3 isolated native QA protocol checks pass. Exact versioned private host 59 and public host 126 passed, integrated panels normalize to canonical byte-identical output. No real story data or writes; current saved project catalogue preserved. Fingerprint excludes ledger.",
+      "testedPanelSha256": "a549212c5600ab67e3d4cb09600d89b4dddd21bc7133d9a9245e85889ca0d4fe",
+      "recordDigest": "1d72af81ec86fff8abb2898fc33b9bfd626141651e3c797c30942a626040f453"
     }
   ]
 }
