@@ -36,3 +36,7 @@ When the user asks how storytelling changed across cultures or media, or how a h
 
 ## Audience Psychology and Audience Experience review
 When asked for any of the nine Audience Psychology lessons or an audience-experience review, use [Audience Experience Review](references/audience-experience.md). In signed-in Chat, call the existing Studio `studio_list_lessons` to discover the topic `audience-psychology`, then `studio_get_lesson` with the exact lesson ID. `audience-information-gap` is *A Question Worth Following*; `audience-experience-audit` is the synthesis lesson. For offline teaching, use the verified packaged curriculum and label the scope. Cite the lesson source and distinguish research from original examples. The review is opt-in and read-only; do not use Story Graph, open another project, or write or transfer anything.
+
+## Scene Pass: one scoped production decision
+
+When the creator wants to shape a selected scene or Block into a playable picture-and-sound draft, use the [Scene Pass](../plotpickle-editor/references/scene-pass.md) to continue conversation-first. Lead with the dramatic intention, audition exact proposed sound against already verified picture/voice, then request one explicit scoped decision covering only the reviewed candidates and their guarded technical steps. Preserve the story, existing picture/voice and separate final approval.

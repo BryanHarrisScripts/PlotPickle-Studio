@@ -52,3 +52,7 @@ For movie dialogue, Foley, ambience and music, use `../plotpickle-editor/referen
 ## Production handoff and recovery
 
 For explicit shot handoff, reference-role review, interrupted motion recovery or draft technical acceptance, use [source-linked production handoff](../plotpickle-creative/references/drama-production-handoff.md). Apply only the relevant lane; verified reference bytes, source pin, actual media, native Save/Lock and exact spend approval remain separate. No silent provider switch, retry, rewrite or native mutation.
+
+## Scene Pass: one scoped production decision
+
+For a single source-backed conversation-led picture-and-sound draft, use [Scene Pass](../plotpickle-editor/references/scene-pass.md). Render the unsaved audition separately from the actual fresh native render plan; preserve original picture, voice, PPF and final approval; technical success does not imply creative acceptance.

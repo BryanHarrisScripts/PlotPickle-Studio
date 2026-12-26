@@ -39,3 +39,7 @@ Run local offline tests: `python3 scripts/test-approval.py`, and the existing `.
 ## Simple sequential review and handoff refresh
 
 Use Previous / Next to review exact real individual images in the existing approved Image Review. Offer Approve and Lock, Flag for Change and Unlock as supported conversation actions. Approve and Lock performs the existing guarded transaction and persistence/readback on that exact asset; no success badge from intent alone. Reconcile its downstream uses using `../plotpickle-assets/references/asset-handoff.md` after a successful write. Changes flag dependent media for review without overwriting a cut or spending credits. Flagged feedback needs an actual saved sidecar or supported writer, not transient UI state.
+
+## Scene Pass: one scoped production decision
+
+For [Scene Pass](../plotpickle-editor/references/scene-pass.md), a creator may explicitly approve the exact reviewed sound bundle, candidate import, creator audio locks, attachment and editorial draft render in one decision. Verify the actual consent against the exact reviewed fingerprint; a digest or helper flag is not consent. Existing source, native PPF Save/Lock and final film approval remain independent.

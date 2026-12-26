@@ -74,3 +74,7 @@ Open existing projects through HOME → ChatGPT Library, using the current selec
 ## Production handoff and recovery
 
 For explicit shot handoff, reference-role review, interrupted motion recovery or draft technical acceptance, use [source-linked production handoff](../plotpickle-creative/references/drama-production-handoff.md). Apply only the relevant lane; verified reference bytes, source pin, actual media, native Save/Lock and exact spend approval remain separate. No silent provider switch, retry, rewrite or native mutation.
+
+## Scene Pass: one scoped production decision
+
+Use [Scene Pass](references/scene-pass.md) and the offline scene-pass helper for a source-pinned audition and reviewed sound bundle; preview MP4 is unsaved, and explicit creator approval applies only to the exact candidates/placements. Use current tool revisions and independent readback to resume a verified partial prefix; do not attach the preview or claim a final accepted film.

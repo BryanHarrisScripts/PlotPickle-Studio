@@ -7,6 +7,8 @@ import {spawnSync} from 'node:child_process';
 
 const request=JSON.parse(fs.readFileSync(0,'utf8'));
 const {plan,fingerprint}=request.prepared,inputs=request.inputs;
+const reviewPreview=plan.previewOnly===true;
+if(reviewPreview!==(request.mode==='scene-pass-preview'))throw new Error('Explicit preview-only mode must match plan');
 const digest=bytes=>createHash('sha256').update(bytes).digest('hex');
 if(plan.schema!=='plotpickle.render-plan.v1'||digest(JSON.stringify(plan))!==fingerprint||plan.fps!==24)throw new Error('Invalid or changed render plan');
 if(!path.isAbsolute(request.output)||!Array.isArray(inputs))throw new Error('Explicit local inputs and absolute output required');
@@ -86,6 +88,6 @@ if(stillClips.length){
 const result=probe(request.output),v=result.streams.find(s=>s.codec_type==='video'),a=result.streams.find(s=>s.codec_type==='audio');
 if(Number(v?.nb_read_frames)!==plan.totalFrames||v?.r_frame_rate!=='24/1'||v?.avg_frame_rate!=='24/1'||v?.width!==plan.width||v?.height!==plan.height||Number(a?.sample_rate)!==48000)throw new Error('Output verification failed');
 const bytes=fs.readFileSync(request.output),sha256=digest(bytes),decodeEvidence={fullDecode:true,decoder:'ffmpeg',mediaSha256:sha256,frames:plan.totalFrames,fingerprint,...(plan.audio==='verified-audio-mix-48k'?{mixedAudio:true,audioSources}:{})};
-const receipt={schema:'plotpickle.studio-render-receipt.v1',fingerprint,plan,sha256,bytes:bytes.length,sourceEvidence,decodeEvidence,output:request.output,nativePpfModified:false,providerJobSubmitted:false,approval:'editorial-draft-only'};
+const receipt={schema:'plotpickle.studio-render-receipt.v1',fingerprint,plan,sha256,bytes:bytes.length,sourceEvidence,decodeEvidence,output:request.output,nativePpfModified:false,providerJobSubmitted:false,approval:reviewPreview?'scene-pass-review-preview-only':'editorial-draft-only'};
 fs.writeFileSync(request.output+'.receipt.json',JSON.stringify(receipt,null,2),{flag:stillClips.length?'wx':'w'});
 process.stdout.write(JSON.stringify(receipt)+'\n');

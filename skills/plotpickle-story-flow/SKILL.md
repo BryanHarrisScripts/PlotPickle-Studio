@@ -38,3 +38,7 @@ For an explicit before/after Block or chapter integrity check, use [Long-form st
 ## Production handoff and recovery
 
 For explicit shot handoff, reference-role review, interrupted motion recovery or draft technical acceptance, use [source-linked production handoff](../plotpickle-creative/references/drama-production-handoff.md). Apply only the relevant lane; verified reference bytes, source pin, actual media, native Save/Lock and exact spend approval remain separate. No silent provider switch, retry, rewrite or native mutation.
+
+## Scene Pass: one scoped production decision
+
+When the creator wants to shape a selected scene or Block into a playable picture-and-sound draft, use the [Scene Pass](../plotpickle-editor/references/scene-pass.md) to continue conversation-first. Lead with the dramatic intention, audition exact proposed sound against already verified picture/voice, then request one explicit scoped decision covering only the reviewed candidates and their guarded technical steps. Preserve the story, existing picture/voice and separate final approval.
