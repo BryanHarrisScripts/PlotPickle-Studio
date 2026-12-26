@@ -423,7 +423,7 @@ export function makeStoryReader(api) {
       const pin={projectId:p.id,sourceRevision:p.revision,ppfSha256:sha,expectedRevision:state.revision};
       const source=p.sourceEvidence?.screenplay?.passages??[];
       for(const r of state.firstImageDrafts??[]){
-        const card=el('div'),preview=el('div');card.append(el('p','Saved Studio working copy: B'+r.block+' / MB'+r.miniBlock+' / S'+r.shot+' - '+r.label+' · not approved or locked'),button('View original draft',async()=>{
+        const card=el('div'),preview=el('div');card.append(el('p','Saved Studio working copy: B'+r.block+' / MB'+r.miniBlock+' / S'+r.shot+' - '+r.label+' · approval/lock: open exact Storyboard review'),button('View original draft',async()=>{
           try{const result=await host.callServerTool({name:'studio_read_first_image_draft',arguments:{...pin,id:r.id}}),d=result?.structuredContent;
             if(result?.isError||d?.readbackVerified!==true||d.record?.sha256!==r.sha256||!/^data:image\/(?:png|webp);base64,/.test(d.dataUrl))throw Error('Draft readback unavailable.');
             const image=el('img');image.src=d.dataUrl;image.alt=r.label;preview.replaceChildren(image);
@@ -526,7 +526,7 @@ export function withStoryIntake(html) {
   once('Stories from PlotPickle Studio Space.', 'Browse saved stories or review an existing screenplay.');
   once('View PlotPickle Studio and its PlotPickle Studio Space.', 'Check your Studio connections and available tools.');
   once('e.counts.mappedShots+" registered positions in the pinned copy; "+e.counts.distinctImageHashes+" distinct original hashes. No verified native locks or human approvals are asserted."','e.counts.mappedShots+" native PPF positions; "+(e.counts.workingCopyShots??0)+" Studio-only working-copy positions; "+e.counts.distinctImageHashes+" distinct original hashes. Native PPF and Studio review approval are separate."');
-  once('le("Saved marker: "+(n.savedMarker?"present":"not recorded")','le("Image origin: "+(n.origin==="studio-working-copy"?"Studio working copy � no native PPF asset registration":"Original PPF mapping"))+le("Native PPF saved marker: "+(n.savedMarker?"present":"not recorded")');
+  once('le("Saved marker: "+(n.savedMarker?"present":"not recorded")','le("Image origin: "+(n.origin==="studio-working-copy"?"Studio working copy - no native PPF asset registration":"Original PPF mapping"))+le("Native PPF saved marker: "+(n.savedMarker?"present":"not recorded")');
   once('No changes or automatic sends in QA.', 'You decide what to save or send.');
   once('<button data-start-story="reel">Develop a REEL story</button>',
        '<button data-start-story="new">Start a new REEL story</button>');
