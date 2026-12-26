@@ -1,5 +1,11 @@
 # PlotPickle Studio — Version Archive
 
+## [3.0.13 hosted Studio and developer preview](releases/3.0.13-preview/README.md)
+
+- Scene Pass: conversation-led one-Block unsaved picture-and-sound audition, one explicit reviewed sound-bundle decision, guarded technical import/lock/attach/render and independent readback; resume exact completed prefix without duplicate actions.
+- Reusable renderer accepts exact creator-locked Studio working-copy PNGs, preserves previous motion behavior and verifies frame holds and audio. Existing picture, voice, PPF and final film approval remain independent.
+- Retain 51 skills, 116 lessons and 17 topics. Stable public release remains 3.0.0; independent-account setup remains unverified.
+
 ## [3.0.12 hosted Studio and developer preview](releases/3.0.12-preview/README.md)
 
 - Continue source-linked working-copy image registration and append up to four later independently locked stills to an existing Block cut without altering earlier frames or audio.
