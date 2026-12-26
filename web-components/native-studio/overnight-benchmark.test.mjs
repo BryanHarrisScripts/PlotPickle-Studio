@@ -52,3 +52,20 @@ test('new and life-story prompts use optional benchmark guidance; resume never s
  assert.doesNotMatch(storyPrompt('continue',null),/overnight screenplay craft calibration/);
  assert.match(storyPrompt('continue',null),/Do not start a premise interview/);
 });
+
+test('executed native overlay resolves both reports through the actual Learn route',async()=>{
+ const html=augmentIntegratedLearnPanel(augmentNativePanel(panel));
+ const start=html.indexOf('const __ppBenchmarkReports=');
+ const end=html.indexOf('nc("Home");if(window.parent',start);
+ assert.ok(start>=0&&end>start);
+ const ctx={aP:[],pP:()=>'<nav></nav>',fP:async()=>null,mP:()=>'<h2>Original lesson</h2>',he:esc,_b:()=>{throw Error('unexpected send')}};
+ const vm=new Script(html.slice(start,end)+';globalThis.actualNav=pP;globalThis.actualLesson=fP;globalThis.actualRenderer=mP;');
+ vm.runInNewContext(ctx);
+ assert.match(ctx.actualNav('screenplay-study','study'),/data-topic="writing-craft-lab" data-lesson="precision-inference-lab"/);
+ const lesson=await ctx.actualLesson('writing-craft-lab','precision-inference-lab');
+ const result=ctx.actualRenderer(lesson);
+ assert.match(result,/Overnight screenplay benchmarks/);
+ for(const r of OVERNIGHT_BENCHMARK_REPORTS)assert.ok(result.includes(esc(r.markdown)));
+ assert.match(result,/Original lesson/);
+ assert.doesNotMatch(ctx.actualRenderer({id:'other'}),/Overnight screenplay benchmarks/);
+});
