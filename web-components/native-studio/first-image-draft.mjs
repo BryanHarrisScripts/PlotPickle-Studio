@@ -4,7 +4,7 @@ const pinProps={projectId:{type:'string'},sourceRevision:{type:'integer',minimum
 const imgProps={block:{type:'integer',minimum:1,maximum:24},miniBlock:{type:'integer',minimum:1,maximum:4},shot:{type:'integer',minimum:1,maximum:25},passageIds:{type:'array',minItems:1,maxItems:20,items:{type:'string'}},sha256:{type:'string',pattern:hashPattern.source},mime:{enum:['image/png','image/webp']},base64:{type:'string',maxLength:8388608},label:{type:'string',maxLength:160}};
 const tool=(name,description,properties,readOnlyHint)=>({name,description,inputSchema:{type:'object',properties,required:Object.keys(properties),additionalProperties:false},annotations:{readOnlyHint,destructiveHint:false,openWorldHint:false},_meta:{ui:{visibility:['app','model']}}});
 export const FIRST_IMAGES_TOOLS=[
- tool('studio_register_first_image_draft','Explicit creator-confirmed first image at an exact address of a saved source-only PPF. Stores an explicitly addressed Studio-working-copy original, NOT a PPF asset, approved shot, or timeline clip. Exact original bytes, SHA and scoped passage IDs required. Maximum two initial drafts.',{...pinProps,...imgProps,confirmed:{const:true,type:'boolean'}},false),
+ tool('studio_register_first_image_draft','Explicit creator-confirmed working-copy image at an exact address of a saved source-only PPF. Stores an explicitly addressed Studio-working-copy original, NOT a PPF asset, approved shot, or timeline clip. Exact original bytes, SHA and scoped passage IDs required. Maximum 240 working-copy originals per story, one exact original per call.',{...pinProps,...imgProps,confirmed:{const:true,type:'boolean'}},false),
  tool('studio_read_first_image_draft','Read exact original bytes and independently verify the stored Studio-working-copy image; no shot, approval, timeline or source changes.',{...pinProps,id:{type:'string'}},true)
 ];
 const exact=(a,props)=>a&&Object.keys(a).sort().join(',')===Object.keys(props).sort().join(',');
@@ -80,7 +80,7 @@ export async function firstImageDraftCall(name,request,env,args,io){
  for(const id of args.passageIds){const matches=passages.filter(x=>x.id===id&&typeof x.text==='string'&&x.blockNumber===args.block&&x.miniBlockNumber===args.miniBlock);if(matches.length!==1)throw Error('Passage is not uniquely in the selected Mini-Block');}
  const sameAddress=x=>x.block===args.block&&x.miniBlock===args.miniBlock&&x.shot===args.shot;
  if(state.shots.some(x=>sameAddress(x.address??{}))||records.some(sameAddress))throw Error('Address already registered; no overwrite or replacement');
- if(records.length>=2)throw Error('Initial draft limit reached; review before expanding');
+ if(records.length>=240)throw Error('Working-copy original limit reached (240); review before expanding');
  const info=await decode(request,env,args,io);
  const record={id:crypto.randomUUID(),projectId:args.projectId,sourceRevision:args.sourceRevision,ppfSha256:args.ppfSha256,block:args.block,miniBlock:args.miniBlock,shot:args.shot,passageIds:[...args.passageIds],sha256:args.sha256,label:args.label,mime:args.mime,bytes:info.bytes.length,width:info.width,height:info.height,decode:info.decoder,fullDecodeVerified:true,kind:'studio-working-copy-image',nativePpfRegistered:false,humanApproved:false,locked:false,at:new Date().toISOString()};
  const key=io.mediaKey(request,record.sha256),dataUrl='data:'+args.mime+';base64,'+args.base64,img=JSON.stringify({sha256:record.sha256,dataUrl});
