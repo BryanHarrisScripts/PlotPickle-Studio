@@ -59,4 +59,3 @@ test('exact Story and Lookbook save, same Pitch values, account/source isolate, 
  const stale=await read(src,6,true);assert.equal(stale.eligibleReferences.length,0);assert.equal(stale.staleReferences.length,1);assert.equal(stale.unavailableReferences.length,1);
  await fail('studio_native_save_story_design',{...pin(src,6),section:'lookbook',values:lookbook,confirmed:true});
 });
-
