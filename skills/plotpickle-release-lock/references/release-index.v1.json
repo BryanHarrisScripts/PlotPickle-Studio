@@ -1,6 +1,6 @@
 {
   "schema": "plotpickle.engineering.release-index.v1",
-  "currentVersion": "3.0.10",
+  "currentVersion": "3.0.11",
   "storagePolicy": {
     "customArchivesPerRelease": 0,
     "bundlePrivateProjectAssets": false,
@@ -2024,6 +2024,33 @@
       "evidence": "Exact versioned candidate 63381f62540b9ba57da71aefdd644c0eb9601715. Original QA candidate 644cec75d2606d3ae93058e78b70a53e3cdd867c native visually grouped two matching source locations, showed rev000 separately, rejected mismatched selected file, read exact PPF with no active-story switch. 42 source, 12 clean-host, 12 private and 80 public hosted checks, 3 native private QA resource checks pass. Hosted candidates used same engine code and normalized panel before version-label synchronization. No real source or media writes. Fingerprint excludes ledger.",
       "testedPanelSha256": "d81528de4e01abdf291a1c419568a54c49bab44689797c9863feed3a4e57a485",
       "recordDigest": "306b258496759fc6a73c23fc4f5c9376e98d3bee8524b3ed0f91082e732d0362"
+    },
+    {
+      "version": "3.0.11",
+      "state": "LOCKED",
+      "change": "Exact source-only PPF save/resume. Up to two explicit, source-linked, decoded working-copy stills, independently reviewed and locked separately from native PPF. Bounded Block picture editing and verified separately locked audio. Original PPF bytes and revision preserved.",
+      "surfaceLockRefs": [
+        "PP-SKIN-V2-HOME-LOCK-2026-12-11-02",
+        "PP-SKIN-V1-STORYBOARD-APPROVAL-2026-11-09-01"
+      ],
+      "patternRefs": [
+        "skills/plotpickle-studio/references/resume-and-screenplay.md",
+        "skills/plotpickle-creative/references/overnight-benchmark-index.md"
+      ],
+      "inventionRefs": [],
+      "patentFilingRefs": [],
+      "checks": {
+        "unit": true,
+        "integration": true,
+        "preservation": true
+      },
+      "sourceFingerprint": "136f4999ad3c24b73050651900b0ecf7f8f01b43a286d6954eafbfd50cd6e2d6",
+      "ownerReleaseApproval": "2026-12-26 17:43 UTC. Owner approved Studio 3.0.11 after checks pass and matching developer preview. Stable 3.0.0 and independent-account installation remain separate.",
+      "rollbackRef": "Preserve private Studio 3.0.10, public Site 3.0.10, personal plugin 3.0.10, v3.0.10-preview.1 and stable v3.0.0.",
+      "deploymentVerified": false,
+      "evidence": "Exact versioned candidate 796f1bcf940653838296b7fc6c867e2e1703dacc. Owner-private synthetic native QA 0.4.45 and 0.4.46 verified source-only save, two original PNG working copies, explicit creator working-copy locks, no native PPF registration or lock, and separate review status. Hosted synthetic exact pipeline assembled and edited a 186-frame Block picture, resumed source rev0 with locks and original PPF unchanged, imported independently decoded PCM, rejected unlocked audio placement and verified editorial draft render plan. 57 source, 18 extracted clean-host, 58 versioned private host and 125 versioned public host checks, plus 3 private QA protocol checks pass. No real data enters preview. Fingerprint excludes ledger.",
+      "testedPanelSha256": "b91ff487741ad1e3be78faaacdae8b7a4d2c9cd96d5ed2c7b76242963153637f",
+      "recordDigest": "d0513054b51c673fbc30fe453a0a1fffdd3f04f0d85579deabb304fb3f5890ed"
     }
   ]
 }
