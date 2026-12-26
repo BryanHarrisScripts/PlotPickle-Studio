@@ -1,17 +1,17 @@
-// PlotPickle 3.0.9 viewer registration. Installed ChatGPT clients can keep the
+// PlotPickle 3.0.10 viewer registration. Installed ChatGPT clients can keep the
 // v2 Home and v1 editor descriptors after refreshing tools. Retain their exact
 // resource identities until these clients have migrated to the native URIs.
-const studioVersion = '3.0.9';
+const studioVersion = '3.0.10';
 const studioTitle = 'PlotPickle Studio '+studioVersion;
 const mimeType = 'text/html;profile=mcp-app';
 const domain = '__PP_SITE_ORIGIN__';
 const priorThread = 'ui://plotpickle/native-studio/v3.html';
 const priorHome = 'ui://plotpickle/native-studio/home-v3.html';
 // Change both advertised resource paths when the bundled UI changes.
-const thread = 'ui://plotpickle/native-studio/v3.0.9.html';
-const globalHome = 'ui://plotpickle/native-studio/home-v3.0.9.html';
-const versionedThreadAliases = ['3.0.5','3.0.6','3.0.7','3.0.8'].map(v=>'ui://plotpickle/native-studio/v'+v+'.html');
-const versionedHomeAliases = ['3.0.5','3.0.6','3.0.7','3.0.8'].map(v=>'ui://plotpickle/native-studio/home-v'+v+'.html');
+const thread = 'ui://plotpickle/native-studio/v3.0.10.html';
+const globalHome = 'ui://plotpickle/native-studio/home-v3.0.10.html';
+const versionedThreadAliases = ['3.0.5','3.0.6','3.0.7','3.0.8','3.0.9'].map(v=>'ui://plotpickle/native-studio/v'+v+'.html');
+const versionedHomeAliases = ['3.0.5','3.0.6','3.0.7','3.0.8','3.0.9'].map(v=>'ui://plotpickle/native-studio/home-v'+v+'.html');
 const cachedHome = 'ui://plotpickle/studio/home/v2.html';
 const cachedSidebar = 'ui://plotpickle/studio/sidebar-home/v2.html';
 const cachedEditor = 'ui://plotpickle/studio/review-editor/v1.html';

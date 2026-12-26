@@ -1,5 +1,11 @@
 # PlotPickle Studio — Version Archive
 
+## [3.0.10 hosted Studio and developer preview](releases/3.0.10-preview/README.md)
+
+- Library labels exact PPF revisions including rev000 and distinguishes PlotPickle Space and My ChatGPT Space.
+- Exact source copies group only on project ID, revision and SHA-256; different revisions stay separate. Source-only cards support exact read-only PPF review without switching the active story.
+- 51 skills, 116 lessons and 17 topics unchanged; independent-account installation remains unverified and stable public release remains 3.0.0.
+
 ## [3.0.9 hosted Studio and developer preview](releases/3.0.9-preview/README.md)
 
 - Learn includes the two complete dated screenplay craft benchmark reports, with 32 scored drafts and original exercises.
