@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {readFileSync} from 'node:fs';
+import {readFileSync,readdirSync} from 'node:fs';
 import {Script} from 'node:vm';
 import {INTEGRATED_LEARN_TOPICS, OVERNIGHT_BENCHMARK_REPORTS} from './integrated-learn-lessons.mjs';
 import {renderBenchmarkReader, augmentIntegratedLearnPanel, craftPrompt} from './integrated-learn-overlay.mjs';
@@ -78,4 +78,20 @@ test('future dated studies expand the archive count without changing the reader'
  const out=renderBenchmarkReader(reports,esc);
  assert.match(out,new RegExp(String(reports.reduce((n,r)=>n+r.scoredDrafts,0))+' scored drafts across '+reports.length+' dated studies'));
  assert.match(out,/Next fictional study/);
+});
+
+test('each dated Markdown report is in the archive and no title is scored twice',()=>{
+ const files=readdirSync(new URL('../../skills/plotpickle-creative/references/',import.meta.url)).filter(n=>/^overnight-benchmark-\d{4}-\d{2}-\d{2}\.md$/.test(n)).sort();
+ assert.deepEqual(OVERNIGHT_BENCHMARK_REPORTS.map(r=>r.id+'.md'),files);
+ const seen=new Set();
+ for(const r of OVERNIGHT_BENCHMARK_REPORTS){
+  assert.match(read('skills/plotpickle-creative/references/overnight-benchmark-index.md'),new RegExp(r.id+'\\.md'));
+  const section=r.markdown.split(/## (?:Ranked|Complete) scorecard/)[1].split('\n## ')[0];
+  for(const match of section.matchAll(/^\|\s*\d+\s*\|\s*([^|]+?)\s*\|/gm)){
+   const key=match[1].trim().toLowerCase();
+   assert.ok(!seen.has(key),'Duplicate scored title '+key);
+   seen.add(key);
+  }
+ }
+ assert.equal(seen.size,OVERNIGHT_BENCHMARK_REPORTS.reduce((n,r)=>n+r.scoredDrafts,0));
 });
