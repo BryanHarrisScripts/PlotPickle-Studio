@@ -163,7 +163,16 @@ export function createProductionNativeWorker(engine,panel){
     if(Object.keys(args).sort().join(',')!=='expectedRevision,ppfSha256,projectId,sourceRevision')throw Error('Exact source and current revision required');
     const current=await callOriginal('studio_get_state');
     if(current.revision!==args.expectedRevision)throw Error('Studio revision changed; refresh the catalogue');
-    const workspace=await projectNativeWorkspace(current,args);workspace.media=await playbackInventory(env?.BUCKET,uid,args,await readLibraryReferences(env?.BUCKET,uid,args));
+    const verifiedWorkingCopies=new Set();
+    for(const shot of current.shots?.filter(x=>x.origin==='studio-working-copy')??[]){
+     const image=await callOriginal('studio_get_image',{shot:shot.shot});
+     if(image.sha256!==shot.sha256||!/^data:image\/(png|webp);base64,/.test(image.dataUrl??''))throw Error('Working-copy original unavailable');
+     const bytes=Uint8Array.from(atob(image.dataUrl.split(',')[1]),c=>c.charCodeAt(0)),hash=[...new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))].map(x=>x.toString(16).padStart(2,'0')).join('');
+     if(hash!==shot.sha256||bytes.length!==shot.bytes)throw Error('Working-copy original bytes changed');
+     verifiedWorkingCopies.add(shot.workingCopyId);
+    }
+    const fresh=await callOriginal('studio_get_state');if(fresh.revision!==current.revision||fresh.project?.ppfSha256!==current.project?.ppfSha256)throw Error('Source changed during projection');
+    const workspace=await projectNativeWorkspace(current,args,verifiedWorkingCopies);workspace.media=await playbackInventory(env?.BUCKET,uid,args,await readLibraryReferences(env?.BUCKET,uid,args));
     const hashBytes=async bytes=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))].map(x=>x.toString(16).padStart(2,'0')).join('');
     const profile=await readStoryboardV7Source({state:current,args,hashBytes});if(!profile.verified)throw Error('Original story profile verification failed');workspace.profile=profile;
     return rpc(id,{content:[{type:'text',text:'Original Studio source and current timeline projection verified.'}],structuredContent:{integrationMode:'production',workspace,nativePpfModified:false}});

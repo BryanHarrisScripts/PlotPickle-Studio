@@ -153,7 +153,7 @@ export function renderStoryCatalogue(catalogue, saved, checked) {
     const s=g.saved,r=g.source,source=r?.source??{},revision=s?.sourceRevision??source.revision;
     let h='<article class="card"><h2>'+esc(s?.title??r?.title)+'</h2><p>'+rev(revision)+'</p>';
     if(s){
-      h+='<p><strong>PlotPickle Space — Saved Studio project</strong>'+(s.sourceOnly?' · Source-only, artwork not imported':'')+' · '+esc(s.registeredShots)+' registered shots · '+esc(s.verifiedImages)+' verified originals'+(s.active?' · Active story':'')+'</p><button data-prod-catalog="'+(s.active?'resume':'verify')+'" data-prod-id="'+esc(s.catalogId)+'">'+(s.active?'Resume story':'Verify source')+'</button>';
+      h+='<p><strong>PlotPickle Space — Saved Studio project</strong>'+(s.sourceOnly?' · Source-only PPF; Studio working-copy images may be separate':'')+' · '+esc(s.registeredShots)+' registered shots · '+esc(s.verifiedImages)+' verified originals'+(s.active?' · Active story':'')+'</p><button data-prod-catalog="'+(s.active?'resume':'verify')+'" data-prod-id="'+esc(s.catalogId)+'">'+(s.active?'Resume story':'Verify source')+'</button>';
       if(checked?.target?.catalogId===s.catalogId)h+='<p>'+esc(checked.validation.status)+'</p><button data-prod-catalog="open" data-prod-id="'+esc(s.catalogId)+'">Open verified story</button>';
     } else {
       h+='<p><strong>Source only — not saved in Studio</strong> · '+(r.readiness==='needs-ppf'?'PPF needed':'Needs import')+'</p>';
@@ -413,7 +413,7 @@ export function makeStoryReader(api) {
   }
   async function firstDraft(parent, active) {
     const id=sequence, status=el('p','Reading the exact active PPF. No changes.'), section=el('section');
-    status.setAttribute('role','status');section.append(el('h3','First image draft (not a storyboard shot or lock)'),status);parent.append(section);
+    status.setAttribute('role','status');section.append(el('h3','Register a Studio working-copy image (not a native PPF mapping or lock)'),status);parent.append(section);
     try{
       const host=api.host(),out=await host.callServerTool({name:'studio_get_state',arguments:{}}),state=out?.structuredContent;
       if(out?.isError||!state?.project?.sourceOnly||state.project.id!==active.projectId||state.project.ppfSha256!==active.ppfSha256||state.project.sourceRevision!==active.sourceRevision||typeof state.sourceDocument!=='string')throw Error('Refresh the active source-only story first.');
@@ -423,15 +423,15 @@ export function makeStoryReader(api) {
       const pin={projectId:p.id,sourceRevision:p.revision,ppfSha256:sha,expectedRevision:state.revision};
       const source=p.sourceEvidence?.screenplay?.passages??[];
       for(const r of state.firstImageDrafts??[]){
-        const card=el('div'),preview=el('div');card.append(el('p','Saved detached draft: B'+r.block+' / MB'+r.miniBlock+' / S'+r.shot+' - '+r.label+' · not approved or locked'),button('View original draft',async()=>{
+        const card=el('div'),preview=el('div');card.append(el('p','Saved Studio working copy: B'+r.block+' / MB'+r.miniBlock+' / S'+r.shot+' - '+r.label+' · not approved or locked'),button('View original draft',async()=>{
           try{const result=await host.callServerTool({name:'studio_read_first_image_draft',arguments:{...pin,id:r.id}}),d=result?.structuredContent;
             if(result?.isError||d?.readbackVerified!==true||d.record?.sha256!==r.sha256||!/^data:image\/(?:png|webp);base64,/.test(d.dataUrl))throw Error('Draft readback unavailable.');
             const image=el('img');image.src=d.dataUrl;image.alt=r.label;preview.replaceChildren(image);
           }catch(e){preview.textContent=e.message;}
         }),preview);section.append(card);
       }
-      if((state.firstImageDrafts??[]).length>=2){status.textContent='Two initial drafts saved. Approval, native registration and editing are separate; no film-ready claims.';return;}
-      const fields=el('div'),scope=el('select'),shot=el('select'),passages=el('div'),media=el('div'),confirm=el('input'),confirmation=el('label'),save=button('Register detached draft',async()=>{
+      if((state.firstImageDrafts??[]).length>=2){status.textContent='Two initial drafts saved. Open Storyboard to review and lock an exact working-copy image. Native PPF remains unchanged.';return;}
+      const fields=el('div'),scope=el('select'),shot=el('select'),passages=el('div'),media=el('div'),confirm=el('input'),confirmation=el('label'),save=button('Register Studio working-copy image',async()=>{
         if(!selected||!confirm.checked||save.disabled||sequence!==id||!section.isConnected)return;
         const [block,miniBlock]=scope.value.split('/').map(Number),chosen=[...passages.querySelectorAll('input:checked')].map(x=>x.value);
         save.disabled=true;confirm.checked=false;confirm.disabled=true;
@@ -451,7 +451,7 @@ export function makeStoryReader(api) {
       const update=()=>{save.disabled=!selected||!confirm.checked||!passages.querySelector('input:checked')||!scope.value||confirm.disabled;};
       scope.onchange=()=>{passages.replaceChildren();const [b,m]=scope.value.split('/').map(Number);
         for(const x of source.filter(v=>v.blockNumber===b&&v.miniBlockNumber===m)){const label=el('label'),cb=el('input');cb.type='checkbox';cb.value=x.id;cb.onchange=reset;label.append(cb,document.createTextNode(' '+x.id+' · '+x.text));passages.append(label);}reset();};
-      shot.onchange=reset;confirm.type='checkbox';confirm.onchange=update;confirmation.append(confirm,document.createTextNode(' I confirm this exact address, selected screenplay passages and this original image. Store only a detached draft, not approval, native PPF mapping, lock or timeline placement.'));
+      shot.onchange=reset;confirm.type='checkbox';confirm.onchange=update;confirmation.append(confirm,document.createTextNode(' I confirm this exact address, selected screenplay passages and this original image. Register only this working-copy image, not approval, native PPF mapping, lock or timeline placement.'));
       fields.append(el('p','Choose the exact production address and passages.'),scope,shot,passages);
       selectFile(fields,'Select original image bytes (PNG, WebP if trusted decoder available)','.png,.webp',async file=>{
         selected=null;reset();media.replaceChildren();if(!file)return;
@@ -525,6 +525,8 @@ export function withStoryIntake(html) {
        '<button type="button" class="footer-records">System Records</button>');
   once('Stories from PlotPickle Studio Space.', 'Browse saved stories or review an existing screenplay.');
   once('View PlotPickle Studio and its PlotPickle Studio Space.', 'Check your Studio connections and available tools.');
+  once('e.counts.mappedShots+" registered positions in the pinned copy; "+e.counts.distinctImageHashes+" distinct original hashes. No verified native locks or human approvals are asserted."','e.counts.mappedShots+" native PPF positions; "+(e.counts.workingCopyShots??0)+" Studio-only working-copy positions; "+e.counts.distinctImageHashes+" distinct original hashes. Native PPF and Studio review approval are separate."');
+  once('le("Saved marker: "+(n.savedMarker?"present":"not recorded")','le("Image origin: "+(n.origin==="studio-working-copy"?"Studio working copy � no native PPF asset registration":"Original PPF mapping"))+le("Native PPF saved marker: "+(n.savedMarker?"present":"not recorded")');
   once('No changes or automatic sends in QA.', 'You decide what to save or send.');
   once('<button data-start-story="reel">Develop a REEL story</button>',
        '<button data-start-story="new">Start a new REEL story</button>');

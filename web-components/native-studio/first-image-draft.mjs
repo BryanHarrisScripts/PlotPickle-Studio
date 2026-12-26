@@ -4,8 +4,8 @@ const pinProps={projectId:{type:'string'},sourceRevision:{type:'integer',minimum
 const imgProps={block:{type:'integer',minimum:1,maximum:24},miniBlock:{type:'integer',minimum:1,maximum:4},shot:{type:'integer',minimum:1,maximum:25},passageIds:{type:'array',minItems:1,maxItems:20,items:{type:'string'}},sha256:{type:'string',pattern:hashPattern.source},mime:{enum:['image/png','image/webp']},base64:{type:'string',maxLength:8388608},label:{type:'string',maxLength:160}};
 const tool=(name,description,properties,readOnlyHint)=>({name,description,inputSchema:{type:'object',properties,required:Object.keys(properties),additionalProperties:false},annotations:{readOnlyHint,destructiveHint:false,openWorldHint:false},_meta:{ui:{visibility:['app','model']}}});
 export const FIRST_IMAGES_TOOLS=[
- tool('studio_register_first_image_draft','Explicit creator-confirmed first image at an exact address of a saved source-only PPF. Stores a detached working-copy draft, NOT a PPF asset, approved shot, or timeline clip. Exact original bytes, SHA and scoped passage IDs required. Maximum two initial drafts.',{...pinProps,...imgProps,confirmed:{const:true,type:'boolean'}},false),
- tool('studio_read_first_image_draft','Read exact original bytes and independently verify the stored detached first-image draft; no shot, approval, timeline or source changes.',{...pinProps,id:{type:'string'}},true)
+ tool('studio_register_first_image_draft','Explicit creator-confirmed first image at an exact address of a saved source-only PPF. Stores an explicitly addressed Studio-working-copy original, NOT a PPF asset, approved shot, or timeline clip. Exact original bytes, SHA and scoped passage IDs required. Maximum two initial drafts.',{...pinProps,...imgProps,confirmed:{const:true,type:'boolean'}},false),
+ tool('studio_read_first_image_draft','Read exact original bytes and independently verify the stored Studio-working-copy image; no shot, approval, timeline or source changes.',{...pinProps,id:{type:'string'}},true)
 ];
 const exact=(a,props)=>a&&Object.keys(a).sort().join(',')===Object.keys(props).sort().join(',');
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
@@ -62,7 +62,7 @@ export async function firstImageDraftCall(name,request,env,args,io){
  if(p.id!==args.projectId||p.revision!==args.sourceRevision)throw Error('Exact PPF identity differs');
  const records=state.firstImageDrafts??[];
  async function read(record){
-  const obj=await env.BUCKET.get(io.candidateKey(request,record.sha256)),stored=obj&&await obj.json(),prefix='data:'+record.mime+';base64,';
+  const obj=await env.BUCKET.get(io.mediaKey(request,record.sha256)),stored=obj&&await obj.json(),prefix='data:'+record.mime+';base64,';
   if(stored?.sha256!==record.sha256||!stored.dataUrl?.startsWith(prefix))throw Error('Stored draft image missing');
   const decoded=await decode(request,env,{...record,base64:stored.dataUrl.slice(prefix.length)},io);
   if(decoded.bytes.length!==record.bytes||decoded.width!==record.width||decoded.height!==record.height)throw Error('Stored image differs');
@@ -82,17 +82,30 @@ export async function firstImageDraftCall(name,request,env,args,io){
  if(state.shots.some(x=>sameAddress(x.address??{}))||records.some(sameAddress))throw Error('Address already registered; no overwrite or replacement');
  if(records.length>=2)throw Error('Initial draft limit reached; review before expanding');
  const info=await decode(request,env,args,io);
- const record={id:crypto.randomUUID(),projectId:args.projectId,sourceRevision:args.sourceRevision,ppfSha256:args.ppfSha256,block:args.block,miniBlock:args.miniBlock,shot:args.shot,passageIds:[...args.passageIds],sha256:args.sha256,label:args.label,mime:args.mime,bytes:info.bytes.length,width:info.width,height:info.height,decode:info.decoder,fullDecodeVerified:true,kind:'detached-first-image-draft',nativePpfRegistered:false,humanApproved:false,locked:false,at:new Date().toISOString()};
- const key=io.candidateKey(request,record.sha256),dataUrl='data:'+args.mime+';base64,'+args.base64,img=JSON.stringify({sha256:record.sha256,dataUrl});
+ const record={id:crypto.randomUUID(),projectId:args.projectId,sourceRevision:args.sourceRevision,ppfSha256:args.ppfSha256,block:args.block,miniBlock:args.miniBlock,shot:args.shot,passageIds:[...args.passageIds],sha256:args.sha256,label:args.label,mime:args.mime,bytes:info.bytes.length,width:info.width,height:info.height,decode:info.decoder,fullDecodeVerified:true,kind:'studio-working-copy-image',nativePpfRegistered:false,humanApproved:false,locked:false,at:new Date().toISOString()};
+ const key=io.mediaKey(request,record.sha256),dataUrl='data:'+args.mime+';base64,'+args.base64,img=JSON.stringify({sha256:record.sha256,dataUrl});
  const stored=await env.BUCKET.get(key);
  if(stored){if(!same(await stored.json(),JSON.parse(img)))throw Error('Existing storage for image SHA differs; no overwrite');}
  else if(!await env.BUCKET.put(key,img,{onlyIf:{etagDoesNotMatch:'*'},httpMetadata:{contentType:'application/json'}}))throw Error('Image storage changed; retry after readback');
  await read(record);
- const next={...state,revision:state.revision+1,firstImageDrafts:[...records,record],audit:[...(state.audit??[]),{operation:'register-detached-first-image',at:record.at,id:record.id,sha256:record.sha256}]};
+ const shot={origin:'studio-working-copy',workingCopyId:record.id,shot:(record.block-1)*100+(record.miniBlock-1)*25+record.shot,address:{block:record.block,miniBlock:record.miniBlock,shot:record.shot},label:record.label,sha256:record.sha256,mime:record.mime,width:record.width,height:record.height,bytes:record.bytes,passageIds:record.passageIds,script:record.passageIds.map(id=>passages.find(x=>x.id===id).text).join('\n'),mediaVerified:true,ppfSaved:false,ppfLocked:false,nativePpfSaveVerified:false,nativePpfLockVerified:false,humanApproved:'Not approved',humanApprovalVerified:false,verification:'Studio-working-copy full decode and SHA; not a native PPF mapping'};
+ const next={...state,shots:[...state.shots,shot],revision:state.revision+1,firstImageDrafts:[...records,record],audit:[...(state.audit??[]),{operation:'register-detached-first-image',at:record.at,id:record.id,sha256:record.sha256}]};
  if(!await env.BUCKET.put(io.keyFor(request),JSON.stringify(next),{onlyIf:{etagMatches:etag},httpMetadata:{contentType:'application/json'}}))throw Error('Studio revision conflict; existing records retained');
  const reopened=(await io.readState(request,env)).state;
- if(reopened.revision!==next.revision||!same(reopened.firstImageDrafts,next.firstImageDrafts)||reopened.sourceDocument!==state.sourceDocument||!same(reopened.shots,state.shots)||!same(reopened.reviews,state.reviews)||!same(reopened.timeline,state.timeline))throw Error('Draft state readback differs');
+ if(reopened.revision!==next.revision||!same(reopened.firstImageDrafts,next.firstImageDrafts)||reopened.sourceDocument!==state.sourceDocument||!same(reopened.shots.map(x=>({origin:x.origin,workingCopyId:x.workingCopyId,sha256:x.sha256})),next.shots.map(x=>({origin:x.origin,workingCopyId:x.workingCopyId,sha256:x.sha256})))||!same(reopened.reviews,state.reviews)||!same(reopened.timeline,state.timeline))throw Error('Draft state readback differs');
  await read(record);
  await io.catalogSnapshot(request,env,reopened);
- return {record,receipt:{readbackVerified:true,revision:reopened.revision,nativePpfModified:false,newlyRegisteredNativeShots:0,newlyLockedShots:0,timelineModified:false}};
+ return {record,receipt:{readbackVerified:true,revision:reopened.revision,nativePpfModified:false,newlyRegisteredWorkingCopyShots:1,newlyRegisteredNativeShots:0,newlyLockedShots:0,timelineModified:false}};
+}
+
+export function verifyWorkingCopyRecord(state,shot,doc){
+ const a=shot.address,record=(state.firstImageDrafts??[]).filter(r=>r.id===shot.workingCopyId);
+ const r=record[0],p=state.project;
+ if(record.length!==1||!p?.sourceOnly||r.kind!=='studio-working-copy-image'||r.projectId!==p.id||r.sourceRevision!==p.sourceRevision||r.ppfSha256!==p.ppfSha256||doc.id!==p.id||doc.revision!==p.sourceRevision||doc.assetRegistry?.assets?.length||
+ shot.origin!=='studio-working-copy'||shot.assetId||shot.variationId||shot.artifactId||shot.ppfSaved!==false||shot.ppfLocked!==false||shot.nativePpfSaveVerified!==false||shot.nativePpfLockVerified!==false||
+ shot.shot!==(a.block-1)*100+(a.miniBlock-1)*25+a.shot||r.block!==a.block||r.miniBlock!==a.miniBlock||r.shot!==a.shot||r.sha256!==shot.sha256||
+ r.fullDecodeVerified!==true||shot.mediaVerified!==true||r.bytes!==shot.bytes||r.mime!==shot.mime||r.width!==shot.width||r.height!==shot.height||!same(r.passageIds,shot.passageIds)||!r.passageIds.length||new Set(r.passageIds).size!==r.passageIds.length)throw Error('Working-copy original identity differs');
+ const passages=r.passageIds.map(id=>{const rows=doc.sourceEvidence?.screenplay?.passages?.filter(x=>x.id===id&&x.blockNumber===a.block&&x.miniBlockNumber===a.miniBlock&&typeof x.text==='string')??[];if(rows.length!==1)throw Error('Working-copy exact passage changed');return rows[0].text;});
+ if(shot.script!==passages.join('\n'))throw Error('Working-copy exact text changed');
+ return r;
 }
