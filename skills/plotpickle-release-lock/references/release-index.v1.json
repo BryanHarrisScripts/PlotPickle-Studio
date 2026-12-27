@@ -1,6 +1,6 @@
 {
   "schema": "plotpickle.engineering.release-index.v1",
-  "currentVersion": "3.0.16",
+  "currentVersion": "3.0.17",
   "storagePolicy": {
     "customArchivesPerRelease": 0,
     "bundlePrivateProjectAssets": false,
@@ -2199,6 +2199,38 @@
       "evidence": "Versioned source e2c0b77a78da65914a26ed6096ee427959a26051. 72 source tests, 35 versioned extracted host tests; 5 isolated private host tests, release gates and 8:45 exact 25.2M PCM samples/channel plus decoded picture equality regression. Actual signed-in native private synthetic QA: stale manifest and timing rejected; one authorization stages 4 then resumes 109, 113 new and original prior picture reopen as 114 originals; source r0 and prior 72-frame cut preserved. Separate exact reviewed 113-picture multi-Block Scene Pass reopened 114 locks and 12600 frames, original source intact. Seven exact 75s synthetic MP4s attach and range-hash readback. Native blob video unsupported in host; existing bounded decoder fallback verified actual frame advancement and natural transition to segment two. User must press Play after fallback segment loads if autoplay restricted. Embedded desktop chooser and download request timed out; conversational tool fallback verified seven exact returned files, source-pinned join, full decode and all 12600 original picture frames identical in cloud, actual saved private output independently reopened with matching SHA. Versioned canonical panel normalized to unversioned tested source exactly. Independent-account/cloud install and later duration milestones not yet verified; no real creator project writes. Fingerprint excludes ledger.",
       "testedPanelSha256": "ccba61fa0b63ab71f1995bde359a7087bc096be7cf6bae5ad65587d85d862d14",
       "recordDigest": "6543748a0d06d539b46427f978ab3aa05302e2bded26d0374e93305597cab7b2"
+    },
+    {
+      "version": "3.0.17",
+      "state": "LOCKED",
+      "change": "Source-pinned storage summary and immutable private storage checkpoint. Authorized private Space original-range relay and optional durable desktop archive helper, separate restore preview. Existing native 10-minute editing cap preserved. Isolated 30-minute source-linked engine/export passed; signed-in longer-duration integration remains later. No automatic cleanup, relocation or source/approval change.",
+      "surfaceLockRefs": [
+        "PP-SKIN-V2-HOME-LOCK-2026-12-11-02",
+        "PP-SKIN-V1-STORYBOARD-APPROVAL-2026-11-09-01"
+      ],
+      "patternRefs": [
+        "skills/plotpickle-studio/references/resume-and-screenplay.md",
+        "skills/plotpickle-creative/references/overnight-benchmark-index.md",
+        "skills/plotpickle-editor/references/scene-pass.md",
+        "skills/plotpickle-editor/references/audio-workflow.md",
+        "skills/plotpickle-studio-design/references/loaded-story-design.md",
+        "skills/plotpickle-editor/references/continue-film.md",
+        "skills/plotpickle-assets/references/storage-checkpoint.md"
+      ],
+      "inventionRefs": [],
+      "patentFilingRefs": [],
+      "checks": {
+        "unit": true,
+        "integration": true,
+        "preservation": true
+      },
+      "sourceFingerprint": "c179ddadce655c24720a0b79def4e7401ae3c6f074e6ccf7ac04c83b91c2a62d",
+      "ownerReleaseApproval": "2026-12-27. Bryan explicitly approved installing and moving 3.0.17 to production, Sentinel_0cdbe740356081919d9d0b2b0b1e4363. Stable 3.0.0 and independent account verification remain separate.",
+      "rollbackRef": "Preserve 3.0.16 current owner-private Studio, public Site, installed plugin and immutable v3.0.16-preview.1; stable v3.0.0. Prior Site source/deployment versions and installed release verified.",
+      "deploymentVerified": false,
+      "evidence": "Exact versioned source b002560eec13ecf9b8f229a32585e1423262591e. 81 source and authenticated checkpoint integration tests, 39 extracted clean host tests, 3 archive Python regressions; prior signed-in private QA 0.4.60 actual Paper Film storage checkpoint 114 placed pictures/115 originals/12600 frames with zero missing placements, no source mutation. Cloud-only authorized private Space relay independently reopened all 115 byte hashes and fully decoded 114 PNGs. Desktop quota/resume and no-clobber tests passed; isolated synthetic restore replay preserved original source and two exact picture placements; no arbitrary restore claim. Separate 30-minute private local actual engine 387 locked placements and 24 x75-second 1080p actual source-pinned segment attachments/readback, 43200 joined decoded frames in exact order; silent reference, source unchanged; output independently reopened from Space. Host and public candidate panels exact canonical bindings. 10-minute native editing cap retained, no new service/auto-delete. Fingerprint excludes ledger.",
+      "testedPanelSha256": "455c7efd609ee170122ef940d8b9bc7300b84f7f1b9d7f2d4f6a404c1af38c30",
+      "recordDigest": "ac1e34987cb9a5c77a9866ccfe9853c6a2ca0161259ad69b997189ec4f8d9652"
     }
   ]
 }

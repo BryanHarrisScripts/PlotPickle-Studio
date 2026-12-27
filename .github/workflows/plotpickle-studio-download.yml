@@ -75,14 +75,37 @@ jobs:
           PY
             cmp dist/PlotPickle-Studio-3.0.8.zip "$RUNNER_TEMP/preview308/PlotPickle-Studio-3.0.8.zip"
             cmp dist/SHA256SUMS.txt "$RUNNER_TEMP/preview308/SHA256SUMS.txt"
+          elif [[ "$GITHUB_REF_TYPE" == "tag" && "$GITHUB_REF_NAME" == "v3.0.17-preview.1" ]]; then
+            test "$(python3 -c 'import json; print(json.load(open("plugin.json"))["version"])')" = "3.0.17"
+            python3 scripts/package_studio_download.py --check-live --tag v3.0.17
+            python3 - <<'PY'
+          import hashlib,json,pathlib,zipfile
+          record=json.loads(pathlib.Path('releases/3.0.17-preview/preview-evidence.json').read_text())
+          name='PlotPickle-Studio-3.0.17.zip'
+          root=pathlib.Path('dist')
+          sha=lambda b: hashlib.sha256(b).hexdigest()
+          with zipfile.ZipFile(root/name) as z:
+              assert len(z.namelist())==len(set(z.namelist())) and z.testzip() is None
+              members=''.join(sha(z.read(n))+'  '+n+'\n' for n in sorted(z.namelist()))
+              assert sha(members.encode())==record['memberFingerprints'][name]
+          assert (root/'SHA256SUMS.txt').read_bytes()==(sha((root/name).read_bytes())+'  '+name+'\n').encode()
+          # Independent published-asset checks below retain exact release ZIP digest.
+          PY
           elif [[ "$GITHUB_REF_TYPE" == "tag" && "$GITHUB_REF_NAME" == "v3.0.16-preview.1" ]]; then
             test "$(python3 -c 'import json; print(json.load(open("plugin.json"))["version"])')" = "3.0.16"
             python3 scripts/package_studio_download.py --check-live --tag v3.0.16
             python3 - <<'PY'
-          import hashlib,json,pathlib
+          import hashlib,json,pathlib,zipfile
           record=json.loads(pathlib.Path('releases/3.0.16-preview/preview-evidence.json').read_text())
-          for name in ('PlotPickle-Studio-3.0.16.zip','SHA256SUMS.txt'):
-              assert hashlib.sha256((pathlib.Path('dist')/name).read_bytes()).hexdigest()==record['assets'][name],name
+          name='PlotPickle-Studio-3.0.16.zip'
+          root=pathlib.Path('dist')
+          sha=lambda b: hashlib.sha256(b).hexdigest()
+          with zipfile.ZipFile(root/name) as z:
+              assert len(z.namelist())==len(set(z.namelist())) and z.testzip() is None
+              members=''.join(sha(z.read(n))+'  '+n+'\n' for n in sorted(z.namelist()))
+              assert sha(members.encode())==record['memberFingerprints'][name]
+          assert (root/'SHA256SUMS.txt').read_bytes()==(sha((root/name).read_bytes())+'  '+name+'\n').encode()
+          # Independent published-asset checks below retain exact release ZIP digest.
           PY
           elif [[ "$GITHUB_REF_TYPE" == "tag" && "$GITHUB_REF_NAME" == "v3.0.15-preview.1" ]]; then
             test "$(python3 -c 'import json; print(json.load(open("plugin.json"))["version"])')" = "3.0.15"

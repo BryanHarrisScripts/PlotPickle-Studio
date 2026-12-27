@@ -1,0 +1,29 @@
+#!/usr/bin/env bash
+set -euo pipefail
+expected_sha="$1"
+test "$(git rev-parse HEAD)" = "$expected_sha"
+echo "Testing exact preview commit $(git rev-parse HEAD)" >> "$GITHUB_STEP_SUMMARY"
+python3 skills/plotpickle-release-lock/scripts/test_release_lock.py
+python3 skills/plotpickle-release-lock/scripts/release_lock.py check --version 3.0.17
+python3 scripts/sync_overnight_benchmarks.py --check
+python3 scripts/test_draft_audit.py
+python3 skills/read-plotpickle-project/scripts/test-integrity-checkpoints.py
+python3 skills/plotpickle-fal-production/scripts/test-recovery-advice.py
+python3 skills/plotpickle-creative/scripts/test-embedded-curriculum.py
+python3 scripts/test_screenplay_bands.py
+node --test web-components/native-studio/*.test.mjs scripts/test_cinematic_craft_candidate.mjs scripts/test_motion_revision_candidate.mjs scripts/test_screenplay_craft_calibration.mjs
+published="$RUNNER_TEMP/published-316"
+mkdir -p "$published"
+for asset in PlotPickle-Studio-3.0.16.zip PlotPickle-Studio-3.0.16-cloud-install-kit-preview.zip SHA256SUMS.txt SHA256SUMS-cloud-install-kit-preview.txt; do
+  curl --fail --location --silent --show-error --retry 3 "https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/v3.0.16-preview.1/$asset" -o "$published/$asset"
+done
+python3 scripts/package_studio_download.py --tag v3.0.17
+python3 scripts/build_cloud_preview_317.py --base "$published/PlotPickle-Studio-3.0.16-cloud-install-kit-preview.zip"
+python3 scripts/verify_preview_317.py --rebuild --compare-published "$published" --report dist/release-sync.json >> "$GITHUB_STEP_SUMMARY"
+python3 -m zipfile -e dist/PlotPickle-Studio-3.0.17-cloud-install-kit-preview.zip "$RUNNER_TEMP/trial"
+if ! command -v ffmpeg >/dev/null; then sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends ffmpeg; fi
+(cd "$RUNNER_TEMP/trial" && node --test clean-worker.test.mjs learn.test.mjs intake.test.mjs library-catalog.test.mjs source-only-candidate.test.mjs test_studio_still_render_candidate.mjs test_scene_pass_candidate.mjs story-design.test.mjs private-export-host.test.mjs continue-film.test.mjs history-checkpoint.test.mjs && python3 test_join_film_segments.py)
+PLOTPICKLE_STORAGE_KIT="$RUNNER_TEMP/trial" node --test scripts/fixtures/storage-317/storage-host.test.mjs
+python3 scripts/fixtures/storage-317/test_archive_checkpoint.py
+git diff --exit-code
+echo "3.0.17 preview verified. Stable promotion and independent-account installation are unverified." >> "$GITHUB_STEP_SUMMARY"
