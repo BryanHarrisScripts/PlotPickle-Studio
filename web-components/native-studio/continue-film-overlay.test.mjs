@@ -24,14 +24,33 @@ test('exact 12600-frame segmented plan covers all frames and clips with no gaps,
  assert.deepEqual(checkFilmSegmentReceipt(r,rows[0],S),{structuralReceiptMatches:true,originalBytesVerified:false,nativeAttached:false});
  for(const extra of [{startFrame:1},{frames:1799},{fullDecode:false},{planFingerprint:'f'.repeat(64)},{nativeAttachmentClaimed:true}])assert.throws(()=>checkFilmSegmentReceipt({...r,...extra},rows[0],S));
 });
-test('Continue Film only inside Editor, no automatic write or rendering on mounting; original menu untouched',()=>{
+test('Continue Film only inside Editor, no automatic write or rendering on mounting; approved menu preserves existing routes',()=>{
  const html=augmentIntegratedLearnPanel(augmentNativePanel(panel));for(const m of html.matchAll(/<script(?:[^>]*)>([\s\S]*?)<\/script>/g))if(m[1].trim())new Script(m[1]);
- for(const s of ['Continue Film','Review next Block','I confirm these exact stills and durations only','Save verified checkpoint','Plan exact segments','planned, not rendered','Nothing sent or rendered','studio_continue_film_picture','studio_checkpoint_history'])assert.ok(html.includes(s),s);
+ for(const s of ['Continue Film','Review next Block','Review selected scene','Approve and save scene','Save verified checkpoint','Check film segments','Prepare full-film export','Authorize and register batch','Resume confirmed batch','studio_preview_cloud_scene_pass','studio_commit_cloud_scene_pass','studio_prepare_film_join','studio_read_film_segment','studio_continue_film_picture','studio_checkpoint_history'])assert.ok(html.includes(s),s);
  assert.match(html,/Same-Block editing remains below/);
- assert.match(html,/Multipart native attachment is not available/);
+ assert.match(html,/A joined export is separate/);
+ assert.match(html,/No automatic render or message send/);
+ assert.match(html,/Registration is not approval or a timeline edit/);
  assert.match(html,/if\(view==='Editor'\)return film\.render/);
- assert.match(html,/Dh=Object\.freeze\(\[\["Develop".*?"Share",\["Posters","Pitch","Export \/ Package"\]\]\]\)/);
+ assert.match(html,/Dh=Object\.freeze\(\[\["Develop".*?"Share",\["Posters","Pitch","Export"\]\]\]\)/);
  const d={pin:{projectId:'fictional',ppfSha256:S,sourceRevision:0,studioRevision:7,title:'Paper Film'},timeline:{revision:2},clips:{video:[{engineShot:27}]}};
  let calls=0;const f=installContinueFilm({host:()=>{calls++;throw Error('no service call on render')},snapshot:()=>d,view:()=> 'Editor'},planFilmSegments);
  assert.equal(f.render(d,'Pitch'),'');assert.match(f.render(d,'Editor'),/Review next Block/);assert.match(f.render(d,'Editor'),/Block 2<\/option>/);assert.equal(calls,0);
 });
+
+test('timing sheet and batch intake remain read-only until their separate review steps',()=>{
+ const d={pin:{projectId:'fictional',ppfSha256:S,sourceRevision:0,studioRevision:6,title:'Paper Film'},timeline:{revision:1},clips:{video:[{engineShot:1}]}};
+ const api={host(){throw Error('No automatic calls')},snapshot:()=>d,view:()=> 'Editor'};
+ const editor=installContinueFilm(api,planFilmSegments),view=editor.render(d,'Editor');
+ assert.match(view,/data-film-timing/);assert.match(view,/data-batch-files disabled/);
+ assert.doesNotMatch(view,/data-batch-resume|data-batch-confirm|Approve and save scene/);
+ editor.leave();
+ const empty=editor.render({...d,clips:{video:[]}},'Editor');
+ assert.doesNotMatch(empty,/data-film-timing/);assert.match(empty,/Import storyboard batch/);
+});
+
+ test('segment player preserves verified bytes and uses existing native decoder on HTML media failure',()=>{
+ const html=augmentIntegratedLearnPanel(augmentNativePanel(panel));
+ for(const x of ['data-film-decoder','playback unavailable','decoded first frame','player.onerror','player.onplaying','onSegmentEnded','decodeVideo:(container,bytes,active,ended)=>xg'])assert.ok(html.includes(x),x);
+ for(const m of html.matchAll(/<script(?:[^>]*)>([\s\S]*?)<\/script>/g))if(m[1].trim())new Script(m[1]);
+ });

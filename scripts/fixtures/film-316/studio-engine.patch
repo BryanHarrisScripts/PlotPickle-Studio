@@ -1,0 +1,224 @@
+--- a/runtime/studio.mjs
++++ b/runtime/studio.mjs
+@@ -334,7 +334,7 @@
+  const prior=await verifyFilmPicture(request,env,state);
+  if(args.block<prior.blocks.at(-1))throw Error('Cannot append an earlier Block');
+  // Same Block is supported by this explicit film action only after crossing.
+- if(!state.timeline.workingCopyFilm&&args.block===prior.blocks.at(-1))throw Error('Use existing same-Block append before crossing a Block boundary');
++ if(write&&!state.timeline.workingCopyFilm&&args.block===prior.blocks.at(-1))throw Error('Use existing same-Block append before crossing a Block boundary');
+  const rows=state.shots.filter(x=>x.address?.block===args.block&&x.origin==='studio-working-copy').sort((a,b)=>a.shot-b.shot);
+  if(new Set(rows.map(x=>x.shot)).size!==rows.length)throw Error('Ambiguous working-copy address');
+  const source={projectId:state.project.id,ppfSha256:state.project.ppfSha256,sourceRevision:state.project.sourceRevision,studioRevision:state.revision,timelineRevision:state.timeline.revision,block:args.block};
+@@ -342,7 +342,9 @@
+  for(const shot of rows.filter(x=>x.shot>prior.last&&!prior.occupied.has(x.shot))){
+   let eligible=false,reason=null;
+   try{if(!filmShotAddress({block:shot.address.block,miniBlock:shot.address.miniBlock,localShot:shot.address.shot,shot:shot.shot}))throw Error('Invalid source address');eligible=await verifiedBlockCandidate(request,env,state,shot)==='verified-working-copy';}catch(e){reason=e.message;}
+-  candidates.push({engineShot:shot.shot,sha256:shot.sha256,miniBlock:shot.address.miniBlock,shot:shot.address.shot,label:shot.label,eligible,reason});
++  let eligibleForScenePass=eligible;
++  if(!eligible){const review=state.reviews['image:'+shot.shot];try{if(review?.locked||review?.flag||['Flagged','Revision requested','Needs review'].includes(review?.status))throw Error('Review required');await verifyStudioShotBytes(request,env,state,shot.shot,state.project.ppfSha256,shot.sha256);eligibleForScenePass=true;}catch(e){eligibleForScenePass=false;}}
++  candidates.push({engineShot:shot.shot,sha256:shot.sha256,miniBlock:shot.address.miniBlock,shot:shot.address.shot,label:shot.label,eligible,eligibleForScenePass,reason});
+  }
+  if(!write)return {source,candidates,existingPictureFrames:prior.end,existingBlocks:prior.blocks,existingPictureClips:prior.occupied.size,maxFrames:FILM_MAX_FRAMES,maxClips:FILM_MAX_CLIPS,remainingFrames:FILM_MAX_FRAMES-prior.end,attachmentLimitBytes:12*1024*1024,nativePpfModified:false};
+  if(args.confirmed!==true||!Array.isArray(args.clips)||args.clips.length<1||args.clips.length>4||prior.occupied.size+args.clips.length>FILM_MAX_CLIPS)throw Error('Explicitly confirm one to four distinct later stills within the film limit');
+@@ -365,6 +367,88 @@
+  return {source:{...source,studioRevision:next.revision,timelineRevision:next.timeline.revision},timeline:reopened.timeline,receipt:{readbackVerified:true,nativePpfModified:false,approvalsPreserved:true,existingMediaPreserved:true,editorialDraftOnly:true,priorPictureFramesPreserved:prior.end,appendedFrames:frame-prior.end,priorRenderPreserved:!!state.timeline.render}};
+ }
+ 
++// One reviewed source-pinned scope: verify existing originals, lock selected
++// registered candidates and append picture and sound using one guarded write.
++async function cloudScenePass(request,env,args,write=false){
++ const required=['projectId','ppfSha256','sourceRevision','expectedRevision','expectedTimelineRevision','block','clips','audio'];
++ recordsExactArgs(args,write?[...required,'fingerprint','confirmed']:required);
++ if(!Array.isArray(args.clips)||args.clips.length<1||args.clips.length>113||!Array.isArray(args.audio)||args.audio.length>113)throw Error('Select 1–113 registered originals and at most 113 exact sound placements');
++ if(write&&args.confirmed!==true)throw Error('Explicit creator confirmation required');
++ const {state,etag}=await readState(request,env);
++ const plan={projectId:args.projectId,ppfSha256:args.ppfSha256,sourceRevision:args.sourceRevision,expectedRevision:args.expectedRevision,expectedTimelineRevision:args.expectedTimelineRevision,block:args.block,clips:args.clips.map(x=>({engineShot:x.engineShot,sha256:x.sha256,durationFrames:x.durationFrames})),audio:args.audio.map(x=>({audioAssetId:x.audioAssetId,sha256:x.sha256,lane:x.lane,startFrame:x.startFrame,durationFrames:x.durationFrames,sourceInFrame:x.sourceInFrame,gainDb:x.gainDb}))};
++ const fingerprint=await hashBytes(new TextEncoder().encode(JSON.stringify(plan)));
++ if(write&&args.fingerprint!==fingerprint)throw Error('Approved Scene Pass fingerprint differs; preview the exact scope again');
++ if(write&&state.lastCloudScenePass?.fingerprint===fingerprint&&state.lastCloudScenePass.studioRevision===state.revision&&state.lastCloudScenePass.timelineRevision===state.timeline.revision&&state.project?.id===args.projectId&&state.project.ppfSha256===args.ppfSha256&&state.project.sourceRevision===args.sourceRevision){
++  await verifyFilmPicture(request,env,state);
++  for(const a of args.audio){const read=await readAudio(request,env,a);if(!read.locked||read.asset.sha256!==a.sha256)throw Error('Committed sound bytes or approval changed');}
++  return {source:{projectId:args.projectId,ppfSha256:args.ppfSha256,sourceRevision:args.sourceRevision,studioRevision:state.revision,timelineRevision:state.timeline.revision},timeline:state.timeline,receipt:{...state.lastCloudScenePass,readbackVerified:true,alreadyCommitted:true}};
++ }
++ filmScope(state,args);
++ if(!Number.isSafeInteger(args.block))throw Error('Select exact starting Block');
++ const prior=await verifyFilmPicture(request,env,state),next=copy(state),now=new Date().toISOString(),selected=[],audioRows=[];
++ let end=prior.end,last=prior.last;const blocks=[...prior.blocks];
++ if(prior.occupied.size+args.clips.length>FILM_MAX_CLIPS)throw Error('Film picture clip count exceeds limit');
++ for(const x of args.clips){
++  recordsExactArgs(x,['engineShot','sha256','durationFrames']);
++  if(!Number.isSafeInteger(x.engineShot)||x.engineShot<=last||!Number.isSafeInteger(x.durationFrames)||x.durationFrames<1||x.durationFrames>7200)throw Error('Strictly ordered distinct later stills required');
++  const matches=state.shots.filter(s=>s.shot===x.engineShot&&s.origin==='studio-working-copy');
++  const shot=matches[0];if(matches.length!==1||shot.sha256!==x.sha256||(!selected.length&&shot.address?.block!==args.block)||!filmShotAddress({block:shot.address?.block,miniBlock:shot.address?.miniBlock,localShot:shot.address?.shot,shot:shot.shot}))throw Error('Exact registered original and source address required');
++  const review=state.reviews['image:'+shot.shot];
++  if(review?.flag||['Flagged','Revision requested','Needs review'].includes(review?.status))throw Error('Selected original requires separate correction or re-review');
++  const identity=await verifyStudioShotBytes(request,env,state,shot.shot,args.ppfSha256,shot.sha256);
++  if(review?.locked){if(!exactWorkingCopyApproval(state,shot))throw Error('Existing lock does not match selected original');}
++  else next.reviews['image:'+shot.shot]={status:'Approved',humanApproved:true,approvalBasis:'creator-lock',locked:true,saved:true,sha256:shot.sha256,passageIds:shot.passageIds,sourcePpfSha256:args.ppfSha256,at:now,actor:'creator',flag:null,studioWorkingCopy:identity};
++  const clip={id:'block-picture-'+shot.address.block+'-'+shot.shot,label:shot.label,kind:'image',imageVerified:true,workingCopyApproved:true,sha256:shot.sha256,mime:shot.mime,sourceShot:{block:shot.address.block,miniBlock:shot.address.miniBlock,shot:shot.shot,localShot:shot.address.shot},startFrame:end,durationFrames:x.durationFrames,sourceInFrame:0,sourceFrames:518400,enabled:true};
++  if(next.timeline.tracks.video.some(c=>c.id===clip.id)||next.sourceClips.some(c=>c.id===clip.id))throw Error('Picture already present');
++  next.timeline.tracks.video.push(clip);next.sourceClips.push(copy(clip));selected.push({engineShot:shot.shot,address:shot.address,label:shot.label,passageIds:shot.passageIds,sha256:shot.sha256,startFrame:end,durationFrames:x.durationFrames,alreadyLocked:!!review?.locked});end+=x.durationFrames;last=shot.shot;
++  if(blocks.at(-1)!==shot.address.block)blocks.push(shot.address.block);
++ }
++ if(end>FILM_MAX_FRAMES)throw Error('Film exceeds bounded 14400-frame editorial draft limit');
++ next.timeline.workingCopyBlock=null;next.timeline.workingCopyFilm={schema:'plotpickle.working-copy-film.v1',blocks};
++ for(const x of args.audio){
++  recordsExactArgs(x,['audioAssetId','sha256','lane','startFrame','durationFrames','sourceInFrame','gainDb']);
++  const a=audioAsset(state,x.audioAssetId);
++  if(a.sha256!==x.sha256||!audioLanes.includes(x.lane)||!Number.isSafeInteger(x.startFrame)||x.startFrame<prior.end||!Number.isSafeInteger(x.durationFrames)||x.durationFrames<1||x.startFrame+x.durationFrames>end||!Number.isSafeInteger(x.sourceInFrame)||x.sourceInFrame<0||!Number.isFinite(x.gainDb)||x.gainDb< -60||x.gainDb>12)throw Error('Exact bounded new-scene audio placement required');
++  const read=await readAudio(request,env,{audioAssetId:a.id});if(!read.readbackVerified)throw Error('Audio readback failed');
++  if(a.workingCopyId){const shot=next.shots.find(s=>s.workingCopyId===a.workingCopyId&&s.sha256===a.workingCopyImageSha256);if(!shot||!exactWorkingCopyApproval(next,shot))throw Error('Working-copy audio source is not locked');await verifyStudioShotBytes(request,env,next,shot.shot,args.ppfSha256,shot.sha256);}
++  const review=next.reviews['audio:'+a.id];if(review?.flag||['Flagged','Revision requested','Needs review'].includes(review?.status))throw Error('Selected audio requires separate review');
++  const base={audioAssetId:a.id,mediaSha256:a.sha256};
++  if(!audioLocked(next,a))applyAudioAction(next,next,{...base,operation:'lock-audio'},now);
++  applyAudioAction(next,next,{...base,operation:'attach-audio',lane:x.lane,startFrame:x.startFrame,durationFrames:x.durationFrames,sourceInFrame:x.sourceInFrame,gainDb:x.gainDb},now);
++  audioRows.push({...x,label:a.label,sourceShot:a.shot,passageIds:a.passageIds,alreadyLocked:read.locked});
++ }
++ next.timeline.revision=state.timeline.revision+1;next.timeline.renderStatus='stale';validateTimeline(next.timeline,next.sourceClips,next);
++ if(next.timeline.totalFrames!==end)throw Error('Audio extends beyond picture');
++ const source={projectId:args.projectId,ppfSha256:args.ppfSha256,sourceRevision:args.sourceRevision,studioRevision:state.revision,timelineRevision:state.timeline.revision};
++ if(!write)return {source,fingerprint,pictures:selected,audio:audioRows,priorPictureFrames:prior.end,totalFrames:end,additionalFrames:end-prior.end,editorialDraftOnly:true,requiresConfirmation:true,nativePpfModified:false};
++ next.revision++;next.updatedAt=now;
++ const receipt={fingerprint,projectId:args.projectId,ppfSha256:args.ppfSha256,sourceRevision:args.sourceRevision,studioRevision:next.revision,timelineRevision:next.timeline.revision,priorPictureFramesPreserved:prior.end,appendedFrames:end-prior.end,pictures:selected.length,audioPlacements:audioRows.length,nativePpfModified:false,existingMediaPreserved:true,editorialDraftOnly:true};
++ next.lastCloudScenePass=receipt;next.audit=[...(state.audit||[]),{operation:'cloud-scene-pass',...receipt,at:now}];
++ const saved=await env.BUCKET.put(keyFor(request),JSON.stringify(next),{httpMetadata:{contentType:'application/json'},onlyIf:{etagMatches:etag}});if(!saved)throw Error('Studio revision conflict; no Scene Pass confirmed');
++ const reopened=(await readState(request,env)).state;
++ for(const k of ['sourceDocument','project','timeline','sourceClips','reviews','audioAssets','history','lastCloudScenePass'])if(JSON.stringify(reopened[k])!==JSON.stringify(next[k]))throw Error('Scene Pass independent readback differs: '+k);
++ for(const p of selected)await verifyStudioShotLock(request,env,reopened,{shot:p.engineShot,ppfSha256:args.ppfSha256,mediaSha256:p.sha256});
++ return {source:{...source,studioRevision:reopened.revision,timelineRevision:reopened.timeline.revision},timeline:reopened.timeline,receipt:{...receipt,readbackVerified:true,alreadyCommitted:false}};
++}
++
++// Honest durable progress. No claim that a Studio registry entry verifies an
++// external Space original, nor that an attached segment is a finished film.
++async function cloudFilmProgress(request,env,args){
++ recordsExactArgs(args,['projectId','ppfSha256','sourceRevision']);
++ const {state}=await readState(request,env);
++ if(!state.project||args.projectId!==state.project.id||args.ppfSha256!==state.project.ppfSha256||args.sourceRevision!==state.project.sourceRevision)throw Error('Exact current project pin required');
++ const registered=state.shots.filter(s=>s.origin==='studio-working-copy'&&s.mediaVerified===true);
++ const locked=registered.filter(s=>exactWorkingCopyApproval(state,s));
++ const placed=(state.timeline?.tracks?.video||[]).filter(c=>c.enabled!==false&&c.kind==='image');
++ const latest=placed.at(-1)?.sourceShot??null;
++ const audio=(state.audioAssets||[]).filter(a=>a.projectId===args.projectId&&a.ppfSha256===args.ppfSha256&&a.mediaVerified===true);
++ return {source:{...args,studioRevision:state.revision,timelineRevision:state.timeline.revision,title:state.project.title},
++  spaceOriginals:{status:'not independently enumerated; separate Library/Space evidence required'},
++  studio:{registeredPictures:registered.length,recordedLockedPictures:locked.length,placedPictures:placed.length,registeredAudio:audio.length,recordedLockedAudio:audio.filter(a=>audioLocked(state,a)).length,placedAudio:audioLanes.reduce((n,l)=>n+(state.timeline.tracks[l]||[]).filter(c=>c.audioAssetId).length,0),originalBytesReopenedByThisCall:false},
++  edit:{frames:state.timeline.totalFrames,fps:state.timeline.fps,lastPlacedShot:latest,renderStatus:state.timeline.renderStatus||'not-rendered',lastScenePass:state.lastCloudScenePass?.projectId===args.projectId&&state.lastCloudScenePass.ppfSha256===args.ppfSha256?state.lastCloudScenePass:null,joinedExportRecorded:!!(state.timeline.render&&state.timeline.renderStatus==='current'),joinedExportVerifiedByThisCall:false},
++  next:latest?'Review later registered originals for a source-pinned Scene Pass; do not regenerate or skip missing positions.':'Review existing source and assemble first picture before continuing.',nativePpfModified:false};
++}
++
+ async function studioBlockPicture(request,env,args,write=false){
+  const {state,etag}=await readState(request,env);
+  if(!state.project||args.projectId!==state.project.id||args.ppfSha256!==state.project.ppfSha256||args.sourceRevision!==state.project.sourceRevision||args.expectedRevision!==state.revision||!Number.isSafeInteger(args.block)||args.block<1||args.block>24)throw Error('Exact active source and Block revision required');
+@@ -1359,6 +1443,83 @@
+  return {state:reopened,render,receipt:{readbackVerified:true,renderBytesReadbackVerified:true,nativePpfModified:false,providerJobSubmitted:false}};
+ }
+ 
++// Segments are immutable, private and pinned to the current exact render plan.
++// They are not the single native render, and never imply a joined export exists.
++async function filmSegmentPlan(request,env,args,verifyOriginals=true){
++ const {state}=await readState(request,env);
++ // Read the current timeline and approval metadata on every range. Reopen every picture once on first playback range, preview and attachment; never repeat 113 original image downloads per chunk.
++ if(verifyOriginals)await verifyBlockPictureLocks(request,env,state);
++ const prepared=await prepareRender(state);
++ if(args.projectId!==state.project.id||args.ppfSha256!==state.project.ppfSha256||args.sourceRevision!==state.project.sourceRevision||args.expectedTimelineRevision!==state.timeline.revision||args.fingerprint!==prepared.fingerprint||![15,30,45,60,75,90,120].includes(args.seconds))throw Error('Exact current render plan and segment duration required');
++ const plan=prepared.plan,video=plan.tracks.video.filter(c=>c.enabled!==false).slice().sort((a,b)=>a.startFrame-b.startFrame);
++ let end=0;for(const c of video){if(c.startFrame!==end)throw Error('Contiguous picture required');end+=c.durationFrames;}if(end!==plan.totalFrames)throw Error('Picture extent differs from plan');
++ const rows=[];
++ for(let start=0;start<end;start+=args.seconds*24){
++  const stop=Math.min(end,start+args.seconds*24),tracks={};
++  for(const [lane,clips] of Object.entries(plan.tracks)){
++   tracks[lane]=[];
++   for(const c of clips){if(c.enabled===false)continue;const a=Math.max(start,c.startFrame),b=Math.min(stop,c.startFrame+c.durationFrames);if(b<=a)continue;
++    tracks[lane].push({...c,startFrame:a-start,durationFrames:b-a,sourceInFrame:(c.sourceInFrame??0)+a-c.startFrame});
++   }
++  }
++  const segment={...plan,totalFrames:stop-start,tracks},index=rows.length+1;
++  const segmentFingerprint=await renderHash(new TextEncoder().encode(JSON.stringify({parent:prepared.fingerprint,index,start,stop,segment})));
++  rows.push({index,startFrame:start,endFrameExclusive:stop,frames:stop-start,segmentFingerprint,plan:segment});
++ }
++ return {state,prepared,rows};
++}
++const filmSegmentKey=(request,args,index)=>'studio/v1/'+encodeURIComponent(request.headers.get('oai-authenticated-user-id'))+'/film-segments/'+args.fingerprint+'/'+args.seconds+'/'+index+'.json';
++async function cloudFilmSegment(request,env,args,operation){
++ const pin=['projectId','ppfSha256','sourceRevision','expectedTimelineRevision','fingerprint','seconds'];
++ recordsExactArgs(args,operation==='attach'?[...pin,'index','segmentFingerprint','sha256','base64','decodeEvidence']:operation==='read'?[...pin,'index','offset','length']:[...pin]);
++ const {state,prepared,rows}=await filmSegmentPlan(request,env,args,operation!=='read'||args.offset===0);
++ const source={projectId:args.projectId,ppfSha256:args.ppfSha256,sourceRevision:args.sourceRevision,timelineRevision:state.timeline.revision,fingerprint:prepared.fingerprint,seconds:args.seconds};
++ if(operation==='plan'){
++  const segments=[];for(const row of rows){const found=await env.BUCKET.get(filmSegmentKey(request,args,row.index)),saved=found&&await found.json();segments.push({...row,status:saved?.receipt?.segmentFingerprint===row.segmentFingerprint?'attached; recheck on playback':'planned-not-rendered',receipt:saved?.receipt??null});}
++  return {source,totalFrames:prepared.plan.totalFrames,segments,complete:segments.every(x=>x.status.startsWith('attached')),joinedExportVerified:false,nativePpfModified:false};
++ }
++ const row=rows.find(x=>x.index===args.index);if(!row)throw Error('Unknown exact segment');
++ const key=filmSegmentKey(request,args,row.index),old=await env.BUCKET.get(key),saved=old&&await old.json();
++ if(operation==='read'){
++  if(!saved||saved.receipt.segmentFingerprint!==row.segmentFingerprint)throw Error('Exact film segment not attached');
++  const bytes=Uint8Array.from(atob(saved.base64),c=>c.charCodeAt(0));if(await renderHash(bytes)!==saved.receipt.sha256)throw Error('Segment bytes differ from saved receipt');
++  if(!Number.isSafeInteger(args.offset)||args.offset<0||args.offset>=bytes.length||!Number.isSafeInteger(args.length)||args.length<1||args.length>262144)throw Error('Request a bounded 256 KiB playback range');
++  const chunk=bytes.slice(args.offset,args.offset+args.length);let binary='';for(let i=0;i<chunk.length;i+=8192)binary+=String.fromCharCode(...chunk.subarray(i,i+8192));
++  return {source,receipt:saved.receipt,offset:args.offset,bytes:chunk.length,rangeSha256:await renderHash(chunk),base64:btoa(binary),originalBytesVerified:true};
++ }
++ if(args.segmentFingerprint!==row.segmentFingerprint||typeof args.base64!=='string'||args.base64.length>16*1024*1024||!/^[A-Za-z0-9+/]+={0,2}$/.test(args.base64))throw Error('Exact segment fingerprint and at most 12 MiB of MP4 bytes required');
++ const bytes=Uint8Array.from(atob(args.base64),c=>c.charCodeAt(0)),sha256=await renderHash(bytes);if(bytes.length>12*1024*1024||sha256!==args.sha256)throw Error('Segment byte size/hash mismatch');
++ const details=inspectRenderMp4(bytes,row.plan),e=args.decodeEvidence;
++ if(!e||e.fullDecode!==true||e.decoder!=='ffmpeg'||e.mediaSha256!==sha256||e.frames!==row.frames||e.fingerprint!==row.segmentFingerprint)throw Error('Exact segment full-decode evidence required');
++ if(row.plan.audio==='verified-audio-mix-48k'){
++  const active=audioLanes.flatMap(l=>row.plan.tracks[l].filter(c=>c.audioAssetId&&!c.muted));
++  if(e.mixedAudio!==true||!Array.isArray(e.audioSources)||active.some(c=>!e.audioSources.some(a=>a.audioAssetId===c.audioAssetId&&a.sha256===c.sha256&&a.fullDecode===true)))throw Error('Exact overlapping audio-source evidence required');
++ }
++ if(saved){if(saved.receipt.sha256!==sha256||saved.receipt.segmentFingerprint!==row.segmentFingerprint||await renderHash(Uint8Array.from(atob(saved.base64),c=>c.charCodeAt(0)))!==sha256)throw Error('Segment slot is immutable; choose a new exact plan');return {source,receipt:saved.receipt,alreadyAttached:true,originalBytesVerified:true};}
++ const receipt={schema:'plotpickle.film-segment-receipt.v1',planFingerprint:prepared.fingerprint,segmentFingerprint:row.segmentFingerprint,index:row.index,startFrame:row.startFrame,endFrameExclusive:row.endFrameExclusive,frames:row.frames,fps:24,width:details.width,height:details.height,sha256,bytes:bytes.length,fullDecodeReported:true,editorialDraftOnly:true};
++ const result=await env.BUCKET.put(key,JSON.stringify({receipt,base64:args.base64}),{onlyIf:{etagDoesNotMatch:'*'},httpMetadata:{contentType:'application/json'}});if(!result)throw Error('Segment write conflict; reread first');
++ const back=await env.BUCKET.get(key),read=back&&await back.json();if(!read||JSON.stringify(read.receipt)!==JSON.stringify(receipt)||await renderHash(Uint8Array.from(atob(read.base64),c=>c.charCodeAt(0)))!==sha256)throw Error('Segment independent readback differs');
++ return {source,receipt,alreadyAttached:false,originalBytesVerified:true,joinedExportVerified:false,nativePpfModified:false};
++}
++
++// Read-only full-film export handoff: every exact segment is independently
++// reopened, hashed and checked against its current native timeline range.
++async function prepareFilmJoin(request,env,args){
++ recordsExactArgs(args,['projectId','ppfSha256','sourceRevision','expectedTimelineRevision','fingerprint','seconds']);
++ const {state,prepared,rows}=await filmSegmentPlan(request,env,args,true);
++ const segments=[];
++ for(const row of rows){
++  const o=await env.BUCKET.get(filmSegmentKey(request,args,row.index)),saved=o&&await o.json(),r=saved?.receipt;
++  if(!r||r.segmentFingerprint!==row.segmentFingerprint||r.planFingerprint!==prepared.fingerprint||r.index!==row.index||r.startFrame!==row.startFrame||r.endFrameExclusive!==row.endFrameExclusive||r.frames!==row.frames||r.fullDecodeReported!==true)throw Error('Segment '+row.index+' missing or its source receipt changed');
++  const bytes=Uint8Array.from(atob(saved.base64),c=>c.charCodeAt(0));if(bytes.length!==r.bytes||await renderHash(bytes)!==r.sha256)throw Error('Segment '+row.index+' original bytes changed');
++  inspectRenderMp4(bytes,row.plan);
++  segments.push({index:row.index,startFrame:row.startFrame,endFrameExclusive:row.endFrameExclusive,frames:row.frames,sha256:r.sha256,bytes:r.bytes,segmentFingerprint:row.segmentFingerprint,fps:24,width:r.width,height:r.height});
++ }
++ const join={schema:'plotpickle.film-join-plan.v1',source:{projectId:args.projectId,ppfSha256:args.ppfSha256,sourceRevision:args.sourceRevision,timelineRevision:state.timeline.revision,fingerprint:prepared.fingerprint,seconds:args.seconds},totalFrames:prepared.plan.totalFrames,fps:24,width:prepared.plan.width||1920,height:prepared.plan.height||1080,audio:prepared.plan.audio,segments};
++ const joinFingerprint=await renderHash(new TextEncoder().encode(JSON.stringify(join)));
++ return {join,joinFingerprint,originalSegmentsReadbackVerified:true,joinedExportVerified:false,nativePpfModified:false};
++}
++
+ async function renderCall(name,args,request,env){
+  authorizeStudio(request);
+  if(name==='studio_attach_render')return attachRender(request,env,args);
+@@ -2159,6 +2320,17 @@
+ }
+ for(const write of [false,true]){const properties={projectId:{type:'string'},ppfSha256:{type:'string',pattern:'^[a-f0-9]{64}$'},sourceRevision:{type:'integer'},expectedRevision:{type:'integer'},expectedTimelineRevision:{type:'integer'},...(write?{fingerprint:{type:'string',pattern:'^[a-f0-9]{64}$'},confirmed:{type:'boolean',const:true}}:{})};STUDIO_TOOLS.push({name:write?'studio_checkpoint_history':'studio_check_history_checkpoint',title:write?'Archive exact private undo history':'Check bounded private undo history',description:write?'Explicit reviewed source-pinned private checkpoint, immutable exact archive before CAS active history. No screenplay, review or film change.':'Read exact current bounded history count and checkpoint fingerprint; no writes.',inputSchema:{type:'object',properties,required:Object.keys(properties),additionalProperties:false},annotations:{readOnlyHint:!write,destructiveHint:false,openWorldHint:false},_meta:{ui:{visibility:['app']}}});}
+ for(const write of [false,true]){const properties={projectId:{type:'string'},ppfSha256:{type:'string',pattern:'^[a-f0-9]{64}$'},sourceRevision:{type:'integer'},expectedRevision:{type:'integer'},expectedTimelineRevision:{type:'integer'},block:{type:'integer',minimum:1,maximum:24},...(write?{confirmed:{type:'boolean',const:true},clips:{type:'array',minItems:1,maxItems:4,items:{type:'object',properties:{engineShot:{type:'integer',minimum:1,maximum:2400},sha256:{type:'string',pattern:'^[a-f0-9]{64}$'},durationFrames:{type:'integer',minimum:1,maximum:7200}},required:['engineShot','sha256','durationFrames'],additionalProperties:false}}}:{})};STUDIO_TOOLS.push({name:write?'studio_continue_film_picture':'studio_check_continue_film_picture',title:write?'Continue verified film picture':'Check later verified film stills',description:write?'Explicit creator-confirmed continuation, strict source order, prior timeline and PPF preserved. Up to four current locked stills.':'Read exact current source and later independently verified candidate stills. No writes.',inputSchema:{type:'object',properties,required:Object.keys(properties),additionalProperties:false},annotations:{readOnlyHint:!write,destructiveHint:false,openWorldHint:false},_meta:{ui:{visibility:['app']}}});}
++for(const write of [false,true]){
++ const properties={projectId:{type:'string'},ppfSha256:{type:'string',pattern:'^[a-f0-9]{64}$'},sourceRevision:{type:'integer'},expectedRevision:{type:'integer'},expectedTimelineRevision:{type:'integer'},block:{type:'integer',minimum:1,maximum:24},clips:{type:'array',minItems:1,maxItems:113,items:{type:'object',properties:{engineShot:{type:'integer',minimum:1,maximum:2400},sha256:{type:'string',pattern:'^[a-f0-9]{64}$'},durationFrames:{type:'integer',minimum:1,maximum:7200}},required:['engineShot','sha256','durationFrames'],additionalProperties:false}},audio:{type:'array',maxItems:113,items:{type:'object',properties:{audioAssetId:{type:'string'},sha256:{type:'string',pattern:'^[a-f0-9]{64}$'},lane:{type:'string',enum:['dialogue','foley','ambience','music']},startFrame:{type:'integer',minimum:0},durationFrames:{type:'integer',minimum:1},sourceInFrame:{type:'integer',minimum:0},gainDb:{type:'number',minimum:-60,maximum:12}},required:['audioAssetId','sha256','lane','startFrame','durationFrames','sourceInFrame','gainDb'],additionalProperties:false}},...(write?{confirmed:{type:'boolean',const:true},fingerprint:{type:'string',pattern:'^[a-f0-9]{64}$'}}:{})};
++ STUDIO_TOOLS.push({name:write?'studio_commit_cloud_scene_pass':'studio_preview_cloud_scene_pass',title:write?'Save reviewed Scene Pass':'Preview Scene Pass',description:write?'Only after the creator explicitly confirms the exact previously previewed fingerprint. One guarded transaction locks selected registered original images and audio and appends them to the existing draft. No generation or original PPF mutation.':'Preview exact registered originals and sound placements, verify bytes and existing timeline. No writes or approval.',inputSchema:{type:'object',properties,required:Object.keys(properties),additionalProperties:false},annotations:{readOnlyHint:!write,destructiveHint:false,openWorldHint:false},_meta:{ui:{visibility:['app','model']}}});
++}
++for(const op of ['plan','attach','read']){
++ const pin={projectId:{type:'string'},ppfSha256:{type:'string',pattern:'^[a-f0-9]{64}$'},sourceRevision:{type:'integer'},expectedTimelineRevision:{type:'integer'},fingerprint:{type:'string',pattern:'^[a-f0-9]{64}$'},seconds:{type:'integer',enum:[15,30,45,60,75,90,120]}};
++ const properties={...pin,...(op==='plan'?{}:{index:{type:'integer',minimum:1}}),...(op==='attach'?{segmentFingerprint:{type:'string',pattern:'^[a-f0-9]{64}$'},sha256:{type:'string',pattern:'^[a-f0-9]{64}$'},base64:{type:'string',maxLength:16777216},decodeEvidence:{type:'object',properties:{fullDecode:{type:'boolean',const:true},decoder:{type:'string',const:'ffmpeg'},mediaSha256:{type:'string'},frames:{type:'integer'},fingerprint:{type:'string'},mixedAudio:{type:'boolean'},audioSources:{type:'array',items:{type:'object',properties:{audioAssetId:{type:'string'},sha256:{type:'string'},fullDecode:{type:'boolean'}},required:['audioAssetId','sha256','fullDecode'],additionalProperties:false}}},required:['fullDecode','decoder','mediaSha256','frames','fingerprint'],additionalProperties:false}}:op==='read'?{offset:{type:'integer',minimum:0},length:{type:'integer',minimum:1,maximum:262144}}:{})};
++ STUDIO_TOOLS.push({name:'studio_'+op+'_film_segment',title:op==='plan'?'Plan film segments':op==='attach'?'Attach exact film segment':'Read film segment playback range',description:op==='plan'?'Plan current exact 24-fps film segments and report storage state. No render or writes.':op==='attach'?'Save exact private editorial MP4 segment, independently verify bytes, frame count, source and decode evidence. Does not approve film or create a joined export.':'Read bounded verified segment bytes for current private source playback.',inputSchema:{type:'object',properties,required:Object.keys(properties),additionalProperties:false},annotations:{readOnlyHint:op!=='attach',destructiveHint:false,openWorldHint:false},_meta:{ui:{visibility:['app','model']}}});
++}
++STUDIO_TOOLS.push({name:'studio_prepare_film_join',title:'Prepare exact full-film export',description:'Reopen and independently verify every current attached segment, preserve exact order/timing and return source-pinned join manifest. No writes, generation or claim of a completed joined file. Render and full-decode the joined draft in an authorized media runtime.',inputSchema:{type:'object',properties:{projectId:{type:'string'},ppfSha256:{type:'string',pattern:'^[a-f0-9]{64}$'},sourceRevision:{type:'integer'},expectedTimelineRevision:{type:'integer'},fingerprint:{type:'string',pattern:'^[a-f0-9]{64}$'},seconds:{type:'integer',enum:[15,30,45,60,75,90,120]}},required:['projectId','ppfSha256','sourceRevision','expectedTimelineRevision','fingerprint','seconds'],additionalProperties:false},annotations:{readOnlyHint:true,destructiveHint:false,openWorldHint:false},_meta:{ui:{visibility:['app','model']}}});
++STUDIO_TOOLS.push({name:'studio_film_progress',title:'Resume saved film progress',description:'Read recorded current project counts, last placed picture, latest Scene Pass receipt and exact source pin. Space originals, native PPF locks and playable bytes are separate. No writes or generation.',inputSchema:{type:'object',properties:{projectId:{type:'string'},ppfSha256:{type:'string',pattern:'^[a-f0-9]{64}$'},sourceRevision:{type:'integer'}},required:['projectId','ppfSha256','sourceRevision'],additionalProperties:false},annotations:{readOnlyHint:true,destructiveHint:false,openWorldHint:false},_meta:{ui:{visibility:['app','model']}}});
+ STUDIO_TOOLS.push({name:'studio_append_block_picture',title:'Append verified stills to existing Block picture',description:'Explicit creator-confirmed append of up to four exact later working-copy stills to an independently locked existing same-Block cut. Preserve all prior clips, frames, audio, reviews and raw PPF. Original render is preserved but becomes stale.',inputSchema:{type:'object',properties:{projectId:{type:'string'},ppfSha256:{type:'string'},sourceRevision:{type:'integer'},expectedRevision:{type:'integer'},expectedTimelineRevision:{type:'integer'},block:{type:'integer',minimum:1,maximum:24},confirmed:{type:'boolean',const:true},clips:{type:'array',minItems:1,maxItems:4,items:{type:'object',properties:{engineShot:{type:'integer',minimum:1,maximum:2400},sha256:{type:'string',pattern:'^[a-f0-9]{64}$'},durationFrames:{type:'integer',minimum:1,maximum:7200}},required:['engineShot','sha256','durationFrames'],additionalProperties:false}}},required:['projectId','ppfSha256','sourceRevision','expectedRevision','expectedTimelineRevision','block','confirmed','clips'],additionalProperties:false},annotations:{readOnlyHint:false,destructiveHint:false,openWorldHint:false},_meta:{ui:{visibility:['app']}}});
+ STUDIO_TOOLS.push({name:'studio_edit_block_picture',title:'Edit single Block picture timing',description:'Explicit saved Block still timing or matching undo; original source, audio and approval unchanged.',inputSchema:{type:'object',properties:{projectId:{type:'string'},ppfSha256:{type:'string'},sourceRevision:{type:'integer'},expectedRevision:{type:'integer'},block:{type:'integer'},operation:{type:'string',enum:['set-duration','undo']},confirmed:{type:'boolean',const:true},clipId:{type:'string'},mediaSha256:{type:'string'},durationFrames:{type:'integer',minimum:1,maximum:7200}},required:['projectId','ppfSha256','sourceRevision','expectedRevision','block','operation','confirmed'],additionalProperties:false},annotations:{readOnlyHint:false,destructiveHint:false,openWorldHint:false},_meta:{ui:{visibility:['app']}}});
+ {
+@@ -2234,6 +2406,10 @@
+  if(name==='open_studio_review_editor'){const {state}=await readState(request,env);return {...decorate(state),initialView:'workspace',workspaceFallback:workspaceFallback('review',env.PLOTPICKLE_WORKSPACE_ORIGIN)};}
+  if(name==='studio_check_history_checkpoint')return historyCheckpointCall(request,env,args,false);
+  if(name==='studio_checkpoint_history')return historyCheckpointCall(request,env,args,true);
++ if(name==='studio_preview_cloud_scene_pass'||name==='studio_commit_cloud_scene_pass')return cloudScenePass(request,env,args,name==='studio_commit_cloud_scene_pass');
++ if(['studio_plan_film_segment','studio_attach_film_segment','studio_read_film_segment'].includes(name))return cloudFilmSegment(request,env,args,name.split('_')[1]);
++ if(name==='studio_prepare_film_join')return prepareFilmJoin(request,env,args);
++ if(name==='studio_film_progress')return cloudFilmProgress(request,env,args);
+  if(name==='studio_check_continue_film_picture')return continueFilm(request,env,args,false);
+  if(name==='studio_continue_film_picture')return continueFilm(request,env,args,true);
+  if(name==='studio_append_block_picture')return appendBlockPicture(request,env,args);

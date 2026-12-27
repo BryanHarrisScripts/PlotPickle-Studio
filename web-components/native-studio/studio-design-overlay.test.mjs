@@ -5,7 +5,7 @@ import {Script} from 'node:vm';
 import panel from './native-panel.mjs';
 import {augmentNativePanel} from './wardrobe-native-overlay.mjs';
 import {augmentIntegratedLearnPanel} from './integrated-learn-overlay.mjs';
-import {studioDesignGroups} from './studio-design-overlay.mjs';
+import {studioDesignGroups,studioDesignSubtitles,studioDesignSubtitle} from './studio-design-overlay.mjs';
 const html=augmentIntegratedLearnPanel(augmentNativePanel(panel));
 test('approved grouped navigation is exact; every old route survives and Home is unchanged',()=>{
  const config=JSON.parse(readFileSync(new URL('../../config/surface-navigation.v2.json',import.meta.url),'utf8'));
@@ -24,4 +24,19 @@ test('actual integrated HTML compiles and adds only scoped new native surfaces',
  assert.match(html,/No remote link, password, expiration or revocation/);
  assert.match(html,/Use ChatGPT's own conversation and composer/);
  assert.match(html,/ppAssetsDrawer\{height:100%;width:100%\}/);
+});
+
+test('only loaded Design views have the five approved subtitles; Home and all other views stay plain',()=>{
+ const contract=JSON.parse(readFileSync(new URL('../../config/surface-navigation.v2.json',import.meta.url),'utf8'));
+ assert.deepEqual(studioDesignSubtitles,contract.designSubtitles);
+ assert.deepEqual(studioDesignSubtitles,{Lookbook:'PicklePalette',Characters:'PicklePsyche',Wardrobe:'PickleStyle',World:'PickledWorld',Storyboard:'PickleProof'});
+ for(const [view,subtitle] of Object.entries(studioDesignSubtitles)){assert.equal(studioDesignSubtitle(view,true),subtitle);assert.equal(studioDesignSubtitle(view,false),'');assert.ok(html.includes(subtitle))}
+ for(const view of ['Home','Story','Structure','Bible','Treatment','Screenplay','Motion','Editor','Voices','Foley','Music','Posters','Pitch','Export','Learn','Library','Plugins','Reports'])assert.equal(studioDesignSubtitle(view,true),'');
+ assert.match(html,/id="ppDesignSubtitle" class="pp-design-subtitle" hidden/);
+ assert.match(html,/node\.textContent=oe&&ue\?subtitle:""/);
+ assert.match(html,/if\(e==="Export \/ Package"\)e="Export"/);
+ assert.match(html,/<h2>Export<\/h2>/);
+ assert.match(html,/\['Story','Structure','Bible','Treatment','Screenplay'\]\.includes\(v\)\?v:'Writing Craft Lab'/);
+ assert.deepEqual(studioDesignGroups.find(([g])=>g==='Design')[1],['Lookbook','Characters','Wardrobe','World','Storyboard']);
+ assert.deepEqual(studioDesignGroups.find(([g])=>g==='Make')[1],['Motion']);
 });

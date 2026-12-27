@@ -21,10 +21,10 @@ class SurfaceNavigationTest(unittest.TestCase):
                          [card["label"] for card in contract["cards"]])
         expected = {
             "Develop": "Story (First Read), Structure, Bible, Treatment, Screenplay",
-            "Design": "Lookbook, Characters, Wardrobe, World",
-            "Make": "Storyboard, Motion",
+            "Design": "Lookbook, Characters, Wardrobe, World, Storyboard",
+            "Make": "Motion",
             "Edit": "Editor, Voices, Foley, Music",
-            "Share": "Posters, Pitch, Export / Package",
+            "Share": "Posters, Pitch, Export",
         }
         self.assertEqual(dict(re.findall(r"│   [├└]── (Develop|Design|Make|Edit|Share): (.+)", sitemap)), expected)
         self.assertIn("native ChatGPT conversation alongside the workspace", sitemap)
@@ -61,16 +61,16 @@ class SurfaceNavigationTest(unittest.TestCase):
         self.assertIn("Open Studio Home", installed)
         self.assertIn("continue in chat", installed)
         self.assertNotRegex(readme, r"https://plotpickle\.com/(?:studio|home)\b")
-        self.assertIn("**3.0.15 developer preview**", readme)
-        self.assertIn("**PlotPickle Studio 3.0.15** is the current service version", readme)
-        self.assertNotIn("Unpublished 3.0.15", readme)
-        self.assertEqual(readme.count("/releases/download/v3.0.15"), 4)
+        self.assertIn("**3.0.16 developer preview**", readme)
+        self.assertIn("**PlotPickle Studio 3.0.16** is the current service version", readme)
+        self.assertNotIn("Unpublished 3.0.16", readme)
+        self.assertEqual(readme.count("/releases/download/v3.0.16"), 4)
         self.assertIn("/releases/tag/v3.0.14-preview.1", readme)
         self.assertNotIn("/releases/download/v3.0.14", readme)
         for path in ("plotpickle-developer-architecture", "plotpickle-studio-architecture-workflow",
                      "plotpickle-creative-workflow"):
             svg = (ROOT / "assets" / (path+".svg")).read_text(encoding="utf-8")
-            self.assertIn("3.0.15", svg)
+            self.assertIn("3.0.16", svg)
             self.assertNotIn("3.0.14", svg)
 
     def test_cloud_preview_and_legacy_downloads_are_distinct(self):
@@ -81,9 +81,9 @@ class SurfaceNavigationTest(unittest.TestCase):
         self.assertIn("A fresh independent Plus-account cloud installation has NOT been verified", readme)
         self.assertIn("v3.0.1-preview.1", readme)
         self.assertIn("116 lessons, 17 topics and 51 skills", readme)
-        for asset in ("PlotPickle-Studio-3.0.15.zip", "PlotPickle-Studio-3.0.15-cloud-install-kit-preview.zip",
+        for asset in ("PlotPickle-Studio-3.0.16.zip", "PlotPickle-Studio-3.0.16-cloud-install-kit-preview.zip",
                       "SHA256SUMS.txt", "SHA256SUMS-cloud-install-kit-preview.txt"):
-            self.assertEqual(readme.count("/releases/download/v3.0.15-preview.1/"+asset+")"), 1)
+            self.assertEqual(readme.count("/releases/download/v3.0.16-preview.1/"+asset+")"), 1)
         self.assertIn("stable public release remains 3.0.0", readme)
         self.assertIn("does **not** create the new private cloud app", readme)
 

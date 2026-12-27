@@ -1,5 +1,10 @@
 # PlotPickle Studio — Version Archive
 
+## [3.0.16 hosted Studio and developer preview](releases/3.0.16-preview/README.md)
+
+- Continue Film now supports exact source-linked storyboard batch registration (up to 113 new originals), one reviewed manifest authorization, resumable verified staging and atomic registration. Registration does not lock pictures or edit the timeline. Review exact selected scene holds across Blocks, then separately approve and save the scene once, preserving prior picture, sound, source and history. The current verified 24 fps limit remains 14,400 frames (10 minutes). Attach independently decoded/hash-verified short MP4 segments, play each with native or bounded decoder fallback, and prepare the source-pinned full-film export in Elara. Cloud retrieval and a verified private Space MP4 were demonstrated on a synthetic 8:45 film. Direct desktop file chooser and host download may be unavailable; transfer existing originals in conversation and use verified cloud export instead. No final approval, automatic generation, rewrite, new paid service, or native PPF changes.
+- Retains 51 skills, 116 lessons and 17 topics. Stable public release remains 3.0.0; independent-account installation remains unverified.
+
 ## [3.0.15 hosted Studio and developer preview](releases/3.0.15-preview/README.md)
 
 - Continue Film in the existing Editor: review exact later creator-locked working-copy stills, explicitly confirm their timings, and append across Blocks without moving existing picture or sound. Source and native PPF unchanged. An explicitly confirmed immutable private history checkpoint preserves earlier undo entries rather than discarding them; unrelated picture boundaries cannot be silently undone. Short segment review plans carry exact source, timeline and frame boundaries. They are planned, not rendered: actual local/private segment media requires independent byte and decode verification. Multipart native attachment is not supported. Existing same-Block workflow, six-card Home and eighteen loaded-story routes remain intact.
