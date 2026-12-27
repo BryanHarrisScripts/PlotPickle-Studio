@@ -3,7 +3,10 @@ import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {deflateSync} from 'node:zlib';
 import {pathToFileURL} from 'node:url';
-import {resolve} from 'node:path';
+import {resolve,join} from 'node:path';
+import {mkdtempSync,writeFileSync,readFileSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {spawnSync} from 'node:child_process';
 const root=process.env.PLOTPICKLE_STORAGE_30MIN_KIT;
 if(!root)throw Error('Set PLOTPICKLE_STORAGE_30MIN_KIT to staged isolated 30-minute fixture');
 const load=p=>import(pathToFileURL(resolve(root,p)).href);
@@ -71,5 +74,57 @@ test('30-minute source-backed synthetic timeline, 388 registrations/387 distinct
  assert.equal(short.segments.length,300);assert.equal(short.segments.reduce((a,s)=>a+s.frames,0),43200);
  assert.ok(short.segments.every(s=>s.plan.tracks.video.every(c=>c.sourceInFrame===0)));
  assert.equal(short.complete,false);assert.equal(short.joinedExportVerified,false);
- console.log(JSON.stringify({registered:388,placed:387,locked:387,uniqueOriginals:3,totalFrames:43200,75:24,6:300,nativeRenderPlanVerified:true,actualNativeRender:false,storageWrites:b.writes.length}));
+ // Real rendering + full decode + attach + exact range read-back for two
+ // consecutive source-pinned short segments in the isolated 30-min timeline.
+ const dir=mkdtempSync(join(tmpdir(),'plotpickle-317-native-segment-'));
+ for(const img of imgs)writeFileSync(join(dir,sha(img)+'.png'),img);
+ for(const segment of short.segments.slice(0,2)){
+  const inputs=segment.plan.tracks.video.map(c=>({clipId:c.id,path:join(dir,c.sha256+'.png')}));
+  const output=join(dir,'segment-'+segment.index+'.mp4');
+  const proc=spawnSync(process.execPath,[resolve('skills/plotpickle-editor/scripts/render-segment-317.mjs')],{input:JSON.stringify({segment,parentFingerprint:p.fingerprint,inputs,output}),encoding:'utf8',maxBuffer:16*1024*1024});
+  assert.equal(proc.status,0,proc.stderr);const rendered=JSON.parse(proc.stdout),bytes=readFileSync(output);
+  assert.equal(rendered.frames,144);assert.equal(rendered.sha256,sha(bytes));
+  const attached=await ok('studio_attach_film_segment',{...request,seconds:6,index:segment.index,segmentFingerprint:segment.segmentFingerprint,sha256:rendered.sha256,base64:bytes.toString('base64'),decodeEvidence:rendered.decodeEvidence});
+  assert.equal(attached.originalBytesVerified,true);
+  const fetched=await ok('studio_read_film_segment',{...request,seconds:6,index:segment.index,offset:0,length:bytes.length});
+  assert.equal(sha(Buffer.from(fetched.base64,'base64')),rendered.sha256);
+ }
+ const verifiedPartial=await ok('studio_plan_film_segment',{...request,seconds:6});
+ assert.equal(verifiedPartial.segments.filter(s=>s.status.startsWith('attached')).length,2);
+ assert.equal(verifiedPartial.complete,false);
+ await fail('studio_prepare_film_join',{...request,seconds:6});
+ assert.deepEqual(await ok('studio_get_state'),final);
+ if(process.env.PLOTPICKLE_STORAGE_30MIN_FULL==='1'){
+  const fullDir=mkdtempSync(join(tmpdir(),'plotpickle-317-native-30min-export-'));
+  for(const img of imgs)writeFileSync(join(fullDir,sha(img)+'.png'),img);
+  for(const segment of plan.segments){
+   const inputs=segment.plan.tracks.video.map(c=>({clipId:c.id,path:join(fullDir,c.sha256+'.png')}));
+   const output=join(fullDir,'segment-'+String(segment.index).padStart(3,'0')+'.mp4');
+   const proc=spawnSync(process.execPath,[resolve('skills/plotpickle-editor/scripts/render-segment-317.mjs')],{input:JSON.stringify({segment,parentFingerprint:p.fingerprint,inputs,output}),encoding:'utf8',maxBuffer:16*1024*1024});
+   assert.equal(proc.status,0,proc.stderr);const rendered=JSON.parse(proc.stdout),bytes=readFileSync(output);
+   assert.equal(rendered.frames,1800);assert.equal(rendered.sha256,sha(bytes));
+   const attached=await ok('studio_attach_film_segment',{...request,seconds:75,index:segment.index,segmentFingerprint:segment.segmentFingerprint,sha256:rendered.sha256,base64:bytes.toString('base64'),decodeEvidence:rendered.decodeEvidence});
+   assert.equal(attached.originalBytesVerified,true);
+   // Reconstruct the actual stored Studio bytes in bounded ranges, not merely the local render.
+   const pieces=[];for(let offset=0;offset<bytes.length;offset+=262144){
+    const part=await ok('studio_read_film_segment',{...request,seconds:75,index:segment.index,offset,length:Math.min(262144,bytes.length-offset)});
+    const piece=Buffer.from(part.base64,'base64');assert.equal(sha(piece),part.rangeSha256);pieces.push(piece);
+   }
+   assert.deepEqual(Buffer.concat(pieces),bytes);
+   console.log('Verified exact 75-second native segment '+segment.index+' / '+plan.segments.length);
+  }
+  const verified=await ok('studio_plan_film_segment',{...request,seconds:75});assert.equal(verified.complete,true);assert.equal(verified.joinedExportVerified,false);
+  const handoff=await ok('studio_prepare_film_join',{...request,seconds:75});assert.equal(handoff.originalSegmentsReadbackVerified,true);assert.equal(handoff.joinedExportVerified,false);
+  assert.equal(handoff.join.totalFrames,43200);assert.equal(handoff.join.segments.length,24);
+  const planFile=join(fullDir,'verified-native-join.json'),fullOutput=join(fullDir,'joined-30minute-draft.mp4');
+  writeFileSync(planFile,JSON.stringify(handoff.join));
+  const py=process.platform==='win32'?['py','-3.14']:['python3'];
+  const proc=spawnSync(py[0],[...py.slice(1),resolve('skills/plotpickle-editor/scripts/join_film_segments_317.py'),planFile,fullDir,fullOutput],{encoding:'utf8',maxBuffer:8*1024*1024});
+  assert.equal(proc.status,0,proc.stderr);const finalReceipt=JSON.parse(proc.stdout);
+  assert.equal(finalReceipt.frames,43200);assert.equal(finalReceipt.pictureFramesIdentical,true);assert.equal(finalReceipt.fullDecode,true);assert.equal(finalReceipt.width,1920);assert.deepEqual(await ok('studio_get_state'),final);
+  const evidence={...finalReceipt,actualNativeSourceLinkedSegments:24,sourceStatePreserved:true,joinFingerprint:handoff.joinFingerprint,fixtureDirectory:fullDir};
+  writeFileSync(join(fullDir,'verified-native-join-receipt.json'),JSON.stringify(evidence,null,2));
+  console.log('ACTUAL NATIVE 30 MINUTE EXPORT '+JSON.stringify({...evidence,segments:evidence.segments.length}));
+ }
+ console.log(JSON.stringify({registered:388,placed:387,locked:387,uniqueOriginals:3,totalFrames:43200,75:24,6:300,nativeRenderPlanVerified:true,actualNativeSegmentsRenderedAndAttached:2,fullNativeFilmRendered:false,storageWrites:b.writes.length}));
 });
