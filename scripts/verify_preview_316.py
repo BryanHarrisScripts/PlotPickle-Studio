@@ -41,7 +41,13 @@ def compare_public(published):
                 'published checksums differ: '+name)
 
 
-def validate_inputs(artifacts, record):
+def member_fingerprint(path):
+    with ZipFile(path) as z:
+        require(len(z.namelist()) == len(set(z.namelist())) and z.testzip() is None, 'duplicate or corrupt ZIP')
+        return sha(''.join(sha(z.read(n))+'  '+n+'\n' for n in sorted(z.namelist())).encode())
+
+
+def validate_inputs(artifacts, record, rebuild=False):
     require(record['version'] == VERSION and record['tag'] == TAG and record['stable'] == '3.0.0'
             and record['status'] == 'approved' and record['scope'] == 'hosted-studio-and-developer-preview'
             and record['testedSource'] == TESTED and record['testedPanelSha256'] == PANEL
@@ -50,7 +56,12 @@ def validate_inputs(artifacts, record):
             and record['independentAccountVerified'] is False and record['stableReleaseVerified'] is False
             and record['deploymentVerified'] is False, 'incorrect preview status, version or base')
     hashes = {name: sha((artifacts/name).read_bytes()) for name in CANDIDATE}
-    require(hashes == record['assets'], 'candidate differs from pinned preview bytes')
+    # Deflate bytes may differ across zlib versions. CI rebuild must match every
+    # uncompressed member; actual publishing still requires the pinned ZIP bytes.
+    require({n: member_fingerprint(artifacts/n) for n in (PORTABLE, CLOUD)}
+            == record['memberFingerprints'], 'candidate member bytes differ from pinned preview')
+    if not rebuild:
+        require(hashes == record['assets'], 'candidate differs from pinned preview bytes')
     for name, checksum in [(PORTABLE, 'SHA256SUMS.txt'), (CLOUD, SUM)]:
         require((artifacts/checksum).read_bytes() == (hashes[name]+'  '+name+'\n').encode(),
                 'checksum does not describe this candidate: '+name)
@@ -128,10 +139,10 @@ def validate_members(artifacts, published):
                 'lessonCount': 116, 'topicCount': 17, 'sourceCount': 162}
 
 
-def validate(artifacts, published):
+def validate(artifacts, published, rebuild=False):
     record = strictly_json((PREVIEW/'preview-evidence.json').read_bytes())
     compare_public(published)
-    validate_inputs(artifacts, record)
+    hashes = validate_inputs(artifacts, record, rebuild)
     readme = (ROOT/'README.md').read_text(encoding='utf-8')
     _, stable_zip, stable_sum = release_paths(record['stable'])
     verify_readme(readme, record['stable'], stable_zip, stable_sum)
@@ -142,7 +153,7 @@ def validate(artifacts, published):
     require(all(readme.count(']('+ORIGIN+'/'+TAG+'/'+name+')') == 1 for name in CANDIDATE)
             and readme.count(ORIGIN+'/v'+VERSION) == 4, 'incorrect preview links')
     review = audit(ROOT, artifacts, VERSION, require_coordinated=True)
-    require(review['candidate'] == 'verified' and review['packageSha256'] == record['assets'][PORTABLE]
+    require(review['candidate'] == 'verified' and review['packageSha256'] == hashes[PORTABLE]
             and review['source'] == review['coordination'] == 'failed'
             and set(review['errors']) == {'source', 'coordination'}
             and 'README version drift' in review['errors']['source'],
@@ -159,9 +170,10 @@ if __name__ == '__main__':
     parser.add_argument('--artifacts', type=Path, default=ROOT/'dist')
     parser.add_argument('--compare-published', type=Path, required=True,
                         help='Directory with the immutable original v3.0.15-preview.1 files')
+    parser.add_argument('--rebuild', action='store_true', help='Only CI: verify exact members, not platform-specific compression')
     parser.add_argument('--report', type=Path)
     args = parser.parse_args()
-    result = json.dumps(validate(args.artifacts, args.compare_published), indent=2)+'\n'
+    result = json.dumps(validate(args.artifacts, args.compare_published, args.rebuild), indent=2)+'\n'
     if args.report:
         args.report.write_bytes(result.encode())
     print(result)
