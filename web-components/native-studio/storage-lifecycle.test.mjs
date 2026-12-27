@@ -55,3 +55,9 @@ test('checkpoint is exact metadata only, never a verified archive',async()=>{
  assert.equal(c.status,'metadata-only-not-archived');assert.equal(c.timeline.tracks.video[0].sha256,sha);
  await assert.rejects(prepareCheckpoint({manifest:m,pin:{...pin,timelineRevision:2},timeline,confirmed:true}));
 });
+import {summarizeNativeWorkspace} from './storage-lifecycle.mjs';
+test('native projection gives lower-bound verified bytes, not fake full inventory, quota or location evidence',()=>{
+ const workspace={source:pin,timeline:{fps:24,totalFrames:24,revision:1},shots:[{engineShot:1,sha256:sha,bytes:1024,storageVerified:true,verifiedHumanApproval:true},{engineShot:2,sha256:sha,bytes:1024,storageVerified:true,verifiedHumanApproval:false},{engineShot:3,sha256:'c'.repeat(64),bytes:3000,storageVerified:false}],audio:[],clips:{video:[{sha256:sha,engineShot:1}]},counts:{registeredMotion:2,approvedReferences:1}};
+ const s=summarizeNativeWorkspace(workspace);
+ assert.equal(s.registered.records,3);assert.equal(s.registered.unknownByteRecords,1);assert.equal(s.verified.verifiedUniqueBytes,1024);assert.equal(s.creatorLocked.records,1);assert.equal(s.timelinePlaced.records,1);assert.equal(s.capacity['my-computer'],null);assert.equal(s.archiveStatus,'not-verified');assert.equal(s.noWrites,true);
+});

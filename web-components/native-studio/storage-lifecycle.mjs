@@ -109,3 +109,25 @@ export async function prepareCheckpoint({manifest,pin,timeline,confirmed}){
  const record={schema:'plotpickle.portable-checkpoint.v1',pin:{...pin},manifestFingerprint:manifest.fingerprint,timeline:{fps:24,totalFrames:timeline.totalFrames,revision:timeline.revision,tracks},status:'metadata-only-not-archived'};
  return {...record,fingerprint:await hex(record)};
 }
+
+// Adapter to the existing authenticated native workspace projection. This is a
+// partial, read-only inventory of exactly the shot/audio records it exposes.
+// Do not turn a PPF reference, external location badge or asset count into bytes.
+export function summarizeNativeWorkspace(workspace){
+ const p=workspace?.source,t=workspace?.timeline;
+ assert(p&&t&&safeId(p.projectId)&&SHA.test(p.ppfSha256)&&isBytes(p.sourceRevision)&&isBytes(p.studioRevision)&&isBytes(t.revision)&&isBytes(t.totalFrames)&&t.fps===24&&Array.isArray(workspace.shots)&&Array.isArray(workspace.audio),'Verified native workspace projection required');
+ const pictures=workspace.shots.map(x=>{
+  assert(Number.isSafeInteger(x.engineShot)&&SHA.test(x.sha256)&&isBytes(x.bytes),'Invalid projected picture');
+  return {id:'picture:'+x.engineShot,kind:'picture',sha256:x.sha256,bytes:x.bytes,verified:x.storageVerified===true&&x.bytes>0,registered:true,locked:x.verifiedHumanApproval===true};
+ });
+ const audio=workspace.audio.map(x=>{
+  assert(safeId(x.id)&&SHA.test(x.sha256)&&isBytes(x.bytes)&&x.bytes>0,'Invalid projected audio');
+  return {id:'audio:'+x.id,kind:'audio',sha256:x.sha256,bytes:x.bytes,verified:true,registered:true,locked:null};
+ });
+ const clips=Object.entries(workspace.clips??{}).flatMap(([lane,list])=>{assert(Array.isArray(list),'Invalid projected clip lane');return list.map(x=>({...x,lane}))});
+ const rows=[...pictures,...audio],seen=new Map();
+ for(const r of rows){if(r.verified){assert(!seen.has(r.sha256)||seen.get(r.sha256)===r.bytes,'Projected same checksum has conflicting lengths');seen.set(r.sha256,r.bytes)}}
+ for(const r of rows){r.placed=r.kind==='picture'?clips.some(c=>c.lane==='video'&&c.sha256===r.sha256&&c.engineShot===Number(r.id.slice(8))):clips.some(c=>c.audioAssetId===r.id.slice(6)&&c.sha256===r.sha256)}
+ const stat=predicate=>{const a=rows.filter(predicate),known=new Map(a.filter(x=>x.verified).map(x=>[x.sha256,x.bytes]));return {records:a.length,verifiedUniqueBytes:sum([...known.values()]),unknownByteRecords:a.filter(x=>!x.verified).length}};
+ return {schema:'plotpickle.native-storage-readback.v1',pin:{projectId:p.projectId,ppfSha256:p.ppfSha256,sourceRevision:p.sourceRevision,studioRevision:p.studioRevision,timelineRevision:t.revision},totalFrames:t.totalFrames,inventoryScope:'verified projected pictures and audio only; motion, unused candidates, references, other locations and render scratch excluded',registered:stat(r=>r.registered),verified:stat(r=>r.verified),creatorLocked:stat(r=>r.locked===true),timelinePlaced:stat(r=>r.placed),reportedMotionRecords:workspace.counts?.registeredMotion??null,reportedReferenceRecords:workspace.counts?.approvedReferences??null,currentRender:t.attachedRender??null,capacity:{'chatgpt-space':null,'plotpickle-studio':null,'my-computer':null,'render-scratch':null},capacityStatus:'unknown: no current supported quota read',archiveStatus:'not-verified',noWrites:true};
+}
