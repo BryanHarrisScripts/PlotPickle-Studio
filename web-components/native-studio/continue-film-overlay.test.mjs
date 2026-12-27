@@ -48,3 +48,9 @@ test('timing sheet and batch intake remain read-only until their separate review
  const empty=editor.render({...d,clips:{video:[]}},'Editor');
  assert.doesNotMatch(empty,/data-film-timing/);assert.match(empty,/Import storyboard batch/);
 });
+
+ test('segment player preserves verified bytes and uses existing native decoder on HTML media failure',()=>{
+ const html=augmentIntegratedLearnPanel(augmentNativePanel(panel));
+ for(const x of ['data-film-decoder','playback unavailable','decoded first frame','player.onerror','player.onplaying','onSegmentEnded','decodeVideo:(container,bytes,active,ended)=>xg'])assert.ok(html.includes(x),x);
+ for(const m of html.matchAll(/<script(?:[^>]*)>([\s\S]*?)<\/script>/g))if(m[1].trim())new Script(m[1]);
+ });
