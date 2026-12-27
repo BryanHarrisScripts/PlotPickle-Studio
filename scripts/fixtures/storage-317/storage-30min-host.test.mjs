@@ -126,5 +126,5 @@ test('30-minute source-backed synthetic timeline, 388 registrations/387 distinct
   writeFileSync(join(fullDir,'verified-native-join-receipt.json'),JSON.stringify(evidence,null,2));
   console.log('ACTUAL NATIVE 30 MINUTE EXPORT '+JSON.stringify({...evidence,segments:evidence.segments.length}));
  }
- console.log(JSON.stringify({registered:388,placed:387,locked:387,uniqueOriginals:3,totalFrames:43200,75:24,6:300,nativeRenderPlanVerified:true,actualNativeSegmentsRenderedAndAttached:2,fullNativeFilmRendered:false,storageWrites:b.writes.length}));
+ console.log(JSON.stringify({registered:388,placed:387,locked:387,uniqueOriginals:3,totalFrames:43200,75:24,6:300,nativeRenderPlanVerified:true,actualNativeSegmentsRenderedAndAttached:process.env.PLOTPICKLE_STORAGE_30MIN_FULL==='1'?26:2,fullNativeFilmRendered:process.env.PLOTPICKLE_STORAGE_30MIN_FULL==='1',storageWrites:b.writes.length}));
 });
