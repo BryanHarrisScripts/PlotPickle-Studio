@@ -88,9 +88,20 @@ export function installContinueFilm(api,planner){
   const batchStatus=card.querySelector('[data-batch-status]');
   const setBatchNotice=message=>{batchNotice=message;if(batchStatus)batchStatus.textContent=message;};
   const digest=async b=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',b)),x=>x.toString(16).padStart(2,'0')).join('');
-  card.querySelector('[data-film-timing]')?.addEventListener('change',async event=>{
+  // Local files and optional private file libraries use one intake and validation path.
+  function bindFiles(kind,handler){
+   const input=card.querySelector('[data-'+kind+']');
+   if(!input)return;
+   input.addEventListener('change',event=>handler(Array.from(event.target.files??[])));
+   const host=api.host?.();
+   if(typeof host?.bindFilmFiles==='function')host.bindFilmFiles(kind,input,async files=>{
+    if(input.disabled||card.isConnected===false||key(api.snapshot())!==key(d)||api.view()!=='Editor')return;
+    await handler(files);
+   });
+  }
+  bindFiles('film-timing',async files=>{
    if(busy||batchRunning)return;
-   const file=event.target.files?.[0];if(!file)return;
+   const file=files?.[0];if(!file)return;
    const id=++epoch;busy=true;invalidate();rows=null;chosen={};
    const status=card.querySelector('[data-film-notice]');
    if(status)status.textContent='Checking timing against the saved source and registered originals…';
@@ -129,9 +140,9 @@ export function installContinueFilm(api,planner){
   });
   const batchCurrent=()=>key(api.snapshot())===key(d)&&api.view()==='Editor'&&card.isConnected!==false;
   const drawBatch=()=>{if(batchCurrent())api.render();};
-  card.querySelector('[data-batch-manifest]')?.addEventListener('change',async event=>{
+  bindFiles('batch-manifest',async files=>{
    if(batchRunning||busy)return;
-   const file=event.target.files?.[0];if(!file)return;
+   const file=files?.[0];if(!file)return;
    const id=++epoch;batchPreview=null;batchRef=null;batchFiles.clear();
    for(const e of card.querySelectorAll('[data-batch-confirm],[data-batch-resume]'))e.disabled=true;
    setBatchNotice('Checking the source and prior authorization…');
@@ -155,9 +166,9 @@ export function installContinueFilm(api,planner){
     drawBatch();
    }catch(e){if(batchCurrent()&&epoch===id){batchPreview=null;batchRef=null;setBatchNotice(e.message);drawBatch();}}
   });
-  card.querySelector('[data-batch-files]')?.addEventListener('change',async event=>{
+  bindFiles('batch-files',async files=>{
    if(batchRunning||busy||!batchPreview)return;
-   const files=Array.from(event.target.files??[]);if(!files.length)return;
+   if(!files?.length)return;
    const id=++epoch,selected=new Map(),expected=new Set(batchPreview.rows.map(x=>x.sha256));
    const action=card.querySelector('[data-batch-confirm],[data-batch-resume]');if(action)action.disabled=true;
    try{
