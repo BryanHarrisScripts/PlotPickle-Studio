@@ -43,6 +43,6 @@ For explicit shot handoff, reference-role review, interrupted motion recovery or
 
 For [Scene Pass](../plotpickle-editor/references/scene-pass.md), reopen existing originals, independently verify exact hashes and full decode and distinguish proposed candidates from registered and creator-locked assets. Reuse an exact imported candidate on retry; never regenerate or duplicate a placement.
 
-## Private storage checkpoint and archive relay (3.0.17 candidate)
+## Private storage checkpoint and archive relay (3.0.17)
 
 Use [Storage checkpoint and private archive relay](references/storage-checkpoint.md) only when the installed Studio exposes the exact checkpoint tools. Review the selected source and timeline, obtain explicit confirmation to create the immutable metadata checkpoint, then use the authorized account-scoped original ranges. A checkpoint is not an archive or a native restore. Desktop remains optional; do not silently route a Space destination to the desktop.
