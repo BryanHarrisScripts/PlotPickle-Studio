@@ -50,7 +50,29 @@ jobs:
           if [[ "$GITHUB_REF_TYPE" != "tag" && "${{ inputs.verify_preview_308 }}" != "true" ]] && [[ -f skills/plotpickle-creative/data/educational-screenplay-inventory.v1.json ]]; then
             index=skills/plotpickle-creative/data/educational-screenplay-inventory.v1.json
             pin=$(node -p "require('./$index').revision")
-            node scripts/screenplay-intelligence/build-pdf-inventory.mjs "$pin" "$index" --check-current
+            staged=education/screenplay-inventory.v1.json
+            if [[ -f "$staged" ]]; then
+              # Source-only archive intake may be ahead of the immutable released skill package.
+              # Validate the complete new tree and require every shipped record to match it.
+              # The separate release-sync job still verifies the exact published ZIP members.
+              staged_pin=$(node -p "require('./$staged').revision")
+              node scripts/screenplay-intelligence/build-pdf-inventory.mjs "$staged_pin" "$staged" --check-current
+              node --input-type=module - "$index" "$staged" <<'JS'
+          import assert from 'node:assert/strict';
+          import {readFileSync} from 'node:fs';
+          const [released, current] = process.argv.slice(2).map(p=>JSON.parse(readFileSync(p,'utf8')));
+          assert.equal(released.repository,current.repository);
+          assert.equal(released.directory,current.directory);
+          assert.equal(released.count,released.files.length);
+          assert.equal(current.count,current.files.length);
+          const lookup = new Map(current.files.map(row=>[row.path,row]));
+          assert.equal(lookup.size,current.count);
+          for (const record of released.files) assert.deepEqual(lookup.get(record.path),record,'Released record differs: '+record.path);
+          console.log('Verified '+released.count+' released index records against '+current.count+' current source records; immutable release checks remain required.');
+          JS
+            else
+              node scripts/screenplay-intelligence/build-pdf-inventory.mjs "$pin" "$index" --check-current
+            fi
           fi
       - name: Verify the connection and build the ZIP
         run: |
