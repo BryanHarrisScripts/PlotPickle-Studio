@@ -8,6 +8,7 @@ import {nativeLaunch} from './native-launch.mjs';
 import {learnClipTool,readLearnClip} from './native-learn-media.mjs';
 import {readLatestReport} from '../latest-screenplay-report.mjs';
 import {projectNativeWorkspace} from './native-engine-projection.mjs';
+import {summarizeNativeWorkspace} from './storage-lifecycle.mjs';
 import {readStoryboardV7Source} from '../storyboard-v7-source.mjs';
 import {nativeEntries as initial,nativeResource,registerNativeResources,registerNativeServer,registerNativeTool} from './native-registration.mjs';
 const readTool={name:'studio_native_workspace',title:'Read current native Studio workspace',description:'Read the current authenticated Studio project and original PPF projection. No source changes, catalogue switches or generation.',inputSchema:{type:'object',properties:{projectId:{type:'string'},ppfSha256:{type:'string'},sourceRevision:{type:'integer'},expectedRevision:{type:'integer'}},required:['projectId','ppfSha256','sourceRevision','expectedRevision'],additionalProperties:false},annotations:{readOnlyHint:true,destructiveHint:false,openWorldHint:false},_meta:{ui:{visibility:['app','model']}}};
@@ -175,6 +176,7 @@ export function createProductionNativeWorker(engine,panel){
     }
     const fresh=await callOriginal('studio_get_state');if(fresh.revision!==current.revision||fresh.project?.ppfSha256!==current.project?.ppfSha256)throw Error('Source changed during projection');
     const workspace=await projectNativeWorkspace(current,args,verifiedWorkingCopies);workspace.media=await playbackInventory(env?.BUCKET,uid,args,await readLibraryReferences(env?.BUCKET,uid,args));
+    try{workspace.storageSummary=summarizeNativeWorkspace(workspace)}catch{workspace.storageSummary=null}
     const hashBytes=async bytes=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))].map(x=>x.toString(16).padStart(2,'0')).join('');
     const profile=await readStoryboardV7Source({state:current,args,hashBytes});if(!profile.verified)throw Error('Original story profile verification failed');workspace.profile=profile;
     return rpc(id,{content:[{type:'text',text:'Original Studio source and current timeline projection verified.'}],structuredContent:{integrationMode:'production',workspace,nativePpfModified:false}});
