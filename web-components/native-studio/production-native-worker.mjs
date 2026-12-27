@@ -2,7 +2,7 @@ import {exportTool,handleExportTool} from './private-export-package.mjs';
 import {referenceTools,handleReferenceTool} from './wardrobe-reference-tools.mjs';
 import {playbackImportRoute,playbackInventory,readPlaybackChunk} from './library-playback.mjs';
 import {readLibraryReferences,libraryReferenceImport} from './library-references.mjs';
-// Same-installation MCP adapter for 3.0.17. Original Studio owns all storage.
+// Same-installation MCP adapter for 3.0.18. Original Studio owns all storage.
 // Existing non-native HTTP and MCP operations retain their original handlers.
 import {nativeLaunch} from './native-launch.mjs';
 import {learnClipTool,readLearnClip} from './native-learn-media.mjs';
@@ -169,7 +169,12 @@ export function createProductionNativeWorker(engine,panel){
     const current=await callOriginal('studio_get_state');
     if(current.revision!==args.expectedRevision)throw Error('Studio revision changed; refresh the catalogue');
     const verifiedWorkingCopies=new Set();
+    if(current.lastCloudScenePass?.resume||current.lastImageBatch?.batchId){
+     const proof=await callOriginal('studio_verified_scene_media',{...args,expectedTimelineRevision:current.timeline.revision});
+     for(const id of proof.verifiedWorkingCopies)verifiedWorkingCopies.add(id);
+    }
     for(const shot of current.shots?.filter(x=>x.origin==='studio-working-copy')??[]){
+     if(verifiedWorkingCopies.has(shot.workingCopyId))continue;
      const image=await callOriginal('studio_get_image',{shot:shot.shot});
      if(image.sha256!==shot.sha256||!/^data:image\/(png|webp);base64,/.test(image.dataUrl??''))throw Error('Working-copy original unavailable');
      const bytes=Uint8Array.from(atob(image.dataUrl.split(',')[1]),c=>c.charCodeAt(0)),hash=[...new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))].map(x=>x.toString(16).padStart(2,'0')).join('');

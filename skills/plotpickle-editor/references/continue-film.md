@@ -1,4 +1,4 @@
-# Continue Film — 3.0.16
+# Continue Film
 
 Use existing Editor with exact project identity, original source revision and SHA-256, Studio revision, timeline revision and active selection. Preserve source PPF, existing sound, picture and history. Never infer a lock or approval from a filename, a transfer or a previously approved image.
 
@@ -6,7 +6,15 @@ Use existing Editor with exact project identity, original source revision and SH
 Preview the exact source-linked batch manifest with `studio_preview_image_batch`; report exact new/existing/conflicting addresses, original hashes, and source passage IDs. After one explicit creator authorization, use `studio_begin_image_batch`, bounded `studio_stage_image_batch`, `studio_image_batch_status` and `studio_commit_image_batch`. Use only actual original bytes obtained through authorized Space, Library or selected local files; do not assume the app can browse Space directly. Stage no more than the declared per-request maximum; verify full decode and source hash, resume exact missing receipts, commit atomically once. Registration is separate from creator lock and timeline placement. Native local picker may be unavailable; use ChatGPT conversation with exact accessible originals instead. Do not generate replacement images to make a transfer succeed.
 
 ## Assemble scene
-Read exact later selected holds and separately reviewed audio placements with `studio_preview_cloud_scene_pass`; report picture timings, original/approval evidence, source, revised frame extent and prior edit/audio preservation. Approve only the exact scene in one explicit decision, then `studio_commit_cloud_scene_pass` with expected revisions and fingerprint. Independently reopen to distinguish registered, locked and timeline-placed originals. Stale earlier render stays but is not current. The current engine supports a bounded 14,400-frame edit at 24 fps; longer film support requires later milestones. Existing same-Block and prior cross-Block workflows remain available.
+Use **Editor → Continue Film → Check last save** before repeating an interrupted Scene Pass. Check the exact signed-in project, source hash, Studio revision, timeline revision, and placement plan. A timeout leaves the outcome unknown. Only the saved state and verified receipt establish success.
+
+On hosts with resumable Scene Pass, use `studio_plan_scene_save` for the structural review. Show the selected originals, addresses, durations, reviewed sound placements, prior cut and resulting length. You can prepare a sound candidate against its exact registered picture before locking it. Placing or locking it still requires the creator-approved original. Explain that file verification is pending. After a single explicit approval of this exact plan, use `studio_authorize_scene_save` with its plan ID and expected revisions. Never infer approval from a previous selection.
+
+Use `studio_find_scene_save` for the current pin or `studio_scene_save_status` for the recorded reference. On **Resume approved save**, use `studio_advance_scene_save` until the original checks are complete, then `studio_finish_scene_save`. Reopen the exact result and distinguish registration, lock and placement. No new creative approval is required to resume the same plan. Stop on changed source, state, or ambiguous identity.
+
+Wait for an active writer. Only after the server reports an interrupted write and reconciles the source, show `studio_review_scene_recovery` to the creator. Explain the precise effect. Only after separate explicit confirmation use `studio_recover_scene_save` with its exact repair ID. Older writers allow reconciliation of the observed cut only. Never directly clear a fence or automatically replay an old write.
+
+On earlier hosts keep `studio_preview_cloud_scene_pass` and `studio_commit_cloud_scene_pass` for small, reviewed scenes. Preserve the fingerprint, scope and explicit creator approval. Stop and reopen on interruption. Stale earlier render stays but is not current. The current engine supports a bounded 14,400-frame edit at 24 fps; longer film support requires later milestones. Existing same-Block and prior cross-Block workflows remain available.
 
 Use `studio_check_history_checkpoint` and a separate explicit creator confirmation before `studio_checkpoint_history` on the 100-entry guard. Preserve immutable exact history/account/source and CAS; do not silently prune, rewrite or undo unrelated picture inventory.
 
