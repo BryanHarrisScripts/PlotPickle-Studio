@@ -41,15 +41,20 @@ export function installContinueFilm(api,planner){
   const result=lastReceipt&&lastReceipt.projectId===d.pin.projectId&&lastReceipt.ppfSha256===d.pin.ppfSha256&&lastReceipt.studioRevision===d.pin.studioRevision?lastReceipt.message:'';
   let h='<article class="card pp-continue-film" data-continue-film><h2>Continue Film</h2><p class="dim">Keep your existing cut and sound. Select the next Block, review exact registered stills, then approve, lock and append the selected scene in one save. Same-Block editing remains below.</p><p role="status" data-film-notice>'+esc(notice||result||'Nothing changes until you confirm the selected append or history checkpoint.')+'</p>';
   if(hasPicture){h+='<label>Next Block <select data-film-block>'+Array.from({length:24},(_,i)=>'<option value="'+(i+1)+'" '+(block===i+1?'selected':'')+'>Block '+(i+1)+'</option>').join('')+'</select></label> <button type="button" data-film-action="check" '+(busy?'disabled':'')+'>Review next Block</button>';
+   h+='<label> Or load a timing sheet <input type="file" data-film-timing accept=".json,application/json" '+(busy||batchRunning?'disabled':'')+'></label><small>Use a picture-only JSON sheet pinned to this source, Studio revision and edit. Loading only selects registered originals for review.</small>';
    if(rows){h+='<p>Existing picture: '+format(rows.existingPictureFrames)+' · Blocks '+rows.existingBlocks.join(', ')+'</p>';
-   if(rows.candidates.length)h+='<div class="pp-film-candidates">'+rows.candidates.map(c=>{const v=chosen[c.engineShot];return '<div class="pp-film-candidate"><label><input type="checkbox" data-film-selected="'+c.engineShot+'" '+(v?.selected?'checked':'')+' '+(!(c.eligibleForScenePass??c.eligible)||busy?'disabled':'')+'> Mini-block '+c.miniBlock+' · Shot '+c.shot+' · '+esc(c.label)+'</label><label>Hold (frames, 24 fps) <input type="number" min="1" max="7200" step="1" value="'+esc(v?.durationFrames??72)+'" data-film-duration="'+c.engineShot+'" '+(!(c.eligibleForScenePass??c.eligible)||busy?'disabled':'')+'></label><small>'+esc(c.eligible?'Exact creator-locked original':c.eligibleForScenePass?'Registered original; approval required':'Not eligible: '+(c.reason||'Approval unverified'))+'</small><details><summary>Original SHA-256</summary><code>'+esc(c.sha256)+'</code></details></div>'}).join('')+'</div>';
+   if(rows.candidates.length)h+=(rows.fromSheet?'<details><summary>Inspect '+rows.candidates.length+' selected pictures and holds</summary>':'')+'<div class="pp-film-candidates">'+rows.candidates.map(c=>{const v=chosen[c.engineShot];return '<div class="pp-film-candidate"><label><input type="checkbox" data-film-selected="'+c.engineShot+'" '+(v?.selected?'checked':'')+' '+(!(c.eligibleForScenePass??c.eligible)||busy?'disabled':'')+'> Block '+(c.block??block)+' · Mini-block '+c.miniBlock+' · Shot '+c.shot+' · '+esc(c.label)+'</label><label>Hold (frames, 24 fps) <input type="number" min="1" max="7200" step="1" value="'+esc(v?.durationFrames??72)+'" data-film-duration="'+c.engineShot+'" '+(!(c.eligibleForScenePass??c.eligible)||busy?'disabled':'')+'></label><small>'+esc(c.eligible?'Exact creator-locked original':c.eligibleForScenePass?'Registered original; approval required':'Not eligible: '+(c.reason||'Approval unverified'))+'</small><details><summary>Original SHA-256</summary><code>'+esc(c.sha256)+'</code></details></div>'}).join('')+'</div>'+(rows.fromSheet?'</details>':'');
    else h+='<p>No later working-copy stills for this scope.</p>';
    h+='<p data-film-total></p><button type="button" data-film-action="scene-preview" '+(!valid()||busy?'disabled':'')+'>Review selected scene</button>';
    if(scenePreview)h+='<p>'+scenePreview.pictures.length+' exact stills · '+format(scenePreview.additionalFrames)+' added · '+format(scenePreview.totalFrames)+' total. Existing audio and prior edit stay intact.</p><button type="button" data-film-action="scene-save" '+(busy?'disabled':'')+'>Approve and save scene</button>';
    }
   }else h+='<p>Assemble the first Block picture using the existing Editor workflow below before continuing across Blocks.</p>';
-  h+='<details class="pp-film-batch" '+(batchPreview?'open':'')+'><summary>Import storyboard batch</summary><p>Review an exact source-linked manifest, select its original images, and register the whole batch with one authorization. Registration is not approval or a timeline edit. Elara can also do this in conversation using originals in Space.</p><label>Source-linked manifest <input type="file" accept="application/json,.json" data-batch-manifest '+(batchRunning?'disabled':'')+'></label><label>Original pictures <input type="file" accept="image/png,image/webp,.png,.webp" multiple data-batch-files '+(batchRunning?'disabled':'')+'></label><p role="status" data-batch-status>'+esc(batchNotice)+'</p>';
-  if(batchPreview)h+='<p>'+batchPreview.rows.length+' exact pictures · '+batchPreview.newPictures+' new · '+batchPreview.existingPictures+' already registered</p><button type="button" data-batch-confirm '+(batchRunning?'disabled':'')+'>Authorize and register batch</button> <button type="button" data-batch-resume '+(batchRunning?'disabled':'')+'>Resume confirmed batch</button>';
+  h+='<details class="pp-film-batch" '+(batchPreview||batchNotice?'open':'')+'><summary>Import storyboard batch</summary><p>Review an exact source-linked manifest, select its original images, and register the whole batch with one authorization. Registration is not approval or a timeline edit. Elara can also do this in conversation using originals in Space.</p><label>Source-linked manifest <input type="file" accept="application/json,.json" data-batch-manifest '+(batchRunning?'disabled':'')+'></label><label>Original pictures <input type="file" accept="image/png,image/webp,.png,.webp" multiple data-batch-files '+(batchRunning||!batchPreview?'disabled':'')+'></label><p role="status" data-batch-status>'+esc(batchNotice)+'</p>';
+  if(batchPreview){
+   h+='<p>'+batchPreview.rows.length+' exact pictures · '+batchPreview.newPictures+' new · '+batchPreview.existingPictures+' already registered · source r'+esc(d.pin.sourceRevision)+'</p>';
+   h+='<details><summary>Review picture addresses and source links</summary><ol>'+batchPreview.rows.map(x=>'<li>Block '+esc(x.block)+' · Mini-block '+esc(x.miniBlock)+' · Shot '+esc(x.shot)+' · '+esc(x.label)+' · '+esc(x.passageIds?.join(', '))+' · <code>'+esc(x.sha256)+'</code></li>').join('')+'</ol></details>';
+   h+=batchPreview.confirmed?'<button type="button" data-batch-resume '+(batchRunning?'disabled':'')+'>Resume confirmed batch</button>':'<button type="button" data-batch-confirm '+(batchRunning||batchPreview.newPictures>0&&!batchFiles.size?'disabled':'')+'>Authorize and register batch</button>';
+  }
   h+='</details>';
   h+='<details class="pp-film-checkpoint" '+(checkpoint?'open':'')+'><summary>Preserve edit history</summary><p>Only when needed, verify an immutable private checkpoint before continuing. Existing undo history is preserved; unrelated film boundaries cannot be silently undone.</p><button type="button" data-film-action="history" '+(busy?'disabled':'')+'>Check edit history</button>';
   if(checkpoint)h+='<p>'+checkpoint.entryCount+' saved undo entries ready for immutable archive. Current cut and approvals remain unchanged.</p><label><input type="checkbox" data-history-confirm> I confirm this exact private checkpoint.</label><button type="button" disabled data-film-action="checkpoint">Save verified checkpoint</button>';
@@ -58,7 +63,7 @@ export function installContinueFilm(api,planner){
   return h+'</article>';
  }
  async function perform(d,action,button){
-  if(busy||key(api.snapshot())!==key(d)||api.view()!=='Editor')return;const id=++epoch;busy=true;button.disabled=true;const status=$('[data-film-notice]');if(status)status.textContent='Checking the current source and exact revision.';
+  if(busy||batchRunning||key(api.snapshot())!==key(d)||api.view()!=='Editor')return;const id=++epoch;busy=true;button.disabled=true;const status=$('[data-film-notice]');if(status)status.textContent='Checking the current source and exact revision.';
   try{
    if(action==='check'){const r=await call('studio_check_continue_film_picture',{...pin(d),block});if(!active(d,id))return;if(!same(r.source,d)||r.source.block!==block)throw Error('Continuation source changed; re-open Editor');rows=r;scenePreview=null;chosen=Object.fromEntries(r.candidates.map(c=>[c.engineShot,{engineShot:c.engineShot,sha256:c.sha256,durationFrames:72,selected:false}]));authorization=false;notice='Review the exact stills and durations. No change saved.'}
    if(action==='scene-preview'){if(!valid())throw Error('Select exact registered stills first');const r=await call('studio_preview_cloud_scene_pass',{...pin(d),block,clips:clips(),audio:[]});if(!active(d,id))return;if(!same(r.source,d)||!(/^[a-f0-9]{64}$/.test(r.fingerprint))||r.pictures.length!==clips().length||r.priorPictureFrames!==rows.existingPictureFrames)throw Error('Scene preview source changed');scenePreview=r;notice='Review the exact selected scene, then approve and save. No changes yet.'}
@@ -73,30 +78,152 @@ export function installContinueFilm(api,planner){
  function mount(d,view){
   if(view!=='Editor'||!d)return;reset(d);const card=$('[data-continue-film]');if(!card)return;
   const update=()=>{const selected=clips(),total=selected.reduce((n,c)=>n+(Number.isSafeInteger(c.durationFrames)?c.durationFrames:0),0),text=card.querySelector('[data-film-total]'),confirm=card.querySelector('[data-film-confirm]'),append=card.querySelector('[data-film-action="append"]'),preview=card.querySelector('[data-film-action="scene-preview"]'),save=card.querySelector('[data-film-action="scene-save"]');if(text)text.textContent=selected.length+' selected · '+format(total)+' additional · '+format((rows?.existingPictureFrames||0)+total)+' total';if(confirm){confirm.checked=authorization;confirm.disabled=!valid()||busy}if(append)append.disabled=!valid()||!authorization||busy;if(preview)preview.disabled=!valid()||busy;if(save)save.disabled=!scenePreview||busy};
-  card.querySelector('[data-film-block]')?.addEventListener('change',e=>{block=Number(e.target.value);rows=null;chosen={};invalidate();api.render()});
-  card.querySelectorAll('[data-film-selected],[data-film-duration]').forEach(el=>el.addEventListener('input',()=>{const n=Number(el.dataset.filmSelected??el.dataset.filmDuration),r=chosen[n];if(!r)return;if(el.type==='checkbox')r.selected=el.checked;else r.durationFrames=el.valueAsNumber;authorization=false;scenePreview=null;update()}));
+  card.querySelector('[data-film-block]')?.addEventListener('change',e=>{if(busy||batchRunning){e.target.value=String(block);return;}block=Number(e.target.value);rows=null;chosen={};invalidate();api.render()});
+  card.querySelectorAll('[data-film-selected],[data-film-duration]').forEach(el=>el.addEventListener('input',()=>{if(busy||batchRunning)return;const n=Number(el.dataset.filmSelected??el.dataset.filmDuration),r=chosen[n];if(!r)return;if(el.type==='checkbox')r.selected=el.checked;else r.durationFrames=el.valueAsNumber;authorization=false;scenePreview=null;update()}));
   card.querySelector('[data-film-confirm]')?.addEventListener('change',e=>{authorization=e.target.checked;update()});
   card.querySelector('[data-history-confirm]')?.addEventListener('change',e=>{card.querySelector('[data-film-action="checkpoint"]').disabled=!e.target.checked||busy});
-  card.querySelector('[data-film-seconds]')?.addEventListener('change',e=>{seconds=Number(e.target.value);segmentPlan=null;clearPlayer();api.render()});
+  card.querySelector('[data-film-seconds]')?.addEventListener('change',e=>{if(busy||batchRunning){e.target.value=String(seconds);return;}seconds=Number(e.target.value);segmentPlan=null;clearPlayer();api.render()});
   card.querySelectorAll('[data-film-action]').forEach(b=>b.addEventListener('click',()=>perform(d,b.dataset.filmAction,b)));
   const batchPin=()=>({projectId:d.pin.projectId,ppfSha256:d.pin.ppfSha256,sourceRevision:d.pin.sourceRevision,expectedRevision:d.pin.studioRevision});
   const batchStatus=card.querySelector('[data-batch-status]');
   const setBatchNotice=message=>{batchNotice=message;if(batchStatus)batchStatus.textContent=message;};
   const digest=async b=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',b)),x=>x.toString(16).padStart(2,'0')).join('');
-  card.querySelector('[data-batch-manifest]')?.addEventListener('change',async event=>{if(batchRunning)return;const file=event.target.files?.[0];if(!file)return;try{if(file.size>2*1024*1024)throw Error('Choose a manifest under 2 MiB');const doc=JSON.parse(await file.text()),source=doc.sourcePin??doc;const pin=batchPin();if(source.projectId!==pin.projectId||source.ppfSha256!==pin.ppfSha256||source.sourceRevision!==pin.sourceRevision)throw Error('Manifest belongs to a different source');if(!Array.isArray(source.rows))throw Error('Exact registration rows required');const r=await call('studio_preview_image_batch',{...pin,rows:source.rows});if(key(api.snapshot())!==key(d))return;batchPreview={...r,sourceRows:source.rows};batchRef={...pin,batchId:r.batchId};setBatchNotice('Review the exact source and image counts. No changes saved.');api.render();}catch(e){setBatchNotice(e.message);}});
-  card.querySelector('[data-batch-files]')?.addEventListener('change',async event=>{if(batchRunning)return;const files=Array.from(event.target.files??[]);try{for(const f of files){if(f.size<1||f.size>6291456)throw Error('Each original image must be 6 MiB or smaller');const sha=await digest(await f.arrayBuffer());if(key(api.snapshot())!==key(d))return;batchFiles.set(sha,f);}setBatchNotice(batchFiles.size+' distinct original files selected. Actual bytes will be verified by Studio.');}catch(e){setBatchNotice(e.message);}});
-  async function registerBatch(resume){if(batchRunning||!batchPreview||!batchRef)return;batchRunning=true;const confirmation=card.querySelector('[data-batch-confirm]'),resumer=card.querySelector('[data-batch-resume]');if(confirmation)confirmation.disabled=true;if(resumer)resumer.disabled=true;
-   try{const pin=batchRef;if(!resume)await call('studio_begin_image_batch',{...batchPin(),rows:batchPreview.sourceRows,batchId:pin.batchId,confirmed:true});
-    const initial=await call('studio_image_batch_status',pin);if(initial.alreadyCommitted){setBatchNotice('Batch already registered; refreshing saved story.');await api.reload(d);return;}
-    let done=initial.staged;const missing=[];
-    for(const item of initial.remaining){if(key(api.snapshot())!==key(d))throw Error('Selected story changed; reopen to resume');
-     const f=batchFiles.get(item.sha256);let base64='';
-     if(f){const bytes=new Uint8Array(await f.arrayBuffer());if(await digest(bytes)!==item.sha256)throw Error('Selected original changed');let raw='';for(let p=0;p<bytes.length;p+=8192)raw+=String.fromCharCode(...bytes.subarray(p,p+8192));base64=btoa(raw);}
-     try{await call('studio_stage_image_batch',{...pin,items:[{index:item.index,base64}]});done++;setBatchNotice(done+' of '+initial.total+' verified originals staged.');}catch(e){missing.push(item.address+': '+e.message);}
+  card.querySelector('[data-film-timing]')?.addEventListener('change',async event=>{
+   if(busy||batchRunning)return;
+   const file=event.target.files?.[0];if(!file)return;
+   const id=++epoch;busy=true;invalidate();rows=null;chosen={};
+   const status=card.querySelector('[data-film-notice]');
+   if(status)status.textContent='Checking timing against the saved source and registered originals…';
+   try{
+    if(file.size>1024*1024)throw Error('Choose a timing sheet under 1 MiB');
+    const doc=JSON.parse(await file.text()),expected=pin(d);
+    if(!active(d,id))return;
+    if(Object.keys(expected).some(k=>doc[k]!==expected[k]))throw Error('Timing sheet does not match this source, Studio revision or edit.');
+    if(!Array.isArray(doc.clips)||doc.clips.length<1||doc.clips.length>113||Object.keys(doc).some(k=>!(k in expected)&&k!=='clips'))throw Error('Use a picture-only sheet with 1 to 113 exact holds.');
+    const selected=[],groups=new Map();let prior=0,total=0;
+    for(const c of doc.clips){
+     if(!c||Object.keys(c).sort().join(',')!=='durationFrames,engineShot,sha256'||!Number.isSafeInteger(c.engineShot)||c.engineShot<=prior||c.engineShot>2400||
+       !Number.isSafeInteger(c.durationFrames)||c.durationFrames<1||c.durationFrames>7200||!/^[a-f0-9]{64}$/.test(c.sha256))throw Error('Use ordered, unique registered shots and exact positive frame counts.');
+     prior=c.engineShot;total+=c.durationFrames;
+     const b=Math.ceil(c.engineShot/100);if(!groups.has(b))groups.set(b,[]);groups.get(b).push(c);
     }
-    if(missing.length){setBatchNotice(done+' of '+initial.total+' verified; '+missing.length+' remaining. Select missing originals and resume. '+missing.slice(0,3).join('; '));return;}
-    const result=await call('studio_commit_image_batch',pin);if(result.receipt?.readbackVerified!==true&&!result.alreadyCommitted)throw Error('Registration readback unavailable; resume to check');setBatchNotice('Registered '+result.registered+' originals with one authorization. Existing locks and edit preserved.');await api.reload(d);
-   }catch(e){setBatchNotice(e.message);}finally{batchRunning=false;if(confirmation)confirmation.disabled=false;if(resumer)resumer.disabled=false;}}
+    let first;
+    for(const [b,holds] of groups){
+     const r=await call('studio_check_continue_film_picture',{...expected,block:b});
+     if(!active(d,id))return;
+     if(!same(r.source,d)||r.source.block!==b||r.nativePpfModified!==false||!Array.isArray(r.candidates))throw Error('Saved source or available pictures changed.');
+     if(first&&(r.existingPictureFrames!==first.existingPictureFrames||r.remainingFrames!==first.remainingFrames))throw Error('Prior picture changed.');
+     first??=r;
+     for(const c of holds){
+      const match=r.candidates.filter(x=>x.engineShot===c.engineShot&&x.sha256===c.sha256);
+      if(match.length!==1||!(match[0].eligibleForScenePass??match[0].eligible))throw Error('Original unavailable or changed for shot '+c.engineShot+'.');
+      selected.push({...match[0],block:b});
+     }
+    }
+    if(total>first.remainingFrames)throw Error('These holds exceed the remaining film length.');
+    block=first.source.block;rows={...first,candidates:selected,fromSheet:true};
+    chosen=Object.fromEntries(doc.clips.map(c=>[c.engineShot,{...c,selected:true}]));
+    notice='Checked '+selected.length+' originals in '+groups.size+' blocks. Review selected scene before saving. No changes yet.';
+   }catch(e){if(active(d,id))notice=e.message;}
+   finally{if(active(d,id)){busy=false;api.render();}}
+  });
+  const batchCurrent=()=>key(api.snapshot())===key(d)&&api.view()==='Editor'&&card.isConnected!==false;
+  const drawBatch=()=>{if(batchCurrent())api.render();};
+  card.querySelector('[data-batch-manifest]')?.addEventListener('change',async event=>{
+   if(batchRunning||busy)return;
+   const file=event.target.files?.[0];if(!file)return;
+   const id=++epoch;batchPreview=null;batchRef=null;batchFiles.clear();
+   for(const e of card.querySelectorAll('[data-batch-confirm],[data-batch-resume]'))e.disabled=true;
+   setBatchNotice('Checking the source and prior authorization…');
+   try{
+    if(file.size>2*1024*1024)throw Error('Choose a manifest under 2 MiB');
+    const doc=JSON.parse(await file.text()),source=doc.sourcePin??doc,p=batchPin();
+    if(source.projectId!==p.projectId||source.ppfSha256!==p.ppfSha256||source.sourceRevision!==p.sourceRevision)throw Error('Manifest belongs to a different source');
+    const rows=doc.rows??source.rows;if(!Array.isArray(rows)||!rows.length)throw Error('Exact registration rows required');
+    if(!batchCurrent()||epoch!==id)return;
+    const r=await call('studio_preview_image_batch',{...p,rows});
+    if(!batchCurrent()||epoch!==id)return;
+    if(!/^[a-f0-9]{64}$/.test(r.batchId)||Object.keys(p).some(k=>r.source?.[k]!==p[k])||r.rows.length!==rows.length||
+      r.rows.some((x,i)=>x.index!==i||x.sha256!==rows[i].sha256||x.block!==rows[i].block||x.miniBlock!==rows[i].miniBlock||x.shot!==rows[i].shot))throw Error('Manifest readback changed');
+    batchPreview={...r,sourceRows:rows};batchRef={...p,batchId:r.batchId};
+    if(r.confirmed){
+     const status=await call('studio_image_batch_status',batchRef);
+     if(!batchCurrent()||epoch!==id)return;
+     if(status.batchId!==r.batchId||status.total!==rows.length)throw Error('Batch status changed');
+     setBatchNotice('Authorization found. '+status.staged+' of '+status.total+' verified. Select the '+status.remaining.length+' remaining originals and resume.');
+    }else setBatchNotice('Review these exact pictures. Choose originals before authorizing. No changes saved.');
+    drawBatch();
+   }catch(e){if(batchCurrent()&&epoch===id){batchPreview=null;batchRef=null;setBatchNotice(e.message);drawBatch();}}
+  });
+  card.querySelector('[data-batch-files]')?.addEventListener('change',async event=>{
+   if(batchRunning||busy||!batchPreview)return;
+   const files=Array.from(event.target.files??[]);if(!files.length)return;
+   const id=++epoch,selected=new Map(),expected=new Set(batchPreview.rows.map(x=>x.sha256));
+   const action=card.querySelector('[data-batch-confirm],[data-batch-resume]');if(action)action.disabled=true;
+   try{
+    for(const f of files){
+     if(f.size<1||f.size>6291456)throw Error('Each original image must be 6 MiB or smaller');
+     const sha=await digest(await f.arrayBuffer());if(!batchCurrent()||epoch!==id)return;
+     if(!expected.has(sha))throw Error('An original does not match the manifest. Check your selection.');
+     selected.set(sha,f);
+    }
+    for(const [sha,f] of selected)batchFiles.set(sha,f);
+    setBatchNotice(batchFiles.size+' matching originals selected. Studio will verify the bytes. You can select more before continuing.');
+   }catch(e){if(batchCurrent()&&epoch===id){batchFiles.clear();setBatchNotice(e.message);}}
+   finally{if(batchCurrent()&&epoch===id&&action)action.disabled=!batchPreview.confirmed&&batchPreview.newPictures>0&&!batchFiles.size;}
+  });
+  async function registerBatch(resume){
+   if(batchRunning||busy||!batchCurrent()||!batchPreview||!batchRef||resume!==!!batchPreview.confirmed)return;
+   if(!resume&&batchPreview.newPictures>0&&!batchFiles.size)return;
+   const ref=batchRef,request=batchPreview,id=++epoch;
+   const assertCurrent=()=>{if(!batchCurrent()||id!==epoch||ref!==batchRef)throw Error('Selected story changed. Reopen to resume.');};
+   batchRunning=true;
+   for(const e of card.querySelectorAll('.pp-film-batch button,.pp-film-batch input'))e.disabled=true;
+   setBatchNotice(resume?'Reopening the confirmed manifest…':'Confirming this exact manifest…');
+   try{
+    if(!resume){
+     const begin=await call('studio_begin_image_batch',{...batchPin(),rows:request.sourceRows,batchId:ref.batchId,confirmed:true});
+     assertCurrent();if(begin.batchId!==ref.batchId||!begin.confirmed)throw Error('Manifest confirmation was not verified');
+     request.confirmed=true;
+    }
+    const initial=await call('studio_image_batch_status',ref);assertCurrent();
+    if(initial.batchId!==ref.batchId)throw Error('Manifest status changed');
+    if(initial.alreadyCommitted){setBatchNotice('Batch already registered. Reopening the saved story.');await api.reload(d);return;}
+    if(initial.total!==request.rows.length||initial.staged+initial.remaining.length!==initial.total)throw Error('Staged count differs');
+    let done=initial.staged,group=[],size=0;const missing=[];
+    const flush=async()=>{
+     if(!group.length)return;
+     assertCurrent();
+     const staged=await call('studio_stage_image_batch',{...ref,items:group});assertCurrent();
+     if(staged.batchId!==ref.batchId||staged.results?.length!==group.length||staged.results.some((r,i)=>r.index!==group[i].index||r.sha256!==request.rows[r.index].sha256))throw Error('Staged files differ. Reopen to verify.');
+     done+=group.length;group=[];size=0;
+     setBatchNotice(done+' of '+initial.total+' verified originals staged.');
+    };
+    for(const item of initial.remaining){
+     assertCurrent();
+     const row=request.rows[item.index];if(!row||row.sha256!==item.sha256)throw Error('Manifest row changed');
+     const f=batchFiles.get(item.sha256);let base64='';
+     if(!f&&!item.existingId){missing.push(item.address);continue;}
+     if(f){
+      const bytes=new Uint8Array(await f.arrayBuffer());
+      if(await digest(bytes)!==item.sha256)throw Error('Selected original changed');
+      let raw='';for(let p=0;p<bytes.length;p+=8192)raw+=String.fromCharCode(...bytes.subarray(p,p+8192));base64=btoa(raw);
+     }
+     // Small originals share a request. Larger originals stay within the host's per-request limit.
+     if(group.length>=4||size+base64.length>1024*1024)await flush();
+     group.push({index:item.index,base64});size+=base64.length;
+    }
+    await flush();assertCurrent();
+    if(missing.length){
+     setBatchNotice(done+' of '+initial.total+' verified. '+missing.length+' remaining. Choose missing originals and resume. '+missing.slice(0,3).join(', '));return;
+    }
+    const result=await call('studio_commit_image_batch',ref);assertCurrent();
+    if(result.batchId!==ref.batchId||result.registered!==request.rows.length||(!result.receipt?.readbackVerified&&!result.alreadyCommitted))throw Error('Registration readback unavailable. Resume to check.');
+    const message='Registered '+result.registered+' originals with one authorization. Existing locks and edit preserved.';
+    lastReceipt={...d.pin,studioRevision:result.receipt.revision,message};setBatchNotice(message);await api.reload(d);
+   }catch(e){if(batchCurrent()&&id===epoch)setBatchNotice(e.message);}
+   finally{if(id===epoch){batchRunning=false;drawBatch();}}
+  }
   card.querySelector('[data-batch-confirm]')?.addEventListener('click',()=>registerBatch(false));
   card.querySelector('[data-batch-resume]')?.addEventListener('click',()=>registerBatch(true));
   async function playSegment(index){clearPlayer();const token=playEpoch,r=segmentPlan?.rows.find(x=>x.index===index),player=card.querySelector('[data-film-player]'),status=card.querySelector('[data-film-player-status]');if(!r?.receipt||!player||!status)return;player.pause();player.removeAttribute('src');player.hidden=true;status.textContent='Checking segment bytes…';try{const chunks=[];let offset=0;const hex=b=>Array.from(new Uint8Array(b),n=>n.toString(16).padStart(2,'0')).join('');while(offset<r.receipt.bytes){const q=await call('studio_read_film_segment',{...segmentPlan.pin,index,offset,length:262144});if(token!==playEpoch||key(api.snapshot())!==key(d))return;if(q.receipt.sha256!==r.receipt.sha256||q.offset!==offset||!q.bytes)throw Error('Segment playback range changed');const b=Uint8Array.from(atob(q.base64),c=>c.charCodeAt(0));if(b.length!==q.bytes||hex(await crypto.subtle.digest('SHA-256',b))!==q.rangeSha256)throw Error('Segment range verification failed');chunks.push(b);offset+=b.length;}if(offset!==r.receipt.bytes)throw Error('Segment length changed');const data=new Uint8Array(offset);let at=0;for(const b of chunks){data.set(b,at);at+=b.length;}if(hex(await crypto.subtle.digest('SHA-256',data))!==r.receipt.sha256)throw Error('Segment digest changed');if(token!==playEpoch)return;playerUrl=URL.createObjectURL(new Blob([data],{type:'video/mp4'}));player.src=playerUrl;player.hidden=false;status.textContent='Verified segment '+index+' of '+segmentPlan.rows.length;player.onended=()=>{if(segmentPlan?.rows.find(x=>x.index===index+1)?.receipt)playSegment(index+1);};try{await player.play()}catch{status.textContent+=' · press Play to continue';}}catch(e){if(token===playEpoch)status.textContent=e.message;}}

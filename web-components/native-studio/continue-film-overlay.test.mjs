@@ -37,3 +37,14 @@ test('Continue Film only inside Editor, no automatic write or rendering on mount
  let calls=0;const f=installContinueFilm({host:()=>{calls++;throw Error('no service call on render')},snapshot:()=>d,view:()=> 'Editor'},planFilmSegments);
  assert.equal(f.render(d,'Pitch'),'');assert.match(f.render(d,'Editor'),/Review next Block/);assert.match(f.render(d,'Editor'),/Block 2<\/option>/);assert.equal(calls,0);
 });
+
+test('timing sheet and batch intake remain read-only until their separate review steps',()=>{
+ const d={pin:{projectId:'fictional',ppfSha256:S,sourceRevision:0,studioRevision:6,title:'Paper Film'},timeline:{revision:1},clips:{video:[{engineShot:1}]}};
+ const api={host(){throw Error('No automatic calls')},snapshot:()=>d,view:()=> 'Editor'};
+ const editor=installContinueFilm(api,planFilmSegments),view=editor.render(d,'Editor');
+ assert.match(view,/data-film-timing/);assert.match(view,/data-batch-files disabled/);
+ assert.doesNotMatch(view,/data-batch-resume|data-batch-confirm|Approve and save scene/);
+ editor.leave();
+ const empty=editor.render({...d,clips:{video:[]}},'Editor');
+ assert.doesNotMatch(empty,/data-film-timing/);assert.match(empty,/Import storyboard batch/);
+});

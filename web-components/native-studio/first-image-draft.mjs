@@ -192,7 +192,15 @@ async function imageBatchCall(name,request,env,args,io){
  const {state,etag}=await io.readState(request,env);
  if(name==='studio_preview_image_batch'||name==='studio_begin_image_batch'){
   const {manifest,batchId}=await batchManifest(request,env,args,io,state);
-  if(name==='studio_preview_image_batch')return {batchId,source:manifest.scope,rows:manifest.rows.map((r,index)=>({index,...r})),newPictures:manifest.rows.filter(x=>!x.existingId).length,existingPictures:manifest.rows.filter(x=>x.existingId).length,requiresConfirmation:true,nativePpfModified:false};
+  if(name==='studio_preview_image_batch'){
+   // Read only. A previously authorized, intact manifest remains resumable after a restart.
+   const existing=await readBatchObject(env,manifestKey(request,io,batchId));
+   if(existing&&!same(existing.value,{confirmed:true,manifest}))throw Error('Batch manifest differs');
+   const confirmed=!!existing;
+   return {batchId,source:manifest.scope,rows:manifest.rows.map((r,index)=>({index,...r})),
+    newPictures:manifest.rows.filter(x=>!x.existingId).length,existingPictures:manifest.rows.filter(x=>x.existingId).length,
+    requiresConfirmation:!confirmed,confirmed,nativePpfModified:false};
+  }
   if(args.confirmed!==true||args.batchId!==batchId)throw Error('Explicit exact manifest confirmation required');
   const key=manifestKey(request,io,batchId),stored={confirmed:true,manifest};
   const old=await readBatchObject(env,key);
