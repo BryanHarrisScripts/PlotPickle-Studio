@@ -1,6 +1,6 @@
 {
   "schema": "plotpickle.engineering.release-index.v1",
-  "currentVersion": "3.0.15",
+  "currentVersion": "3.0.16",
   "storagePolicy": {
     "customArchivesPerRelease": 0,
     "bundlePrivateProjectAssets": false,
@@ -2168,6 +2168,37 @@
       "evidence": "Exact versioned candidate f403d6ba4a822a9e2982d0247cb082a0046100b2. Native signed-in private QA 0.4.51 source ad73af1753e4bc31832e5f20b59e2f588eab4aa8 and QA fixture panel 8d83e1e913a2797a09a05789f4c541461898552f1501aadf0f64f9aa49e09beb: only fictional memory data, locked later still enabled, unlocked disabled, changed duration revokes confirmation; exact 84-frame append 162 to 246, old render stale, source rev0 unchanged; separate explicit 100-entry checkpoint, then read-only segment plan and editable request, native composer empty, stale scope rejects, 430px mobile no overflow. Actual integrated clean worker: 112 independent registered/creator-locked synthetic PNGs and source-pinned 12600-frame timeline, guard at 14400; immutable history archive and exact undo with corrupt/CAS rejection, project switch/resume, prior picture/audio/PPF/reviews preserved. A render plan is not a finished film or native attachment. 69 source, 31 extracted versioned clean-host, 5 navigation and 3 isolated resource checks pass. Versioned actual private host 67/67 and public host 141/141 pass including exact real synthetic 112 registered creator-locked stills and 12600-frame timeline/checkpoint, Scene Pass and CRC-export. Both normalized integrated panels match canonical 6f203be45431f48a8a213791b5796d0b56601fa19acf38a12f55365270774924. Prior tool contracts and source preserved. No actual owner project writes. Fingerprint excludes ledger.",
       "testedPanelSha256": "6f203be45431f48a8a213791b5796d0b56601fa19acf38a12f55365270774924",
       "recordDigest": "515afac0e17be9e76f86a20a06f2210377d6662ffc85defccbd276e6b230ec94"
+    },
+    {
+      "version": "3.0.16",
+      "state": "LOCKED",
+      "change": "Exact source-pinned batch storyboard registration, one manifest authorization and resumable verified storage; separate reviewed multi-Block Scene Pass, progress, bounded native segment playback with existing decoder fallback, verified full-film draft export via conversational retrieval; approved Design subtitles and Export. No new provider or source PPF rewrite.",
+      "surfaceLockRefs": [
+        "PP-SKIN-V2-HOME-LOCK-2026-12-11-02",
+        "PP-SKIN-V1-STORYBOARD-APPROVAL-2026-11-09-01"
+      ],
+      "patternRefs": [
+        "skills/plotpickle-studio/references/resume-and-screenplay.md",
+        "skills/plotpickle-creative/references/overnight-benchmark-index.md",
+        "skills/plotpickle-editor/references/scene-pass.md",
+        "skills/plotpickle-editor/references/audio-workflow.md",
+        "skills/plotpickle-studio-design/references/loaded-story-design.md",
+        "skills/plotpickle-editor/references/continue-film.md"
+      ],
+      "inventionRefs": [],
+      "patentFilingRefs": [],
+      "checks": {
+        "unit": true,
+        "integration": true,
+        "preservation": true
+      },
+      "sourceFingerprint": "4d99da4c950406c52ef00ae9e2a1a80bfec58cc5c104adf07e3150d9c85f5759",
+      "ownerReleaseApproval": "2026-12-27. Owner explicitly approved 3.0.16 for production after checks pass. Preserve 3.0.0 stable public and independent account verification boundary.",
+      "rollbackRef": "Preserve owner-private Studio 3.0.15, public Site 3.0.15, installed plugin 3.0.15, immutable v3.0.15-preview.1; stable v3.0.0. Current rollback deployments and plugin release verified before publication.",
+      "deploymentVerified": false,
+      "evidence": "Versioned source e2c0b77a78da65914a26ed6096ee427959a26051. 72 source tests, 35 versioned extracted host tests; 5 isolated private host tests, release gates and 8:45 exact 25.2M PCM samples/channel plus decoded picture equality regression. Actual signed-in native private synthetic QA: stale manifest and timing rejected; one authorization stages 4 then resumes 109, 113 new and original prior picture reopen as 114 originals; source r0 and prior 72-frame cut preserved. Separate exact reviewed 113-picture multi-Block Scene Pass reopened 114 locks and 12600 frames, original source intact. Seven exact 75s synthetic MP4s attach and range-hash readback. Native blob video unsupported in host; existing bounded decoder fallback verified actual frame advancement and natural transition to segment two. User must press Play after fallback segment loads if autoplay restricted. Embedded desktop chooser and download request timed out; conversational tool fallback verified seven exact returned files, source-pinned join, full decode and all 12600 original picture frames identical in cloud, actual saved private output independently reopened with matching SHA. Versioned canonical panel normalized to unversioned tested source exactly. Independent-account/cloud install and later duration milestones not yet verified; no real creator project writes. Fingerprint excludes ledger.",
+      "testedPanelSha256": "ccba61fa0b63ab71f1995bde359a7087bc096be7cf6bae5ad65587d85d862d14",
+      "recordDigest": "6543748a0d06d539b46427f978ab3aa05302e2bded26d0374e93305597cab7b2"
     }
   ]
 }
