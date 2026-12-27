@@ -25,7 +25,7 @@ export function installStudioDesign(api,zipBuilder,continueFilmFactory,segmentPl
  const same=(a,b)=>a&&b&&a.projectId===b.projectId&&a.ppfSha256===b.ppfSha256&&a.sourceRevision===b.sourceRevision;
  const hash=async bytes=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))].map(b=>b.toString(16).padStart(2,'0')).join('');
  const from64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
- let stateKey='',record=null,loading=false,notice='',draft={},exportResult=null,exportBusy=false,exportIncludeDraft=false,lookAttempted=false,lastSaveKey='',drawerEpoch=0,drawerUrl=null,drawerReturn=null,drawerEntries=[];
+ let stateKey='',record=null,loading=false,notice='',draft={},exportResult=null,exportBusy=false,exportIncludeDraft=false,lookAttempted=false,lastSaveKey='',drawerEpoch=0,drawerUrl=null,drawerReturn=null,drawerEntries=[],checkpointDraft=null,checkpointBusy=false;
  const call=async(name,args)=>{const host=api.host();if(!host?.callServerTool)throw Error('Native Studio connection unavailable');const r=await host.callServerTool({name,arguments:args});if(r.isError||!r.structuredContent)throw Error(r.content?.[0]?.text||'Exact source request failed');return r.structuredContent};
  const current=()=>api.snapshot();
  function reset(d){const k=key(d);if(k!==stateKey){stateKey=k;record=null;loading=false;notice='';draft={};exportResult=null;exportBusy=false;exportIncludeDraft=false;lookAttempted=false;closeDrawer();}}
@@ -127,22 +127,55 @@ export function installStudioDesign(api,zipBuilder,continueFilmFactory,segmentPl
   finally{if(btn.isConnected)btn.disabled=false}
  }
  function closeDrawer(){
-  drawerEpoch++;if(drawerUrl){URL.revokeObjectURL(drawerUrl);drawerUrl=null}const dialog=$('#ppAssetsDrawer');if(dialog?.open)dialog.close();drawerEntries=[];if(drawerReturn?.isConnected)drawerReturn.focus();drawerReturn=null;
+  drawerEpoch++;if(drawerUrl){URL.revokeObjectURL(drawerUrl);drawerUrl=null}const dialog=$('#ppAssetsDrawer');if(dialog?.open)dialog.close();drawerEntries=[];checkpointDraft=null;checkpointBusy=false;if(drawerReturn?.isConnected)drawerReturn.focus();drawerReturn=null;
  }
  const row=(r,i)=>'<li><strong>'+esc(r.label)+'</strong><small>'+esc(r.info)+' Ã‚Â· '+esc(r.sha256.slice(0,16))+'</small><div class="bar"><button data-drawer-open="'+i+'" type="button">Open original</button><button type="button" data-drawer-copy="'+i+'">Use exact reference</button></div></li>';
- function storageCard(d){
+ function storageCard(d,ready=true){
   const s=d?.storageSummary,p=s?.pin;
   const valid=s?.schema==='plotpickle.native-storage-readback.v1'&&p?.projectId===d.pin.projectId&&p.ppfSha256===d.pin.ppfSha256&&p.sourceRevision===d.pin.sourceRevision&&p.studioRevision===d.pin.studioRevision&&p.timelineRevision===d.timeline?.revision&&s.noWrites===true;
   if(!valid)return '<section class="card" data-storage-summary><h3>Storage</h3><p>Current verified storage summary unavailable. You can continue developing your story.</p></section>';
   const rows=[['Registered',s.registered],['Original bytes verified',s.verified],['Creator locked',s.creatorLocked],['Timeline placed',s.timelinePlaced]];
   if(!rows.every(([,r])=>r&&Number.isSafeInteger(r.records)&&r.records>=0&&Number.isSafeInteger(r.verifiedUniqueBytes)&&r.verifiedUniqueBytes>=0&&Number.isSafeInteger(r.unknownByteRecords)&&r.unknownByteRecords>=0))return '<section class="card" data-storage-summary><h3>Storage</h3><p>Storage metadata could not be verified.</p></section>';
-  return '<section class="card" data-storage-summary><h3>Storage</h3><p>Verified pictures and audio only. Other assets and locations may add storage.</p><dl>'+rows.map(([label,r])=>'<dt>'+esc(label)+'</dt><dd>'+esc(r.records)+' records · '+esc((r.verifiedUniqueBytes/1048576).toFixed(2))+' MiB unique verified bytes'+(r.unknownByteRecords?' · '+esc(r.unknownByteRecords)+' records with unknown bytes':'')+'</dd>').join('')+'</dl><p>Available capacity: ChatGPT Space — unknown · PlotPickle Studio — unknown · My computer — unknown. Archive not yet verified.</p><p>No files moved, deleted, locked or exported.</p></section>';
+  return '<section class="card" data-storage-summary><h3>Storage</h3><p>Verified pictures and audio only. Other assets and locations may add storage.</p><dl>'+rows.map(([label,r])=>'<dt>'+esc(label)+'</dt><dd>'+esc(r.records)+' records · '+esc((r.verifiedUniqueBytes/1048576).toFixed(2))+' MiB unique verified bytes'+(r.unknownByteRecords?' · '+esc(r.unknownByteRecords)+' records with unknown bytes':'')+'</dd>').join('')+'</dl><p>Available capacity: ChatGPT Space — unknown · PlotPickle Studio — unknown · My computer — unknown. Archive not yet verified.</p><p>No files moved, deleted, locked or exported.</p>'+(ready?checkpointControls():'')+'</section>';
+ }
+ function checkpointControls(){
+  return '<div data-checkpoint-controls><h4>Private checkpoint</h4><p>Keep exact source, timeline and selected original identities. No automatic archive or restore.</p><label>Selection <select id="ppCheckpointSelection"><option value="placed">Placed picture and audio originals</option><option value="all">All verified registered picture and audio originals</option><option value="source">Source and timeline metadata only</option></select></label><label>Destination <select id="ppCheckpointDestination"><option value="chatgpt-space">My ChatGPT Space (authorized relay)</option><option value="my-computer">My computer (optional archive)</option></select></label><button type="button" data-checkpoint-action="preview">Review checkpoint</button><div id="ppCheckpointResult" role="status">Nothing saved yet.</div></div>';
+ }
+ function checkpointArgs(d){
+  const selection=$('#ppCheckpointSelection')?.value,destination=$('#ppCheckpointDestination')?.value;
+  if(!['placed','all','source'].includes(selection)||!['chatgpt-space','my-computer'].includes(destination)||!Number.isSafeInteger(d.timeline?.revision))throw Error('Choose exact selection and destination');
+  const placedPicture=new Set((d.clips?.video??[]).map(c=>c.engineShot));
+  const placedAudio=new Set(Object.entries(d.clips??{}).filter(([k])=>k!=='video').flatMap(([,rows])=>rows.map(c=>c.audioAssetId)));
+  const pictures=selection==='source'?[]:d.shots.filter(s=>s.storageVerified&&hex(s.sha256)&&(selection==='all'||placedPicture.has(s.engineShot))).map(s=>s.engineShot).sort((a,b)=>a-b);
+  const audioIds=selection==='source'?[]:d.audio.filter(a=>hex(a.sha256)&&(selection==='all'||placedAudio.has(a.id))).map(a=>a.id).sort();
+  return {...pin(d),expectedTimelineRevision:d.timeline.revision,pictures,audioIds,destination};
+ }
+ async function checkpointAction(action){
+  const d=current(),area=$('#ppCheckpointResult'),epoch=drawerEpoch,k=key(d);
+  if(!d||!area||checkpointBusy)return;
+  const active=()=>epoch===drawerEpoch&&key(current())===k&&area.isConnected&&$('#ppAssetsDrawer')?.open;
+  let args;try{args=checkpointArgs(d)}catch(e){area.textContent=e.message;return}
+  if(action==='create'&&(!checkpointDraft||JSON.stringify(args)!==JSON.stringify(checkpointDraft.args)||$('#ppCheckpointConfirm')?.checked!==true)){area.textContent='Selection changed or not confirmed. Review the exact checkpoint again.';checkpointDraft=null;return}
+  checkpointBusy=true;const preview=checkpointDraft;area.textContent=action==='preview'?'Reviewing exact source and selected original identities…':'Saving immutable metadata checkpoint…';
+  try{
+   if(action==='preview'){
+    const out=await call('studio_preview_storage_checkpoint',args);if(!active())return;
+    if(out.readOnly!==true||!hex(out.previewFingerprint)||!out.manifest||out.manifest.pin.ppfSha256!==args.ppfSha256||out.manifest.pin.expectedRevision!==args.expectedRevision||out.manifest.pin.expectedTimelineRevision!==args.expectedTimelineRevision||out.manifest.destination!==args.destination)throw Error('Checkpoint preview source changed');
+    checkpointDraft={args,fingerprint:out.previewFingerprint};const m=out.manifest;
+    area.innerHTML='<p>'+esc(m.assets.length)+' selected original associations · '+esc(m.files.length)+' exact files (including source PPF) · '+esc((m.expectedBytes/1048576).toFixed(2))+' MiB planned transfer. '+esc(m.missingPlacements.length)+' timeline placements not included. Destination capacity unknown. Metadata checkpoint only.</p><label><input type="checkbox" id="ppCheckpointConfirm"> I approve saving this exact metadata checkpoint.</label><button type="button" data-checkpoint-action="create">Create checkpoint</button>';
+   }else{
+    const out=await call('studio_create_storage_checkpoint',{...args,previewFingerprint:preview.fingerprint,confirmed:true});if(!active())return;
+    if(out.checkpointId!==preview.fingerprint||out.checkpointStored!==true||out.readbackVerified!==true||out.externalArchiveVerified!==false||out.noStoryWrites!==true)throw Error('Checkpoint storage receipt not verified');
+    checkpointDraft=null;area.textContent='Saved and reopened private checkpoint '+out.checkpointId+'. No external archive or native restore verified. Copy the receipt below to Elara for an authorized bounded relay.';
+    const text=document.createElement('textarea');text.readOnly=true;text.rows=4;text.value=JSON.stringify(out);text.setAttribute('aria-label','Private checkpoint receipt JSON');area.append(text);
+   }
+  }catch(e){if(active()){checkpointDraft=null;area.textContent=e.message}}finally{if(epoch===drawerEpoch)checkpointBusy=false}
  }
  async function openDrawer(button){
   const d=current();if(!d)return;const dialog=$('#ppAssetsDrawer');if(!dialog?.showModal)return;
   closeDrawer();drawerReturn=button;const epoch=drawerEpoch,k=key(d);
   const entries=[...d.shots.filter(s=>s.storageVerified&&hex(s.sha256)).map(s=>({kind:'shot',item:s,label:s.label,sha256:s.sha256,info:'Block '+s.block+' Ã‚Â· Mini '+s.mini+' Ã‚Â· Shot '+s.shot+' Ã‚Â· '+(s.verifiedHumanApproval?'creator reviewed':'review only')})),...d.audio.filter(a=>hex(a.sha256)).map(a=>({kind:'audio',item:a,label:a.label,sha256:a.sha256,info:'Registered audio Ã‚Â· original check on open'})),...(d.media??[]).filter(m=>m.playback&&hex(m.playback.sha256)).map(m=>({kind:'library',item:m.playback,label:m.name,sha256:m.playback.sha256,info:'Detached Library copy Ã‚Â· no approval claimed'}))];
-  drawerEntries=entries;dialog.showModal();$('#ppDrawerBody').innerHTML='<p role="status">Checking current project reference galleryÃ¢â‚¬Â¦</p>'+storageCard(d)+entriesHtml(entries);
+  drawerEntries=entries;dialog.showModal();$('#ppDrawerBody').innerHTML='<p role="status">Checking current project reference galleryÃ¢â‚¬Â¦</p>'+storageCard(d,false)+entriesHtml(entries);
   try{const r=await call('studio_native_reference_catalog',pin(d));if(epoch!==drawerEpoch||k!==key(current()))return;if(!same(r.source,pin(d))||r.source.expectedRevision!==pin(d).expectedRevision)throw Error('Reference source changed');drawerEntries=[...entries,...r.references.filter(x=>hex(x.sha256)).map(x=>({kind:'reference',item:x,label:x.label,sha256:x.sha256,info:x.kind==='registered'?'Approved visual reference, not shot lock':'Detached review reference'}))];$('#ppDrawerBody').innerHTML=storageCard(d)+entriesHtml(drawerEntries)}
   catch(e){if(epoch===drawerEpoch&&k===key(current()))$('#ppDrawerBody').innerHTML='<p role="status">'+esc(e.message)+'</p>'+storageCard(d)+entriesHtml(entries)}
  }
@@ -167,7 +200,8 @@ export function installStudioDesign(api,zipBuilder,continueFilmFactory,segmentPl
   const text='Existing PlotPickle original reference only: '+d.pin.title+' | project '+d.pin.projectId+' | PPF rev '+d.pin.sourceRevision+' | source SHA-256 '+d.pin.ppfSha256+' | '+r.label+' | '+r.info+' | original SHA-256 '+r.sha256+'. Reopen exact bytes before any reuse. No automatic assignment, generation, save or lock.';
   area.textContent='Copy into Elara conversation to discuss reuse. Nothing sent or saved.';const input=document.createElement('textarea');input.readOnly=true;input.value=text;input.rows=5;area.append(input);input.focus();input.select();
  }
- document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='ppAssetsButton')openDrawer(b);else if(b.id==='ppDrawerClose')closeDrawer();else if(b.dataset.drawerOpen!==undefined)previewDrawer(Number(b.dataset.drawerOpen));else if(b.dataset.drawerCopy!==undefined)copyDrawer(Number(b.dataset.drawerCopy));});
+ document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.checkpointAction!==undefined)checkpointAction(b.dataset.checkpointAction);else if(b.id==='ppAssetsButton')openDrawer(b);else if(b.id==='ppDrawerClose')closeDrawer();else if(b.dataset.drawerOpen!==undefined)previewDrawer(Number(b.dataset.drawerOpen));else if(b.dataset.drawerCopy!==undefined)copyDrawer(Number(b.dataset.drawerCopy));});
+ document.addEventListener('change',e=>{if(['ppCheckpointSelection','ppCheckpointDestination'].includes(e.target.id)){checkpointDraft=null;const area=$('#ppCheckpointResult');if(area)area.textContent='Selection changed. Review again before saving.'}});
  $('#ppAssetsDrawer')?.addEventListener('cancel',e=>{e.preventDefault();closeDrawer()});
  return {render,mount,closeDrawer:()=>{film.leave();closeDrawer()}};
 }
