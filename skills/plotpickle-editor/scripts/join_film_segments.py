@@ -22,6 +22,27 @@ def assert_audio(p,frames,raw):
     if actual<expected or actual-expected>2048*4: raise ValueError('Decoded audio length differs from exact planned 48 kHz sample count')
     with raw.open('r+b') as f: f.truncate(expected)
     return {'exactSamples':expected//4,'rawDecodedSamples':actual//4,'trimmedPaddingSamples':(actual-expected)//4}
+def verify_clock(path, frames, audio):
+    """Counts alone miss a concat offset caused by leading AAC priming packets."""
+    from fractions import Fraction
+    streams = probe(path)
+    video = [s for s in streams if s['codec_type'] == 'video']
+    sound = [s for s in streams if s['codec_type'] == 'audio']
+    if len(video) != 1 or len(sound) != int(audio):
+        raise ValueError('Unexpected output tracks')
+    for stream in video + sound:
+        if int(stream['start_pts']) != 0:
+            raise ValueError('Picture and sound must both start at the timeline origin')
+        if int(stream['duration_ts']) * Fraction(stream['time_base']) != Fraction(frames, 24):
+            raise ValueError('Stream extent differs from the exact cut')
+    packets = json.loads(run(['ffprobe','-v','error','-select_streams','v:0','-show_entries',
+                              'packet=pts','-of','json',str(path)]))['packets']
+    ticks = Fraction(video[0]['time_base'])
+    points = sorted(int(p['pts']) for p in packets)
+    if len(points) != frames or any(t * ticks * 24 != i for i, t in enumerate(points)):
+        raise ValueError('Missing, duplicate, shifted or uneven video timestamps')
+
+
 def join(plan, directory, output):
     if plan.get('schema')!='plotpickle.film-join-plan.v1' or plan.get('fps')!=24: raise ValueError('Exact current 24 fps join plan required')
     rows=plan['segments'];total=plan['totalFrames'];pos=0
@@ -50,10 +71,11 @@ def join(plan, directory, output):
         # quote each absolute filename for ffmpeg concat demuxer
         listing=work/'concat.txt';listing.write_text(''.join("file '"+str(f).replace("'","'\\''")+"'\n" for f in files))
         draft=work/'joined.mp4'
-        cmd=['ffmpeg','-v','error','-y','-f','concat','-safe','0','-i',str(listing)]
+        cmd=['ffmpeg','-v','error','-y','-copyts','-f','concat','-safe','0','-i',str(listing)]
         if audio:cmd+=['-f','s16le','-ar','48000','-ac','2','-i',str(pcm),'-map','0:v:0','-map','1:a:0','-c:v','copy','-c:a','aac','-b:a','192k']
         else:cmd+=['-map','0:v:0','-c:v','copy','-an']
         cmd+=['-movflags','+faststart',str(draft)];run(cmd)
+        verify_clock(draft,total,audio)
         got=frame_hashes(draft)
         if got!=hashes:raise ValueError('Joined decoded picture is not frame-identical to exact source segments')
         run(['ffmpeg','-v','error','-i',str(draft),'-f','null','-'])
@@ -66,7 +88,7 @@ def join(plan, directory, output):
         with output.open('xb') as w,draft.open('rb') as q:
             for b in iter(lambda:q.read(1024*1024),b''):w.write(b)
         if sha(output)!=sha(draft):raise ValueError('Output readback differs')
-        return {'schema':'plotpickle.film-join-receipt.v1','source':plan['source'],'segments':[{'index':r['index'],'sha256':r['sha256'],'frames':r['frames']} for r in rows],'frames':total,'fps':24,'pictureFramesIdentical':True,'fullDecode':True,'decoder':'ffmpeg','audioSampleCountPerChannel':samples,'audioDecodeEvidence':audio_evidence,'audioMethod':'decoded exact segment PCM concatenated; AAC encode once' if audio else 'silent','width':plan['width'],'height':plan['height'],'sha256':sha(output),'bytes':output.stat().st_size,'editorialDraftOnly':True,'nativePpfModified':False}
+        return {'schema':'plotpickle.film-join-receipt.v1','source':plan['source'],'segments':[{'index':r['index'],'sha256':r['sha256'],'frames':r['frames']} for r in rows],'frames':total,'fps':24,'pictureFramesIdentical':True,'presentationTimestampsVerified':True,'fullDecode':True,'decoder':'ffmpeg','audioSampleCountPerChannel':samples,'audioDecodeEvidence':audio_evidence,'audioMethod':'decoded exact segment PCM concatenated; AAC encode once' if audio else 'silent','width':plan['width'],'height':plan['height'],'sha256':sha(output),'bytes':output.stat().st_size,'editorialDraftOnly':True,'nativePpfModified':False}
 if __name__=='__main__':
     p=argparse.ArgumentParser();p.add_argument('plan',type=pathlib.Path);p.add_argument('segments',type=pathlib.Path);p.add_argument('output',type=pathlib.Path);a=p.parse_args()
     try:print(json.dumps(join(json.loads(a.plan.read_text()),a.segments,a.output),indent=2))

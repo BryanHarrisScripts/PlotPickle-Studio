@@ -26,7 +26,7 @@ test('exact 12600-frame segmented plan covers all frames and clips with no gaps,
 });
 test('Continue Film only inside Editor, no automatic write or rendering on mounting; approved menu preserves existing routes',()=>{
  const html=augmentIntegratedLearnPanel(augmentNativePanel(panel));for(const m of html.matchAll(/<script(?:[^>]*)>([\s\S]*?)<\/script>/g))if(m[1].trim())new Script(m[1]);
- for(const s of ['Continue Film','Review next Block','Review selected scene','Approve and save scene','Save verified checkpoint','Check film segments','Prepare full-film export','Authorize and register batch','Resume confirmed batch','studio_preview_cloud_scene_pass','studio_commit_cloud_scene_pass','studio_prepare_film_join','studio_read_film_segment','studio_continue_film_picture','studio_checkpoint_history'])assert.ok(html.includes(s),s);
+ for(const s of ['Continue Film','Review next Block','Review selected scene','Approve and save scene','Save verified checkpoint','Check film segments','Prepare full-film export','Authorize and register batch','Resume confirmed batch','Check last save','Resume approved save','studio_plan_scene_save','studio_authorize_scene_save','studio_find_scene_save','studio_advance_scene_save','studio_finish_scene_save','studio_review_scene_recovery','studio_recover_scene_save','studio_prepare_film_join','studio_read_film_segment','studio_continue_film_picture','studio_checkpoint_history'])assert.ok(html.includes(s),s);
  assert.match(html,/Same-Block editing remains below/);
  assert.match(html,/A joined export is separate/);
  assert.match(html,/No automatic render or message send/);

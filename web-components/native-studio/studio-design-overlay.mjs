@@ -32,7 +32,7 @@ export function installStudioDesign(api,zipBuilder,continueFilmFactory,segmentPl
  function validRead(r,d){const p=pin(d),s=r.source;return same(p,s)&&(s?.expectedRevision??s?.studioRevision)===p.expectedRevision&&r.nativePpfModified===false&&r.story&&r.lookbook}
  const refOptions=r=>r?.eligibleReferences??r?.references??[];
  function sectionCard(d,section,readonly=false){
-  const title=section==='story'?(readonly?'Shared story foundation Ã‚Â· read-only' :'Story foundation'):'Lookbook';
+  const title=section==='story'?(readonly?'Shared story foundation · read-only' :'Story foundation'):'Lookbook';
   if(!record)return '<article class="card" data-design-card><h2>'+title+'</h2><p role="status">'+esc(notice||'Read the exact saved source fields.')+'</p><button type="button" data-pp-design="read">Read saved '+(section==='story'?'foundation':'lookbook')+'</button></article>';
   const vals=readonly?record[section]:draft[section]??record[section],fields=section==='story'?storyFields:lookFields;
   let html='<article class="card pp-design-card" data-design-card><h2>'+title+'</h2><p class="dim">'+(section==='story'?'One stored Studio foundation, used by Story and Pitch. Original PPF title and screenplay remain unchanged.':'Exact source-backed visual notes; empty fields remain unfilled. Referenced originals are not new shot assignments or approvals.')+'</p>';
@@ -42,7 +42,7 @@ export function installStudioDesign(api,zipBuilder,continueFilmFactory,segmentPl
    html+='<div class="pp-design-fields">'+fields.map(([k,label])=>'<label>'+esc(label)+'<textarea rows="'+(k==='title'||k==='tone'||k==='palette'?2:3)+'" maxlength="'+(k==='title'?240:3000)+'" data-design-field="'+k+'">'+esc(Array.isArray(vals[k])?vals[k].join('\n'):vals[k]??'')+'</textarea></label>').join('')+'</div>';
    if(section==='lookbook'){
     const entries=refOptions(record),selected=vals.references??[];if(record.referenceInventory&&!record.referenceInventory.complete)html+='<p class="dim">Showing '+esc(record.referenceInventory.examined)+' of '+esc(record.referenceInventory.total)+' eligible-source inventory records; only verified originals are selectable.</p>';
-    html+='<fieldset class="pp-design-refs"><legend>Reuse verified references</legend>'+ (entries.length?entries.map((r,i)=>'<label><input type="checkbox" data-design-ref="'+i+'" '+(selected.some(x=>x.id===r.id&&x.sha256===r.sha256)?'checked':'')+'> '+esc(r.label??r.id)+' Ã‚Â· '+esc(r.kind??r.type??'reference')+' Ã‚Â· '+(r.creatorApproved?'creator reviewed':'review only')+' Ã‚Â· '+esc(r.sha256?.slice(0,16))+'</label>').join(''):'<p>No independently verified reference originals exposed for this source.</p>')+'</fieldset>';
+    html+='<fieldset class="pp-design-refs"><legend>Reuse verified references</legend>'+ (entries.length?entries.map((r,i)=>'<label><input type="checkbox" data-design-ref="'+i+'" '+(selected.some(x=>x.id===r.id&&x.sha256===r.sha256)?'checked':'')+'> '+esc(r.label??r.id)+' · '+esc(r.kind??r.type??'reference')+' · '+(r.creatorApproved?'creator reviewed':'review only')+' · '+esc(r.sha256?.slice(0,16))+'</label>').join(''):'<p>No independently verified reference originals exposed for this source.</p>')+'</fieldset>';
     if(selected.some(r=>!entries.some(x=>x.id===r.id&&x.sha256===r.sha256)))html+='<p role="status">A previously selected reference is unavailable. Reopen it before saving; nothing is silently removed.</p>';
    }
    html+='<div class="bar"><label><input type="checkbox" data-design-confirm> I approve these exact '+(section==='story'?'foundation values':'Lookbook notes and references')+'</label><button type="button" data-pp-design="save" disabled>Save '+(section==='story'?'foundation':'Lookbook')+'</button><button type="button" data-pp-design="reset">Discard unsaved changes</button></div>';
@@ -51,7 +51,7 @@ export function installStudioDesign(api,zipBuilder,continueFilmFactory,segmentPl
  }
  function exportCard(d){
   const r=exportResult;
-  return '<article class="card pp-design-card" data-design-card><h2>Export</h2><p>Prepare a private downloadable ZIP from exact verified existing story evidence. Missing and unapproved items remain listed; no file is created merely because a label exists.</p><label><input type="checkbox" id="ppExportDraft" '+(exportIncludeDraft?'checked':'')+'> Include current editorial draft reel if available (not an approved master)</label><div class="bar"><button type="button" data-pp-export="prepare" '+(exportBusy?'disabled':'')+'>Prepare private package</button>'+(r?'<button type="button" data-pp-export="download">Download verified ZIP</button>':'')+'</div><p role="status" data-export-notice>'+esc(exportBusy?'Checking exact originalsÃ¢â‚¬Â¦':r?'Private ZIP prepared Ã‚Â· '+r.zip.bytes.length+' bytes Ã‚Â· SHA-256 '+r.zip.sha256:notice||'Nothing prepared yet.')+'</p>'+(r?'<ul class="pp-export-items">'+r.pkg.manifest.items.map(i=>'<li><strong>'+esc(i.label)+'</strong> Ã‚Â· '+esc(i.status)+'<br><small>'+esc(i.reason)+(i.filename?' Ã‚Â· '+esc(i.filename):'')+'</small></li>').join('')+'</ul>':'')+'<p class="dim">Private local download only. No remote link, password, expiration or revocation is claimed. Public sharing needs a separate explicit creator decision.</p></article>';
+  return '<article class="card pp-design-card" data-design-card><h2>Export</h2><p>Prepare a private downloadable ZIP from exact verified existing story evidence. Missing and unapproved items remain listed; no file is created merely because a label exists.</p><label><input type="checkbox" id="ppExportDraft" '+(exportIncludeDraft?'checked':'')+'> Include current editorial draft reel if available (not an approved master)</label><div class="bar"><button type="button" data-pp-export="prepare" '+(exportBusy?'disabled':'')+'>Prepare private package</button>'+(r?'<button type="button" data-pp-export="download">Download verified ZIP</button>':'')+'</div><p role="status" data-export-notice>'+esc(exportBusy?'Checking exact originals…':r?'Private ZIP prepared · '+r.zip.bytes.length+' bytes · SHA-256 '+r.zip.sha256:notice||'Nothing prepared yet.')+'</p>'+(r?'<ul class="pp-export-items">'+r.pkg.manifest.items.map(i=>'<li><strong>'+esc(i.label)+'</strong> · '+esc(i.status)+'<br><small>'+esc(i.reason)+(i.filename?' · '+esc(i.filename):'')+'</small></li>').join('')+'</ul>':'')+'<p class="dim">Private local download only. No remote link, password, expiration or revocation is claimed. Public sharing needs a separate explicit creator decision.</p></article>';
  }
  function render(d,view){
   reset(d);if(view!=='Editor'||!d)film.leave();if(!d)return '';
@@ -60,12 +60,12 @@ export function installStudioDesign(api,zipBuilder,continueFilmFactory,segmentPl
   if(view==='Pitch')return sectionCard(d,'story',true);
   if(view==='Lookbook')return sectionCard(d,'lookbook');
   if(view==='Export')return exportCard(d);
-  if(view==='Structure')return '<article class="card"><h2>Story structure lens</h2><p>Four acts Ã‚Â· twelve sequences Ã‚Â· twenty-four blocks remain the source system.</p><details><summary>Optional three-act lens</summary><p>Discuss setup, escalating conflict and payoff with Elara as a craft perspective only. No remapping, renumbering, rewrite or save occurs; the original four-act structure remains intact.</p></details></article>';
+  if(view==='Structure')return '<article class="card"><h2>Story structure lens</h2><p>Four acts · twelve sequences · twenty-four blocks remain the source system.</p><details><summary>Optional three-act lens</summary><p>Discuss setup, escalating conflict and payoff with Elara as a craft perspective only. No remapping, renumbering, rewrite or save occurs; the original four-act structure remains intact.</p></details></article>';
   return '';
  }
  async function read(d,refresh=false){
   if(!d||loading||record&&!refresh)return;
-  const k=key(d);loading=true;if(api.view()==='Lookbook')lookAttempted=true;notice='Reading exact saved Studio designÃ¢â‚¬Â¦';
+  const k=key(d);loading=true;if(api.view()==='Lookbook')lookAttempted=true;notice='Reading exact saved Studio design…';
   try{const r=await call('studio_native_read_story_design',{...pin(d),...(api.view()==='Lookbook'?{includeReferences:true}:{})});if(key(current())!==k||stateKey!==k)return;if(!validRead(r,d))throw Error('Exact saved design source did not match');record=r;notice=lastSaveKey===k?'Saved and independently reopened. Original PPF, media and timeline preserved.':'Saved fields reopened. Unsaved changes are not used by Pitch.';}
   catch(e){if(key(current())===k)notice=e.message}
   finally{if(stateKey===k){loading=false;if(['Story','Pitch','Lookbook'].includes(api.view()))api.render();}}
@@ -78,7 +78,7 @@ export function installStudioDesign(api,zipBuilder,continueFilmFactory,segmentPl
  }
  async function save(d,section,button){
   if(!button.isConnected||!$('[data-design-confirm]')?.checked||!record||!validRead(record,d))return;
-  const k=key(d),values=fieldValues(section);button.disabled=true;const status=$('[data-design-notice]');status.textContent='Saving exact explicitly approved valuesÃ¢â‚¬Â¦';
+  const k=key(d),values=fieldValues(section);button.disabled=true;const status=$('[data-design-notice]');status.textContent='Saving exact explicitly approved values…';
   try{
    const r=await call('studio_native_save_story_design',{...pin(d),section,values,confirmed:true});
    if(key(current())!==k)return;
@@ -129,7 +129,7 @@ export function installStudioDesign(api,zipBuilder,continueFilmFactory,segmentPl
  function closeDrawer(){
   drawerEpoch++;if(drawerUrl){URL.revokeObjectURL(drawerUrl);drawerUrl=null}const dialog=$('#ppAssetsDrawer');if(dialog?.open)dialog.close();drawerEntries=[];checkpointDraft=null;checkpointBusy=false;if(drawerReturn?.isConnected)drawerReturn.focus();drawerReturn=null;
  }
- const row=(r,i)=>'<li><strong>'+esc(r.label)+'</strong><small>'+esc(r.info)+' Ã‚Â· '+esc(r.sha256.slice(0,16))+'</small><div class="bar"><button data-drawer-open="'+i+'" type="button">Open original</button><button type="button" data-drawer-copy="'+i+'">Use exact reference</button></div></li>';
+ const row=(r,i)=>'<li><strong>'+esc(r.label)+'</strong><small>'+esc(r.info)+' · '+esc(r.sha256.slice(0,16))+'</small><div class="bar"><button data-drawer-open="'+i+'" type="button">Open original</button><button type="button" data-drawer-copy="'+i+'">Use exact reference</button></div></li>';
  function storageCard(d,ready=true){
   const s=d?.storageSummary,p=s?.pin;
   const valid=s?.schema==='plotpickle.native-storage-readback.v1'&&p?.projectId===d.pin.projectId&&p.ppfSha256===d.pin.ppfSha256&&p.sourceRevision===d.pin.sourceRevision&&p.studioRevision===d.pin.studioRevision&&p.timelineRevision===d.timeline?.revision&&s.noWrites===true;
@@ -174,15 +174,15 @@ export function installStudioDesign(api,zipBuilder,continueFilmFactory,segmentPl
  async function openDrawer(button){
   const d=current();if(!d)return;const dialog=$('#ppAssetsDrawer');if(!dialog?.showModal)return;
   closeDrawer();drawerReturn=button;const epoch=drawerEpoch,k=key(d);
-  const entries=[...d.shots.filter(s=>s.storageVerified&&hex(s.sha256)).map(s=>({kind:'shot',item:s,label:s.label,sha256:s.sha256,info:'Block '+s.block+' Ã‚Â· Mini '+s.mini+' Ã‚Â· Shot '+s.shot+' Ã‚Â· '+(s.verifiedHumanApproval?'creator reviewed':'review only')})),...d.audio.filter(a=>hex(a.sha256)).map(a=>({kind:'audio',item:a,label:a.label,sha256:a.sha256,info:'Registered audio Ã‚Â· original check on open'})),...(d.media??[]).filter(m=>m.playback&&hex(m.playback.sha256)).map(m=>({kind:'library',item:m.playback,label:m.name,sha256:m.playback.sha256,info:'Detached Library copy Ã‚Â· no approval claimed'}))];
-  drawerEntries=entries;dialog.showModal();$('#ppDrawerBody').innerHTML='<p role="status">Checking current project reference galleryÃ¢â‚¬Â¦</p>'+storageCard(d,false)+entriesHtml(entries);
+  const entries=[...d.shots.filter(s=>s.storageVerified&&hex(s.sha256)).map(s=>({kind:'shot',item:s,label:s.label,sha256:s.sha256,info:'Block '+s.block+' · Mini '+s.mini+' · Shot '+s.shot+' · '+(s.verifiedHumanApproval?'creator reviewed':'review only')})),...d.audio.filter(a=>hex(a.sha256)).map(a=>({kind:'audio',item:a,label:a.label,sha256:a.sha256,info:'Registered audio · original check on open'})),...(d.media??[]).filter(m=>m.playback&&hex(m.playback.sha256)).map(m=>({kind:'library',item:m.playback,label:m.name,sha256:m.playback.sha256,info:'Detached Library copy · no approval claimed'}))];
+  drawerEntries=entries;dialog.showModal();$('#ppDrawerBody').innerHTML='<p role="status">Checking current project reference gallery…</p>'+storageCard(d,false)+entriesHtml(entries);
   try{const r=await call('studio_native_reference_catalog',pin(d));if(epoch!==drawerEpoch||k!==key(current()))return;if(!same(r.source,pin(d))||r.source.expectedRevision!==pin(d).expectedRevision)throw Error('Reference source changed');drawerEntries=[...entries,...r.references.filter(x=>hex(x.sha256)).map(x=>({kind:'reference',item:x,label:x.label,sha256:x.sha256,info:x.kind==='registered'?'Approved visual reference, not shot lock':'Detached review reference'}))];$('#ppDrawerBody').innerHTML=storageCard(d)+entriesHtml(drawerEntries)}
   catch(e){if(epoch===drawerEpoch&&k===key(current()))$('#ppDrawerBody').innerHTML='<p role="status">'+esc(e.message)+'</p>'+storageCard(d)+entriesHtml(entries)}
  }
  function entriesHtml(entries){return (entries.length?'<ul class="pp-drawer-list">'+entries.map(row).join('')+'</ul>':'<p>No exact registered media in this active story.</p>')+'<div id="ppDrawerPreview" role="status">Choose an original. Nothing will be linked or approved automatically.</div>'}
  async function previewDrawer(index){
   const r=drawerEntries[index],d=current(),area=$('#ppDrawerPreview'),epoch=++drawerEpoch,k=key(d);if(!r||!d||!area)return;
-  if(drawerUrl){URL.revokeObjectURL(drawerUrl);drawerUrl=null}area.textContent='Reopening exact bytesÃ¢â‚¬Â¦';
+  if(drawerUrl){URL.revokeObjectURL(drawerUrl);drawerUrl=null}area.textContent='Reopening exact bytes…';
   const active=()=>epoch===drawerEpoch&&key(current())===k&&area.isConnected&&$('#ppAssetsDrawer')?.open;
   try{
    let bytes,mime;
@@ -192,7 +192,7 @@ export function installStudioDesign(api,zipBuilder,continueFilmFactory,segmentPl
    else{const item=r.item;if(!Number.isSafeInteger(item.bytes)||item.bytes<1||item.bytes>16000000)throw Error('Playback exceeds supported bound');bytes=new Uint8Array(item.bytes);mime=item.mime;for(let offset=0;offset<item.bytes;offset+=262144){if(!active())return;const request={...pin(d),name:item.name,sha256:item.sha256,offset,length:Math.min(262144,item.bytes-offset)},result=await call('studio_native_read_library_chunk',request);if(Object.keys(request).some(key=>result[key]!==request[key])||result.totalBytes!==item.bytes||result.mime!==mime)throw Error('Original range mismatch');const piece=from64(result.base64);if(piece.length!==request.length)throw Error('Range length mismatch');bytes.set(piece,offset);}}
    if(!active())return;if(await hash(bytes)!==r.sha256||!active())throw Error('Original hash mismatch');
    const img=/^image\/(png|webp)$/.test(mime),sound=/^audio\/(wav|mpeg|mp3)$/.test(mime),video=mime==='video/mp4';if(!img&&!sound&&!video)throw Error('Unsupported original format');
-   drawerUrl=URL.createObjectURL(new Blob([bytes],{type:mime}));area.textContent='Exact original verified Ã‚Â· SHA-256 '+r.sha256;const el=document.createElement(img?'img':sound?'audio':'video');if(img)el.alt=r.label;else{el.controls=true;el.preload='metadata';el.playsInline=true;}el.src=drawerUrl;area.append(el);
+   drawerUrl=URL.createObjectURL(new Blob([bytes],{type:mime}));area.textContent='Exact original verified · SHA-256 '+r.sha256;const el=document.createElement(img?'img':sound?'audio':'video');if(img)el.alt=r.label;else{el.controls=true;el.preload='metadata';el.playsInline=true;}el.src=drawerUrl;area.append(el);
   }catch(e){if(active())area.textContent=e.message}
  }
  function copyDrawer(index){

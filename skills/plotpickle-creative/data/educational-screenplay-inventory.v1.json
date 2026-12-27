@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "repository": "BryanHarrisScripts/PlotPickle-Studio",
   "directory": "education/screenplays/",
-  "revision": "72aeb3ba4a1b04a553fad82eaf2421eec3b2921e",
-  "count": 293,
+  "revision": "62e1b831bc53bfbfe9034d4f26de2021e3cf46e6",
+  "count": 318,
   "semantics": "GitHub tree presence only; filename titles are not verified credits or draft identifiers.",
   "files": [
     {
@@ -20,6 +20,11 @@
       "path": "education/screenplays/A Different Man [cc4d8351].pdf",
       "blob": "541a495d48d6cff91e50da9b7f2f7c34a86ff853",
       "titleFromFilename": "A Different Man"
+    },
+    {
+      "path": "education/screenplays/A Fantastic Woman.pdf",
+      "blob": "64ee8f586bc5eb7a30cb2cd2a070297d3e034729",
+      "titleFromFilename": "A Fantastic Woman"
     },
     {
       "path": "education/screenplays/A Haunting in Venice [3622f558].pdf",
@@ -62,6 +67,11 @@
       "titleFromFilename": "Aftersun"
     },
     {
+      "path": "education/screenplays/All Is True.pdf",
+      "blob": "72c86f5b83725874ace5007c4048fcdaa20e088d",
+      "titleFromFilename": "All Is True"
+    },
+    {
       "path": "education/screenplays/All Quiet on the Western Front [174d6b89].pdf",
       "blob": "137dc08435c596c208e584fe3f4c4aa5f6c8342c",
       "titleFromFilename": "All Quiet on the Western Front"
@@ -85,6 +95,11 @@
       "path": "education/screenplays/Amsterdam [b1ece1cd].pdf",
       "blob": "eb7bda2ec89c1f9408e7401f8fd5dc525e7470db",
       "titleFromFilename": "Amsterdam"
+    },
+    {
+      "path": "education/screenplays/Anatomy of a Fall.pdf",
+      "blob": "cfc2228251c67efcd80e968e967d476772e72024",
+      "titleFromFilename": "Anatomy of a Fall"
     },
     {
       "path": "education/screenplays/Annette [7997bc47].pdf",
@@ -222,6 +237,11 @@
       "titleFromFilename": "Breaking-Bad-pilot-script"
     },
     {
+      "path": "education/screenplays/Brigsby Bear.pdf",
+      "blob": "0ae22536fc81583345c4d87727e6334e53ec0f8f",
+      "titleFromFilename": "Brigsby Bear"
+    },
+    {
       "path": "education/screenplays/Bros [92413533].pdf",
       "blob": "22d8f0658b544b07dba914b4d4aaa3a3e853d742",
       "titleFromFilename": "Bros"
@@ -230,6 +250,11 @@
       "path": "education/screenplays/Buffy_pilot.pdf",
       "blob": "e04a373804d89a11cece621004e66ff4b9754ff9",
       "titleFromFilename": "Buffy pilot"
+    },
+    {
+      "path": "education/screenplays/Capernaum.pdf",
+      "blob": "0235ca63f42d184fbdde939761289b58dab821c1",
+      "titleFromFilename": "Capernaum"
     },
     {
       "path": "education/screenplays/CaptainFantasticScript.pdf",
@@ -270,6 +295,11 @@
       "path": "education/screenplays/Creed III [9673f04c].pdf",
       "blob": "0d81a7fb0aa47e00c673efc5e910074f305045b9",
       "titleFromFilename": "Creed III"
+    },
+    {
+      "path": "education/screenplays/Crime 101.pdf",
+      "blob": "118e84889ae7158b4420b930b7f6535b16f43529",
+      "titleFromFilename": "Crime 101"
     },
     {
       "path": "education/screenplays/Cyrano [80eab174].pdf",
@@ -377,6 +407,11 @@
       "titleFromFilename": "Ferrari"
     },
     {
+      "path": "education/screenplays/Film Stars Don’t Die in Liverpool.pdf",
+      "blob": "de4a6fafa1c4407cefe2502435f30eb7fbbb2cb4",
+      "titleFromFilename": "Film Stars Don’t Die in Liverpool"
+    },
+    {
       "path": "education/screenplays/Fingernails [52281133].pdf",
       "blob": "b79c5fbc780d9486c4428cb82d1ca89aa1acd602",
       "titleFromFilename": "Fingernails"
@@ -400,6 +435,11 @@
       "path": "education/screenplays/Foe [68c2b61c].pdf",
       "blob": "3e20c54f41079ae4053f9448e4cbb698ba2e2433",
       "titleFromFilename": "Foe"
+    },
+    {
+      "path": "education/screenplays/Foxtrot.pdf",
+      "blob": "1d96692bed32b85038dda85efd3d63f348388c6b",
+      "titleFromFilename": "Foxtrot"
     },
     {
       "path": "education/screenplays/Frankie [6d919cdd].pdf",
@@ -445,6 +485,11 @@
       "path": "education/screenplays/Hangover.PDF",
       "blob": "d6bec0e5817d86ca8db8b0346345bea68a40d965",
       "titleFromFilename": "Hangover"
+    },
+    {
+      "path": "education/screenplays/Happy End.pdf",
+      "blob": "3d748fec8b15fa1c2770c8ce1be68b427412dcfb",
+      "titleFromFilename": "Happy End"
     },
     {
       "path": "education/screenplays/Hateful Eight.pdf",
@@ -505,6 +550,11 @@
       "path": "education/screenplays/I_Play_Rocky_Screenplay.pdf",
       "blob": "577c244d5a8850045e8653b26c2dff9d5e9dcc69",
       "titleFromFilename": "I Play Rocky Screenplay"
+    },
+    {
+      "path": "education/screenplays/Inherent Vice.pdf",
+      "blob": "0e19e283c5e86d9d0b66cc05a8f45ebe2256b8f3",
+      "titleFromFilename": "Inherent Vice"
     },
     {
       "path": "education/screenplays/Inside Out 2 [48d1a445].pdf",
@@ -602,6 +652,11 @@
       "titleFromFilename": "Lost Writers Guide"
     },
     {
+      "path": "education/screenplays/Loveless.pdf",
+      "blob": "6b4aabcf78516b665059558697680dcc948d14a6",
+      "titleFromFilename": "Loveless"
+    },
+    {
       "path": "education/screenplays/Luca [532d1a08].pdf",
       "blob": "7a2c167e4e82d84b66f657daed70604b572c89a8",
       "titleFromFilename": "Luca"
@@ -627,9 +682,19 @@
       "titleFromFilename": "Maria"
     },
     {
+      "path": "education/screenplays/Mark Felt- The Man Who Brought Down The White House.pdf",
+      "blob": "bf4dceca0bf5514c2f51483cae1fe438aaed1dc5",
+      "titleFromFilename": "Mark Felt- The Man Who Brought Down The White House"
+    },
+    {
       "path": "education/screenplays/Matrix-The-min.pdf",
       "blob": "f0424eb069155e79243bed3ff097b200854f5910",
       "titleFromFilename": "Matrix-The-min"
+    },
+    {
+      "path": "education/screenplays/Maudie.pdf",
+      "blob": "7aa3d8f3743affa36b543fc9c08fd982dd5d7fb0",
+      "titleFromFilename": "Maudie"
     },
     {
       "path": "education/screenplays/May December [e30d058d].pdf",
@@ -697,6 +762,11 @@
       "titleFromFilename": "Natural Born Killers"
     },
     {
+      "path": "education/screenplays/Never Look Away.pdf",
+      "blob": "04a034bb9de628e79921f0682574a1d6a08bfb14",
+      "titleFromFilename": "Never Look Away"
+    },
+    {
       "path": "education/screenplays/New-Girl-pilot-script.pdf",
       "blob": "86e215bb2d7ae3feb4233520fc214de0b09f0c97",
       "titleFromFilename": "New-Girl-pilot-script"
@@ -735,6 +805,16 @@
       "path": "education/screenplays/Nope [4f75c4df].pdf",
       "blob": "c1b3ce2d0a299d868e81217a1b7e512ec2a988a6",
       "titleFromFilename": "Nope"
+    },
+    {
+      "path": "education/screenplays/Norman- The Moderate Rise and Tragic Fall of a New York Fixer.pdf",
+      "blob": "602b7fb263ca3dd84535f426ffeb458baf199e72",
+      "titleFromFilename": "Norman- The Moderate Rise and Tragic Fall of a New York Fixer"
+    },
+    {
+      "path": "education/screenplays/Novitiate.pdf",
+      "blob": "0840a6abf991e6570a80f0c743d0430c4466362b",
+      "titleFromFilename": "Novitiate"
     },
     {
       "path": "education/screenplays/Obsession [4ffbff28].pdf",
@@ -817,6 +897,11 @@
       "titleFromFilename": "Promising Young Woman"
     },
     {
+      "path": "education/screenplays/Puzzle.pdf",
+      "blob": "94f026fc995b3719288c4fe8e14d78ca69236f65",
+      "titleFromFilename": "Puzzle"
+    },
+    {
       "path": "education/screenplays/Queer [1de3e21b].pdf",
       "blob": "4c353a9843264db05354edb9a57443bac38bc889",
       "titleFromFilename": "Queer"
@@ -840,6 +925,11 @@
       "path": "education/screenplays/Richard Jewel [42c88b99].pdf",
       "blob": "5868be243cf883e844163ceee3b537c4c0cdc879",
       "titleFromFilename": "Richard Jewel"
+    },
+    {
+      "path": "education/screenplays/Ruben Brandt, Collector.pdf",
+      "blob": "2587215e8d308c79517e28a4b691a74a92349f37",
+      "titleFromFilename": "Ruben Brandt, Collector"
     },
     {
       "path": "education/screenplays/Rustin [39a62027].pdf",
@@ -942,9 +1032,19 @@
       "titleFromFilename": "Spider-Man  No Way Home aka Serenity Now"
     },
     {
+      "path": "education/screenplays/Spider-man- Into The Spider-Verse.pdf",
+      "blob": "c6901445bcbef8e66375cbc1c75df4381a8850b3",
+      "titleFromFilename": "Spider-man- Into The Spider-Verse"
+    },
+    {
       "path": "education/screenplays/Spirit Untamed [6e4924dd].pdf",
       "blob": "11d7972b17ce60b06d436079e39e94efcfbf3061",
       "titleFromFilename": "Spirit Untamed"
+    },
+    {
+      "path": "education/screenplays/Stan & Ollie.pdf",
+      "blob": "3f8c9e4dc9fcc1a7ae117ea0df23865f09d28d9f",
+      "titleFromFilename": "Stan & Ollie"
     },
     {
       "path": "education/screenplays/SteveJobs.pdf",
@@ -1032,9 +1132,19 @@
       "titleFromFilename": "The Fire Inside"
     },
     {
+      "path": "education/screenplays/The Front Runner.pdf",
+      "blob": "ad17b61bd4706da2c61d8542b257e18c50d34014",
+      "titleFromFilename": "The Front Runner"
+    },
+    {
       "path": "education/screenplays/The Good Nurse [d2b3fc98].pdf",
       "blob": "75471be4b5416198a62ef6a6d88f9fd88c125893",
       "titleFromFilename": "The Good Nurse"
+    },
+    {
+      "path": "education/screenplays/The Happy Prince.pdf",
+      "blob": "e76600297fd4060038e19e98a83bfc886f4b88d7",
+      "titleFromFilename": "The Happy Prince"
     },
     {
       "path": "education/screenplays/The Harder They Fall [fad3de39].pdf",
@@ -1065,6 +1175,11 @@
       "path": "education/screenplays/The Last Showgirl [5cdb20d4].pdf",
       "blob": "d695b61f8bdec0d45d3fbd594e1111c076a1ef3c",
       "titleFromFilename": "The Last Showgirl"
+    },
+    {
+      "path": "education/screenplays/The Leisure Seeker.pdf",
+      "blob": "1f6e0b204154eda325999c3a9c70686967ff5e6c",
+      "titleFromFilename": "The Leisure Seeker"
     },
     {
       "path": "education/screenplays/The Lost Daughter [b5280911].pdf",
@@ -1105,6 +1220,11 @@
       "path": "education/screenplays/The Persian Version [2fcd23dc].pdf",
       "blob": "1c600d85b2af9ab9c28affb0e287569d07415ae2",
       "titleFromFilename": "The Persian Version"
+    },
+    {
+      "path": "education/screenplays/The Rider.pdf",
+      "blob": "c5118e04789c78ef81c1b565184d524e446ee868",
+      "titleFromFilename": "The Rider"
     },
     {
       "path": "education/screenplays/The Room Next Door [a3693080].pdf",
@@ -1160,6 +1280,11 @@
       "path": "education/screenplays/The White Tiger [5bab1541].pdf",
       "blob": "5ccf86a92a8c93a292befae6a3947e934bb6dd99",
       "titleFromFilename": "The White Tiger"
+    },
+    {
+      "path": "education/screenplays/The Wife.pdf",
+      "blob": "a7f7c7f6fa49a76c454a76c80f7d5df321781921",
+      "titleFromFilename": "The Wife"
     },
     {
       "path": "education/screenplays/The Wild Robot [e18a5682].pdf",

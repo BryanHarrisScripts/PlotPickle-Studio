@@ -27,26 +27,105 @@ export function installContinueFilm(api,planner){
  const key=d=>d?JSON.stringify([d.pin.projectId,d.pin.ppfSha256,d.pin.sourceRevision,d.pin.studioRevision,d.timeline?.revision]):'';
  const pin=d=>({projectId:d.pin.projectId,ppfSha256:d.pin.ppfSha256,sourceRevision:d.pin.sourceRevision,expectedRevision:d.pin.studioRevision,expectedTimelineRevision:d.timeline.revision});
  const same=(r,d)=>r?.projectId===d.pin.projectId&&r.ppfSha256===d.pin.ppfSha256&&r.sourceRevision===d.pin.sourceRevision&&r.studioRevision===d.pin.studioRevision&&r.timelineRevision===d.timeline.revision;
- const $=s=>document.querySelector(s);let k='',block=2,rows=null,notice='',busy=false,authorization=false,chosen={},checkpoint=null,segmentPlan=null,scenePreview=null,seconds=75,lastReceipt=null,epoch=0,playerUrl=null,playerDispose=null,playerOwner=null,playEpoch=0,batchPreview=null,batchRef=null,batchFiles=new Map(),batchNotice='',batchRunning=false;
+ const $=s=>document.querySelector(s);let pending=null,repair=null,k='',block=2,rows=null,notice='',busy=false,authorization=false,chosen={},checkpoint=null,segmentPlan=null,scenePreview=null,seconds=75,lastReceipt=null,epoch=0,playerUrl=null,playerDispose=null,playerOwner=null,playEpoch=0,batchPreview=null,batchRef=null,batchFiles=new Map(),batchNotice='',batchRunning=false;
  const call=async(name,args)=>{const h=api.host();if(!h?.callServerTool)throw Error('Native Studio connection unavailable');const r=await h.callServerTool({name,arguments:args});if(r.isError||!r.structuredContent)throw Error(r.content?.[0]?.text||'Exact Studio request failed');return r.structuredContent};
  const active=(d,id)=>key(api.snapshot())===key(d)&&api.view()==='Editor'&&id===epoch;
  function clearPlayer(){playEpoch++;if(playerDispose){playerDispose();playerDispose=null;}if(playerUrl)URL.revokeObjectURL(playerUrl);playerUrl=null;playerOwner=null;}
- function reset(d){if(key(d)===k)return;clearPlayer();scenePreview=null;batchPreview=null;batchRef=null;batchFiles=new Map();batchNotice='';batchRunning=false;k=key(d);epoch++;rows=null;chosen={};authorization=false;checkpoint=null;segmentPlan=null;busy=false;notice='';if(d){const last=d.clips?.video?.at(-1)?.engineShot;block=Math.min(24,Math.ceil((last||1)/100)+1)}}
+ function reset(d){if(key(d)===k)return;clearPlayer();pending=null;repair=null;scenePreview=null;batchPreview=null;batchRef=null;batchFiles=new Map();batchNotice='';batchRunning=false;k=key(d);epoch++;rows=null;chosen={};authorization=false;checkpoint=null;segmentPlan=null;busy=false;notice='';if(d){const last=d.clips?.video?.at(-1)?.engineShot;block=Math.min(24,Math.ceil((last||1)/100)+1)}}
  function invalidate(){authorization=false;checkpoint=null;segmentPlan=null;scenePreview=null;clearPlayer()}
  function clips(){return Object.values(chosen).filter(x=>x.selected).sort((a,b)=>a.engineShot-b.engineShot).map(({engineShot,sha256,durationFrames})=>({engineShot,sha256,durationFrames}))}
  function valid(){const selected=clips();return rows&&selected.length>=1&&selected.length<=113&&selected.every(c=>Number.isSafeInteger(c.durationFrames)&&c.durationFrames>=1&&c.durationFrames<=7200)&&selected.reduce((n,c)=>n+c.durationFrames,0)<=rows.remainingFrames}
  function format(frames){return (frames/24).toFixed(2)+'s ('+frames+' frames)'}
+ function sceneButtons(){
+  let h='<button type="button" data-film-action="scene-status" '+(busy?'disabled':'')+'>Check last save</button>';
+  if(!pending||pending.stage==='none'||(pending.stage==='committed'&&pending.fence==='available'))return h;
+  h+='<p>'+esc(pending.verified)+' of '+esc(pending.total)+' originals verified. Approved cut · '+esc(pending.picturePlacements)+' pictures and '+esc(pending.audioPlacements)+' sound cues added · '+format(pending.targetFrames)+' total.</p>';
+  if(pending.fence==='busy')return h+'<p>A writer is active. Check again after it finishes. The approved plan is preserved.</p>';
+  if(pending.fence==='interrupted-write'&&pending.stage!=='verifying'){
+   if(!repair)return h+'<button type="button" data-film-action="scene-review-repair" '+(busy?'disabled':'')+'>Review interrupted save</button>';
+   const msg=repair.disposition==='reconcile-only'?'Confirm the current cut only. Studio will not replay the old operation.':
+    repair.disposition==='confirm-readback'?'The exact cut is present. Confirm readback only.':'The prior cut is intact. Resume the already approved save.';
+   return h+'<p>Interrupted at '+esc(repair.startedAt)+' · current '+format(repair.currentFrames)+' · target '+format(repair.targetFrames)+'. '+msg+'</p><button type="button" data-film-action="scene-repair" '+(busy?'disabled':'')+'>Confirm this recovery</button>';
+  }
+  return h+'<button type="button" data-film-action="scene-resume" '+(busy?'disabled':'')+'>'+(pending.stage==='readback-required'?'Finish checking saved cut':'Resume approved save')+'</button>';
+ }
+ function remember(s,d){
+  if(s.stage==='none'){pending=null;return;}
+  const p=s.ref;
+  if(!p||p.projectId!==d.pin.projectId||p.ppfSha256!==d.pin.ppfSha256||p.sourceRevision!==d.pin.sourceRevision||
+   !/^[a-f0-9]{64}$/.test(p.planId)||!['verifying','ready','readback-required','committed','reconciled'].includes(s.stage)||
+   !Number.isInteger(s.verified)||s.verified>s.total||s.nativePpfModified!==false)throw Error('Scene Pass identity changed. Reopen Studio.');
+  if(s.stage==='committed'&&(!s.receipt?.readbackVerified||s.receipt.fingerprint!==s.fingerprint||
+    s.receipt.nativePpfModified!==false||s.receipt.studioRevision!==p.expectedRevision+1||
+    s.receipt.timelineRevision!==p.expectedTimelineRevision+1||s.receipt.resume?.planId!==p.planId||
+    s.receipt.priorPictureFramesPreserved+s.receipt.appendedFrames!==s.targetFrames))
+   throw Error('Saved cut could not be verified. Reopen Studio.');
+  pending=s;
+ }
+ async function recoverScene(d,id,action,status){
+  const initial=pending?.ref;let s;
+  if(action==='scene-status'){
+   repair=null;s=initial?await call('studio_scene_save_status',initial):await call('studio_find_scene_save',pin(d));
+  }else if(action==='scene-save'){
+   if(!scenePreview||!valid())throw Error('Review the exact scene first');
+   const planId=scenePreview.planId;
+   s=await call('studio_authorize_scene_save',{...pin(d),block,clips:clips(),audio:[],confirmed:true,planId});
+   if(s.ref?.planId!==planId||s.fingerprint!==scenePreview.fingerprint)throw Error('Approved selection changed.');
+  }else if(action==='scene-review-repair'){
+   const p=await call('studio_review_scene_recovery',initial);
+   if(!active(d,id))return;
+   if(!p.requiresConfirmation||p.planId!==initial?.planId||p.version!==1||!['confirm-readback','reconcile-only','resume-approved'].includes(p.disposition))throw Error('Recovery changed. Check the saved cut again.');
+   repair=p;notice='Review the current cut and the exact recovery action below.';return;
+  }else if(action==='scene-repair'){
+   if(!repair||repair.planId!==initial?.planId)throw Error('Review the interrupted save first');
+   s=await call('studio_recover_scene_save',{...initial,repairId:repair.repairId,confirmed:true});repair=null;
+   if(!active(d,id))return;
+   if(s.stage==='reconciled'){
+    const state=await call('studio_scene_save_status',initial);if(!active(d,id))return;
+    remember(state,d);notice='Current cut confirmed. No placement changed. Resume the approved plan separately.';return;
+   }
+  }else s=await call('studio_scene_save_status',initial);
+  if(!active(d,id))return;
+  remember(s,d);
+  if(!pending){notice='No pending save for this cut.';return;}
+  const exact=pending.ref;
+  if(action!=='scene-status'&&pending.fence!=='busy'){
+   while(pending.stage==='verifying'){
+    if(status)status.textContent='Checking originals · '+pending.verified+' of '+pending.total+'. You can reopen this save without approving again.';
+    const next=await call('studio_advance_scene_save',exact);
+    if(!active(d,id))return;
+    if(next.ref?.planId!==exact.planId||next.stage==='verifying'&&next.verified<=pending.verified)throw Error('Progress changed. Check last save.');
+    remember(next,d);
+   }
+   if(['ready','readback-required'].includes(pending.stage)){
+    const fresh=await call('studio_scene_save_status',exact);
+    if(!active(d,id))return;
+    remember(fresh,d);
+    if(fresh.fence==='available'&&['ready','readback-required'].includes(fresh.stage)){
+     if(status)status.textContent='Checking the saved cut against the approved plan.';
+     const saved=await call('studio_finish_scene_save',exact);
+     if(!active(d,id))return;
+     remember(saved,d);
+    }
+   }
+  }
+  if(pending.stage==='committed'){
+   const r=pending.receipt;notice='Saved and reopened '+format(r.appendedFrames)+' of picture in one Scene Pass. Prior cut and sound preserved.';
+   lastReceipt={...r,message:notice};
+   if(d.pin.studioRevision!==r.studioRevision)await api.reload(d);
+  }else notice=pending.stage==='readback-required'?'The cut is present. Finish checking the receipt.':'Your approval is preserved. Resume only this exact save.';
+ }
  function render(d,view){
   if(view!=='Editor'||!d)return '';reset(d);const hasPicture=!!d.clips?.video?.length;
   const result=lastReceipt&&lastReceipt.projectId===d.pin.projectId&&lastReceipt.ppfSha256===d.pin.ppfSha256&&lastReceipt.studioRevision===d.pin.studioRevision?lastReceipt.message:'';
   let h='<article class="card pp-continue-film" data-continue-film><h2>Continue Film</h2><p class="dim">Keep your existing cut and sound. Select the next Block, review exact registered stills, then approve, lock and append the selected scene in one save. Same-Block editing remains below.</p><p role="status" data-film-notice>'+esc(notice||result||'Nothing changes until you confirm the selected append or history checkpoint.')+'</p>';
-  if(hasPicture){h+='<label>Next Block <select data-film-block>'+Array.from({length:24},(_,i)=>'<option value="'+(i+1)+'" '+(block===i+1?'selected':'')+'>Block '+(i+1)+'</option>').join('')+'</select></label> <button type="button" data-film-action="check" '+(busy?'disabled':'')+'>Review next Block</button>';
+  if(hasPicture){h+=sceneButtons();h+='<label>Next Block <select data-film-block>'+Array.from({length:24},(_,i)=>'<option value="'+(i+1)+'" '+(block===i+1?'selected':'')+'>Block '+(i+1)+'</option>').join('')+'</select></label> <button type="button" data-film-action="check" '+(busy?'disabled':'')+'>Review next Block</button>';
    h+='<label> Or load a timing sheet <input type="file" data-film-timing accept=".json,application/json" '+(busy||batchRunning?'disabled':'')+'></label><small>Use a picture-only JSON sheet pinned to this source, Studio revision and edit. Loading only selects registered originals for review.</small>';
    if(rows){h+='<p>Existing picture: '+format(rows.existingPictureFrames)+' · Blocks '+rows.existingBlocks.join(', ')+'</p>';
    if(rows.candidates.length)h+=(rows.fromSheet?'<details><summary>Inspect '+rows.candidates.length+' selected pictures and holds</summary>':'')+'<div class="pp-film-candidates">'+rows.candidates.map(c=>{const v=chosen[c.engineShot];return '<div class="pp-film-candidate"><label><input type="checkbox" data-film-selected="'+c.engineShot+'" '+(v?.selected?'checked':'')+' '+(!(c.eligibleForScenePass??c.eligible)||busy?'disabled':'')+'> Block '+(c.block??block)+' · Mini-block '+c.miniBlock+' · Shot '+c.shot+' · '+esc(c.label)+'</label><label>Hold (frames, 24 fps) <input type="number" min="1" max="7200" step="1" value="'+esc(v?.durationFrames??72)+'" data-film-duration="'+c.engineShot+'" '+(!(c.eligibleForScenePass??c.eligible)||busy?'disabled':'')+'></label><small>'+esc(c.eligible?'Exact creator-locked original':c.eligibleForScenePass?'Registered original; approval required':'Not eligible: '+(c.reason||'Approval unverified'))+'</small><details><summary>Original SHA-256</summary><code>'+esc(c.sha256)+'</code></details></div>'}).join('')+'</div>'+(rows.fromSheet?'</details>':'');
    else h+='<p>No later working-copy stills for this scope.</p>';
    h+='<p data-film-total></p><button type="button" data-film-action="scene-preview" '+(!valid()||busy?'disabled':'')+'>Review selected scene</button>';
-   if(scenePreview)h+='<p>'+scenePreview.pictures.length+' exact stills · '+format(scenePreview.additionalFrames)+' added · '+format(scenePreview.totalFrames)+' total. Existing audio and prior edit stay intact.</p><button type="button" data-film-action="scene-save" '+(busy?'disabled':'')+'>Approve and save scene</button>';
+   if(scenePreview)h+='<p>'+scenePreview.pictures.length+' selected stills · '+format(scenePreview.additionalFrames)+' added · '+format(scenePreview.totalFrames)+' total. Existing audio and prior edit stay intact.</p><button type="button" data-film-action="scene-save" '+(busy?'disabled':'')+'>Approve and save scene</button>';
    }
   }else h+='<p>Assemble the first Block picture using the existing Editor workflow below before continuing across Blocks.</p>';
   h+='<details class="pp-film-batch" '+(batchPreview||batchNotice?'open':'')+'><summary>Import storyboard batch</summary><p>Review an exact source-linked manifest, select its original images, and register the whole batch with one authorization. Registration is not approval or a timeline edit. Elara can also do this in conversation using originals in Space.</p><label>Source-linked manifest <input type="file" accept="application/json,.json" data-batch-manifest '+(batchRunning?'disabled':'')+'></label><label>Original pictures <input type="file" accept="image/png,image/webp,.png,.webp" multiple data-batch-files '+(batchRunning||!batchPreview?'disabled':'')+'></label><p role="status" data-batch-status>'+esc(batchNotice)+'</p>';
@@ -66,13 +145,13 @@ export function installContinueFilm(api,planner){
   if(busy||batchRunning||key(api.snapshot())!==key(d)||api.view()!=='Editor')return;const id=++epoch;busy=true;button.disabled=true;const status=$('[data-film-notice]');if(status)status.textContent='Checking the current source and exact revision.';
   try{
    if(action==='check'){const r=await call('studio_check_continue_film_picture',{...pin(d),block});if(!active(d,id))return;if(!same(r.source,d)||r.source.block!==block)throw Error('Continuation source changed; re-open Editor');rows=r;scenePreview=null;chosen=Object.fromEntries(r.candidates.map(c=>[c.engineShot,{engineShot:c.engineShot,sha256:c.sha256,durationFrames:72,selected:false}]));authorization=false;notice='Review the exact stills and durations. No change saved.'}
-   if(action==='scene-preview'){if(!valid())throw Error('Select exact registered stills first');const r=await call('studio_preview_cloud_scene_pass',{...pin(d),block,clips:clips(),audio:[]});if(!active(d,id))return;if(!same(r.source,d)||!(/^[a-f0-9]{64}$/.test(r.fingerprint))||r.pictures.length!==clips().length||r.priorPictureFrames!==rows.existingPictureFrames)throw Error('Scene preview source changed');scenePreview=r;notice='Review the exact selected scene, then approve and save. No changes yet.'}
-   if(action==='scene-save'){if(!scenePreview||!valid())throw Error('Review the exact scene first');const r=await call('studio_commit_cloud_scene_pass',{...pin(d),block,clips:clips(),audio:[],confirmed:true,fingerprint:scenePreview.fingerprint});if(!active(d,id))return;if(!r.receipt?.readbackVerified||r.receipt.fingerprint!==scenePreview.fingerprint||r.receipt.nativePpfModified!==false||r.source.projectId!==d.pin.projectId||r.source.ppfSha256!==d.pin.ppfSha256||r.source.sourceRevision!==d.pin.sourceRevision||r.receipt.priorPictureFramesPreserved!==rows.existingPictureFrames||r.receipt.appendedFrames!==scenePreview.additionalFrames)throw Error('Scene save readback differs; reopen Editor');lastReceipt={...r.source,message:'Saved and reopened '+format(r.receipt.appendedFrames)+' of picture in one Scene Pass. Prior cut and sound preserved.'};await api.reload(d);return;}
+   if(action==='scene-preview'){if(!valid())throw Error('Select exact registered stills first');const r=await call('studio_plan_scene_save',{...pin(d),block,clips:clips(),audio:[]});if(!active(d,id))return;if(!same(r.source,d)||!(/^[a-f0-9]{64}$/.test(r.planId))||r.originalsVerificationPending!==true||!(/^[a-f0-9]{64}$/.test(r.fingerprint))||r.pictures.length!==clips().length||r.priorPictureFrames!==rows.existingPictureFrames)throw Error('Scene preview source changed');scenePreview=r;notice='Review the exact selection. After approval, Studio checks the original files before saving. No changes yet.'}
+   if(action.startsWith('scene-')&&action!=='scene-preview'){await recoverScene(d,id,action,status);return;}
    if(action==='append'){if(!authorization||!valid())throw Error('Confirm the exact selected stills first');const selected=clips(),r=await call('studio_continue_film_picture',{...pin(d),block,confirmed:true,clips:selected});if(!active(d,id))return;if(!r.receipt?.readbackVerified||r.receipt.nativePpfModified!==false||r.source.projectId!==d.pin.projectId||r.source.ppfSha256!==d.pin.ppfSha256||r.source.sourceRevision!==d.pin.sourceRevision||r.receipt.priorPictureFramesPreserved!==rows.existingPictureFrames||r.receipt.appendedFrames!==selected.reduce((n,c)=>n+c.durationFrames,0))throw Error('Saved append readback changed; reopen Editor');lastReceipt={...r.source,message:'Saved and reopened '+format(r.receipt.appendedFrames)+' of picture. Prior cut and sound preserved.'};await api.reload(d);return;}
    if(action==='history'){const r=await call('studio_check_history_checkpoint',pin(d));if(!active(d,id))return;if(r.source?.projectId!==d.pin.projectId||r.source.ppfSha256!==d.pin.ppfSha256||r.source.sourceRevision!==d.pin.sourceRevision||r.studioRevision!==d.pin.studioRevision||r.timelineRevision!==d.timeline.revision||!(/^[a-f0-9]{64}$/.test(r.fingerprint)))throw Error('Checkpoint source changed');checkpoint=r;notice='Private history checkpoint reviewed. No history moved.'}
    if(action==='checkpoint'){if(!checkpoint||!$('[data-history-confirm]')?.checked)throw Error('Confirm this exact checkpoint first');const r=await call('studio_checkpoint_history',{...pin(d),confirmed:true,fingerprint:checkpoint.fingerprint});if(!active(d,id))return;if(!r.receipt?.readbackVerified||r.receipt.historyPreserved!==true||r.receipt.archivedEntries!==checkpoint.entryCount||r.source.projectId!==d.pin.projectId||r.source.ppfSha256!==d.pin.ppfSha256)throw Error('Checkpoint readback changed');lastReceipt={...r.source,studioRevision:r.studioRevision,message:'Exact '+r.receipt.archivedEntries+' undo entries archived and reopened. Cut unchanged.'};await api.reload(d);return;}
    if(action==='segments'){const r=await call('studio_prepare_render',{});if(!active(d,id))return;if(r.studioRevision!==d.pin.studioRevision||r.plan?.projectId!==d.pin.projectId||r.plan.ppfSha256!==d.pin.ppfSha256||r.plan.sourceRevision!==d.pin.sourceRevision||r.plan.timelineRevision!==d.timeline.revision||r.plan.approval!=='editorial-draft-only'||!(/^[a-f0-9]{64}$/.test(r.fingerprint)))throw Error('Current render source changed');const p={projectId:d.pin.projectId,ppfSha256:d.pin.ppfSha256,sourceRevision:d.pin.sourceRevision,expectedTimelineRevision:d.timeline.revision,fingerprint:r.fingerprint,seconds};const result=await call('studio_plan_film_segment',p);if(!active(d,id))return;if(result.source.fingerprint!==r.fingerprint||result.totalFrames!==r.plan.totalFrames)throw Error('Film segment plan changed');segmentPlan={fingerprint:r.fingerprint,pin:p,rows:result.segments,complete:result.complete};notice=result.complete?'All segment slots attached; bytes checked on playback. Joined export not yet verified.':'Some segments need rendering; nothing is generated automatically.'}
-  }catch(e){if(active(d,id)){notice=e.message;authorization=false;checkpoint=null;segmentPlan=null;scenePreview=null;if(action==='append'||action==='check'||action==='scene-save'){rows=null;chosen={}}}}
+  }catch(e){if(active(d,id)){notice=e.message+(action.startsWith('scene-')?' Check last save before trying again.':'');authorization=false;checkpoint=null;segmentPlan=null;scenePreview=null;if(action==='append'||action==='check'||action==='scene-save'){rows=null;chosen={}}}}
   finally{if(active(d,id)){busy=false;api.render()}}
  }
  function mount(d,view){
@@ -244,6 +323,6 @@ export function installContinueFilm(api,planner){
   card.querySelectorAll('[data-film-play]').forEach(b=>b.addEventListener('click',()=>playSegment(Number(b.dataset.filmPlay))));
   card.querySelectorAll('[data-film-copy]').forEach(b=>b.addEventListener('click',()=>{const r=segmentPlan?.rows.find(x=>x.index===Number(b.dataset.filmCopy)),area=card.querySelector('[data-film-request]');if(!r||!area)return;area.textContent='Copy this editable segment review request into Elara. Nothing sent or rendered.';const t=document.createElement('textarea');t.rows=6;t.value='Prepare a private editorial preview of exact saved project '+d.pin.title+' (source rev '+d.pin.sourceRevision+'), timeline '+d.timeline.revision+', render-plan SHA-256 '+segmentPlan.fingerprint+', segment '+r.index+', global frames '+r.startFrame+'–'+r.endFrameExclusive+' exclusive at 24fps. Use only existing verified creator-locked media. Recheck the source and exact segment ranges, independently decode/hash actual output, and report a segment receipt. No new generation, source write, final approval or native attachment claim.';area.append(t);t.focus();t.select()}));update();
  }
- function leave(){clearPlayer();scenePreview=null;batchPreview=null;batchRef=null;batchFiles=new Map();batchNotice='';batchRunning=false;epoch++;busy=false;authorization=false;checkpoint=null;rows=null;chosen={};segmentPlan=null;notice='';}
+ function leave(){clearPlayer();pending=null;repair=null;scenePreview=null;batchPreview=null;batchRef=null;batchFiles=new Map();batchNotice='';batchRunning=false;epoch++;busy=false;authorization=false;checkpoint=null;rows=null;chosen={};segmentPlan=null;notice='';}
  return {render,mount,leave};
 }

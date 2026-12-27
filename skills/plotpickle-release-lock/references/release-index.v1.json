@@ -1,6 +1,6 @@
 {
   "schema": "plotpickle.engineering.release-index.v1",
-  "currentVersion": "3.0.17",
+  "currentVersion": "3.0.18",
   "storagePolicy": {
     "customArchivesPerRelease": 0,
     "bundlePrivateProjectAssets": false,
@@ -2231,6 +2231,39 @@
       "evidence": "Exact versioned source b002560eec13ecf9b8f229a32585e1423262591e. 81 source and authenticated checkpoint integration tests, 39 extracted clean host tests, 3 archive Python regressions; prior signed-in private QA 0.4.60 actual Paper Film storage checkpoint 114 placed pictures/115 originals/12600 frames with zero missing placements, no source mutation. Cloud-only authorized private Space relay independently reopened all 115 byte hashes and fully decoded 114 PNGs. Desktop quota/resume and no-clobber tests passed; isolated synthetic restore replay preserved original source and two exact picture placements; no arbitrary restore claim. Separate 30-minute private local actual engine 387 locked placements and 24 x75-second 1080p actual source-pinned segment attachments/readback, 43200 joined decoded frames in exact order; silent reference, source unchanged; output independently reopened from Space. Host and public candidate panels exact canonical bindings. 10-minute native editing cap retained, no new service/auto-delete. Fingerprint excludes ledger.",
       "testedPanelSha256": "455c7efd609ee170122ef940d8b9bc7300b84f7f1b9d7f2d4f6a404c1af38c30",
       "recordDigest": "ac1e34987cb9a5c77a9866ccfe9853c6a2ca0161259ad69b997189ec4f8d9652"
+    },
+    {
+      "version": "3.0.18",
+      "state": "LOCKED",
+      "change": "Resumable reviewed scene save with bounded original verification, source/version-pinned interruption recovery, idempotent commit and exact playback/export. 318 screenplay file-record catalogue; no PDF bytes or analysis permission inferred. Native ten-minute cap preserved; direct local picker unverified.",
+      "surfaceLockRefs": [
+        "PP-SKIN-V2-HOME-LOCK-2026-12-11-02",
+        "PP-SKIN-V1-STORYBOARD-APPROVAL-2026-11-09-01"
+      ],
+      "patternRefs": [
+        "skills/plotpickle-studio/references/resume-and-screenplay.md",
+        "skills/plotpickle-creative/references/overnight-benchmark-index.md",
+        "skills/plotpickle-editor/references/scene-pass.md",
+        "skills/plotpickle-editor/references/audio-workflow.md",
+        "skills/plotpickle-studio-design/references/loaded-story-design.md",
+        "skills/plotpickle-editor/references/continue-film.md",
+        "skills/plotpickle-assets/references/storage-checkpoint.md",
+        "docs/developer-briefs/native-large-original-recovery-318.md"
+      ],
+      "inventionRefs": [],
+      "patentFilingRefs": [],
+      "checks": {
+        "unit": true,
+        "integration": true,
+        "preservation": true
+      },
+      "sourceFingerprint": "51d98b25ac81c44bd1d3bbcfa7b080e5fcaa47c70cef4d0cc6ee689b526b670b",
+      "ownerReleaseApproval": "2026-12-27 17:48 ET: Bryan explicitly selected “Release 3.0.18 after checks pass” following the release gate explanation, including the direct local picker limitation; public stable and independent-account verification remain separate.",
+      "rollbackRef": "Preserve independently verified live 3.0.17 Site, public Site, owner plugin release and immutable v3.0.17-preview.1; stable public 3.0.0. No deletion or migration of creator data.",
+      "deploymentVerified": false,
+      "evidence": "Exact tested versioned source 3862607559198c657a5cbb0717b7e1c5fab220be; 79 native source tests, 39 extracted clean host tests, 31 actual recovery/segment tests, 5 inventory tests, ledger, curriculum, checkpoint, recovery, rubric, draft and archive regressions. Signed-in isolated 8:45 fixture: 113 distinct pictures, 38 sounds, 151 verified original proofs, preserved initial cut, interruption resumed exactly, actual playback first/last segment and joined 12600 decoded frames verified. Signed-in 30-minute synthetic workflow used limited distinct originals; production cap unchanged. Current repository catalogue 318 path/blob entries verified; runtime search names and permission boundary checked. No real production mutation or independent-account install inferred.",
+      "testedPanelSha256": "0bac2995eb8db17875c07f862918ee539bd0d7bf106ffd736d2388924e971134",
+      "recordDigest": "2de9a141881727516533a4e3241810b50042f72377ca4d4abfc82f482c8eb2bc"
     }
   ]
 }
