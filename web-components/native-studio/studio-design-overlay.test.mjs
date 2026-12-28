@@ -26,12 +26,12 @@ test('actual integrated HTML compiles and adds only scoped new native surfaces',
  assert.match(html,/ppAssetsDrawer\{height:100%;width:100%\}/);
 });
 
-test('all 18 loaded feature views have exact subtitles; global pages stay plain',()=>{
+test('all 19 loaded feature views have exact subtitles; global pages stay plain',()=>{
  const contract=JSON.parse(readFileSync(new URL('../../config/surface-navigation.v2.json',import.meta.url),'utf8'));
  assert.deepEqual(studioDesignSubtitles,contract.designSubtitles);
- assert.deepEqual(studioDesignSubtitles,{"Story": "PickledStory", "Structure": "PickledStructure", "Bible": "PickledBible", "Treatment": "PickledTreatment", "Screenplay": "PicklePlay", "Lookbook": "PicklePalette", "Characters": "PicklePsyche", "Wardrobe": "PickleStyle", "World": "PickledWorld", "Storyboard": "PickleProof", "Motion": "PickledMotion", "Editor": "PickleCut", "Voices": "PickleVoices", "Foley": "PickleFx", "Music": "PickleGroove", "Posters": "PickleArt", "Pitch": "PicklePitch", "Export": "PicklePack"});
+ assert.deepEqual(studioDesignSubtitles,{"StoryMap": "PickleMap", "Story": "PickleStory", "Structure": "PicklePlot", "Bible": "PickleBible", "Treatment": "PickleTreat", "Screenplay": "PicklePlay", "Lookbook": "PicklePalette", "Characters": "PicklePsyche", "Wardrobe": "PickleStyle", "World": "PickledWorld", "Storyboard": "PickleProof", "Motion": "PickledMotion", "Editor": "PickleCut", "Voices": "PickleVoices", "Foley": "PickleFx", "Music": "PickleGroove", "Posters": "PickleArt", "Pitch": "PicklePitch", "Export": "PicklePack"});
  for(const [view,subtitle] of Object.entries(studioDesignSubtitles)){assert.equal(studioDesignSubtitle(view,true),subtitle);assert.equal(studioDesignSubtitle(view,false),'');assert.ok(html.includes(subtitle))}
- for(const view of ['Home','StoryMap','Learn','Library','Plugins','Reports'])assert.equal(studioDesignSubtitle(view,true),'');
+ for(const view of ['Home','Learn','Library','Plugins','Reports'])assert.equal(studioDesignSubtitle(view,true),'');
  assert.match(html,/id="ppDesignSubtitle" class="pp-design-subtitle" hidden/);
  assert.match(html,/node\.textContent=oe&&ue\?subtitle:""/);
  assert.match(html,/if\(e==="Export \/ Package"\)e="Export"/);

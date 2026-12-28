@@ -1,4 +1,5 @@
 import {createStoryMap,bookLinks,mapStyles} from './storymap.mjs';
+import {sameActiveWorkspace} from './workspace-resume.mjs';
 // Owner-approved loaded-story information architecture; existing Home and
 // sixteen original surfaces remain in the native panel, no new chatbot.
 import {buildPrivateExportZip} from './private-export-zip.mjs';
@@ -12,7 +13,7 @@ export const studioDesignGroups=Object.freeze([
  ['Share',['Posters','Pitch','Export']]
 ]);
 
-export const studioDesignSubtitles=Object.freeze({"Story": "PickledStory", "Structure": "PickledStructure", "Bible": "PickledBible", "Treatment": "PickledTreatment", "Screenplay": "PicklePlay", "Lookbook": "PicklePalette", "Characters": "PicklePsyche", "Wardrobe": "PickleStyle", "World": "PickledWorld", "Storyboard": "PickleProof", "Motion": "PickledMotion", "Editor": "PickleCut", "Voices": "PickleVoices", "Foley": "PickleFx", "Music": "PickleGroove", "Posters": "PickleArt", "Pitch": "PicklePitch", "Export": "PicklePack"});
+export const studioDesignSubtitles=Object.freeze({"StoryMap": "PickleMap", "Story": "PickleStory", "Structure": "PicklePlot", "Bible": "PickleBible", "Treatment": "PickleTreat", "Screenplay": "PicklePlay", "Lookbook": "PicklePalette", "Characters": "PicklePsyche", "Wardrobe": "PickleStyle", "World": "PickledWorld", "Storyboard": "PickleProof", "Motion": "PickledMotion", "Editor": "PickleCut", "Voices": "PickleVoices", "Foley": "PickleFx", "Music": "PickleGroove", "Posters": "PickleArt", "Pitch": "PicklePitch", "Export": "PicklePack"});
 export function studioDesignSubtitle(view,loaded){return loaded===true?studioDesignSubtitles[view]??'':'';}
 
 export function installStudioDesign(api,zipBuilder,continueFilmFactory,segmentPlanner){
@@ -210,7 +211,7 @@ export function installStudioDesign(api,zipBuilder,continueFilmFactory,segmentPl
 export function augmentStudioDesignPanel(html){
  const replace=(a,b)=>{if(html.split(a).length!==2)throw Error('Studio Design anchor changed: '+a.slice(0,100));html=html.replace(a,()=>b)};
  // Workspace already labels the loaded sidebar. Keep the 18 feature routes intact.
- replace('F("#storyNav").innerHTML=Dh.map',`F("#storyNav").innerHTML='<div class="nav"><button data-view="StoryMap"><span>StoryMap</span></button></div>'+Dh.map`);
+ replace('F("#storyNav").innerHTML=Dh.map',`F("#storyNav").innerHTML='<div class="nav"><button data-view="StoryMap">'+eh("StoryMap")+'<span>StoryMap</span></button></div>'+Dh.map`);
  replace('Ar||!Dh.some','Ar||e!=="StoryMap"&&!Dh.some');
  replace('storyboard:{page:"Storyboard",view:"Story"},map:{page:"Storyboard",view:"Structure"}','storyboard:{page:"Storyboard",view:"StoryMap"},map:{page:"Storyboard",view:"StoryMap"}');
  replace('Ns("Story");return}br(Re)','Ns("StoryMap");return}br(Re)');
@@ -246,7 +247,7 @@ export function augmentStudioDesignPanel(html){
  function Ns(e){__ppReader.remember(null);`);
  replace('</head>','<style>'+mapStyles+'</style></head>');
  replace('Dh=Object.freeze([["Develop",["Story","Structure","Bible","Treatment","Screenplay"]],["Make",["Characters","Wardrobe","World","Storyboard","Motion","Posters"]],["Edit",["Editor","Voices","Foley","Music"]],["Share",["Pitch"]]])','Dh=Object.freeze('+JSON.stringify(studioDesignGroups)+')');
- replace("var fM=Object.freeze({Home:","var fM=Object.freeze({Lookbook:'<rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><circle cx=\"8\" cy=\"8\" r=\"2\"/><path d=\"m4 18 6-7 4 4 3-3 3 4\"/>','Export':'<path d=\"M3 7h18v14H3zM3 7l3-4h12l3 4M8 12h8M12 10v7m-3-3 3 3 3-3\"/>',Home:");
+ replace("var fM=Object.freeze({Home:","var fM=Object.freeze({StoryMap:'<path d=\"m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15\"/>',Lookbook:'<rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><circle cx=\"8\" cy=\"8\" r=\"2\"/><path d=\"m4 18 6-7 4 4 3-3 3 4\"/>','Export':'<path d=\"M3 7h18v14H3zM3 7l3-4h12l3 4M8 12h8M12 10v7m-3-3 3 3 3-3\"/>',Home:");
  replace('Pinned, read-only story source. No poster asset linked in this QA view.','Pinned, read-only story source. Existing verified originals can be reviewed from Assets; no poster approval is inferred.');
  replace('case"Pitch":return db(e,t)','case"Lookbook":case"Export":return "";case"Pitch":return db(e,t)');
  replace('<h1 id="title">What will you create today?</h1>','<h1 id="title">What will you create today?</h1><p id="ppDesignSubtitle" class="pp-design-subtitle" hidden></p>');
@@ -257,7 +258,48 @@ export function augmentStudioDesignPanel(html){
  // Retain separate original renderer and workflow mounts.
  const anchor='__ppWorkflow.mount(J,e,ne,G);return';
  replace(anchor,'F("#workSurface").insertAdjacentHTML("afterbegin",__ppStudioDesign.render(J,ne));__ppStudioDesign.mount(J,ne);__ppWorkflow.mount(J,e,ne,G);return');
- replace('function nc(e){let t=F("#footerWorkspaceStatus");','function nc(e){let t=F("#footerWorkspaceStatus");__ppStudioDesign.closeDrawer();F("#ppAssetsButton").hidden=true;');
+ // A verified, in-memory workspace survives Home navigation. No persisted private snapshot.
+ replace('function nc(e){let t=F("#footerWorkspaceStatus");',`
+ const __ppSameActiveWorkspace=(${sameActiveWorkspace.toString()});
+ let __ppResumeInFlight=null;
+ function __ppDiscardWorkspace(){
+   Bt=null;J=null;Tt=null;sc="StoryMap";G={page:0,shot:1,filter:"all",scopeKey:"",thumbnails:[],thumbLoading:!1};Qt.value="";Ls();
+ }
+ function __ppShowLoaded(view){
+   ue=true;oe=true;F(".shell").classList.remove("home-shell");
+   F("#homeNav").hidden=true;F("#storyNav").hidden=false;F("#page").hidden=true;F("#storyWorkspace").hidden=false;Ns(view);
+ }
+ async function __ppResumeCached(catalogId){
+   const old=J,epoch=Ms,page=Re,view=sc;
+   if(!old||!Bt||!Ae||!["Library","Storyboard"].includes(page))return false;
+   if(__ppResumeInFlight?.epoch===epoch)return __ppResumeInFlight.promise;
+   const visible=()=>Ms===epoch&&!oe&&Re===page&&J===old;
+   const message=text=>{const node=F("#prodCatalogStatus");if(node)node.textContent=text};
+   message("Verifying active story and restoring your workspace…");
+   const token={epoch,promise:null};__ppResumeInFlight=token;
+   token.promise=(async()=>{
+     try{
+       const catalogue=await Ae.refresh();
+       if(!visible())return false;
+       if(!__ppSameActiveWorkspace(old.pin,catalogue,catalogId)){
+         __ppDiscardWorkspace();br(Re);message("The active story or revision changed. Resume the verified story to continue.");return false;
+       }
+       Tt=old.pin;__ppShowLoaded(view==="StoryMap"||Dh.some(([,items])=>items.includes(view))?view:"StoryMap");
+       return true;
+     }catch{
+       if(visible()){__ppDiscardWorkspace();br(Re);message("Could not verify the active story. Refresh stories to continue safely.");}
+       return false;
+     }finally{if(__ppResumeInFlight===token)__ppResumeInFlight=null;}
+   })();
+   return token.promise;
+ }
+ function nc(e){let t=F("#footerWorkspaceStatus");if(!oe&&Re===e&&e==="Storyboard"&&__ppResumeInFlight?.epoch===Ms)return;__ppStudioDesign.closeDrawer();F("#ppAssetsButton").hidden=true;`);
+ replace('["Library","Storyboard"].includes(e)&&Zg(),','["Library","Storyboard"].includes(e)&&(e==="Storyboard"&&J&&Bt&&Ae?__ppResumeCached():Zg()),');
+ replace('let r=e.dataset.prodCatalog,i=e.dataset.prodId;if(r==="refresh")','let r=e.dataset.prodCatalog,i=e.dataset.prodId,ppResumeEpoch=Ms;if(r==="resume"&&J&&Bt){await __ppResumeCached(i);return}if(r==="refresh")');
+ replace('await Ae.close(),Bt=null,J=null,Tt=null','await Ae.close(),__ppDiscardWorkspace()');
+ replace('t.textContent="Checking original Studio\\u2026"','t.textContent="Loading and verifying story workspace…"');
+ replace('J=r==="resume"?await Ae.resume(i):await Ae.open(i,{confirmed:!0}),Bt={kind:"real",...J.pin}','if(r==="open")__ppDiscardWorkspace();const ppCandidate=r==="resume"?await Ae.resume(i):await Ae.open(i,{confirmed:!0});if(Ms!==ppResumeEpoch||!["Library","Storyboard"].includes(Re)||oe)return;J=ppCandidate,Bt={kind:"real",...J.pin}');
+
  replace('function Ns(e){__ppReader.remember(null);','function Ns(e){if(e==="Export / Package")e="Export";__ppStudioDesign.closeDrawer();__ppReader.remember(null);');
  replace('+" \\xB7 PPF revision "+J.pin.sourceRevision+" \\xB7 "+J.pin.sourceUpdatedAt.slice(0,10)', '+" \\xB7 PPF revision "+J.pin.sourceRevision+" \\xB7 Studio revision "+J.pin.studioRevision+" \\xB7 "+J.pin.sourceUpdatedAt.slice(0,10)');
  // Reuse the existing bounded, exact-byte MP4 decoder when the ChatGPT host blocks native blob playback.
