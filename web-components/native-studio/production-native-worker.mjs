@@ -2,7 +2,7 @@ import {exportTool,handleExportTool} from './private-export-package.mjs';
 import {referenceTools,handleReferenceTool} from './wardrobe-reference-tools.mjs';
 import {playbackImportRoute,playbackInventory,readPlaybackChunk} from './library-playback.mjs';
 import {readLibraryReferences,libraryReferenceImport} from './library-references.mjs';
-// Same-installation MCP adapter for 3.1.0. Original Studio owns all storage.
+// Same-installation MCP adapter for 3.1.1. Original Studio owns all storage.
 // Existing non-native HTTP and MCP operations retain their original handlers.
 import {nativeLaunch} from './native-launch.mjs';
 import {learnClipTool,readLearnClip} from './native-learn-media.mjs';
