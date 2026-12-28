@@ -62,3 +62,7 @@ Before narration, dialogue, Foley, ambience or original music, use [OpenAI-first
 ## Optional production craft practice
 
 For Motion, Sound and Editing coaching, use [The Last Light production craft labs](../plotpickle-creative/references/production-craft-labs.md), Learn #100, #107 and #97. Ask for one intended audience change; compare two alternatives, present an audition/review test, and retain human choice. No media generation, editing, source write or provider switch merely by coaching.
+
+## Optional PicklePalette cinematic look continuity
+
+For a reusable cinematic look, use the [Cinematic Look Lab](../plotpickle-creative/references/cinematic-look-lab.md) and canonical recipe data. Reverify the exact saved Lookbook and current source pin before inheriting its authored palette, lighting and camera intentions; protected source and creator-approved reference/shot truth outrank recipe suggestions. Treat a per-shot framing, blocking, motion or sound/edit adaptation as a proposal; explicit scope-specific override does not silently change the shared Lookbook or approved media. No automatic generation, provider switch, Save/Lock or draft mutation. If the source is stale or unavailable, ask for the exact authorized context rather than guessing.
