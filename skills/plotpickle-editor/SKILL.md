@@ -86,3 +86,7 @@ For a saved editorial cut spanning more than one Block, review `references/conti
 ## OpenAI-first sound readiness
 
 Before narration, dialogue, Foley, ambience or original music, use [OpenAI-first Sound](../plotpickle-creative/references/openai-first-sound.md) and Learn #107. Check real native OpenAI tools first, not a plugin card or instructions. If unavailable, clearly report the limitation and keep cue planning read-only; no substituted provider or added cost. If available and authorized, audition independently verified bytes, preserve approved voices and media, and apply the existing exact-source Scene Pass/Editor safeguards.
+
+## Optional production craft practice
+
+For a sound cue sheet or A/B cut comparison, use [Production Craft Labs](../plotpickle-creative/references/production-craft-labs.md) with Learn #107/#97. Keep dialogue, action/Foley, ambience and original music priorities explicit; propose J/L cuts with exact frames and verified handles, never commit by coaching.

@@ -18,3 +18,7 @@ For a controlled revision of existing authorized footage, follow [clip revision]
 ## Production handoff and recovery
 
 For explicit shot handoff, reference-role review, interrupted motion recovery or draft technical acceptance, use [source-linked production handoff](../plotpickle-creative/references/drama-production-handoff.md). Apply only the relevant lane; verified reference bytes, source pin, actual media, native Save/Lock and exact spend approval remain separate. No silent provider switch, retry, rewrite or native mutation.
+
+## Optional production craft practice
+
+For a deliberate movement vs stillness comparison, use [Motion Lab](../plotpickle-creative/references/production-craft-labs.md) with Learn #95/#100. Test staged geography, reveal timing, continuity and frame-accurate handoff; distinguish approved duration from provider capability. No automatic changes or generation.

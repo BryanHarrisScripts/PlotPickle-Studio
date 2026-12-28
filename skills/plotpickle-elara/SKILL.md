@@ -58,3 +58,7 @@ For personality diversity, goal versus deeper value, contrasting behavior, voice
 ## OpenAI-first sound readiness
 
 Before narration, dialogue, Foley, ambience or original music, use [OpenAI-first Sound](../plotpickle-creative/references/openai-first-sound.md) and Learn #107. Check real native OpenAI tools first, not a plugin card or instructions. If unavailable, clearly report the limitation and keep cue planning read-only; no substituted provider or added cost. If available and authorized, audition independently verified bytes, preserve approved voices and media, and apply the existing exact-source Scene Pass/Editor safeguards.
+
+## Optional production craft practice
+
+For Motion, Sound and Editing coaching, use [The Last Light production craft labs](../plotpickle-creative/references/production-craft-labs.md), Learn #100, #107 and #97. Ask for one intended audience change; compare two alternatives, present an audition/review test, and retain human choice. No media generation, editing, source write or provider switch merely by coaching.
