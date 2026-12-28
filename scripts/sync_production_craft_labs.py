@@ -39,11 +39,17 @@ def verify_projection():
 def sync(worker):
     verify_projection()
     raw=worker.read_bytes()
-    if raw.count(NEW_IMPORT)==1 and raw.count(NEW_END)==1:
+    candidates=[(OLD_END,NEW_END),(OLD_END.replace(b'\n', b'\r\n'),NEW_END.replace(b'\n',b'\r\n')),
+        (OLD_END.replace(b'\nexport const',b'\r\nexport const'),NEW_END.replace(b'\nexport const',b'\r\nexport const'))]
+    if raw.count(NEW_IMPORT)==1 and sum(raw.count(n) for _,n in candidates)==1:
         return
-    if raw.count(OLD_IMPORT)!=1 or raw.count(OLD_END)!=1 or NEW_IMPORT in raw or NEW_END in raw:
+    matches=[(o,n) for o,n in candidates if raw.count(o)==1]
+    if len(matches)!=1:
+        raise ValueError('Hosted curriculum boundary changed')
+    old_end,new_end=matches[0]
+    if raw.count(OLD_IMPORT)!=1 or raw.count(old_end)!=1 or NEW_IMPORT in raw or new_end in raw:
         raise ValueError('Hosted publication map changed: review exact source')
-    worker.write_bytes(raw.replace(OLD_IMPORT,NEW_IMPORT,1).replace(OLD_END,NEW_END,1))
+    worker.write_bytes(raw.replace(OLD_IMPORT,NEW_IMPORT,1).replace(old_end,new_end,1))
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
