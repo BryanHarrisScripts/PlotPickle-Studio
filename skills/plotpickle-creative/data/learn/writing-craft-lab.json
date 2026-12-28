@@ -733,7 +733,8 @@
       "objectives": [
         "Extract a truthful audience promise from approved premise evidence.",
         "Compare two emphasis strategies for the same story.",
-        "Identify a promise that overstates the source or misleads the audience."
+        "Identify a promise that overstates the source or misleads the audience.",
+        "Distinguish a strong screenplay, a truthful pitch package, a plausible production approach and actual approval."
       ],
       "sections": [
         {
@@ -759,10 +760,43 @@
           ]
         },
         {
+          "heading": "Optional: From Screenplay to Greenlight",
+          "paragraphs": [
+            "An excellent screenplay opens a creative conversation. A compelling pitch helps others understand the experience, but neither document demonstrates that funding, attachments, approval or production have been secured. Different shorts, independent films and studio features require different paths.",
+            "Use already saved Story fields (premise, logline, tone, comparable titles, audience and why now) and the actual verified pitch assets. Do not require the writer to fill out a new spreadsheet."
+          ],
+          "points": [
+            "Advocacy: who could champion this project and why? Interest is not a commitment.",
+            "Creative attachments: what creative abilities would serve the story, and what participation, if any, is actually confirmed?",
+            "Economic feasibility: describe scale, complexity and unanswered production and marketing questions; do not invent budgets or predictions.",
+            "Financing and location: distinguish hypothetical incentives or funding options from current verified eligibility and actual agreements. Obtain current authoritative sources and professional advice for real legal/financial matters.",
+            "Timing and market fit: explain the project’s distinctive promise to a possible audience, using comparable titles as context, not a guarantee.",
+            "Collaboration and execution: many creative disciplines shape a finished film; a source-linked pitch reel is a proof of concept, not a completed feature."
+          ]
+        },
+        {
           "heading": "Coach me",
           "paragraphs": [
             "Which existing detail is doing the most work in the audience promise, and what might an audience wrongly expect?",
             "Ask one question at a time. Offer a hint only if needed. Critique or coach without rewriting."
+          ]
+        },
+        {
+          "heading": "Optional: Audience, IP, taste and execution",
+          "paragraphs": [
+            "Recognition of an established work can support an audience hypothesis, but it is not proof of demand or permission to adapt. Original stories can earn attention through distinctive characters, emotional stakes, point of view and execution.",
+            "AI can support creative decisions and make a proof of concept more accessible; its use does not guarantee cheaper production, financing, theatrical scale or success. Human taste means choosing what serves the intended story; execution means making those choices coherent and effective."
+          ],
+          "points": [
+            "Distinguish original rights, verified adaptation rights, unverified rights and comparator-only titles.",
+            "Ask who the intended viewer is, where they might discover a story like this, which expectation the package earns, and which claims remain assumptions.",
+            "Compare two original proof-of-concept pitches: an attractive but disconnected effects montage versus a restrained shot-and-sound sequence that expresses the protagonist’s decision. Identify one specific effective choice and one experiment, not a personal spectacle preference."
+          ]
+        },
+        {
+          "heading": "Pitch readiness fictional exercise",
+          "paragraphs": [
+            "A volunteer-run community theatre faces its final winter. A young backstage technician has a chance to create an accessible performance before the hall closes. One pitch uses glossy sweeping effects without clarifying the technician’s choice; another uses a carefully framed empty stage, a change in the familiar room sound and a gesture of mutual trust. Compare the promises, intended audience, supported creative evidence and what remains unknown. No attachments, financing or distribution claims are supplied. Choose a single next step, not a sales prediction."
           ]
         }
       ],
@@ -780,12 +814,14 @@
         "Choose an exact source scope or use the fictional case.",
         "Separate observations, inferences and proposals.",
         "Record the result as an unsaved note.",
-        "Preserve creator control: critique and coaching never rewrite or save."
+        "Preserve creator control: critique and coaching never rewrite or save.",
+        "Separate observed creative evidence, audience hypothesis, actual rights/attachments, feasibility questions and documented approval status; never infer one from another."
       ],
       "mistakes": [
         "Treating a craft heuristic as a mandatory writing law.",
         "Inventing missing screenplay context or forcing a single interpretation.",
-        "Treating an unsaved exercise as an approved edit."
+        "Treating an unsaved exercise as an approved edit.",
+        "Mistaking recognized intellectual property, an impressive rendering, a high script score or hypothetical collaborators for market demand, clearance or a greenlight."
       ],
       "exercise": "Compare a mystery-focused and time-pressure-focused description in your own words. Identify one attractive but unsupported promise. Choose which emphasis to investigate; neither is saved.",
       "apply": "Learn → Writing Craft Lab; contextual link: Develop → Story / Share → Pitch. Choose Coach me or Open exercise explicitly. Recheck exact account, source revision and selected scope; stage an editable unsent draft only after explicit consent. Never change source, Save, Lock, generate or spend automatically.",
@@ -793,7 +829,10 @@
         "original practice",
         "writing craft lab",
         "creator control",
-        "source evidence"
+        "source evidence",
+        "pitch readiness",
+        "greenlight",
+        "audience differentiation"
       ],
       "original": {
         "number": 110,

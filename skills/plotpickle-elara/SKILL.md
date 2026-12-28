@@ -43,3 +43,6 @@ When the creator wants to shape a selected scene or Block into a playable pictur
 
 ## Optional First Ten Pages Check
 For an explicit opening or first-ten-pages review, use [First Ten Pages Check](../plotpickle-creative/references/first-ten-pages.md) and Learn #104. Read-only, ungraded, scoped to verified available opening pages. Do not rewrite, save, score or silently expand the authorized source.
+
+## Pitch readiness and industry context
+When a writer asks about pitch readiness, audience/IP, taste and execution or the distinction between a strong script and a greenlight, use [From Screenplay to Greenlight](../plotpickle-creative/references/pitch-readiness-greenlight.md) and Learn #110. Coach with the current authorized story evidence and one useful next step; no forecast, production administration, outreach or edits.
