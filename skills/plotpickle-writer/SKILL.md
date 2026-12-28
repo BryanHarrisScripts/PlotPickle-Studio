@@ -22,3 +22,6 @@ For a new premise, choose one or two relevant lenses from the nine-lens section 
 ## Long-form story integrity
 
 For an explicit before/after Block or chapter integrity check, use [Long-form story integrity](../plotpickle-creative/references/long-form-story-integrity.md) and Learn #108. Track supported character state, dramatic change and open setups/payoffs across authorized scope only. Do not automatically read wider source, impose a formula, rewrite or save; preserve Creator Control.
+
+## Optional First Ten Pages Check
+For an explicit opening or first-ten-pages review, use [First Ten Pages Check](../plotpickle-creative/references/first-ten-pages.md) and Learn #104. Read-only, ungraded, scoped to verified available opening pages. Do not rewrite, save, score or silently expand the authorized source.

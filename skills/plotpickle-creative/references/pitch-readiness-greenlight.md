@@ -1,0 +1,19 @@
+# From Screenplay to Greenlight — optional pitch readiness review
+
+A screenplay can be compelling while a project lacks attachments, funding, distribution or an approval decision. Pitch readiness is an honest way to present the creative case, not a commercial forecast. Use Learn #110 Pitch Lab, #13 Film Industry, #1 Pitch, #15 Loglines, #42 Audience/Pitch Language, and #46 Ownership/Rights. The perspective is educational, not a universal producer rule or verified personal credential.
+
+## Source and authority
+Use only the current source-pinned Studio design and authorized pitch records. Reverify projectId, sourceRevision, ppfSha256 and Studio revision. Use the existing read-only studio_native_read_story_design with the exact pin when the user has selected a saved story; the shared foundation contains title, logline, hook, tone, comps, targetAudience and whyNow. Use existing Lookbook, synopsis, key art, script and approved or draft reel evidence when available and authorized; no new duplicate input fields. If source or rights evidence is missing, ask a focused question. Draft assets, a technically verified render, approved marketing copy and actual completed cinema are distinct. Do not edit, save, lock, share, contact, buy or generate. Do not infer a producer, investor, star, partner or distributor is involved. Do not compute budgets, financing percentages, legal/tax entitlement, schedules, contract terms or revenue forecasts.
+
+## Review
+- Creative quality: what does the story promise, and which specific choices in screenplay, performance, design, sound or edit support it? Identify a strength and a possible experiment.
+- Pitch readiness: what can a recipient understand from the existing source-linked package? Which essential materials are absent or only draft? Separate premise, target audience, comparable titles and why-now hypothesis from proof.
+- Industry context: advocacy/champion, creative attachments and availability, economic feasibility, financing/location factors, timing/slate/market fit, collaboration/execution. Discuss context-specific questions, not mandatory criteria; a small intimate short may need a very different route from a studio feature.
+- Audience/IP: distinguish an original project, documented adaptation rights and a comparator title. Recognition is not demand or permission. Clearly mark audience assumptions; never fabricate statistics, sales, endorsements or rights clearance.
+- Human judgment / technology: tools enable possibilities; coherent creative choices, emotional specificity, restraint and execution matter. Compare purposeful assets with disconnected spectacle. Neither scale nor AI use is a quality or commercialization guarantee. No historical, legal, tax or live market claims unless separately requested and verified through current authoritative sources.
+- Actual approval: name what is documented (if any), what is proposed, what is unknown. A compelling package is not a greenlight.
+
+Return an evidence-grounded, read-only assessment in chat: creative case; what is present/unknown; audience hypothesis; distinction between pitch and approval; one useful next step. No numeric score or automatic rewrite. Do not prospect, promote or contact anybody. Preserve the existing scoring rubric and Creator Control.
+
+## Fictional practice
+A small theatre project has an original script, a distinctive lookbook and an unfinished reel. No attachments or financing are stated. Explain what is honestly pitch-ready, and what still needs a human decision. Compare that with a fictional large-scale adventure whose visual reel is striking but its protagonist and audience promise are unclear. Neither must be judged by spectacle alone. For an adaptation case with unspecified rights, distinguish study/comps from an adaptation requiring verified permission.

@@ -1,6 +1,6 @@
 {
   "schema": "plotpickle.engineering.release-index.v1",
-  "currentVersion": "3.1.0",
+  "currentVersion": "3.1.1",
   "storagePolicy": {
     "customArchivesPerRelease": 0,
     "bundlePrivateProjectAssets": false,
@@ -2374,6 +2374,62 @@
       "finderRowsSha256": "49095a1e5c48e1e4af48fed365a8b90eb076847e01d71e048fb48c29ccfc2196",
       "recordDigest": "47bd63780fe75e7710b5f71aad87d0c2d4f4b0e8b74d4685f44f83758bb9b9fb",
       "renderedHomeSha256": "2aa52dad06a66b08b6888d18f942fd1d473b9921f8a7a1c22b468389e1d02033"
+    },
+    {
+      "version": "3.1.1",
+      "state": "LOCKED",
+      "change": "Optional First Ten Pages Check and Pitch readiness review in existing lessons 104 and 110.",
+      "surfaceLockRefs": [
+        "PP-SKIN-V2-HOME-LOCK-2026-12-11-02",
+        "PP-SKIN-V1-STORYBOARD-APPROVAL-2026-11-09-01"
+      ],
+      "patternRefs": [
+        "skills/plotpickle-release-lock/references/system-health.md",
+        "skills/plotpickle-creative/references/first-ten-pages.md",
+        "skills/plotpickle-creative/references/pitch-readiness-greenlight.md"
+      ],
+      "inventionRefs": [],
+      "patentFilingRefs": [],
+      "checks": {
+        "unit": true,
+        "integration": true,
+        "preservation": true
+      },
+      "sourceFingerprint": "923f8a32dd4de97a3db6b7cf31878deb77df6ff0d77436b0617743fcccd45500",
+      "ownerReleaseApproval": "2026-12-28 Bryan authorized only 3.1.1 for #243 and #244 on the existing app after checks.",
+      "rollbackRef": "Preserve 3.1.0 private app and Site v29, public v213, v3.1.0-preview.1 and stable 3.0.0.",
+      "deploymentVerified": false,
+      "evidence": "Source d3e992512aa93fe3ed0a04b768d62e0afebb5af4. 76 native, 13 curriculum and 5 navigation tests passed. Production and device checks separate. Private QA v93 in signed-in Chrome: lessons 104/110 opened; Paper Anchor PPF 1 Studio 9, Story, Reports and Pitch drafts inspected without sending. 11 kit tests, 318 finder paths / 317 blobs matched.",
+      "testedPanelSha256": "7ae4dc95078f0380e8c37ff7513a3d010fb101cd1eb2c108ee6aa30a70776777",
+      "acceptance": {
+        "browser": {
+          "status": "Unverified",
+          "expected": "Permanent outer name, current panel and footer. Check versioned sidebar independently."
+        },
+        "desktop": {
+          "status": "Unverified",
+          "expected": "Fully relaunched Windows app, current panel, permanent outer name and verified sidebar."
+        },
+        "mobile": {
+          "status": "Unverified",
+          "expected": "Personal Plugins, Details, connected App, description, version, icon, notice and actual panel."
+        },
+        "learn": {
+          "status": "Unverified",
+          "expected": "Signed-in navigation, exact finder parity and authorized two-page original read on supported clients."
+        },
+        "distribution": {
+          "status": "Unverified",
+          "expected": "Read back web, README, GitHub preview and four files after release approval."
+        },
+        "identity": {
+          "status": "Unverified",
+          "expected": "Existing App, plugin, private audience, access, consent and data preserved."
+        }
+      },
+      "finderRowsSha256": "49095a1e5c48e1e4af48fed365a8b90eb076847e01d71e048fb48c29ccfc2196",
+      "renderedHomeSha256": "2aa52dad06a66b08b6888d18f942fd1d473b9921f8a7a1c22b468389e1d02033",
+      "recordDigest": "d92989840cb58543d5021a867e00bf32589ade81c827d6ab54297c5254ea2826"
     }
   ]
 }

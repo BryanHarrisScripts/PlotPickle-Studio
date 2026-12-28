@@ -23,3 +23,6 @@ The helper `scripts/pitch-deck.py` can build source-bound **presentation-outline
 ## Validation
 
 Run `python3 scripts/test-pitch-deck.py` and a genuine source-project example; verify 96-panel address math, no synthetic approved characters, no image generation, and no file clobbering. A pitch deck remains a draft until author approves its marketing copy, rights statements and visuals. No automatic external sharing, distribution, billing or background generation.
+
+## Pitch readiness and industry context
+For an optional pitch-readiness review, use [From Screenplay to Greenlight](../plotpickle-creative/references/pitch-readiness-greenlight.md) and Learn #110. Reuse saved Story foundation and verified pitch assets. Separate audience hypothesis, documented rights/attachments, feasibility questions and actual greenlight; no claims, edits or outreach.
