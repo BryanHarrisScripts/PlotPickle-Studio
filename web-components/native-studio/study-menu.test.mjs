@@ -7,27 +7,27 @@ import {inventory} from '../../scripts/screenplay-intelligence/build-pdf-invento
 import {studyProjection,studyResults,withStudyMenu} from './study-menu.mjs';
 import panel from './native-panel.mjs';
 import index from '../../skills/plotpickle-creative/data/educational-screenplay-inventory.v1.json' with {type:'json'};
-const revision='62e1b831bc53bfbfe9034d4f26de2021e3cf46e6';
+const revision='1a21a338a9dd1c63c613cedc371da614a2ae8ecd';
 const root=fileURLToPath(new URL('../../',import.meta.url));
 const menu=studyProjection(index);
 const render=(q='',offset=0)=>studyResults(menu,q,offset,s=>s,(title,url)=>'<a href="'+url+'">'+title+'</a>');
-test('Learn comes from the complete finder tree, including all 16 pages and both aliases',()=>{
+test('Learn comes from the complete finder tree, including all 17 pages and both aliases',()=>{
   const tree=execFileSync('git',['ls-tree','-rz','HEAD','--',index.directory],{cwd:root,encoding:'utf8'});
   assert.deepEqual(index,inventory(tree,revision));
   assert.deepEqual(index,JSON.parse(readFileSync(root+'education/screenplay-inventory.v1.json')));
-  assert.equal(menu.distinct,317);
+  assert.equal(menu.distinct,339);
   assert.ok(panel.includes(JSON.stringify(menu).replace(/</g,'\\u003c')));
   assert.ok(!panel.includes('72aeb3ba4a1b04a553fad82eaf2421eec3b2921e'));
   const paths=[];
-  for(let p=0;p<16;p++){
+  for(let p=0;p<17;p++){
     const html=render('',p*20);
-    assert.equal(html.includes('Next results'),p<15);
+    assert.equal(html.includes('Next results'),p<16);
     assert.equal(html.includes('Previous results'),p>0);
     paths.push(...Array.from(html.matchAll(/data-study-path="([^"]+)"/g),m=>m[1]));
   }
   assert.deepEqual(paths,menu.refs.map(r=>r.path));
   assert.deepEqual(paths.sort(),index.files.map(f=>f.path).sort());
-  assert.equal(paths.length,318);
+  assert.equal(paths.length,340);
   for(const {path,blob} of index.files) assert.equal(menu.refs.find(r=>r.path===path).readerPath,'/learn/screenplay-reader/catalogue/'+blob+'/');
 });
 test('student title search preserves source and handles both apostrophes',()=>{
@@ -43,7 +43,7 @@ test('student title search preserves source and handles both apostrophes',()=>{
   assert.equal(new Set(Array.from(aliases.matchAll(/href="([^"]+)"/g),m=>m[1])).size,1);
   assert.match(aliases,/Same file under 2 names/);
   assert.ok(panel.includes('https://plotpickle.com/learn/screenplay-reader/the-second-chime/'));
-  assert.match(render('     '),/318 file names/);
+  assert.match(render('     '),/340 file names/);
   assert.match(render('!!!'),/Enter part/);
 });
 test('fail closed on malformed rows and prevent script injection',()=>{
@@ -72,4 +72,21 @@ test('one click visible filename for every row; same alias reader and distinct r
  assert.doesNotMatch(result,/<details/);
  const long={...revisionRows,refs:[{...revisionRows.refs[0],path:'education/screenplays/'+'LongFilename'.repeat(14)+'.pdf'}]};
  assert.match(studyResults(long,'',0,s=>s,(title,url)=>title),/overflow-wrap:anywhere/);
+});
+
+test('22 new 2026 entries are unique, directly searchable and no shortcut or redundant PDF is counted',()=>{
+ const old=JSON.parse(execFileSync('git',['show','f9a66cf75258f8012b921927d5ed22c6ef9bd645:education/screenplay-inventory.v1.json'],{encoding:'utf8'}));
+ const prior=new Map(old.files.map(f=>[f.path,f.blob]));
+ assert.equal(prior.size,318);
+ for(const f of old.files)assert.equal(index.files.find(x=>x.path===f.path)?.blob,f.blob);
+ const added=index.files.filter(f=>!prior.has(f.path));
+ assert.equal(added.length,22);assert.equal(new Set(added.map(f=>f.blob)).size,22);
+ for(const f of added){
+  assert.ok(f.path.endsWith(' (2026).pdf'));
+  assert.ok(!old.files.some(x=>x.blob===f.blob));
+  const row=menu.refs.find(r=>r.path===f.path);
+  assert.ok(row);assert.ok(render(f.titleFromFilename).includes('data-study-path="'+f.path+'"'));
+  assert.equal(row.readerPath,'/learn/screenplay-reader/catalogue/'+f.blob+'/');
+ }
+ assert.ok(!index.files.some(f=>/The Christophers \(2026\)|REHEARSALS FOR A REVOLUTION\.pdf|New York_SHOOTING_DRAFT\.pdf/.test(f.path)));
 });
