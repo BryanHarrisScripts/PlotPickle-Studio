@@ -2,8 +2,8 @@
 // public marketing website is deliberately not a Studio entry command.
 const routes={
  home:{page:'Home'},learn:{page:'Learn'},reel:{page:'Elara',intent:'REEL'},once:{page:'Elara',intent:'ONCE'},
- services:{page:'Plugins'},records:{page:'Records'},storyboard:{page:'Storyboard',view:'Story'},
- map:{page:'Storyboard',view:'Structure'},grid:{page:'Storyboard',view:'Storyboard'},editor:{page:'Storyboard',view:'Editor'}
+ services:{page:'Plugins'},records:{page:'Records'},storyboard:{page:'Storyboard',view:'StoryMap'},
+ map:{page:'Storyboard',view:'StoryMap'},grid:{page:'Storyboard',view:'Storyboard'},editor:{page:'Storyboard',view:'Editor'}
 };
 // Only facts already supplied by the writer in the current conversation.
 // These fields are display hints, never source identity, authority or storage.

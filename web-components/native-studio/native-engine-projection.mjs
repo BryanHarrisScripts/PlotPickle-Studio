@@ -26,9 +26,9 @@ export async function projectNativeWorkspace(state,expected,verifiedWorkingCopie
   const b=matches[0],minis=Array.from({length:4},(_,j)=>{
    const number=j+1,matches=(b?.miniBlocks??[]).filter(x=>x.number===number);
    if(matches.length>1)throw Error('Duplicate source mini-block');
-   const m=matches[0];return {number,title:string(m?.title),note:string(m?.note),globalNumber:i*4+number};
+   const m=matches[0];return {number,sourcePresent:!!m,title:string(m?.title),note:string(m?.note),globalNumber:i*4+number};
   });
-  return {number,act:Math.ceil(number/6),sequence:Math.ceil(number/2),title:string(b?.title),note:string(b?.note),minis};
+  return {number,sourcePresent:!!b,act:Math.ceil(number/6),sequence:Math.ceil(number/2),title:string(b?.title),note:string(b?.note),minis};
  });
  const shots=[],shotSeen=new Set();
  for(const x of state.shots??[]){

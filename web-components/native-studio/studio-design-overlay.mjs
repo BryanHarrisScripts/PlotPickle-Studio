@@ -1,3 +1,4 @@
+import {createStoryMap,bookLinks,mapStyles} from './storymap.mjs';
 // Owner-approved loaded-story information architecture; existing Home and
 // sixteen original surfaces remain in the native panel, no new chatbot.
 import {buildPrivateExportZip} from './private-export-zip.mjs';
@@ -11,7 +12,7 @@ export const studioDesignGroups=Object.freeze([
  ['Share',['Posters','Pitch','Export']]
 ]);
 
-export const studioDesignSubtitles=Object.freeze({Lookbook:'PicklePalette',Characters:'PicklePsyche',Wardrobe:'PickleStyle',World:'PickledWorld',Storyboard:'PickleProof'});
+export const studioDesignSubtitles=Object.freeze({"Story": "PickledStory", "Structure": "PickledStructure", "Bible": "PickledBible", "Treatment": "PickledTreatment", "Screenplay": "PicklePlay", "Lookbook": "PicklePalette", "Characters": "PicklePsyche", "Wardrobe": "PickleStyle", "World": "PickledWorld", "Storyboard": "PickleProof", "Motion": "PickledMotion", "Editor": "PickleCut", "Voices": "PickleVoices", "Foley": "PickleFx", "Music": "PickleGroove", "Posters": "PickleArt", "Pitch": "PicklePitch", "Export": "PicklePack"});
 export function studioDesignSubtitle(view,loaded){return loaded===true?studioDesignSubtitles[view]??'':'';}
 
 export function installStudioDesign(api,zipBuilder,continueFilmFactory,segmentPlanner){
@@ -208,6 +209,42 @@ export function installStudioDesign(api,zipBuilder,continueFilmFactory,segmentPl
 
 export function augmentStudioDesignPanel(html){
  const replace=(a,b)=>{if(html.split(a).length!==2)throw Error('Studio Design anchor changed: '+a.slice(0,100));html=html.replace(a,()=>b)};
+ // Workspace already labels the loaded sidebar. Keep the 18 feature routes intact.
+ replace('F("#storyNav").innerHTML=Dh.map',`F("#storyNav").innerHTML='<div class="nav"><button data-view="StoryMap"><span>StoryMap</span></button></div>'+Dh.map`);
+ replace('Ar||!Dh.some','Ar||e!=="StoryMap"&&!Dh.some');
+ replace('storyboard:{page:"Storyboard",view:"Story"},map:{page:"Storyboard",view:"Structure"}','storyboard:{page:"Storyboard",view:"StoryMap"},map:{page:"Storyboard",view:"StoryMap"}');
+ replace('Ns("Story");return}br(Re)','Ns("StoryMap");return}br(Re)');
+ replace('function Ve(){let e=ye();if(ue){',`function Ve(){let e=ye();if(ue){
+  if(ne==="StoryMap"){
+   F("#scopeLabel").textContent="Working on · "+be(e);
+   const root=F("#workSurface");
+   root.innerHTML=__ppStudioDesign.render(J,ne)+__ppMap.render(J,e);
+   __ppStudioDesign.mount(J,ne);
+   __ppMap.mount(root,J,e);
+   return;
+  }`);
+ replace('function Ns(e){__ppReader.remember(null);',`
+ const __ppMap=(${createStoryMap.toString()})(${JSON.stringify(bookLinks)},{
+  current:()=>oe&&ue&&ne==="StoryMap"?J:null,render:()=>Ve(),
+  lesson:async id=>{
+   const extra=typeof __ppIntegratedLessons!=="undefined"&&__ppIntegratedLessons.find(l=>l.id===id);
+   return extra||(await j6()).topics.flatMap(t=>t.lessons).find(l=>l.id===id);
+  },
+  select:(kind,n)=>{
+   if(Ar)return;
+   if(kind==="p"){G.shot=n;G.directImageReview=null;G.directBeat=null;G.beatDraft={};Ns("Storyboard");return}
+   const block=kind==="m"?ye().block:kind==="b"?n:null;
+   const seq=block?Math.ceil(block/2):kind==="s"?n:null;
+   const act=seq?Math.ceil(seq/3):kind==="a"?n:null;
+   Qt.value=act??"";Ls();gr.value=seq??"";
+   if(seq)yr(Wt,"All blocks",ar(2,seq*2-1),"Block");
+   Wt.value=block??"";
+   if(block){yr(Ot,"All mini-blocks",ar(4),"Mini-block");Ot.disabled=false;}
+   Ot.value=kind==="m"?n:"";ci();
+  }
+ });
+ function Ns(e){__ppReader.remember(null);`);
+ replace('</head>','<style>'+mapStyles+'</style></head>');
  replace('Dh=Object.freeze([["Develop",["Story","Structure","Bible","Treatment","Screenplay"]],["Make",["Characters","Wardrobe","World","Storyboard","Motion","Posters"]],["Edit",["Editor","Voices","Foley","Music"]],["Share",["Pitch"]]])','Dh=Object.freeze('+JSON.stringify(studioDesignGroups)+')');
  replace("var fM=Object.freeze({Home:","var fM=Object.freeze({Lookbook:'<rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><circle cx=\"8\" cy=\"8\" r=\"2\"/><path d=\"m4 18 6-7 4 4 3-3 3 4\"/>','Export':'<path d=\"M3 7h18v14H3zM3 7l3-4h12l3 4M8 12h8M12 10v7m-3-3 3 3 3-3\"/>',Home:");
  replace('Pinned, read-only story source. No poster asset linked in this QA view.','Pinned, read-only story source. Existing verified originals can be reviewed from Assets; no poster approval is inferred.');
