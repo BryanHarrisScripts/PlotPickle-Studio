@@ -548,6 +548,21 @@ export const INTEGRATED_LEARN_TOPICS = [
               "Technical gate: verify real retrieved source bytes, provenance, playable duration, channel/sample properties and absence of clipping; audition and compare fit before a creator can approve exact replacements. Distinguish capability, actual generation, retrieval, import, placement, playback and export.",
               "Original fictional exercise: a volunteer enters a community hall during rain, sets down a mug, softly reads a short invented announcement and pauses at a decision. Plan separate narration, doorway ambience, mug Foley and an understated original score. Describe the intended transition and compare music against intentional silence. No generation or saved project access in this exercise."
             ]
+          },
+          {
+            "heading": "Optional Sound Lab: Direct the listening perspective",
+            "paragraphs": [
+              "Original practice case, The Last Light: a night watchkeeper hears a distant bell, notices a key and watches a ferry leave. A sound can carry information the image withholds; it is not just decoration. Plan what the audience hears, how close it feels and what changes. Plan from the source first; separate dialogue/narration, action/Foley, ambience and original music.",
+              "Draw a six-track cue sheet with source/shot address, frame in/out, purpose, perspective, level priority, proposed fade, and approval status. In the eight-second fictional beat, use interior room tone underneath, the bell outside initially distant, a small key contact in the foreground, and a quieter or absent score. The sound should let the glance and the final empty space carry meaning. No asset generation is necessary to plan."
+            ],
+            "points": [
+              "Voice audition: for an authorized line, compare two original or already approved stock-voice takes, preserving the words. Give the actor playable intention, pace, pause and emphasis; decide which sounds natural and intelligible before choosing the take. No identity imitation or voice cloning.",
+              "Foley / action: identify the exact action frame and weight of the key contact. Vary distance and texture to match camera/listener perspective. Keep recurring props and footsteps coherent.",
+              "Ambience: contrast interior room tone with exterior rain or water; bridge the change with a short fade or purposeful cut. Keep room tone under speech to avoid a distracting dead gap. Silence is a narrative choice, not an error.",
+              "Original music: use a simple mood and rhythmic intention, not a recognizable existing hook. Leave space for dialogue and the bell; duck or remove music where a quieter dramatic decision matters. No recreation of copyrighted music.",
+              "Audition in three written or authorized-media versions: dry, crowded, balanced. Prioritize speech intelligibility and dramatic attention; check clipping and relative levels using real measurement only if audio is available. A proposed gain is not a measured peak or rendered mix.",
+              "OpenAI-first: check actual exposed generation, speech and retrieval tools, not merely a plugin label. If unavailable, keep this a cue-plan exercise only. No automatic generation, paid substitute, source changes, Save, Lock or placement; preserve approved takes and ask before a real mix."
+            ]
           }
         ],
         "definitions": [
@@ -2691,6 +2706,44 @@ export const INTEGRATED_LEARN_TOPICS = [
     "scope": "Introductory selection c. 1860s–21st century from twentieth-century writing traditions and cinema; not a complete world literary history."
   }
 ];
+
+export const PRODUCTION_CRAFT_LABS = {
+  "visual-storytelling/stage-the-shot-check-the-clip": {
+    "heading": "Optional Motion Lab: Motivate the move",
+    "paragraphs": [
+      "Original practice case, The Last Light: at night a watchkeeper hears a distant bell, notices a key and watches a ferry leave without them. The shot is not a camera showreel. Choose what the audience should know or feel before and after the movement. A locked-off frame is an equally valid choice.",
+      "Plan two eight-second alternatives at 24 fps (192 frames, half-open interval [0,192)). A: hold the camera as the watchkeeper looks from the key toward the water. B: begin on the same source-pinned composition, then make a deliberate move motivated by the glance. Do not alter the screenplay, performance, props or ending just to justify the move. Use written shot diagrams; generation is optional and never required."
+    ],
+    "points": [
+      "Stage: sketch the table, door, ferry direction and character position. Establish the action axis, eyeline and screen direction; keep key and wardrobe consistent.",
+      "Start / reveal / stop: choose frame 0, reveal frame 96, final hold from 168 to 192. Explain why the move starts now and where the audience attention lands. These are exercise coordinates, not a universal rule.",
+      "Compare alternatives: state exactly what the static version tells the audience and what the moving frame changes. A camera move that only adds spectacle may be less effective; retain deliberate stillness when it serves the scene.",
+      "Handoff: preserve last clear frame, intended next shot and continuity. A provider clip may have a different minimum duration; do not silently pad or alter the approved timeline. Identify the boundary and ask before any change.",
+      "Review observable evidence rather than assuming viewer reaction: identity, persistent prop, readable blocking, camera path, surprise/reveal, emotional purpose and adjacent cut. Identify one change or one reason to keep the original."
+    ]
+  },
+  "visual-storytelling/hold-or-cut": {
+    "heading": "Optional Editing Lab: Cut for a change in meaning",
+    "paragraphs": [
+      "Original practice case, The Last Light: the watchkeeper hears a distant bell, sees a key and watches the ferry leave. Start with the same source-pinned shot/Beat, frame rate and intended ending. The editor controls audience knowledge and feeling, not simply clip length. A transition must earn its place.",
+      "Make two paper cuts of the same 192-frame eight-second beat at 24 fps. Picture A holds the watchkeeper from frame 0 to 96, then cuts to the key from 96 to 144 and the empty water from 144 to 192. Picture B cuts the reaction earlier at frame 72, holds the key to 144 and retains the same ending. Use half-open intervals; do not double-count boundary frames. Compare what each version reveals and how long the audience sits with the decision."
+    ],
+    "points": [
+      "Cut on action, on reaction or hold through the choice. For each boundary, name the prior and next shot, exact proposed frame, source evidence, what the viewer learns or feels, and what may be lost.",
+      "J-cut: in a separate audio proposal, let an authorized exterior bell begin at frame 84 before the picture changes at 96. L-cut: alternatively keep interior room tone through frame 108 after the picture changes at 96. These are alternative sound bridges, not automatic additions, and must remain within verified audio handles.",
+      "Test compression and montage: omit only a redundant reaction if meaning survives. Compare a graphic match (shape/action) with a meaning match (emotional association); a clever transition is not a reason to add information unsupported by the screenplay.",
+      "Use the existing six tracks and preserve picture/audio continuity, selected shots, approved media and total duration. A proposed trim, J/L cut or re-order is not committed, playable or rendered until independently verified.",
+      "A/B rubric: audience orientation, emotional shift, causality, perceived pace and sound continuity. Name one preferred option and one specific reason, then ask the creator. No automatic rewrite, media generation, save or lock."
+    ]
+  },
+  "visual-storytelling/plan-the-move": {
+    "heading": "Pitch: Explain the effect you intend",
+    "paragraphs": [
+      "Use one sentence and up to three reference frames or descriptions. For example: the audience sees the performer before Ari, so the wait for the reaction becomes part of the joke. Treat that effect as an intention, not an audience measurement.",
+      "Continue to Learn #100, Stage the Shot, Check the Clip, and its Optional Motion Lab: Motivate the move, for the original eight-second The Last Light exercise, including staging, reveal timing and source-pinned handoff. This is the next practical Book 17 Motion exercise; a deliberate still frame is a valid result."
+    ]
+  }
+};
 
 // Teaching-report projection: canonical Markdown is packaged with Creative.
 export const OVERNIGHT_BENCHMARK_REPORTS = [

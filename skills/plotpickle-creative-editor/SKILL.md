@@ -28,3 +28,7 @@ For explicit shot handoff, reference-role review, interrupted motion recovery or
 ## Optional PicklePsyche personality and motivation
 
 For personality diversity, goal versus deeper value, contrasting behavior, voice, performance or context-sensitive choices, use [Personality and Motivation](../plotpickle-character-psychology/references/personality-motivation.md) and Learn #57/#105. Choose relevant flexible lenses, distinguish evidence, interpretations and unknowns, and use one playable choice and its consequence. No rankings, assigned personality types, demographics-as-proof, diagnosis, automatic rewrite, generation or save.
+
+## Optional production craft practice
+
+Use [Editing and Sound labs](../plotpickle-creative/references/production-craft-labs.md) and Learn #97/#107 for a paper-cut alternative, motivated reaction and sound bridge. Preserve the original version and ask the creator before changes.

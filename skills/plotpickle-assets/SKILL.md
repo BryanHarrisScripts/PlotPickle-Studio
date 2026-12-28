@@ -50,3 +50,7 @@ Use [Storage checkpoint and private archive relay](references/storage-checkpoint
 ## OpenAI-first sound readiness
 
 Before narration, dialogue, Foley, ambience or original music, use [OpenAI-first Sound](../plotpickle-creative/references/openai-first-sound.md) and Learn #107. Check real native OpenAI tools first, not a plugin card or instructions. If unavailable, clearly report the limitation and keep cue planning read-only; no substituted provider or added cost. If available and authorized, audition independently verified bytes, preserve approved voices and media, and apply the existing exact-source Scene Pass/Editor safeguards.
+
+## Optional production craft practice
+
+For source-linked sound planning, use [Sound Lab](../plotpickle-creative/references/production-craft-labs.md) and Learn #107: specify cue, perspective, priority and evidence; OpenAI-first actual capability check, safe original or authorized audio only, no silent provider switch or generation.

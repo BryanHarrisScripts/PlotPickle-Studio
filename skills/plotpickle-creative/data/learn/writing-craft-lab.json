@@ -547,6 +547,21 @@
             "Technical gate: verify real retrieved source bytes, provenance, playable duration, channel/sample properties and absence of clipping; audition and compare fit before a creator can approve exact replacements. Distinguish capability, actual generation, retrieval, import, placement, playback and export.",
             "Original fictional exercise: a volunteer enters a community hall during rain, sets down a mug, softly reads a short invented announcement and pauses at a decision. Plan separate narration, doorway ambience, mug Foley and an understated original score. Describe the intended transition and compare music against intentional silence. No generation or saved project access in this exercise."
           ]
+        },
+        {
+          "heading": "Optional Sound Lab: Direct the listening perspective",
+          "paragraphs": [
+            "Original practice case, The Last Light: a night watchkeeper hears a distant bell, notices a key and watches a ferry leave. A sound can carry information the image withholds; it is not just decoration. Plan what the audience hears, how close it feels and what changes. Plan from the source first; separate dialogue/narration, action/Foley, ambience and original music.",
+            "Draw a six-track cue sheet with source/shot address, frame in/out, purpose, perspective, level priority, proposed fade, and approval status. In the eight-second fictional beat, use interior room tone underneath, the bell outside initially distant, a small key contact in the foreground, and a quieter or absent score. The sound should let the glance and the final empty space carry meaning. No asset generation is necessary to plan."
+          ],
+          "points": [
+            "Voice audition: for an authorized line, compare two original or already approved stock-voice takes, preserving the words. Give the actor playable intention, pace, pause and emphasis; decide which sounds natural and intelligible before choosing the take. No identity imitation or voice cloning.",
+            "Foley / action: identify the exact action frame and weight of the key contact. Vary distance and texture to match camera/listener perspective. Keep recurring props and footsteps coherent.",
+            "Ambience: contrast interior room tone with exterior rain or water; bridge the change with a short fade or purposeful cut. Keep room tone under speech to avoid a distracting dead gap. Silence is a narrative choice, not an error.",
+            "Original music: use a simple mood and rhythmic intention, not a recognizable existing hook. Leave space for dialogue and the bell; duck or remove music where a quieter dramatic decision matters. No recreation of copyrighted music.",
+            "Audition in three written or authorized-media versions: dry, crowded, balanced. Prioritize speech intelligibility and dramatic attention; check clipping and relative levels using real measurement only if audio is available. A proposed gain is not a measured peak or rendered mix.",
+            "OpenAI-first: check actual exposed generation, speech and retrieval tools, not merely a plugin label. If unavailable, keep this a cue-plan exercise only. No automatic generation, paid substitute, source changes, Save, Lock or placement; preserve approved takes and ask before a real mix."
+          ]
         }
       ],
       "definitions": [
