@@ -89,6 +89,14 @@ test('the active server, UI and current download all use the manifest release',a
   for(const path of ['plugin.json','.codex-plugin/plugin.json']){
     const manifest=JSON.parse(await readFile(new URL('../../'+path,import.meta.url),'utf8'));
     assert.equal(manifest.version,STUDIO_RELEASE);
+    const ui=manifest.interface??manifest.extensions['com.openai'].interface;
+    assert.equal(ui.displayName,'PlotPickle Studio');
+    for(const text of [manifest.description,ui.shortDescription,ui.longDescription]){
+      assert.ok(text?.trim());
+      assert.doesNotMatch(text,/\d+\.\d+/);
+    }
+    assert.equal(ui.logo,'./assets/branding-locked/listing-icon-256.png');
+    assert.equal(ui.composerIcon,'./assets/branding-locked/composer-icon.png');
   }
   assert.equal(MCP_RELEASE,STUDIO_RELEASE);
   assert.equal(PUBLIC_DOWNLOAD_RELEASE,STUDIO_RELEASE);

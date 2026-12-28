@@ -69,6 +69,13 @@ def audit_candidate(root, artifacts, version):
                     [("3.0.0", "LOCKED"), ("3.0.1", "TESTED"), ("3.0.5", "TESTED"), ("3.0.6", "TESTED")],
                     "unexpected preview history")
             historical = packages[-5]
+        elif version == "3.0.19":
+            # Published previews do not move the stable download baseline.
+            prior = [("3.0.0", "LOCKED"), ("3.0.1", "TESTED")]
+            prior.extend((f"3.0.{n}", "TESTED" if n < 8 else "LOCKED") for n in range(5, 19))
+            require([(r["version"], r["state"]) for r in packages[-len(prior)-1:-1]] == prior,
+                    "unexpected preview history")
+            historical = packages[-len(prior)-1]
         elif version == "3.0.15":
             require(len(packages) >= 13 and packages[-2]["version"] == "3.0.14" and packages[-2]["state"] == "LOCKED" and packages[-13]["version"] == "3.0.0", "unexpected preview history")
             historical = packages[-13]
@@ -102,7 +109,7 @@ def audit_candidate(root, artifacts, version):
         old_version = historical["version"]
         require(old_version != version, "historical and draft version must differ")
         readme = (root / "README.md").read_text(encoding="utf-8")
-        if version in ("3.0.8", "3.0.9", "3.0.10", "3.0.11", "3.0.12", "3.0.13", "3.0.14", "3.0.15"):
+        if version in ("3.0.8", "3.0.9", "3.0.10", "3.0.11", "3.0.12", "3.0.13", "3.0.14", "3.0.15", "3.0.19"):
             require(f"**Unpublished {version} candidate**" in readme and "stable public release remains 3.0.0" in readme
                     and "A fresh independent Plus-account cloud installation has NOT been verified" in readme
                     and f"/releases/download/v{version}" not in readme and not latest.get("ownerReleaseApproval"),
