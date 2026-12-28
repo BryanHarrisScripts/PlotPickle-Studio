@@ -50,3 +50,7 @@ For a rehearsal on the existing words, use the Director’s [Actor Pass](../plot
 ## Screenplay craft calibration
 
 For a dialogue diagnostic that goes beyond distinctive voices or length, use lane 5 of [Screenplay craft calibration](../plotpickle-creative/references/screenplay-craft-calibration.md). Map competing intentions, changing leverage, withheld information, nonverbal replies and the effect of a recurring exchange before judging or proposing any change. Learn #107 provides a read-only practice pass.
+
+## Optional PicklePsyche personality and motivation
+
+For personality diversity, goal versus deeper value, contrasting behavior, voice, performance or context-sensitive choices, use [Personality and Motivation](../plotpickle-character-psychology/references/personality-motivation.md) and Learn #57/#105. Choose relevant flexible lenses, distinguish evidence, interpretations and unknowns, and use one playable choice and its consequence. No rankings, assigned personality types, demographics-as-proof, diagnosis, automatic rewrite, generation or save.

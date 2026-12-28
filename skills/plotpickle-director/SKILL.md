@@ -29,3 +29,7 @@ For a shot-purpose or sequence-intention question, use the [cinematic shot and s
 ## Screenplay craft calibration
 
 For playable action and silence, use lanes 3 and 5 of [Screenplay craft calibration](../plotpickle-creative/references/screenplay-craft-calibration.md). Mark gesture, withheld answer, pause and changing leverage as possibilities, not unrequested edits.
+
+## Optional PicklePsyche personality and motivation
+
+For personality diversity, goal versus deeper value, contrasting behavior, voice, performance or context-sensitive choices, use [Personality and Motivation](../plotpickle-character-psychology/references/personality-motivation.md) and Learn #57/#105. Choose relevant flexible lenses, distinguish evidence, interpretations and unknowns, and use one playable choice and its consequence. No rankings, assigned personality types, demographics-as-proof, diagnosis, automatic rewrite, generation or save.

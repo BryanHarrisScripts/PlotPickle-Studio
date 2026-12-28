@@ -46,3 +46,11 @@ For an explicit opening or first-ten-pages review, use [First Ten Pages Check](.
 
 ## Pitch readiness and industry context
 When a writer asks about pitch readiness, audience/IP, taste and execution or the distinction between a strong script and a greenlight, use [From Screenplay to Greenlight](../plotpickle-creative/references/pitch-readiness-greenlight.md) and Learn #110. Coach with the current authorized story evidence and one useful next step; no forecast, production administration, outreach or edits.
+
+## Human-scale stakes
+
+For an underdog, courage, emotional stakes, earned preparation or personal victory question, use [The Human Underdog](../plotpickle-creative/references/human-underdog.md) and Learn #104. Explore goal, deeper value, allies’ agency and observable choice; adapt principles to the original story without copying reference films. Read-only coaching, no automatic rewrite or save.
+
+## Optional PicklePsyche personality and motivation
+
+For personality diversity, goal versus deeper value, contrasting behavior, voice, performance or context-sensitive choices, use [Personality and Motivation](../plotpickle-character-psychology/references/personality-motivation.md) and Learn #57/#105. Choose relevant flexible lenses, distinguish evidence, interpretations and unknowns, and use one playable choice and its consequence. No rankings, assigned personality types, demographics-as-proof, diagnosis, automatic rewrite, generation or save.

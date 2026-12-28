@@ -1,6 +1,6 @@
 # Source-aware screenplay craft calibration
 
-These are optional craft diagnostics distilled from PlotPickle's December 2026 two-night study of thirty-two distinct scored screenplays. This is original PlotPickle teaching, not copied dialogue, a formula, an industry score calibration, or evidence of skill lift. Use the existing rubric unchanged when a scored report is requested; standalone critique is ungraded. Apply only the relevant lanes to the selected authorized draft, revision and scene or page locators. Follow Creator Control: observations and coaching are read-only, no replacement text without an explicit rewrite request, and no saving without separate exact authorization.
+These are optional craft diagnostics distilled from PlotPickle's December 2026 three-night study of forty-eight distinct scored screenplays. This is original PlotPickle teaching, not copied dialogue, a formula, an industry score calibration, or evidence of skill lift. Use the existing rubric unchanged when a scored report is requested; standalone critique is ungraded. Apply only the relevant lanes to the selected authorized draft, revision and scene or page locators. Follow Creator Control: observations and coaching are read-only, no replacement text without an explicit rewrite request, and no saving without separate exact authorization.
 
 ## 1. Revelation and evidence ledger
 Learn #103, #104, #83, #87–89. Track event chronology separately from presentation order. For each key beat record: observed action or fact; character knowledge/belief; audience knowledge/suspicion; later revelation; changed meaning or consequence. Mark testimony as claimed rather than witnessed, and distinguish contested accounts, subjective perception and unknowns. A valid delayed reveal should allow earlier evidence to remain coherent on reread without giving the reveal away. Test whether an unsupported conclusion needs a planted clue, not whether a story is chronological. Mystery, unreliable viewpoints, parallel accounts, discontinuous timelines and unresolved ambiguity are not automatically errors. For installments, distinguish the local dramatic promise from the intentionally open larger arc.
@@ -48,3 +48,16 @@ For a **new story**, begin with the user's premise and desired experience; ask o
 9. Visual and sonic storytelling: test what an object, gesture, framing, movement, sound or silence communicates; distinguish source evidence from candidate design. No sound or media generation unless requested.
 
 At each milestone, offer one Protect, one Test, and one question, or a concise optional original story proposal when requested. Do not grade a premise or incomplete source as a full screenplay; do not force a structure or auto-rewrite, create, save, lock or change selected story. Read only authorized story material and confirm a revision before source-bound critique.
+
+## Third benchmark: reusable decision lenses
+
+See [December 28 study](overnight-benchmark-2026-12-28.md) and the [16 individually indexed notes](overnight-benchmark-index.md). Choose one or two of the six approaches below; each links to the existing nine lanes and source-bound Learn coaching, not formula or imitation.
+
+- Audience knowledge: distinguish witnessed evidence, claims, guesses, and revelations; separate chronology and presentation.
+- Dialogue: track objective, tactic, listening, humour, interruption, silence and altered leverage rather than interchangeable exposition.
+- Goal and need: let an external win expose an unmet value; allow protagonists to remain constant or change, and give allies independent agency.
+- Small stakes and material motifs: shared practical work, recurring objects and contrasting uses can make relationships visible.
+- Cinematic interpretation: separate source evidence from optional camera, performance, wardrobe, edit and sound-perspective choices. No automatic media generation.
+- Scene and sequence integrity: compare entry and exit knowledge, objectives, choices, cost, causal consequence and open setups; purposeful quiet or repetition need not be cut.
+
+When a new scene is proposed, ask what the writer intends the audience to notice, and which choice or consequence matters. For source-bound coaching, use observed facts, possible interpretations and unknowns; no automatic grading, rewriting, generation, scene application, Save or Lock.
