@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {execFileSync} from 'node:child_process';
+import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 import {inventory} from '../../scripts/screenplay-intelligence/build-pdf-inventory.mjs';
@@ -75,15 +76,16 @@ test('one click visible filename for every row; same alias reader and distinct r
 });
 
 test('22 new 2026 entries are unique, directly searchable and no shortcut or redundant PDF is counted',()=>{
- const old=JSON.parse(execFileSync('git',['show','f9a66cf75258f8012b921927d5ed22c6ef9bd645:education/screenplay-inventory.v1.json'],{encoding:'utf8'}));
- const prior=new Map(old.files.map(f=>[f.path,f.blob]));
- assert.equal(prior.size,318);
- for(const f of old.files)assert.equal(index.files.find(x=>x.path===f.path)?.blob,f.blob);
- const added=index.files.filter(f=>!prior.has(f.path));
+ // Pin the original path/blob rows without requiring old Git objects in shallow CI.
+ const expectedNew=new Set(["education/screenplays/Behemoth! (2026).pdf", "education/screenplays/Clarissa (2026).pdf", "education/screenplays/Club Kid (2026).pdf", "education/screenplays/Ink (2026).pdf", "education/screenplays/Is God Is (2026).pdf", "education/screenplays/Josephine (2026).pdf", "education/screenplays/Mouse (2026).pdf", "education/screenplays/Paper Tiger (2026).pdf", "education/screenplays/Possible Love (2026).pdf", "education/screenplays/Ray Gunn (2026).pdf", "education/screenplays/Rehearsals for a Revolution (2026).pdf", "education/screenplays/Tender Loving Care (2026).pdf", "education/screenplays/The Debut (2026).pdf", "education/screenplays/The Dog Stars (2026).pdf", "education/screenplays/The Invite (2026).pdf", "education/screenplays/The Only Living Pickpocket in New York (2026).pdf", "education/screenplays/The Sheep Detectives (2026).pdf", "education/screenplays/Toy Story 5 (2026).pdf", "education/screenplays/Wicker (2026).pdf", "education/screenplays/Wild Horse Nine (2026).pdf", "education/screenplays/Wildwood (2026).pdf", "education/screenplays/Your Mother Your Mother Your Mother (2026).pdf"]);
+ const prior=index.files.filter(f=>!expectedNew.has(f.path));
+ assert.equal(prior.length,318);
+ assert.equal(createHash('sha256').update(JSON.stringify(prior.map(f=>[f.path,f.blob]))).digest('hex'),"e34a8831acb9e73af2595a1fb5cc21a330b91c6119ca1f42cdf12fe1fd17593b");
+ const added=index.files.filter(f=>expectedNew.has(f.path));
  assert.equal(added.length,22);assert.equal(new Set(added.map(f=>f.blob)).size,22);
  for(const f of added){
   assert.ok(f.path.endsWith(' (2026).pdf'));
-  assert.ok(!old.files.some(x=>x.blob===f.blob));
+  assert.ok(!prior.some(x=>x.blob===f.blob));
   const row=menu.refs.find(r=>r.path===f.path);
   assert.ok(row);assert.ok(render(f.titleFromFilename).includes('data-study-path="'+f.path+'"'));
   assert.equal(row.readerPath,'/learn/screenplay-reader/catalogue/'+f.blob+'/');
