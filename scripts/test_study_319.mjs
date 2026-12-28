@@ -26,7 +26,7 @@ async function rpc(method,params={}) {
 }
 const tools=(await rpc('tools/list')).tools;
 const home=tools.find(t=>t.name==='open_studio_home');
-assert.equal(home.title,'PlotPickle Studio 3.1.7');
+assert.equal(home.title,'PlotPickle Studio 3.1.8');
 assert.equal((await rpc('server/discover')).serverInfo.title,'PlotPickle Studio');
 const uri=home._meta.ui.resourceUri;
 const html=(await rpc('resources/read',{uri})).contents[0].text;

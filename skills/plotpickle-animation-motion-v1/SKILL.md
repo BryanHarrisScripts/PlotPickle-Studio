@@ -22,3 +22,7 @@ For explicit shot handoff, reference-role review, interrupted motion recovery or
 ## Optional production craft practice
 
 For a deliberate movement vs stillness comparison, use [Motion Lab](../plotpickle-creative/references/production-craft-labs.md) with Learn #95/#100. Test staged geography, reveal timing, continuity and frame-accurate handoff; distinguish approved duration from provider capability. No automatic changes or generation.
+
+## Optional PicklePalette cinematic look continuity
+
+For a reusable cinematic look, use the [Cinematic Look Lab](../plotpickle-creative/references/cinematic-look-lab.md) and canonical recipe data. Reverify the exact saved Lookbook and current source pin before inheriting its authored palette, lighting and camera intentions; protected source and creator-approved reference/shot truth outrank recipe suggestions. Treat a per-shot framing, blocking, motion or sound/edit adaptation as a proposal; explicit scope-specific override does not silently change the shared Lookbook or approved media. No automatic generation, provider switch, Save/Lock or draft mutation. If the source is stale or unavailable, ask for the exact authorized context rather than guessing.

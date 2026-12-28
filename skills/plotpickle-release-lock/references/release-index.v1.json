@@ -1,6 +1,6 @@
 {
   "schema": "plotpickle.engineering.release-index.v1",
-  "currentVersion": "3.1.7",
+  "currentVersion": "3.1.8",
   "storagePolicy": {
     "customArchivesPerRelease": 0,
     "bundlePrivateProjectAssets": false,
@@ -2763,6 +2763,61 @@
         }
       },
       "recordDigest": "89e2766df2fe811547d5151e2fa9662a8b239611c10905f8de321f151ae77c2b"
+    },
+    {
+      "surfaceLockRefs": [
+        "PP-SKIN-V2-HOME-LOCK-2026-12-11-02",
+        "PP-SKIN-V1-STORYBOARD-APPROVAL-2026-11-09-01"
+      ],
+      "patternRefs": [
+        "skills/plotpickle-release-lock/references/system-health.md",
+        "skills/plotpickle-skin-v1/SKILL.md",
+        "web-components/native-studio/studio-design-overlay.mjs",
+        "skills/plotpickle-creative/references/cinematic-look-lab.md"
+      ],
+      "inventionRefs": [],
+      "patentFilingRefs": [],
+      "version": "3.1.8",
+      "state": "LOCKED",
+      "change": "Issue #267: 13 original reusable cinematic look recipes in optional Learn #17 and PicklePalette Lookbook draft preview; canonical shared skill guidance; no imported protected images, generation, extra skills, or provider dependencies.",
+      "checks": {
+        "unit": true,
+        "integration": true,
+        "preservation": true
+      },
+      "sourceFingerprint": "2947e4735526a113ff58bdc3d93ce0eaf5428123893bb8f2aa13f6d0b2dd5e95",
+      "ownerReleaseApproval": "Bryan approved finishing 3.1.8 and production after checks; no Codex. Owner approval and actual private native QA verified by release coordinator.",
+      "rollbackRef": "Studio 3.1.7 Site v36 source 7e90b685afe8e664cb5e02ebdba788929f432829; marketing Site v220 source 7e7d8e26ffece8bfbb13c3f83be2389e1b2074de; GitHub v3.1.7-preview.1; stable 3.0.0 retained.",
+      "deploymentVerified": false,
+      "evidence": "Exact versioned candidate 02be9996741b7ebc953c41146d227edd89d6b8fa; 118 local source/native, 39 published-kit host regression, 21 release verifier (2 conditional skips), 5 navigation, 9 owner-preview, 7 optional-plugin, 9 release-lock, 4 draft audit, 7 integrity checkpoint, 6 provider recovery, 13 embedded curriculum, 5 screenplay intelligence, 2 storage-host, 3 archive checks passed. Existing isolated seven-segment 12600-frame join regression retained frame/timestamp/audio-sample evidence; no actual story changed. Rubric 359 valid totals and 7 invalid cases passed. Canonical Look recipes/lesson hashes and immutable 3.1.7 baseline verified; 340 files, 339 distinct, 48 screenplay studies, 116 lessons, 17 topics, 51 skills retained. Private QA signed-in 2026-12-28 v102, deployment appgdep_6b32f3874898819193072b3299372b58, Site source 6ad5b1734d63f2f9f634d3008f7ffab0902ec8a2, exact native overlay SHA 6f3eb0c959e9da7226b2fb591634172b8a89717c74372603260c6d5d362b149b. Learn #17 all 13 complete original recipes and exercises. Non-source-only fictional fixture rejected; bundled fictional Paper Anchor imported in memory only by explicit confirmation: all 13 options; preview no write; draft Pool of Warmth preserved previous fictional palette/note, filled only empty fields; Save disabled until consent; competing Through Glass refused without overwrite; explicit fictional Save advanced Studio rev9 to 10 while source PPF rev1 and cut unchanged; independent Refresh reopened same notes and marker. No messages sent, real data or provider calls. Staged production Studio Site v37 source 2cd2deae56dd6d9f098861a9a0b98a8ff8ab723d seven checks; marketing v221 source a294254ddf785b14d3000edcd0812c7b1755ee57 five checks. Production remains previous release.",
+      "testedPanelSha256": "dc560a797436e5a3bac42384382115ce8b1c13037745b137515136063edfacab",
+      "acceptance": {
+        "browser": {
+          "status": "Unverified",
+          "expected": "Permanent outer name, current panel and footer. Check versioned sidebar independently."
+        },
+        "desktop": {
+          "status": "Unverified",
+          "expected": "Fully relaunched Windows app, current panel, permanent outer name and verified sidebar."
+        },
+        "mobile": {
+          "status": "Unverified",
+          "expected": "Personal Plugins, Details, connected App, description, version, icon, notice and actual panel."
+        },
+        "learn": {
+          "status": "Unverified",
+          "expected": "Production signed-in Learn #17, all 13 original recipes with fictional exercises; PicklePalette preview and creator-controlled draft; preserve 116 lessons, 17 topics and exact screenplay inventory."
+        },
+        "distribution": {
+          "status": "Unverified",
+          "expected": "Read back web, README, GitHub preview and four files after release approval."
+        },
+        "identity": {
+          "status": "Unverified",
+          "expected": "Existing App, plugin, private audience, access, consent and data preserved."
+        }
+      },
+      "recordDigest": "8a5ec5a2e7c9897eddcf901e6d1fff70a9fe274ab79057ee1db250cf3bd257a2"
     }
   ]
 }

@@ -1,4 +1,5 @@
 import {createStoryMap,bookLinks,mapStyles} from './storymap.mjs';
+import {CINEMATIC_LOOK_RECIPES} from './integrated-learn-lessons.mjs';
 import {sameActiveWorkspace} from './workspace-resume.mjs';
 // Owner-approved loaded-story information architecture; existing Home and
 // sixteen original surfaces remain in the native panel, no new chatbot.
@@ -16,7 +17,36 @@ export const studioDesignGroups=Object.freeze([
 export const studioDesignSubtitles=Object.freeze({"StoryMap": "PickleMap", "Story": "PickleStory", "Structure": "PicklePlot", "Bible": "PickleBible", "Treatment": "PickleTreat", "Screenplay": "PicklePlay", "Lookbook": "PicklePalette", "Characters": "PicklePsyche", "Wardrobe": "PickleStyle", "World": "PickledWorld", "Storyboard": "PickleProof", "Motion": "PickledMotion", "Editor": "PickleCut", "Voices": "PickleVoices", "Foley": "PickleFx", "Music": "PickleGroove", "Posters": "PickleArt", "Pitch": "PicklePitch", "Export": "PicklePack"});
 export function studioDesignSubtitle(view,loaded){return loaded===true?studioDesignSubtitles[view]??'':'';}
 
-export function installStudioDesign(api,zipBuilder,continueFilmFactory,segmentPlanner){
+
+/** Pure existing-Lookbook proposal. Selecting a recipe never saves or changes a reference. */
+export function prepareLookRecipeDraft(values,recipeId,recipes=CINEMATIC_LOOK_RECIPES){
+ const row=recipes.find(r=>r.id===recipeId);
+ if(!row)throw Error('Choose a known cinematic look recipe.');
+ if(!values||!['palette','lighting','camera','notes'].every(k=>typeof values[k]==='string'&&values[k].length<=3000)||!Array.isArray(values.references))throw Error('Exact Lookbook fields required.');
+ const markers=[...values.notes.matchAll(/\[PP-LOOK:([a-z0-9-]+)\]/g)].map(m=>m[1]);
+ if(markers.length>1||markers.some(x=>x!==recipeId))throw Error('Another recipe is documented. Review and edit the existing notes before selecting a different recipe; nothing is overwritten.');
+ if(markers.length===1)return {values:{...values,references:values.references.map(r=>({...r}))},changed:false,preserved:['palette','lighting','camera','notes','references']};
+ const proposal={palette:row.palette,lighting:row.lighting,camera:row.optics},next={...values,references:values.references.map(r=>({...r}))},preserved=[];
+ for(const key of ['palette','lighting','camera']){
+  if(values[key].trim())preserved.push(key);else next[key]=proposal[key];
+ }
+ const lines=['[PP-LOOK:'+row.id+'] '+row.title,'Goal: '+row.intent,'Environment proposal: '+row.environment,'Performance proposal: '+row.performance,'Continuity intent: '+row.continuity,'Motion proposal: '+row.motion,'Sound / edit handoff: '+row.handoff,'These are design intentions, not approved shots or evidence of camera equipment. Existing source, creator-approved references, and nonempty fields take priority. Recheck exact source before adapting a shot.'];
+ next.notes=(values.notes?values.notes+'\n\n':'')+lines.join('\n');
+ if(next.notes.length>3000)throw Error('Recipe would exceed the existing Lookbook notes limit. Shorten your notes deliberately before trying again.');
+ if(values.notes)preserved.push('notes');
+ preserved.push('references');
+ return {values:next,changed:true,preserved};
+}
+export function lookRecipePreview(row,esc){
+ if(!row)return '<p class="dim">Choose a recipe to review its intention. Nothing is applied or saved.</p>';
+ const details=[['Goal','intent'],['Palette','palette'],['Motivated light','lighting'],['Optics and framing','optics'],['Environment','environment'],['Performance','performance'],['Continuity','continuity'],['Motion','motion'],['Sound / edit handoff','handoff'],['Student practice','exercise'],['Avoid','pitfall']];
+ return '<h3>'+esc(row.title)+'</h3><p class="dim">Recipe ID: '+esc(row.id)+' — original practice, not source imagery.</p><dl class="pp-design-readonly">'+details.map(([label,key])=>'<dt>'+esc(label)+'</dt><dd>'+esc(row[key])+'</dd>').join('')+'</dl>';
+}
+export function lookRecipePicker(recipes,esc){
+ return '<fieldset class="pp-design-refs pp-cinematic-looks"><legend>Optional cinematic look recipes</legend><p>Thirteen original teaching looks. Preview only; use as draft fills empty palette, lighting and camera fields and appends a labelled note. Existing fields and references stay intact. Save only after review.</p><label for="ppLookRecipe">Choose a dramatic intention</label><select id="ppLookRecipe" style="width:100%;max-width:100%;min-width:0"><option value="">Choose a recipe</option>'+recipes.map(r=>'<option value="'+esc(r.id)+'">'+esc(r.title)+'</option>').join('')+'</select><div id="ppLookPreview" aria-live="polite" style="overflow-wrap:anywhere">'+lookRecipePreview(null,esc)+'</div><button type="button" data-pp-look="apply" disabled>Use as editable draft</button><p role="status" data-pp-look-status>Nothing applied or saved.</p></fieldset>';
+}
+
+export function installStudioDesign(api,zipBuilder,continueFilmFactory,segmentPlanner,lookRecipes=CINEMATIC_LOOK_RECIPES,prepareLook=prepareLookRecipeDraft,renderLookPreview=lookRecipePreview,renderLookPicker=lookRecipePicker){
  const film=continueFilmFactory(api,segmentPlanner);
  const $=s=>document.querySelector(s),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const storyFields=[['title','Title (Studio presentation title)'],['logline','Logline'],['hook','Hook'],['tone','Tone'],['comps','Comps'],['targetAudience','Target audience'],['whyNow','Why now']];
@@ -43,6 +73,7 @@ export function installStudioDesign(api,zipBuilder,continueFilmFactory,segmentPl
   }else{
    html+='<div class="pp-design-fields">'+fields.map(([k,label])=>'<label>'+esc(label)+'<textarea rows="'+(k==='title'||k==='tone'||k==='palette'?2:3)+'" maxlength="'+(k==='title'?240:3000)+'" data-design-field="'+k+'">'+esc(Array.isArray(vals[k])?vals[k].join('\n'):vals[k]??'')+'</textarea></label>').join('')+'</div>';
    if(section==='lookbook'){
+    html+=renderLookPicker(lookRecipes,esc);
     const entries=refOptions(record),selected=vals.references??[];if(record.referenceInventory&&!record.referenceInventory.complete)html+='<p class="dim">Showing '+esc(record.referenceInventory.examined)+' of '+esc(record.referenceInventory.total)+' eligible-source inventory records; only verified originals are selectable.</p>';
     html+='<fieldset class="pp-design-refs"><legend>Reuse verified references</legend>'+ (entries.length?entries.map((r,i)=>'<label><input type="checkbox" data-design-ref="'+i+'" '+(selected.some(x=>x.id===r.id&&x.sha256===r.sha256)?'checked':'')+'> '+esc(r.label??r.id)+' · '+esc(r.kind??r.type??'reference')+' · '+(r.creatorApproved?'creator reviewed':'review only')+' · '+esc(r.sha256?.slice(0,16))+'</label>').join(''):'<p>No independently verified reference originals exposed for this source.</p>')+'</fieldset>';
     if(selected.some(r=>!entries.some(x=>x.id===r.id&&x.sha256===r.sha256)))html+='<p role="status">A previously selected reference is unavailable. Reopen it before saving; nothing is silently removed.</p>';
@@ -98,6 +129,16 @@ export function installStudioDesign(api,zipBuilder,continueFilmFactory,segmentPl
    const section=view==='Lookbook'?'lookbook':'story';
    card.querySelector('[data-pp-design="read"]')?.addEventListener('click',()=>read(d,true));
    card.querySelectorAll('[data-design-field],[data-design-ref]').forEach(el=>el.addEventListener('input',()=>{draft[section]=fieldValues(section);const status=$('[data-design-notice]');if(status)status.textContent='Unsaved draft. Pitch still uses the last saved values.';const check=$('[data-design-confirm]'),saveButton=$('[data-pp-design="save"]');if(check)check.checked=false;if(saveButton)saveButton.disabled=true;}));
+   if(section==='lookbook'){
+    const select=card.querySelector('#ppLookRecipe'),preview=card.querySelector('#ppLookPreview'),use=card.querySelector('[data-pp-look="apply"]'),status=card.querySelector('[data-pp-look-status]');
+    select?.addEventListener('change',()=>{const row=lookRecipes.find(r=>r.id===select.value);if(preview)preview.innerHTML=renderLookPreview(row,esc);if(use)use.disabled=!row;if(status)status.textContent='Preview only. Nothing applied or saved.'});
+    use?.addEventListener('click',()=>{
+     if(!use.isConnected||key(current())!==key(d)||api.view()!=='Lookbook'||!record||!validRead(record,d))return;
+     try{const result=prepareLook(fieldValues(section),select.value,lookRecipes);if(!result.changed){status.textContent='This recipe is already documented; no duplicate note added.';return;}
+      draft[section]=result.values;notice='Unsaved cinematic look draft. Existing values and references preserved; review fields and approve the ordinary Lookbook Save separately.';api.render();
+     }catch(e){if(status?.isConnected)status.textContent=e.message;}
+    });
+   }
    card.querySelector('[data-design-confirm]')?.addEventListener('change',e=>{$('[data-pp-design="save"]').disabled=!e.target.checked});
    card.querySelector('[data-pp-design="save"]')?.addEventListener('click',e=>save(d,section,e.currentTarget));
    card.querySelector('[data-pp-design="reset"]')?.addEventListener('click',()=>{delete draft[section];notice='Unsaved changes discarded.';api.render()});
@@ -306,7 +347,8 @@ export function augmentStudioDesignPanel(html){
  replace('async function xg(e,t,r=()=>!0){','async function xg(e,t,r=()=>!0,onSegmentEnded=()=>{}){');
  replace('if(Ue>=i.duration||T===i.samples.length-1){Ee();return}','if(Ue>=i.duration||T===i.samples.length-1){Ee();onSegmentEnded();return}');
  replace('if(Ue>=i.duration){Ee();return}E=setTimeout(()=>sr(me),12)','if(Ue>=i.duration){Ee();onSegmentEnded();return}E=setTimeout(()=>sr(me),12)');
- const inject='const __ppStudioDesign=('+installStudioDesign.toString()+')({host:()=>Z,snapshot:()=>oe&&ue?J:null,view:()=>ne,render:()=>Ve(),image:r=>Ae.image(r),decodeVideo:(container,bytes,active,ended)=>xg(container,bytes,active,ended),reload:async old=>{const cat=await Ae.refresh(),selected=cat.projects.find(p=>p.active);if(!selected||selected.projectId!==old.pin.projectId||selected.ppfSha256!==old.pin.ppfSha256||selected.sourceRevision!==old.pin.sourceRevision)throw Error("Active source changed; reopen story");const fresh=await Ae.resume(selected.catalogId);if(J!==old)throw Error("View changed; reopen story");J=fresh;Bt={kind:"real",...fresh.pin};Tt=fresh.pin;Ns(ne);}},('+zipBuilderString()+'),('+installContinueFilm.toString()+'),('+planFilmSegments.toString()+'));';
+ const recipeData=JSON.stringify(CINEMATIC_LOOK_RECIPES).replace(/<\/script/gi,'<\\/script');
+ const inject='const __ppLookRows='+recipeData+';const __ppLookDraft=('+prepareLookRecipeDraft.toString()+');const __ppLookPreview=('+lookRecipePreview.toString()+');const __ppLookPicker=('+lookRecipePicker.toString().replace('lookRecipePreview(null,esc)','__ppLookPreview(null,esc)')+');const __ppStudioDesign=('+installStudioDesign.toString()+')({host:()=>Z,snapshot:()=>oe&&ue?J:null,view:()=>ne,render:()=>Ve(),image:r=>Ae.image(r),decodeVideo:(container,bytes,active,ended)=>xg(container,bytes,active,ended),reload:async old=>{const cat=await Ae.refresh(),selected=cat.projects.find(p=>p.active);if(!selected||selected.projectId!==old.pin.projectId||selected.ppfSha256!==old.pin.ppfSha256||selected.sourceRevision!==old.pin.sourceRevision)throw Error("Active source changed; reopen story");const fresh=await Ae.resume(selected.catalogId);if(J!==old)throw Error("View changed; reopen story");J=fresh;Bt={kind:"real",...fresh.pin};Tt=fresh.pin;Ns(ne);}},('+zipBuilderString()+'),('+installContinueFilm.toString()+'),('+planFilmSegments.toString()+'),__ppLookRows,__ppLookDraft,__ppLookPreview,__ppLookPicker);';
  replace('nc("Home");if(window.parent',inject+'nc("Home");if(window.parent');
  replace('</head>','<style id="pp-studio-design-style">.pp-design-subtitle{margin:3px 0 0;color:var(--accent);font-size:.95rem;font-weight:600;overflow-wrap:anywhere}.pp-design-subtitle[hidden]{display:none!important}.pp-top-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.pp-top-actions [hidden]{display:none!important}.pp-design-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.pp-design-fields label{display:grid;gap:5px;min-width:0}.pp-design-fields textarea{width:100%;min-width:0;resize:vertical}.pp-design-readonly{display:grid;grid-template-columns:minmax(100px,1fr) 2fr;gap:8px;overflow-wrap:anywhere}.pp-design-readonly dd{margin:0;white-space:pre-wrap}.pp-design-refs{border:1px solid var(--line);margin-block:12px;padding:12px}.pp-design-refs label{display:block;overflow-wrap:anywhere}.pp-export-items li,.pp-drawer-list li{margin:8px 0;padding:8px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.pp-drawer-list{list-style:none;padding:0}.pp-drawer-list small{display:block}.pp-drawer-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.pp-drawer-head h2{margin:0}#ppAssetsDrawer{z-index:9;margin:0 0 0 auto;height:100%;max-height:100vh;width:min(440px,100%);max-width:100%;overflow:auto;border:1px solid var(--line);background:#19151f;color:inherit;padding:16px;box-sizing:border-box}#ppAssetsDrawer::backdrop{background:#0008}#ppDrawerPreview img,#ppDrawerPreview video,#ppDrawerPreview audio,#ppDrawerPreview textarea{width:100%;max-width:100%;max-height:420px;object-fit:contain}#ppDrawerPreview{overflow-wrap:anywhere}@media(max-width:640px){.work select,.work input,.work textarea{max-width:100%;min-width:0}.pp-design-fields{grid-template-columns:minmax(0,1fr)}.pp-design-readonly{grid-template-columns:minmax(0,1fr)}#ppAssetsDrawer{height:100%;width:100%}}</style></head>');
  html=html.replace('</head>','<style>.pp-film-candidates{display:grid;gap:8px}.pp-film-candidate{border:1px solid var(--line);border-radius:8px;padding:10px;display:grid;gap:5px;overflow-wrap:anywhere}.pp-film-candidate input[type=number]{max-width:9rem}.pp-continue-film details{margin-top:10px}.pp-continue-film code{overflow-wrap:anywhere}.pp-continue-film textarea{width:100%}.pp-continue-film select{max-width:100%}</style></head>');
