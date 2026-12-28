@@ -1,6 +1,6 @@
 // Owner runtime integration. Keep existing Home/Study/Storyboard controls and
 // read-only engine, no new tool, no app binding change and no project mutation.
-import {INTEGRATED_LEARN_TOPICS,OVERNIGHT_BENCHMARK_REPORTS} from './integrated-learn-lessons.mjs';
+import {INTEGRATED_LEARN_TOPICS,OVERNIGHT_BENCHMARK_REPORTS,PRODUCTION_CRAFT_LABS} from './integrated-learn-lessons.mjs';
 const LESSONS=INTEGRATED_LEARN_TOPICS.flatMap(t=>t.lessons);
 const YESC=['story','screenplay','block','mini-block','act','sequence'];
 export function scopeSnapshot(d,s,view){
@@ -108,6 +108,15 @@ export function renderBenchmarkReader(reports,escape){
  return '<section class="card" aria-label="Overnight screenplay benchmarks"><h2>Overnight screenplay benchmarks</h2><p>'+escape(String(reports.reduce((sum,r)=>sum+(r.scoredDrafts||0),0)))+' scored drafts across '+escape(String(reports.length))+' dated studies. Read the original PlotPickle analyses, scorecards and practice exercises. These are familiar-reader craft judgments, not commercial ratings or proof of model superiority. Spoilers follow.</p>'+reports.map(report).join('')+'</section>';
 }
 
+export function withProductionCraftSection(lesson,sections=PRODUCTION_CRAFT_LABS){
+ if(!lesson)return lesson;
+ const section=sections[lesson.topic+'/'+lesson.id];
+ if(!section)return lesson;
+ const prior=lesson.sections??[];
+ return {...lesson,sections:prior.some(row=>row.heading===section.heading)
+   ? prior.map(row=>row.heading===section.heading?section:row)
+   : [...prior,section]};
+}
 export function augmentIntegratedLearnPanel(html){
  const replace=(from,to)=>{if(html.split(from).length!==2)throw Error('Integrated Learn anchor changed: '+from.slice(0,80));html=html.replace(from,()=>to)};
  replace('102 lessons \\xB7 15 topics. Read here and ask Elara questions in your ChatGPT conversation.','116 lessons \\xB7 17 topics. Read here and ask Elara questions in your ChatGPT conversation.');
@@ -119,7 +128,9 @@ export function augmentIntegratedLearnPanel(html){
  const data=JSON.stringify(INTEGRATED_LEARN_TOPICS).replace(/<\/script/gi,'<\\/script');
  const benchmarkData=JSON.stringify(OVERNIGHT_BENCHMARK_REPORTS).replace(/<\/script/gi,'<\\/script');
  const benchmarkInjection='const __ppBenchmarkReports='+benchmarkData+';const __ppBenchmarkReader=('+renderBenchmarkReader.toString()+');const __ppOriginalLearnNav=pP;pP=function(e,t){return __ppOriginalLearnNav(e,t).replace(\'</nav>\',\'<button type="button" data-topic="writing-craft-lab" data-lesson="precision-inference-lab">Overnight screenplay benchmarks</button></nav>\')};';
- const injection=benchmarkInjection+'const __ppIntegratedTopics='+data+';const __ppIntegratedLessons=__ppIntegratedTopics.flatMap(t=>t.lessons);for(const t of __ppIntegratedTopics){if(aP.some(x=>x.id===t.topic.id))throw Error("Integrated Learn topic collision");aP.push({...t.topic,lessons:t.lessons.map(({id,number,title,duration,overview})=>({id,number,title,duration,overview}))})}const __ppIntegratedBase=fP;fP=async function(topic,id){return __ppIntegratedLessons.find(x=>x.topic===topic&&x.id===id)??__ppIntegratedBase(topic,id)};const __ppIntegratedRenderer=mP;mP=function(l){if(!__ppIntegratedLessons.some(x=>x.id===l?.id))return __ppIntegratedRenderer(l);const safe={...l};if(l.topic==="writers-through-history"){safe.sections=l.sections.filter(x=>x.heading!=="Original practice exercise");delete safe.example}return (l.id==="precision-inference-lab"?__ppBenchmarkReader(__ppBenchmarkReports,he):"")+__ppIntegratedRenderer(safe).replace(\'<button data-coach-lesson>Coach me in chat</button><p id="coachLessonStatus" role="status"></p>\',"").replace("Verified packaged public curriculum \\xB7 2.1.35. No project writes.","PlotPickle Learn · Original practice. No project writes.")};const __ppScopeSnapshot=('+scopeSnapshot.toString()+');const YESC='+JSON.stringify(YESC)+';const __ppVerifyCraftState=('+verifyCraftState.toString()+');const __ppCraftPrompt=('+craftPrompt.toString()+');const __ppPrepare=('+prepareCraftDraft.toString().replace('verifyCraftState(saved','__ppVerifyCraftState(saved').replace('craftPrompt(lesson','__ppCraftPrompt(lesson')+');const __ppIntegrated=('+installIntegratedLearn.toString()+')({lessons:__ppIntegratedLessons,snapshot:__ppScopeSnapshot,prompt:__ppCraftPrompt,prepare:__ppPrepare,host:()=>Z,stage:_b,currentLearn:()=>Re==="Learn"&&!oe?_h?.id:null,openLesson:(topic,id)=>{vP=topic;kP=id;nc("Learn")}});';
+ const labData=JSON.stringify(PRODUCTION_CRAFT_LABS).replace(/<\/script/gi,'<\\/script');
+ const labInjection='const __ppProductionLabs='+labData+';const __ppWithProductionLab=('+withProductionCraftSection.toString()+');const __ppOriginalLessonRender=mP;mP=function(e){return __ppOriginalLessonRender(__ppWithProductionLab(e,__ppProductionLabs))};';
+ const injection=benchmarkInjection+labInjection+'const __ppIntegratedTopics='+data+';const __ppIntegratedLessons=__ppIntegratedTopics.flatMap(t=>t.lessons);for(const t of __ppIntegratedTopics){if(aP.some(x=>x.id===t.topic.id))throw Error("Integrated Learn topic collision");aP.push({...t.topic,lessons:t.lessons.map(({id,number,title,duration,overview})=>({id,number,title,duration,overview}))})}const __ppIntegratedBase=fP;fP=async function(topic,id){return __ppIntegratedLessons.find(x=>x.topic===topic&&x.id===id)??__ppIntegratedBase(topic,id)};const __ppIntegratedRenderer=mP;mP=function(l){if(!__ppIntegratedLessons.some(x=>x.id===l?.id))return __ppIntegratedRenderer(l);const safe={...l};if(l.topic==="writers-through-history"){safe.sections=l.sections.filter(x=>x.heading!=="Original practice exercise");delete safe.example}return (l.id==="precision-inference-lab"?__ppBenchmarkReader(__ppBenchmarkReports,he):"")+__ppIntegratedRenderer(safe).replace(\'<button data-coach-lesson>Coach me in chat</button><p id="coachLessonStatus" role="status"></p>\',"").replace("Verified packaged public curriculum \\xB7 2.1.35. No project writes.","PlotPickle Learn · Original practice. No project writes.")};const __ppScopeSnapshot=('+scopeSnapshot.toString()+');const YESC='+JSON.stringify(YESC)+';const __ppVerifyCraftState=('+verifyCraftState.toString()+');const __ppCraftPrompt=('+craftPrompt.toString()+');const __ppPrepare=('+prepareCraftDraft.toString().replace('verifyCraftState(saved','__ppVerifyCraftState(saved').replace('craftPrompt(lesson','__ppCraftPrompt(lesson')+');const __ppIntegrated=('+installIntegratedLearn.toString()+')({lessons:__ppIntegratedLessons,snapshot:__ppScopeSnapshot,prompt:__ppCraftPrompt,prepare:__ppPrepare,host:()=>Z,stage:_b,currentLearn:()=>Re==="Learn"&&!oe?_h?.id:null,openLesson:(topic,id)=>{vP=topic;kP=id;nc("Learn")}});';
  replace('nc("Home");if(window.parent',injection+'nc("Home");if(window.parent');
  return html;
 }
