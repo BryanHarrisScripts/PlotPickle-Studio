@@ -45,6 +45,28 @@ class ReleaseLockTests(unittest.TestCase):
         self.assertEqual(updated['releases'][0], self.idx['releases'][0])
         self.assertTrue(validate(updated))
 
+    def test_cross_platform_acceptance(self):
+        from release_lock import check_health, HEALTH_GROUPS, HEALTH_REF
+        rec = dict(version='3.0.19', state='LOCKED', patternRefs=[HEALTH_REF])
+        with self.assertRaises(ValueError):
+            check_health(rec)
+        rec['acceptance'] = {g: {'status': 'Unverified'} for g in HEALTH_GROUPS}
+        check_health(rec)
+        rec['state'] = 'RELEASED'
+        with self.assertRaises(ValueError):
+            check_health(rec)
+        for row in rec['acceptance'].values():
+            row.update(status='PASS', expected='brand', observed='brand', client='fixture',
+                       date='2026-12-27', source='fixture', evidence='test', version='3.0.19')
+        check_health(rec)
+        for group in HEALTH_GROUPS:
+            for key, value in [('status', 'Unverified'), ('status', 'FAIL'), ('evidence', ''),
+                               ('date', 'unknown'), ('version', '3.0.18')]:
+                changed = copy.deepcopy(rec)
+                changed['acceptance'][group][key] = value
+                with self.assertRaises(ValueError):
+                    check_health(changed)
+
     def test_claimed_patent_filing_requires_evidence(self):
         x = copy.deepcopy(self.idx)
         x['releases'][0]['patentFilingRefs']=[{'id':'PAT-01'}]

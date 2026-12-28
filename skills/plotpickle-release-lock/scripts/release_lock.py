@@ -63,6 +63,8 @@ def validate(index):
         for ref in rec['patentFilingRefs']:
             if not isinstance(ref, dict) or not ref.get('verifiedFilingReference'):
                 raise ValueError('patent filings require external verification reference')
+        if rec['state'] == 'TESTED':
+            check_health(rec)
         if rec['state'] in ('LOCKED', 'RELEASED'):
             check_lock(rec)
         if rec['state'] == 'RELEASED' and rec.get('deploymentVerified') is not True:
@@ -72,7 +74,34 @@ def validate(index):
     return True
 
 
+HEALTH_GROUPS = ('browser', 'desktop', 'mobile', 'learn', 'distribution', 'identity')
+HEALTH_REF = 'skills/plotpickle-release-lock/references/system-health.md'
+
+
+def check_health(rec):
+    if version_key(rec['version']) < (3, 0, 19):
+        return
+    plan = rec.get('acceptance')
+    if not isinstance(plan, dict) or HEALTH_REF not in rec.get('patternRefs', []):
+        raise ValueError('release acceptance plan missing')
+    for group in HEALTH_GROUPS:
+        row = plan.get(group)
+        if not isinstance(row, dict) or row.get('status') not in ('PASS', 'FAIL', 'Unverified'):
+            raise ValueError('missing acceptance group: ' + group)
+        if rec['state'] == 'RELEASED' and row['status'] != 'PASS':
+            raise ValueError('release acceptance pending: ' + group)
+        if row['status'] == 'PASS':
+            for key in ('expected', 'observed', 'client', 'date', 'source', 'evidence'):
+                if not isinstance(row.get(key), str) or not row[key].strip():
+                    raise ValueError('missing acceptance evidence: ' + group + '/' + key)
+            if row.get('version') != rec['version']:
+                raise ValueError('acceptance version mismatch: ' + group)
+            from datetime import date
+            date.fromisoformat(row['date'])
+
+
 def check_lock(rec):
+    check_health(rec)
     version = rec['version']
     checks = rec.get('checks') or {}
     missing = [f for f in ('unit', 'integration', 'preservation') if checks.get(f) is not True]

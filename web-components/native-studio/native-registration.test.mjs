@@ -30,8 +30,8 @@ test('all cached resource names resolve exactly, with no extra network access',(
   assert.equal(resources.length,8);
   assert.deepEqual(registerNativeResources(resources,env),resources);
   const oldThread='ui://plotpickle/native-studio/v3.html', oldHome='ui://plotpickle/native-studio/home-v3.html';
-  assert.equal(chatTool._meta.ui.resourceUri,'ui://plotpickle/native-studio/v3.0.18.html');
-  assert.equal(globalTool._meta.ui.resourceUri,'ui://plotpickle/native-studio/home-v3.0.18.html');
+  assert.equal(chatTool._meta.ui.resourceUri,'ui://plotpickle/native-studio/v3.0.19.html');
+  assert.equal(globalTool._meta.ui.resourceUri,'ui://plotpickle/native-studio/home-v3.0.19.html');
   for(const uri of [...legacy,oldThread,oldHome,globalTool._meta.ui.resourceUri,chatTool._meta.ui.resourceUri]){
     const binding=nativeResource(uri,env);
     assert.equal(binding.uri,uri);
@@ -50,7 +50,7 @@ test('all cached resource names resolve exactly, with no extra network access',(
       assert.deepEqual(meta.ui.availableDisplayModes,['inline','fullscreen']);
     }
   }
-  for(const v of ['3.0.5','3.0.6','3.0.7','3.0.15','3.0.16','3.0.17']){
+  for(const v of ['3.0.5','3.0.6','3.0.7','3.0.15','3.0.16','3.0.17','3.0.18']){
     assert.equal(nativeResource('ui://plotpickle/native-studio/v'+v+'.html',env)._meta['openai/ui'].preferredDisplayMode,'fullscreen');
     assert.equal(nativeResource('ui://plotpickle/native-studio/home-v'+v+'.html',env)._meta['openai/ui'].preferredDisplayMode,'inline');
   }
@@ -62,7 +62,7 @@ test('discovery supplies both server identities and preserves unrelated capabili
   const prior={capabilities:{tools:{},resources:{},extensions:{other:{}}},_meta:{other:true}};
   const result=registerNativeServer(prior,'server/discover');
   assert.deepEqual(result._meta['io.modelcontextprotocol/serverInfo'],result.serverInfo);
-  assert.equal(result.serverInfo.version,'3.0.18');
+  assert.equal(result.serverInfo.version,'3.0.19');
   assert.deepEqual(result.capabilities.extensions['io.modelcontextprotocol/ui'].mimeTypes,['text/html;profile=mcp-app']);
   assert.deepEqual(result.capabilities.extensions.other,{});
   assert.equal(result._meta.other,true);
@@ -70,9 +70,9 @@ test('discovery supplies both server identities and preserves unrelated capabili
 
 import panel from './native-panel.mjs';
 import {STUDIO_RELEASE} from './release.mjs';
-test('Home, sidebar and workspace show the same version as the server and both launchers',()=>{
+test('Permanent server brand, versioned launchers and internal Studio release agree',()=>{
   const title='PlotPickle Studio '+STUDIO_RELEASE;
-  assert.equal(registerNativeServer({},'initialize').serverInfo.title,title);
+  assert.equal(registerNativeServer({},'initialize').serverInfo.title,'PlotPickle Studio');
   for (const tool of [chatTool,globalTool]) assert.equal(tool.title,title);
   for (const html of ['<title>'+title+'</title>',
       '<section class="home-hero"><div class="kicker studio-version">'+title+'</div>',

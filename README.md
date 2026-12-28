@@ -78,10 +78,10 @@ A common story language connects **4 Acts → 12 Sequences → 24 Blocks → 96 
 
 If your account has an authorized native Studio installation, open **PlotPickle Studio** from the ChatGPT sidebar. Alternatively, select `@PlotPickle Studio` in ChatGPT and ask **Open Studio Home**. The interface combines a navigation column, the selected work surface and ChatGPT's own conversation with Elara. On small screens the menu collapses.
 
-The **native ChatGPT Studio sitemap** below shows Studio 3.0.18.
+The **native ChatGPT Studio sitemap** below shows the private 3.0.19 candidate. The published downloads remain at 3.0.18.
 
 ```text
-PLOTPICKLE STUDIO 3.0.18 · CHATGPT + ELARA
+PLOTPICKLE STUDIO 3.0.19 · CHATGPT + ELARA
 ├── Home
 │   ├── 1. Elara · resume, open a screenplay, start REEL or explore ONCE
 │   ├── 2. Learn · lessons, screenplay study and coaching
