@@ -230,6 +230,24 @@ Meet other storytellers, share optional feedback, and discuss PlotPickle in the 
 - **Dylan Tarre:** PlotPickle’s Animation & Motion Intelligence V1 adapts selected MIT-licensed material from [Animation Principles Skill Marketplace](https://github.com/dylantarre/animation-principles); animation principles credited to Frank Thomas and Ollie Johnston, authors of *The Illusion of Life: Disney Animation*.
 - **Tuan Le:** [A Masterclass On The Psychology Behind Addictive Storytelling](https://x.com/tuanle/status/2127094045239566601) inspired the planning framework in the [Audience Intelligence proposal](docs/developer-briefs/audience-intelligence.md); this does not imply endorsement or permission to reproduce the source.
 
+- **Serge Shima:** [Visual Skills](https://github.com/smixs/visual-skills/tree/df65a20f68f46ec36314a0b77fbf446da86b1f23), including dramaturgy and retention research, informed adapted cinematic-craft and motion-revision guidance under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/); see [the attribution and source record](https://github.com/BryanHarrisScripts/PlotPickle-Studio/pull/224).
+
+### Creative acknowledgements and research inspiration
+
+PlotPickle thanks the filmmakers, screenwriters, educators, visual artists and open-source maintainers whose work helps us learn the craft. The following are research or inspiration credits, not a claim that their work is bundled, endorsed or licensed for republishing.
+
+- **`@anjmaxx`** — the thirteen credited cinematic night-scene studies shared for review inspired proposed visual-language, lighting, optics, staging and continuity exercises. Original examples and prompts remain the creator's work; no images or prompts are included here.
+- **DavoCreates** — [Cinematic Bible](https://davo-cinematic-bible.netlify.app/), a private research reference for camera language, lighting and motion terminology; see [the curriculum research brief](https://github.com/BryanHarrisScripts/PlotPickle-Studio/issues/239). No catalogue or skill is redistributed.
+- **burconsult / Design-Library contributors** — [Design-Library](https://github.com/burconsult/Design-Library), reference for the [five original PlotPickle design workstreams](https://github.com/BryanHarrisScripts/PlotPickle-Studio/issues/262).
+- **CozyClay (HaD0Yun), Draft to Take (jayspiffy), Nomi (aqm857886159) and Film Engine (mannyhenri)** — research references informing the original [Motion, Sound and Editing craft labs](https://github.com/BryanHarrisScripts/PlotPickle-Studio/issues/264). No dependency or upstream code was adopted from these four projects for the labs.
+- **Project AdA researchers and sageri / agent-skills contributors** — film-language and modular creative-workflow research recorded in [the Elara film-language brief](https://github.com/BryanHarrisScripts/PlotPickle-Studio/issues/43).
+- **Scott Myers and Go Into The Story** — [Screenplay Study discovery reference](https://gointothestory.blcklst.com/script-download-links/). We also acknowledge the writers and other filmmaking collaborators whose screenplays and films are studied; attribute individual credited writers and source editions in each study and relevant Learn references. Original craft analysis is distinct from the referenced scripts, films and their creative expression.
+- **All other OSS Radar contributors and credited educational sources** — source-level credits, dated links and usage decisions remain in the [Radar research records](https://github.com/BryanHarrisScripts/PlotPickle-Studio/issues/42), the relevant curriculum references and developer briefs.
+
+### Attribution practice
+
+When new creative research leads to a PlotPickle lesson, skill, feature or book, record the verifiable creator or project name, original source, relevant contribution, source revision/date when available, and rights or licence status. Add a visible acknowledgement here or a clearly linked detailed source record; keep required licence and attribution notices alongside any authorized adaptation. Retain historical credits, distinguish inspiration from licensed incorporation, label uncertain identities or permissions honestly, and never infer endorsement or permission from acknowledgement alone. Apply this check to future Learn, Elara, Studio and Books changes.
+
 See the repository [LICENSE](LICENSE), [Open Technology](docs/licensing/OPEN-TECHNOLOGY.md), [Shared Creativity](docs/licensing/SHARED-CREATIVITY.md) and [Third-Party Notices](THIRD-PARTY-NOTICES.md). The licence supplied with a particular file or release governs it. Some designated software is MIT and designated creative material is CC BY-NC-SA 4.0; the repository includes the AGPLv3 licence. Creator-owned stories and third-party material are not automatically licensed for redistribution. Preserve notices and attribution.
 
 **The human remains the author.**
