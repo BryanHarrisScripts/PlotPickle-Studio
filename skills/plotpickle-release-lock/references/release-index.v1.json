@@ -1,6 +1,6 @@
 {
   "schema": "plotpickle.engineering.release-index.v1",
-  "currentVersion": "3.1.5",
+  "currentVersion": "3.1.6",
   "storagePolicy": {
     "customArchivesPerRelease": 0,
     "bundlePrivateProjectAssets": false,
@@ -2653,6 +2653,61 @@
       },
       "finderRowsSha256": "49095a1e5c48e1e4af48fed365a8b90eb076847e01d71e048fb48c29ccfc2196",
       "recordDigest": "87bf76aa3cab6e982d74402fee6f728bf03b6ca3807a24c30eb722dde0d32c4c"
+    },
+    {
+      "version": "3.1.6",
+      "state": "LOCKED",
+      "change": "Catalogue metadata only: 22 additional distinct screenplay records, 340 paths and 339 distinct blobs.",
+      "surfaceLockRefs": [
+        "PP-SKIN-V2-HOME-LOCK-2026-12-11-02",
+        "PP-SKIN-V1-STORYBOARD-APPROVAL-2026-11-09-01"
+      ],
+      "patternRefs": [
+        "skills/plotpickle-release-lock/references/system-health.md",
+        "skills/plotpickle-skin-v1/SKILL.md",
+        "web-components/native-studio/workspace-resume.mjs",
+        "web-components/native-studio/studio-design-overlay.mjs"
+      ],
+      "inventionRefs": [],
+      "patentFilingRefs": [],
+      "checks": {
+        "unit": true,
+        "integration": true,
+        "preservation": true
+      },
+      "sourceFingerprint": "9c64c0721bd04ded53033fbc5a4d6c6aa9599363b65c9263022ca9fc0267f840",
+      "ownerReleaseApproval": "Bryan approved only 3.1.6 after native QA and release checks.",
+      "rollbackRef": "Preserve Studio v34, website v218, v3.1.5-preview.1 and stable 3.0.0.",
+      "deploymentVerified": false,
+      "evidence": "Source e737822930d170a6e23ad876018800161789af2a. Catalogue pin 1a21a338a9dd1c63c613cedc371da614a2ae8ecd. 127 prior tests reported. Baseline 318 rows and all four prior assets verified. Private signed-in Studio 3.1.6 QA on 2026-12-28: 340 filenames, 339 distinct, 22 unique direct reader links, Christophers no match; zero workspace/open/import calls. 39 cloud-host tests passed; live production acceptance remains unverified.",
+      "testedPanelSha256": "5e7fc1effeafa8854593de3042d19427b5ddcc92d942458085e8396d33313aef",
+      "acceptance": {
+        "browser": {
+          "status": "Unverified",
+          "expected": "Permanent outer name, current panel and footer. Check versioned sidebar independently."
+        },
+        "desktop": {
+          "status": "Unverified",
+          "expected": "Fully relaunched Windows app, current panel, permanent outer name and verified sidebar."
+        },
+        "mobile": {
+          "status": "Unverified",
+          "expected": "Personal Plugins, Details, connected App, description, version, icon, notice and actual panel."
+        },
+        "learn": {
+          "status": "Unverified",
+          "expected": "Signed-in navigation, exact finder parity and authorized two-page original read on supported clients."
+        },
+        "distribution": {
+          "status": "Unverified",
+          "expected": "Read back web, README, GitHub preview and four files after release approval."
+        },
+        "identity": {
+          "status": "Unverified",
+          "expected": "Existing App, plugin, private audience, access, consent and data preserved."
+        }
+      },
+      "recordDigest": "bbc6839ad37592b2b438db1c87cf57397c355feb9bce9654ea828e89cf9dfd20"
     }
   ]
 }

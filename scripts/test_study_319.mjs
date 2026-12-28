@@ -26,7 +26,7 @@ async function rpc(method,params={}) {
 }
 const tools=(await rpc('tools/list')).tools;
 const home=tools.find(t=>t.name==='open_studio_home');
-assert.equal(home.title,'PlotPickle Studio 3.1.5');
+assert.equal(home.title,'PlotPickle Studio 3.1.6');
 assert.equal((await rpc('server/discover')).serverInfo.title,'PlotPickle Studio');
 const uri=home._meta.ui.resourceUri;
 const html=(await rpc('resources/read',{uri})).contents[0].text;
@@ -35,7 +35,7 @@ assert.equal(projection.sourceRevision,inventory.revision);
 const menu=html.slice(html.indexOf('function $o('),html.indexOf('var Rg;',html.indexOf('function $o(')));
 const render=runInNewContext('('+menu+')',{Cs:{...projection,curated:[],directory:{}},he:s=>s,mr:(s,url)=>'<a href="'+url+'">'+s+'</a>'});
 const rows=[];
-for(let offset=0;offset<318;offset+=20){
+for(let offset=0;offset<340;offset+=20){
   const page=searchScreenplayInventory(inventory,'',offset);
   const results=render('',offset);
   assert.ok(results.includes('The Second Chime'));
@@ -48,8 +48,8 @@ for(let offset=0;offset<318;offset+=20){
     rows.push([r.path,r.readerPath.split('/').at(-2),r.title]);
   }
 }
-assert.equal(rows.length,318);
-assert.equal(new Set(rows.map(r=>r[1])).size,317);
+assert.equal(rows.length,340);
+assert.equal(new Set(rows.map(r=>r[1])).size,339);
 for(const q of ['A Fantastic Woman','Film Stars Don’t Die in Liverpool',"Film Stars Don't Die in Liverpool",'Elsinore']){
   const result=render(q,0);
   const page=searchScreenplayInventory(inventory,q);
@@ -57,7 +57,7 @@ for(const q of ['A Fantastic Woman','Film Stars Don’t Die in Liverpool',"Film 
   assert.deepEqual(Array.from(result.matchAll(/data-study-path="([^"]+)"/g),m=>m[1]),page.references.map(r=>r.path));
 }
 if(process.argv[2]) assert.deepEqual(rows,JSON.parse(readFileSync(process.argv[2],'utf8')));
-console.log(uri,'16 pages, 318 files, 317 distinct. Ordered finder SHA256',
+console.log(uri,'17 pages, 340 files, 339 distinct. Ordered finder SHA256',
   createHash('sha256').update(JSON.stringify(rows)).digest('hex'));
 writeFileSync(new URL('../dist/study.html',import.meta.url),html);
 // The deployed worker must return the same original lesson sections as the native reader.

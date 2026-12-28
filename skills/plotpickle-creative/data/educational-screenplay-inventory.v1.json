@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "repository": "BryanHarrisScripts/PlotPickle-Studio",
   "directory": "education/screenplays/",
-  "revision": "62e1b831bc53bfbfe9034d4f26de2021e3cf46e6",
-  "count": 318,
+  "revision": "1a21a338a9dd1c63c613cedc371da614a2ae8ecd",
+  "count": 340,
   "semantics": "GitHub tree presence only; filename titles are not verified credits or draft identifiers.",
   "files": [
     {
@@ -177,6 +177,11 @@
       "titleFromFilename": "Barb and Star Go to Vista Del Mar"
     },
     {
+      "path": "education/screenplays/Behemoth! (2026).pdf",
+      "blob": "20c5d96396c2cf6bc0e28518907d32b727fe554f",
+      "titleFromFilename": "Behemoth! (2026)"
+    },
+    {
       "path": "education/screenplays/Belén [1efb5fca].pdf",
       "blob": "67e86ab62a8afb79b306e2e44f756830e05122b6",
       "titleFromFilename": "Belén"
@@ -280,6 +285,16 @@
       "path": "education/screenplays/Civil War [8d247ec3].pdf",
       "blob": "c0802b33e60ff6186699b7101362a8da2075b4ad",
       "titleFromFilename": "Civil War"
+    },
+    {
+      "path": "education/screenplays/Clarissa (2026).pdf",
+      "blob": "e82f01c5d221123fed0660fce92296d17adcf90d",
+      "titleFromFilename": "Clarissa (2026)"
+    },
+    {
+      "path": "education/screenplays/Club Kid (2026).pdf",
+      "blob": "da5e8442646757ceb4371b7d164405641e5534ac",
+      "titleFromFilename": "Club Kid (2026)"
     },
     {
       "path": "education/screenplays/Conclave [a14428fe].pdf",
@@ -557,9 +572,19 @@
       "titleFromFilename": "Inherent Vice"
     },
     {
+      "path": "education/screenplays/Ink (2026).pdf",
+      "blob": "a5660040d0af0b052cfc77f0c632c6d1a543610c",
+      "titleFromFilename": "Ink (2026)"
+    },
+    {
       "path": "education/screenplays/Inside Out 2 [48d1a445].pdf",
       "blob": "e4f13e09adf17cb4e8b08f923bf0fd35485fcac8",
       "titleFromFilename": "Inside Out 2"
+    },
+    {
+      "path": "education/screenplays/Is God Is (2026).pdf",
+      "blob": "f39dc9bb91a2b941b2d897cd768aea2fcaa3ec5e",
+      "titleFromFilename": "Is God Is (2026)"
     },
     {
       "path": "education/screenplays/I’m Still Here [dd45716c].pdf",
@@ -595,6 +620,11 @@
       "path": "education/screenplays/Joker [b735bdcb].pdf",
       "blob": "174218aac24042ebc54b5eae19e7a79514c2071f",
       "titleFromFilename": "Joker"
+    },
+    {
+      "path": "education/screenplays/Josephine (2026).pdf",
+      "blob": "b7464f33930603df6a6a0b0ad35d433fcc0bbe04",
+      "titleFromFilename": "Josephine (2026)"
     },
     {
       "path": "education/screenplays/Juror #2 [19135086].pdf",
@@ -732,6 +762,11 @@
       "titleFromFilename": "Motherless Brooklyn"
     },
     {
+      "path": "education/screenplays/Mouse (2026).pdf",
+      "blob": "15da04081a1e8d9d5210969e494646d1ca78358b",
+      "titleFromFilename": "Mouse (2026)"
+    },
+    {
       "path": "education/screenplays/My_So-Called_Life_1x02_-_Dancing_in_the_Dark.pdf",
       "blob": "122ec9ec541b43b0525a86b1af17831474d433b5",
       "titleFromFilename": "My So-Called Life 1x02 - Dancing in the Dark"
@@ -862,6 +897,11 @@
       "titleFromFilename": "Palm Springs"
     },
     {
+      "path": "education/screenplays/Paper Tiger (2026).pdf",
+      "blob": "046bc65d93a4e80c5c58556d5f7d0f46e4c9ce0f",
+      "titleFromFilename": "Paper Tiger (2026)"
+    },
+    {
       "path": "education/screenplays/Parallel Mothers [0a2a9e7c].pdf",
       "blob": "75633713555e6d466b46000e19c519fcf7e54e06",
       "titleFromFilename": "Parallel Mothers"
@@ -880,6 +920,11 @@
       "path": "education/screenplays/Poor Things [1ac138b9].pdf",
       "blob": "687d9ce1ac49992bb556195565bc3bbcdc68dc31",
       "titleFromFilename": "Poor Things"
+    },
+    {
+      "path": "education/screenplays/Possible Love (2026).pdf",
+      "blob": "cad2c36f32777e8ff0d5892d28459ea51f38b50b",
+      "titleFromFilename": "Possible Love (2026)"
     },
     {
       "path": "education/screenplays/Priscilla [074cbcd5].pdf",
@@ -907,6 +952,11 @@
       "titleFromFilename": "Queer"
     },
     {
+      "path": "education/screenplays/Ray Gunn (2026).pdf",
+      "blob": "ade276fa33f531470600209d46f3ab27e57df2c9",
+      "titleFromFilename": "Ray Gunn (2026)"
+    },
+    {
       "path": "education/screenplays/Raya and the Last Dragon [113a2dad].pdf",
       "blob": "0286ceb59df6bec503da27a00ec60bbdac0be2a8",
       "titleFromFilename": "Raya and the Last Dragon"
@@ -915,6 +965,11 @@
       "path": "education/screenplays/Red Rocket [35413e2c].pdf",
       "blob": "8f1c70a0fe508ae7673c8245b89c0d2ebc855b12",
       "titleFromFilename": "Red Rocket"
+    },
+    {
+      "path": "education/screenplays/Rehearsals for a Revolution (2026).pdf",
+      "blob": "db2625096774fbae2ae3c08e1a2b5ea919980844",
+      "titleFromFilename": "Rehearsals for a Revolution (2026)"
     },
     {
       "path": "education/screenplays/Respect [1e3333e6].pdf",
@@ -1077,6 +1132,11 @@
       "titleFromFilename": "Teenage Mutant Ninja Turtles  Mutant Mayhem"
     },
     {
+      "path": "education/screenplays/Tender Loving Care (2026).pdf",
+      "blob": "a84de19c94124b97b054c1373e9c63dc82c63fb3",
+      "titleFromFilename": "Tender Loving Care (2026)"
+    },
+    {
       "path": "education/screenplays/The Apprentice [6487a0b7].pdf",
       "blob": "4a2fff9c5f25c86675720cc76d3a3b5e5ac6459d",
       "titleFromFilename": "The Apprentice"
@@ -1115,6 +1175,16 @@
       "path": "education/screenplays/The Color Purple [86e129b5].pdf",
       "blob": "e5cd61ba74e3bb335ad06d4b0f4c5faf1001d574",
       "titleFromFilename": "The Color Purple"
+    },
+    {
+      "path": "education/screenplays/The Debut (2026).pdf",
+      "blob": "d7db1181cd0f9da5580c2a28ab05afc0bd8d3379",
+      "titleFromFilename": "The Debut (2026)"
+    },
+    {
+      "path": "education/screenplays/The Dog Stars (2026).pdf",
+      "blob": "edb054a29ebcc4cc928ae6ab6ee4a594946beee5",
+      "titleFromFilename": "The Dog Stars (2026)"
     },
     {
       "path": "education/screenplays/The Fabelmans [583d81fb].pdf",
@@ -1162,6 +1232,11 @@
       "titleFromFilename": "The Humans"
     },
     {
+      "path": "education/screenplays/The Invite (2026).pdf",
+      "blob": "f6864ad2b2c53f213821edcfc0cf23ce2672a6ec",
+      "titleFromFilename": "The Invite (2026)"
+    },
+    {
       "path": "education/screenplays/The Iron Claw [cb92b387].pdf",
       "blob": "b4f513ac7bb43c0b6244d7742c6788a3e7fcac69",
       "titleFromFilename": "The Iron Claw"
@@ -1207,6 +1282,11 @@
       "titleFromFilename": "The Northman"
     },
     {
+      "path": "education/screenplays/The Only Living Pickpocket in New York (2026).pdf",
+      "blob": "7c27ef02d8c838f242af444c24adfe86945b7c5f",
+      "titleFromFilename": "The Only Living Pickpocket in New York (2026)"
+    },
+    {
       "path": "education/screenplays/The Order [84d9e6f9].pdf",
       "blob": "9b95bd0bc4a7519056c7ef573cbcebe1cd2f4674",
       "titleFromFilename": "The Order"
@@ -1235,6 +1315,11 @@
       "path": "education/screenplays/The Seed of the Sacred Fig [d455da36].pdf",
       "blob": "ce4ff26bcba509f9e03aafe10ec4b412250253f5",
       "titleFromFilename": "The Seed of the Sacred Fig"
+    },
+    {
+      "path": "education/screenplays/The Sheep Detectives (2026).pdf",
+      "blob": "a0abf39115bf3b71326ba86ef3b90e7b45b57566",
+      "titleFromFilename": "The Sheep Detectives (2026)"
     },
     {
       "path": "education/screenplays/The Son [6b1bd06c].pdf",
@@ -1342,6 +1427,11 @@
       "titleFromFilename": "Tootsie"
     },
     {
+      "path": "education/screenplays/Toy Story 5 (2026).pdf",
+      "blob": "7972f142aaa760d2f6ff46f3c4e5486846d9a6d5",
+      "titleFromFilename": "Toy Story 5 (2026)"
+    },
+    {
       "path": "education/screenplays/Transformers One [36fcecdc].pdf",
       "blob": "efb3349f2e34b7af922a7bb979ddbe436c86c552",
       "titleFromFilename": "Transformers One"
@@ -1392,6 +1482,21 @@
       "titleFromFilename": "Wicked"
     },
     {
+      "path": "education/screenplays/Wicker (2026).pdf",
+      "blob": "cf7a48ae0bd2ab9cc5c82227af5dc92f4f80cae1",
+      "titleFromFilename": "Wicker (2026)"
+    },
+    {
+      "path": "education/screenplays/Wild Horse Nine (2026).pdf",
+      "blob": "f3e1916613c5235571622a0de05c650c13106415",
+      "titleFromFilename": "Wild Horse Nine (2026)"
+    },
+    {
+      "path": "education/screenplays/Wildwood (2026).pdf",
+      "blob": "c62fd93afbbde6e73f37b7b6d547888eda3b41b6",
+      "titleFromFilename": "Wildwood (2026)"
+    },
+    {
       "path": "education/screenplays/Women Talking [86971034].pdf",
       "blob": "fa1374aa06f415e1ef1149a8e1a2dbfadba77d4a",
       "titleFromFilename": "Women Talking"
@@ -1405,6 +1510,11 @@
       "path": "education/screenplays/Young Woman And The Sea [71a6c72e].pdf",
       "blob": "cee48adbc089678b43a7b31a75e65d89df928d71",
       "titleFromFilename": "Young Woman And The Sea"
+    },
+    {
+      "path": "education/screenplays/Your Mother Your Mother Your Mother (2026).pdf",
+      "blob": "c1fca63caaecdcd33b180949d2dbfd1e40236abb",
+      "titleFromFilename": "Your Mother Your Mother Your Mother (2026)"
     },
     {
       "path": "education/screenplays/Zodiac.PDF",
