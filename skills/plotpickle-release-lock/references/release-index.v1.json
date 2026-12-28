@@ -1,6 +1,6 @@
 {
   "schema": "plotpickle.engineering.release-index.v1",
-  "currentVersion": "3.1.6",
+  "currentVersion": "3.1.7",
   "storagePolicy": {
     "customArchivesPerRelease": 0,
     "bundlePrivateProjectAssets": false,
@@ -2708,6 +2708,61 @@
         }
       },
       "recordDigest": "bbc6839ad37592b2b438db1c87cf57397c355feb9bce9654ea828e89cf9dfd20"
+    },
+    {
+      "surfaceLockRefs": [
+        "PP-SKIN-V2-HOME-LOCK-2026-12-11-02",
+        "PP-SKIN-V1-STORYBOARD-APPROVAL-2026-11-09-01"
+      ],
+      "patternRefs": [
+        "skills/plotpickle-release-lock/references/system-health.md",
+        "skills/plotpickle-skin-v1/SKILL.md",
+        "web-components/native-studio/workspace-resume.mjs",
+        "web-components/native-studio/studio-design-overlay.mjs"
+      ],
+      "inventionRefs": [],
+      "patentFilingRefs": [],
+      "version": "3.1.7",
+      "state": "LOCKED",
+      "change": "Issue #264 original optional Motion, Sound and Editing labs; existing lessons and Elara coaching, no new tools or provider.",
+      "checks": {
+        "unit": true,
+        "integration": true,
+        "preservation": true
+      },
+      "sourceFingerprint": "baefbf6169d4d2af6813e2a962ee0ca9d926855bdf3ea1c5d46ae786bca7c35b",
+      "ownerReleaseApproval": "Bryan approved 3.1.7 after signed-in QA and release checks pass; no Codex restarted.",
+      "rollbackRef": "Studio 3.1.6 v35, marketing v219, GitHub v3.1.6-preview.1; stable 3.0.0 retained.",
+      "deploymentVerified": false,
+      "evidence": "Private source 7b05b2e and release source 8a5be5ed6df4c3d62a7f5406f6f409329a57fa86. 154 private automated checks passed; exact canonical sections and actual local host/render tested. Exact source 71b95e4d11fe654eab6b57b6876667821536c566, selected-topic cache fix. Signed-in private fictional QA 2026-12-28: Motion #100, Editing #97 and Sound #107 headings and original exercises rendered in actual Learn, zero workspace/open/import/close calls, Nothing sent. QA panel hash 0317ad99fe4d1c420bb51d8f3b74e6a0851f51c530b62746ffc58305b98e4588; production bound panel 0a3836077e5a5b9f4b4a6d680db27e5c7631a387ff22cda4f30ad1d7badf1795. Local production host 7, marketing 5 tests passed; final packaged release tests rerun separately.",
+      "testedPanelSha256": "ce56bc364d99db91534b99e79ccfcca4a3b9002f4153eb80db1c19003c08dd03",
+      "acceptance": {
+        "browser": {
+          "status": "Unverified",
+          "expected": "Permanent outer name, current panel and footer. Check versioned sidebar independently."
+        },
+        "desktop": {
+          "status": "Unverified",
+          "expected": "Fully relaunched Windows app, current panel, permanent outer name and verified sidebar."
+        },
+        "mobile": {
+          "status": "Unverified",
+          "expected": "Personal Plugins, Details, connected App, description, version, icon, notice and actual panel."
+        },
+        "learn": {
+          "status": "Unverified",
+          "expected": "Signed-in navigation, exact finder parity and authorized two-page original read on supported clients."
+        },
+        "distribution": {
+          "status": "Unverified",
+          "expected": "Read back web, README, GitHub preview and four files after release approval."
+        },
+        "identity": {
+          "status": "Unverified",
+          "expected": "Existing App, plugin, private audience, access, consent and data preserved."
+        }
+      },
+      "recordDigest": "89e2766df2fe811547d5151e2fa9662a8b239611c10905f8de321f151ae77c2b"
     }
   ]
 }
