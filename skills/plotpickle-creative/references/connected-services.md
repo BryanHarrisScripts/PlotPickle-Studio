@@ -15,3 +15,7 @@ Suno uses its own plan credits and authorization. BUZZ invitation-only HOME/CHAT
 
 
 PlotPickle Transfer is required for automatic original fal → ChatGPT Library transfers only; optional for writing, storyboard, fal generation and provider playback. Show status **Connection not verified** until the creator's actual private Site, installed plugin, authorization, MCP transfer tool and widget resource have been observed. Do not invent a Site URL, imply setup was automatic, or require a public Site. On Plus/Pro, creating/editing Sites consumes Codex usage; hosting/running has separate limits. The transfer must be a normal file operation rather than a new Work invocation per video, subject to actual Site limits and Library quotas. See `plotpickle-transfer-site.md` for the proposed user setup; current v0.8.40 plugin has no running transfer Site attached. A real uploaded file ID is not an independently verified Library archive: require original file byte count/hash readback, then separate guarded story association; do not alter PPF Save/Lock on transfer.
+
+## OpenAI-first media policy
+
+For all audio creative work, use [OpenAI-first Sound](openai-first-sound.md) before any legacy provider guidance. Check suitable native OpenAI options for visuals and sound first. Optional externally managed services require actual availability and explicit creator choice where native tools cannot meet the need; no additional costs without approval.

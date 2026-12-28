@@ -46,3 +46,7 @@ For [Scene Pass](../plotpickle-editor/references/scene-pass.md), reopen existing
 ## Private storage checkpoint and archive relay (3.0.17)
 
 Use [Storage checkpoint and private archive relay](references/storage-checkpoint.md) only when the installed Studio exposes the exact checkpoint tools. Review the selected source and timeline, obtain explicit confirmation to create the immutable metadata checkpoint, then use the authorized account-scoped original ranges. A checkpoint is not an archive or a native restore. Desktop remains optional; do not silently route a Space destination to the desktop.
+
+## OpenAI-first sound readiness
+
+Before narration, dialogue, Foley, ambience or original music, use [OpenAI-first Sound](../plotpickle-creative/references/openai-first-sound.md) and Learn #107. Check real native OpenAI tools first, not a plugin card or instructions. If unavailable, clearly report the limitation and keep cue planning read-only; no substituted provider or added cost. If available and authorized, audition independently verified bytes, preserve approved voices and media, and apply the existing exact-source Scene Pass/Editor safeguards.

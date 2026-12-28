@@ -1,6 +1,6 @@
 {
   "schema": "plotpickle.engineering.release-index.v1",
-  "currentVersion": "3.1.2",
+  "currentVersion": "3.1.3",
   "storagePolicy": {
     "customArchivesPerRelease": 0,
     "bundlePrivateProjectAssets": false,
@@ -2486,6 +2486,61 @@
       },
       "finderRowsSha256": "49095a1e5c48e1e4af48fed365a8b90eb076847e01d71e048fb48c29ccfc2196",
       "recordDigest": "7800de8f758152b4575d743c13e0aa68f6e8ac77cc87756cb0d2ca0a972c5f77"
+    },
+    {
+      "version": "3.1.3",
+      "state": "LOCKED",
+      "change": "One-click exact screenplay filenames #254 and optional OpenAI-first Sound cue planning #252 (generation/retrieval quality acceptance not verified; issue remains open).",
+      "surfaceLockRefs": [
+        "PP-SKIN-V2-HOME-LOCK-2026-12-11-02",
+        "PP-SKIN-V1-STORYBOARD-APPROVAL-2026-11-09-01"
+      ],
+      "patternRefs": [
+        "skills/plotpickle-release-lock/references/system-health.md",
+        "skills/plotpickle-creative/references/openai-first-sound.md",
+        "web-components/native-studio/study-menu.mjs"
+      ],
+      "inventionRefs": [],
+      "patentFilingRefs": [],
+      "checks": {
+        "unit": true,
+        "integration": true,
+        "preservation": true
+      },
+      "sourceFingerprint": "3e7707d5c119212a098b22394408f800c2a04a611d560320bf5e04fe856a7337",
+      "ownerReleaseApproval": "2026-12-28 Bryan authorized #252 and #254 production publication once green, conserving Codex and requiring synchronized health check. Validated scope: prompt-only Sound readiness and direct library links; actual generation not claimed.",
+      "rollbackRef": "Preserve existing 3.1.2 app, Site v31, marketing Site v215, v3.1.2-preview.1 and stable 3.0.0.",
+      "deploymentVerified": false,
+      "evidence": "Source 70e7c36657fa304e6a0b011c9e222e42afa71c89. 97 native, 24 curriculum and 5 navigation checks passed; signed-in owner-private v95 verifies 30 Days of Night.PDF and both Elsinore aliases, exact selected Block 1 Foley coaching prompt unsent, Orange Semaphore PPF4 Studio8 unchanged. Capability discovery: Sound skill present, actual generation/speech/retrieval tools not exposed; no substitute. Cloud kit 39 tests and verified 12,600-frame synthetic join, 7 production host checks passed. Production and device verification pending. Actual Sound generation acceptance explicitly excluded because tools unavailable.",
+      "testedPanelSha256": "f8d2e7d883b7eaf57772b858710ecaf287640302b19d747f667f1e0118e564bb",
+      "acceptance": {
+        "browser": {
+          "status": "Unverified",
+          "expected": "Permanent outer name, current panel and footer. Check versioned sidebar independently."
+        },
+        "desktop": {
+          "status": "Unverified",
+          "expected": "Fully relaunched Windows app, current panel, permanent outer name and verified sidebar."
+        },
+        "mobile": {
+          "status": "Unverified",
+          "expected": "Personal Plugins, Details, connected App, description, version, icon, notice and actual panel."
+        },
+        "learn": {
+          "status": "Unverified",
+          "expected": "Signed-in navigation, exact finder parity and authorized two-page original read on supported clients."
+        },
+        "distribution": {
+          "status": "Unverified",
+          "expected": "Read back web, README, GitHub preview and four files after release approval."
+        },
+        "identity": {
+          "status": "Unverified",
+          "expected": "Existing App, plugin, private audience, access, consent and data preserved."
+        }
+      },
+      "finderRowsSha256": "49095a1e5c48e1e4af48fed365a8b90eb076847e01d71e048fb48c29ccfc2196",
+      "recordDigest": "30457333347f7ed11c4847168a79d7650e3bc14cbc941589b6a883b34b485d1e"
     }
   ]
 }

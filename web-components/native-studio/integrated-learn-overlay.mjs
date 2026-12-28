@@ -23,7 +23,9 @@ export function craftPrompt(lesson,saved){
  const revision=saved?.view==='MotionRevision';
  if(revision&&(lesson.number!==105||!lesson.motionRevisionContext?.prompt))return null;
  const header=revision?'Elara, help me plan a controlled clip revision (prompt only). ':'Elara, coach me through PlotPickle Learn lesson #'+lesson.number+' '+lesson.title+'. ';
- const question=(saved?.view==='Characters'&&lesson.number===105?'Use PicklePsyche Personality and Motivation; ask which character and one specific choice or relationship to explore. Use flexible personality lenses, wants, deeper values, pressure, observable tactics and consequences. No ranking, fixed type or diagnosis.':revision?lesson.motionRevisionContext.prompt:lesson.storyboardContext?.prompt)||lesson.sections?.find(x=>x.heading==='Coach me')?.paragraphs?.[0]||'Ask one evidence-grounded question.';
+ const soundLens={Voices:'Plan exact authorized narration/dialogue, clean separate speech, stock or already approved voices, emotion, pacing and intelligibility.',Foley:'Plan source-linked effects, ambient room tone and listening perspective; distinguish indoor and outdoor sound.',Music:'Plan original score purpose, instruments, rhythm, dynamics, space for words and purposeful silence; do not reproduce protected music.',Editor:'Plan separate speech, Foley, ambience and original music stems, sync, level, ducking and fades; preserve the existing cut.'};
+ const soundContext=lesson.number===107&&saved&&soundLens[saved.view]?'OpenAI-first Sound readiness. Check actual native generation, speech and retrieval capabilities first, not just a skill or card. '+soundLens[saved.view]+' If Sound is unavailable, say so and keep this a cue plan only. No automatic generation, external provider, charges, media changes or placement.':null;
+ const question=soundContext||(saved?.view==='Characters'&&lesson.number===105?'Use PicklePsyche Personality and Motivation; ask which character and one specific choice or relationship to explore. Use flexible personality lenses, wants, deeper values, pressure, observable tactics and consequences. No ranking, fixed type or diagnosis.':revision?lesson.motionRevisionContext.prompt:lesson.storyboardContext?.prompt)||lesson.sections?.find(x=>x.heading==='Coach me')?.paragraphs?.[0]||'Ask one evidence-grounded question.';
  const boundary=' Ask one question at a time. Critique or coach read-only. No replacement text, rewrite, Save, Lock, generation, provider spend or source changes without separate explicit instruction.';
  if(!saved){
   const example=lesson.topic==='writing-craft-lab'&&typeof lesson.example?.text==='string'&&lesson.example.text.trim()? 'Original fictional practice case: '+lesson.example.text+'\nExercise: ' : 'Use this original fictional exercise only: ';
@@ -51,7 +53,7 @@ export async function prepareCraftDraft(host,lesson,saved,{confirmed=false,stage
 export function installIntegratedLearn(api){
  const $=s=>document.querySelector(s),text=(tag,t)=>{const e=document.createElement(tag);e.textContent=t;return e};
  const ids=['precision-inference-lab','reader-expectation-lab','screen-evidence-lab','scene-hinge-lab','dialogue-breath-test-lab','draft-momentum-lab','revision-loss-test-lab','pitch-promise-lab'];
- const selectByView={Story:[1,5,7],Structure:[1,3,5],Bible:[1,5],Treatment:[3,5],Screenplay:[0,3,4,5,6],Characters:[2],Storyboard:[2,3,6],Motion:[2,6],Editor:[6],Voices:[4],Pitch:[7]};
+ const selectByView={Story:[1,5,7],Structure:[1,3,5],Bible:[1,5],Treatment:[3,5],Screenplay:[0,3,4,5,6],Characters:[2],Storyboard:[2,3,6],Motion:[2,6],Editor:[6,4],Voices:[4],Foley:[4],Music:[4],Pitch:[7]};
  let bound=null,epoch=0;
  function reset(){bound=null;epoch++}
  function capture(d,s,v,id){
@@ -64,7 +66,7 @@ export function installIntegratedLearn(api){
   const card=document.createElement('article');card.className='card pp-craft-entry';
   const button=text('button','Craft Lab');button.type='button';button.dataset.ppCraftEntry='1';
   const options=document.createElement('select');options.setAttribute('aria-label','Writing Craft Lab exercise');
-  for(const index of selectByView[v]){const lesson=api.lessons.find(l=>l.id===ids[index]);const opt=document.createElement('option');opt.value=lesson.id;opt.textContent='#'+lesson.number+' '+(v==='Characters'&&lesson.number===105?'PicklePsyche / Personality and Motivation':lesson.number===108?'Long-form Story Integrity Check / '+lesson.title:lesson.title);options.append(opt)}
+  for(const index of selectByView[v]){const lesson=api.lessons.find(l=>l.id===ids[index]);const opt=document.createElement('option');opt.value=lesson.id;opt.textContent='#'+lesson.number+' '+(v==='Characters'&&lesson.number===105?'PicklePsyche / Personality and Motivation':['Editor','Voices','Foley','Music'].includes(v)&&lesson.number===107?'OpenAI-first Sound planning':lesson.number===108?'Long-form Story Integrity Check / '+lesson.title:lesson.title);options.append(opt)}
   const p=api.snapshot(d,s,v),note=text('p',p?'Open a practice lesson for this selected scope. No screenplay transferred.':'Select an exact Block or Mini-block before opening contextual practice.');note.className='dim';
   button.disabled=!p;button.onclick=()=>{if(!capture(d,s,v,options.value))note.textContent='Selection invalid or stale. Select a current Block or Mini-block first.'};
   card.append(text('h2',['Story','Structure','Bible','Treatment','Screenplay'].includes(v)?v:'Writing Craft Lab'),options,button,note);

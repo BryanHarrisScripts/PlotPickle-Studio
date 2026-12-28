@@ -26,7 +26,7 @@ async function rpc(method,params={}) {
 }
 const tools=(await rpc('tools/list')).tools;
 const home=tools.find(t=>t.name==='open_studio_home');
-assert.equal(home.title,'PlotPickle Studio 3.1.2');
+assert.equal(home.title,'PlotPickle Studio 3.1.3');
 assert.equal((await rpc('server/discover')).serverInfo.title,'PlotPickle Studio');
 const uri=home._meta.ui.resourceUri;
 const html=(await rpc('resources/read',{uri})).contents[0].text;
@@ -39,6 +39,7 @@ for(let offset=0;offset<318;offset+=20){
   const page=searchScreenplayInventory(inventory,'',offset);
   const results=render('',offset);
   assert.ok(results.includes('The Second Chime'));
+  assert.doesNotMatch(results, /<details><summary>File names/);
   assert.equal(results.includes('Next results'),page.nextOffset!==null);
   const paths=Array.from(results.matchAll(/data-study-path="([^"]+)"/g),m=>m[1]);
   assert.deepEqual(paths,page.references.map(r=>r.path));
@@ -64,7 +65,8 @@ for (const [topic,lessonId,heading] of [
  ['writing-craft-lab','reader-expectation-lab','Optional case study: The Human Underdog'],
  ['writing-craft-lab','precision-inference-lab','Overnight Study III: six transferable practices'],
  ['writing-craft-lab','screen-evidence-lab','Optional PicklePsyche: Personality and Motivation'],
- ['character','characters-engine','Optional PicklePsyche: Personality and Motivation']
+ ['character','characters-engine','Optional PicklePsyche: Personality and Motivation'],
+ ['writing-craft-lab','dialogue-breath-test-lab','Optional OpenAI-first Sound planning and audition']
 ]){
  const result=await rpc('tools/call',{name:'studio_get_lesson',arguments:{topic,lessonId}});
  assert.equal(result.isError??false,false);

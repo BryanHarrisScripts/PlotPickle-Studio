@@ -39,7 +39,8 @@ test('student title search preserves source and handles both apostrophes',()=>{
   }
   const aliases=render('Elsinore');
   assert.equal(aliases.match(/data-study-path=/g).length,2);
-  assert.equal(aliases.match(/<a href=/g).length,1);
+  assert.equal(aliases.match(/<a href=/g).length,2);
+  assert.equal(new Set(Array.from(aliases.matchAll(/href="([^"]+)"/g),m=>m[1])).size,1);
   assert.match(aliases,/Same file under 2 names/);
   assert.ok(panel.includes('https://plotpickle.com/learn/screenplay-reader/the-second-chime/'));
   assert.match(render('     '),/318 file names/);
@@ -52,4 +53,23 @@ test('fail closed on malformed rows and prevent script injection',()=>{
   assert.throws(()=>withStudyMenu('no markers',index));
   const hostile={...index,count:1,files:[{...index.files[0],titleFromFilename:'</script>'}]};
   assert.ok(!withStudyMenu('__STUDY_INDEX__ __STUDY_RESULTS__',hostile).includes('</script>'));
+});
+
+test('one click visible filename for every row; same alias reader and distinct revisions preserved',()=>{
+ const html=render('30 Days of Night');const row=menu.refs.find(r=>r.title==='30 Days of Night');
+ assert.ok(row);
+ assert.ok(html.includes('<a href="https://plotpickle.com'+row.readerPath+'">'+row.path.split('/').pop()+'</a>'));
+ assert.doesNotMatch(html,/<details|File names<\/summary/);
+ assert.match(html,/flex-wrap:wrap/);assert.match(html,/overflow-wrap:anywhere/);
+ const revisionRows={...menu,refs:[
+  {title:'Fictional Film',path:'education/screenplays/Fictional Film draft 1.pdf',readerPath:'/learn/screenplay-reader/catalogue/'+'a'.repeat(40)+'/'},
+  {title:'Fictional Film',path:'education/screenplays/Fictional Film draft 2.pdf',readerPath:'/learn/screenplay-reader/catalogue/'+'b'.repeat(40)+'/'}
+ ],distinct:2};
+ const result=studyResults(revisionRows,'Fictional Film',0,s=>s,(title,url)=>'<a href="'+url+'">'+title+'</a>');
+ assert.equal(result.match(/data-study-path=/g).length,2);
+ assert.equal(result.match(/<a href=/g).length,2);
+ assert.match(result,/Fictional Film draft 1.pdf/);assert.match(result,/Fictional Film draft 2.pdf/);
+ assert.doesNotMatch(result,/<details/);
+ const long={...revisionRows,refs:[{...revisionRows.refs[0],path:'education/screenplays/'+'LongFilename'.repeat(14)+'.pdf'}]};
+ assert.match(studyResults(long,'',0,s=>s,(title,url)=>title),/overflow-wrap:anywhere/);
 });
