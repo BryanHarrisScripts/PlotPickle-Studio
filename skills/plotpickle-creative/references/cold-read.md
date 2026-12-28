@@ -24,3 +24,5 @@ Run `node scripts/verify-cold-read.mjs PAGE_TEXT_FILE PAGE_TEXT_SHA256 PRINTED_P
 After the complete clean reading pass, include what works and why. When the draft supports it, identify a repeated gesture, object, or line whose meaning changes; verify both printed pages and explain what the second beat reveals. Do not force a pattern or guide the first read with outside coverage.
 
 After the full clean read, check what earlier beat makes one important later choice or change in direction make sense. If the link is hard to follow, verify a printed-page anchor for both the earlier clue (or the last relevant beat) and the later turn. Distinguish intended suspense from a possible gap. Ask one neutral reader question within the existing three-test limit. Never invent a missing earlier cue.
+
+For a writer requesting only an opening review, offer the separate [First Ten Pages Check](first-ten-pages.md), without claiming a completed cold read or requiring prescribed beat deadlines.

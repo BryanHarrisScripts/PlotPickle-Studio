@@ -143,9 +143,9 @@
     },
     "writing-craft-lab": {
       "file": "writing-craft-lab.json",
-      "sha256": "9399ecfada87036fde30e2931c8ff2a7f1bcdf79ca4278c6472f06802fb582c1",
-      "gitBlobSha1": "bdf6f874f74ce211b24e2a7d1a231bd766410819",
-      "sizeBytes": 52368,
+      "sha256": "28070c691c67f8da0c2fd8e5d7dcd0765fc302c1b8e9003cb6115d5316b875fc",
+      "gitBlobSha1": "d623443766067dad06f5d29db4f2d4d964ca9cc2",
+      "sizeBytes": 55036,
       "lessons": 8,
       "sources": 2,
       "curationStatus": "cinematic-supplements-candidate-local-tested"

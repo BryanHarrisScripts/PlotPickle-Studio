@@ -124,3 +124,5 @@ For an explicit before/after Block or chapter integrity check, use [Long-form st
 ## Production handoff and recovery
 
 For explicit shot handoff, reference-role review, interrupted motion recovery or draft technical acceptance, use [source-linked production handoff](references/drama-production-handoff.md). Apply only the relevant lane; verified reference bytes, source pin, actual media, native Save/Lock and exact spend approval remain separate. No silent provider switch, retry, rewrite or native mutation.
+
+For an explicit **First Ten Pages Check** use [the optional opening review](references/first-ten-pages.md) and Learn #104. It is not a full Cold Read or weighted assessment. Use exact authorized opening pages, not an inferred page map; do not rewrite, score or save.

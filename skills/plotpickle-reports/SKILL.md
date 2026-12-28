@@ -46,3 +46,6 @@ Route asset storage, transfer gaps, source/character/world review and readiness 
 ## Screenplay craft calibration
 
 When explicitly scoring a screenplay, use [Screenplay craft calibration](../plotpickle-creative/references/screenplay-craft-calibration.md) for evidence and form-aware diagnostics, not as an additional score or weight. Keep the existing rubric exact; mark familiar-reader limits, incomplete evidence and avoid double-counting.
+
+## Optional First Ten Pages Check
+For an explicit opening or first-ten-pages review, use [First Ten Pages Check](../plotpickle-creative/references/first-ten-pages.md) and Learn #104. Read-only, ungraded, scoped to verified available opening pages. Do not rewrite, save, score or silently expand the authorized source.

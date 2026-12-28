@@ -40,3 +40,6 @@ When asked for any of the nine Audience Psychology lessons or an audience-experi
 ## Scene Pass: one scoped production decision
 
 When the creator wants to shape a selected scene or Block into a playable picture-and-sound draft, use the [Scene Pass](../plotpickle-editor/references/scene-pass.md) to continue conversation-first. Lead with the dramatic intention, audition exact proposed sound against already verified picture/voice, then request one explicit scoped decision covering only the reviewed candidates and their guarded technical steps. Preserve the story, existing picture/voice and separate final approval.
+
+## Optional First Ten Pages Check
+For an explicit opening or first-ten-pages review, use [First Ten Pages Check](../plotpickle-creative/references/first-ten-pages.md) and Learn #104. Read-only, ungraded, scoped to verified available opening pages. Do not rewrite, save, score or silently expand the authorized source.

@@ -107,7 +107,8 @@ export const INTEGRATED_LEARN_TOPICS = [
         "objectives": [
           "Record a reader expectation at an opening.",
           "Distinguish a planted question from accidental confusion.",
-          "Test whether new evidence changes attention at the end."
+          "Test whether new evidence changes attention at the end.",
+          "Diagnose an opening through five optional producer-facing lenses while preserving the writer's story intention."
         ],
         "sections": [
           {
@@ -140,11 +141,31 @@ export const INTEGRATED_LEARN_TOPICS = [
             ]
           },
           {
+            "heading": "Optional First Ten Pages Check",
+            "paragraphs": [
+              "An opening makes a promise to its reader. Pages 3 and 10 are useful attention checkpoints, not compulsory beat deadlines. An opening may build slowly, delay the protagonist, or tell events out of order; judge what the draft appears to intend, not whether it obeys a template.",
+              "Read the numbered opening pages of a clean, explicitly selected draft. Report page coverage; if numbering or layout is uncertain, use only the available excerpt and say what cannot be checked. A short screenplay can be reviewed in its entirety without inventing missing pages."
+            ],
+            "points": [
+              "Presentation: can a reader follow scene headings, action and speaker cues? Inspect actual rendered pages before asserting font, margins or layout; do not infer these from extracted text.",
+              "Creative promise: what tone, genre, premise, intrigue or relationship does the opening invite the reader to follow? Is a delay intriguing or confusing?",
+              "Character in action: look for a meaningful objective, behaviour, choice and consequence, even when the protagonist is quiet, delayed or part of an ensemble.",
+              "Audience and positioning: identify the experience a viewer might seek, based on story evidence. Do not promise market outcomes, cast interest or budget.",
+              "Forward momentum: what question, emotion, pressure, image or relationship would invite continued reading? A cliffhanger is optional."
+            ]
+          },
+          {
             "heading": "Coach me",
             "paragraphs": [
               "Before seeing the next passage, what one question would you carry forward?",
               "Ask one question at a time. Offer a hint only if needed. Critique or coach without rewriting.",
               "Optional craft calibration: What does the audience know or suspect now, what do the characters believe, and how could later evidence fairly change that reading without forcing chronology or eliminating deliberate ambiguity?"
+            ]
+          },
+          {
+            "heading": "First Ten Pages Check: fictional practice",
+            "paragraphs": [
+              "In an original fictional opening, a closed community pool is scheduled to reopen. A caretaker polishes the empty trophy case, hears water running behind a locked door, and chooses to leave a key where a child can find it. At a later boundary the child returns the key unopened. Compare the visible evidence with two plausible reader expectations; do not invent what comes next. Evaluate each lens, then choose one useful question or revision experiment."
             ]
           }
         ],
@@ -162,12 +183,14 @@ export const INTEGRATED_LEARN_TOPICS = [
           "Choose an exact source scope or use the fictional case.",
           "Separate observations, inferences and proposals.",
           "Record the result as an unsaved note.",
-          "Preserve creator control: critique and coaching never rewrite or save."
+          "Preserve creator control: critique and coaching never rewrite or save.",
+          "For a First Ten Pages Check, identify actual readable page scope, label unchecked layout, name strengths and uncertainty, and choose one or two useful questions; no score or rewrite."
         ],
         "mistakes": [
           "Treating a craft heuristic as a mandatory writing law.",
           "Inventing missing screenplay context or forcing a single interpretation.",
-          "Treating an unsaved exercise as an approved edit."
+          "Treating an unsaved exercise as an approved edit.",
+          "Treating page 3 or page 10 as an enforced beat deadline, or mistaking personal taste for a reliable producer or audience prediction."
         ],
         "exercise": "Name the first audience question and the new question at the cupboard. Give two plausible readings, then identify the detail that licenses each. Say whether the delay helps the promise. Optional craft calibration: What does the audience know or suspect now, what do the characters believe, and how could later evidence fairly change that reading without forcing chronology or eliminating deliberate ambiguity?",
         "apply": "Learn → Writing Craft Lab; contextual link: Develop → Story / Structure. Choose Coach me or Open exercise explicitly. Recheck exact account, source revision and selected scope; stage an editable unsent draft only after explicit consent. Never change source, Save, Lock, generate or spend automatically.",
@@ -175,7 +198,8 @@ export const INTEGRATED_LEARN_TOPICS = [
           "original practice",
           "writing craft lab",
           "creator control",
-          "source evidence"
+          "source evidence",
+          "first ten pages"
         ],
         "original": {
           "number": 104,
