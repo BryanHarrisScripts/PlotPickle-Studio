@@ -13,7 +13,7 @@ VERSION = '3.1.0'
 BASE = '3.0.18'
 NATIVE = ROOT / 'web-components/native-studio'
 PREVIOUS = ROOT / 'releases/3.0.18-preview/preview-evidence.json'
-OUT = ROOT / 'dist/private-3100'
+OUT = ROOT / 'dist'
 
 
 def digest(b):
@@ -72,7 +72,7 @@ def build(published):
     anchor = b"uri.replace('3.1.0','3.0.17')"
     require(files['learn.test.mjs'].count(anchor)==1, 'launcher alias check')
     files['learn.test.mjs'] = files['learn.test.mjs'].replace(anchor,anchor+b",uri.replace('3.1.0','3.0.18')")
-    files['README.md'] = b'**Private test candidate. Do not install or publish.**\n\n'+files['README.md']
+    files['README.md'] = (ROOT/'releases/3.1.0-preview/cloud-setup.md').read_bytes()
     files['runtime/release.mjs'] = (NATIVE/'release.mjs').read_bytes()
     for n in ('native-launch.mjs','native-registration.mjs','native-panel.mjs','study-menu.mjs'):
         b = (NATIVE/n).read_bytes()
@@ -86,7 +86,7 @@ def build(published):
         require(not re.search(rb'(?:appgprj_|asdk_app_sites_|libfile_|oaiapp_)[a-f0-9]{32}',b),'bound identity '+n)
     hashes = {n:digest(b) for n,b in files.items()}
     files['FILE-SHA256.json'] = (json.dumps(hashes,sort_keys=True,indent=2)+'\n').encode()
-    kit = OUT/'PlotPickle-Studio-3.1.0-cloud-PRIVATE.zip'
+    kit = OUT/'PlotPickle-Studio-3.1.0-cloud-install-kit-preview.zip'
     with ZipFile(kit,'w') as z:
         for n in sorted(files):
             entry = ZipInfo(n)
@@ -94,9 +94,9 @@ def build(published):
             z.writestr(entry, files[n], compress_type=ZIP_DEFLATED)
     with ZipFile(kit) as z:
         require(z.testzip() is None and all(z.read(n)==b for n,b in files.items()),'cloud verification')
-    (OUT/'SHA256SUMS-cloud-PRIVATE.txt').write_bytes((digest(kit.read_bytes())+'  '+kit.name+'\n').encode())
+    (OUT/'SHA256SUMS-cloud-install-kit-preview.txt').write_bytes((digest(kit.read_bytes())+'  '+kit.name+'\n').encode())
     (OUT/'app-details-review.json').write_bytes((json.dumps(details,indent=2)+'\n').encode())
-    print('PRIVATE ONLY', VERSION, '51 skills, 116 lessons, 17 topics', len(files), 'kit members')
+    print('DEVELOPER PREVIEW', VERSION, '51 skills, 116 lessons, 17 topics', len(files), 'kit members')
     for path in (portable,kit):
         print(digest(path.read_bytes()), path.name)
 

@@ -1,6 +1,6 @@
 {
   "schema": "plotpickle.engineering.release-index.v1",
-  "currentVersion": "3.0.19",
+  "currentVersion": "3.1.0",
   "storagePolicy": {
     "customArchivesPerRelease": 0,
     "bundlePrivateProjectAssets": false,
@@ -2319,6 +2319,61 @@
       "renderedHomeSha256": "2b1d70a40b43449f811608ecf9ab6e3b7bb7230e66f22fa63248935dab791b58",
       "finderRowsSha256": "49095a1e5c48e1e4af48fed365a8b90eb076847e01d71e048fb48c29ccfc2196",
       "recordDigest": "f3f9d44498394a89a8483cfb6e89b6753e6756f0af0358278a83d68040ddb8af"
+    },
+    {
+      "version": "3.1.0",
+      "state": "LOCKED",
+      "change": "Approved 3.1.0 replaces unpublished 3.0.19. Permanent external brand and source-pinned Learn menu.",
+      "surfaceLockRefs": [
+        "PP-SKIN-V2-HOME-LOCK-2026-12-11-02",
+        "PP-SKIN-V1-STORYBOARD-APPROVAL-2026-11-09-01"
+      ],
+      "patternRefs": [
+        "skills/plotpickle-release-lock/references/system-health.md",
+        "skills/plotpickle-creative/references/screenplay-study.md"
+      ],
+      "inventionRefs": [],
+      "patentFilingRefs": [],
+      "checks": {
+        "unit": true,
+        "integration": true,
+        "preservation": true
+      },
+      "sourceFingerprint": "b9b3d60c8e3e0f596b5d042b99b069bd6a5238a72ca592f2a250b370590a5af4",
+      "ownerReleaseApproval": "2026-12-27 Bryan authorized 3.1.0 replacing unpublished 3.0.19 on the same private app, plus matching runtime and developer preview.",
+      "rollbackRef": "Preserve existing 3.0.18 App, package, Site, website and v3.0.18-preview.1. Stable 3.0.0 remains unchanged.",
+      "deploymentVerified": false,
+      "evidence": "Source 596591cd39300c1537715e791ddea04117b46141. Same functional candidate as a6fd0b62257791894058c6a7cccf48b4c797c4cd. 318 paths and 317 distinct files. Publication and client checks separate.",
+      "testedPanelSha256": "1e998facff2cd580c4d7f88193e64e93f69ad92f722e1a206998c94d08677c71",
+      "acceptance": {
+        "browser": {
+          "status": "Unverified",
+          "expected": "Permanent outer name, current panel and footer. Check versioned sidebar independently."
+        },
+        "desktop": {
+          "status": "Unverified",
+          "expected": "Fully relaunched Windows app, current panel, permanent outer name and verified sidebar."
+        },
+        "mobile": {
+          "status": "Unverified",
+          "expected": "Personal Plugins, Details, connected App, description, version, icon, notice and actual panel."
+        },
+        "learn": {
+          "status": "Unverified",
+          "expected": "Signed-in navigation, exact finder parity and authorized two-page original read on supported clients."
+        },
+        "distribution": {
+          "status": "Unverified",
+          "expected": "Read back web, README, GitHub preview and four files after release approval."
+        },
+        "identity": {
+          "status": "Unverified",
+          "expected": "Existing App, plugin, private audience, access, consent and data preserved."
+        }
+      },
+      "finderRowsSha256": "49095a1e5c48e1e4af48fed365a8b90eb076847e01d71e048fb48c29ccfc2196",
+      "recordDigest": "47bd63780fe75e7710b5f71aad87d0c2d4f4b0e8b74d4685f44f83758bb9b9fb",
+      "renderedHomeSha256": "2aa52dad06a66b08b6888d18f942fd1d473b9921f8a7a1c22b468389e1d02033"
     }
   ]
 }
