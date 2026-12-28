@@ -63,6 +63,10 @@ def verify_readme(readme, version, zip_url, sums_url, *, workspace_version=None)
         surfaces.update({"Hosted PlotPickle Studio": workspace_version, "MCP connection": version})
     else:
         surfaces["Hosted PlotPickle Studio and MCP"] = version
+    if version == "3.0.0" and workspace_version in (None, version) and "| Release surface | Release | What shipped |" in current:
+        marker = "The stable public release remains 3.0.0. All four rows describe [that release](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/tag/v3.0.0)."
+        require(current.count(marker) == 1 and current.count("| Baseline |") == 4, "README version drift: stable baseline")
+        current = current.replace("| Baseline |", "| **3.0.0** |")
     for surface, expected_version in surfaces.items():
         row = [line for line in current.splitlines() if line.startswith(f"| {surface} |")]
         require(len(row) == 1 and row[0].split("|", 3)[2].strip() == f"**{expected_version}**",

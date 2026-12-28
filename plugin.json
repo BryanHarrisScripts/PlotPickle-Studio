@@ -3,7 +3,7 @@
   "author": {
     "name": "App developer"
   },
-  "description": "Develop your screenplay through conversation with Elara in PlotPickle Studio.",
+  "description": "Develop your screenplay through conversation with Elara, learn the craft, review storyboards, and edit source-linked media. Your story. Your decisions. Your cut.",
   "extensions": {
     "com.openai": {
       "interface": {
@@ -13,7 +13,7 @@
         "developerName": "App developer",
         "displayName": "PlotPickle Studio",
         "logo": "./assets/branding-locked/listing-icon-256.png",
-        "longDescription": "Develop your screenplay through conversation with Elara in PlotPickle Studio.",
+        "longDescription": "Develop your screenplay through conversation with Elara, learn the craft, review storyboards, and edit source-linked media. Your story. Your decisions. Your cut.",
         "shortDescription": "Develop your screenplay through conversation",
         "websiteURL": "https://plotpickle.com/"
       },
@@ -31,5 +31,5 @@
     "naming standard v1"
   ],
   "name": "plotpickle-studio",
-  "version": "3.0.18"
+  "version": "3.1.0"
 }

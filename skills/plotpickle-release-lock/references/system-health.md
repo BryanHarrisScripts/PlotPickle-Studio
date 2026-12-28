@@ -19,8 +19,8 @@ Use one row per surface with columns for live version, candidate version, target
 | Studio HOME in Chat | Tool response, six-card order (Elara, Learn, Storyboard, Library, Plugins, Reports) and rendered panel version when requested. |
 | **Web** | |
 | PlotPickle.com | Rendered homepage footer and release link. |
-| [Studio HOME on the web](https://plotpickle.com/home) | Verify the rendered release version. |
-| [Studio Editor on the web](https://plotpickle.com/studio) | Verify the sign-in redirect, signed-in version and six-track editor. |
+| [Studio HOME on the web](https://plotpickle.com/home) | Verify forwarding to native Studio and its rendered version. |
+| [Studio Editor on the web](https://plotpickle.com/studio) | Verify forwarding into native Studio. Keep the retired browser editor closed. |
 | Meet Elara on the web | Public entry link, intended route and shared footer version where applicable. |
 | **Work/Codex** | |
 | Sites deployment | Live deployment, hosting revision and source commit. |
@@ -32,6 +32,19 @@ Show shared connections and storage in **Connections and diagnostics**. List Stu
 The hosting revision and Studio, source PPF and editorial revisions are separate identifiers. ChatGPT Space has its own lifecycle. If present, list the Test Tunnel and Factory MCP Tunnel as development connections with independently observed versions and no coordinated production target.
 
 Use `plotpickle.com` for production web checks. The retired `studio.plotpickle.com` hostname is outside the test inventory. The Sites-hosted URL is a diagnostic fallback.
+
+## Required release acceptance from 3.0.19 onward
+
+For **each** check record the target, observed value, client/build, Toronto date, exact source revision or URL, evidence reference and next action. Keep unresolved, unsupported or inaccessible checks **Unverified**. A screenshot of settings alone cannot verify the running Studio. Recheck through normal signed-in entry points after publication.
+
+- **Browser** — Start a fresh signed-in session. Check the sidebar, outer header, Studio header and footer separately. Expect permanent external **PlotPickle Studio** and version-free descriptions. Expect the actual release inside Studio. Require the sidebar version only if independently configurable. Distinguish the app name from its versioned launcher.
+- **Windows desktop** — Fully quit and relaunch. Repeat sidebar, outer header and rendered Studio checks independently. Record refresh results and distinguish suspected cache lag from a stale package or App listing.
+- **Mobile** — Check Personal Plugins listing, details title, connected App name, short and long description, installed version, generated permission notice and branded P icon where supported. Verify privacy and consent wording unchanged apart from the App name. Check the actual Studio header/footer and student navigation separately on device. Responsive browser tests alone cannot pass mobile.
+- **Learn** — From Home open Learn → Screenplay Study → Screenplay library. Compare every path, blob, source revision and title across all finder pages. Group identical files. Search A Fantastic Woman and both apostrophe forms of Film Stars Don’t Die in Liverpool. Open only the authorized original The Second Chime v1 and read both pages. A listing alone grants no access.
+- **Distribution** — Verify Home and Elara headers, FAQ, footers and Studio launch links, README, GitHub preview tag and source, both ZIPs and both checksum URLs independently. Compare downloaded bytes, embedded versions and hashes. Keep prior stable and historical releases unchanged.
+- **Identity** — Compare existing App and plugin IDs, audience, account access and data preservation. Never reinstall to mask drift. Use supported App Details for presentation. A cosmetic discrepancy requires diagnosis and separate owner approval before publication.
+
+Record the acceptance plan before locking. Require fresh evidence for every group before reporting RELEASED or coordinated success. Keep evidence private and free of story details.
 
 ## Studio surface inventory
 

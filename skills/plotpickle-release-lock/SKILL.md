@@ -25,4 +25,4 @@ Do not use a skill version bump as authorization to override the already owner-l
 
 ## /systemhealth
 
-For `/systemhealth`, follow the [read-only system health checklist](references/system-health.md). Read live evidence on every invocation and report the observed version, coordinated target, and next verification step for each surface.
+For `/systemhealth`, follow the [read-only system health checklist](references/system-health.md). From 3.0.19 onward, register the cross-platform acceptance plan before LOCKED. Require independent dated evidence for browser, desktop, mobile, Learn, distribution and identity before RELEASED. Read live evidence on every invocation and report the observed version, coordinated target, and next verification step for each surface.
