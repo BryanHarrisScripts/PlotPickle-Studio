@@ -27,7 +27,22 @@ def record(path):
     if not rows or len({s.casefold() for s in rows}) != len(rows):
         raise ValueError(f"No unique scored drafts in {path.name}")
     count = len(rows)
-    return dict(id=path.stem, date=day.isoformat(), title=f"{day:%B} {day.day}, {day.year} \u00b7 {count} screenplay {'study' if count == 1 else 'studies'}", scoredDrafts=count, markdown=md), rows
+    report = dict(id=path.stem, date=day.isoformat(), title=f"{day:%B} {day.day}, {day.year} \u00b7 {count} screenplay {'study' if count == 1 else 'studies'}", scoredDrafts=count, markdown=md)
+    studies_dir = path.with_name(path.stem + "-studies")
+    if studies_dir.is_dir():
+        studies = []
+        for study in sorted(studies_dir.glob("*.md")):
+            content = study.read_text(encoding="utf-8")
+            if PRIVATE.search(content):
+                raise ValueError(f"Private or unsafe content in {study.name}")
+            heading = re.match(r"^# (.+) [–—-] Overnight Benchmark", content)
+            if not heading:
+                raise ValueError(f"Study heading missing {study.name}")
+            studies.append(dict(id=study.stem, title=heading.group(1), markdown=content))
+        if {r["title"].casefold() for r in studies} != {t.casefold() for t in rows} or len(studies) != count:
+            raise ValueError(f"Individual studies do not match scorecard: {path.name}")
+        report["studies"] = studies
+    return report, rows
 
 def project():
     reports, seen = [], set()
@@ -44,7 +59,10 @@ def project():
     js = base + MARKER + json.dumps(reports, ensure_ascii=False, indent=2) + ";\n"
     index = "# PlotPickle screenplay benchmark archive\n\n"
     index += f"{sum(r['scoredDrafts'] for r in reports)} distinct scored drafts in {len(reports)} dated studies. Original craft analysis only; familiar-reader calibration, not evidence of model superiority or commercial ratings.\n\n"
-    index += "\n".join(f"- [{r['title']}]({r['id']}.md)" for r in reports) + "\n"
+    for report in reports:
+        index += f"- [{report['title']}]({report['id']}.md)\n"
+        for study in report.get("studies", []):
+            index += f"  - [{study['title']}]({report['id']}-studies/{study['id']}.md)\n"
     return {TARGET: js, INDEX: index}
 
 def main():

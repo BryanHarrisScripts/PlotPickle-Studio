@@ -39,7 +39,7 @@
       "file": "character.json",
       "lessons": 11,
       "sources": 14,
-      "gitBlobSha1": "0247daa49fa65f863aa2e8a090d8fedd206a6fec",
+      "gitBlobSha1": "09d9f15a6f7fb218db432ed3fef2ff9c1564d2a0",
       "completion": "source-imported"
     },
     {
@@ -147,7 +147,7 @@
       "file": "writing-craft-lab.json",
       "lessons": 8,
       "sources": 2,
-      "gitBlobSha1": "b0f3b35c8cf1653721a8e02219d00e31931546d1",
+      "gitBlobSha1": "69ea85c7cb79437948c1e7bb60983eb60c98d197",
       "completion": "cinematic-supplements-candidate-local-tested"
     },
     {

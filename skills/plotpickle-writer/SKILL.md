@@ -25,3 +25,11 @@ For an explicit before/after Block or chapter integrity check, use [Long-form st
 
 ## Optional First Ten Pages Check
 For an explicit opening or first-ten-pages review, use [First Ten Pages Check](../plotpickle-creative/references/first-ten-pages.md) and Learn #104. Read-only, ungraded, scoped to verified available opening pages. Do not rewrite, save, score or silently expand the authorized source.
+
+## Human-scale stakes
+
+For an underdog, courage, emotional stakes, earned preparation or personal victory question, use [The Human Underdog](../plotpickle-creative/references/human-underdog.md) and Learn #104. Explore goal, deeper value, allies’ agency and observable choice; adapt principles to the original story without copying reference films. Read-only coaching, no automatic rewrite or save.
+
+## Optional PicklePsyche personality and motivation
+
+For personality diversity, goal versus deeper value, contrasting behavior, voice, performance or context-sensitive choices, use [Personality and Motivation](../plotpickle-character-psychology/references/personality-motivation.md) and Learn #57/#105. Choose relevant flexible lenses, distinguish evidence, interpretations and unknowns, and use one playable choice and its consequence. No rankings, assigned personality types, demographics-as-proof, diagnosis, automatic rewrite, generation or save.

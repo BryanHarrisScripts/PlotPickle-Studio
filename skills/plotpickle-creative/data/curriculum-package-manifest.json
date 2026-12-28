@@ -35,9 +35,9 @@
     },
     "character": {
       "file": "character.json",
-      "sha256": "22b8489cb3907a5a49132a7cc99da728cec74352e79509f282a5d55b51b8178c",
-      "gitBlobSha1": "0247daa49fa65f863aa2e8a090d8fedd206a6fec",
-      "sizeBytes": 160740,
+      "sha256": "65664f8684706ce1864dc49c304b111dfc91ced018e3d08370c53cf379ffb5b7",
+      "gitBlobSha1": "09d9f15a6f7fb218db432ed3fef2ff9c1564d2a0",
+      "sizeBytes": 164158,
       "lessons": 11,
       "sources": 14,
       "curationStatus": "source-imported"
@@ -143,9 +143,9 @@
     },
     "writing-craft-lab": {
       "file": "writing-craft-lab.json",
-      "sha256": "3e321a43cb579367bde5adef6a9d8264bb0a7772a7b6c113899eff8c7e87238a",
-      "gitBlobSha1": "b0f3b35c8cf1653721a8e02219d00e31931546d1",
-      "sizeBytes": 59229,
+      "sha256": "53f151b4e5c90c955e9ffcdbc826216ddf66ce504ca8803ab9ab8ab3e2a1de90",
+      "gitBlobSha1": "69ea85c7cb79437948c1e7bb60983eb60c98d197",
+      "sizeBytes": 66192,
       "lessons": 8,
       "sources": 2,
       "curationStatus": "cinematic-supplements-candidate-local-tested"

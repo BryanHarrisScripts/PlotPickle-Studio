@@ -23,7 +23,7 @@ export function craftPrompt(lesson,saved){
  const revision=saved?.view==='MotionRevision';
  if(revision&&(lesson.number!==105||!lesson.motionRevisionContext?.prompt))return null;
  const header=revision?'Elara, help me plan a controlled clip revision (prompt only). ':'Elara, coach me through PlotPickle Learn lesson #'+lesson.number+' '+lesson.title+'. ';
- const question=(revision?lesson.motionRevisionContext.prompt:lesson.storyboardContext?.prompt)||lesson.sections?.find(x=>x.heading==='Coach me')?.paragraphs?.[0]||'Ask one evidence-grounded question.';
+ const question=(saved?.view==='Characters'&&lesson.number===105?'Use PicklePsyche Personality and Motivation; ask which character and one specific choice or relationship to explore. Use flexible personality lenses, wants, deeper values, pressure, observable tactics and consequences. No ranking, fixed type or diagnosis.':revision?lesson.motionRevisionContext.prompt:lesson.storyboardContext?.prompt)||lesson.sections?.find(x=>x.heading==='Coach me')?.paragraphs?.[0]||'Ask one evidence-grounded question.';
  const boundary=' Ask one question at a time. Critique or coach read-only. No replacement text, rewrite, Save, Lock, generation, provider spend or source changes without separate explicit instruction.';
  if(!saved){
   const example=lesson.topic==='writing-craft-lab'&&typeof lesson.example?.text==='string'&&lesson.example.text.trim()? 'Original fictional practice case: '+lesson.example.text+'\nExercise: ' : 'Use this original fictional exercise only: ';
@@ -64,7 +64,7 @@ export function installIntegratedLearn(api){
   const card=document.createElement('article');card.className='card pp-craft-entry';
   const button=text('button','Craft Lab');button.type='button';button.dataset.ppCraftEntry='1';
   const options=document.createElement('select');options.setAttribute('aria-label','Writing Craft Lab exercise');
-  for(const index of selectByView[v]){const lesson=api.lessons.find(l=>l.id===ids[index]);const opt=document.createElement('option');opt.value=lesson.id;opt.textContent='#'+lesson.number+' '+(lesson.number===108?'Long-form Story Integrity Check / '+lesson.title:lesson.title);options.append(opt)}
+  for(const index of selectByView[v]){const lesson=api.lessons.find(l=>l.id===ids[index]);const opt=document.createElement('option');opt.value=lesson.id;opt.textContent='#'+lesson.number+' '+(v==='Characters'&&lesson.number===105?'PicklePsyche / Personality and Motivation':lesson.number===108?'Long-form Story Integrity Check / '+lesson.title:lesson.title);options.append(opt)}
   const p=api.snapshot(d,s,v),note=text('p',p?'Open a practice lesson for this selected scope. No screenplay transferred.':'Select an exact Block or Mini-block before opening contextual practice.');note.className='dim';
   button.disabled=!p;button.onclick=()=>{if(!capture(d,s,v,options.value))note.textContent='Selection invalid or stale. Select a current Block or Mini-block first.'};
   card.append(text('h2',['Story','Structure','Bible','Treatment','Screenplay'].includes(v)?v:'Writing Craft Lab'),options,button,note);
@@ -96,7 +96,8 @@ export function installIntegratedLearn(api){
  return {reset,mountStoryboard,lessonRendered};
 }
 export function renderBenchmarkReader(reports,escape){
- const report=(r)=>'<details class="card pp-benchmark-document"><summary>'+escape(r.title)+'</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;max-width:100%;margin-top:1rem">'+escape(r.markdown)+'</pre></details>';
+ const document=(r)=>'<details class="card pp-benchmark-document"><summary>'+escape(r.title)+'</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;max-width:100%;margin-top:1rem">'+escape(r.markdown)+'</pre></details>';
+ const report=(r)=>Array.isArray(r.studies)&&r.studies.length?'<details class="card pp-benchmark-batch"><summary>'+escape(r.title)+'</summary>'+document({title:"Consolidated scorecard and craft synthesis",markdown:r.markdown})+r.studies.map(document).join("")+'</details>':document(r);
  return '<section class="card" aria-label="Overnight screenplay benchmarks"><h2>Overnight screenplay benchmarks</h2><p>'+escape(String(reports.reduce((sum,r)=>sum+(r.scoredDrafts||0),0)))+' scored drafts across '+escape(String(reports.length))+' dated studies. Read the original PlotPickle analyses, scorecards and practice exercises. These are familiar-reader craft judgments, not commercial ratings or proof of model superiority. Spoilers follow.</p>'+reports.map(report).join('')+'</section>';
 }
 

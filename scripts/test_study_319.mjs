@@ -26,7 +26,7 @@ async function rpc(method,params={}) {
 }
 const tools=(await rpc('tools/list')).tools;
 const home=tools.find(t=>t.name==='open_studio_home');
-assert.equal(home.title,'PlotPickle Studio 3.1.1');
+assert.equal(home.title,'PlotPickle Studio 3.1.2');
 assert.equal((await rpc('server/discover')).serverInfo.title,'PlotPickle Studio');
 const uri=home._meta.ui.resourceUri;
 const html=(await rpc('resources/read',{uri})).contents[0].text;
@@ -59,3 +59,14 @@ if(process.argv[2]) assert.deepEqual(rows,JSON.parse(readFileSync(process.argv[2
 console.log(uri,'16 pages, 318 files, 317 distinct. Ordered finder SHA256',
   createHash('sha256').update(JSON.stringify(rows)).digest('hex'));
 writeFileSync(new URL('../dist/study.html',import.meta.url),html);
+// The deployed worker must return the same original lesson sections as the native reader.
+for (const [topic,lessonId,heading] of [
+ ['writing-craft-lab','reader-expectation-lab','Optional case study: The Human Underdog'],
+ ['writing-craft-lab','precision-inference-lab','Overnight Study III: six transferable practices'],
+ ['writing-craft-lab','screen-evidence-lab','Optional PicklePsyche: Personality and Motivation'],
+ ['character','characters-engine','Optional PicklePsyche: Personality and Motivation']
+]){
+ const result=await rpc('tools/call',{name:'studio_get_lesson',arguments:{topic,lessonId}});
+ assert.equal(result.isError??false,false);
+ assert.ok(JSON.stringify(result).includes(heading),topic+'/'+lessonId);
+}

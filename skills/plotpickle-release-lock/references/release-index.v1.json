@@ -1,6 +1,6 @@
 {
   "schema": "plotpickle.engineering.release-index.v1",
-  "currentVersion": "3.1.1",
+  "currentVersion": "3.1.2",
   "storagePolicy": {
     "customArchivesPerRelease": 0,
     "bundlePrivateProjectAssets": false,
@@ -2430,6 +2430,62 @@
       "finderRowsSha256": "49095a1e5c48e1e4af48fed365a8b90eb076847e01d71e048fb48c29ccfc2196",
       "renderedHomeSha256": "2aa52dad06a66b08b6888d18f942fd1d473b9921f8a7a1c22b468389e1d02033",
       "recordDigest": "d92989840cb58543d5021a867e00bf32589ade81c827d6ab54297c5254ea2826"
+    },
+    {
+      "version": "3.1.2",
+      "state": "LOCKED",
+      "change": "Human Underdog #245, third overnight benchmark #246, PicklePsyche Personality and Motivation #249; no additional lessons or skills.",
+      "surfaceLockRefs": [
+        "PP-SKIN-V2-HOME-LOCK-2026-12-11-02",
+        "PP-SKIN-V1-STORYBOARD-APPROVAL-2026-11-09-01"
+      ],
+      "patternRefs": [
+        "skills/plotpickle-release-lock/references/system-health.md",
+        "skills/plotpickle-creative/references/human-underdog.md",
+        "skills/plotpickle-creative/references/overnight-benchmark-index.md",
+        "skills/plotpickle-character-psychology/references/personality-motivation.md"
+      ],
+      "inventionRefs": [],
+      "patentFilingRefs": [],
+      "checks": {
+        "unit": true,
+        "integration": true,
+        "preservation": true
+      },
+      "sourceFingerprint": "96f95d60525d5d4f560ea80ce6236e048fb71eaa6ff82851c83650d87618145a",
+      "ownerReleaseApproval": "2026-12-28 Bryan authorized implementation and combined production publication of #245, #246 and #249 after testing, without Codex.",
+      "rollbackRef": "Preserve 3.1.1 app, source, Site version 30, public Site version 214, and v3.1.1-preview.1; stable 3.0.0 remains unchanged.",
+      "deploymentVerified": false,
+      "evidence": "Source 567a23a2df1ab24bed30bb86bb57775c515a5315. Native 94, curriculum 13+7+4, navigation 5 checks passed. Owner-private QA deployment v94: signed-in browser opens lessons 103/104/105, 48-study archive, 16 individual report controls and Soul; Orange Semaphore PPF 4 Studio 8 unchanged, exact selected Block 1 prompt unsent. Clean cloud kit: 39 tests and synthetic 12,600-frame joined media verified, exact hosted lesson #57 returns the approved personality section without storage access. Production deployment verification pending.",
+      "testedPanelSha256": "3d8a02cff8be4ec58e0a8f29c62ffaef9153676fd515a507b827a36a292a1925",
+      "acceptance": {
+        "browser": {
+          "status": "Unverified",
+          "expected": "Permanent outer name, current panel and footer. Check versioned sidebar independently."
+        },
+        "desktop": {
+          "status": "Unverified",
+          "expected": "Fully relaunched Windows app, current panel, permanent outer name and verified sidebar."
+        },
+        "mobile": {
+          "status": "Unverified",
+          "expected": "Personal Plugins, Details, connected App, description, version, icon, notice and actual panel."
+        },
+        "learn": {
+          "status": "Unverified",
+          "expected": "Signed-in navigation, exact finder parity and authorized two-page original read on supported clients."
+        },
+        "distribution": {
+          "status": "Unverified",
+          "expected": "Read back web, README, GitHub preview and four files after release approval."
+        },
+        "identity": {
+          "status": "Unverified",
+          "expected": "Existing App, plugin, private audience, access, consent and data preserved."
+        }
+      },
+      "finderRowsSha256": "49095a1e5c48e1e4af48fed365a8b90eb076847e01d71e048fb48c29ccfc2196",
+      "recordDigest": "7800de8f758152b4575d743c13e0aa68f6e8ac77cc87756cb0d2ca0a972c5f77"
     }
   ]
 }
