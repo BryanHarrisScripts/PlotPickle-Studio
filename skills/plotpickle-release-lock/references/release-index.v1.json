@@ -1,6 +1,6 @@
 {
   "schema": "plotpickle.engineering.release-index.v1",
-  "currentVersion": "3.1.4",
+  "currentVersion": "3.1.5",
   "storagePolicy": {
     "customArchivesPerRelease": 0,
     "bundlePrivateProjectAssets": false,
@@ -2597,6 +2597,62 @@
       },
       "finderRowsSha256": "49095a1e5c48e1e4af48fed365a8b90eb076847e01d71e048fb48c29ccfc2196",
       "recordDigest": "9ae111e02e7e710579468ab80b526b7ab857783c1af75f59471933ce82c61a2d"
+    },
+    {
+      "version": "3.1.5",
+      "state": "LOCKED",
+      "change": "StoryMap icon and secondary labels, first-load feedback and exact account-checked warm workspace resume (#259).",
+      "surfaceLockRefs": [
+        "PP-SKIN-V2-HOME-LOCK-2026-12-11-02",
+        "PP-SKIN-V1-STORYBOARD-APPROVAL-2026-11-09-01"
+      ],
+      "patternRefs": [
+        "skills/plotpickle-release-lock/references/system-health.md",
+        "skills/plotpickle-skin-v1/SKILL.md",
+        "web-components/native-studio/workspace-resume.mjs",
+        "web-components/native-studio/studio-design-overlay.mjs"
+      ],
+      "inventionRefs": [],
+      "patentFilingRefs": [],
+      "checks": {
+        "unit": true,
+        "integration": true,
+        "preservation": true
+      },
+      "sourceFingerprint": "435d99736f24ac97dd1ca5ebae66ea57bf60322980548c5db327e00deedb4760",
+      "ownerReleaseApproval": "Bryan approved only 3.1.5 after release gates and native fictional acceptance.",
+      "rollbackRef": "Preserve 3.1.4 package, Studio Site v33, public Site v217, v3.1.4-preview.1 and stable 3.0.0.",
+      "deploymentVerified": false,
+      "evidence": "Source 05e393296a4ba65a709bfb4f6a787a00f6d07713. 107 native and craft, 9 release lock, 5 navigation tests passed. Device validation separate. Signed-in private QA v97 Paper Anchor PPF1 Studio9: accessible initial load, map icon and subtitles, IV/B22/M4/S25 retained through both warm paths, one total workspace read, zero opens/imports, one catalogue verification per resume plus Library listing. Late response ignored, changed revision refused, explicit Close stayed closed. 121 local, 39 kit, 7 Studio host and 5 marketing checks passed. 318 paths, 317 distinct. Bound panel 31d2c0711b46923d5dedae4813bac39a1b28a031f814c397a1d785a39d15e49f.",
+      "testedPanelSha256": "b096a6d4cb8c32e5947e49d86f534aa45eacc70dac6c52c55c2f0a0b0e85dd37",
+      "acceptance": {
+        "browser": {
+          "status": "Unverified",
+          "expected": "Permanent outer name, current panel and footer. Check versioned sidebar independently."
+        },
+        "desktop": {
+          "status": "Unverified",
+          "expected": "Fully relaunched Windows app, current panel, permanent outer name and verified sidebar."
+        },
+        "mobile": {
+          "status": "Unverified",
+          "expected": "Personal Plugins, Details, connected App, description, version, icon, notice and actual panel."
+        },
+        "learn": {
+          "status": "Unverified",
+          "expected": "Signed-in navigation, exact finder parity and authorized two-page original read on supported clients."
+        },
+        "distribution": {
+          "status": "Unverified",
+          "expected": "Read back web, README, GitHub preview and four files after release approval."
+        },
+        "identity": {
+          "status": "Unverified",
+          "expected": "Existing App, plugin, private audience, access, consent and data preserved."
+        }
+      },
+      "finderRowsSha256": "49095a1e5c48e1e4af48fed365a8b90eb076847e01d71e048fb48c29ccfc2196",
+      "recordDigest": "87bf76aa3cab6e982d74402fee6f728bf03b6ca3807a24c30eb722dde0d32c4c"
     }
   ]
 }
