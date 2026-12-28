@@ -36,3 +36,14 @@ test('Elara and Pitch skill explicitly retrieve shared reference, no new skill',
  for(const p of ['../skills/plotpickle-creative/SKILL.md','../skills/plotpickle-elara/SKILL.md','../skills/plotpickle-pitch-deck/SKILL.md'])
   assert.match(read(p),/pitch-readiness-greenlight\.md/);
 });
+
+test('audience-specific original pitch practice uses the same lesson and requires evidence',()=>{
+ const section=lesson.sections.find(x=>x.heading==='Optional: Audience-specific pitch writing');
+ assert.equal(section.points.length,5);
+ assert.match(section.points.join(' '),/verifiable source/);
+ assert.match(section.points.join(' '),/No invented market demand/);
+ assert.match(section.points.join(' '),/no automatic changes/);
+ assert.ok(lesson.sections.some(x=>x.heading==='Audience promise practice'));
+ assert.match(read('../skills/plotpickle-creative/references/pitch-readiness-greenlight.md'),/Audience-specific pitch writing/);
+ assert.equal(lesson.sources.length,0);
+});
