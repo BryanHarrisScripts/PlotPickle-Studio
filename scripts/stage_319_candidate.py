@@ -9,11 +9,11 @@ from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 from package_studio_download import ROOT, package, tracked_skills
 from verify_release_sync import LEDGER, require, strictly_json, verify_zip
 
-VERSION = '3.0.19'
+VERSION = '3.1.0'
 BASE = '3.0.18'
 NATIVE = ROOT / 'web-components/native-studio'
 PREVIOUS = ROOT / 'releases/3.0.18-preview/preview-evidence.json'
-OUT = ROOT / 'dist/private-319'
+OUT = ROOT / 'dist/private-3100'
 
 
 def digest(b):
@@ -55,7 +55,7 @@ def build(published):
     with ZipFile(portable) as z, ZipFile(published/'PlotPickle-Studio-3.0.18.zip') as prev:
         require(set(z.namelist()) == set(prev.namelist()), 'portable member drift')
         require(sum(n.endswith('/SKILL.md') for n in z.namelist()) == 51, 'skill drift')
-        require(strictly_json(z.read(LEDGER))['releases'][:-1] == strictly_json(prev.read(LEDGER))['releases'], 'history changed')
+        require(strictly_json(z.read(LEDGER))['releases'][:-2] == strictly_json(prev.read(LEDGER))['releases'], 'history changed')
         details = presentation(z.read)
         for n in tracked_skills():
             require(n.startswith('skills/plotpickle-release-lock/') or z.read(n) == prev.read(n), 'unrelated skill drift: '+n)
@@ -69,9 +69,9 @@ def build(published):
               'runtime/clean-worker.mjs','runtime/native/production-native-worker.mjs','README.md'):
         require(BASE.encode() in files[n], 'missing baseline '+n)
         files[n] = files[n].replace(BASE.encode(),VERSION.encode())
-    anchor = b"uri.replace('3.0.19','3.0.17')"
+    anchor = b"uri.replace('3.1.0','3.0.17')"
     require(files['learn.test.mjs'].count(anchor)==1, 'launcher alias check')
-    files['learn.test.mjs'] = files['learn.test.mjs'].replace(anchor,anchor+b",uri.replace('3.0.19','3.0.18')")
+    files['learn.test.mjs'] = files['learn.test.mjs'].replace(anchor,anchor+b",uri.replace('3.1.0','3.0.18')")
     files['README.md'] = b'**Private test candidate. Do not install or publish.**\n\n'+files['README.md']
     files['runtime/release.mjs'] = (NATIVE/'release.mjs').read_bytes()
     for n in ('native-launch.mjs','native-registration.mjs','native-panel.mjs','study-menu.mjs'):
@@ -86,7 +86,7 @@ def build(published):
         require(not re.search(rb'(?:appgprj_|asdk_app_sites_|libfile_|oaiapp_)[a-f0-9]{32}',b),'bound identity '+n)
     hashes = {n:digest(b) for n,b in files.items()}
     files['FILE-SHA256.json'] = (json.dumps(hashes,sort_keys=True,indent=2)+'\n').encode()
-    kit = OUT/'PlotPickle-Studio-3.0.19-cloud-PRIVATE.zip'
+    kit = OUT/'PlotPickle-Studio-3.1.0-cloud-PRIVATE.zip'
     with ZipFile(kit,'w') as z:
         for n in sorted(files):
             entry = ZipInfo(n)
