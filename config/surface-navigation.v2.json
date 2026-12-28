@@ -120,10 +120,24 @@
   ],
   "sharedStoryDrawer": "Assets",
   "designSubtitles": {
+    "Story": "PickledStory",
+    "Structure": "PickledStructure",
+    "Bible": "PickledBible",
+    "Treatment": "PickledTreatment",
+    "Screenplay": "PicklePlay",
     "Lookbook": "PicklePalette",
     "Characters": "PicklePsyche",
     "Wardrobe": "PickleStyle",
     "World": "PickledWorld",
-    "Storyboard": "PickleProof"
-  }
+    "Storyboard": "PickleProof",
+    "Motion": "PickledMotion",
+    "Editor": "PickleCut",
+    "Voices": "PickleVoices",
+    "Foley": "PickleFx",
+    "Music": "PickleGroove",
+    "Posters": "PickleArt",
+    "Pitch": "PicklePitch",
+    "Export": "PicklePack"
+  },
+  "loadedWorkspaceDefault": "StoryMap"
 }

@@ -809,7 +809,8 @@ export const INTEGRATED_LEARN_TOPICS = [
           "Extract a truthful audience promise from approved premise evidence.",
           "Compare two emphasis strategies for the same story.",
           "Identify a promise that overstates the source or misleads the audience.",
-          "Distinguish a strong screenplay, a truthful pitch package, a plausible production approach and actual approval."
+          "Distinguish a strong screenplay, a truthful pitch package, a plausible production approach and actual approval.",
+          "Explain an audience-specific emotional promise with concrete, source-supported detail and no unsupported marketing claims."
         ],
         "sections": [
           {
@@ -873,6 +874,26 @@ export const INTEGRATED_LEARN_TOPICS = [
             "paragraphs": [
               "A volunteer-run community theatre faces its final winter. A young backstage technician has a chance to create an accessible performance before the hall closes. One pitch uses glossy sweeping effects without clarifying the technician’s choice; another uses a carefully framed empty stage, a change in the familiar room sound and a gesture of mutual trust. Compare the promises, intended audience, supported creative evidence and what remains unknown. No attachments, financing or distribution claims are supplied. Choose a single next step, not a sales prediction."
             ]
+          },
+          {
+            "heading": "Optional: Audience-specific pitch writing",
+            "paragraphs": [
+              "A pitch is not the screenplay: it earns a specific reader or viewer’s attention by making an honest story promise. Imagine one intended recipient and understand their context, while treating the audience as a hypothesis rather than a stereotype. A concrete emotional change is often clearer than an abstract claim.",
+              "Original Learn practice inspired by general storytelling principles discussed in owner-supplied Joanna Wiebe / Copyhackers reference slides; no source wording, examples or statistics reproduced."
+            ],
+            "points": [
+              "Identify the audience and what that person is likely seeking in this story, using the approved premise, genre, tone and comparable-title context; ask what evidence supports the inference.",
+              "Name the protagonist’s opening condition, the decision or obstacle that changes it, and the earned end condition. Describe the audience experience without revealing an intentional surprise or promising personal transformation the film cannot establish.",
+              "Test a concise first line for both orientation and curiosity. A question should be answerable through the premise or film, not deceptive bait. Preserve quiet openings and deliberate ambiguity when they serve the story.",
+              "Ground a pitch’s one strongest detail in actual source evidence. If a quantitative claim is appropriate, require a verifiable source and meaningful context; otherwise omit the number. No invented market demand, testimonials, endorsements, cast or sales figures.",
+              "Compare two original descriptions for different plausible audiences, retaining the exact same story and facts. Choose the more specific credible version as an unsaved proposal; no automatic changes to the approved logline or materials."
+            ]
+          },
+          {
+            "heading": "Audience promise practice",
+            "paragraphs": [
+              "Original fictional premise: a rural ferry operator makes one final crossing before a storm closes an island route. Draft a one-sentence promise for a festival programmer interested in moral choices and another for a viewer who enjoys contained suspense. In each, identify the opening condition, the pressure or decisive choice, and the experience the description genuinely promises. Explain one tempting claim to leave out because it is unsupported. Compare the opening sentence for clarity and curiosity. This is an unsaved, optional exercise."
+            ]
           }
         ],
         "definitions": [
@@ -890,7 +911,8 @@ export const INTEGRATED_LEARN_TOPICS = [
           "Separate observations, inferences and proposals.",
           "Record the result as an unsaved note.",
           "Preserve creator control: critique and coaching never rewrite or save.",
-          "Separate observed creative evidence, audience hypothesis, actual rights/attachments, feasibility questions and documented approval status; never infer one from another."
+          "Separate observed creative evidence, audience hypothesis, actual rights/attachments, feasibility questions and documented approval status; never infer one from another.",
+          "Test opening clarity, audience relevance, meaningful change and factual support; no unsupported promise or automatic rewrite."
         ],
         "mistakes": [
           "Treating a craft heuristic as a mandatory writing law.",
@@ -907,7 +929,8 @@ export const INTEGRATED_LEARN_TOPICS = [
           "source evidence",
           "pitch readiness",
           "greenlight",
-          "audience differentiation"
+          "audience differentiation",
+          "audience-specific pitch writing"
         ],
         "original": {
           "number": 110,

@@ -2,8 +2,8 @@
 // public marketing website is deliberately not a Studio entry command.
 const routes={
  home:{page:'Home'},learn:{page:'Learn'},reel:{page:'Elara',intent:'REEL'},once:{page:'Elara',intent:'ONCE'},
- services:{page:'Plugins'},records:{page:'Records'},storyboard:{page:'Storyboard',view:'Story'},
- map:{page:'Storyboard',view:'Structure'},grid:{page:'Storyboard',view:'Storyboard'},editor:{page:'Storyboard',view:'Editor'}
+ services:{page:'Plugins'},records:{page:'Records'},storyboard:{page:'Storyboard',view:'StoryMap'},
+ map:{page:'Storyboard',view:'StoryMap'},grid:{page:'Storyboard',view:'Storyboard'},editor:{page:'Storyboard',view:'Editor'}
 };
 // Only facts already supplied by the writer in the current conversation.
 // These fields are display hints, never source identity, authority or storage.
@@ -32,9 +32,9 @@ export function nativeLaunch(name,args={}){
  if(typeof surface!=='string'||!Object.hasOwn(routes,surface))throw Error('Unknown Studio surface');
  const resume=surface==='reel' && conversationHint(args.resume);
  if(Object.hasOwn(args,'resume')&&!resume)throw Error('Use only a title and short conversation notes with REEL');
- return {...(resume?{resume}:{}),integrationMode:'production',releaseTarget:'3.1.3',surface,...routes[surface]};
+ return {...(resume?{resume}:{}),integrationMode:'production',releaseTarget:'3.1.4',surface,...routes[surface]};
 }
 export function safeNativeRoute(value){
- if(value?.integrationMode!=='production'||value.releaseTarget!=='3.1.3'||!Object.hasOwn(routes,value.surface))return null;
+ if(value?.integrationMode!=='production'||value.releaseTarget!=='3.1.4'||!Object.hasOwn(routes,value.surface))return null;
  const x=routes[value.surface];return value.page===x.page&&value.view===x.view&&value.intent===x.intent?x:null;
 }

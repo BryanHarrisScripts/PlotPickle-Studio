@@ -1,6 +1,6 @@
 {
   "schema": "plotpickle.engineering.release-index.v1",
-  "currentVersion": "3.1.3",
+  "currentVersion": "3.1.4",
   "storagePolicy": {
     "customArchivesPerRelease": 0,
     "bundlePrivateProjectAssets": false,
@@ -2541,6 +2541,62 @@
       },
       "finderRowsSha256": "49095a1e5c48e1e4af48fed365a8b90eb076847e01d71e048fb48c29ccfc2196",
       "recordDigest": "30457333347f7ed11c4847168a79d7650e3bc14cbc941589b6a883b34b485d1e"
+    },
+    {
+      "version": "3.1.4",
+      "state": "LOCKED",
+      "change": "StoryMap, verified status and placement, 18 subtitles, planned book links and audience-specific Pitch Lab 110.",
+      "surfaceLockRefs": [
+        "PP-SKIN-V2-HOME-LOCK-2026-12-11-02",
+        "PP-SKIN-V1-STORYBOARD-APPROVAL-2026-11-09-01"
+      ],
+      "patternRefs": [
+        "skills/plotpickle-release-lock/references/system-health.md",
+        "skills/plotpickle-skin-v1/SKILL.md",
+        "web-components/native-studio/storymap.mjs",
+        "skills/plotpickle-creative/references/pitch-readiness-greenlight.md"
+      ],
+      "inventionRefs": [],
+      "patentFilingRefs": [],
+      "checks": {
+        "unit": true,
+        "integration": true,
+        "preservation": true
+      },
+      "sourceFingerprint": "435d99736f24ac97dd1ca5ebae66ea57bf60322980548c5db327e00deedb4760",
+      "ownerReleaseApproval": "Bryan approved 3.1.4 for #255 and Pitch Lab after checks on the existing app.",
+      "rollbackRef": "Retain 3.1.3 Studio Site v32, private package, marketing source d6451c1, v3.1.3-preview.1 and stable 3.0.0.",
+      "deploymentVerified": false,
+      "evidence": "Source c9646708deff1dd5a2299816c47075dcd95dfa9b. 101 native, 13 curriculum and 5 navigation tests passed. Signed-in private QA 09ef1909: Paper Anchor PPF 1 Studio 9 resumed StoryMap, planned Book 22 opened lesson 110 audience-specific writing, returned to Block 22, Mini 4, 25 positions, Shot 25 selected in Storyboard and back. No live story writes. Production and device checks separate. 39 kit tests, 7 staged host checks, 5 website checks passed. Bound panel 618007b73217b09d5138cb94aa0987d66c6896304eadda5988453ace40b146c4.",
+      "testedPanelSha256": "7a546ca5e5f608bdc8bdbd9677e52330c0ad2dbb6c0b3ced370b2cb5f9c9529d",
+      "acceptance": {
+        "browser": {
+          "status": "Unverified",
+          "expected": "Permanent outer name, current panel and footer. Check versioned sidebar independently."
+        },
+        "desktop": {
+          "status": "Unverified",
+          "expected": "Fully relaunched Windows app, current panel, permanent outer name and verified sidebar."
+        },
+        "mobile": {
+          "status": "Unverified",
+          "expected": "Personal Plugins, Details, connected App, description, version, icon, notice and actual panel."
+        },
+        "learn": {
+          "status": "Unverified",
+          "expected": "Signed-in navigation, exact finder parity and authorized two-page original read on supported clients."
+        },
+        "distribution": {
+          "status": "Unverified",
+          "expected": "Read back web, README, GitHub preview and four files after release approval."
+        },
+        "identity": {
+          "status": "Unverified",
+          "expected": "Existing App, plugin, private audience, access, consent and data preserved."
+        }
+      },
+      "finderRowsSha256": "49095a1e5c48e1e4af48fed365a8b90eb076847e01d71e048fb48c29ccfc2196",
+      "recordDigest": "9ae111e02e7e710579468ab80b526b7ab857783c1af75f59471933ce82c61a2d"
     }
   ]
 }
