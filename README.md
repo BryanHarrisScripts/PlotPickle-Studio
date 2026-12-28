@@ -37,7 +37,7 @@ Save an exact source-only PPF as a resumable private project without modifying t
 
 Library distinguishes PlotPickle Space from registered My ChatGPT Space sources and shows the exact PPF revision, including rev000. Identical source copies are grouped only on matching project ID, revision and source SHA-256; source-only cards offer read-only exact PPF review, never automatic import or switching. Picture versions remain independent of the screenplay revision.
 
-**Screenplay benchmark archive.** Open Learn > Overnight screenplay benchmarks to read the original craft reports, scorecards and exercises for 32 studied drafts. Elara can select relevant craft lenses when developing a new REEL or ONCE story, without rewriting or saving automatically. Daily study additions are synchronized in reviewed releases.
+**Screenplay benchmark archive.** Open Learn > Overnight screenplay benchmarks to read the original craft reports, scorecards and exercises for 48 studied drafts; the third batch includes 16 individually readable studies and one synthesis. Elara can select relevant craft lenses when developing a new REEL or ONCE story, without rewriting or saving automatically. Daily study additions are synchronized in reviewed releases. Optional Human Underdog and PicklePsyche personality and motivation coaching uses existing lessons and original exercises, not rigid personality types.
 
 [Release checks and setup guide](releases/3.1.2-preview/README.md)
 
