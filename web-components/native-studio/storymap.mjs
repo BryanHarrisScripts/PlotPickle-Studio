@@ -8,7 +8,7 @@ export const bookLinks = [
  ['Visualization','early-visual-development'],['Design','mood-colour-visual-language'],
  ['Cinematography','stage-the-shot-check-the-clip'],['Storyboard','ai-revision-visual-pageflow'],
  ['Motion','plan-the-move'],['Performance','from-desire-to-dramatic-change'],
- ['Sound','dialogue-speech-silence-action'],['Editing','hold-or-cut'],
+ ['Sound','dialogue-breath-test-lab'],['Editing','hold-or-cut'],
  ['Review','essentials-audit'],['Pitch','pitch-promise-lab'],
  ['Industry','industry'],['Publishing','collaboration-ai-github-publishing']
 ].map(([subject,lesson],i)=>({block:i+1,id:'book-'+String(i+1).padStart(2,'0'),subject,lesson}));
@@ -30,7 +30,7 @@ export function createStoryMap(books,api){
   if(!Array.isArray(d.clips?.video))flags.push('Placement unknown');
   else if(s.engineShot!=null){
    const clips=d.clips.video.filter(c=>c.engineShot===s.engineShot);
-   if(clips.some(c=>!c.sha256||c.sha256===s.sha256))flags.push('Placed');
+   if(clips.some(c=>typeof s.sha256==='string'&&/^[a-f0-9]{64}$/.test(s.sha256)&&c.sha256===s.sha256))flags.push('Placed');
    else if(clips.length)flags.push('Placement unknown');
   }
   return flags;

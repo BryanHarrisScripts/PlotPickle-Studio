@@ -55,6 +55,8 @@ test('scaffold, independent evidence, unavailable state and safe titles',()=>{
  assert.deepEqual(map.evidence(d,{origin:'studio-working-copy',storageVerified:true}),['Working copy']);
  assert.deepEqual(map.evidence({},null),['Unknown']);
  assert.deepEqual(map.evidence(d,{...s,sha256:'b'.repeat(64)}),['Saved','Placement unknown']);
+ assert.deepEqual(map.evidence({...d,clips:{video:[{engineShot:52,sha256:null}]}},s),['Saved','Placement unknown']);
+ assert.equal(bookLinks.find(b=>b.block===19).lesson,'dialogue-breath-test-lab');
  assert.match(map.render(d,{act:4}),/Unplanned/);
 });
 test('integrated handlers, all 24 books, return, exact scope, shot handoff and stale callback',async()=>{
