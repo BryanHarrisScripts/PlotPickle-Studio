@@ -25,6 +25,7 @@ test('original canon and all three books connect to existing Learn routes withou
  const oldEditing={...editing,sections:editing.sections.slice(0,-1)};
  assert.deepEqual(withProductionCraftSection(oldMotion),motion);
  assert.deepEqual(withProductionCraftSection(oldEditing),editing);
+ const cached={...oldMotion};delete cached.topic;const expected={...motion};delete expected.topic;assert.deepEqual(withProductionCraftSection(cached,PRODUCTION_CRAFT_LABS,'visual-storytelling'),expected);
  assert.deepEqual(withProductionCraftSection(motion),motion);
  assert.match(augmentIntegratedLearnPanel(augmentNativePanel(panel)),/__ppOriginalLessonRender/);
  assert.deepEqual(PRODUCTION_CRAFT_LABS['visual-storytelling/'+l(visual,95).id],l(visual,95).sections.at(-1));

@@ -108,9 +108,9 @@ export function renderBenchmarkReader(reports,escape){
  return '<section class="card" aria-label="Overnight screenplay benchmarks"><h2>Overnight screenplay benchmarks</h2><p>'+escape(String(reports.reduce((sum,r)=>sum+(r.scoredDrafts||0),0)))+' scored drafts across '+escape(String(reports.length))+' dated studies. Read the original PlotPickle analyses, scorecards and practice exercises. These are familiar-reader craft judgments, not commercial ratings or proof of model superiority. Spoilers follow.</p>'+reports.map(report).join('')+'</section>';
 }
 
-export function withProductionCraftSection(lesson,sections=PRODUCTION_CRAFT_LABS){
+export function withProductionCraftSection(lesson,sections=PRODUCTION_CRAFT_LABS,topicId=lesson?.topic){
  if(!lesson)return lesson;
- const section=sections[lesson.topic+'/'+lesson.id];
+ const section=sections[topicId+'/'+lesson.id];
  if(!section)return lesson;
  const prior=lesson.sections??[];
  return {...lesson,sections:prior.some(row=>row.heading===section.heading)
@@ -123,7 +123,7 @@ export function augmentIntegratedLearnPanel(html){
  // Existing rendering path; no second app and no new top-level Home menu.
  replace('__ppWorkflow.mount(J,e,ne,G);return','__ppWorkflow.mount(J,e,ne,G);__ppIntegrated.mountStoryboard(J,e,ne);return');
  replace('function nc(e){let t=F("#footerWorkspaceStatus");','function nc(e){if(e!=="Learn")__ppIntegrated.reset();let t=F("#footerWorkspaceStatus");');
- replace('(_h=a,i.innerHTML=mP(a))','(_h=a,i.innerHTML=mP(a),__ppIntegrated.lessonRendered(a))');
+ replace('(_h=a,i.innerHTML=mP(a))','(a=__ppWithProductionLab(a,__ppProductionLabs,e),_h=a,i.innerHTML=mP(a),__ppIntegrated.lessonRendered(a))');
  // New lessons have explicit draft controls rather than old Coach me auto-request.
  const data=JSON.stringify(INTEGRATED_LEARN_TOPICS).replace(/<\/script/gi,'<\\/script');
  const benchmarkData=JSON.stringify(OVERNIGHT_BENCHMARK_REPORTS).replace(/<\/script/gi,'<\\/script');
