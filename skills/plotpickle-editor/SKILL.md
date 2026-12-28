@@ -82,3 +82,7 @@ Use [Scene Pass](references/scene-pass.md) and the offline scene-pass helper for
 ## Continue Film
 
 For a saved editorial cut spanning more than one Block, review `references/continue-film.md` and follow its exact source, timing, creator decision, immutable history checkpoint and bounded segment preview rules. Existing same-Block controls remain supported; no automatic append, generation, native PPF edit, or final approval.
+
+## OpenAI-first sound readiness
+
+Before narration, dialogue, Foley, ambience or original music, use [OpenAI-first Sound](../plotpickle-creative/references/openai-first-sound.md) and Learn #107. Check real native OpenAI tools first, not a plugin card or instructions. If unavailable, clearly report the limitation and keep cue planning read-only; no substituted provider or added cost. If available and authorized, audition independently verified bytes, preserve approved voices and media, and apply the existing exact-source Scene Pass/Editor safeguards.

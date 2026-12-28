@@ -29,20 +29,16 @@ export function studyResults(catalogue,query,offset,escape,link) {
   });
   if (tokens.length) matches.sort((a,b)=>Number(exact(b.title))-Number(exact(a.title)));
   const page=matches.slice(offset,offset+20);
-  const rows=new Map();
-  for (const item of page) {
-    if (!rows.has(item.readerPath)) rows.set(item.readerPath,[]);
-    rows.get(item.readerPath).push(item);
-  }
-  const list=Array.from(rows,([url,items])=>{
-    const aliases=catalogue.refs.filter(r=>r.readerPath===url);
+  const list=page.map(item=>{
+    const aliases=catalogue.refs.filter(r=>r.readerPath===item.readerPath);
     const label=aliases.length>1?' <span class="dim">Same file under '+aliases.length+' names</span>':'';
-    const paths=items.map(r=>'<li data-study-path="'+escape(r.path)+'">'+escape(r.path.split('/').pop())+'</li>').join('');
-    return '<li>'+link(items[0].title,'https://plotpickle.com'+url)+label+
-      '<details><summary>File names</summary><ul style="overflow-wrap:anywhere">'+paths+'</ul></details></li>';
+    const filename=item.path.split('/').pop();
+    return '<li data-study-path="'+escape(item.path)+'" style="display:flex;flex-wrap:wrap;align-items:baseline;gap:.25rem 1rem;padding:.5rem 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere">'+
+      '<span style="flex:1 1 10rem;min-width:0">'+escape(item.title)+label+'</span>'+
+      '<span style="flex:1.2 1 10rem;min-width:0;overflow-wrap:anywhere">'+link(filename,'https://plotpickle.com'+item.readerPath)+'</span></li>';
   }).join('');
   return '<p data-study-revision="'+catalogue.sourceRevision+'">'+catalogue.refs.length+' file names · '+
-    catalogue.distinct+' distinct files. Choose a title to check access. A listing does not grant permission to read or reuse a script.</p>'+
+    catalogue.distinct+' distinct files. Choose a filename to check access. A listing does not grant permission to read or reuse a script.</p>'+
     (page.length?'<p>Showing '+(offset+1)+'–'+(offset+page.length)+' of '+matches.length+(matches.length===1?' file name':' file names')+'</p><ul>'+list+'</ul>':'<p>No matching title. Try a shorter search.</p>')+
     '<div class="bar">'+(offset?'<button data-offset="'+(offset-20)+'">Previous results</button>':'')+
     (offset+20<matches.length?'<button data-offset="'+(offset+20)+'">Next results</button>':'')+'</div>';
