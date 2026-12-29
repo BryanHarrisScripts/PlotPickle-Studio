@@ -7,14 +7,14 @@ import {buildPrivateExportZip} from './private-export-zip.mjs';
 import {installContinueFilm,planFilmSegments} from './continue-film-overlay.mjs';
 
 export const studioDesignGroups=Object.freeze([
- ['Design',['Lookbook','Characters','Wardrobe','World','Storyboard']],
  ['Develop',['Story','Structure','Bible','Treatment','Screenplay']],
- ['Make',['Motion']],
+ ['Design',['Lookbook','Characters','Wardrobe','World','Storyboard']],
+ ['Make',['ScratchVoices','Motion']],
  ['Edit',['Editor','Voices','Foley','Music']],
  ['Share',['Posters','Pitch','Export']]
 ]);
 
-export const studioDesignSubtitles=Object.freeze({"StoryMap": "PickleMap", "Story": "PickleStory", "Structure": "PicklePlot", "Bible": "PickleBible", "Treatment": "PickleTreat", "Screenplay": "PicklePlay", "Lookbook": "PicklePalette", "Characters": "PicklePsyche", "Wardrobe": "PickleStyle", "World": "PickledWorld", "Storyboard": "PickleProof", "Motion": "PickledMotion", "Editor": "PickleCut", "Voices": "PickleVoices", "Foley": "PickleFx", "Music": "PickleGroove", "Posters": "PickleArt", "Pitch": "PicklePitch", "Export": "PicklePack"});
+export const studioDesignSubtitles=Object.freeze({"StoryMap": "PickleMap", "Story": "PickleStory", "Structure": "PicklePlot", "Bible": "PickleBible", "Treatment": "PickleTreat", "Screenplay": "PicklePlay", "Lookbook": "PicklePalette", "Characters": "PicklePsyche", "Wardrobe": "PickleStyle", "World": "PickleWorld", "Storyboard": "PickleFrame", "ScratchVoices": "PickleScratch", "Motion": "PickleMotion", "Editor": "PickleCut", "Voices": "PickleFinal", "Foley": "PickleEffects", "Music": "PickleGroove", "Posters": "PickleArt", "Pitch": "PicklePitch", "Export": "PicklePack"});
 export function studioDesignSubtitle(view,loaded){return loaded===true?studioDesignSubtitles[view]??'':'';}
 
 
@@ -131,6 +131,7 @@ export function installStudioDesign(api,zipBuilder,continueFilmFactory,segmentPl
   if(view==='Story')return sectionCard(d,'story');
   if(view==='Pitch')return sectionCard(d,'story',true);
   if(view==='Lookbook')return sectionCard(d,'lookbook');
+  if(view==='ScratchVoices')return '<article class="card"><p>'+esc(d.pin.title)+'</p><p>Plan temporary dialogue and performance timing before motion.</p><strong>Planned &mdash; not yet available.</strong></article>';
   if(view==='Export')return exportCard(d);
   if(view==='Structure')return '<article class="card"><h2>Story structure lens</h2><p>Four acts · twelve sequences · twenty-four blocks remain the source system.</p><details><summary>Optional three-act lens</summary><p>Discuss setup, escalating conflict and payoff with Elara as a craft perspective only. No remapping, renumbering, rewrite or save occurs; the original four-act structure remains intact.</p></details></article>';
   return '';
@@ -337,9 +338,9 @@ export function augmentStudioDesignPanel(html){
  replace('Dh=Object.freeze([["Develop",["Story","Structure","Bible","Treatment","Screenplay"]],["Make",["Characters","Wardrobe","World","Storyboard","Motion","Posters"]],["Edit",["Editor","Voices","Foley","Music"]],["Share",["Pitch"]]])','Dh=Object.freeze('+JSON.stringify(studioDesignGroups)+')');
  replace("var fM=Object.freeze({Home:","var fM=Object.freeze({StoryMap:'<path d=\"m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15\"/>',Lookbook:'<rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><circle cx=\"8\" cy=\"8\" r=\"2\"/><path d=\"m4 18 6-7 4 4 3-3 3 4\"/>','Export':'<path d=\"M3 7h18v14H3zM3 7l3-4h12l3 4M8 12h8M12 10v7m-3-3 3 3 3-3\"/>',Home:");
  replace('Pinned, read-only story source. No poster asset linked in this QA view.','Pinned, read-only story source. Existing verified originals can be reviewed from Assets; no poster approval is inferred.');
- replace('case"Pitch":return db(e,t)','case"Lookbook":case"Export":return "";case"Pitch":return db(e,t)');
+ replace('case"Pitch":return db(e,t)','case"ScratchVoices":case"Lookbook":case"Export":return "";case"Pitch":return db(e,t)');
  replace('<h1 id="title">What will you create today?</h1>','<h1 id="title">What will you create today?</h1><p id="ppDesignSubtitle" class="pp-design-subtitle" hidden></p>');
- replace('function Gg(e,t){F("#title").textContent=e,F("#eyebrow").textContent=t}','function Gg(e,t){F("#title").textContent=e,F("#eyebrow").textContent=t;const subtitle=('+JSON.stringify(studioDesignSubtitles)+')[e]||"",node=F("#ppDesignSubtitle");node.textContent=oe&&ue?subtitle:"";node.hidden=!node.textContent}');
+ replace('function Gg(e,t){F("#title").textContent=e,F("#eyebrow").textContent=t}','function Gg(e,t){F("#title").textContent=e==="ScratchVoices"?"Voices":e,F("#eyebrow").textContent=t;const subtitle=('+JSON.stringify(studioDesignSubtitles)+')[e]||"",node=F("#ppDesignSubtitle");node.textContent=oe&&ue?subtitle:"";node.hidden=!node.textContent}');
  replace('<span class="flag studio-version">','<div class="pp-top-actions"><button id="ppAssetsButton" type="button" hidden aria-haspopup="dialog">Assets</button><span class="flag studio-version">');
  replace('</span></header><section id="page"','</span></div></header><section id="page"');
  replace('<section id="workSurface" aria-live="polite"></section>','<section id="workSurface" aria-live="polite"></section><dialog id="ppAssetsDrawer" aria-label="Active story assets"><header class="pp-drawer-head"><h2>Story assets</h2><button type="button" id="ppDrawerClose" autofocus>Close</button></header><p class="dim">Current story only. Verified originals and separate review copies, never a personal Space scan.</p><div id="ppDrawerBody"></div></dialog>');

@@ -75,16 +75,6 @@
   "hostedStudioVersion": "2.1.6",
   "loadedStoryGroups": [
     {
-      "label": "Design",
-      "items": [
-        "Lookbook",
-        "Characters",
-        "Wardrobe",
-        "World",
-        "Storyboard"
-      ]
-    },
-    {
       "label": "Develop",
       "items": [
         "Story",
@@ -95,8 +85,19 @@
       ]
     },
     {
+      "label": "Design",
+      "items": [
+        "Lookbook",
+        "Characters",
+        "Wardrobe",
+        "World",
+        "Storyboard"
+      ]
+    },
+    {
       "label": "Make",
       "items": [
+        "ScratchVoices",
         "Motion"
       ]
     },
@@ -129,12 +130,13 @@
     "Lookbook": "PicklePalette",
     "Characters": "PicklePsyche",
     "Wardrobe": "PickleStyle",
-    "World": "PickledWorld",
-    "Storyboard": "PickleProof",
-    "Motion": "PickledMotion",
+    "World": "PickleWorld",
+    "Storyboard": "PickleFrame",
+    "ScratchVoices": "PickleScratch",
+    "Motion": "PickleMotion",
     "Editor": "PickleCut",
-    "Voices": "PickleVoices",
-    "Foley": "PickleFx",
+    "Voices": "PickleFinal",
+    "Foley": "PickleEffects",
     "Music": "PickleGroove",
     "Posters": "PickleArt",
     "Pitch": "PicklePitch",

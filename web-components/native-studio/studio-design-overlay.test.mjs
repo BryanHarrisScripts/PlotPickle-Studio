@@ -12,7 +12,7 @@ test('approved grouped navigation is exact; every old route survives and Home is
  assert.deepEqual(studioDesignGroups.map(([label,items])=>({label,items})),config.loadedStoryGroups);
  const match=html.match(/Dh=Object\.freeze\((\[\[.*?\]\])\),cr=null/);assert.ok(match);assert.deepEqual(JSON.parse(match[1]),studioDesignGroups);
  const labels=studioDesignGroups.flatMap(([,a])=>a);assert.equal(labels.length,new Set(labels).size);
- assert.equal(labels.length,18);for(const s of ['Story','Structure','Bible','Treatment','Screenplay','Characters','Wardrobe','World','Storyboard','Motion','Posters','Editor','Voices','Foley','Music','Pitch'])assert.ok(labels.includes(s));
+ assert.equal(labels.length,19);for(const s of ['Story','Structure','Bible','Treatment','Screenplay','Characters','Wardrobe','World','Storyboard','Motion','Posters','Editor','Voices','Foley','Music','Pitch'])assert.ok(labels.includes(s));
  assert.match(html,/Nh=Object\.freeze\(\[\["Elara"/);assert.deepEqual(config.cards.map(c=>c.label),['Elara','Learn','Storyboard','Library','Plugins','Reports']);
  assert.match(html,/function Ns\(e\).*?Dh\.some/);assert.match(html,/Studio revision "\+J\.pin\.studioRevision/);
 });
@@ -26,10 +26,10 @@ test('actual integrated HTML compiles and adds only scoped new native surfaces',
  assert.match(html,/ppAssetsDrawer\{height:100%;width:100%\}/);
 });
 
-test('all 19 loaded feature views have exact subtitles; global pages stay plain',()=>{
+test('all 20 loaded feature views have exact subtitles; global pages stay plain',()=>{
  const contract=JSON.parse(readFileSync(new URL('../../config/surface-navigation.v2.json',import.meta.url),'utf8'));
  assert.deepEqual(studioDesignSubtitles,contract.designSubtitles);
- assert.deepEqual(studioDesignSubtitles,{"StoryMap": "PickleMap", "Story": "PickleStory", "Structure": "PicklePlot", "Bible": "PickleBible", "Treatment": "PickleTreat", "Screenplay": "PicklePlay", "Lookbook": "PicklePalette", "Characters": "PicklePsyche", "Wardrobe": "PickleStyle", "World": "PickledWorld", "Storyboard": "PickleProof", "Motion": "PickledMotion", "Editor": "PickleCut", "Voices": "PickleVoices", "Foley": "PickleFx", "Music": "PickleGroove", "Posters": "PickleArt", "Pitch": "PicklePitch", "Export": "PicklePack"});
+ assert.deepEqual(studioDesignSubtitles,{"StoryMap": "PickleMap", "Story": "PickleStory", "Structure": "PicklePlot", "Bible": "PickleBible", "Treatment": "PickleTreat", "Screenplay": "PicklePlay", "Lookbook": "PicklePalette", "Characters": "PicklePsyche", "Wardrobe": "PickleStyle", "World": "PickleWorld", "Storyboard": "PickleFrame", "ScratchVoices": "PickleScratch", "Motion": "PickleMotion", "Editor": "PickleCut", "Voices": "PickleFinal", "Foley": "PickleEffects", "Music": "PickleGroove", "Posters": "PickleArt", "Pitch": "PicklePitch", "Export": "PicklePack"});
  for(const [view,subtitle] of Object.entries(studioDesignSubtitles)){assert.equal(studioDesignSubtitle(view,true),subtitle);assert.equal(studioDesignSubtitle(view,false),'');assert.ok(html.includes(subtitle))}
  for(const view of ['Home','Learn','Library','Plugins','Reports'])assert.equal(studioDesignSubtitle(view,true),'');
  assert.match(html,/id="ppDesignSubtitle" class="pp-design-subtitle" hidden/);
@@ -38,5 +38,5 @@ test('all 19 loaded feature views have exact subtitles; global pages stay plain'
  assert.match(html,/<h2>Export<\/h2>/);
  assert.match(html,/\['Story','Structure','Bible','Treatment','Screenplay'\]\.includes\(v\)\?v:'Writing Craft Lab'/);
  assert.deepEqual(studioDesignGroups.find(([g])=>g==='Design')[1],['Lookbook','Characters','Wardrobe','World','Storyboard']);
- assert.deepEqual(studioDesignGroups.find(([g])=>g==='Make')[1],['Motion']);
+ assert.deepEqual(studioDesignGroups.find(([g])=>g==='Make')[1],['ScratchVoices','Motion']);
 });
