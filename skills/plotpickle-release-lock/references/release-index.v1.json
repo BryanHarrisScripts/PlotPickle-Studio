@@ -1,6 +1,6 @@
 {
   "schema": "plotpickle.engineering.release-index.v1",
-  "currentVersion": "3.1.8",
+  "currentVersion": "3.1.9",
   "storagePolicy": {
     "customArchivesPerRelease": 0,
     "bundlePrivateProjectAssets": false,
@@ -2818,6 +2818,62 @@
         }
       },
       "recordDigest": "8a5ec5a2e7c9897eddcf901e6d1fff70a9fe274ab79057ee1db250cf3bd257a2"
+    },
+    {
+      "surfaceLockRefs": [
+        "PP-SKIN-V2-HOME-LOCK-2026-12-11-02",
+        "PP-SKIN-V1-STORYBOARD-APPROVAL-2026-11-09-01"
+      ],
+      "patternRefs": [
+        "skills/plotpickle-release-lock/references/system-health.md",
+        "skills/plotpickle-skin-v1/SKILL.md",
+        "web-components/native-studio/story-intake.mjs",
+        "skills/plotpickle-studio-design/references/design-refinement-qa.md",
+        "skills/plotpickle-creative/references/audience-discovery-lab.md"
+      ],
+      "inventionRefs": [],
+      "patentFilingRefs": [],
+      "version": "3.1.9",
+      "state": "LOCKED",
+      "change": "Issues #261, #262 and guarded subset #253: original optional Audience Discovery and five design-refinement labs, and one retained command preview/explicit unsent draft request or Copy fallback. Actual composer and public-page handoff remain unverified; #253 stays open. #252 excluded.",
+      "checks": {
+        "unit": true,
+        "integration": true,
+        "preservation": true
+      },
+      "sourceFingerprint": "b291efe4429e72bc3686a5ed7658fb8dd988c5bf7cebfb563471cc62201c010a",
+      "ownerReleaseApproval": "Bryan approved 3.1.9 production after checks. No Codex, no new functionality beyond tested combined candidate.",
+      "rollbackRef": "Studio 3.1.8 Site v37; marketing redesigned Site v223 source 6b758c86f172887b7ce7ae8c58b40557bd45234c; GitHub v3.1.8-preview.1; stable 3.0.0 retained.",
+      "deploymentVerified": false,
+      "evidence": "Exact reviewed combined source 8d2ee30bd38e1b8b26f2c3d89ebd1723b7de6540; signed-in private fictional QA v103 source 14886200047aaac150fe8a91d8ad5f604631f053, QA archive SHA f214792820b2cd993df7e0a6009d3af6b5791aa666dd5abdb59d05c7697d6d63 and combined overlay SHA 395d4837b13abb7746bd72cd80f38a6e18f156ee64461526bb407a25c81e16b0. Isolated Orange Semaphore: all 14 Try/Copy controls; six Home clicks one exact Open Studio HOME preview; different command retained current preview until close then one new Shot Brief; no sends. Direct composer insertion and public-page fallback unverified. Five design labs, Audience Discovery and three fictional rehearsals reopened in native Learn, 116 lessons/17 topics/340 filenames/339 distinct. Original 13 look recipes, 48 studies, 51 skills and release credits retained. Versioned source 145ae0b9cec980b0207855a74ac733192778a19a; 135 source/native and 39 prior clean-kit host checks passed, 13 embedded curriculum, 21 release verifier (2 conditional skips), 5 navigation, 9 owner preview, 7 optional plugin, 9 release-lock tests. Actual 3.1.9 native inventory 340/339 and aliases. 12 isolated Chromium layout checks passed; no claim of signed-in hardware touch, focus or reduced-motion acceptance. Production deployment not verified.",
+      "testedPanelSha256": "dac6d4028006a0b0a31e225aeb8c469b2779d5b4c9ea0bd7dda47978a908b401",
+      "acceptance": {
+        "browser": {
+          "status": "Unverified",
+          "expected": "Permanent outer name, current panel and footer. Check versioned sidebar independently."
+        },
+        "desktop": {
+          "status": "Unverified",
+          "expected": "Fully relaunched Windows app, current panel, permanent outer name and verified sidebar."
+        },
+        "mobile": {
+          "status": "Unverified",
+          "expected": "Personal Plugins, Details, connected App, description, version, icon, notice and actual panel."
+        },
+        "learn": {
+          "status": "Unverified",
+          "expected": "Production signed-in exact #110 Audience Discovery and Design Refinement, all five original labs and distinct fictional exercises; 13 cinematic looks and exact catalogue preserved. Guarded one-preview #253 and Copy fallback; actual composer and public page handoff separately unverified."
+        },
+        "distribution": {
+          "status": "Unverified",
+          "expected": "Read back web, README, GitHub preview and four files after release approval."
+        },
+        "identity": {
+          "status": "Unverified",
+          "expected": "Existing App, plugin, private audience, access, consent and data preserved."
+        }
+      },
+      "recordDigest": "10013c8cad99b3843a61fb57f8a2b389b04d453cff6398dd44e66261a5b2cda9"
     }
   ]
 }

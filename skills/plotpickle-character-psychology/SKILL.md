@@ -60,3 +60,5 @@ For an explicit before/after Block or chapter integrity check, use [Long-form st
 ## Optional PicklePsyche personality and motivation
 
 For personality diversity, goal versus deeper value, contrasting behavior, voice, performance or context-sensitive choices, use [Personality and Motivation](references/personality-motivation.md) and Learn #57/#105. Choose relevant flexible lenses, distinguish evidence, interpretations and unknowns, and use one playable choice and its consequence. No rankings, assigned personality types, demographics-as-proof, diagnosis, automatic rewrite, generation or save.
+
+For optional #262 design-refinement coaching, read [plotpickle-character-psychology design-refinement companion](../plotpickle-creative/references/design-refinement-labs.md). Select the relevant original exercise; keep creator control and approved source/visual identity. No automatic generation, saving, publishing, or protected interface changes.

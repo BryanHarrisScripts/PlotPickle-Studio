@@ -30,3 +30,5 @@ For character/world/sequence production boards, use [Production Design](../plotp
 ## Owner-approved loaded-story navigation amendment
 
 Follow the [loaded-story design contract](references/loaded-story-design.md). The six-card Home, original Skin V1 child safeguards, native conversation and brand persist, with explicit Design grouping and shared current-story Assets drawer. The amendment does not authorize any screenplay, reference, asset or production write; each exact Story/Lookbook save still uses explicit creator consent and readback.
+
+For optional #262 design-refinement coaching, read [plotpickle-studio-design design-refinement companion](../plotpickle-creative/references/design-refinement-labs.md). Select the relevant original exercise; keep creator control and approved source/visual identity. No automatic generation, saving, publishing, or protected interface changes.

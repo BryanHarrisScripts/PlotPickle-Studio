@@ -26,3 +26,7 @@ Run `python3 scripts/test-pitch-deck.py` and a genuine source-project example; v
 
 ## Pitch readiness and industry context
 For an optional pitch-readiness review, use [From Screenplay to Greenlight](../plotpickle-creative/references/pitch-readiness-greenlight.md) and Learn #110. Reuse saved Story foundation and verified pitch assets. Separate audience hypothesis, documented rights/attachments, feasibility questions and actual greenlight; no claims, edits or outreach.
+
+For optional #262 design-refinement coaching, read [plotpickle-pitch-deck design-refinement companion](../plotpickle-creative/references/design-refinement-labs.md). Select the relevant original exercise; keep creator control and approved source/visual identity. No automatic generation, saving, publishing, or protected interface changes.
+
+For PicklePitch / PicklePack (Export), the optional [Audience Discovery Lab](../plotpickle-creative/references/audience-discovery-lab.md) in Learn #110 supports a private, source-linked test card for a truthful pitch or teaser. Keep export format, approval and real sharing separate: no automatic posting, outreach, analytics accounts or fabricated demand.

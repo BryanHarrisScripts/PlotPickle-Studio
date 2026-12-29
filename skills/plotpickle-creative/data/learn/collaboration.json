@@ -59,6 +59,17 @@
             "A private collaboration space is not public access.",
             "Public visibility is not permission to reuse."
           ]
+        },
+        {
+          "heading": "Optional Design Refinement Lab: Test the creator journey",
+          "paragraphs": [
+            "A creator gets one useful next action, not another dashboard. Start from the exact approved surface and identify a concrete task, source, selected scope and expected outcome. Compare keyboard and touch paths at 320, 360, 640 and wide pane widths. Use text, shape and focus as well as color; support reduced motion. Separate loading, empty, failed, completed and awaiting-confirmation states.",
+            "Count interactions and verified requests independently. Measure cold and warm first-use times using the same fixture, record median and range, and distinguish local synthetic delay from actual network latency. Do not claim a speedup from a drawing. Keep the draft, selected Block, approved assets and creator consent intact. Unknown or stale state is not an error to silently fix."
+          ],
+          "points": [
+            "Practice — The Empty Observatory, a title extended by a fictitious festival subtitle: resume Block 16, open a related lesson, then return; record the exact position and whether a redundant request was made. A second test uses a rejected source pin and retains the original selection.",
+            "Compare two original alternatives: compact inline status by the current task, versus a separate progress/status row. Record steps, visible focus, horizontal overflow, and permission boundaries. A proposal does not replace the locked design."
+          ]
         }
       ],
       "definitions": [

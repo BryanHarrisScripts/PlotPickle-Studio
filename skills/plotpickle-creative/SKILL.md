@@ -130,6 +130,8 @@ For an explicit **First Ten Pages Check** use [the optional opening review](refe
 ## Pitch readiness and industry context
 For explicit pitch-readiness or greenlight coaching, consult [From Screenplay to Greenlight](references/pitch-readiness-greenlight.md) and Learn #110. Distinguish creative quality, pitch readiness, feasibility and actual approval; keep the workflow read-only.
 
+For optional ethical audience discovery or campaign feedback coaching, consult [Audience Discovery Lab](references/audience-discovery-lab.md) and Learn #110; preserve the existing Pitch Lab and use the existing read-only creator-controlled flow.
+
 ## Human-scale stakes
 
 For an underdog, courage, emotional stakes, earned preparation or personal victory question, use [The Human Underdog](references/human-underdog.md) and Learn #104. Explore goal, deeper value, allies’ agency and observable choice; adapt principles to the original story without copying reference films. Read-only coaching, no automatic rewrite or save.
@@ -149,3 +151,5 @@ For Motion, Sound or Editing teaching, consult [The Last Light production craft 
 ## Optional PicklePalette cinematic look continuity
 
 For a reusable cinematic look, use the [Cinematic Look Lab](references/cinematic-look-lab.md) and canonical recipe data. Reverify the exact saved Lookbook and current source pin before inheriting its authored palette, lighting and camera intentions; protected source and creator-approved reference/shot truth outrank recipe suggestions. Treat a per-shot framing, blocking, motion or sound/edit adaptation as a proposal; explicit scope-specific override does not silently change the shared Lookbook or approved media. No automatic generation, provider switch, Save/Lock or draft mutation. If the source is stale or unavailable, ask for the exact authorized context rather than guessing.
+
+For optional #262 design-refinement coaching, read [plotpickle-creative design-refinement companion](references/design-refinement-labs.md). Select the relevant original exercise; keep creator control and approved source/visual identity. No automatic generation, saving, publishing, or protected interface changes.

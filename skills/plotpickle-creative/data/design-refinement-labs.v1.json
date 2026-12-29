@@ -1,0 +1,91 @@
+{
+  "schema": "plotpickle.design-refinement-labs.v1",
+  "source": "Issue #262; independently authored PlotPickle practice. General inspiration: credited burconsult/Design-Library research. No upstream content or code included.",
+  "labs": [
+    {
+      "id": "accessible-workflow",
+      "topic": "collaboration",
+      "lessonId": "collaboration-choose-workflow",
+      "number": 43,
+      "section": {
+        "heading": "Optional Design Refinement Lab: Test the creator journey",
+        "paragraphs": [
+          "A creator gets one useful next action, not another dashboard. Start from the exact approved surface and identify a concrete task, source, selected scope and expected outcome. Compare keyboard and touch paths at 320, 360, 640 and wide pane widths. Use text, shape and focus as well as color; support reduced motion. Separate loading, empty, failed, completed and awaiting-confirmation states.",
+          "Count interactions and verified requests independently. Measure cold and warm first-use times using the same fixture, record median and range, and distinguish local synthetic delay from actual network latency. Do not claim a speedup from a drawing. Keep the draft, selected Block, approved assets and creator consent intact. Unknown or stale state is not an error to silently fix."
+        ],
+        "points": [
+          "Practice — The Empty Observatory, a title extended by a fictitious festival subtitle: resume Block 16, open a related lesson, then return; record the exact position and whether a redundant request was made. A second test uses a rejected source pin and retains the original selection.",
+          "Compare two original alternatives: compact inline status by the current task, versus a separate progress/status row. Record steps, visible focus, horizontal overflow, and permission boundaries. A proposal does not replace the locked design."
+        ]
+      }
+    },
+    {
+      "id": "visual-hierarchy",
+      "topic": "visual-storytelling",
+      "lessonId": "ai-revision-visual-pageflow",
+      "number": 37,
+      "section": {
+        "heading": "Optional Design Refinement Lab: Compose for the smallest view",
+        "paragraphs": [
+          "Begin with one dramatic intention and one primary visual event. Make a coarse value sketch first; identify primary, secondary and deliberately quiet regions. Give captions and headline room in the actual destination crop: 16:9 frame, portrait art, phone and pitch slide. Use the approved palette and visual identity; do not infer story meaning from a color alone.",
+          "Check at thumbnail and full size. In grayscale, the protagonist and consequence should still read; check contrast numerically where actual colors are known, not from remembered swatches. Keep screenplay formatting separate from expressive display typography. Choose between two designs by the story question, not decorative complexity."
+        ],
+        "points": [
+          "Practice — An observatory volunteer must choose between opening the roof hatch and protecting an abandoned telescope. Compare a centered silhouette under the hatch against an asymmetrical crop with the hatch as negative space. Which image shows the decision rather than just the location? Test at 160 px and 1280 px.",
+          "Record the main word order, intended crop, primary subject, actual thumbnail test, text contrast and any unresolved asset rights. Neither concept is an approved poster or scene."
+        ]
+      }
+    },
+    {
+      "id": "character-world",
+      "topic": "world",
+      "lessonId": "ai-revision-genre-world-continuity",
+      "number": 39,
+      "section": {
+        "heading": "Optional Design Refinement Lab: Match identity and geography",
+        "paragraphs": [
+          "Plan a four-view reference sheet: front, profile, back and three-quarter, with the same baseline, scale, neutral pose, proportions and one soft directional light. Label handedness, deliberately asymmetrical details, wardrobe layers and recurring props. Use an authorized source pin and only actual approved references; missing views are proposed, never fabricated evidence.",
+          "For geography, sketch a top-down plan with exits, practical lights, fixed props and anchor points; track actor path and camera side against the line of action. Compare two motivated lighting ideas from the same camera and position without pretending an unmeasured concept is a lighting measurement. A perspective change can be purposeful; an accidental mismatch breaks the sequence."
+        ],
+        "points": [
+          "Practice — The Empty Observatory: Imani wears one knitted glove on the left hand and holds a chart tube; the desk is between the eastern exit and telescope. Annotate the four views and a floor plan. Spot a wrong-hand glove, shifted exit and reversed eyeline; propose the smallest continuity correction.",
+          "Compare outside-window light with desk-lamp light from the same marked camera position. Record objective, actor/camera anchor and which story-backed features stay fixed. Do not auto-generate or replace approved reference images."
+        ]
+      }
+    },
+    {
+      "id": "motion-timing",
+      "topic": "visual-storytelling",
+      "lessonId": "essentials-screen-evidence",
+      "number": 78,
+      "section": {
+        "heading": "Optional Design Refinement Lab: Anchor, reveal, hold",
+        "paragraphs": [
+          "Give movement a narrative purpose: hold the initial anchor, reveal the choice or discovery, then end on a readable consequence. At the approved rate, mark frame boundaries as half-open ranges [start,end); preserve the duration and exact cut positions. Compare a static frame, subject-driven block and motivated camera move before choosing.",
+          "Distinguish interface animation from motion on the screen. A UI must retain information and controls with reduced motion; a film can use movement for dramatic meaning. Test edge crop, axis, eyelines and direction through the entire beat. The plan is not rendered evidence, a provider capability or an approved edit."
+        ],
+        "points": [
+          "Practice — At 24 fps for the observatory scene, [0,24) shows the closed roof, [24,54) reveals Imani discovering a torn chart, [54,72) holds the consequence. Check that 72 frames is exactly three seconds, and that an alternative hold communicates the same event. Design an ordinary cut and a light-rhythm transition without extending the shot.",
+          "Record initial/final landmarks, subject readability in the smallest crop at frames 0, 24, 53 and 71, and cut/runtime evidence if available. Sound is a separate OpenAI-first cue plan; no audio or clip is generated or placed."
+        ]
+      }
+    },
+    {
+      "id": "pitch-promotion",
+      "topic": "writing-craft-lab",
+      "lessonId": "pitch-promise-lab",
+      "number": 110,
+      "section": {
+        "heading": "Optional Design Refinement Lab: Keep one truthful visual promise",
+        "paragraphs": [
+          "For PickleArt, PicklePitch and PicklePack, build a single story-promise table: one logline, approved character and stakes, verified title/logo, crop-safe key art and one call to action. Adapt hierarchy, not story facts, across portrait poster, teaser thumbnail, slide and mobile. Caption meaningful imagery and check smallest-size headline legibility.",
+          "Use actual approved stills and source-backed panel captures only when the creator authorizes them. Label conceptual mockups and unknown assets as such; do not invent testimonials, audience numbers, screenshots, release claims or budget facts. List rights and approval status beside each item. Audience Discovery #261 is a separate held workflow; submit no posts, payments or tests automatically."
+        ],
+        "points": [
+          "Practice — Produce a text-only concept matrix for The Empty Observatory: one hook about reopening a forgotten sky, one alternate hook about keeping a promise, and two layout hierarchies with the same approved story facts. Choose one action for a student, producer or viewer. Check the thumbnail and slide before proposing production.",
+          "For a small audience feedback exercise, record actual opt-in observations separately from hypotheses and avoid interpreting a sample as a market guarantee. Verify the source revision and original caption; preserve approved materials until a separate explicit decision."
+        ]
+      }
+    }
+  ]
+}

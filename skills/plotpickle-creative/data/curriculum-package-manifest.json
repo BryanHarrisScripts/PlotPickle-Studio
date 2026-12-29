@@ -44,9 +44,9 @@
     },
     "world": {
       "file": "world.json",
-      "sha256": "5d3efed23ca959c3a71e96bad41e5b76b0e98ca61a9bac16c6b8456331c6135c",
-      "gitBlobSha1": "5de96caac66896ebf3e96a77a5a51af2202f04a7",
-      "sizeBytes": 42012,
+      "sha256": "4e49d8bc6c9ffd5c47d01e7ed11fc8d31d86a80414c44e008a14c11031712ca3",
+      "gitBlobSha1": "936dd4250f9f3a1d66cf005465f64f7981306f6f",
+      "sizeBytes": 43540,
       "lessons": 5,
       "sources": 4,
       "curationStatus": "source-imported"
@@ -71,9 +71,9 @@
     },
     "visual-storytelling": {
       "file": "visual-storytelling.json",
-      "sha256": "0646e1308c64b0a91ae55a6e0a6275b795325953c1b853f5bddf13fa4890760f",
-      "gitBlobSha1": "cfae0baccd7614e07f97ff379476cc8c834ee647",
-      "sizeBytes": 99256,
+      "sha256": "e9b9d698b4d5c7190e8deb5d334151386b767f3c55e9155c32440300825ffdbc",
+      "gitBlobSha1": "9cc0802e2ee8bfb0af8d66574fe8e5545cb88563",
+      "sizeBytes": 102145,
       "lessons": 7,
       "sources": 6,
       "curationStatus": "source-imported"
@@ -107,9 +107,9 @@
     },
     "collaboration": {
       "file": "collaboration.json",
-      "sha256": "13c3f288ee6cb23242349ed42c69e3f3294d99eb87c10e909b74d993ba495a5e",
-      "gitBlobSha1": "1aa4f0b33704a95569940ec57cc5d612c8fab907",
-      "sizeBytes": 211349,
+      "sha256": "2483903d26d5aea7d71a7192ba48e1c4e5d895f48198778298804768bac397ff",
+      "gitBlobSha1": "b90c0e19d45f2b3b0ff032436055b032e2ef1c5f",
+      "sizeBytes": 212882,
       "lessons": 12,
       "sources": 18,
       "curationStatus": "source-imported"
@@ -143,9 +143,9 @@
     },
     "writing-craft-lab": {
       "file": "writing-craft-lab.json",
-      "sha256": "9505bbc82a22a95121b864f8720ed17aa7812ba429c6ff18a615b76b44219033",
-      "gitBlobSha1": "8c37040ab8eb3d4db4f1ee26ad11247188bb3332",
-      "sizeBytes": 73983,
+      "sha256": "98a908b923f914c5dd2e6c5f502140868868a8b23cc7acb551f60c31255106c2",
+      "gitBlobSha1": "c7e11c26eacb34ba90c467fd72125a7777cc1f29",
+      "sizeBytes": 81684,
       "lessons": 8,
       "sources": 2,
       "curationStatus": "cinematic-supplements-candidate-local-tested"

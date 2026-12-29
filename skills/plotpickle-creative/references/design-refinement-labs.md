@@ -1,0 +1,19 @@
+# Design refinement — five workstreams (Issue #262)
+
+Use the existing approved surfaces and skills. This is an optional original coaching companion, not a new skin, tool, provider, permission, lesson number, or replacement for Creator Control. General design research inspiration: [burconsult/Design-Library](https://github.com/burconsult/Design-Library), Issue #262. No upstream copy, code, assets, or runtime dependency.
+
+Read the canonical `../data/design-refinement-labs.v1.json` and select only the relevant lens. For Learn, use existing #43 (accessible workflow), #37 (visual hierarchy), #39 (character/world geography), #78 (motion and timing), #110 (pitch promotion). Keep the existing #17 look recipes, Motion/Sound/Editing labs, and all 24 StoryMap book links unchanged. These are optional sections; do not count these as new lessons. #239, #253 and #261 remain distinct and their held implementation is not authorized by #262.
+
+## Shared fictional practice: The Empty Observatory
+
+For this fictional source only, Imani must choose between opening an abandoned observatory's roof hatch and protecting a telescope. One knitted glove (left hand), chart tube, desk by east exit, telescope fixed to west plinth. The exact fixture is a proposed planning case, not a saved PPF or proof of a completed film. Plan a 72-frame sequence at 24 fps; keep [0,24), [24,54), [54,72) contiguous. 24 Blocks are scaffold only. Choose one lens at a time. First ask what Bryan or the student wants to test. Offer a single small recommendation, original exercise or read-only critique; request separate permission before treating any proposal as an authored selection.
+
+| Lens | Keep | Check | Evidence and handoff |
+|---|---|---|---|
+| Workflow | Approved Skin V2 Home, grouped native views, Skin V1 child layout | current task, focus, selection, status, user consent, narrow widths, actual request counts | record observed clicks and median/range; preserve exact pin and draft; a conceptual mockup is not production |
+| Visual hierarchy | Approved visual identity, palette and typography | primary visual event, contrast (when known), crop, thumbnail, hierarchy | compare two original layouts against one intention, choose at actual destination size; no new style system |
+| Character/world | approved reference identity, wardrobe, props, geography | aligned four views; same scale, baseline, asymmetry; actor path, axis, exits, camera/light anchors | disclose missing reference; draw a proposed not measured diagram; compare two motivated lights without invented measurements |
+| Motion/timing | approved shot, source and edit scope | anchor/reveal/hold, readable start/end, [start,end) exact frames, static alternative | no generation, media change, auto trim, provider or unsupported playback claim; reduced motion is UI access, not a filmmaking rule |
+| Pitch | approved title, premise, stakes, source and rights | portrait/landscape/mobile readability, caption, same story facts and one intended action | clearly mark concept vs approved still, never fabricate audience metrics/screenshots/testimonials or post; #261 remains separate |
+
+Use exact authorized story source and revision when available; do not read or use real projects for fixture QA. Select current source/Block/Mini-Block before critique and independently reverify the pin. Changes to story choices, shot approval, reference assets, draft, source or timeline always remain separate explicit creator decisions. Preview and planned results are not completed outputs. Follow OpenAI-first media; if no suitable capability, report unavailable, no charge or substitute. The fictional workflow audit in `../../plotpickle-studio-design/references/design-refinement-qa.md` is read-only design planning; owner approval and signed-in acceptance precede changes to any locked surface.

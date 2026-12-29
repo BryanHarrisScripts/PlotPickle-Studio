@@ -9,6 +9,8 @@ ChatGPT remains the creative workspace; this is a **Storyboard → Production De
 
 Read `references/poster-workflow.md` and the specific mapped lessons in `references/curriculum-poster-map.json`. Before citing or using archived teaching, run `python3 ../plotpickle-creative/scripts/curriculum-bridge.py verify` and confirm `completeSnapshotVerified: true`; retrieve full lesson sections via `curriculum-bridge.py lesson`. The mapped lessons contain relevant marketing language, not a separately verified "marketing skills course." The poster map preserves historical references; it is not the current catalogue count. An attribution URL documents provenance, not permission to reuse. Keep historical sources, proposals and actual user decisions distinct. Recommended lenses: The Pitch (#1), Loglines (#15), Mood and Visual Language (#16), Concept Art and Storyboard (#17), Pitch/Audience Language (#42), and Ownership/Rights (#46).
 
+For PickleArt/Posters, offer the optional [Audience Discovery Lab](../plotpickle-creative/references/audience-discovery-lab.md) in Learn #110 when the creator requests campaign learning. Compare one accessible thumbnail or caption variable while preserving the story promise, approved rights and asset status. No fabricated audience results, automatic generation, posting or outreach.
+
 ## User experience
 
 Show **Create Poster**, **Generate Social Set**, **Create Campaign Pack** as actions. Guide selection of actual project (when available), poster type (official/key art, teaser, character, ensemble, scene, world), audience and approved creative identity. Offer title, tagline, optional logline, release text and CTA; fill unknowns with editable proposals rather than inventing facts. Always specify whether copy is draft or approved. Distinguish a tagline from a screenplay logline; do not write marketing copy into screenplay scenes. Encourage factual, non-spoiler, audience-focused copy and rights checks before publication.
@@ -31,3 +33,5 @@ Use `schemas/poster-campaign.v1.schema.json` for campaign brief input and `schem
 ## Acceptance
 
 Run `python3 scripts/test-poster-pack.py`. Confirm four stable dimensions and filenames, immutable plan outputs, explicit `planned` states, failure on missing/wrong-size/corrupt assets, source SHA mismatch failure, and no overwrites. Verify curriculum reference IDs/sections against the actual embedded lesson text and run its independent verification. A passing local helper test is not evidence that images were generated, approved, uploaded, or retained in a project.
+
+For optional #262 design-refinement coaching, read [plotpickle-posters design-refinement companion](../plotpickle-creative/references/design-refinement-labs.md). Select the relevant original exercise; keep creator control and approved source/visual identity. No automatic generation, saving, publishing, or protected interface changes.
