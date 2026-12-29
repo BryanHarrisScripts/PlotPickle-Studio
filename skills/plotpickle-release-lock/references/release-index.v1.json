@@ -1,6 +1,6 @@
 {
   "schema": "plotpickle.engineering.release-index.v1",
-  "currentVersion": "3.1.15",
+  "currentVersion": "3.1.16",
   "storagePolicy": {
     "customArchivesPerRelease": 0,
     "bundlePrivateProjectAssets": false,
@@ -3219,6 +3219,67 @@
         }
       },
       "recordDigest": "8d3c55c93d99f948a051d31b3f6f7fdf5ae4c738d05d0187e043e49b8b2e3ecd"
+    },
+    {
+      "surfaceLockRefs": [
+        "PP-SKIN-V2-HOME-LOCK-2026-12-11-02",
+        "PP-SKIN-V1-STORYBOARD-APPROVAL-2026-11-09-01"
+      ],
+      "patternRefs": [
+        "skills/plotpickle-release-lock/references/system-health.md",
+        "skills/plotpickle-skin-v1/SKILL.md",
+        "skills/plotpickle-studio/references/native-studio-v3.md",
+        "skills/plotpickle-studio-design/references/loaded-story-design.md",
+        "web-components/native-studio/story-intake.mjs",
+        "web-components/native-studio/library-display-preferences.mjs",
+        "web-components/native-studio/studio-design-overlay.mjs",
+        "web-components/native-studio/integrated-learn-overlay.mjs",
+        "web-components/native-studio/learn-action.mjs",
+        "web-components/native-studio/knowledge-retrieval.mjs"
+      ],
+      "inventionRefs": [],
+      "patentFilingRefs": [],
+      "version": "3.1.16",
+      "state": "LOCKED",
+      "checks": {
+        "unit": true,
+        "integration": true,
+        "preservation": true
+      },
+      "sourceFingerprint": "6cd2113b3d690d5abac4cc4ab8df3cfa7f35daae2197d88f94171750b96e06cf",
+      "testedPanelSha256": "286d08e1c9429b222eb2a5ded8a5a73f0595e8688ca3c98e6ce562b6ab2218fc",
+      "change": "#294 Learn in Action. Shared retrieval for Learn and Elara. Optional Block and revision verification. No automatic sending, project changes or inferred use.",
+      "ownerReleaseApproval": true,
+      "rollbackRef": "Studio 3.1.15 Site v45 source 213a91db1a52b5d788844ce89fc261b622e3a994, website v230 source 1f0cd2d25b25ce5f004dec221eacb31f6adbaf77, v3.1.15-preview.1, installed release splugrel_6b33d346885c819184caefe4339f5c97.",
+      "deploymentVerified": false,
+      "evidence": "Tested a275a36d0b92510f7f5050f625e9c94a80c1f2ef. Native 127, clean host 39, staged host 10 and preference 2 pass. Owner-private QA 38ac5c9560c31ec374734f674da43c66fc5540af, signed-in Chrome fresh chat invocation. Lesson 84 retrieval and unsent prompt, fictional Block 10 via lesson 105, stale refusal. Direct QA URL opened plugin details. No production or physical device acceptance inferred. Owner approved 3.1.16 conditional on gates.",
+      "acceptance": {
+        "browser": {
+          "status": "Unverified",
+          "expected": "Verify actual browser Studio 3.1.16, Home, Learn in Action, references, unsent prompt and scoped rejection."
+        },
+        "desktop": {
+          "status": "Unverified",
+          "expected": "Verify actual desktop Studio 3.1.16, Home, Learn in Action, references, unsent prompt and scoped rejection."
+        },
+        "mobile": {
+          "status": "Unverified",
+          "expected": "Verify actual mobile Studio 3.1.16, Home, Learn in Action, references, unsent prompt and scoped rejection."
+        },
+        "learn": {
+          "status": "Unverified",
+          "expected": "Preserved 68 studies, 116 lessons and 17 topics, 340 records and 339 distinct."
+        },
+        "distribution": {
+          "status": "Unverified",
+          "expected": "Merged release source, public tag, four exact assets, website and README."
+        },
+        "identity": {
+          "status": "Unverified",
+          "expected": "Same existing app/plugin and audience; original projects, registry and media unchanged."
+        }
+      },
+      "recordDigest": "a3bf0018a3c60b384e82b1ede716d7502fdaf51eb8ecf4727e683a67df471230"
     }
   ]
 }
