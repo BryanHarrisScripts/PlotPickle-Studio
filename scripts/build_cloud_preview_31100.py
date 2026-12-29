@@ -14,6 +14,48 @@ BASE='3.1.9'
 BASE_COMMIT='30b9e9e32f4f4fbcf973157097285c664fef099d'
 NATIVE=ROOT/'web-components/native-studio'
 OUT=ROOT/'dist'
+# Exact reviewed source b0b31fd; no unrelated package mutations.
+AUTHORIZED={
+  "skills/plotpickle-animation-motion-v1/SKILL.md": "7c8fcb013f8925a239ad1f3eed358e9f93a30a5d957e08cf715d58258750ab27",
+  "skills/plotpickle-assets/SKILL.md": "24113894fd74e455132188ad60ad89a803e767cce66df24b650a4f33dc1954b8",
+  "skills/plotpickle-character-psychology/SKILL.md": "9e013c8f240a262d34e819fdbcbeab3494ca781612bbc4456cda05fd943e6ade",
+  "skills/plotpickle-cinematographer/SKILL.md": "84f6e5599f7ba7a4b56cfb1022c3906685c56d1b6816e9829f07f44ec9ed877f",
+  "skills/plotpickle-continuity/SKILL.md": "06f2c03d24253928c39d2ca6076b24b43adb9b67ca0f449e77feaa01fda1c739",
+  "skills/plotpickle-creative-editor/SKILL.md": "8734e7e587ec28bc5aba04ffe43215491b084a1565a4e9e552f35dea15e411ff",
+  "skills/plotpickle-creative-reviewer/SKILL.md": "d9c7d572f3706e9b06a36f037217299f6f59bc88a1addc5bc4adeb32b317a6f8",
+  "skills/plotpickle-creative/SKILL.md": "c0c8cafe331d17b6dd7350d96e7c7babc890bd13a4d7319aaa0e2bb65b9062df",
+  "skills/plotpickle-creative/data/cinematic-look-recipes.v1.json": "a23a20cdaa27b228a2490870a7faa6c1921d699ed531f20f8974758d47cd9403",
+  "skills/plotpickle-creative/data/curriculum-index.json": "92d45b91675f5f05ed79e4af92ec5813c654e2df27f2f368edbcfab11981292f",
+  "skills/plotpickle-creative/data/curriculum-package-manifest.json": "ea7e8c322f590cdca162019a673a818bb92889c55c197f97db25d75eb7af981b",
+  "skills/plotpickle-creative/data/evening-benchmark-learning.v1.json": "9f3e4b1de8b2f52fcaf8f67a03259e874fb855ec7094387c9a49635f278a90ed",
+  "skills/plotpickle-creative/data/learn/visual-storytelling.json": "33d96e0ff5d8a4cd3bc41bc9d20a1239f73592427e27ccf75804e6dd4d94e424",
+  "skills/plotpickle-creative/data/learn/writing-craft-lab.json": "73acc23f8eb5b8685f3c1efc28217058e6477a9f1fd5633a5fe677ee39b31440",
+  "skills/plotpickle-creative/references/cinematic-look-lab.md": "40f6bd3b5856da7299ea3c575a244976c9bb9b7eb22860719356d55c79004e41",
+  "skills/plotpickle-creative/references/evening-benchmark-creative-practice.md": "92567a49eaade200645091eb4b9937c74111a7f8860477fb626be36728abb418",
+  "skills/plotpickle-creative/references/overnight-benchmark-2026-12-28-evening-studies/01-sound-of-metal.md": "5d9e3d6f8298139099bf3052245c18fcb3caa177d3ec1d1cd7c4ec6601fd39d5",
+  "skills/plotpickle-creative/references/overnight-benchmark-2026-12-28-evening-studies/02-nope.md": "ed5a1cfebd536013c1cca63804675055262175aad57b904ac06ef4118b24e3e4",
+  "skills/plotpickle-creative/references/overnight-benchmark-2026-12-28-evening-studies/03-aftersun.md": "3bc724a521e8f7a778f7392f714bfc3716155f7b9f60bd67c22dc78f1e023f17",
+  "skills/plotpickle-creative/references/overnight-benchmark-2026-12-28-evening-studies/04-september-5.md": "20c9d1637463771980e4fddf42c55777e5eba5904c897b81016e18fb940d0040",
+  "skills/plotpickle-creative/references/overnight-benchmark-2026-12-28-evening.md": "b546b511ceb84217c87cc92cfa94440b4daaea15570183eb3025a8dedc160337",
+  "skills/plotpickle-creative/references/overnight-benchmark-index.md": "16db5d6b4333052aefbbf7fd02316e8b51b790fdf5fdc7d329ca2b862b87e1d0",
+  "skills/plotpickle-creative/references/production-craft-labs.md": "9a1fac33fe0ce6f2033f3e329a14041320c43a03895d13514587fa90178f9cdd",
+  "skills/plotpickle-creative/references/screenplay-craft-calibration.md": "595a4f246a25c13102e4d35753445266aafef88f78be1871d1279cfbfb0c6883",
+  "skills/plotpickle-dialogue-shape/SKILL.md": "ef8c8953d4b1045781af4e98e2f5a5f788bda03edc536771a444005f2c27af8f",
+  "skills/plotpickle-director/SKILL.md": "a32db4da8c6ffb703e4b43fb4b6172050087a1058c4b7e8c005b9b7ffb5db83f",
+  "skills/plotpickle-editor/SKILL.md": "7be04964bfebe21519b231e38c99c7d4a1e49fc6705928e34183c904c5c481c0",
+  "skills/plotpickle-elara/SKILL.md": "020eb78d9cf289411866a73929c572240892a7a18c780d3696252be8d8cb5755",
+  "skills/plotpickle-produce/SKILL.md": "1958b571facfc19b930095994c4aaa2379e0973c789d3b989356e0fc247193c8",
+  "skills/plotpickle-writer/SKILL.md": "d2aaca309e8e90d704deadfbd95abf5063e453fb67069820db77104388fc936d"
+}
+ADDED=set([
+  "skills/plotpickle-creative/data/evening-benchmark-learning.v1.json",
+  "skills/plotpickle-creative/references/evening-benchmark-creative-practice.md",
+  "skills/plotpickle-creative/references/overnight-benchmark-2026-12-28-evening-studies/01-sound-of-metal.md",
+  "skills/plotpickle-creative/references/overnight-benchmark-2026-12-28-evening-studies/02-nope.md",
+  "skills/plotpickle-creative/references/overnight-benchmark-2026-12-28-evening-studies/03-aftersun.md",
+  "skills/plotpickle-creative/references/overnight-benchmark-2026-12-28-evening-studies/04-september-5.md",
+  "skills/plotpickle-creative/references/overnight-benchmark-2026-12-28-evening.md"
+])
 def digest(b):return hashlib.sha256(b).hexdigest()
 def base_files(published):
     evidence=strictly_json((ROOT/'releases/3.1.9-preview/preview-evidence.json').read_bytes())
@@ -27,11 +69,10 @@ def base_files(published):
 def assemble(published,locked=False):
     sync_looks(True);sync_evening(True)
     files=base_files(published)
-    changed=set(subprocess.check_output(['git','diff','--name-only',BASE_COMMIT,'--','skills'],cwd=ROOT,text=True).splitlines())
     with ZipFile(published/'PlotPickle-Studio-3.1.9.zip') as old:
         old_names={n for n in old.namelist() if n.startswith('skills/')}
         names=tracked_skills()
-        require(old_names<=names and all(n in changed for n in names-old_names),'Unexpected skill ownership')
+        require(names==old_names|ADDED,'Unexpected skill ownership')
         require(sum(n.endswith('/SKILL.md') for n in names)==51,'Skill count drift')
         prior=strictly_json(old.read(LEDGER))['releases'];current=strictly_json((ROOT/LEDGER).read_bytes())['releases']
         if locked:
@@ -40,7 +81,7 @@ def assemble(published,locked=False):
         else:require(current==prior or (current[:-1]==prior and current[-1]['version']==VERSION),'Ledger drift')
         for n in names:
             raw=(ROOT/n).read_bytes()
-            if n not in changed and n!=LEDGER:require(raw==old.read(n),'Unexpected unchanged skill bytes '+n)
+            if n!=LEDGER:require(digest(raw)==AUTHORIZED[n] if n in AUTHORIZED else raw==old.read(n),'Unexpected skill bytes '+n)
             files['skills-overlay/'+n]=raw
         cate=old.read('skills/plotpickle-creative/data/educational-screenplay-inventory.v1.json')
         require(cate==(ROOT/'skills/plotpickle-creative/data/educational-screenplay-inventory.v1.json').read_bytes(),'Catalogue drift')
