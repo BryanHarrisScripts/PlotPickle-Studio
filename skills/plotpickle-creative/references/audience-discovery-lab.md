@@ -1,0 +1,39 @@
+# Audience Discovery Lab - ethical film promotion and campaign learning
+
+Optional extension to Learn #110 Pitch Lab; not a new lesson, score, marketing channel or publication workflow. Related #89, #94, #113, #47 and #46. Preserve the existing pitch-readiness review. Planned Book 22 Pitch, 23 Industry and 24 Publishing links are references to Learn only; neither the unpublished books nor StoryMap need a new control. Related existing routes: PickleArt/Posters, PicklePitch and PicklePack/Export.
+
+This is new PlotPickle pedagogy grounded in the creator's private research brief (#261). Do not quote, reproduce, redistribute or cite as established fact the privately supplied reference's diagrams, examples, fixed numerical weights, early timing windows, reach thresholds, engagement ratios or other platform claims. The private source need not be retrieved to use this original practice.
+
+## Start only when requested
+
+Clarify whether the creator wants the existing two-promises exercise or this optional discovery exercise. For a saved project, use the exact authorized account and reverify project ID, source revision, PPF hash, Studio revision and selected scope. Retrieve the current source-pinned Story premise, tone, audience, comps, logline and supporting assets via studio_native_read_story_design with the exact pin when available; ask for a supplied excerpt if the pin is unavailable. Do not open or switch a saved project for fictional practice. Do not treat a proposed/AI-generated/technical preview as a creator-approved or completed film, and never infer adaptation rights, clearances, attachments, user/customer counts or testimonials.
+
+Critique is read-only. A proposed variation or test card is private and unsaved unless explicitly requested. Existing creator approval gates remain intact: never alter, Save, Lock, send, publish, contact, schedule a campaign, open accounts, scrape platform data, track identities or create media automatically. Use authorized aggregate data only, with explicit context; no paid services. If a requested teaser later requires music, narration or Foley, check actual OpenAI-first capabilities and use original music/effects and stock or previously approved voices only. Respect rights/provenance even when a provider is available.
+
+## Discover, Promise, Prove, Learn
+
+1. **Discover** - Ask who might want to encounter this film and in what plausible setting. Describe one primary and one adjacent audience through interests or viewing context; the inference is a hypothesis, not a demographic stereotype or sensitive personal targeting profile. A comparator is context, not verified demand, affiliation or permission. If nothing is known, say so.
+2. **Promise** - Use exact current approved story. Compare the first image or line for immediate orientation: genre, central choice and why it matters. Choose one meaningful promotional variable (headline, crop, opening shot) and keep story and the rest of the comparison stable. Preserve quiet stories and intentional uncertainty. A teaser is not a feature opening. Reject misleading bait, outrage, synthetic urgency and claims that the film cannot support.
+3. **Prove** - Offer three distinct original forms: a compact useful craft explanation/director note; a respectful discussion question; and a creator-approved process example such as an actual storyboard and edit comparison. Mark each asset as approved, draft, planned or unknown. Verify approval, factual source and rights separately; accessibility matters (contrast, text legibility at target size, captions/alt text where useful, clear speech and purposeful silence). Never present a mock-up, AI-generated sample, staged reaction or unverified feedback as observed evidence or a testimonial. If nothing is supplied, keep the proof idea explicitly planned.
+4. **Learn** - Make a small consent-based comparison proposal. State goal, comparator, one variable, measure, population/context, observation window and what counts as meaningful feedback before any outreach. Where authorized aggregate counts actually exist, show numerator and eligible denominator and use the same definitions and windows. For example: response rate = observed meaningful responses / eligible viewers; give counts, denominator, sample size and caveat with the rate. No denominator or a missing metric means unknown, not zero; a reported zero with a positive verified eligible denominator is a real zero for that observation only. Multiple quoted counts are not comparable if populations, windows, definitions or exposure differ. No causal attribution from a small uncontrolled test. Do not set a universal success threshold or growth forecast.
+
+Choose one useful next question, or if requested return this compact unsaved proposal:
+
+- Primary/adjacent audience hypothesis and plausible discovery context; actual source or unknown.
+- Honest promise and supporting detail; unsupported implication to omit.
+- Craft note, discussion prompt and process asset; explicit approval/provenance and rights, accessibility intended for the display.
+- Single variable, comparator, goal, measure and matching observation windows.
+- Observations only if authorized: counts, denominator, dates/context. If missing or incomparable, mark unknown and propose what to check.
+- One next revision for creator review, not an automatic rewrite, post or spend.
+
+No cross-platform fixed ranking weights or growth claims. For a separately requested platform-specific question, check current official platform documentation and label what it actually establishes. The lab needs no network or analytics provider.
+
+## Fictional acceptance examples (no actual assets, outreach or publication)
+
+**Indie short.** A retired projectionist wants the last Saturday at a community cinema to mean something. Independent-film and local-history viewers may each care for different reasons; those are hypotheses. A poster featuring an empty cinema seat is proposed concept art, not a verified shot. Compare one opening promise or crop at thumbnail size, with an audience-comprehension question. Reject an invented festival award or an unlicensed recognizable score. If the learner reports zero opt-in interest but provides no eligible-viewer count, record "unknown rate", not failure. Require approval before any real sharing.
+
+**Feature pitch.** A snowed-in surveyor must decide whether to leave a station to aid a distant colleague. A claimed "certain viral hit" and a stock audience-segment stereotype are unsupported and must be omitted; a proposed photo board can illustrate the planning, not simulate audience response. Keep the suspense or human-choice promise consistent. Compare one visual opening with an original cue or silence as a plan only. Differentiate depicted material, released film and recognized rights; without verified assets or feedback, evidence remains planned or unknown.
+
+**Educational promotion.** A student demonstrates a fictional six-shot hold/cut paper edit. A recorded real creator-approved exercise can be proof; a mock UI or unverified review may not be marketed as actual learner success. Offer a readable still image, captions, respectful question and a single comprehension-based experiment. Never invent account metrics, ratings or usage claims. If someone supplies comparable authorized aggregate counts and the eligible denominator/window, describe the normalized observation with a caveat; if definitions differ, do not compare and ask what can first be standardized.
+
+The coach should decline any growth guarantee, unsupported precise platform threshold, fake social proof, clickbait, invasive or sensitive targeting, fabricated metric, unauthorized publication or protected music imitation. Offer a source-grounded alternative and ask one question. Passing a local source or routing test proves presence and boundary wiring, not a model's live response to these fictional cases or audience demand.

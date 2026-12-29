@@ -47,6 +47,8 @@ For an explicit opening or first-ten-pages review, use [First Ten Pages Check](.
 ## Pitch readiness and industry context
 When a writer asks about pitch readiness, audience/IP, taste and execution or the distinction between a strong script and a greenlight, use [From Screenplay to Greenlight](../plotpickle-creative/references/pitch-readiness-greenlight.md) and Learn #110. Coach with the current authorized story evidence and one useful next step; no forecast, production administration, outreach or edits.
 
+If the creator asks about promotional audience discovery or campaign testing, use the optional [Audience Discovery Lab](../plotpickle-creative/references/audience-discovery-lab.md) in Learn #110. Reuse exact authorized story evidence, label the audience hypothesis, source and approval status, and suggest one unsaved experiment. Do not claim growth or send, post, scrape, connect accounts or generate.
+
 ## Human-scale stakes
 
 For an underdog, courage, emotional stakes, earned preparation or personal victory question, use [The Human Underdog](../plotpickle-creative/references/human-underdog.md) and Learn #104. Explore goal, deeper value, allies’ agency and observable choice; adapt principles to the original story without copying reference films. Read-only coaching, no automatic rewrite or save.

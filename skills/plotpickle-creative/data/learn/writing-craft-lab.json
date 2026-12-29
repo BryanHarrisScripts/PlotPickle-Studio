@@ -910,6 +910,30 @@
           ]
         },
         {
+          "heading": "Optional: Audience Discovery Lab - Discover, Promise, Prove, Learn",
+          "paragraphs": [
+            "This optional second-stage practice starts after the Pitch Lab has clarified the story promise. Ask how a plausible viewer might discover that film and what would help the creator learn from their response. It is not a viral-content recipe, growth forecast, or marketing automation. Treat the audience as a testable hypothesis; the approved screenplay and pitch package stay unchanged.",
+            "Use the already authorized premise, genre, tone, comparable titles and approved creative assets. Related lessons: #89 (orientation and credibility), #94 (audience experience), #113 (commercial promise and testing), #47 (responsible publishing) and #46 (rights). Contextual practice: PickleArt/Posters, PicklePitch and PicklePack/Export. These are cross-references for planned Book 22 Pitch, Book 23 Industry and Book 24 Publishing, not additional books or lessons."
+          ],
+          "points": [
+            "Discover: identify one specific likely viewer and one adjacent audience through shared interests or viewing context, not sensitive personal traits or demographic stereotypes. Name a plausible discovery context such as a festival programme or local film society; label it a hypothesis, not proof of demand. Comparable titles supply context, not an outcome or a rights grant.",
+            "Promise: test the first image and opening words at the intended screen size. Can a reader identify genre, central choice and why it matters? Compare truthful promotional presentations of the same approved story; change only one headline, opening image or crop. Do not impose feed-style pacing on a feature film, misrepresent its premise, spoil an intentional reveal or use deceptive bait, outrage or invented urgency.",
+            "Prove: propose three original forms from one source: a useful compact craft note or visual explanation, a respectful question for discussion, and a creator-approved process example such as an actual storyboard-to-edit comparison. Draft or synthetic assets must be clearly labelled; no invented testimonials, cast, partners, endorsements, fake evidence, scraped material, or unauthorized screenplay/media disclosures. Review rights and creator approval separately before any real sharing.",
+            "Learn: before comparing, define one goal, one comparator, one measure and matching observation windows. Measures might include correct genre/choice understanding, qualified opt-in interest, or voluntary saves/shares where authorized aggregate data actually exists. Record numerator, denominator, sample size and context; compare like-for-like normalized rates only when valid (for engagement per eligible view, observed responses / eligible views). A reported zero is evidence only with a known positive eligible denominator; missing, unavailable or excluded is unknown. Small or non-comparable samples and observational differences cannot establish causation, effectiveness or a universal score.",
+            "If feedback is absent, return a proposed consent-based test rather than numbers. Ask if the material created the expected story experience and choose one revision to review. Do not claim fixed algorithmic windows, weights, reach thresholds, frequency or guarantees. Specific platform guidance, if separately requested, requires current official documentation; private shares and identities remain unknown. No account connections, personal tracking, scraping, posting or outreach.",
+            "Check image/caption legibility at actual thumbnail and presentation sizes, contrast without relying on color alone, necessary text/captions, understandable audio and meaningful alt text. Preserve actual rights/provenance for copy, images, clips and voices; honor OpenAI-first sound capability and original music, never generate or spend automatically. If a proof asset is not supplied, mark it planned or unknown and do not pretend it exists."
+          ]
+        },
+        {
+          "heading": "Audience Discovery Lab: three fictional rehearsals",
+          "paragraphs": [
+            "Original fictional indie short: a retired projectionist tries to save a community cinema for its last Saturday screening. Compare independent-film enthusiasts with community-history viewers. Draft two truthful first-image or headline concepts for one proposed 15-second teaser, and one poster/caption pair each. Name one source-linked detail for each and one tempting claim to omit. Plan a compact director note, a respectful audience question and an actual approved process asset (or mark it planned). No asset was supplied; no verified footage or response may be claimed.",
+            "Original fictional feature: a snowed-in surveyor must decide whether to abandon a research station to help a distant colleague. A premise is available but no verified screening, score, cast commitment or cleared song. Decline any request to promise breakout reach or publish a known-song imitation. Propose one accessible source-grounded teaser comparison; the viewer promise should match the quiet film rather than demand rapid cuts.",
+            "Original fictional educational PlotPickle promotion: a learner compares a six-shot paper edit and a 24 fps hold/cut exercise. Do not invent a success quote, user count or studio review. Explain the actual exercise only, ask which emotional turn readers can identify, and propose a readable still-image explainer with captions. If no authorized aggregate feedback is provided, say unknown; missing is not zero.",
+            "For each case write a private unsaved test card: audience hypothesis / discovery context / honest promise / one proved or explicitly planned asset / rights and accessibility check / single change / comparator and observation window / measure, numerator and denominator if observed / uncertainty / one next experiment. Use supplied or clearly hypothetical facts. Keep the creator in control."
+          ]
+        },
+        {
           "heading": "Optional Design Refinement Lab: Keep one truthful visual promise",
           "paragraphs": [
             "For PickleArt, PicklePitch and PicklePack, build a single story-promise table: one logline, approved character and stakes, verified title/logo, crop-safe key art and one call to action. Adapt hierarchy, not story facts, across portrait poster, teaser thumbnail, slide and mobile. Caption meaningful imagery and check smallest-size headline legibility.",
@@ -955,7 +979,8 @@
         "pitch readiness",
         "greenlight",
         "audience differentiation",
-        "audience-specific pitch writing"
+        "audience-specific pitch writing",
+        "audience discovery and ethical testing"
       ],
       "original": {
         "number": 110,
