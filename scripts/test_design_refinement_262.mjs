@@ -3,7 +3,7 @@ import {createStoryMap,bookLinks,mapStyles} from '../web-components/native-studi
 import {DESIGN_REFINEMENT_LABS,PRODUCTION_CRAFT_LABS,CINEMATIC_LOOK_LABS} from '../web-components/native-studio/integrated-learn-lessons.mjs';
 import {augmentIntegratedLearnPanel,withProductionCraftSection} from '../web-components/native-studio/integrated-learn-overlay.mjs';
 import {augmentNativePanel} from '../web-components/native-studio/wardrobe-native-overlay.mjs';import panel from '../web-components/native-studio/native-panel.mjs';
-const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');const canon=JSON.parse(read('skills/plotpickle-creative/data/design-refinement-labs.v1.json'));const baseRead=p=>execFileSync('git',['show','4da49677ca65fe34a5ee29b4d682e5e76c94eb39:'+p],{encoding:'utf8'});
+const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8');const canon=JSON.parse(read('skills/plotpickle-creative/data/design-refinement-labs.v1.json'));const baseRead=p=>read(p.startsWith('skills/')?'dist/baseline/skills-overlay/'+p:p.replace('web-components/native-studio/','dist/baseline/runtime/native/'));
 const render=augmentIntegratedLearnPanel(augmentNativePanel(panel));
 test('five labs in existing lessons and exact native projection; no existing lesson overwritten or duplication',()=>{
  assert.equal(canon.labs.length,5);assert.equal(Object.keys(DESIGN_REFINEMENT_LABS).length,5);assert.equal(Object.keys(CINEMATIC_LOOK_LABS).length,1);assert.equal(Object.keys(PRODUCTION_CRAFT_LABS).length,3);
