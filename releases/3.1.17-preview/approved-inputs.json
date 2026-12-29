@@ -11,7 +11,7 @@
     ".codex-plugin/plugin.json": "8a47af6b8822a0a1028184874c94c5b429b27727fdf670f406bfd8f08fa7a115",
     "plugin.json": "e570a0d3ae2e2ad76180d27a0147550d88e268a6a760aec449e9399a5af963a3",
     "releases/3.1.17-preview/cloud-setup.md": "51fc76374f6194f16d3b3aea7de81f0156cbcc7cd15aa66065376dd8ea860c17",
-    "web-components/native-studio/control-shell.mjs": "a126038df236bceb4b682368a26c9499234e7dded2c76d4a7e2a72d1b8ba2db4",
+    "web-components/native-studio/control-shell.mjs": "1e3cf77ac66fbef4a2ba1cac9a19df7612f963f3f54715922d837a5426de3f8c",
     "web-components/native-studio/integrated-learn-overlay.mjs": "00a989a6d7260ab8203888b3a144080e0735c3054fb6328e55aa365b61683d64",
     "web-components/native-studio/knowledge-data.mjs": "4ea170163d243736e83ed26e8a54bf8f50f3a3db50a675c9ce3f67df01982d05",
     "web-components/native-studio/knowledge-retrieval.mjs": "dbd2c4176ce1b1711b76f978832e3669f7865a6da6b5f1deb238ec0f0263a239",
