@@ -75,16 +75,6 @@
   "hostedStudioVersion": "2.1.6",
   "loadedStoryGroups": [
     {
-      "label": "Develop",
-      "items": [
-        "Story",
-        "Structure",
-        "Bible",
-        "Treatment",
-        "Screenplay"
-      ]
-    },
-    {
       "label": "Design",
       "items": [
         "Lookbook",
@@ -92,6 +82,16 @@
         "Wardrobe",
         "World",
         "Storyboard"
+      ]
+    },
+    {
+      "label": "Develop",
+      "items": [
+        "Story",
+        "Structure",
+        "Bible",
+        "Treatment",
+        "Screenplay"
       ]
     },
     {

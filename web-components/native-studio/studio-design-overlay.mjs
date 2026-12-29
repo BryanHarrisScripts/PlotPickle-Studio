@@ -7,8 +7,8 @@ import {buildPrivateExportZip} from './private-export-zip.mjs';
 import {installContinueFilm,planFilmSegments} from './continue-film-overlay.mjs';
 
 export const studioDesignGroups=Object.freeze([
- ['Develop',['Story','Structure','Bible','Treatment','Screenplay']],
  ['Design',['Lookbook','Characters','Wardrobe','World','Storyboard']],
+ ['Develop',['Story','Structure','Bible','Treatment','Screenplay']],
  ['Make',['Motion']],
  ['Edit',['Editor','Voices','Foley','Music']],
  ['Share',['Posters','Pitch','Export']]
