@@ -1,6 +1,6 @@
-# PlotPickle Studio 3.1.17 candidate for review
+# PlotPickle Studio 3.1.17 owner-approved hosted Studio and developer preview
 
-Production remains on 3.1.15. The 3.1.16 candidate was not released. Control is navigation only. Audit, approvals and delivery checks are planned. In Workspace, Develop comes first, Make Voices is a temporary performance placeholder, Edit Voices retains the original route and Export retains the existing explicit delivery controls.
+The 3.1.17 candidate passed private signed-in QA and is release-authorized; actual production deployment and distribution are independently verified after publication. The 3.1.16 candidate was not released. Control is navigation only. Audit, approvals and delivery checks are planned. In Workspace, Develop comes first, Make Voices is a temporary performance placeholder, Edit Voices retains the original route and Export retains the existing explicit delivery controls.
 
 Open a Learn lesson and expand Learn in Action. Enter a craft question and choose Design, Develop, Make, Edit or Share. To check a story address, start in Storyboard, select a Block and open Craft Lab. Confirm the scope explicitly. A changed source requires a fresh selection.
 
@@ -10,4 +10,4 @@ The shared index uses [published evidence](https://github.com/BryanHarrisScripts
 
 Stable public 3.0.0 remains separate. Independent-account installation is unverified.
 
-[Cloud setup](cloud-setup.md) | [Candidate evidence](stage-evidence.json)
+[Cloud setup](cloud-setup.md) | [Candidate evidence](stage-evidence.json) | [Locked package evidence](preview-evidence.json)

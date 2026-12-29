@@ -6,8 +6,8 @@
     "SHA256SUMS.txt": "https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/v3.1.17-preview.1/SHA256SUMS.txt"
   },
   "candidate": "3.1.17",
-  "phase": "QA",
+  "phase": "LOCKED",
   "production": "3.1.15",
-  "publish": false,
+  "publish": true,
   "tag": "v3.1.17-preview.1"
 }

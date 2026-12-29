@@ -5,12 +5,8 @@ tag="v$version"
 if [[ "$GITHUB_REF_TYPE" == tag ]]; then
   tag="$GITHUB_REF_NAME"
 fi
-if [[ "$version" == "3.1.17" ]]; then
-  if [[ "$GITHUB_EVENT_NAME" != pull_request || "$GITHUB_REF_TYPE" == tag ]]; then
-    echo '3.1.17 is QA only. Publication requires a separate approved lock and exact locked build.' >&2
-    exit 1
-  fi
-  bash scripts/verify_candidate_31117_ci.sh "$EXPECTED_RELEASE_SHA"
+if [[ "$version" == "3.1.17" ]] && { [[ "$GITHUB_EVENT_NAME" == pull_request ]] || [[ "$GITHUB_REF_TYPE" == tag && "$GITHUB_REF_NAME" == "v3.1.17-preview.1" ]]; }; then
+  bash scripts/verify_release_31117_ci.sh "$EXPECTED_RELEASE_SHA"
 elif [[ "$version" == "3.1.16" ]] && { [[ "$GITHUB_EVENT_NAME" == pull_request ]] || [[ "$GITHUB_REF_TYPE" == tag && "$GITHUB_REF_NAME" == "v3.1.16-preview.1" ]]; }; then
   bash scripts/verify_release_31116_ci.sh "$EXPECTED_RELEASE_SHA"
 elif [[ "$version" == "3.1.15" ]] && { [[ "$GITHUB_EVENT_NAME" == pull_request ]] || [[ "$GITHUB_REF_TYPE" == tag && "$GITHUB_REF_NAME" == "v3.1.15-preview.1" ]]; }; then
