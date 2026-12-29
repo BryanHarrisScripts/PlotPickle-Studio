@@ -1,6 +1,6 @@
 {
   "schema": "plotpickle.engineering.release-index.v1",
-  "currentVersion": "3.1.10",
+  "currentVersion": "3.1.11",
   "storagePolicy": {
     "customArchivesPerRelease": 0,
     "bundlePrivateProjectAssets": false,
@@ -2932,6 +2932,64 @@
         }
       },
       "recordDigest": "7f3f98903afce5f1ebd6b9e39ab92082e95bb2c5feeef42d464380fbe88d737c"
+    },
+    {
+      "surfaceLockRefs": [
+        "PP-SKIN-V2-HOME-LOCK-2026-12-11-02",
+        "PP-SKIN-V1-STORYBOARD-APPROVAL-2026-11-09-01"
+      ],
+      "patternRefs": [
+        "skills/plotpickle-release-lock/references/system-health.md",
+        "skills/plotpickle-skin-v1/SKILL.md",
+        "web-components/native-studio/studio-design-overlay.mjs",
+        "skills/plotpickle-creative/references/short-form-story-practice.md",
+        "skills/plotpickle-creative/references/editorial-illustration-labs.md",
+        "skills/plotpickle-creative/references/film-performance-lab.md",
+        "skills/plotpickle-creative/references/shooting-ratio-coverage-lab.md"
+      ],
+      "inventionRefs": [],
+      "patentFilingRefs": [],
+      "version": "3.1.11",
+      "state": "LOCKED",
+      "change": "#274 short-form planning, optional continuity and preflight; #276 original twenty editing decisions; #277 film-performance interpretation; #278 shooting-ratio and coverage practice; #279 ten illustrative look families. #253 prior live handoff accepted by owner; no new path or duplicate window introduced. Retains 51 skills, 116 lessons, 17 topics, 162 bundled sources, 52 studies, 340 records (339 distinct).",
+      "checks": {
+        "unit": true,
+        "integration": true,
+        "preservation": true
+      },
+      "sourceFingerprint": "d84e80a160799942ded1b5fa5b3ce0275769e9daaa2847e1a076b51d19045342",
+      "testedPanelSha256": "678f34e98748738ddf358ff6f0fdaf69a52af6382f1e4157c9c734ff79d76f40",
+      "ownerReleaseApproval": "Bryan requested combined QA then promotion when green at 07:59 ET on Dec 29; explicitly replied passed, approved at 08:11 ET, and checkmarked the requested desktop/iPhone command-handoff acceptance. No Codex or provider fees.",
+      "rollbackRef": "Studio 3.1.10 Site v40 source d0009443c48d709cbeaffbea3a7ea5dad4ae1aa7; website v225 source 0236fa5a36352d1722c61ea5658f6615cdd5c7eb; GitHub v3.1.10-preview.1 and installed 3.1.10 retained.",
+      "deploymentVerified": false,
+      "evidence": "Exact tested candidate bdd6144fca0bdaf712ea19603044c11386fe043d; 117 source tests, 31 previous host regressions and 4 design comparisons, 13 preflight and 8 industry fixtures, 39 clean-kit checks, 4 clean and 4 production-bound host tests, synthetic segment join, previous checkpoint and screenplay tests. Private QA source 518ee2acca2b35513cbfe7108b78358eb1c50dae archive SHA a472f3d4da476215fb5aa23f010990ba8ea8b594a6236bf9e4400bf7e66f3cc7; authenticated private launch reported 3.1.11-candidate and all five exact markers true, 116/17, fictional read-only. Browser/public #253 checks previously verified; owner acknowledged device test request and explicitly said passed, approved. Production and new release device visuals not yet verified.",
+      "acceptance": {
+        "browser": {
+          "status": "Unverified",
+          "expected": "Production current native panel and version, version-free outer description, Elara handoff."
+        },
+        "desktop": {
+          "status": "Unverified",
+          "expected": "Relaunched Windows client current version, single command draft or fallback; owner accepted prior release handoff."
+        },
+        "mobile": {
+          "status": "Unverified",
+          "expected": "Actual iPhone app details, current panel and single handoff; owner accepted prior release handoff."
+        },
+        "learn": {
+          "status": "Unverified",
+          "expected": "Authenticated 3.1.11 Learn sections for all five changes, 116/17, 52 studies, 340/339; no project writes."
+        },
+        "distribution": {
+          "status": "Unverified",
+          "expected": "Release PR and tag checks, source-pin package verification, public download checksums, website and README."
+        },
+        "identity": {
+          "status": "Unverified",
+          "expected": "Existing single app/plugin, private audience and permission controls, no real-project writes."
+        }
+      },
+      "recordDigest": "6353c73f9149dec3439f40160ab49d2b5a693a46cc6b468e8468c1ab301c9662"
     }
   ]
 }
