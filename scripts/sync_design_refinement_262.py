@@ -22,7 +22,10 @@ def sync(check):
         topic=row['topic'];key=topic+'/'+row['lessonId'];s=row['section']
         if key in projection or not s['heading'].startswith('Optional Design Refinement Lab:') or len(s['paragraphs'])!=2 or len(s['points'])!=2:raise ValueError('Invalid lab')
         projection[key]=s;t=topics.setdefault(topic,READ(DATA/'learn'/f'{topic}.json'));l=next(l for l in t['lessons'] if l['number']==row['number'] and l['id']==row['lessonId'])
-        l['sections']=[x for x in l['sections'] if x['heading']!=s['heading']]+[s]
+        positions=[i for i,x in enumerate(l['sections']) if x['heading']==s['heading']]
+        if len(positions)>1:raise ValueError('Duplicate design-refinement section')
+        if positions:l['sections'][positions[0]]=s
+        else:l['sections'].append(s)
     files={}
     for t,x in topics.items():
         b=DUMP(x);blob=hashlib.sha1(b'blob '+str(len(b)).encode()+b'\0'+b).hexdigest();files[DATA/'learn'/f'{t}.json']=b

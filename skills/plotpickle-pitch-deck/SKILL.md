@@ -32,3 +32,7 @@ For optional #262 design-refinement coaching, read [plotpickle-pitch-deck design
 For PicklePitch / PicklePack (Export), the optional [Audience Discovery Lab](../plotpickle-creative/references/audience-discovery-lab.md) in Learn #110 supports a private, source-linked test card for a truthful pitch or teaser. Keep export format, approval and real sharing separate: no automatic posting, outreach, analytics accounts or fabricated demand.
 
 For explicit screenplay-versus-film outcomes or commercial comparison coaching, use [Film Performance Lab](../plotpickle-creative/references/film-performance-lab.md), Learn #13 and #110. Freeze independent screenplay craft scores; verify exact release and critic/audience denominators; keep gross/budget scope and uncertainty separate from profitability or greenlight. Unknown stays unknown. No claims, scoring changes, rewrites or outreach.
+
+## Optional overnight story mechanisms
+
+Use [overnight story mechanisms](../plotpickle-creative/references/overnight-benchmark-68-practice.md), Learn #110 and existing Film Performance Lab to distinguish creative accomplishment, viewer hypothesis, truthful proof, verified attachment/funding, approval and release. No market-driven regrade, unsupported claim, outreach or publication.

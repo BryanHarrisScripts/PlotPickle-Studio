@@ -17,12 +17,12 @@ test('245 original underdog lesson, no new topic, usable reference',()=>{
   assert.match(read('skills/plotpickle-elara/SKILL.md'),/human-underdog\.md/);
 });
 test('246 preserves 32 and adds sixteen title-labelled exact educational reports',()=>{
- assert.deepEqual(OVERNIGHT_BENCHMARK_REPORTS.map(x=>x.scoredDrafts),[16,16,16,4]);
+ assert.deepEqual(OVERNIGHT_BENCHMARK_REPORTS.map(x=>x.scoredDrafts),[16,16,16,4,16]);
  const r=OVERNIGHT_BENCHMARK_REPORTS[2];assert.equal(r.studies.length,16);
  assert.equal(new Set(r.studies.map(s=>s.title)).size,16);
  const index=read('skills/plotpickle-creative/references/overnight-benchmark-index.md');
  const html=renderBenchmarkReader(OVERNIGHT_BENCHMARK_REPORTS,esc);
- assert.match(html,/52 scored drafts across 4 dated studies/);
+ assert.match(html,/68 scored drafts across 5 dated studies/);
  for(const s of r.studies){
    const path=r.id+'-studies/'+s.id+'.md';
    assert.ok(index.includes(path));assert.equal(s.markdown,read('skills/plotpickle-creative/references/'+path));

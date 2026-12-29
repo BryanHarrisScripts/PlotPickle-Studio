@@ -36,3 +36,7 @@ For optional #262 design-refinement coaching, read [plotpickle-cinematographer d
 For optional [evening benchmark creative practice](../plotpickle-creative/references/evening-benchmark-creative-practice.md), select one relevant source-aware lens: motive/need and choice, motivated hold/reveal, listener perspective/silence or evidence-aware associative editing. Coach only, preserve approved source and media, and never infer completed generation or source change.
 
 For optional PicklePalette illustration-family coaching, use [editorial and illustration practice](../plotpickle-creative/references/editorial-illustration-labs.md), Learn #17 and its canonical ten original look families. Compare three consecutive source-aware proposals for identity, wardrobe, prop, geography, scale and motivated light. Keep existing Lookbook and approved reference truth; a family is a read-only design lens, not a rendered image, animation or 3D asset. No automatic generation or Save.
+
+## Optional overnight story mechanisms
+
+Use [overnight story mechanisms](../plotpickle-creative/references/overnight-benchmark-68-practice.md), #79/#83/#107: literal material/place state, narrative layer, viewpoint and intended audience knowledge before proposing framing, hold or motivated movement. No inferred offscreen fact or automatic image generation.

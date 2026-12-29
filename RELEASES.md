@@ -1,5 +1,9 @@
 # PlotPickle Studio — Version Archive
 
+## [3.1.12 hosted Studio and developer preview](releases/3.1.12-preview/README.md)
+
+- Overnight benchmark IV: sixteen source-pinned original screenplay studies and synthesis; strengthens existing Learn exercises and Elara coaching. 68 cumulative studies, no rereading or regrading, no media or provider changes.
+
 ## [3.1.11 hosted Studio and developer preview](releases/3.1.11-preview/README.md)
 
 - Five optional original craft improvements: short-form planning, editorial decisions, film-performance interpretation, coverage planning and illustration families. Existing curriculum, providers and creator control preserved. The command handoff remains separately tracked for physical device acceptance.

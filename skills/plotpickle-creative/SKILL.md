@@ -163,3 +163,7 @@ For explicit short-drama, serial-episode or motion-comic planning, use [Short-fo
 For explicit screenplay-to-film performance comparison or shooting-ratio/coverage planning, use [Film Performance Lab](references/film-performance-lab.md) and [Shooting Ratio and Coverage Lab](references/shooting-ratio-coverage-lab.md), Learn #13. Keep source-pinned craft scores independent, film reception and commercial evidence distinct, and plan from current verified placed moving frames and store/hash bytes (or explicitly fictional assumptions). No generation, scoring change, production write, transfer or deletion.
 
 For original optional PickleCut visual decisions and PicklePalette illustration look families, consult [Editorial and illustration labs](references/editorial-illustration-labs.md) in existing Learn #97/#17. Use source-linked dramatic intention, continuity checks, a small reversible comparison and creator approval rather than applying effects or changing approved assets automatically. No provider switching, unsupported capability claims, generation, Save, Lock or spending without explicit authorization.
+
+## Optional overnight story mechanisms
+
+For the fourth overnight synthesis, use [seven reusable story mechanisms](references/overnight-benchmark-68-practice.md) and the existing Learn #58/#62/#74/#79/#83/#107/#110 optional exercises. Choose only one or two relevant mechanisms; preserve source truth, purposeful ambiguity, creator control and independent craft scoring.

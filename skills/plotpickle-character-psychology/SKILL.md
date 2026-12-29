@@ -64,3 +64,7 @@ For personality diversity, goal versus deeper value, contrasting behavior, voice
 For optional #262 design-refinement coaching, read [plotpickle-character-psychology design-refinement companion](../plotpickle-creative/references/design-refinement-labs.md). Select the relevant original exercise; keep creator control and approved source/visual identity. No automatic generation, saving, publishing, or protected interface changes.
 
 For optional [evening benchmark creative practice](../plotpickle-creative/references/evening-benchmark-creative-practice.md), select one relevant source-aware lens: motive/need and choice, motivated hold/reveal, listener perspective/silence or evidence-aware associative editing. Coach only, preserve approved source and media, and never infer completed generation or source change.
+
+## Optional overnight story mechanisms
+
+Use [overnight story mechanisms](../plotpickle-creative/references/overnight-benchmark-68-practice.md) with #58/#62 and Personality and Motivation. Compare stated goal, deeper value, choices and reciprocal pressures; label behavioral evidence versus inferred motive and avoid assuming personality from demographics.

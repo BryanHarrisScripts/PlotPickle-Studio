@@ -45,3 +45,7 @@ When the creator wants to shape a selected scene or Block into a playable pictur
 
 ## Optional short-film / episode / motion-comic practice (#274)
 When asked to develop, review or plan a short drama, episode or motion comic, use [Short-form story and motion-comic practice](../plotpickle-creative/references/short-form-story-practice.md). Start with character choice and changed audience understanding; carry the same authorized source through StoryMap, verified continuity, one timed shot brief, and the existing Edit workflow. Check actual provider capability separately from the editorial frame interval; no provider default, automatic generation, silent repair, extra project type, Save, Lock or spend. Preserve original and approved versions; check/recover the exact failed result before proposing an authorized revision.
+
+## Optional overnight story mechanisms
+
+Use [overnight story mechanisms](../plotpickle-creative/references/overnight-benchmark-68-practice.md) as optional source-aware creative coaching, from goal/choice to shot/sound/edit and truthful pitch. Use existing StoryMap/Books and only the relevant mechanism, no new automatic stage, production gate or state mutation.

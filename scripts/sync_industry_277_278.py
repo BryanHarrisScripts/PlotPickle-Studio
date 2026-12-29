@@ -27,12 +27,13 @@ def sync(check):
         text=text.replace(anchor,entry+anchor,1)
     out[projection]=text.encode()
     overlay=NATIVE/'integrated-learn-overlay.mjs'; text=overlay.read_text()
-    if ',INDUSTRY_LABS} from' not in text:
+    if ',INDUSTRY_LABS' not in text:
         old='DESIGN_REFINEMENT_LABS} from'; assert text.count(old)==1
         text=text.replace(old,'DESIGN_REFINEMENT_LABS,INDUSTRY_LABS} from',1)
-    if '...INDUSTRY_LABS}' not in text:
+    if '...INDUSTRY_LABS' not in text:
         old='...DESIGN_REFINEMENT_LABS}'; assert text.count(old)==2
         text=text.replace(old,'...DESIGN_REFINEMENT_LABS,...INDUSTRY_LABS}')
+    assert text.count(',INDUSTRY_LABS')==1 and text.count('...INDUSTRY_LABS')==2,'industry map import/spread drift'
     out[overlay]=text.encode()
     for path,blob in out.items():
         if check:
