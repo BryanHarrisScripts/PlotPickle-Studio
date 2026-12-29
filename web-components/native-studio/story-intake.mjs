@@ -557,5 +557,108 @@ export function withStoryIntake(html) {
   once('</head>','<style>.pp-intake{overflow-wrap:anywhere;min-width:0}.pp-intake [hidden]{display:none!important}.pp-intake pre{white-space:pre-wrap;overflow-wrap:anywhere}.pp-intake-actions{display:flex;gap:.5rem;flex-wrap:wrap}'+
     '.pp-intake label,.pp-intake summary{display:block;margin:.7rem 0}.pp-intake select,.pp-intake input[type=file],.pp-intake input:not([type]),.pp-intake textarea{display:block;max-width:100%;width:100%;box-sizing:border-box;margin:.35rem 0}'+
     '.pp-intake input[type=checkbox]{width:auto}.pp-intake img,.pp-intake canvas{display:block;max-width:100%;max-height:300px;width:auto;height:auto;object-fit:contain;margin:.65rem auto}.pp-coordinates{font-variant-numeric:tabular-nums}.pp-slot-warning{padding:.6rem .8rem;border-inline-start:3px solid #db9630;background:rgba(218,142,30,.1)}.pp-source-pages{max-height:17rem;overflow:auto;padding:.6rem;border-left:3px solid currentColor}</style></head>');
+  return withElaraCommandHandoff(html);
+}
+export function renderElaraCommandActions(title,prompt,escape) {
+  return '<div class="pp-command-actions">'+['try','copy'].map(action=>'<button type="button" data-pp-command-action="'+action+'" data-pp-command-title="'+escape(title)+'" data-pp-command-text="'+escape(prompt)+'" aria-label="'+escape((action==='try'?'Try '+title+' in chat':'Copy '+title+' prompt'))+'">'+(action==='try'?'Try in chat':'Copy')+'</button>').join('')+'</div>';
+}
+
+// A single retained preview per panel. Host cannot inspect the composer, so
+// only an explicit empty-composer confirmation may request an unsent append.
+export function makeElaraCommands(api,env=globalThis) {
+  let ticket=null, root=null;
+  const el=(tag,text)=>{const n=env.document.createElement(tag);if(text)n.textContent=text;return n;};
+  const supported=()=>{const h=api.host();return !!(h?.capabilities?.experimental?.['openai/message']&&h?.capabilities?.message?.text&&typeof h.sendMessage==='function');};
+  function status(t,text) {t.status.textContent=text;}
+  function focus(t,select=false) {if(t.tray.isConnected){(select?t.field:t.status).focus();if(select)t.field.select();}}
+  function refresh(t) {
+    t.check.disabled=t.busy||t.finished;
+    t.prepare.disabled=t.busy||t.finished||!t.check.checked||!supported();
+    t.close.disabled=t.busy;
+    t.copy.disabled=t.busy||t.copied||t.staged;
+  }
+  function place(t) {
+    if(!root)return;
+    const buttons=Array.from(root.querySelectorAll('[data-pp-command-action]'));
+    const origin=buttons.find(b=>b.dataset.ppCommandText===t.prompt);
+    if(!origin)return;
+    t.origin=origin;
+    origin.parentElement.after(t.tray);
+  }
+  async function copy(t) {
+    if(t.busy||t.copied||t.staged){focus(t,true);return;}
+    t.busy=true;refresh(t);
+    try {
+      if(typeof env.navigator?.clipboard?.writeText!=='function')throw Error('Clipboard unavailable');
+      await env.navigator.clipboard.writeText(t.prompt);
+      status(t,'Prompt copied. Nothing sent.');
+    } catch {
+      status(t,'Copy the selected prompt manually. Nothing sent.');
+      focus(t,true);
+    } finally {
+      t.busy=false;t.copied=true;refresh(t);
+    }
+  }
+  async function stage(t) {
+    if(ticket!==t||t.busy||t.finished||!t.check.checked)return;
+    if(!supported()){status(t,'Chat draft handoff unavailable. Copy the prompt instead.');refresh(t);return;}
+    t.busy=true;t.check.checked=false;refresh(t);
+    try {
+      const result=await api.stage(api.host(),{role:'user',content:[{type:'text',text:t.prompt}],_meta:{'openai/message':{target:'active',send:false}}},true);
+      if(result==='draft-staged') {
+        t.finished=true;t.staged=true;
+        status(t,'ChatGPT accepted the unsent draft request. Check the composer before sending. Nothing was automatically sent.');
+      } else {
+        status(t,'Draft not confirmed. Check your composer before retrying or copying.');
+        t.finished=true;
+      }
+    } catch {
+      status(t,'Draft result not confirmed. Check your composer before retrying or pasting.');
+      t.finished=true;
+    } finally {t.busy=false;refresh(t);focus(t);}
+  }
+  function action(button) {
+    const prompt=button.dataset.ppCommandText,title=button.dataset.ppCommandTitle;
+    if(ticket) {
+      if(ticket.prompt!==prompt){status(ticket,'Close this preview before choosing a different command. Existing chat text is untouched.');focus(ticket);return;}
+      focus(ticket,button.dataset.ppCommandAction==='copy');return;
+    }
+    const t={prompt,title,busy:false,finished:false,origin:button};
+    ticket=t;
+    t.tray=el('section');t.tray.className='pp-command-tray card';t.tray.setAttribute('aria-label',title+' command preview');
+    t.field=el('textarea');t.field.readOnly=true;t.field.value=prompt;t.field.setAttribute('aria-label','Exact command prompt');
+    t.status=el('p');t.status.setAttribute('role','status');t.status.setAttribute('tabindex','-1');
+    t.check=el('input');t.check.type='checkbox';t.check.onchange=()=>refresh(t);
+    const label=el('label');label.append(t.check,el('span',' I checked that my ChatGPT composer is empty. Prepare an unsent draft only.'));
+    t.prepare=el('button','Prepare unsent draft');t.prepare.type='button';t.prepare.onclick=()=>stage(t);
+    t.copy=el('button','Copy prompt');t.copy.type='button';t.copy.onclick=()=>copy(t);
+    t.close=el('button','Close preview');t.close.type='button';t.close.onclick=()=>{if(t.busy)return;t.tray.remove();ticket=null;if(t.origin.isConnected)t.origin.focus();};
+    t.tray.append(el('h3',title),t.field,label,t.prepare,t.copy,t.close,t.status);
+    place(t);
+    status(t,supported()?'Check that the composer is empty first, or copy the prompt. Nothing sent.':'Direct chat draft handoff is unavailable here. Copy the prompt instead.');
+    refresh(t);
+    if(button.dataset.ppCommandAction==='copy')void copy(t);else focus(t);
+  }
+  return {
+    mount(next,name) {
+      root=null;
+      if(name!=='Elara'){ticket?.tray.remove();return;}
+      root=next;
+      Array.from(root.querySelectorAll('[data-pp-command-action]')).forEach(button=>button.onclick=()=>action(button));
+      if(ticket){place(ticket);refresh(ticket);}
+    },
+    suspend(){root=null;ticket?.tray.remove();}
+  };
+}
+
+export function withElaraCommandHandoff(html) {
+  const before='Cg("Copy "+t.title+" prompt",t.prompt)';
+  if(html.split(before).length!==3)throw Error('Elara command card anchors changed');
+  html=html.replaceAll(before,'__ppCommandActions(t.title,t.prompt,he)');
+  function once(a,b){if(html.split(a).length!==2)throw Error('Elara command anchor changed: '+a);html=html.replace(a,()=>b);}
+  once('__ppReader.mount(t,e,Ae?.catalogue?.projects?.find(p=>p.active))','__ppReader.mount(t,e,Ae?.catalogue?.projects?.find(p=>p.active));__ppCommands.mount(t,e)');
+  once('function Ns(e){__ppReader.remember(null);','function Ns(e){__ppReader.remember(null);__ppCommands.suspend();');
+  once('nc("Home");if(window.parent','const __ppCommandActions=('+renderElaraCommandActions.toString()+');const __ppCommands=('+makeElaraCommands.toString()+')({host:()=>Z,stage:_b});nc("Home");if(window.parent');
+  once('</head>','<style>.pp-command-actions{display:flex;flex-wrap:wrap;gap:.5rem}.pp-command-tray{min-width:0;overflow-wrap:anywhere}.pp-command-tray textarea{display:block;width:100%;box-sizing:border-box;margin:.5rem 0}.pp-command-tray label{display:block;margin:.5rem 0}.pp-command-tray button{margin:.25rem}</style></head>');
   return html;
 }

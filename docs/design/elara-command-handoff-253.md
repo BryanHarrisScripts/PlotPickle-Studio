@@ -1,0 +1,19 @@
+# Issue #253: private candidate and separate public site proposal
+
+Base: merged 3.1.8 source at 4da49677ca65fe34a5ee29b4d682e5e76c94eb39. This is not a release or deployment.
+
+## Evidence and distinction
+
+The Elara command cards in the native panel call the generic copy helper, whose denied-clipboard fallback creates a fresh textarea on every invocation. That explains why repeated clicks produce repeated copy fields. The native candidate limits the new interaction to the 14 existing command cards. It retains exact prompts, exposes one editable-chat handoff preview, and uses the existing guarded Story Intake adapter only if the host advertises both advanced message support and ordinary message text support. It explicitly targets the active composer with send:false. The host may append to an existing draft; no supported inspection of composer contents is available. Users must affirm that their composer is empty before staging. No automatic submission, project operation, external window, or command mutation occurs. If the host cannot confirm success, the user must inspect existing draft contents before retrying/pasting. Copy-only remains available.
+
+The public Meet Elara webpage examined on December 28 uses a shared status paragraph and a shared readonly textarea (#manual-label). It does not call window.open and has no supported host composer bridge. Therefore this is not the same defect as native fallback duplication. Its clipboard promise can race if clicked rapidly, and the manual preview has no explicit close. It must not pretend to prefill or send a ChatGPT prompt.
+
+## Proposed public website patch (not applied)
+
+In the existing #commands markup, preserve all 14 cards and command strings. Keep the existing #copy-status role=status and #manual-label readonly field. Put a single Close preview button beside the manual field (not under every card). Use one closure with activePrompt, pending, and originButton. A first click sets those before any asynchronous clipboard call. Disable or guard subsequent clicks while pending. When the clipboard succeeds, clear pending and announce copied; when it fails, reuse the existing shared field, select its exact prompt, and announce manual copy. A repeated click on the same prompt while fallback is open focuses/selects that field instead of copying again. A different command while a fallback is visible announces "Close this preview before selecting another command", without replacing text. Close hides/clears the field, releases the active prompt and restores focus. Escape may invoke the same close only when no operation is pending. Keep keyboard/touch button semantics and do not introduce any new windows. The ordinary website's Studio launch link may remain separate; never use undocumented URL prefill, cross-origin composer inspection, automatic sends, or fake "draft staged" claims.
+
+Public changes should be reviewed alongside the just-finished marketing work and applied only after owner authorizes this protected design proposal. No production website files or deployments were changed.
+
+## Acceptance gates
+
+Local source tests cover exact prompt preservation and compilation of the actual integrated native panel, six repeated clicks, explicit confirmation, exact unsent metadata, denial, unsupported host, navigation and pending/uncertain responses, same/different command behavior and dismiss. The actual signed-in browser, desktop, and mobile hosts still need separate acceptance with a fictional disposable chat and a known-empty composer; verify one unsent draft and repeat behavior visually, never submit it. Confirm unrelated existing composer text is retained by declining confirmation. Check clipboard denial and fallback visually. Do not run against an actual story or save/import any project. Stage/preview capability is not inferred merely from source tests.
