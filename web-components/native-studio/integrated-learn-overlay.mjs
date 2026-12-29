@@ -101,7 +101,7 @@ export function installIntegratedLearn(api){
   stage.value=({Pitch:'Share',Editor:'Edit',Storyboard:'Make',Motion:'Make',Characters:'Design'})[bound?.view]||'Develop';
   const check=document.createElement('input');check.type='checkbox';
   const label=text('label','');label.hidden=!bound;
-  if(bound)label.append(check,' Verify Block '+bound.scope.block+' against '+bound.pin.title+' · revision '+bound.pin.sourceRevision);
+  if(bound)label.append(check,' Verify Block '+bound.scope.block+' against '+bound.pin.title+' Â· revision '+bound.pin.sourceRevision);
   const find=text('button','Find references'),out=text('div','');
   find.type='button';out.setAttribute('role','status');
   panel.append(text('summary','Learn in Action'),text('p','Enter a craft question or a lesson title. Leave story text out.'),input,stage,label,find,out);
@@ -117,7 +117,7 @@ export function installIntegratedLearn(api){
     args.scope={...pin,block:bound.scope.block,miniBlock:bound.scope.miniBlock,confirmed:true};
    }
    const live=()=>when===epoch&&panel.isConnected&&ticket===seq;
-   find.disabled=true;out.textContent='Finding references…';
+   find.disabled=true;out.textContent='Finding referencesâ€¦';
    try{
     const response=await api.host().callServerTool({name:'studio_learn_in_action',arguments:args});
     if(!live())return;
@@ -125,16 +125,16 @@ export function installIntegratedLearn(api){
     if(response?.isError||!data?.groups||args.scope&&!data.context)throw Error();
     const items=Object.values(data.groups).flat();
     out.textContent=items.length?'Retrieved only. Elara has not yet consulted, applied or reviewed these here.':'No match. Try a term like dialogue or sound.';
-    if(data.context)out.append(text('p','Verified Block '+data.context.block+' · '+data.context.passageCount+' passages. No screenplay text included.'));
+    if(data.context)out.append(text('p','Verified Block '+data.context.block+' Â· '+data.context.passageCount+' passages. No screenplay text included.'));
     for(const item of items){
      const link=item.type==='lesson'?'Lesson '+item.number:item.type;
-     out.append(text('h4',link+' · '+item.title),text('p',item.reasons[0]?.reason||item.state),
-       text('small',item.source.path+' · '+(item.source.locator||'')+' · '+item.source.sha256.slice(0,12)));
+     out.append(text('h4',link+' Â· '+item.title),text('p',item.reasons[0]?.reason||item.state),
+       text('small',item.source.path+' Â· '+(item.source.locator||'')+' Â· '+item.source.sha256.slice(0,12)));
     }
     if(!items.length)return;
     const draft=document.createElement('textarea');draft.readOnly=true;draft.rows=4;draft.style.width='100%';
     draft.setAttribute('aria-label','Optional prompt for Elara');
-    draft.value='Elara, use Learn in Action for '+args.stage+' on “'+query+'”. Check these references before recommending one practical exercise: '+items.map(i=>i.id).join(', ')+'. Tell me which sources you actually consulted. Do not edit or save my story.';
+    draft.value='Elara, use Learn in Action for '+args.stage+' on â€œ'+query+'â€. Check these references before recommending one practical exercise: '+items.map(i=>i.id).join(', ')+'. Tell me which sources you actually consulted. Do not edit or save my story.';
     out.append(text('p','Optional prompt to copy into chat. Nothing sent.'),draft);
    }catch{if(live())out.textContent=args.scope?'Could not verify this block. Reopen the current story or clear the selection.':'References unavailable. Please try again.'}
    finally{if(live())find.disabled=false}

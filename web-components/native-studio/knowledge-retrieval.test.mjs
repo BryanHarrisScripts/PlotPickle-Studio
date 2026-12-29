@@ -36,3 +36,12 @@ test('cross account refused before private source resolve',async()=>{const h={..
 test('stale story pin and absent scene refused',async()=>{await assert.rejects(retrieveForStory(g,{...req,sha256:'0'.repeat(64)},{readStoryGraph,host}),e=>e.code==='STALE_SOURCE');await assert.rejects(retrieveForStory(g,{...req,sceneId:'base-missing'},{readStoryGraph,host}),/SCENE_NOT_EVIDENCED/)});
 test('request-supplied principal grant cannot override host',async()=>{await assert.rejects(retrieveForStory(g,{...req,principal:'fixture-owner',authorizedProjects:new Set(['fixture-p294'])},{readStoryGraph,host:{...host,authorizedProjects:new Set()}}),e=>e.code==='NOT_AUTHORIZED')});
 test('graph makes no PPF edit or save tool callable',async()=>{await assert.rejects(retrieveForStory(g,req,{}),/HOST_REQUIRED/)});
+
+test('Learn control text remains valid UTF-8 and shared source retains exact provenance',()=>{
+ const decode=name=>new TextDecoder('utf8',{fatal:true}).decode(readFileSync(new URL(name,import.meta.url)));
+ const ui=decode('./integrated-learn-overlay.mjs');
+ assert.ok(ui.includes('Finding references'+String.fromCodePoint(8230)));
+ const raw=decode('./knowledge-data.mjs').slice('export default '.length);
+ assert.equal(createHash('sha256').update(raw.trimEnd()+'\r\n').digest('hex'),'817f690fd82a0880fa80bd5237dba16c61ccd945a8e8ccf78cafdb55d8bcdfe9');
+ assert.doesNotMatch(raw,/libfile_|owner-private|chatgpt.com\/library/i);
+});
