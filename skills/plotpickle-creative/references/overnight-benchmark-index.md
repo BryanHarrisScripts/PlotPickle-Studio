@@ -1,6 +1,6 @@
 # PlotPickle screenplay benchmark archive
 
-52 distinct scored drafts in 4 dated studies. Original craft analysis only; familiar-reader calibration, not evidence of model superiority or commercial ratings.
+68 distinct scored drafts in 5 dated studies. Original craft analysis only; familiar-reader calibration, not evidence of model superiority or commercial ratings.
 
 - [December 25, 2026 · 16 screenplay studies](overnight-benchmark-2026-12-25.md)
 - [December 26, 2026 · 16 screenplay studies](overnight-benchmark-2026-12-26.md)
@@ -26,3 +26,20 @@
   - [Nope](overnight-benchmark-2026-12-28-evening-studies/02-nope.md)
   - [Aftersun](overnight-benchmark-2026-12-28-evening-studies/03-aftersun.md)
   - [September 5](overnight-benchmark-2026-12-28-evening-studies/04-september-5.md)
+- [December 29, 2026 · 16 screenplay studies](overnight-benchmark-2026-12-29.md)
+  - [Past Lives](overnight-benchmark-2026-12-29-studies/01-past-lives.md)
+  - [Anatomy of a Fall](overnight-benchmark-2026-12-29-studies/02-anatomy-of-a-fall.md)
+  - [The Mitchells vs. the Machines](overnight-benchmark-2026-12-29-studies/03-the-mitchells-vs-the-machines.md)
+  - [American Fiction](overnight-benchmark-2026-12-29-studies/04-american-fiction.md)
+  - [The Substance](overnight-benchmark-2026-12-29-studies/05-the-substance.md)
+  - [Minari](overnight-benchmark-2026-12-29-studies/06-minari.md)
+  - [The Teachers' Lounge](overnight-benchmark-2026-12-29-studies/07-the-teachers-lounge.md)
+  - [Booksmart](overnight-benchmark-2026-12-29-studies/08-booksmart.md)
+  - [The Brutalist](overnight-benchmark-2026-12-29-studies/09-the-brutalist.md)
+  - [I Saw the TV Glow](overnight-benchmark-2026-12-29-studies/10-i-saw-the-tv-glow.md)
+  - [Sing Sing](overnight-benchmark-2026-12-29-studies/11-sing-sing.md)
+  - [The Tragedy of Macbeth](overnight-benchmark-2026-12-29-studies/12-the-tragedy-of-macbeth.md)
+  - [Red Eye](overnight-benchmark-2026-12-29-studies/13-red-eye.md)
+  - [The Iron Claw](overnight-benchmark-2026-12-29-studies/14-the-iron-claw.md)
+  - [Nomadland](overnight-benchmark-2026-12-29-studies/15-nomadland.md)
+  - [tick, tick...BOOM!](overnight-benchmark-2026-12-29-studies/16-tick-tick-boom.md)

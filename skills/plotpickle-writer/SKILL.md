@@ -35,3 +35,7 @@ For an underdog, courage, emotional stakes, earned preparation or personal victo
 For personality diversity, goal versus deeper value, contrasting behavior, voice, performance or context-sensitive choices, use [Personality and Motivation](../plotpickle-character-psychology/references/personality-motivation.md) and Learn #57/#105. Choose relevant flexible lenses, distinguish evidence, interpretations and unknowns, and use one playable choice and its consequence. No rankings, assigned personality types, demographics-as-proof, diagnosis, automatic rewrite, generation or save.
 
 For optional [evening benchmark creative practice](../plotpickle-creative/references/evening-benchmark-creative-practice.md), select one relevant source-aware lens: motive/need and choice, motivated hold/reveal, listener perspective/silence or evidence-aware associative editing. Coach only, preserve approved source and media, and never infer completed generation or source change.
+
+## Optional overnight story mechanisms
+
+Use [overnight story mechanisms](../plotpickle-creative/references/overnight-benchmark-68-practice.md) for competing values, reciprocal options, clocks and changed consequence (#58/#62/#74). Work from exact source; preserve credible alternatives and intentional ambiguity, offer coaching or requested draft only.

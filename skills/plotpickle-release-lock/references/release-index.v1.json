@@ -1,6 +1,6 @@
 {
   "schema": "plotpickle.engineering.release-index.v1",
-  "currentVersion": "3.1.11",
+  "currentVersion": "3.1.12",
   "storagePolicy": {
     "customArchivesPerRelease": 0,
     "bundlePrivateProjectAssets": false,
@@ -2990,6 +2990,63 @@
         }
       },
       "recordDigest": "6353c73f9149dec3439f40160ab49d2b5a693a46cc6b468e8468c1ab301c9662"
+    },
+    {
+      "surfaceLockRefs": [
+        "PP-SKIN-V2-HOME-LOCK-2026-12-11-02",
+        "PP-SKIN-V1-STORYBOARD-APPROVAL-2026-11-09-01"
+      ],
+      "patternRefs": [
+        "skills/plotpickle-release-lock/references/system-health.md",
+        "skills/plotpickle-skin-v1/SKILL.md",
+        "skills/plotpickle-creative/references/overnight-benchmark-index.md",
+        "skills/plotpickle-creative/references/overnight-benchmark-2026-12-29.md",
+        "skills/plotpickle-creative/references/overnight-benchmark-68-practice.md",
+        "scripts/sync_overnight_benchmark_68_learning.py"
+      ],
+      "inventionRefs": [],
+      "patentFilingRefs": [],
+      "version": "3.1.12",
+      "state": "LOCKED",
+      "checks": {
+        "unit": true,
+        "integration": true,
+        "preservation": true
+      },
+      "sourceFingerprint": "1098f4831670124886a46e196351f532cd5d2946a089cb1229c4c0ccd96e7483",
+      "testedPanelSha256": "8452ae77f07ada04c1d6a9b7e6e07f22daf761ee5f66a4a872eed76aab783eb7",
+      "change": "#284: December 29 overnight original screenplay-study synthesis and sixteen individually selectable reports; frozen grading and independent reception comparison. Seven original optional lesson exercises and ten existing Elara creative skill routes, no new menu, skill or lesson; 68 original studies, 8,422 physical pages, 51 skills, 116 lessons in 17 topics, 162 curriculum sources, 340 catalogue records / 339 distinct. No new providers or real-source writes.",
+      "ownerReleaseApproval": "Bryan requested integration and student-facing access Dec 29 at 08:25 ET, then selected Release 3.1.12 after checks pass at 08:33 ET. No Codex usage authorized or used.",
+      "rollbackRef": "Studio 3.1.11 Site v41 source 7935a545e9a5b919f219e2adf0f8d152b3c3f60c; website v226 source cc5542454cc24286a05acdc083ca80d6e370b57d; GitHub immutable v3.1.11-preview.1 and installed private 3.1.11 preserved.",
+      "deploymentVerified": false,
+      "evidence": "Exact tested candidate aad0ed8beccb3ebfe7f4c4b47f1d13c1e25ee4b0. 126 unit/native source tests, 32 prior host regression tests, 6 clean and 6 bound actual host tests, 39 clean kit regression tests, embedded curriculum and source projection checks. Prior 52 reports byte-frozen and 16 new exact titles, page counts, scores, SHA/blob inventory pins, searchable five groups. Private native QA source e03d67d332dfeb1239b19afc5600e6d3b9050f01 archive SHA efce8075967033b259d0bc540b37de2e227a94fb052ed0e3f26a67f614c5b480 signed-in launch independently reported 3.1.12-candidate, all sixteen, seven practices, 68 studies and fictional read-only. Final synthetic 12,600-frame segment join, exact timing/picture and audio decode, mismatch and overwrite guards passed; native PPF unmodified. Additional checkpoint, industry, audio recovery, screenplay bands, and existing source-preservation checks passed.",
+      "acceptance": {
+        "browser": {
+          "status": "Unverified",
+          "expected": "Exact installed/current native 3.1.12 panel and correct source-backed student reader, version-free external metadata."
+        },
+        "desktop": {
+          "status": "Unverified",
+          "expected": "Fully relaunched current client version and stable labels."
+        },
+        "mobile": {
+          "status": "Unverified",
+          "expected": "Actual mobile current panel and permanent plugin description/name."
+        },
+        "learn": {
+          "status": "Unverified",
+          "expected": "Authenticated Learn 68 studies, sixteen new articles and synthesis; seven new optional practice sections, 116/17; previous 52 preserved; no project writes."
+        },
+        "distribution": {
+          "status": "Unverified",
+          "expected": "Merged release source, public tag and both exact ZIP/checksum pairs; current website and README."
+        },
+        "identity": {
+          "status": "Unverified",
+          "expected": "Existing App/plugin and exact access configuration; no production source story/media mutations."
+        }
+      },
+      "recordDigest": "29167bd02b357e8c8cc4daa1be8fe856cfa158af38d9be088867b6d7c741f860"
     }
   ]
 }

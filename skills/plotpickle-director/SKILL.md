@@ -41,3 +41,7 @@ For a reusable cinematic look, use the [Cinematic Look Lab](../plotpickle-creati
 For optional #262 design-refinement coaching, read [plotpickle-director design-refinement companion](../plotpickle-creative/references/design-refinement-labs.md). Select the relevant original exercise; keep creator control and approved source/visual identity. No automatic generation, saving, publishing, or protected interface changes.
 
 For optional [evening benchmark creative practice](../plotpickle-creative/references/evening-benchmark-creative-practice.md), select one relevant source-aware lens: motive/need and choice, motivated hold/reveal, listener perspective/silence or evidence-aware associative editing. Coach only, preserve approved source and media, and never infer completed generation or source change.
+
+## Optional overnight story mechanisms
+
+Use [overnight story mechanisms](../plotpickle-creative/references/overnight-benchmark-68-practice.md), #79/#83/#107: aim, tactic, offer/refusal, changed relationship, authority and viewing/listening access. Test a playable behavior instead of decorative staging; preserve effective performance and explicit creator intent.

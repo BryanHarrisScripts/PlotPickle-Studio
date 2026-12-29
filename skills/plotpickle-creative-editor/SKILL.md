@@ -38,3 +38,7 @@ For optional #262 design-refinement coaching, read [plotpickle-creative-editor d
 For optional [evening benchmark creative practice](../plotpickle-creative/references/evening-benchmark-creative-practice.md), select one relevant source-aware lens: motive/need and choice, motivated hold/reveal, listener perspective/silence or evidence-aware associative editing. Coach only, preserve approved source and media, and never infer completed generation or source change.
 
 For optional PickleCut decision coaching, use [editorial and illustration practice](../plotpickle-creative/references/editorial-illustration-labs.md), Learn #97, and its canonical twenty decisions. Select only a relevant option; identify actual source evidence and available handles at the existing 24 fps timebase, compare two paper edits, and preserve the approved six-track cut. No automatic generation, retime, compositing, grade, save or claim of rendering. For rhythm, use original/authorized audio or a silent timeline only.
+
+## Optional overnight story mechanisms
+
+Use [overnight story mechanisms](../plotpickle-creative/references/overnight-benchmark-68-practice.md) #74/#79/#83/#107 to select meaningful changed options, reaction, listening state and purposeful silence; compare hold versus cut with verified source/handles/24-fps timing. Reuse existing PickleCut labs, not duplicate effects; no committed edit or render claim.

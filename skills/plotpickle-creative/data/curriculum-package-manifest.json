@@ -26,18 +26,18 @@
     },
     "theme": {
       "file": "theme.json",
-      "sha256": "189d426eb9f6040abda6af339a5ba17642962614cd91a41be6b1b7c6a3f40643",
-      "gitBlobSha1": "050c8abf38012fe16bbe00a758446603cfa49a2a",
-      "sizeBytes": 31736,
+      "sha256": "dc55cb4cc8068e98d8f2853148423fd73510f06748a35d3dbb0e56bf32adc954",
+      "gitBlobSha1": "8094006942ca7932fcf964d9598049f6f5f37aa8",
+      "sizeBytes": 32958,
       "lessons": 5,
       "sources": 2,
       "curationStatus": "source-imported"
     },
     "character": {
       "file": "character.json",
-      "sha256": "65664f8684706ce1864dc49c304b111dfc91ced018e3d08370c53cf379ffb5b7",
-      "gitBlobSha1": "09d9f15a6f7fb218db432ed3fef2ff9c1564d2a0",
-      "sizeBytes": 164158,
+      "sha256": "82338dcc47755a5b94b01d350a00b4dd6bfb40b48e0e8e5a14b3d3a1a6d47269",
+      "gitBlobSha1": "548070595fbe6a4236d6691a6a3e586b5a5c8922",
+      "sizeBytes": 166592,
       "lessons": 11,
       "sources": 14,
       "curationStatus": "source-imported"
@@ -53,9 +53,9 @@
     },
     "structure": {
       "file": "structure.json",
-      "sha256": "7f18f26c1278f9f4c52bb98035439616985de5fc798746109b139c8724f9fb4e",
-      "gitBlobSha1": "2d23a8fbe8531d4de626719a94c5721868289914",
-      "sizeBytes": 142973,
+      "sha256": "1de95a78cc455b22acd7dcfe0a758ba403d72e3bca195a30ad355750f59a5c59",
+      "gitBlobSha1": "9cfed6204537662325bae7557efe7ae1af6a2016",
+      "sizeBytes": 144191,
       "lessons": 13,
       "sources": 16,
       "curationStatus": "source-imported"
@@ -116,9 +116,9 @@
     },
     "screenplay-study": {
       "file": "screenplay-study.json",
-      "sha256": "cf13cbb73301bbea4b7f6353de0d8e15958fbe30a35475af3babae0b292bb967",
-      "gitBlobSha1": "fbf3ca379533dbb20bb726c1665c2b0d8ba198b5",
-      "sizeBytes": 5866,
+      "sha256": "80423c88a742549826064cb4e4ad92bb001dfd8c5c800b36390bb6c73caeee3e",
+      "gitBlobSha1": "51acbdad524035310d583cd9fde1d7a84263006d",
+      "sizeBytes": 7251,
       "lessons": 3,
       "sources": 3,
       "curationStatus": "complete"
@@ -143,9 +143,9 @@
     },
     "writing-craft-lab": {
       "file": "writing-craft-lab.json",
-      "sha256": "ee94c016781c6c2d46250f6ba3f3cf3004764dd521bdaffbd349e202adf30ae7",
-      "gitBlobSha1": "9f24f844f434573fc9d9ef334632f79d320fadac",
-      "sizeBytes": 84854,
+      "sha256": "9a5bca34f7532b8bac75b8f58b3ca7907d223af1f4bf40ace9e7c68ca07ae3fc",
+      "gitBlobSha1": "58bc701cbc9d8ee5b4dc86d790964866c6e51ff5",
+      "sizeBytes": 87787,
       "lessons": 8,
       "sources": 2,
       "curationStatus": "cinematic-supplements-candidate-local-tested"
