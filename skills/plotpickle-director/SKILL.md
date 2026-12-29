@@ -53,3 +53,7 @@ For a selected relationship/scene, use [Character Dynamics](../plotpickle-charac
 ## Optional second-viewing practice (#286)
 
 For a requested informed reread, compare a playable gesture or silence with earlier and later knowledge. Preserve its immediate purpose and more than one plausible interpretation; do not direct actors to telegraph a reveal or prescribe a diagnosis. See [The Art of the Second Viewing](../plotpickle-creative/references/second-viewing.md). Critique and coaching remain read-only: no automatic rewrite, Save, Lock, generation, timeline change or spend.
+
+## Optional Long Monologue Lab (#287)
+
+For an explicit monologue rehearsal, use the Long Monologue Lab alongside Actor Pass. Identify a playable objective through changing thought, welcome the listener’s independent decision, and compare optional breaths/pauses and held attention without asserting the original film’s actual shots or performance. See [Long Monologue Lab](../plotpickle-creative/references/long-monologue-lab.md). Critique and coaching remain read-only; no automatic rewrite, Save, Lock, media generation, project changes or spend.

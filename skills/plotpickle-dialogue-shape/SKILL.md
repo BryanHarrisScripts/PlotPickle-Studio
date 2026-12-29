@@ -60,3 +60,7 @@ For optional [evening benchmark creative practice](../plotpickle-creative/refere
 ## Optional PicklePsyche Character Dynamics
 
 For subtext in a selected relationship, use [Character Dynamics](../plotpickle-character-psychology/references/character-dynamics.md). Compare two plausible intentions for the same line through tactics, listening, pauses or status rather than prescribing catchphrases or personality labels. No replacement dialogue without explicit request.
+
+## Optional Long Monologue Lab (#287)
+
+For sustained dialogue, extend Hold the Floor with the Long Monologue Lab, Learn #69/#107. Begin with authorized original source links and scene/edition limits; distinguish argument turns, changing tactic, personal stakes, listener agency and deliberately repeated language. A shorter speech is only a comparator, not an automatic improvement. Never reproduce source dialogue, claim unseen delivery or fabricate duration. See [Long Monologue Lab](../plotpickle-creative/references/long-monologue-lab.md). Critique and coaching remain read-only; no automatic rewrite, Save, Lock, media generation, project changes or spend.

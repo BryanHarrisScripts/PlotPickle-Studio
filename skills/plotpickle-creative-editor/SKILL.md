@@ -46,3 +46,7 @@ Use [overnight story mechanisms](../plotpickle-creative/references/overnight-ben
 ## Optional second-viewing practice (#286)
 
 For a requested second-viewing/presentation-order review, compare source-linked chronological and current order, or a read-only hold/cut paper alternative, using the same selected events. Do not force a pattern, silently edit, or equate a plan with actual footage. See [The Art of the Second Viewing](../plotpickle-creative/references/second-viewing.md). Critique and coaching remain read-only: no automatic rewrite, Save, Lock, generation, timeline change or spend.
+
+## Optional Long Monologue Lab (#287)
+
+For an explicit monologue editing question, compare a held moment and a motivated listener reaction from the same authorized source as unsaved paper alternatives. Verify actual speaking and elapsed time, pause and cue bounds only from authorized playback, not word count or clip metadata. See [Long Monologue Lab](../plotpickle-creative/references/long-monologue-lab.md). Critique and coaching remain read-only; no automatic rewrite, Save, Lock, media generation, project changes or spend.

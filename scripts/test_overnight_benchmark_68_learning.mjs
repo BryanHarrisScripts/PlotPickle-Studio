@@ -4,7 +4,7 @@ import {readFileSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {Script} from 'node:vm';
-import {INTEGRATED_LEARN_TOPICS,OVERNIGHT_BENCHMARK_68_LABS,PRODUCTION_CRAFT_LABS,CINEMATIC_LOOK_LABS,DESIGN_REFINEMENT_LABS,INDUSTRY_LABS} from '../web-components/native-studio/integrated-learn-lessons.mjs';
+import {INTEGRATED_LEARN_TOPICS,OVERNIGHT_BENCHMARK_68_LABS,PRODUCTION_CRAFT_LABS,CINEMATIC_LOOK_LABS,DESIGN_REFINEMENT_LABS,INDUSTRY_LABS,LONG_MONOLOGUE_LABS} from '../web-components/native-studio/integrated-learn-lessons.mjs';
 import {withProductionCraftSection,augmentIntegratedLearnPanel} from '../web-components/native-studio/integrated-learn-overlay.mjs';
 import panel from '../web-components/native-studio/native-panel.mjs';
 import {augmentNativePanel} from '../web-components/native-studio/wardrobe-native-overlay.mjs';
@@ -21,7 +21,7 @@ test('seven exact original lesson additions preserve all previous content and co
  for(const topic of new Set(canon.labs.map(x=>x.topic))){
   const p=path+'learn/'+topic+'.json';const before=previous(p);const now=read(p);const byte=raw(p);
   assert.equal(now.lessonCount,before.lessonCount);assert.equal(now.sourceCount,before.sourceCount);
-  for(const lesson of now.lessons){const old=before.lessons.find(x=>x.id===lesson.id);const lab=canon.labs.find(x=>x.lessonId===lesson.id&&x.topic===topic);const dynamics=read(path+'character-dynamics-282.v1.json');const second=read(path+"second-viewing-practice.v1.json");const extra=[...(topic===dynamics.topic&&lesson.id===dynamics.lessonId?[dynamics.section]:[]),...(topic===second.topic&&lesson.id===second.lessonId?[second.section]:[])];assert.deepEqual(lesson,lab||extra.length?{...old,sections:[...old.sections,...(lab?[lab.section]:[]),...extra]}:old)}
+  for(const lesson of now.lessons){const old=before.lessons.find(x=>x.id===lesson.id);const lab=canon.labs.find(x=>x.lessonId===lesson.id&&x.topic===topic);const dynamics=read(path+'character-dynamics-282.v1.json');const second=read(path+"second-viewing-practice.v1.json");const extra=[...(topic===dynamics.topic&&lesson.id===dynamics.lessonId?[dynamics.section]:[]),...(topic===second.topic&&lesson.id===second.lessonId?[second.section]:[]),...(topic==='writing-craft-lab'&&lesson.number===107?[LONG_MONOLOGUE_LABS['dialogue/dialogue-speech-silence-action']]:[])];assert.deepEqual(lesson,lab||extra.length?{...old,sections:[...old.sections,...(lab?[lab.section]:[]),...extra]}:old)}
   const sha=createHash('sha1').update('blob '+byte.length+'\0').update(byte).digest('hex');
   assert.equal(index.topics.find(x=>x.id===topic).gitBlobSha1,sha);assert.equal(manifest.sourceFiles[topic].sha256,createHash('sha256').update(byte).digest('hex'));
   assert.equal(manifest.sourceFiles[topic].sizeBytes,byte.length);
@@ -29,7 +29,7 @@ test('seven exact original lesson additions preserve all previous content and co
 });
 test('five supplementary keys do not collide; exact embedded lessons and native source projections are idempotent',()=>{
  assert.equal(Object.keys(OVERNIGHT_BENCHMARK_68_LABS).length,5);
- const maps={...PRODUCTION_CRAFT_LABS,...CINEMATIC_LOOK_LABS,...DESIGN_REFINEMENT_LABS,...INDUSTRY_LABS};
+ const maps={...PRODUCTION_CRAFT_LABS,...CINEMATIC_LOOK_LABS,...DESIGN_REFINEMENT_LABS,...INDUSTRY_LABS,...LONG_MONOLOGUE_LABS};
  for(const [key,sec] of Object.entries(OVERNIGHT_BENCHMARK_68_LABS)){assert.equal(maps[key],undefined);const [topic,id]=key.split('/');const l={topic,id,sections:[]};assert.deepEqual(withProductionCraftSection(l).sections,[sec]);assert.deepEqual(withProductionCraftSection(withProductionCraftSection(l)).sections,[sec])}
  for(const topic of INTEGRATED_LEARN_TOPICS)if(topic.topic.id==='writing-craft-lab')assert.deepEqual(topic,read(path+'learn/writing-craft-lab.json'));
  const html=augmentIntegratedLearnPanel(augmentNativePanel(panel));

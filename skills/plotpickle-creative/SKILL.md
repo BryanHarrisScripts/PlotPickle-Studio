@@ -177,3 +177,7 @@ For optional PickleLens composition and perspective practice, use `references/co
 ## Optional second-viewing practice (#286)
 
 Use Learn #104 for optional first-pass and informed-reread practice: immediate scene purpose, earlier evidence, later source-backed reading, literal recurrence versus changed meaning, and a deliberately open question. No new lesson, rating or required form. See [The Art of the Second Viewing](references/second-viewing.md). Critique and coaching remain read-only: no automatic rewrite, Save, Lock, generation, timeline change or spend.
+
+## Optional Long Monologue Lab (#287)
+
+In Learn #69/#107 use the optional original Long Monologue Lab: five named films with link-first authorized access, scene and timing limitations, listener agency and independent craft hypotheses. Distinguish written evidence from viewed performance. No additional rubric or compulsory monologue format. See [Long Monologue Lab](references/long-monologue-lab.md). Critique and coaching remain read-only; no automatic rewrite, Save, Lock, media generation, project changes or spend.

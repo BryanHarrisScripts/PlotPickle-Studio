@@ -92,3 +92,7 @@ For a relationship, same action/different motivation, or contrasting behavior qu
 ## Optional second-viewing practice (#286)
 
 For an explicit second-viewing, informed-reread, recontextualization or alternative-presentation review, use the optional Reader Lab #104 reference. Record the first-pass observable purpose and reasonable knowledge, verify only authorized later evidence, distinguish inference/unknown from an unwritten alternative, and protect honest ambiguity. Do not invent reader reactions, a mandatory beat pattern or a score. See [The Art of the Second Viewing](../plotpickle-creative/references/second-viewing.md). Critique and coaching remain read-only: no automatic rewrite, Save, Lock, generation, timeline change or spend.
+
+## Optional Long Monologue Lab (#287)
+
+For an explicit long-monologue review, offer the optional five named case studies and original exercises in Learn #69/#107. Review the authorized original first, identify scoped evidence, ask what the next thought changes, and compare a short and long version only as read-only proposals. Exact speech timing, pauses and performed reactions require actual authorized playback or an original performance. See [Long Monologue Lab](../plotpickle-creative/references/long-monologue-lab.md). Critique and coaching remain read-only; no automatic rewrite, Save, Lock, media generation, project changes or spend.

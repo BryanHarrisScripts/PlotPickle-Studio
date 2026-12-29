@@ -1,0 +1,337 @@
+#!/usr/bin/env python3
+"""Private staged or release-locked 3.1.14 construction from immutable public 3.1.13.
+No deploy, publish, network, provider, project mutation or release-lock write.
+Pass a human-reviewed exact path list to snapshot; thereafter stage/build replay
+the resulting digest allowlist instead of trusting the current worktree diff.
+"""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+import re
+import runpy
+import subprocess
+from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
+
+BASE, VERSION = "3.1.13", "3.1.14"
+BASE_COMMIT = "107dc3fa3c0d6d83191d586e725a83996bc33609"
+OLD_PORT = "PlotPickle-Studio-3.1.13.zip"
+OLD_KIT = "PlotPickle-Studio-3.1.13-cloud-install-kit-preview.zip"
+PORT = "PlotPickle-Studio-3.1.14.zip"
+KIT = "PlotPickle-Studio-3.1.14-cloud-install-kit-preview.zip"
+SUM_PORT = "SHA256SUMS.txt"
+SUM_KIT = "SHA256SUMS-cloud-install-kit-preview.txt"
+# Deliberately explicit immutable prior public release hashes.
+PINNED = {OLD_PORT:"164ae1b639b11e4c26cc138821a45cbdbb2d411b2ea0d74eb3c7e53b57966213",
+          OLD_KIT:"0538e6a250b67408ca018bed173c1b6e5b10c4f9cd2a6c793246a92532999b5d",
+          SUM_PORT:"a116ca4405d82ee8a6a56a52350b9c73e81d3df98a4a3b8d7900787bf296ba7a",
+          SUM_KIT:"da89bc29c364d595188e104e0559a5f31928de269e6f2ee3290110e23c8b086b"}
+LEDGER = "skills/plotpickle-release-lock/references/release-index.v1.json"
+NATIVE = "web-components/native-studio/"
+MANIFESTS = {"plugin.json", ".codex-plugin/plugin.json"}
+CLOUD_SETUP = "releases/3.1.14-preview/cloud-setup.md"
+SOURCE_ONLY = {"skills/plotpickle-editor/windows/fixtures/editor-seed.synthetic.json",
+               "skills/plotpickle-editor/windows/test_seed_fixture.py",
+               "skills/plotpickle-story-flow/scripts/test-verify-portable-package.py"}
+VERSION_TARGETS = ("intake.test.mjs","learn.test.mjs","private-export-host.test.mjs","runtime/clean-worker.mjs")
+REQUIRED_NATIVE = {"release.mjs","native-launch.mjs","native-registration.mjs","native-panel.mjs",
+                   "integrated-learn-lessons.mjs","integrated-learn-overlay.mjs","wardrobe-native-overlay.mjs","persistent-navigation.mjs",
+                   "production-native-worker.mjs"}
+BASE_MAPS = ("PRODUCTION_CRAFT_LABS","CINEMATIC_LOOK_LABS","DESIGN_REFINEMENT_LABS","INDUSTRY_LABS")
+MAPS = BASE_MAPS + ("OVERNIGHT_BENCHMARK_68_LABS",)
+def need(ok, msg):
+    if not ok: raise ValueError(msg)
+def sha(b): return hashlib.sha256(b).hexdigest()
+def jsondoc(b):
+    def unique(pairs):
+        out={}
+        for k,v in pairs:
+            need(k not in out,"Duplicate JSON key "+k); out[k]=v
+        return out
+    return json.loads(b,object_pairs_hook=unique)
+def dump(doc): return (json.dumps(doc,sort_keys=True,indent=2)+"\n").encode()
+def safe(n):
+    return isinstance(n,str) and n and not re.search(r'[\\:\x00-\x1f]',n) and all(x not in ('','.','..') and not x.endswith((' ','.')) for x in n.split('/'))
+def git(root,*args):
+    return subprocess.check_output(["git","-C",str(root),*args])
+def read(root,n):
+    need(safe(n),"Unsafe source path "+str(n)); p=root/n
+    need(p.is_file() and not p.is_symlink() and p.resolve().is_relative_to(root.resolve()),"Missing or invalid source "+n)
+    return p.read_bytes()
+def unzip(path):
+    out={}
+    with ZipFile(path) as z:
+        need(z.testzip() is None,"Corrupt ZIP "+str(path))
+        seen=set()
+        for i in z.infolist():
+            n=i.filename
+            need(safe(n) and n==i.orig_filename and n.casefold() not in seen and not i.flag_bits&1 and (i.external_attr>>16)&0o170000 in (0,0o100000),"Unsafe member "+n)
+            need(i.file_size<=32*1024*1024,"Unexpected member size "+n)
+            seen.add(n.casefold());out[n]=z.read(i)
+    need(sum(map(len,out.values()))<=150*1024*1024,"Unexpected archive size")
+    return out
+def base(root,published):
+    prior=jsondoc(read(root,"releases/3.1.13-preview/preview-evidence.json"))
+    need(prior["assets"]==PINNED and prior["version"]==BASE,"Prior release evidence drift")
+    for n,h in PINNED.items():need(sha((published/n).read_bytes())==h,"Prior public bytes changed "+n)
+    for n,s in ((OLD_PORT,SUM_PORT),(OLD_KIT,SUM_KIT)):
+        need((published/s).read_bytes()==f"{PINNED[n]}  {n}\n".encode(),"Prior checksum mismatch "+s)
+    port,kit=unzip(published/OLD_PORT),unzip(published/OLD_KIT)
+    hashes=jsondoc(kit.pop("FILE-SHA256.json"))
+    need(hashes=={n:sha(b) for n,b in kit.items()},"Prior cloud inventory mismatch")
+    need(all(kit["skills-overlay/"+n]==b for n,b in port.items() if n.startswith("skills/")),"Prior portable/cloud skill drift")
+    return port,kit
+def exact_replace(data,old,new,label):
+    need(data.count(old)==1,"Expected one exact source anchor: "+label)
+    return data.replace(old,new,1)
+def projected_native(name,b):
+    if name=="native-panel.mjs":
+        b=exact_replace(b,b"'../../skills/plotpickle-creative/data/educational-screenplay-inventory.v1.json' with {type:'json'}",b"'../educational-screenplay-inventory.mjs'","native catalogue import")
+    if name=="wardrobe-native-overlay.mjs":
+        b=exact_replace(b,b"from './wardrobe-lessons.mjs'",b"from '../wardrobe-lessons.mjs'","native wardrobe import")
+    if name in ("integrated-learn-overlay.mjs","studio-design-overlay.mjs"):
+        b=exact_replace(b,b"from './integrated-learn-lessons.mjs'",b"from '../integrated-learn-lessons.mjs'","native Learn import "+name)
+    return b
+def projection_export(data,name):
+    token=("export const "+name+" = ").encode()
+    need(data.count(token)==1,"Expected one exact export "+name)
+    doc,end=json.JSONDecoder().raw_decode(data.split(token,1)[1].decode())
+    return doc
+def host_map_patch(root,data,projection,previous):
+    current=[projection_export(projection,k) for k in MAPS]
+    before=[projection_export(previous,k) for k in MAPS]
+    need(current==before,"An existing supplemental lesson map changed")
+    seen=set()
+    for k,m in zip(MAPS,current):
+        need(isinstance(m,dict) and not seen&set(m),"Existing lesson map overlap: "+k)
+        seen|=set(m)
+    new=projection_export(projection,"LONG_MONOLOGUE_LABS")
+    cases=projection_export(projection,"LONG_MONOLOGUE_CASES")
+    src=jsondoc(read(root,"skills/plotpickle-creative/data/long-monologue-lab.v1.json"))
+    need(cases==src["cases"] and len(cases)==5 and all(c["timing"] is None for c in cases),"Long Monologue projection drift")
+    need(set(new)=={"dialogue/dialogue-speech-silence-action"} and not seen&set(new),"New monologue map collision")
+    return runpy.run_path(str(root/"scripts/sync_long_monologue_287.py"))["patch_host"](data)
+def classify(root,paths):
+    """Reviewed list covers changed public manifest/skills/native/setup only.
+    No wildcard, deletion, arbitrary overlay mapping or private input allowed."""
+    result={}
+    for n in paths:
+        need(n!=LEDGER and n not in SOURCE_ONLY and safe(n),"Invalid allowlist item "+n)
+        allowed=(n.startswith("skills/") or n in MANIFESTS or n==CLOUD_SETUP or
+                 n.startswith(NATIVE) and n.endswith(".mjs") and not n.endswith(".test.mjs"))
+        need(allowed,"Unsupported package source "+n)
+        need(n not in result,"Duplicate approved path "+n)
+        result[n]=sha(read(root,n))
+    need(MANIFESTS<=set(result) and CLOUD_SETUP in result and {NATIVE+n for n in REQUIRED_NATIVE}<=set(result),"Missing version/native/setup requirements")
+    return {"schema":"plotpickle.preview-31114-approved-inputs.v1","baseCommit":BASE_COMMIT,"baseAssets":PINNED,"sourceSha256":result}
+def verify_approved(root,approved):
+    need(approved["schema"]=="plotpickle.preview-31114-approved-inputs.v1" and approved["baseCommit"]==BASE_COMMIT and approved["baseAssets"]==PINNED,"Incorrect approved manifest base")
+    need(approved==classify(root,approved["sourceSha256"]),"Approved source digest mismatch")
+    need(git(root,"merge-base","--is-ancestor",BASE_COMMIT,"HEAD")==b"","Candidate not descended from pinned base")
+def security(port,kit):
+    for package,files in (("portable",port),("cloud",kit)):
+        for n,b in files.items():
+            need(safe(n) and not n.lower().endswith((".pdf",".ppf",".ppf.json",".fdx",".env",".mp4",".app.json","site-config.json")),"Private or unsupported member: "+n)
+            if package=="cloud":
+                need(not n.lower().endswith(("mcp.json",".openai/hosting.json")),"Hosted binding in public kit: "+n)
+                need(not re.search(rb'(?:appgprj_|asdk_app_sites_|libfile_|oaiapp_)[a-f0-9]{32}',b),"Account binding in kit: "+n)
+            need("the-third-bell-seed.json" not in n.lower(),"Private creator seed in preview")
+def counts(port,kit,root):
+    need(sum(n.endswith("/SKILL.md") for n in port if n.startswith("skills/"))==51,"Skill inventory drift")
+    pre="skills/plotpickle-creative/data/"
+    idx=jsondoc(port[pre+"curriculum-index.json"])
+    need((idx["lessonCount"],idx["topicCount"],idx["sourceCount"])==(116,17,162),"Curriculum count drift")
+    cat=jsondoc(port[pre+"educational-screenplay-inventory.v1.json"])
+    need(cat["count"]==len(cat["files"])==340 and len({x["blob"] for x in cat["files"]})==339 and cat["revision"]=="1a21a338a9dd1c63c613cedc371da614a2ae8ecd","Catalogue drift")
+    need(cat==jsondoc(read(root,"education/screenplay-inventory.v1.json")),"Catalogue source mismatch")
+    actual=jsondoc(kit["runtime/educational-screenplay-inventory.mjs"].split(b"export default ",1)[1].rstrip().rstrip(b";"))
+    need(actual==cat,"Catalogue host projection drift")
+    p=kit["runtime/integrated-learn-lessons.mjs"]
+    reports=projection_export(p,"OVERNIGHT_BENCHMARK_REPORTS")
+    need(len(reports)==5 and sum(x["scoredDrafts"] for x in reports)==68,"Study benchmark drift")
+    for report in reports:
+        path="skills/plotpickle-creative/references/"+report["id"]+".md"
+        need(report["markdown"]==port[path].decode(),"Study report projection mismatch")
+    need(len(reports[-1]["studies"])==16,"Individual study inventory drift")
+    for report in reports:
+        for r in report.get("studies",[]):
+            n="skills/plotpickle-creative/references/"+report["id"]+"-studies/"+r["id"]+".md"
+            need(r["markdown"]==port[n].decode(),"Individual study projection mismatch")
+    looks=jsondoc(port[pre+"cinematic-look-recipes.v1.json"])
+    need(len(looks["recipes"])==13 and len(looks["filmResponses"])==10,"Look inventory drift")
+def reconstruct(root,published,approved,locked=False,tested_source=None):
+    verify_approved(root,approved)
+    before_port,before_kit=base(root,published);port=dict(before_port);kit=dict(before_kit)
+    prior_skills={n for n in port if n.startswith("skills/")}
+    source_paths=set(approved["sourceSha256"]);new_skills={n for n in source_paths if n.startswith("skills/")}-prior_skills
+    changed_native={n.decode() for n in git(root,"diff","--name-only","-z",BASE_COMMIT,"--",NATIVE).split(b"\0") if n}
+    if not locked:
+        changed_native|={n.decode() for n in git(root,"ls-files","--others","--exclude-standard","-z","--",NATIVE).split(b"\0") if n}
+    changed_native={n for n in changed_native if n.endswith(".mjs") and not n.endswith(".test.mjs")}
+    need(changed_native<={n for n in source_paths if n.startswith(NATIVE)},"Unapproved native runtime addition/change/removal")
+    tracked={n.decode() for n in git(root,"ls-files","-z","--","skills").split(b"\0") if n}-SOURCE_ONLY
+    if not locked:
+        # Private stage accepts explicitly reviewed, not-yet-tracked additions.
+        # A locked build demands the same set be committed and clean.
+        untracked={n.decode() for n in git(root,"ls-files","--others","--exclude-standard","-z","--","skills").split(b"\0") if n}
+        need(untracked<=new_skills,"Unreviewed untracked candidate skill")
+        tracked |= untracked
+    need(tracked==prior_skills|new_skills,"Unexpected, untracked or missing skill files")
+    for n in tracked:
+        raw=read(root,n)
+        if n==LEDGER:continue
+        need(n in source_paths or raw==before_port[n],"Unapproved skill delta "+n)
+        port[n]=kit["skills-overlay/"+n]=raw
+    prior=jsondoc(before_port[LEDGER])["releases"];ledger=jsondoc(read(root,LEDGER))
+    if locked:
+        gate=runpy.run_path(str(root/"skills/plotpickle-release-lock/scripts/release_lock.py"));gate["validate"](ledger)
+        need(ledger["releases"][:-1]==prior and len(ledger["releases"])==len(prior)+1,"Original ledger history changed")
+        row=ledger["releases"][-1]
+        need(row["version"]==VERSION and row["state"]=="LOCKED" and row["ownerReleaseApproval"] and row["deploymentVerified"] is False and row["checks"]=={"unit":True,"integration":True,"preservation":True},"Missing exact approved release lock")
+        need(tested_source and re.fullmatch(r"[0-9a-f]{40}",tested_source) and tested_source in row["evidence"],"Exact tested commit not in lock")
+        need(git(root,"merge-base","--is-ancestor",tested_source,"HEAD")==b"","Tested commit not ancestral")
+        need(not git(root,"status","--porcelain","--untracked-files=all","--","skills","web-components/native-studio",*MANIFESTS,CLOUD_SETUP).strip(),"Build requires clean packaged source")
+        need(all((root/n).is_file() for n in row["patternRefs"]),"Missing release pattern references")
+    else:
+        need(ledger["releases"]==prior,"Stage before adding release lock")
+    port[LEDGER]=kit["skills-overlay/"+LEDGER]=read(root,LEDGER)
+    for n in MANIFESTS:
+        current=jsondoc(read(root,n));old=jsondoc(before_port[n])
+        need(current==dict(old,version=VERSION),"Manifest fields other than version changed "+n)
+        port[n]=read(root,n)
+    for n,b in before_port.items():
+        if n not in source_paths and n!=LEDGER:
+            need(port[n]==b,"Unexpected portable member drift "+n)
+        if n not in MANIFESTS|{"mcp.json"} and not n.startswith("skills/"):
+            need(read(root,n)==b,"Unapproved portable non-skill source delta "+n)
+    for n in VERSION_TARGETS:
+        need(BASE.encode() in kit[n],"Version anchor missing "+n)
+        kit[n]=kit[n].replace(BASE.encode(),VERSION.encode())
+    a=b"uri.replace('3.1.14','3.1.12')"
+    kit["learn.test.mjs"]=exact_replace(kit["learn.test.mjs"],a,a+b",uri.replace('3.1.14','3.1.13')","legacy launcher alias test")
+    for n in source_paths:
+        if n.startswith(NATIVE):
+            f=n[len(NATIVE):]
+            need("/" not in f,"Unexpected native nested source")
+            dest="runtime/"+f if f in ("release.mjs","integrated-learn-lessons.mjs") else "runtime/native/"+f
+            need(dest in before_kit or f=="persistent-navigation.mjs","New native runtime requires separate review "+dest)
+            if f=="production-native-worker.mjs":
+                # Preserve the clean public host's distinct library imports/routes.
+                # The source change is approved only as the exact version bump.
+                raw_prior=git(root,"show",BASE_COMMIT+":"+n)
+                need(raw_prior.count(BASE.encode())==1 and read(root,n)==raw_prior.replace(BASE.encode(),VERSION.encode()),
+                     "Unreviewed native-worker source beyond version bump")
+                kit[dest]=exact_replace(before_kit[dest],BASE.encode(),VERSION.encode(),"clean worker adapter version")
+            else:
+                kit[dest]=projected_native(f,read(root,n))
+    # An unrelated native source drift may not be silently left behind.
+    for n,b in before_kit.items():
+        if n.startswith("runtime/native/") or n in ("runtime/release.mjs","runtime/integrated-learn-lessons.mjs"):
+            src=NATIVE+n.split("/")[-1]
+            if (root/src).is_file() and src not in source_paths:
+                # Several 3.1.13 clean-host adaptations intentionally differ from
+                # repo-native source. Preserve those exact bytes, and verify that
+                # the authoritative Git source itself has not changed.
+                need(read(root,src)==git(root,"show",BASE_COMMIT+":"+src),"Unapproved native source delta "+src)
+    kit["README.md"]=read(root,CLOUD_SETUP)
+    need(b"3.1.14" in kit["README.md"] and b"**Developer preview.**" in kit["README.md"] and
+         b"independent account installation and cross-account isolation still need verification" in kit["README.md"] and
+         b"Do not upload this ZIP" in kit["README.md"],"Cloud setup warning/version missing")
+    previous=projection_export(before_kit["runtime/integrated-learn-lessons.mjs"],"OVERNIGHT_BENCHMARK_REPORTS")
+    updated=projection_export(kit["runtime/integrated-learn-lessons.mjs"],"OVERNIGHT_BENCHMARK_REPORTS")
+    need(updated==previous and len(updated)==5,"Prior 68 individual and synthesis reports changed")
+    composition=jsondoc(read(root,"skills/plotpickle-creative/data/composition-practice.v1.json"))
+    actual=projection_export(kit["runtime/integrated-learn-lessons.mjs"],"CINEMATIC_LOOK_LABS")
+    paragraphs=[v for sec in actual.values() for v in sec["paragraphs"] if v.startswith("PickleLens composition practice — ")]
+    need(paragraphs==composition["paragraphs"],"Composition projection differs from canonical practice")
+    kit["runtime/studio.mjs"]=host_map_patch(root,before_kit["runtime/studio.mjs"],kit["runtime/integrated-learn-lessons.mjs"],before_kit["runtime/integrated-learn-lessons.mjs"])
+    need(b"STUDIO_RELEASE = '3.1.14'" in kit["runtime/release.mjs"],"Runtime release version mismatch")
+    counts(port,kit,root);security(port,kit)
+    runtime=sha("".join(sha(kit[n])+"  "+n[len("runtime/"):]+"\n" for n in sorted(kit) if n.startswith("runtime/")).encode())
+    source_fp=sha("".join(sha(port[n])+"  "+n+"\n" for n in sorted(tracked-{LEDGER})).encode())
+    panel_src=sha(read(root,NATIVE+"native-panel.mjs"));panel_kit=sha(kit["runtime/native/native-panel.mjs"])
+    if locked:
+        need(row["sourceFingerprint"]==source_fp and row["testedPanelSha256"]==panel_src,"Release-lock source/panel fingerprint differs")
+    need(set(port)==set(before_port)|new_skills and set(kit)==set(before_kit)|{"skills-overlay/"+n for n in new_skills}|{"runtime/native/persistent-navigation.mjs"},"Archive membership drift")
+    report={"baseAssets":PINNED,"sourceFingerprint":source_fp,"testedPanelSourceSha256":panel_src,"testedPanelSha256":panel_kit,
+            "testedRuntimeSha256":runtime,"approvedInputsSha256":sha(dump(approved)),
+            "changedPortableMembers":{n:sha(b) for n,b in port.items() if before_port.get(n)!=b},
+            "changedCloudMembers":{n:sha(b) for n,b in kit.items() if before_kit.get(n)!=b},
+            "counts":{"skills":51,"lessons":116,"topics":17,"sources":162,"records":340,"distinct":339,"studies":68},
+            "publicationVerified":False,"deploymentVerified":False,"independentAccountVerified":False}
+    if locked:report["lockedRecordDigest"]=row["recordDigest"]
+    return port,kit,report
+def write_zip(path,files):
+    with ZipFile(path,"w") as z:
+        for n,b in sorted(files.items()):
+            info=ZipInfo(n);info.create_system=3;z.writestr(info,b,compress_type=ZIP_DEFLATED)
+    need(unzip(path)==files,"ZIP round-trip failed "+path.name)
+def stage(published,root,approved,out):
+    _,kit,report=reconstruct(root,published,approved)
+    need(not out.exists(),"Stage directory must be new")
+    out.mkdir(parents=True)
+    for n,b in kit.items():
+        path=out/n;path.parent.mkdir(parents=True,exist_ok=True);path.write_bytes(b)
+    (out/"private-stage-report.json").write_bytes(dump(report))
+    print(json.dumps(report,indent=2))
+def checked_stage(published,root,approved,tested_source,stage_report):
+    port,kit,report=reconstruct(root,published,approved,True,tested_source)
+    recorded=jsondoc(stage_report.read_bytes())
+    for key in ("sourceFingerprint","testedPanelSourceSha256","testedPanelSha256","testedRuntimeSha256","approvedInputsSha256","counts"):
+        need(recorded[key]==report[key],"Exact private QA reconstruction drift "+key)
+    # Every previously staged changed member (besides the appended lock record) must still be byte-identical.
+    for key in ("changedPortableMembers","changedCloudMembers"):
+        a,b=recorded[key],report[key]
+        exceptions={LEDGER,"skills-overlay/"+LEDGER}
+        need({k:v for k,v in a.items() if k not in exceptions}=={k:v for k,v in b.items() if k not in exceptions},"Post-QA member drift "+key)
+    kit["FILE-SHA256.json"]=dump({n:sha(b) for n,b in kit.items()})
+    return port,kit,report
+def build(published,root,approved,out,tested_source,stage_report):
+    port,kit,report=checked_stage(published,root,approved,tested_source,stage_report)
+    need(not out.exists(),"Build output directory must be new")
+    out.mkdir(parents=True)
+    write_zip(out/PORT,port);write_zip(out/KIT,kit)
+    for n,s in ((PORT,SUM_PORT),(KIT,SUM_KIT)):
+        (out/s).write_bytes(f"{sha((out/n).read_bytes())}  {n}\n".encode())
+    report["assets"]={n:sha((out/n).read_bytes()) for n in (PORT,KIT,SUM_PORT,SUM_KIT)}
+    report["memberFingerprints"]={n:sha("".join(sha(b)+"  "+p+"\n" for p,b in sorted(unzip(out/n).items())).encode()) for n in (PORT,KIT)}
+    (out/"private-build-report.json").write_bytes(dump(report))
+    print(json.dumps(report,indent=2))
+def verify(published,root,approved,artifacts,tested_source,stage_report,preview_record=None,rebuild=False):
+    port,kit,report=checked_stage(published,root,approved,tested_source,stage_report)
+    need(unzip(artifacts/PORT)==port and unzip(artifacts/KIT)==kit,"Exact reconstructed ZIP members differ")
+    assets={n:sha((artifacts/n).read_bytes()) for n in (PORT,KIT,SUM_PORT,SUM_KIT)}
+    for n,s in ((PORT,SUM_PORT),(KIT,SUM_KIT)):
+        need((artifacts/s).read_bytes()==f"{assets[n]}  {n}\n".encode(),"Checksum mismatch "+n)
+    members={n:sha("".join(sha(b)+"  "+p+"\n" for p,b in sorted(unzip(artifacts/n).items())).encode()) for n in (PORT,KIT)}
+    if preview_record is not None:
+        r=jsondoc(preview_record.read_bytes())
+        need(r["version"]==VERSION and r["tag"]=="v3.1.14-preview.1" and r["status"]=="approved"
+             and r["ownerReleaseApproval"] is True and r["stable"]=="3.0.0" and r["scope"]=="hosted-studio-and-developer-preview"
+             and r["deploymentVerified"] is False and r["independentAccountVerified"] is False and r["stableReleaseVerified"] is False
+             and r["baseSha256"]==PINNED[OLD_KIT] and r["approvedRecordDigest"]==report["lockedRecordDigest"]
+             and r["testedSource"]==tested_source and r["testedPanelSha256"]==report["testedPanelSha256"]
+             and r["testedRuntimeSha256"]==report["testedRuntimeSha256"] and r["memberFingerprints"]==members,
+             "Exact publication evidence differs from staged and locked candidate")
+        if not rebuild:need(r["assets"]==assets,"Actual intended publication ZIP bytes differ")
+    print(json.dumps(dict(report,assets=assets,memberFingerprints=members,packageVerified=True),indent=2))
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--root",type=Path,required=True);p.add_argument("--published",type=Path,required=True)
+    group=p.add_mutually_exclusive_group(required=True)
+    group.add_argument("--snapshot",type=Path,help="Explicit reviewed source path list, one path per line; prints digest allowlist")
+    group.add_argument("--stage",type=Path);group.add_argument("--build",type=Path);group.add_argument("--verify",type=Path)
+    p.add_argument("--approved",type=Path);p.add_argument("--tested-source");p.add_argument("--stage-report",type=Path);p.add_argument("--preview-record",type=Path);p.add_argument("--rebuild",action="store_true")
+    a=p.parse_args();a.root=a.root.resolve()
+    if a.snapshot:
+        base(a.root,a.published)
+        print(dump(classify(a.root,[s.strip() for s in a.snapshot.read_text().splitlines() if s.strip() and not s.lstrip().startswith("#")])).decode(),end="")
+        return
+    need(a.approved,"Require reviewed digest allowlist")
+    approved=jsondoc(a.approved.read_bytes())
+    if a.stage:stage(a.published,a.root,approved,a.stage)
+    else:
+        need(a.tested_source and a.stage_report,"Build requires exact tested source and private stage report")
+        if a.build:build(a.published,a.root,approved,a.build,a.tested_source,a.stage_report)
+        else:verify(a.published,a.root,approved,a.verify,a.tested_source,a.stage_report,a.preview_record,a.rebuild)
+if __name__=="__main__":main()

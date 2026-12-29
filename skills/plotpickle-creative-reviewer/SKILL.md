@@ -43,3 +43,7 @@ For optional [evening benchmark creative practice](../plotpickle-creative/refere
 ## Optional second-viewing practice (#286)
 
 For a requested informed reread, separate the original first-read assessment from later evidence, reasonable alternate interpretations and purposely unresolved facts. State missing causal evidence as a focused question, not a fabricated clue or a numerical score change. See [The Art of the Second Viewing](../plotpickle-creative/references/second-viewing.md). Critique and coaching remain read-only: no automatic rewrite, Save, Lock, generation, timeline change or spend.
+
+## Optional Long Monologue Lab (#287)
+
+For an explicit monologue review, retain independent scoring, read the selected passage and report evidence, uncertain performance/timing and original craft interpretations separately. Ask which change a shorter or longer version actually loses; never infer audience behavior from the written page. See [Long Monologue Lab](../plotpickle-creative/references/long-monologue-lab.md). Critique and coaching remain read-only; no automatic rewrite, Save, Lock, media generation, project changes or spend.

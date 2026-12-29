@@ -1,6 +1,6 @@
 // Owner runtime integration. Keep existing Home/Study/Storyboard controls and
 // read-only engine, no new tool, no app binding change and no project mutation.
-import {INTEGRATED_LEARN_TOPICS,OVERNIGHT_BENCHMARK_REPORTS,PRODUCTION_CRAFT_LABS,CINEMATIC_LOOK_LABS,DESIGN_REFINEMENT_LABS,INDUSTRY_LABS,OVERNIGHT_BENCHMARK_68_LABS} from './integrated-learn-lessons.mjs';
+import {INTEGRATED_LEARN_TOPICS,OVERNIGHT_BENCHMARK_REPORTS,PRODUCTION_CRAFT_LABS,CINEMATIC_LOOK_LABS,DESIGN_REFINEMENT_LABS,INDUSTRY_LABS,OVERNIGHT_BENCHMARK_68_LABS,LONG_MONOLOGUE_LABS,LONG_MONOLOGUE_CASES} from './integrated-learn-lessons.mjs';
 const LESSONS=INTEGRATED_LEARN_TOPICS.flatMap(t=>t.lessons);
 const YESC=['story','screenplay','block','mini-block','act','sequence'];
 export function scopeSnapshot(d,s,view){
@@ -37,7 +37,8 @@ export function craftPrompt(lesson,saved){
  const overnight68=lesson.number===107?' If the learner chooses optional overnight viewing and listening states, use overnight-benchmark-68-practice.md; compare one source-pinned hold/cut or sound-access change and retain the effective original.':lesson.number===110?' If the learner chooses optional overnight creative and production gates, use overnight-benchmark-68-practice.md; separate creative accomplishment, audience hypothesis, verified attachment/funding, approval and actual release. No market-derived score.':'';
  const characterDynamics=(!revision&&(lesson.number===106||(saved?.view==='Characters'&&lesson.number===105)||saved?.view==='Bible'))?' If the writer chooses optional PicklePsyche Character Dynamics, consult character-dynamics.md and Learn #106/#62. Compare context, want, inferred need, protective belief, pressure, visible choice and relational impact; distinguish observed, creator-confirmed, possible interpretation and unknown. Use one or two relevant dimensions, a playable alternative and one focused question; never assign a type or alter pages/assets.':'';
  const secondViewing=lesson.number===104?' If the learner chooses optional Second Viewing practice, use second-viewing.md: compare exact earlier and authorized later evidence, keep first-pass knowledge distinct, label ambiguity or unwritten alternatives, and retain the effective original. Do not invent audience reception or change scores.':'';
- const boundary=audienceDiscovery+refinement+evening+overnight68+characterDynamics+secondViewing+' Ask one question at a time. Critique or coach read-only. No replacement text, rewrite, Save, Lock, generation, provider spend or source changes without separate explicit instruction.';
+ const longMonologue=lesson.number===107?' If the learner chooses optional Long Monologue practice, review the authorized original film or published screenplay through the source links in Learn #69/#107 before opening analysis. Use long-monologue-lab.md, distinguish known passage from proposed performance, and never infer speech length, pauses, shots or audience reaction. Compare the effective original with one optional fictional shorter version. No transcript, scoring or automatic source change.':'';
+ const boundary=audienceDiscovery+refinement+evening+overnight68+characterDynamics+secondViewing+longMonologue+' Ask one question at a time. Critique or coach read-only. No replacement text, rewrite, Save, Lock, generation, provider spend or source changes without separate explicit instruction.';
  if(!saved){
   const example=lesson.topic==='writing-craft-lab'&&typeof lesson.example?.text==='string'&&lesson.example.text.trim()? 'Original fictional practice case: '+lesson.example.text+'\nExercise: ' : 'Use this original fictional exercise only: ';
   const exercise=String(lesson.exercise??'').trim();
@@ -129,7 +130,7 @@ export function applyBenchmarkFilter(root,raw){
  const status=root.querySelector('[data-benchmark-result]');if(status)status.textContent=q?count+' matching screenplay '+(count===1?'title':'titles')+(count?' — open the relevant report or study.':' — try a shorter title.'):'All studies shown.';return count;
 }
 
-export function withProductionCraftSection(lesson,sections={...PRODUCTION_CRAFT_LABS,...CINEMATIC_LOOK_LABS,...DESIGN_REFINEMENT_LABS,...INDUSTRY_LABS,...OVERNIGHT_BENCHMARK_68_LABS},topicId=lesson?.topic){
+export function withProductionCraftSection(lesson,sections={...PRODUCTION_CRAFT_LABS,...CINEMATIC_LOOK_LABS,...DESIGN_REFINEMENT_LABS,...INDUSTRY_LABS,...OVERNIGHT_BENCHMARK_68_LABS,...LONG_MONOLOGUE_LABS},topicId=lesson?.topic){
  if(!lesson)return lesson;
  const section=sections[topicId+'/'+lesson.id];
  if(!section)return lesson;
@@ -138,6 +139,20 @@ export function withProductionCraftSection(lesson,sections={...PRODUCTION_CRAFT_
    ? prior.map(row=>row.heading===section.heading?section:row)
    : [...prior,section]};
 }
+export function renderLongMonologueLab(lesson,cases,escape){
+ if(!lesson||!['dialogue-speech-silence-action','dialogue-breath-test-lab'].includes(lesson.id)||!Array.isArray(cases))return '';
+ const esc=v=>escape(String(v??''));
+ const attr=v=>esc(v).replaceAll('"','&quot;').replaceAll("'",'&#39;');
+ const safe=url=>typeof url==='string'&&/^https:\/\/(?:groveatlantic\.com|www\.criterionchannel\.com|www\.criterion\.com|search\.worldcat\.org|www\.filmlinc\.org|www\.youtube\.com|www\.universalpicturesathome\.com|www\.nationalww2museum\.org|www\.miramax\.com|www\.swank\.com|www\.gauntletpress\.com|www\.oscars\.org|www\.faber\.co\.uk)\/[^\s"'<>\\]+$/.test(url);
+ const p=v=>'<p>'+esc(v)+'</p>';
+ const item=c=>'<article class="card" data-monologue-case="'+attr(c.id)+'"><h3>'+esc(c.title)+'</h3>'+p(c.credit)+'<h4>Review the original</h4><ul>'+
+ (c.reviewSources??[]).filter(s=>safe(s.url)).map(s=>'<li><a href="'+attr(s.url)+'" target="_blank" rel="noopener noreferrer">'+esc(s.label)+'</a> — '+esc(s.access)+'</li>').join('')+'</ul>'+
+ '<h4>Find the scene</h4>'+p(c.location)+p(c.evidence)+'<p><strong>Exact speech timing:</strong> Not independently measured. Clip duration and speaking time are distinct.</p>'+
+ '<details data-monologue-breakdown><summary>Open PlotPickle’s original craft breakdown and fictional exercise</summary><h4>What makes the speech work</h4><ul>'+
+ (c.mechanism??[]).map(m=>'<li>'+esc(m)+'</li>').join('')+'</ul><h4>Performance and editing</h4>'+p(c.performance)+'<h4>Original fictional exercise</h4>'+p(c.exercise)+'</details></article>';
+ return '<section class="card" data-long-monologue-lab aria-label="Long Monologue Lab original film review"><h2>Long Monologue Lab — original case studies</h2><p>Review an authorized original before opening PlotPickle’s craft breakdown. Links may require rental, purchase, subscription or library access. No film, dialogue or performance is reproduced here.</p><p>Five optional case studies; the original source is separate from interpretive craft analysis. Read-only; no project changes.</p>'+cases.map(item).join('')+'</section>';
+}
+
 export function augmentIntegratedLearnPanel(html){
  const replace=(from,to)=>{if(html.split(from).length!==2)throw Error('Integrated Learn anchor changed: '+from.slice(0,80));html=html.replace(from,()=>to)};
  replace('102 lessons \\xB7 15 topics. Read here and ask Elara questions in your ChatGPT conversation.','116 lessons \\xB7 17 topics. Read here and ask Elara questions in your ChatGPT conversation.');
@@ -149,9 +164,11 @@ export function augmentIntegratedLearnPanel(html){
  const data=JSON.stringify(INTEGRATED_LEARN_TOPICS).replace(/<\/script/gi,'<\\/script');
  const benchmarkData=JSON.stringify(OVERNIGHT_BENCHMARK_REPORTS).replace(/<\/script/gi,'<\\/script');
  const benchmarkInjection='const __ppBenchmarkReports='+benchmarkData+';const __ppBenchmarkReader=('+renderBenchmarkReader.toString()+');const __ppBenchmarkFilter=('+applyBenchmarkFilter.toString()+');const __ppOriginalLearnNav=pP;pP=function(e,t){return __ppOriginalLearnNav(e,t).replace(\'</nav>\',\'<button type="button" data-topic="writing-craft-lab" data-lesson="precision-inference-lab">Overnight screenplay benchmarks</button></nav>\')};';
- const labData=JSON.stringify({...PRODUCTION_CRAFT_LABS,...CINEMATIC_LOOK_LABS,...DESIGN_REFINEMENT_LABS,...INDUSTRY_LABS,...OVERNIGHT_BENCHMARK_68_LABS}).replace(/<\/script/gi,'<\\/script');
+ const labData=JSON.stringify({...PRODUCTION_CRAFT_LABS,...CINEMATIC_LOOK_LABS,...DESIGN_REFINEMENT_LABS,...INDUSTRY_LABS,...OVERNIGHT_BENCHMARK_68_LABS,...LONG_MONOLOGUE_LABS}).replace(/<\/script/gi,'<\\/script');
  const labInjection='const __ppProductionLabs='+labData+';const __ppWithProductionLab=('+withProductionCraftSection.toString()+');const __ppOriginalLessonRender=mP;mP=function(e){return __ppOriginalLessonRender(__ppWithProductionLab(e,__ppProductionLabs))};';
  const injection=benchmarkInjection+labInjection+'const __ppIntegratedTopics='+data+';const __ppIntegratedLessons=__ppIntegratedTopics.flatMap(t=>t.lessons);for(const t of __ppIntegratedTopics){if(aP.some(x=>x.id===t.topic.id))throw Error("Integrated Learn topic collision");aP.push({...t.topic,lessons:t.lessons.map(({id,number,title,duration,overview})=>({id,number,title,duration,overview}))})}const __ppIntegratedBase=fP;fP=async function(topic,id){return __ppIntegratedLessons.find(x=>x.topic===topic&&x.id===id)??__ppIntegratedBase(topic,id)};const __ppIntegratedRenderer=mP;mP=function(l){if(!__ppIntegratedLessons.some(x=>x.id===l?.id))return __ppIntegratedRenderer(l);const safe={...l};if(l.topic==="writers-through-history"){safe.sections=l.sections.filter(x=>x.heading!=="Original practice exercise");delete safe.example}return (l.id==="precision-inference-lab"?__ppBenchmarkReader(__ppBenchmarkReports,he):"")+__ppIntegratedRenderer(safe).replace(\'<button data-coach-lesson>Coach me in chat</button><p id="coachLessonStatus" role="status"></p>\',"").replace("Verified packaged public curriculum \\xB7 2.1.35. No project writes.","PlotPickle Learn · Original practice. No project writes.")};const __ppScopeSnapshot=('+scopeSnapshot.toString()+');const YESC='+JSON.stringify(YESC)+';const __ppVerifyCraftState=('+verifyCraftState.toString()+');const __ppCraftPrompt=('+craftPrompt.toString()+');const __ppPrepare=('+prepareCraftDraft.toString().replace('verifyCraftState(saved','__ppVerifyCraftState(saved').replace('craftPrompt(lesson','__ppCraftPrompt(lesson')+');const __ppIntegrated=('+installIntegratedLearn.toString()+')({lessons:__ppIntegratedLessons,filterBenchmark:__ppBenchmarkFilter,snapshot:__ppScopeSnapshot,prompt:__ppCraftPrompt,prepare:__ppPrepare,host:()=>Z,stage:_b,currentLearn:()=>Re==="Learn"&&!oe?_h?.id:null,openLesson:(topic,id)=>{vP=topic;kP=id;nc("Learn")}});';
- replace('nc("Home");if(window.parent',injection+'nc("Home");if(window.parent');
+ const monoData=JSON.stringify(LONG_MONOLOGUE_CASES).replace(/<\/script/gi,'<\\/script');
+ const monoInjection='const __ppLongMonologueCases='+monoData+';const __ppLongMonologueRenderer=('+renderLongMonologueLab.toString()+');const __ppBeforeMonologueRender=mP;mP=function(l){return __ppBeforeMonologueRender(l)+__ppLongMonologueRenderer(l,__ppLongMonologueCases,he)};';
+ replace('nc("Home");if(window.parent',injection+monoInjection+'nc("Home");if(window.parent');
  return html;
 }

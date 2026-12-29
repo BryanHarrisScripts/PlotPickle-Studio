@@ -66,7 +66,7 @@
       "file": "dialogue.json",
       "lessons": 11,
       "sources": 14,
-      "gitBlobSha1": "b7aebe3b73bb81e13885395c03a64aaff7150694",
+      "gitBlobSha1": "4dc0e259e082b72088a2cc69e7920283d203ca2f",
       "completion": "source-imported"
     },
     {
@@ -147,7 +147,7 @@
       "file": "writing-craft-lab.json",
       "lessons": 8,
       "sources": 2,
-      "gitBlobSha1": "1560e7915a64473bf60a1d342dd22ddd20ef50b6",
+      "gitBlobSha1": "5e81888b4ce103c520a9475bc066cade3c0458ca",
       "completion": "cinematic-supplements-candidate-local-tested"
     },
     {
