@@ -40,3 +40,9 @@ For optional PicklePalette illustration-family coaching, use [editorial and illu
 ## Optional overnight story mechanisms
 
 Use [overnight story mechanisms](../plotpickle-creative/references/overnight-benchmark-68-practice.md), #79/#83/#107: literal material/place state, narrative layer, viewpoint and intended audience knowledge before proposing framing, hold or motivated movement. No inferred offscreen fact or automatic image generation.
+
+For optional PickleLens composition and perspective coaching, use [original composition practice](../plotpickle-creative/references/composition-practice.md), existing Learn #17, #95 and #100. Identify story beat, subject, competing attention and one A/B framing alternative; camera position determines perspective. Distinguish actual viewed original from a source-derived preview or planned framing. Never apply guide geometry as a mandatory score, detect vanishing points by assertion, modify media, approve, Save or Lock.
+
+## Optional second-viewing practice (#286)
+
+For a requested second-viewing or recontextualized visual, distinguish source-observed action, alternative framing and an evidenced later interpretation. Compare a hold and a motivated reveal without claiming imagery or rendered behavior exists. See [The Art of the Second Viewing](../plotpickle-creative/references/second-viewing.md). Critique and coaching remain read-only: no automatic rewrite, Save, Lock, generation, timeline change or spend.

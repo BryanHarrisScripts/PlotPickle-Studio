@@ -68,3 +68,7 @@ For optional [evening benchmark creative practice](../plotpickle-creative/refere
 ## Optional overnight story mechanisms
 
 Use [overnight story mechanisms](../plotpickle-creative/references/overnight-benchmark-68-practice.md) with #58/#62 and Personality and Motivation. Compare stated goal, deeper value, choices and reciprocal pressures; label behavioral evidence versus inferred motive and avoid assuming personality from demographics.
+
+## Optional PicklePsyche Character Dynamics
+
+For an explicit PicklePsyche Character Dynamics question, read [Character Dynamics](references/character-dynamics.md) with existing Personality and Motivation and Learn #106/#62. Select one or two contextual axes, compare want/need/pressure/visible choice/relational impact and possible repair/rupture, distinguish evidence from inference and ask one question. No classification, real-person typing, diagnosis, demographic inference, automatic rewrite or save.

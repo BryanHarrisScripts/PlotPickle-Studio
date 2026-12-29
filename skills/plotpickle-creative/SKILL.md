@@ -167,3 +167,13 @@ For original optional PickleCut visual decisions and PicklePalette illustration 
 ## Optional overnight story mechanisms
 
 For the fourth overnight synthesis, use [seven reusable story mechanisms](references/overnight-benchmark-68-practice.md) and the existing Learn #58/#62/#74/#79/#83/#107/#110 optional exercises. Choose only one or two relevant mechanisms; preserve source truth, purposeful ambiguity, creator control and independent craft scoring.
+
+## Optional PicklePsyche Character Dynamics
+
+Use [Character Dynamics](../plotpickle-character-psychology/references/character-dynamics.md) as optional extension of Learn #106/#62 and the existing PicklePsyche 12 lenses. Select the relevant relational context, observable choice and effect; preserve independent goals, uncertainty, creator control and prior curriculum.
+
+For optional PickleLens composition and perspective practice, use `references/composition-practice.md` and Learn #17 with #16/#95/#100/#97. Contrast centered and off-axis geometry according to story intention; use actual authorized image evidence for observations, otherwise identify proposals. Optional review overlays are preview-only, not image analysis, approval, regeneration or Save.
+
+## Optional second-viewing practice (#286)
+
+Use Learn #104 for optional first-pass and informed-reread practice: immediate scene purpose, earlier evidence, later source-backed reading, literal recurrence versus changed meaning, and a deliberately open question. No new lesson, rating or required form. See [The Art of the Second Viewing](references/second-viewing.md). Critique and coaching remain read-only: no automatic rewrite, Save, Lock, generation, timeline change or spend.

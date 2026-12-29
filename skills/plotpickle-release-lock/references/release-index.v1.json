@@ -1,6 +1,6 @@
 {
   "schema": "plotpickle.engineering.release-index.v1",
-  "currentVersion": "3.1.12",
+  "currentVersion": "3.1.13",
   "storagePolicy": {
     "customArchivesPerRelease": 0,
     "bundlePrivateProjectAssets": false,
@@ -3047,6 +3047,63 @@
         }
       },
       "recordDigest": "29167bd02b357e8c8cc4daa1be8fe856cfa158af38d9be088867b6d7c741f860"
+    },
+    {
+      "surfaceLockRefs": [
+        "PP-SKIN-V2-HOME-LOCK-2026-12-11-02",
+        "PP-SKIN-V1-STORYBOARD-APPROVAL-2026-11-09-01"
+      ],
+      "patternRefs": [
+        "skills/plotpickle-release-lock/references/system-health.md",
+        "skills/plotpickle-skin-v1/SKILL.md",
+        "web-components/native-studio/composition-guides.mjs",
+        "skills/plotpickle-character-psychology/references/character-dynamics.md",
+        "skills/plotpickle-creative/references/composition-practice.md",
+        "skills/plotpickle-creative/references/second-viewing.md"
+      ],
+      "inventionRefs": [],
+      "patentFilingRefs": [],
+      "version": "3.1.13",
+      "state": "LOCKED",
+      "checks": {
+        "unit": true,
+        "integration": true,
+        "preservation": true
+      },
+      "sourceFingerprint": "c7bf6a63ab0ce60aa49449582f19e4ccd165085d1e4904f76b33b82838d95e71",
+      "testedPanelSha256": "8c608a75a2064070f6a9e1517fe14b5182ee793ee9ae1c6ec05c1b67a5c8c8a5",
+      "change": "#282 Character Dynamics, #283 Cinematic Composition and optional default-off guides in selected-shot review, #286 The Art of the Second Viewing. Optional original coaching/practice in existing lessons; 51 skills, 116 lessons, 17 topics, 162 sources, 68 studies, 340 records / 339 distinct preserved. No project writes, real media or new providers.",
+      "ownerReleaseApproval": "Bryan selected Release 3.1.13 after checks pass Dec 29 08:55:16 ET, message Sentinel_4137ba0617708191b058931a2d97ed62. No Codex used.",
+      "rollbackRef": "Studio 3.1.12 Site v42 source 51bc49dfd03a594bc3ba4fb36052ad44c404e08a; website v227 source 0ad6b87c53b42340e2822f47c44d7948dba0b4ef; GitHub immutable v3.1.12-preview.1; installed private release splugrel_6b33b7fd5da88191be9b6c445ceff48c.",
+      "deploymentVerified": false,
+      "evidence": "Exact candidate 640b7926367f8bb198c07d49a1caa70dcba97cb4. 137 unit/native source, 32 prior host, 7 clean and 7 bound actual host tests; 39 clean-host preservation tests passed including synthetic frame join, PPF unmodified; 13 curriculum and 15 second-viewing Python fixture tests and additional release-lock, storage and screenplay regressions passed. Actual Windows Edge synthetic shot guide at desktop and 390px viewport: center/thirds/perspective, portrait/wide/letterbox/crop, keyboard/reset/missing source, no project changes. Corrected SVG visibility and fractional geometry. Private signed-in native QA source 284ce08a66ac5a0cad943683908dd114708178eb archive SHA 047ff52f0b675a034d0faa10bef84a47d7b08add8d41cd578f885741c51b0545 independently returned 3.1.13-candidate, all eight checks true, read-only fictional 116 lessons/17 topics/68 studies. Previous 68 reports byte-frozen. Physical iPhone display not tested.",
+      "acceptance": {
+        "browser": {
+          "status": "Unverified",
+          "expected": "Exact installed/current native 3.1.13; three optional existing lesson sections and default-off guides."
+        },
+        "desktop": {
+          "status": "Unverified",
+          "expected": "Fully relaunched client version and stable labels."
+        },
+        "mobile": {
+          "status": "Unverified",
+          "expected": "Actual mobile current panel and persistent version-free external plugin metadata; physical iPhone not yet tested."
+        },
+        "learn": {
+          "status": "Unverified",
+          "expected": "Authentic #104, #106, #17 optional additions, prior 68 studies and all 116/17 retained."
+        },
+        "distribution": {
+          "status": "Unverified",
+          "expected": "Merged release source, public tag and exact ZIP/checksum pairs; current website and README."
+        },
+        "identity": {
+          "status": "Unverified",
+          "expected": "Existing app/plugin and access; no production source story/media mutations."
+        }
+      },
+      "recordDigest": "2d40455b67b287483bc615c996b5edb41c09a07abfc30076fd8c52f90e9b1f11"
     }
   ]
 }

@@ -45,3 +45,11 @@ For optional [evening benchmark creative practice](../plotpickle-creative/refere
 ## Optional overnight story mechanisms
 
 Use [overnight story mechanisms](../plotpickle-creative/references/overnight-benchmark-68-practice.md), #79/#83/#107: aim, tactic, offer/refusal, changed relationship, authority and viewing/listening access. Test a playable behavior instead of decorative staging; preserve effective performance and explicit creator intent.
+
+## Optional PicklePsyche Character Dynamics
+
+For a selected relationship/scene, use [Character Dynamics](../plotpickle-character-psychology/references/character-dynamics.md) to choose an observable action, target, gesture, distance, blocking or pause. Play one supplied line with two plausible intentions, do not equate manner/wardrobe with motive, and preserve source and creator control. No actual retake or regeneration.
+
+## Optional second-viewing practice (#286)
+
+For a requested informed reread, compare a playable gesture or silence with earlier and later knowledge. Preserve its immediate purpose and more than one plausible interpretation; do not direct actors to telegraph a reveal or prescribe a diagnosis. See [The Art of the Second Viewing](../plotpickle-creative/references/second-viewing.md). Critique and coaching remain read-only: no automatic rewrite, Save, Lock, generation, timeline change or spend.

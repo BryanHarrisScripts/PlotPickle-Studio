@@ -8,6 +8,7 @@ import hashlib
 import json
 from pathlib import Path
 from sync_editorial_illustration_labs import enrich
+from sync_composition_practice import enrich_composition
 
 ROOT=Path(__file__).resolve().parents[1]
 DATA=ROOT/'skills/plotpickle-creative/data'
@@ -65,7 +66,7 @@ def projected(rows,lab,responses):
 def process(check=False):
     rows=recipes()
     responses=film_responses()
-    lab=enrich(section(rows,responses),'illustration')
+    lab=enrich(enrich_composition(section(rows,responses)),'illustration')
     learn=read(LEARN)
     lesson=next(r for r in learn['lessons'] if r['id']=='early-visual-development' and r['number']==17)
     lesson['sections']=[x for x in lesson['sections'] if x['heading']!=HEADING]+[lab]

@@ -39,3 +39,11 @@ For optional [evening benchmark creative practice](../plotpickle-creative/refere
 ## Optional overnight story mechanisms
 
 Use [overnight story mechanisms](../plotpickle-creative/references/overnight-benchmark-68-practice.md) for competing values, reciprocal options, clocks and changed consequence (#58/#62/#74). Work from exact source; preserve credible alternatives and intentional ambiguity, offer coaching or requested draft only.
+
+## Optional PicklePsyche Character Dynamics
+
+For relationship/subtext practice, [Character Dynamics](../plotpickle-character-psychology/references/character-dynamics.md) distinguishes stated objective, possible underlying need, pressure, tactic and relational cost. Compare two readings of the same action and preserve dialogue unless alternative text is explicitly requested. Learn #106; no assigned type or canon update.
+
+## Optional second-viewing practice (#286)
+
+When asked for a second-viewing or reveal review, compare exact earlier and later passage evidence, a plausible first reading, an informed interpretation and remaining uncertainty. A proposed clue or rearrangement stays unsaved; preserve valid ambiguity and existing story structure. See [The Art of the Second Viewing](../plotpickle-creative/references/second-viewing.md). Critique and coaching remain read-only: no automatic rewrite, Save, Lock, generation, timeline change or spend.

@@ -1,5 +1,9 @@
 # PlotPickle Studio release notes
 
+## [3.1.13 hosted Studio and developer preview](releases/3.1.13-preview/README.md)
+
+- Original character relationship dynamics, cinematic perspective and second-viewing practices in the existing curriculum; optional default-off composition guides, no media or creator approval side effects.
+
 ## [3.1.12 hosted Studio and developer preview](releases/3.1.12-preview/README.md)
 
 - Overnight benchmark IV: sixteen source-pinned original screenplay studies and synthesis; strengthens existing Learn exercises and Elara coaching. 68 cumulative studies, no rereading or regrading, no media or provider changes.
