@@ -104,7 +104,7 @@ export function installControl(groups,labels,busy){
   if(b.dataset.control){
    enter(b.dataset.control);
    const menu=document.querySelector('button[aria-controls="nav"]');
-   if(menu?.getAttribute('aria-expanded')==='true')menu.click();
+   if(menu?.getClientRects().length && menu.getAttribute('aria-expanded')==='true')menu.click();
    screen.focus();return;
   }
   if(b.dataset.view||b.dataset.page){selected=null;queueMicrotask(mark)}

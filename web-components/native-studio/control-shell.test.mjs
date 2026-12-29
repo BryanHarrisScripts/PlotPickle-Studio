@@ -20,4 +20,5 @@ test('301 Control panel never invokes the host, storage, a job or external navig
  assert.match(src,/history.pushState[(][{]ppControl:id[}]/);
  assert.match(src,/not yet available/);
  assert.match(src,/popstate/);
+ assert.match(src,/menu[?]\.getClientRects[(][)]\.length && menu\.getAttribute/);
 });
