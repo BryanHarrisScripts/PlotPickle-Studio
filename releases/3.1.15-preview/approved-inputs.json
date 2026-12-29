@@ -1,0 +1,25 @@
+{
+  "baseAssets": {
+    "PlotPickle-Studio-3.1.14-cloud-install-kit-preview.zip": "02433b308dfc0b60b23f0ab21fba69f4187b633f697a11f5039fc7c05ea080c2",
+    "PlotPickle-Studio-3.1.14.zip": "c4eb01d2d1d04d8bfbb21a512a8d73bf77736edfaf296eaadcbb5632b920ad6c",
+    "SHA256SUMS-cloud-install-kit-preview.txt": "e676124181a22e3e389a81af01fcc2321327b9ed1382058d401b028f6e6a92e4",
+    "SHA256SUMS.txt": "0ab4b103b5e6a8b8d62cd9a5a01150255f23bbc096e7580ddfa1872f380e1ffc"
+  },
+  "baseCommit": "79944dabb9ef63135f2f70db20726d3882cf1f51",
+  "schema": "plotpickle.preview-31115-approved-inputs.v1",
+  "sourceSha256": {
+    ".codex-plugin/plugin.json": "03aa49d223b6f6aa38f505a878de37747187918a0b033649c6de0de7d9a0d4f4",
+    "plugin.json": "38089502ee41331a498c974da8861deaa6cdb1b18348bf01ad3f60bfb90d09c3",
+    "releases/3.1.15-preview/cloud-setup.md": "a840fa4fc38d68fbb8175c0078a38fb0ad70cd52f9ee270d7241945c01ca5e63",
+    "skills/plotpickle-studio-design/references/loaded-story-design.md": "4dd4e7349386f11660f61d7289c8b5a4cbe1324e1ea46d1671b16da9b09b263a",
+    "skills/plotpickle-studio/references/native-studio-v3.md": "541af11dd8b458d153c4c8858ec6691cd186611c049b84b7d4a3ffb791a5cf57",
+    "web-components/native-studio/library-display-preferences.mjs": "cb629fff1bf86201edcc0532442bf9af411f8d5122312564ce417efa80f8405a",
+    "web-components/native-studio/native-launch.mjs": "75041afd50bb8492474a7d9d176bb874fd0ff730a3d7190276eeec6246b04460",
+    "web-components/native-studio/native-panel.mjs": "3d473efb3e48e46e76da5b2242efcd58aaeb330ec64c2c8d0425b86e88c2f8f1",
+    "web-components/native-studio/native-registration.mjs": "ceb56403f00ccf5a822279d7bdff43e6e362694bee0b61c2fedcc64126dbdf2c",
+    "web-components/native-studio/production-native-worker.mjs": "31aec96158ad3250098418331c66d81bc2fe0aa40243dd9cf591e52135097b47",
+    "web-components/native-studio/release.mjs": "8e959a550bf7f890778da1df650790d4b9ef8aac02e8ed75f89cebc060372f1d",
+    "web-components/native-studio/story-intake.mjs": "dcb6022dba2fe53c62e60e49d6b08eaa862155ef594b8beeb2f3efd9301ae669",
+    "web-components/native-studio/studio-design-overlay.mjs": "90512f3165d38e76a372dbf5b7e11db4273c55bac3fcb0504e59cc044a71adb1"
+  }
+}
