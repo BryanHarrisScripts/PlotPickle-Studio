@@ -52,6 +52,19 @@
             "Before a conversation, know the project's title, format, genre, audience, status, rights position and requested next step. Keep a clean screenplay export, concise pitch, contact information and truthful statement of attachments or financing.",
             "Do not imply representation, membership, rights or commitments that do not exist. Keep written records of submissions and agreements, and obtain professional legal or business advice for contracts and rights decisions."
           ]
+        },
+        {
+          "heading": "Optional: Film Performance and Shooting Ratio and Coverage Labs",
+          "paragraphs": [
+            "Film Performance Lab: keep independently scored screenplay craft separate from released-film critic and audience reception, production budget and territorial gross. Source, date, edition, denominator, currency and compatible scope determine comparability. A matched gross-to-production-budget multiple is not profit, ROI, break-even or proof of audience demand; missing data remain unknown. Consider performance, direction, cinematography, editing, sound, access and release context as hypotheses, not proven causes.",
+            "Shooting Ratio and Coverage Lab: distinguish eligible captured moving-stream duration/final runtime, verified generated moving candidate duration/actually placed verified moving duration and separate still counts. At 24 fps, count current placement frames rather than old render duration; deduplicate repeated references within one verified store/hash, count independently stored copies separately. Keep actual bytes, partial occupancy, estimates, temporary peak and reserve distinct. No fixed shooting ratio, storage promise or required workflow."
+          ],
+          "points": [
+            "Fictional film A: worldwide USD 30M gross and compatible production cost USD 10M–15M produce 2.0–3.0× production cost, not profit. Domestic gross vs foreign-currency estimated budget with unknown scope cannot be divided without comparable evidence. Freeze score before seeing reception.",
+            "Fictional 30-minute hybrid with 6 minutes placed moving footage and 18 verified candidate minutes has a generated-motion ratio of 3:1, not 0.6:1; unknown or zero moving denominator means unavailable. Two simultaneous 60-second camera recordings over a 60-second cut give 2:1.",
+            "At 8 Mbps, 18 candidate minutes estimate 1080 decimal MB of moving-picture payload only. A shared 100-byte original appearing twice in one store and once in another occupies 200 verified bytes; report derivatives, audio, exports, manifests, incomplete transfers, temp peak and reserve separately.",
+            "Optional coaching: pick one performance comparison or coverage plan. Label facts, hypotheses and missing evidence, then choose one source-supported next step. No project writes, automatic generation, deletion, transfer, financing claim or publishing."
+          ]
         }
       ],
       "definitions": [

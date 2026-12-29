@@ -49,3 +49,6 @@ When explicitly scoring a screenplay, use [Screenplay craft calibration](../plot
 
 ## Optional First Ten Pages Check
 For an explicit opening or first-ten-pages review, use [First Ten Pages Check](../plotpickle-creative/references/first-ten-pages.md) and Learn #104. Read-only, ungraded, scoped to verified available opening pages. Do not rewrite, save, score or silently expand the authorized source.
+
+## Optional Film Performance and Shooting Ratio and Coverage Labs
+Use [Film Performance Lab](../plotpickle-creative/references/film-performance-lab.md) and [Shooting Ratio and Coverage Lab](../plotpickle-creative/references/shooting-ratio-coverage-lab.md) for explicit evidence-based comparison or read-only production planning (Learn #13). Keep existing scoring exact and independent; distinguish receipt-backed captured duration, generated candidate duration, actually placed moving frames, still counts, storage by independently verified store/hash and unknown fields. The optional local pure-data helper `scripts/coverage-analysis.py` evaluates fictional or authorized observed input only. No project writes, production/resource commitments, automatic generation, pricing or capacity claims.
