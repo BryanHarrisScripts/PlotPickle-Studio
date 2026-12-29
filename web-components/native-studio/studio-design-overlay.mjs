@@ -1,5 +1,5 @@
 import {createStoryMap,bookLinks,mapStyles} from './storymap.mjs';
-import {CINEMATIC_LOOK_RECIPES} from './integrated-learn-lessons.mjs';
+import {CINEMATIC_LOOK_RECIPES,FILM_RESPONSE_RECIPES} from './integrated-learn-lessons.mjs';
 import {sameActiveWorkspace} from './workspace-resume.mjs';
 // Owner-approved loaded-story information architecture; existing Home and
 // sixteen original surfaces remain in the native panel, no new chatbot.
@@ -46,7 +46,36 @@ export function lookRecipePicker(recipes,esc){
  return '<fieldset class="pp-design-refs pp-cinematic-looks"><legend>Optional cinematic look recipes</legend><p>Thirteen original teaching looks. Preview only; use as draft fills empty palette, lighting and camera fields and appends a labelled note. Existing fields and references stay intact. Save only after review.</p><label for="ppLookRecipe">Choose a dramatic intention</label><select id="ppLookRecipe" style="width:100%;max-width:100%;min-width:0"><option value="">Choose a recipe</option>'+recipes.map(r=>'<option value="'+esc(r.id)+'">'+esc(r.title)+'</option>').join('')+'</select><div id="ppLookPreview" aria-live="polite" style="overflow-wrap:anywhere">'+lookRecipePreview(null,esc)+'</div><button type="button" data-pp-look="apply" disabled>Use as editable draft</button><p role="status" data-pp-look-status>Nothing applied or saved.</p></fieldset>';
 }
 
-export function installStudioDesign(api,zipBuilder,continueFilmFactory,segmentPlanner,lookRecipes=CINEMATIC_LOOK_RECIPES,prepareLook=prepareLookRecipeDraft,renderLookPreview=lookRecipePreview,renderLookPicker=lookRecipePicker){
+/** Film response is an independent, optional design intent. No field or reference replacement. */
+export function prepareFilmResponseDraft(values,responseId,responses=FILM_RESPONSE_RECIPES){
+ const row=responses.find(r=>r.id===responseId);
+ if(!row)throw Error('Choose a known film response.');
+ if(!values||!['palette','lighting','camera','notes'].every(k=>typeof values[k]==='string'&&values[k].length<=3000)||!Array.isArray(values.references))throw Error('Exact Lookbook fields required.');
+ const markers=[...values.notes.matchAll(/\[PP-RESPONSE:([a-z0-9-]+)\]/g)].map(m=>m[1]);
+ const occurrences=values.notes.split('[PP-RESPONSE:').length-1;
+ if(markers.length!==occurrences||markers.length>1||markers.some(x=>x!==responseId))throw Error('Another or ambiguous response is documented. Review and edit the existing notes before choosing a different response; nothing is overwritten.');
+ const next={...values,references:values.references.map(r=>({...r}))};
+ if(markers.length===1)return {values:next,changed:false};
+ const lines=['[PP-RESPONSE:'+row.id+'] '+row.title,'Purpose: '+row.intent,'Contrast: '+row.contrast,'Color: '+row.color,'Highlights/shadows: '+row.highlights,'Texture: '+row.texture,'Motion: '+row.motion,'Continuity: '+row.continuity,'Sound/edit: '+row.handoff,'Optional presentation intent, not physical stock, LUT, approved shot or new reference. Existing authored fields and approved evidence take priority; verify source and scope before inheritance.'];
+ next.notes=(values.notes?values.notes+'\n\n':'')+lines.join('\n');
+ if(next.notes.length>3000)throw Error('Response would exceed the existing Lookbook notes limit. Shorten your notes deliberately before trying again.');
+ return {values:next,changed:true};
+}
+export function filmResponsePreview(row,esc){
+ if(!row)return '<p class="dim">Choose a response to compare. Nothing applied or saved.</p>';
+ const details=[['Purpose','intent'],['Tonal contrast','contrast'],['Color tendency','color'],['Highlight/shadow handling','highlights'],['Texture','texture'],['Motion','motion'],['Continuity','continuity'],['Sound / edit','handoff'],['Student practice','exercise'],['Avoid','pitfall']];
+ return '<h3>'+esc(row.title)+'</h3><p class="dim">Response ID: '+esc(row.id)+' - original creative intention, not measured film-stock reproduction.</p><dl class="pp-design-readonly">'+details.map(([label,key])=>'<dt>'+esc(label)+'</dt><dd>'+esc(row[key])+'</dd>').join('')+'</dl>';
+}
+export function filmResponsePicker(responses,esc,values,preview=filmResponsePreview){
+ const notes=String(values?.notes??'');
+ const markers=[...notes.matchAll(/\[PP-RESPONSE:([a-z0-9-]+)\]/g)].map(m=>m[1]);
+ const count=notes.split('[PP-RESPONSE:').length-1;
+ const row=count===1&&markers.length===1?responses.find(r=>r.id===markers[0]):null;
+ const status=row?'Response documented in current notes: '+row.title+'. Review saved or unsaved state above.':count?'Unknown or competing response notes. Review before selecting another.':'Nothing applied or saved.';
+ return '<details class="pp-design-refs pp-film-response"'+(count?' open':'')+'><summary>Optional film response and finish</summary><p>Compare tonal contrast, color and texture without changing the narrative look or any approved asset. An editable note only; no film emulation, LUT, media generation or automatic Save.</p><label for="ppFilmResponse">Choose a response</label><select id="ppFilmResponse" style="width:100%;max-width:100%;min-width:0"><option value="">Choose a response</option>'+responses.map(r=>'<option value="'+esc(r.id)+'"'+(row?.id===r.id?' selected':'')+'>'+esc(r.title)+'</option>').join('')+'</select><div id="ppFilmResponsePreview" aria-live="polite" style="overflow-wrap:anywhere">'+preview(row,esc)+'</div><button type="button" data-pp-response="apply"'+(row?'':' disabled')+'>Add response as editable draft</button><p role="status" data-pp-response-status>'+esc(status)+'</p></details>';
+}
+
+export function installStudioDesign(api,zipBuilder,continueFilmFactory,segmentPlanner,lookRecipes=CINEMATIC_LOOK_RECIPES,prepareLook=prepareLookRecipeDraft,renderLookPreview=lookRecipePreview,renderLookPicker=lookRecipePicker,responses=FILM_RESPONSE_RECIPES,prepareResponse=prepareFilmResponseDraft,renderResponsePreview=filmResponsePreview,renderResponsePicker=filmResponsePicker){
  const film=continueFilmFactory(api,segmentPlanner);
  const $=s=>document.querySelector(s),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const storyFields=[['title','Title (Studio presentation title)'],['logline','Logline'],['hook','Hook'],['tone','Tone'],['comps','Comps'],['targetAudience','Target audience'],['whyNow','Why now']];
@@ -73,7 +102,7 @@ export function installStudioDesign(api,zipBuilder,continueFilmFactory,segmentPl
   }else{
    html+='<div class="pp-design-fields">'+fields.map(([k,label])=>'<label>'+esc(label)+'<textarea rows="'+(k==='title'||k==='tone'||k==='palette'?2:3)+'" maxlength="'+(k==='title'?240:3000)+'" data-design-field="'+k+'">'+esc(Array.isArray(vals[k])?vals[k].join('\n'):vals[k]??'')+'</textarea></label>').join('')+'</div>';
    if(section==='lookbook'){
-    html+=renderLookPicker(lookRecipes,esc);
+    html+=renderLookPicker(lookRecipes,esc)+renderResponsePicker(responses,esc,vals,renderResponsePreview);
     const entries=refOptions(record),selected=vals.references??[];if(record.referenceInventory&&!record.referenceInventory.complete)html+='<p class="dim">Showing '+esc(record.referenceInventory.examined)+' of '+esc(record.referenceInventory.total)+' eligible-source inventory records; only verified originals are selectable.</p>';
     html+='<fieldset class="pp-design-refs"><legend>Reuse verified references</legend>'+ (entries.length?entries.map((r,i)=>'<label><input type="checkbox" data-design-ref="'+i+'" '+(selected.some(x=>x.id===r.id&&x.sha256===r.sha256)?'checked':'')+'> '+esc(r.label??r.id)+' · '+esc(r.kind??r.type??'reference')+' · '+(r.creatorApproved?'creator reviewed':'review only')+' · '+esc(r.sha256?.slice(0,16))+'</label>').join(''):'<p>No independently verified reference originals exposed for this source.</p>')+'</fieldset>';
     if(selected.some(r=>!entries.some(x=>x.id===r.id&&x.sha256===r.sha256)))html+='<p role="status">A previously selected reference is unavailable. Reopen it before saving; nothing is silently removed.</p>';
@@ -137,6 +166,14 @@ export function installStudioDesign(api,zipBuilder,continueFilmFactory,segmentPl
      try{const result=prepareLook(fieldValues(section),select.value,lookRecipes);if(!result.changed){status.textContent='This recipe is already documented; no duplicate note added.';return;}
       draft[section]=result.values;notice='Unsaved cinematic look draft. Existing values and references preserved; review fields and approve the ordinary Lookbook Save separately.';api.render();
      }catch(e){if(status?.isConnected)status.textContent=e.message;}
+    });
+    const responseSelect=card.querySelector('#ppFilmResponse'),responsePreview=card.querySelector('#ppFilmResponsePreview'),responseUse=card.querySelector('[data-pp-response="apply"]'),responseStatus=card.querySelector('[data-pp-response-status]');
+    responseSelect?.addEventListener('change',()=>{const row=responses.find(r=>r.id===responseSelect.value);if(responsePreview)responsePreview.innerHTML=renderResponsePreview(row,esc);if(responseUse)responseUse.disabled=!row;if(responseStatus)responseStatus.textContent='Preview only. Nothing applied or saved.'});
+    responseUse?.addEventListener('click',()=>{
+     if(!responseUse.isConnected||key(current())!==key(d)||api.view()!=='Lookbook'||!record||!validRead(record,d))return;
+     try{const result=prepareResponse(fieldValues(section),responseSelect.value,responses);if(!result.changed){responseStatus.textContent='This response is already documented; no duplicate note added.';return;}
+      draft[section]=result.values;notice='Unsaved film response draft. Existing fields, recipe and references preserved; separately approve the ordinary Lookbook Save.';api.render();
+     }catch(e){if(responseStatus?.isConnected)responseStatus.textContent=e.message;}
     });
    }
    card.querySelector('[data-design-confirm]')?.addEventListener('change',e=>{$('[data-pp-design="save"]').disabled=!e.target.checked});
@@ -348,7 +385,8 @@ export function augmentStudioDesignPanel(html){
  replace('if(Ue>=i.duration||T===i.samples.length-1){Ee();return}','if(Ue>=i.duration||T===i.samples.length-1){Ee();onSegmentEnded();return}');
  replace('if(Ue>=i.duration){Ee();return}E=setTimeout(()=>sr(me),12)','if(Ue>=i.duration){Ee();onSegmentEnded();return}E=setTimeout(()=>sr(me),12)');
  const recipeData=JSON.stringify(CINEMATIC_LOOK_RECIPES).replace(/<\/script/gi,'<\\/script');
- const inject='const __ppLookRows='+recipeData+';const __ppLookDraft=('+prepareLookRecipeDraft.toString()+');const __ppLookPreview=('+lookRecipePreview.toString()+');const __ppLookPicker=('+lookRecipePicker.toString().replace('lookRecipePreview(null,esc)','__ppLookPreview(null,esc)')+');const __ppStudioDesign=('+installStudioDesign.toString()+')({host:()=>Z,snapshot:()=>oe&&ue?J:null,view:()=>ne,render:()=>Ve(),image:r=>Ae.image(r),decodeVideo:(container,bytes,active,ended)=>xg(container,bytes,active,ended),reload:async old=>{const cat=await Ae.refresh(),selected=cat.projects.find(p=>p.active);if(!selected||selected.projectId!==old.pin.projectId||selected.ppfSha256!==old.pin.ppfSha256||selected.sourceRevision!==old.pin.sourceRevision)throw Error("Active source changed; reopen story");const fresh=await Ae.resume(selected.catalogId);if(J!==old)throw Error("View changed; reopen story");J=fresh;Bt={kind:"real",...fresh.pin};Tt=fresh.pin;Ns(ne);}},('+zipBuilderString()+'),('+installContinueFilm.toString()+'),('+planFilmSegments.toString()+'),__ppLookRows,__ppLookDraft,__ppLookPreview,__ppLookPicker);';
+ const responseData=JSON.stringify(FILM_RESPONSE_RECIPES).replace(/<\/script/gi,'<\\/script');
+ const inject='const __ppResponseRows='+responseData+';const __ppResponseDraft=('+prepareFilmResponseDraft.toString()+');const __ppResponsePreview=('+filmResponsePreview.toString()+');const __ppResponsePicker=('+filmResponsePicker.toString()+');const __ppLookRows='+recipeData+';const __ppLookDraft=('+prepareLookRecipeDraft.toString()+');const __ppLookPreview=('+lookRecipePreview.toString()+');const __ppLookPicker=('+lookRecipePicker.toString().replace('lookRecipePreview(null,esc)','__ppLookPreview(null,esc)')+');const __ppStudioDesign=('+installStudioDesign.toString()+')({host:()=>Z,snapshot:()=>oe&&ue?J:null,view:()=>ne,render:()=>Ve(),image:r=>Ae.image(r),decodeVideo:(container,bytes,active,ended)=>xg(container,bytes,active,ended),reload:async old=>{const cat=await Ae.refresh(),selected=cat.projects.find(p=>p.active);if(!selected||selected.projectId!==old.pin.projectId||selected.ppfSha256!==old.pin.ppfSha256||selected.sourceRevision!==old.pin.sourceRevision)throw Error("Active source changed; reopen story");const fresh=await Ae.resume(selected.catalogId);if(J!==old)throw Error("View changed; reopen story");J=fresh;Bt={kind:"real",...fresh.pin};Tt=fresh.pin;Ns(ne);}},('+zipBuilderString()+'),('+installContinueFilm.toString()+'),('+planFilmSegments.toString()+'),__ppLookRows,__ppLookDraft,__ppLookPreview,__ppLookPicker,__ppResponseRows,__ppResponseDraft,__ppResponsePreview,__ppResponsePicker);';
  replace('nc("Home");if(window.parent',inject+'nc("Home");if(window.parent');
  replace('</head>','<style id="pp-studio-design-style">.pp-design-subtitle{margin:3px 0 0;color:var(--accent);font-size:.95rem;font-weight:600;overflow-wrap:anywhere}.pp-design-subtitle[hidden]{display:none!important}.pp-top-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.pp-top-actions [hidden]{display:none!important}.pp-design-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.pp-design-fields label{display:grid;gap:5px;min-width:0}.pp-design-fields textarea{width:100%;min-width:0;resize:vertical}.pp-design-readonly{display:grid;grid-template-columns:minmax(100px,1fr) 2fr;gap:8px;overflow-wrap:anywhere}.pp-design-readonly dd{margin:0;white-space:pre-wrap}.pp-design-refs{border:1px solid var(--line);margin-block:12px;padding:12px}.pp-design-refs label{display:block;overflow-wrap:anywhere}.pp-export-items li,.pp-drawer-list li{margin:8px 0;padding:8px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.pp-drawer-list{list-style:none;padding:0}.pp-drawer-list small{display:block}.pp-drawer-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.pp-drawer-head h2{margin:0}#ppAssetsDrawer{z-index:9;margin:0 0 0 auto;height:100%;max-height:100vh;width:min(440px,100%);max-width:100%;overflow:auto;border:1px solid var(--line);background:#19151f;color:inherit;padding:16px;box-sizing:border-box}#ppAssetsDrawer::backdrop{background:#0008}#ppDrawerPreview img,#ppDrawerPreview video,#ppDrawerPreview audio,#ppDrawerPreview textarea{width:100%;max-width:100%;max-height:420px;object-fit:contain}#ppDrawerPreview{overflow-wrap:anywhere}@media(max-width:640px){.work select,.work input,.work textarea{max-width:100%;min-width:0}.pp-design-fields{grid-template-columns:minmax(0,1fr)}.pp-design-readonly{grid-template-columns:minmax(0,1fr)}#ppAssetsDrawer{height:100%;width:100%}}</style></head>');
  html=html.replace('</head>','<style>.pp-film-candidates{display:grid;gap:8px}.pp-film-candidate{border:1px solid var(--line);border-radius:8px;padding:10px;display:grid;gap:5px;overflow-wrap:anywhere}.pp-film-candidate input[type=number]{max-width:9rem}.pp-continue-film details{margin-top:10px}.pp-continue-film code{overflow-wrap:anywhere}.pp-continue-film textarea{width:100%}.pp-continue-film select{max-width:100%}</style></head>');

@@ -24,7 +24,7 @@ test('One canonical original 13-recipe catalogue and Learn projection, all field
  const fields=['intent','palette','lighting','optics','environment','performance','continuity','motion','handoff','exercise','pitfall'];
  for(const f of fields){assert.equal(new Set(rows.map(x=>x[f])).size,13,f);for(const x of rows)assert.ok(x[f].trim());}
  assert.equal(section.heading,'Optional Cinematic Look Lab: Select, adapt and preserve');
- assert.deepEqual(section,lesson.sections.at(-1));assert.equal(section.points.length,13);
+ assert.deepEqual(section,lesson.sections.at(-1));assert.equal(section.points.slice(0,13).length,13);assert.equal(section.points.length,23);
  for(const r of rows){const line=section.points.find(x=>x.includes('['+r.id+']'));assert.ok(line,r.id);for(const f of fields)assert.ok(line.includes(r[f]),r.id+' '+f);}
  const previous={...lesson,sections:lesson.sections.slice(0,-1)};
  assert.deepEqual(withProductionCraftSection(previous),lesson);
