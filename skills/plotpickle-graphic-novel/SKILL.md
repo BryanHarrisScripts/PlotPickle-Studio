@@ -23,3 +23,6 @@ The owner chose **25 separate shot positions per Mini-Block**, grouped into **fi
 5. Proceed through additional pages/Mini-Blocks on explicit creative request and within actual session capabilities. This packaged workflow is not an automated always-on renderer; do not claim completion of a 480-page novel simply because all positions are planned.
 
 A full 24-Block feature yields 96 Mini-Blocks × 5 pages = **480 possible pages**, if every page is actually created. Production clips, editorial timing and approved image lock state remain distinct from comic-page coverage.
+
+## Optional motion-comic planning
+Use [Short-form story and motion-comic practice](../plotpickle-creative/references/short-form-story-practice.md) for a source-linked timed comparison of still hold, motivated reveal and reaction, with readable captions and distinct cue layers. Keep this distinct from the 5-page reading edition; no actual animation, automatic generation, new provider, Save or Lock. The canonical 25 positions, approved images and reading/export evidence remain unchanged.
