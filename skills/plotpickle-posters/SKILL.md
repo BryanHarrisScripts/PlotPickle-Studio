@@ -31,3 +31,5 @@ Use `schemas/poster-campaign.v1.schema.json` for campaign brief input and `schem
 ## Acceptance
 
 Run `python3 scripts/test-poster-pack.py`. Confirm four stable dimensions and filenames, immutable plan outputs, explicit `planned` states, failure on missing/wrong-size/corrupt assets, source SHA mismatch failure, and no overwrites. Verify curriculum reference IDs/sections against the actual embedded lesson text and run its independent verification. A passing local helper test is not evidence that images were generated, approved, uploaded, or retained in a project.
+
+For optional #262 design-refinement coaching, read [plotpickle-posters design-refinement companion](../plotpickle-creative/references/design-refinement-labs.md). Select the relevant original exercise; keep creator control and approved source/visual identity. No automatic generation, saving, publishing, or protected interface changes.

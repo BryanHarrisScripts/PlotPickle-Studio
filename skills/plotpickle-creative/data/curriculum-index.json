@@ -48,7 +48,7 @@
       "file": "world.json",
       "lessons": 5,
       "sources": 4,
-      "gitBlobSha1": "5de96caac66896ebf3e96a77a5a51af2202f04a7",
+      "gitBlobSha1": "936dd4250f9f3a1d66cf005465f64f7981306f6f",
       "completion": "source-imported"
     },
     {
@@ -75,7 +75,7 @@
       "file": "visual-storytelling.json",
       "lessons": 7,
       "sources": 6,
-      "gitBlobSha1": "cfae0baccd7614e07f97ff379476cc8c834ee647",
+      "gitBlobSha1": "9cc0802e2ee8bfb0af8d66574fe8e5545cb88563",
       "completion": "source-imported"
     },
     {
@@ -111,7 +111,7 @@
       "file": "collaboration.json",
       "lessons": 12,
       "sources": 18,
-      "gitBlobSha1": "1aa4f0b33704a95569940ec57cc5d612c8fab907",
+      "gitBlobSha1": "b90c0e19d45f2b3b0ff032436055b032e2ef1c5f",
       "completion": "source-imported"
     },
     {
@@ -147,7 +147,7 @@
       "file": "writing-craft-lab.json",
       "lessons": 8,
       "sources": 2,
-      "gitBlobSha1": "8c37040ab8eb3d4db4f1ee26ad11247188bb3332",
+      "gitBlobSha1": "d5c0068023bc0099ee90898a882d8977e720ccc9",
       "completion": "cinematic-supplements-candidate-local-tested"
     },
     {

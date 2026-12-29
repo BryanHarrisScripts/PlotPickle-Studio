@@ -32,3 +32,5 @@ For personality diversity, goal versus deeper value, contrasting behavior, voice
 ## Optional production craft practice
 
 Use [Editing and Sound labs](../plotpickle-creative/references/production-craft-labs.md) and Learn #97/#107 for a paper-cut alternative, motivated reaction and sound bridge. Preserve the original version and ask the creator before changes.
+
+For optional #262 design-refinement coaching, read [plotpickle-creative-editor design-refinement companion](../plotpickle-creative/references/design-refinement-labs.md). Select the relevant original exercise; keep creator control and approved source/visual identity. No automatic generation, saving, publishing, or protected interface changes.
