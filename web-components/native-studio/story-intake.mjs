@@ -1,3 +1,4 @@
+import {createLibraryDisplayController} from './library-display-preferences.mjs';
 import {canSaveSourceOnly} from './source-only-import.mjs';
 import {conversationHint} from './native-launch.mjs';
 import {indexScreenplay, readDraftPpf, proposeSourceLink} from './screenplay-source.mjs';
@@ -123,46 +124,83 @@ export function describePlacement(group,index,fileName,proposal) {
 }
 
 // Keep location labels and source identity separate from saved project readiness.
-export function renderStoryCatalogue(catalogue, saved, checked) {
+export function renderStoryCatalogue(catalogue, saved, checked, options={filter:'plotpickle',manage:false,preferences:[],ready:true}) {
   const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
   const pin=(id,revision,sha)=>typeof id==='string'&&id&&Number.isSafeInteger(revision)&&revision>=0&&/^[a-f0-9]{64}$/.test(sha||'') ? JSON.stringify([id,revision,sha]):null;
-  const location=path=>/^\/PlotPickle\/Stories(?:\/|$)/i.test(path||'')?'PlotPickle Space':'My ChatGPT Space';
-  const sourceRef=(ref, fallbackPath)=>({location:location(ref?.path||fallbackPath),path:ref?.path||fallbackPath||'',fileId:ref?.libraryFileId});
-  const groups=new Map(),cards=[];
+  const labels={all:'All',plotpickle:'PlotPickle Space',chatgpt:'My ChatGPT Stories'};
+  const filter=Object.hasOwn(labels,options.filter)?options.filter:'plotpickle';
+  const idKey=(kind,id)=>JSON.stringify([kind,id]);
+  const prefs=new Map((options.preferences??[]).map(p=>[idKey(p.kind,p.id),p]));
+  const preference=(kind,id)=>prefs.get(idKey(kind,id))??{alias:'',location:null,visibility:'visible'};
+  const location=path=>/^\/PlotPickle\/Stories(?:\/|$)/i.test(path||'')?'plotpickle':'chatgpt';
+  const sourceRef=(ref,fallbackPath,row)=>({id:ref?.registryEntryId??row?.entryId??row?.registryEntryId,
+    location:location(ref?.path||fallbackPath),path:ref?.path||fallbackPath||'',fileId:ref?.libraryFileId,row,title:row?.title});
+  const groups=new Map(),cards=[],manageable=new Map();
   function group(id){if(id&&groups.has(id))return groups.get(id);const g={refs:[]};cards.push(g);if(id)groups.set(id,g);return g}
-  function addRef(g,ref){if(!g.refs.some(x=>x.path===ref.path&&x.fileId===ref.fileId))g.refs.push(ref)}
+  const remember=(kind,id,title,loc,context)=>{if(typeof id==='string'&&id)manageable.set(idKey(kind,id),{kind,id,title,loc,context})};
+  function addRef(g,ref){
+    const same=g.refs.some(x=>ref.id&&x.id?ref.id===x.id:x.path===ref.path&&x.fileId===ref.fileId);
+    if(!same)g.refs.push(ref);
+    remember('source-reference',ref.id,ref.title??g.saved?.title,ref.location,ref.path);
+  }
   for(const row of saved) {
     const id=pin(row.projectId,row.sourceRevision,row.ppfSha256),g=group(id);
-    // Preserve explicit saved catalogue entries, even if a legacy server returns identical pins.
+    remember('studio',row.catalogId,row.title,'plotpickle','Saved Studio project · '+String(row.sourceRevision??'unknown')+' PPF revision');
+    // Preserve explicit saved catalogue entries even if identical pins appear in legacy data.
     if(g.saved){cards.push({saved:row,refs:[]});continue}
     g.saved=row;
   }
   for(const row of (catalogue?.availableStories??[])){
     if(row.entryType==='studio'&&(row.sourceReference||row.sourceReferences)){
       const g=groups.get(pin(row.projectId,row.sourceRevision,row.ppfSha256));
-      for(const ref of row.sourceReferences??[row.sourceReference])if(g&&ref&&pin(row.projectId,ref.revision,ref.sha256)===pin(row.projectId,row.sourceRevision,row.ppfSha256))addRef(g,sourceRef(ref));
+      for(const ref of row.sourceReferences??[row.sourceReference])if(g&&ref&&pin(row.projectId,ref.revision,ref.sha256)===pin(row.projectId,row.sourceRevision,row.ppfSha256))addRef(g,sourceRef(ref,null,row));
     }else if(row.entryType==='source-reference'){
-      const source=row.source||{},id=pin(row.projectId,source.revision,source.sha256),g=group(id);
-      if(!g.source)g.source=row;
-      addRef(g,sourceRef(source,row.libraryPath));
+      const source=row.source||{},g=group(pin(row.projectId,source.revision,source.sha256));
+      addRef(g,sourceRef(source,row.libraryPath,row));
     }
   }
   const rev=n=>Number.isSafeInteger(n)&&n>=0?'PPF revision '+n+' (rev'+String(n).padStart(3,'0')+')':'PPF revision unknown';
-  const renderRef=r=>'<p><strong>'+esc(r.location)+'</strong> — '+esc(r.path)+( /^libfile_[a-z0-9]+$/.test(r.fileId||'')?' · <a target="_blank" rel="noopener noreferrer" href="https://chatgpt.com/space/file/'+r.fileId+'">Open source file</a>':'')+'</p>';
-  return '<h2>Your stories</h2><p class="dim">PlotPickle Space holds saved Studio stories and registered sources. My ChatGPT Space holds other registered sources. This is not a live scan of all your Space files. Picture versions are separate from PPF revisions.</p><button data-prod-catalog="refresh">Refresh stories</button>'+cards.map(g=>{
-    const s=g.saved,r=g.source,source=r?.source??{},revision=s?.sourceRevision??source.revision;
-    let h='<article class="card"><h2>'+esc(s?.title??r?.title)+'</h2><p>'+rev(revision)+'</p>';
+  const refPref=r=>preference('source-reference',r.id);
+  const referenceGroup=r=>refPref(r).location??r.location;
+  const visible=p=>p.visibility==='visible';
+  const matches=loc=>filter==='all'||filter===loc;
+  const renderRef=r=>'<p><strong>'+esc(labels[referenceGroup(r)])+'</strong> - '+(refPref(r).alias?esc(refPref(r).alias)+' · ':'')+esc(r.path)+(referenceGroup(r)!==r.location?' <span class="dim">(display classification only)</span>':'')+( /^libfile_[a-z0-9]+$/.test(r.fileId||'')?' · <a target="_blank" rel="noopener noreferrer" href="https://chatgpt.com/space/file/'+r.fileId+'">Open source file</a>':'')+'</p>';
+  const filters='<div class="pp-library-filters" aria-label="Filter your stories" role="group">'+Object.keys(labels).map(k=>'<button type="button" data-pp-library-filter="'+k+'" aria-pressed="'+String(!options.manage&&filter===k)+'">'+esc(labels[k])+'</button>').join('')+'<button type="button" data-pp-library-manage aria-pressed="'+String(Boolean(options.manage))+'">Manage display</button></div>';
+  const status='<p id="ppLibraryDisplayStatus" role="status">'+esc(options.notice??'')+'</p>';
+  const intro='<h2>Your stories</h2><p class="dim">Choose a display group. Original storage, source readiness and revisions do not change. This is not a live scan of all your Space files.</p><button data-prod-catalog="refresh">Refresh stories</button>'+filters+status;
+  if(!catalogue)return intro+'<p>Connect to your existing Studio catalogue.</p><p id="prodCatalogStatus" role="status"></p>';
+  if(options.ready===false)return intro+'<p role="status">'+esc(options.error||'Loading private Library display preferences…')+'</p><p id="prodCatalogStatus" role="status"></p>';
+  if(options.manage){
+    const opt=(value,label,current)=>'<option value="'+esc(value)+'"'+(value===current?' selected':'')+'>'+esc(label)+'</option>';
+    const controls=[...manageable.values()].map(row=>{
+      const p=preference(row.kind,row.id),saved=p.alias||p.location!==null||p.visibility!=='visible';
+      return '<article class="card pp-library-preference" data-pp-pref-kind="'+esc(row.kind)+'" data-pp-pref-id="'+esc(row.id)+'"><h3>'+esc(row.title)+'</h3><p class="dim">'+esc(row.context)+'</p><label>Display alias<input data-pp-pref-alias maxlength="120" value="'+esc(p.alias)+'" placeholder="Original title"></label><label>Display group<select data-pp-pref-location>'+opt('', 'Default · '+labels[row.loc],p.location??'')+opt('plotpickle',labels.plotpickle,p.location)+opt('chatgpt',labels.chatgpt,p.location)+'</select></label><label>Visibility<select data-pp-pref-visibility>'+['visible','archived','hidden'].map(v=>opt(v,v==='visible'?'Visible':v==='archived'?'Archive display only':'Hide from lists',p.visibility)).join('')+'</select></label><button type="button" data-pp-library-save'+(options.busy?' disabled':'')+'>Save display preference</button> <button type="button" data-pp-library-restore'+(!saved||options.busy?' disabled':'')+'>Restore defaults</button></article>';
+    }).join('');
+    return intro+'<p>Preferences apply only to this exact catalogue entry or registered source. Archive and hide remove display entries from All and both groups; this does not archive, move, delete or rename any project or source. Use Restore defaults to reverse.</p>'+ (controls||'<p>No recognized catalogue entries to manage.</p>')+'<p id="prodCatalogStatus" role="status"></p>';
+  }
+  const rows=cards.map(g=>{
+    const s=g.saved,sp=s?preference('studio',s.catalogId):null;
+    const refs=g.refs.filter(r=>visible(refPref(r)));
+    // The saved card's own archive/hide and explicit display group govern its
+    // exact grouped card, so an attached registry ref cannot resurrect it.
+    if(s&&(!visible(sp)||!(sp.location?matches(sp.location):matches('plotpickle')||refs.some(r=>matches(referenceGroup(r))))))return '';
+    const relevant=s?refs:refs.filter(r=>matches(referenceGroup(r)));
+    if(!s&&!relevant.length)return '';
+    const primary=relevant[0],r=primary?.row,source=r?.source??{},revision=s?.sourceRevision??source.revision;
+    const title=s?(sp.alias||s.title):(refPref(primary).alias||primary.title);
+    let h='<article class="card"><h2>'+esc(title)+'</h2><p>'+rev(revision)+'</p>';
     if(s){
-      h+='<p><strong>PlotPickle Space — Saved Studio project</strong>'+(s.sourceOnly?' · Source-only PPF; Studio working-copy images may be separate':'')+' · '+esc(s.registeredShots)+' registered shots · '+esc(s.verifiedImages)+' verified originals'+(s.active?' · Active story':'')+'</p><button data-prod-catalog="'+(s.active?'resume':'verify')+'" data-prod-id="'+esc(s.catalogId)+'">'+(s.active?'Resume story':'Verify source')+'</button>';
+      h+='<p><strong>'+esc(labels[sp.location??'plotpickle'])+' - Saved Studio project</strong>'+(sp.location&&sp.location!=='plotpickle'?' · Display classification only':'')+(s.sourceOnly?' · Source-only PPF; Studio working-copy images may be separate':'')+' · '+esc(s.registeredShots)+' registered shots · '+esc(s.verifiedImages)+' verified originals'+(s.active?' · Active story':'')+'</p><button data-prod-catalog="'+(s.active?'resume':'verify')+'" data-prod-id="'+esc(s.catalogId)+'">'+(s.active?'Resume story':'Verify source')+'</button>';
       if(checked?.target?.catalogId===s.catalogId)h+='<p>'+esc(checked.validation.status)+'</p><button data-prod-catalog="open" data-prod-id="'+esc(s.catalogId)+'">Open verified story</button>';
     } else {
-      h+='<p><strong>Source only — not saved in Studio</strong> · '+(r.readiness==='needs-ppf'?'PPF needed':'Needs import')+'</p>';
+      h+='<p><strong>Source only - not saved in Studio</strong> · '+(r.readiness==='needs-ppf'?'PPF needed':'Needs import')+'</p>';
     }
-    h+=g.refs.map(renderRef).join('');
+    h+=relevant.map(renderRef).join('');
     if(!s&&pin(r.projectId,source.revision,source.sha256))h+='<p>Open the registered source file, then review the exact PPF. Import and save require separate approval.</p><button type="button" data-pp-review-source="'+esc(JSON.stringify({projectId:r.projectId,revision:source.revision,sha256:source.sha256}))+'">Review exact PPF</button>';
     else if(!s)h+='<p>Choose the original PPF in ChatGPT before importing.</p>';
     return h+'</article>';
-  }).join('')+(!catalogue?'<p>Connect to your existing Studio catalogue.</p>':'')+(saved.some(s=>s.active)?'<button data-prod-catalog="close">Save and close active story</button>':'')+'<p id="prodCatalogStatus" role="status"></p>';
+  }).join('');
+  return intro+(rows||'<p>No visible stories in this display group.</p>')+(saved.some(s=>s.active)?'<button data-prod-catalog="close">Save and close active story</button>':'')+'<p id="prodCatalogStatus" role="status"></p>';
 }
 
 // These methods run in the existing MCP panel closure, with its guarded
@@ -539,7 +577,7 @@ export function withStoryIntake(html) {
   const catalogStart=html.indexOf('function xb(e,t,r,{includeTestFixtures:i=!1}={}){');
   const catalogEnd=html.indexOf('function zn(e,',catalogStart);
   if(catalogStart<0||catalogEnd<=catalogStart||!html.slice(catalogStart,catalogEnd).includes('Space source references'))throw Error('Catalogue anchor changed');
-  once(html.slice(catalogStart,catalogEnd),'function xb(e,t,r,{includeTestFixtures:i=!1}={}){return ('+renderStoryCatalogue.toString()+')(e,Sb(e,{includeTestFixtures:i}),r)}');
+  once(html.slice(catalogStart,catalogEnd),'function xb(e,t,r,{includeTestFixtures:i=!1}={}){return ('+renderStoryCatalogue.toString()+')(e,Sb(e,{includeTestFixtures:i}),r,__ppLibrary.options(e,Re))}');
   const start=html.indexOf('async function dO(e){let t=e.dataset.startStory;');
   const end=html.indexOf('async function uO(e){',start);
   const old=html.slice(start,end);
@@ -547,16 +585,18 @@ export function withStoryIntake(html) {
       old.length>1600 || !old.endsWith('}}')) throw Error('Unexpected story starter');
   once(old,'function dO(e){__ppReader.start(e.dataset.startStory)}');
   once('e==="Learn"&&Vg(vP,kP)}var ir=', 'e==="Learn"&&Vg(vP,kP);__ppReader.mount(t,e,Ae?.catalogue?.projects?.find(p=>p.active))}var ir=');
+  once('__ppReader.mount(t,e,Ae?.catalogue?.projects?.find(p=>p.active))','__ppReader.mount(t,e,Ae?.catalogue?.projects?.find(p=>p.active));__ppLibrary.mount(t,e,Ae?.catalogue)');
   once('function Ns(e){let t=F("#footerWorkspaceStatus");','function Ns(e){__ppReader.remember(null);let t=F("#footerWorkspaceStatus");');
   once('i&&(tc=i,yP())','i&&(__ppReader.remember(i.intent==="REEL"?r.structuredContent.resume:null),tc=i,yP())');
   once('e.intent&&Re==="Elara"','e.intent==="ONCE"&&Re==="Elara"');
-  const inject='const __ppReader=('+makeStoryReader.toString()+')({host:()=>Z,stage:_b,library:()=>nc("Library"),'+
+  const inject='const __ppLibrary=('+createLibraryDisplayController.toString()+')({host:()=>Z,render:page=>{if(!oe&&Re===page)br(page)}});const __ppReader=('+makeStoryReader.toString()+')({host:()=>Z,stage:_b,library:()=>nc("Library"),'+
     'link:'+proposeSourceLink.toString()+',hint:'+conversationHint.toString()+',prompt:'+storyPrompt.toString()+',index:'+indexScreenplay.toString()+',ppf:'+readDraftPpf.toString()+
     ',canSaveSourceOnly:'+canSaveSourceOnly.toString()+',read:'+readSelectedScript.toString()+',preview:'+previewPicture.toString()+',describe:'+describePlacement.toString()+'});';
   once('nc("Home");if(window.parent',inject+'nc("Home");if(window.parent');
   once('</head>','<style>.pp-intake{overflow-wrap:anywhere;min-width:0}.pp-intake [hidden]{display:none!important}.pp-intake pre{white-space:pre-wrap;overflow-wrap:anywhere}.pp-intake-actions{display:flex;gap:.5rem;flex-wrap:wrap}'+
     '.pp-intake label,.pp-intake summary{display:block;margin:.7rem 0}.pp-intake select,.pp-intake input[type=file],.pp-intake input:not([type]),.pp-intake textarea{display:block;max-width:100%;width:100%;box-sizing:border-box;margin:.35rem 0}'+
     '.pp-intake input[type=checkbox]{width:auto}.pp-intake img,.pp-intake canvas{display:block;max-width:100%;max-height:300px;width:auto;height:auto;object-fit:contain;margin:.65rem auto}.pp-coordinates{font-variant-numeric:tabular-nums}.pp-slot-warning{padding:.6rem .8rem;border-inline-start:3px solid #db9630;background:rgba(218,142,30,.1)}.pp-source-pages{max-height:17rem;overflow:auto;padding:.6rem;border-left:3px solid currentColor}</style></head>');
+  once('</head>','<style>.pp-library-filters{display:flex;flex-wrap:wrap;gap:6px;margin:7px 0 12px}.pp-library-filters button{min-height:36px;padding:5px 9px;font-size:13px}.pp-library-filters button[aria-pressed=true]{border-color:var(--accent);background:var(--surface);font-weight:650}.pp-library-filters button:focus-visible{outline:2px solid var(--accent)}.pp-library-preference label{display:block;margin:8px 0}.pp-library-preference input,.pp-library-preference select{display:block;max-width:100%;width:100%;font:inherit;color:inherit;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:7px}.pp-library-preference input:focus-visible{outline:2px solid var(--accent)}@media(max-width:640px){.pp-library-filters button{min-height:44px}}</style></head>');
   return withElaraCommandHandoff(html);
 }
 export function renderElaraCommandActions(title,prompt,escape) {

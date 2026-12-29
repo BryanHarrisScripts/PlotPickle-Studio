@@ -13,7 +13,7 @@ test('exact integrated panel uses two local independent headings and one existin
  for(const group of ['Studio','Workspace'])assert.match(first,new RegExp('data-pp-nav-group="'+group+'" aria-expanded="true"'));
  for(const name of ['homeNav','storyNav','ppStudioBody','ppWorkspaceBody','ppWorkspaceStatus'])assert.equal((first.match(new RegExp('id="'+name+'"','g'))||[]).length,1);
  assert.match(first,/No story selected/);assert.match(html,/data-view="StoryMap"[^;]*eh\("StoryMap"\)/);
- assert.deepEqual(studioDesignGroups.map(x=>x[0]),['Develop','Design','Make','Edit','Share']);
+ assert.deepEqual(studioDesignGroups.map(x=>x[0]),['Design','Develop','Make','Edit','Share']);
  assert.equal(studioDesignGroups.flatMap(x=>x[1]).length,18);
  assert.match(html,/data-pp-nav-group="\'\+ir\(e\)\+\'" aria-expanded="false"/);
  assert.doesNotMatch(html,/F\("#homeNav"\)\.hidden=(?:true|!0)/);
