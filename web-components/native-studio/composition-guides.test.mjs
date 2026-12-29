@@ -1,0 +1,43 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {Script} from 'node:vm';
+import panel from './native-panel.mjs';
+import {augmentNativePanel} from './wardrobe-native-overlay.mjs';
+import {augmentIntegratedLearnPanel,withProductionCraftSection} from './integrated-learn-overlay.mjs';
+import {compositionImageBounds as bounds,compositionPaths as paths,compositionGuideStyles,createCompositionGuide} from './composition-guides.mjs';
+import {CINEMATIC_LOOK_LABS,CINEMATIC_LOOK_RECIPES,FILM_RESPONSE_RECIPES,ILLUSTRATION_FAMILIES,OVERNIGHT_BENCHMARK_REPORTS} from './integrated-learn-lessons.mjs';
+const read=p=>JSON.parse(readFileSync(new URL('../../skills/plotpickle-creative/data/'+p,import.meta.url)));
+test('actual decoded image bounds preserve letterbox, crop, scale and reject missing dimensions',()=>{
+ assert.deepEqual(bounds(640,360,640,360),{x:0,y:0,width:640,height:360});
+ assert.deepEqual(bounds(640,360,300,400),{x:185,y:0,width:270,height:360});
+ assert.deepEqual(bounds(640,360,800,200),{x:0,y:100,width:640,height:160});
+ assert.deepEqual(bounds(640,360,300,400,'cover'),{x:0,y:-246.66666666666669,width:640,height:853.3333333333334});
+ assert.deepEqual(bounds(351,197.4375,800,200,'cover'),{x:-219.375,y:0,width:789.75,height:197.4375});
+ assert.equal(bounds(640,360,0,0),null);assert.equal(bounds(0,360,300,400),null);
+ assert.equal(paths('off'),'');assert.match(paths('thirds'),/\.333333/);assert.match(paths('perspective'),/M 0 0 L \.5 \.5/);
+});
+test('existing exact native panel compiles with selected shot-only hook and read-only controls',()=>{
+ const html=augmentIntegratedLearnPanel(augmentNativePanel(panel));
+ for(const m of html.matchAll(/<script(?:[^>]*)>([\s\S]*?)<\/script>/g))if(m[1].trim())new Script(m[1]);
+ assert.equal((html.match(/__ppComposition\.frame\(/g)||[]).length,1);
+ assert.match(html,/n\.shot,n\.sha256/);
+ assert.match(html,/svg\.removeAttribute\('hidden'\)/);assert.match(html,/svg\.setAttribute\('hidden',''\)/);
+ assert.match(html,/img\.getBoundingClientRect\(\)\.width,img\.getBoundingClientRect\(\)\.height/);
+ assert.match(html,/__ppComposition\.mount\(F\("#workSurface"\),ne\)/);
+ assert.match(html,/__ppComposition\.clear\(\),Ir\(\),SP\(\)/);
+ assert.match(html,/data-direct-image="approve-lock"/);
+ const c=createCompositionGuide(bounds,paths),out=c.frame('data:image/svg+xml,<x>','01','fictional');
+ assert.match(out,/Composition guides/);assert.match(out,/value="off"/);assert.match(out,/data-pp-composition-reset disabled/);
+ assert.ok(!out.includes('src="data:image/svg+xml,<x>"'));assert.match(c.frame('','02','empty'),/Image unavailable — guides disabled/);
+ assert.match(compositionGuideStyles,/pointer-events:none/);assert.match(compositionGuideStyles,/min-height:44px/);
+});
+test('existing Learn #17 keeps 13 cinematic, ten response and ten illustration recipes/points; 68 studies and lesson totals preserved',()=>{
+ const l=read('learn/visual-storytelling.json').lessons.find(x=>x.number===17),source=read('composition-practice.v1.json');
+ const section=CINEMATIC_LOOK_LABS['visual-storytelling/'+l.id];
+ assert.deepEqual(section,l.sections.at(-1));
+ for(const p of source.paragraphs)assert.equal(section.paragraphs.filter(x=>x===p).length,1);
+ assert.deepEqual(withProductionCraftSection(l),l);
+ assert.equal(section.points.length,33);assert.equal(CINEMATIC_LOOK_RECIPES.length,13);assert.equal(FILM_RESPONSE_RECIPES.length,10);assert.equal(ILLUSTRATION_FAMILIES.length,10);
+ assert.equal(OVERNIGHT_BENCHMARK_REPORTS.reduce((a,b)=>a+b.scoredDrafts,0),68);const index=read('curriculum-index.json');assert.equal(index.lessonCount,116);assert.equal(index.topicCount,17);
+});

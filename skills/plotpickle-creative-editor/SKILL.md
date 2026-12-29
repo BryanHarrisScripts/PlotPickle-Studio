@@ -42,3 +42,7 @@ For optional PickleCut decision coaching, use [editorial and illustration practi
 ## Optional overnight story mechanisms
 
 Use [overnight story mechanisms](../plotpickle-creative/references/overnight-benchmark-68-practice.md) #74/#79/#83/#107 to select meaningful changed options, reaction, listening state and purposeful silence; compare hold versus cut with verified source/handles/24-fps timing. Reuse existing PickleCut labs, not duplicate effects; no committed edit or render claim.
+
+## Optional second-viewing practice (#286)
+
+For a requested second-viewing/presentation-order review, compare source-linked chronological and current order, or a read-only hold/cut paper alternative, using the same selected events. Do not force a pattern, silently edit, or equate a plan with actual footage. See [The Art of the Second Viewing](../plotpickle-creative/references/second-viewing.md). Critique and coaching remain read-only: no automatic rewrite, Save, Lock, generation, timeline change or spend.

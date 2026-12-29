@@ -84,3 +84,11 @@ For original optional PickleCut visual decisions and PicklePalette illustration 
 ## Optional overnight story mechanisms
 
 For the fourth overnight synthesis, use [seven reusable story mechanisms](../plotpickle-creative/references/overnight-benchmark-68-practice.md) and Learn #58/#62/#74/#79/#83/#107/#110. Ask which choice, authority, changed option or audience understanding matters; route only the relevant writer/director/continuity/cinematographer/editor/pitch lens. Retain effective scenes, no automatic rewrite or save.
+
+## Optional PicklePsyche Character Dynamics
+
+For a relationship, same action/different motivation, or contrasting behavior question in Characters/Bible/selected scene, use [Character Dynamics](../plotpickle-character-psychology/references/character-dynamics.md) with Learn #106/#62 and PicklePsyche. Route to one relevant Writer/Director/Continuity lens, preserve creator-confirmed context and show a playable alternative only as read-only coaching or explicitly requested draft. No new form, rating or automatic change.
+
+## Optional second-viewing practice (#286)
+
+For an explicit second-viewing, informed-reread, recontextualization or alternative-presentation review, use the optional Reader Lab #104 reference. Record the first-pass observable purpose and reasonable knowledge, verify only authorized later evidence, distinguish inference/unknown from an unwritten alternative, and protect honest ambiguity. Do not invent reader reactions, a mandatory beat pattern or a score. See [The Art of the Second Viewing](../plotpickle-creative/references/second-viewing.md). Critique and coaching remain read-only: no automatic rewrite, Save, Lock, generation, timeline change or spend.

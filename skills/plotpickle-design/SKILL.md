@@ -111,3 +111,7 @@ For a reusable cinematic look, use the [Cinematic Look Lab](../plotpickle-creati
 For optional #262 design-refinement coaching, read [plotpickle-design design-refinement companion](../plotpickle-creative/references/design-refinement-labs.md). Select the relevant original exercise; keep creator control and approved source/visual identity. No automatic generation, saving, publishing, or protected interface changes.
 
 For #279 optional illustration design, use [editorial and illustration practice](../plotpickle-creative/references/editorial-illustration-labs.md). The ten original family descriptions supplement the existing cinematic looks and film responses without changing the saved project, approved reference or provider. Compare three fictional or exact-source proposals for continuity; no generation or Save.
+
+## Optional PicklePsyche Character Dynamics
+
+Consider practical purpose and social/relational context from [Character Dynamics](../plotpickle-character-psychology/references/character-dynamics.md) when authoring a creator-requested reference. Appearance, clothing or posture cannot prove motive, identity or personality. Preserve approved design and avoid automatic regeneration.

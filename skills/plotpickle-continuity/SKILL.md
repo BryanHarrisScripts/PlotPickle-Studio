@@ -44,3 +44,7 @@ For optional [evening benchmark creative practice](../plotpickle-creative/refere
 ## Optional overnight story mechanisms
 
 Use [overnight story mechanisms](../plotpickle-creative/references/overnight-benchmark-68-practice.md) #79/#83 for prop/place state, custody/access, source authority, narrative layer and what each participant knows. Separate observed continuity evidence from inference; no automatic repairs or source changes.
+
+## Optional PicklePsyche Character Dynamics
+
+For a character crossing relationships or changing behavior under pressure, consult [Character Dynamics](../plotpickle-character-psychology/references/character-dynamics.md). Verify current source, context and consequence; do not mark credible relationship-driven variation as drift or invent a motive. Read-only.
