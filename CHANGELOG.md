@@ -1,5 +1,9 @@
 # Changelog
 
+## [3.1.17 hosted Studio and developer preview](releases/3.1.17-preview/README.md)
+
+- Learn in Action source-backed knowledge retrieval and menu-only Control navigation: 20 Workspace and 17 Control destinations, distinct Scratch and Final Voices and explicit Export routing. Existing 68 studies, 116 lessons, 17 topics and 51 skills preserved; Control capabilities are planned, not implemented. Independent-account installation remains unverified.
+
 ## [3.1.13 hosted Studio and developer preview](releases/3.1.13-preview/README.md)
 
 - Original character relationship dynamics, cinematic perspective and second-viewing practices in the existing curriculum; optional default-off composition guides, no media or creator approval side effects.

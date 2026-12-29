@@ -8,6 +8,26 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class SurfaceNavigationTest(unittest.TestCase):
+    def distribution_version(self, version, readme):
+        # Until the candidate is locked, live links and planned destinations must
+        # independently match the approved production and prospective releases.
+        ledger = json.loads((ROOT / "skills/plotpickle-release-lock/references/release-index.v1.json").read_bytes())
+        if version != "3.1.17" or ledger["currentVersion"] == version:
+            return version
+        self.assertEqual(ledger["currentVersion"], "3.1.16")
+        plan = json.loads((ROOT / "releases/3.1.17-preview/distribution-plan.json").read_bytes())
+        self.assertEqual((plan["phase"], plan["production"], plan["candidate"], plan["tag"], plan["publish"]),
+                         ("QA", "3.1.15", version, f"v{version}-preview.1", False))
+        self.assertIn("**In QA**", readme)
+        self.assertNotIn(f"/releases/download/v{version}", readme)
+        self.assertNotIn("/releases/download/v3.1.16", readme)
+        self.assertNotIn(f"**PlotPickle Studio {version}** is the current service version", readme)
+        base = "https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/" + plan["tag"] + "/"
+        names = [f"PlotPickle-Studio-{version}.zip", f"PlotPickle-Studio-{version}-cloud-install-kit-preview.zip",
+                 "SHA256SUMS.txt", "SHA256SUMS-cloud-install-kit-preview.txt"]
+        self.assertEqual(plan["assets"], {n: base + n for n in names})
+        return plan["production"]
+
     def test_single_readme_sitemap_uses_contract_labels_and_order(self):
         contract = json.loads((ROOT / "config/surface-navigation.v2.json").read_text(encoding="utf-8"))
         readme = (ROOT / "README.md").read_text(encoding="utf-8")
@@ -22,9 +42,9 @@ class SurfaceNavigationTest(unittest.TestCase):
         expected = {
             "Develop": "Story (First Read), Structure, Bible, Treatment, Screenplay",
             "Design": "Lookbook, Characters, Wardrobe, World, Storyboard",
-            "Make": "Motion",
-            "Edit": "Editor, Voices, Foley, Music",
-            "Share": "Posters, Pitch, Export",
+            "Make": "Voices (PickleScratch), Motion",
+            "Edit": "Editor, Voices (PickleFinal), Foley, Music",
+            "Share": "Posters, Pitch, Export (PicklePack)",
         }
         self.assertEqual(dict(re.findall(r"│   [├└]── (Develop|Design|Make|Edit|Share): (.+)", sitemap)), expected)
         self.assertIn("native ChatGPT conversation alongside the workspace", sitemap)
@@ -62,6 +82,7 @@ class SurfaceNavigationTest(unittest.TestCase):
         self.assertIn("continue in chat", installed)
         self.assertNotRegex(readme, r"https://plotpickle\.com/(?:studio|home)\b")
         version = json.loads((ROOT / 'plugin.json').read_text(encoding='utf-8'))['version']
+        version = self.distribution_version(version, readme)
         self.assertIn(f"**{version} developer preview**", readme)
         self.assertIn(f"**PlotPickle Studio {version}** is the current service version", readme)
         self.assertNotIn(f"Unpublished {version}", readme)
@@ -83,6 +104,7 @@ class SurfaceNavigationTest(unittest.TestCase):
         self.assertIn("v3.0.1-preview.1", readme)
         self.assertIn("116 lessons, 17 topics and 51 skills", readme)
         version = json.loads((ROOT / "plugin.json").read_text(encoding="utf-8"))["version"]
+        version = self.distribution_version(version, readme)
         for asset in (f"PlotPickle-Studio-{version}.zip", f"PlotPickle-Studio-{version}-cloud-install-kit-preview.zip",
                       "SHA256SUMS.txt", "SHA256SUMS-cloud-install-kit-preview.txt"):
             self.assertEqual(readme.count(f"/releases/download/v{version}-preview.1/"+asset+")"), 1)

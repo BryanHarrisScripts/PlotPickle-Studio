@@ -6,15 +6,15 @@ import {augmentNativePanel} from './wardrobe-native-overlay.mjs';
 import {augmentIntegratedLearnPanel} from './integrated-learn-overlay.mjs';
 import {studioDesignGroups} from './studio-design-overlay.mjs';
 const html=augmentIntegratedLearnPanel(augmentNativePanel(panel));
-test('exact integrated panel uses two local independent headings and one existing navigation with all routes',()=>{
+test('exact integrated panel uses three local headings and one existing navigation with all routes',()=>{
  for(const m of html.matchAll(/<script(?:[^>]*)>([\s\S]*?)<\/script>/g))if(m[1].trim())new Script(m[1]);
  const first=html.slice(html.indexOf('<nav id="nav"'),html.indexOf('</nav></aside>'));
- assert.equal((first.match(/data-pp-nav-group=/g)||[]).length,2);
+ assert.equal((first.match(/data-pp-nav-group=/g)||[]).length,3);
  for(const group of ['Studio','Workspace'])assert.match(first,new RegExp('data-pp-nav-group="'+group+'" aria-expanded="true"'));
  for(const name of ['homeNav','storyNav','ppStudioBody','ppWorkspaceBody','ppWorkspaceStatus'])assert.equal((first.match(new RegExp('id="'+name+'"','g'))||[]).length,1);
  assert.match(first,/No story selected/);assert.match(html,/data-view="StoryMap"[^;]*eh\("StoryMap"\)/);
- assert.deepEqual(studioDesignGroups.map(x=>x[0]),['Design','Develop','Make','Edit','Share']);
- assert.equal(studioDesignGroups.flatMap(x=>x[1]).length,18);
+ assert.deepEqual(studioDesignGroups.map(x=>x[0]),['Develop','Design','Make','Edit','Share']);
+ assert.equal(studioDesignGroups.flatMap(x=>x[1]).length,19);
  assert.match(html,/data-pp-nav-group="\'\+ir\(e\)\+\'" aria-expanded="false"/);
  assert.doesNotMatch(html,/F\("#homeNav"\)\.hidden=(?:true|!0)/);
  assert.doesNotMatch(html,/F\("#storyNav"\)\.hidden=(?:true|!0)/);

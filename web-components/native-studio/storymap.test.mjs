@@ -23,7 +23,7 @@ const section=(start,end)=>{
 test('native entry, saved-story resume and explicit grid/editor routes',async()=>{
  for(const script of html.matchAll(/<script type="module">([\s\S]*?)<\/script>/g))new Script(script[1]);
  const routes=JSON.parse(html.match(/Dh=Object.freeze\((\[\[.*?\]\])\),cr=null/)[1]);
- assert.equal(routes.flatMap(([,items])=>items).length,18);
+ assert.equal(routes.flatMap(([,items])=>items).length,19);
  for(const [surface,view] of Object.entries({map:'StoryMap',storyboard:'StoryMap',grid:'Storyboard'})){
   const launch=nativeLaunch('open_studio_surface',{surface});
   assert.equal(safeNativeRoute(launch).view,view);

@@ -1,0 +1,144 @@
+import assert from 'node:assert/strict';
+import {pathToFileURL} from 'node:url';
+import {resolve} from 'node:path';
+import test from 'node:test';
+const root=resolve(process.argv[2]||process.env.PLOTPICKLE_QA_31116||'dist/trial');
+const load=p=>import(pathToFileURL(resolve(root,p)));
+const {default:engine}=await load('runtime/studio.mjs');
+const {default:panel}=await load('runtime/native/native-panel.mjs');
+const {augmentNativePanel}=await load('runtime/native/wardrobe-native-overlay.mjs');
+const {augmentIntegratedLearnPanel}=await load('runtime/native/integrated-learn-overlay.mjs');
+const {createProductionNativeWorker}=await load('runtime/native/production-native-worker.mjs');
+const {INTEGRATED_LEARN_TOPICS,INDUSTRY_LABS,OVERNIGHT_BENCHMARK_68_LABS,PRODUCTION_CRAFT_LABS,CINEMATIC_LOOK_LABS,OVERNIGHT_BENCHMARK_REPORTS}=await load('runtime/integrated-learn-lessons.mjs');
+const {default:catalog}=await load('runtime/educational-screenplay-inventory.mjs');
+const html=augmentIntegratedLearnPanel(augmentNativePanel(panel));
+const worker=createProductionNativeWorker(engine,html);
+const env=new Proxy({PLOTPICKLE_STORYBOARD_VERTICALS:'1'}, {get(t,k){if(['D1','DB','BUCKET'].includes(k))throw Error('Unexpected storage access');return t[k]}});
+async function rpc(method,params={}){
+  const req=new Request('https://fixture.invalid/mcp',{method:'POST',headers:{'content-type':'application/json','oai-authenticated-user-id':'fictional-q31116'},body:JSON.stringify({jsonrpc:'2.0',id:1,method,params})});
+  const response=await (await worker.fetch(req,env)).json();
+  assert.equal(response.error,undefined,JSON.stringify(response.error));assert.equal(response.result?.isError??false,false,method);
+  return response.result;
+}
+const lesson=async(topic,lessonId)=>{
+ const r=await rpc('tools/call',{name:'studio_get_lesson',arguments:{topic,lessonId}});
+ const data=r.structuredContent??JSON.parse(r.content[0].text);
+ assert.equal(data.projectWritten,false);return data.lesson;
+};
+test('3.1.16 native launch and old alias share the same read-only panel',async()=>{
+ const {tools}=await rpc('tools/list');
+ const home=tools.find(x=>x.name==='open_studio_home');
+ assert.equal(home.title,'PlotPickle Studio 3.1.16');
+ const uri=home._meta.ui.resourceUri;
+ assert.ok(uri.includes('3.1.16'));
+ assert.equal((await rpc('server/discover')).serverInfo.version,'3.1.16');
+ for(const u of [uri,uri.replace('3.1.16','3.1.15'),uri.replace('3.1.16','3.1.14'),uri.replace('3.1.16','3.1.13'),uri.replace('3.1.16','3.1.12'),uri.replace('3.1.16','3.1.11'),uri.replace('3.1.16','3.1.10'),uri.replace('3.1.16','3.1.9')]){
+  assert.equal((await rpc('resources/read',{uri:u})).contents[0].text,html);
+ }
+});
+test('industry labs traverse actual hosted worker exactly once',async()=>{
+ for(const [key,section] of Object.entries(INDUSTRY_LABS)){
+   const [topic,id]=key.split('/');
+   const l=await lesson(topic,id);
+   const matches=l.sections.filter(s=>s.heading===section.heading);
+   assert.deepEqual(matches,[section]);
+ }
+});
+test('reviewed short-form and original visual/edit sections traverse actual worker',async()=>{
+ const original=INTEGRATED_LEARN_TOPICS.flatMap(t=>t.lessons).find(x=>x.number===105);
+ const l=await lesson('writing-craft-lab',original.id);
+ const short=original.sections.find(s=>/Short-form Story and Motion-comic Practice/i.test(s.heading));
+ assert.ok(short,'short-form original exercise present');assert.deepEqual(l.sections.filter(x=>x.heading===short.heading),[short]);
+ for(const [key,section] of [...Object.entries(PRODUCTION_CRAFT_LABS),...Object.entries(CINEMATIC_LOOK_LABS)]){
+   const [topic,id]=key.split('/');const row=await lesson(topic,id);
+   assert.deepEqual(row.sections.filter(s=>s.heading===section.heading),[section],key);
+ }
+});
+test('counts and benchmarks preserved without real source reads',async()=>{
+ const r=await rpc('tools/call',{name:'studio_list_lessons',arguments:{}});
+ const data=r.structuredContent??JSON.parse(r.content[0].text);
+ assert.equal(data.lessonCount,116);assert.equal(data.topics.length,17);
+ assert.equal(OVERNIGHT_BENCHMARK_REPORTS.reduce((n,r)=>n+r.scoredDrafts,0),68);
+ assert.equal(catalog.count,340);assert.equal(new Set(catalog.files.map(x=>x.blob)).size,339);
+});
+
+test('overnight mechanisms in five canonical existing-topic lessons and two integrated lessons',async()=>{
+  assert.equal(Object.keys(OVERNIGHT_BENCHMARK_68_LABS).length,5);
+  for(const [key,section] of Object.entries(OVERNIGHT_BENCHMARK_68_LABS)){
+    const [topic,id]=key.split('/');
+    const l=await lesson(topic,id);
+    assert.deepEqual(l.sections.filter(s=>s.heading===section.heading),[section],key);
+  }
+  for(const number of [107,110]){
+    const l=INTEGRATED_LEARN_TOPICS.flatMap(t=>t.lessons).find(x=>x.number===number);
+    assert.ok(l);
+    const served=await lesson(l.topic,l.id);
+    for(const section of l.sections)assert.ok(served.sections.some(s=>JSON.stringify(s)===JSON.stringify(section)),section.heading);
+  }
+});
+test('new dated archive holds all sixteen exact selectable reports, combined with prior 52',()=>{
+  assert.equal(OVERNIGHT_BENCHMARK_REPORTS.length,5);
+  const last=OVERNIGHT_BENCHMARK_REPORTS.at(-1);
+  assert.equal(last.scoredDrafts,16);
+  assert.equal(last.studies.length,16);
+  assert.equal(new Set(last.studies.map(s=>s.title.toLowerCase())).size,16);
+  assert.ok(html.includes('68 scored drafts across 5 dated studies')||html.includes('data-benchmark-filter'));
+  for(const s of last.studies)assert.ok(html.includes(s.id),s.id);
+});
+test('all three additions in actual existing hosted lessons and native review, no project reads',async()=>{
+ const wanted=[[104,'writing-craft-lab','reader-expectation-lab','Optional Reader Lab: The Art of the Second Viewing'],[106,'writing-craft-lab','scene-hinge-lab','Optional PicklePsyche: Character Dynamics']];
+ for(const [number,topic,id,heading] of wanted){
+  const r=await lesson(topic,id);assert.equal(r.number,number);
+  assert.equal(r.sections.filter(s=>s.heading===heading).length,1);
+ }
+ const visual=await lesson('visual-storytelling','early-visual-development');
+ const s=visual.sections.find(s=>s.heading==='Optional Cinematic Look Lab: Select, adapt and preserve');
+ assert.equal(s.points.length,33);
+ assert.equal(s.paragraphs.filter(x=>x.startsWith('PickleLens composition practice — ')).length,5);
+ assert.ok(html.includes('Composition guides'));
+ assert.ok(html.includes('pp-composition-stage'));
+ assert.ok(html.includes("svg.removeAttribute('hidden')"));
+ assert.ok(html.includes('getBoundingClientRect().width'));
+});
+
+test('Long Monologue Lab in actual hosted Learn #69 and #107, review-first, read-only',async()=>{
+ const {LONG_MONOLOGUE_CASES,LONG_MONOLOGUE_LABS}=await load('runtime/integrated-learn-lessons.mjs');
+ assert.equal(LONG_MONOLOGUE_CASES.length,5); assert.ok(LONG_MONOLOGUE_CASES.every(c=>c.timing===null && c.reviewSources[0].label.startsWith('Review the original')));
+ for(const [topic,id] of [['dialogue','dialogue-speech-silence-action'],['writing-craft-lab','dialogue-breath-test-lab']]){ const l=await lesson(topic,id);assert.equal(l.sections.filter(x=>x.heading===LONG_MONOLOGUE_LABS['dialogue/dialogue-speech-silence-action'].heading).length,1); }
+ assert.ok(html.includes('data-monologue-breakdown')&&html.includes('Review the original'));
+});
+
+test('Learn in Action in native panel and tools, no storage for shared questions',async()=>{
+ assert.ok(html.includes('Find references')&&html.includes('studio_learn_in_action'));
+ const tools=(await rpc('tools/list')).tools.filter(t=>t.name==='studio_learn_in_action');
+ assert.equal(tools.length,1);assert.equal(tools[0].annotations.readOnlyHint,true);
+ for(const stage of ['Design','Develop','Make','Edit','Share']){
+  const r=await rpc('tools/call',{name:tools[0].name,arguments:{query:'dialogue',stage}});
+  const {trace,groups}=r.structuredContent;
+  assert.ok(trace.candidateRetrieved>0&&groups.lesson.length>0);
+  for(const k of ['consulted','applied','reviewed'])assert.deepEqual(trace[k],[]);
+  assert.doesNotMatch(JSON.stringify(r),/libfile_|owner-private|chatgpt.com\/library/i);
+ }
+});
+test('Learn in Action signed account and exact bounded evidence only',async()=>{
+ const sourceDocument=JSON.stringify({id:'lighthouse',revision:2,title:'Brass',sourceEvidence:{screenplay:{passages:[{id:'p1',text:'A buoy rings.',blockNumber:2,miniBlockNumber:3}]}}});
+ const ppfSha256=(await import('node:crypto')).createHash('sha256').update(sourceDocument).digest('hex');
+ const state={project:{id:'lighthouse',title:'Brass',sourceRevision:2,ppfSha256},revision:4,sourceDocument,
+ timeline:{fps:24,tracks:{video:[],dialogue:[],action:[],foley:[],ambience:[],music:[]}}};
+ const scope={projectId:'lighthouse',sourceRevision:2,expectedRevision:4,block:2,miniBlock:3,confirmed:true,ppfSha256};
+ const host=createProductionNativeWorker({async fetch(req){
+  assert.equal((await req.json()).params.name,'studio_get_state');
+  return Response.json({result:{structuredContent:req.headers.get('oai-authenticated-user-id')==='fixture-a'?state:{project:null}}});
+ }},html);
+ async function run(uid,patch={}){
+  const params={name:'studio_learn_in_action',arguments:{stage:'Make',query:'sound',scope:{...scope,...patch}}};
+  const req=new Request('https://fixture.invalid/mcp',{method:'POST',headers:{'content-type':'application/json','oai-authenticated-user-id':uid},body:JSON.stringify({jsonrpc:'2.0',id:1,method:'tools/call',params})});
+  return (await (await host.fetch(req,env)).json()).result;
+ }
+ const found=await run('fixture-a');
+ assert.equal(found.structuredContent?.context?.passageCount,1,found.content[0].text.slice(0,90));
+ assert.doesNotMatch(JSON.stringify(found),/A buoy rings/);
+ for(const who of ['','fixture-b'])assert.equal((await run(who)).isError,true);
+ for(const patch of [{confirmed:false},{block:3},{miniBlock:1},{expectedRevision:3},{sourceRevision:1},{ppfSha256:'0'.repeat(64)},{owner:'fixture-b'}])
+  assert.equal((await run('fixture-a',patch)).isError,true);
+});

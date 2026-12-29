@@ -89,8 +89,59 @@ export function installIntegratedLearn(api){
   }
   root.prepend(card);
  }
+ function learnAction(content,lesson){
+  content.querySelector('[data-learn-action]')?.remove();
+  const panel=document.createElement('details');
+  panel.dataset.learnAction='';panel.className='card';
+  const input=document.createElement('input');input.maxLength=600;
+  input.value=lesson.title;input.setAttribute('aria-label','Craft question or lesson title');
+  input.style.maxWidth='100%';
+  const stage=document.createElement('select');stage.setAttribute('aria-label','Creative stage');
+  for(const name of ['Design','Develop','Make','Edit','Share'])stage.append(new Option(name,name));
+  stage.value=({Pitch:'Share',Editor:'Edit',Storyboard:'Make',Motion:'Make',Characters:'Design'})[bound?.view]||'Develop';
+  const check=document.createElement('input');check.type='checkbox';
+  const label=text('label','');label.hidden=!bound;
+  if(bound)label.append(check,' Verify Block '+bound.scope.block+' against '+bound.pin.title+' · revision '+bound.pin.sourceRevision);
+  const find=text('button','Find references'),out=text('div','');
+  find.type='button';out.setAttribute('role','status');
+  panel.append(text('summary','Learn in Action'),text('p','Enter a craft question or a lesson title. Leave story text out.'),input,stage,label,find,out);
+  content.prepend(panel);
+  let seq=0;
+  const clear=()=>{seq++;out.replaceChildren();find.disabled=false};
+  for(const el of [input,stage,check])el.oninput=clear;
+  find.onclick=async()=>{
+   const ticket=++seq,when=epoch,query=input.value.trim(),args={query,stage:stage.value};
+   if(!query){out.textContent='Enter a question first.';return}
+   if(check.checked&&bound){
+    const {title,...pin}=bound.pin;
+    args.scope={...pin,block:bound.scope.block,miniBlock:bound.scope.miniBlock,confirmed:true};
+   }
+   const live=()=>when===epoch&&panel.isConnected&&ticket===seq;
+   find.disabled=true;out.textContent='Finding references…';
+   try{
+    const response=await api.host().callServerTool({name:'studio_learn_in_action',arguments:args});
+    if(!live())return;
+    const data=response?.structuredContent;
+    if(response?.isError||!data?.groups||args.scope&&!data.context)throw Error();
+    const items=Object.values(data.groups).flat();
+    out.textContent=items.length?'Retrieved only. Elara has not yet consulted, applied or reviewed these here.':'No match. Try a term like dialogue or sound.';
+    if(data.context)out.append(text('p','Verified Block '+data.context.block+' · '+data.context.passageCount+' passages. No screenplay text included.'));
+    for(const item of items){
+     const link=item.type==='lesson'?'Lesson '+item.number:item.type;
+     out.append(text('h4',link+' · '+item.title),text('p',item.reasons[0]?.reason||item.state),
+       text('small',item.source.path+' · '+(item.source.locator||'')+' · '+item.source.sha256.slice(0,12)));
+    }
+    if(!items.length)return;
+    const draft=document.createElement('textarea');draft.readOnly=true;draft.rows=4;draft.style.width='100%';
+    draft.setAttribute('aria-label','Optional prompt for Elara');
+    draft.value='Elara, use Learn in Action for '+args.stage+' on “'+query+'”. Check these references before recommending one practical exercise: '+items.map(i=>i.id).join(', ')+'. Tell me which sources you actually consulted. Do not edit or save my story.';
+    out.append(text('p','Optional prompt to copy into chat. Nothing sent.'),draft);
+   }catch{if(live())out.textContent=args.scope?'Could not verify this block. Reopen the current story or clear the selection.':'References unavailable. Please try again.'}
+   finally{if(live())find.disabled=false}
+  };
+ }
  function lessonRendered(lesson){
-  epoch++;if(bound?.view==='MotionRevision'&&lesson?.number!==105)reset();if(!api.lessons.some(l=>l.id===lesson?.id))return;
+  epoch++;if(bound?.view==='MotionRevision'&&lesson?.number!==105)reset();const target=$('#lessonContent');if(target)learnAction(target,lesson);if(!api.lessons.some(l=>l.id===lesson?.id))return;
   const content=$('#lessonContent');if(!content)return;
   const archive=content.querySelector('[data-benchmark-reader]'),filter=archive?.querySelector('[data-benchmark-filter]');if(filter)filter.oninput=()=>api.filterBenchmark(archive,filter.value);
   const card=document.createElement('article');card.className='card pp-craft-context';card.append(text('h3',bound?.view==='MotionRevision'?'Revise clip · prompt only':'Read-only coaching'));

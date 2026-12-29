@@ -118,7 +118,7 @@ test('actual integrated source panel compiles and keeps routes',()=>{
  const integrated=augmentIntegratedLearnPanel(augmentNativePanel(panel));
  for(const m of integrated.matchAll(/<script(?:[^>]*)>([\s\S]*?)<\/script>/g))if(m[1].trim())new Script(m[1]);
  for(const marker of ['__ppLibrary.options(e,Re)','__ppLibrary.mount(t,e,Ae?.catalogue)','studio_native_update_library_preference','data-pp-library-filter'])assert.ok(integrated.includes(marker),marker);
- assert.match(integrated,/Dh=Object\.freeze\(\[\["Design".*?\["Develop"/);
+ assert.match(integrated,/Dh=Object\.freeze\(\[\["Develop".*?\["Design"/);
 });
 
 test('five default visible cards with exact older revision in personal group and hidden historical sources across every list',()=>{
