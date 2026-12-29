@@ -1,6 +1,6 @@
 {
   "schema": "plotpickle.engineering.release-index.v1",
-  "currentVersion": "3.1.13",
+  "currentVersion": "3.1.14",
   "storagePolicy": {
     "customArchivesPerRelease": 0,
     "bundlePrivateProjectAssets": false,
@@ -3104,6 +3104,63 @@
         }
       },
       "recordDigest": "2d40455b67b287483bc615c996b5edb41c09a07abfc30076fd8c52f90e9b1f11"
+    },
+    {
+      "surfaceLockRefs": [
+        "PP-SKIN-V2-HOME-LOCK-2026-12-11-02",
+        "PP-SKIN-V1-STORYBOARD-APPROVAL-2026-11-09-01"
+      ],
+      "patternRefs": [
+        "skills/plotpickle-release-lock/references/system-health.md",
+        "skills/plotpickle-skin-v1/SKILL.md",
+        "skills/plotpickle-studio/references/native-studio-v3.md",
+        "skills/plotpickle-studio-design/references/loaded-story-design.md",
+        "web-components/native-studio/persistent-navigation.mjs",
+        "skills/plotpickle-creative/references/long-monologue-lab.md"
+      ],
+      "inventionRefs": [],
+      "patentFilingRefs": [],
+      "version": "3.1.14",
+      "state": "LOCKED",
+      "checks": {
+        "unit": true,
+        "integration": true,
+        "preservation": true
+      },
+      "sourceFingerprint": "3c5449b1b052f0a3b2e7790097557b1d67ef7d124d1adc896d8106ba3aab5e00",
+      "testedPanelSha256": "9a38d51fd82e3de68ac93fc3a3f371a954069dd991da18a693ee362b79607734",
+      "change": "#287 Long Monologue Lab: original-review-first five named film studies, original craft guidance and fiction exercises in #69/#107 and seven existing skill routes. #289 owner-approved persistent Studio and Workspace vertical navigation, independent chevrons, standalone StoryMap and safe explicit Resume/New selection; preserves six Home cards and story controls. 51 skills, 116 lessons, 17 topics, 162 sources, 68 studies, 340 records / 339 distinct preserved. No copyrighted transcript, real project writes, new provider or Codex.",
+      "ownerReleaseApproval": "Bryan explicitly approved #289 design and combined #287 implementation Dec 29 09:17:35 ET, message Sentinel_decdb85bac2881919957c16baf618b99, then approved production 09:26:05 ET, message Sentinel_a03eb30aedfc819184b585529a495641. No Codex used.",
+      "rollbackRef": "Studio 3.1.13 Site v43 source 80c65e7134f875bbf00ea6ff88e1b04e2dbffd6e; website v228 source 24b510259d81e5f9e22a33b584b0aca7ef40a997; GitHub immutable v3.1.13-preview.1; private plugin splugrel_6b33bcde01608191934cd37f05d6b16e.",
+      "deploymentVerified": false,
+      "evidence": "Exact tested candidate e0499aeac9568eb6c97eea54e2303edab8db42e5. All final offline canonical and native source checks, clean host preservation including synthetic frame join with PPF unchanged, storage/source guards and bound host tests pass. 48 targeted monologue and 22 native sidebar focused tests passed, Home conflict fixed and corrected targets passed 24/24. Actual Windows Edge full native panel fictional desktop and 390px mobile-width fixture: independent keyboard chevrons, six Home cards, 7 global and 19 workspace routes, empty discovery zero reads, Cancel, explicit selection retained destination, warm single catalogue read and no workspace reload, stale fail-closed, StoryMap/25 shots, mobile no horizontal overflow, 44px targets, no external requests. Physical iPhone not tested. Five sources link-only; exact speech durations and filmed coverage unmeasured. Private signed-in QA source 6f20cc844c1650a0496ee8cd08bd3012ca69915f archive SHA 141051d55012a621bc139faa18b6cc1bd6e0aee92fce52f14ebe56c4cfbda46c independently returned 3.1.14-candidate, read-only fictional, all 13 checks true, 116/17/68. No real story reads or writes in QA; prior 68 reports byte-frozen.",
+      "acceptance": {
+        "browser": {
+          "status": "Unverified",
+          "expected": "Exact installed/current native 3.1.14, seven global and 19 workspace routes, Home cards unchanged; two independent collapse groups, StoryMap standalone; original first review."
+        },
+        "desktop": {
+          "status": "Unverified",
+          "expected": "Fully relaunched current client, stable labels, safe guarded sidebar and warm selection."
+        },
+        "mobile": {
+          "status": "Unverified",
+          "expected": "Actual mobile current panel and permanent version-free metadata; physical iPhone not tested."
+        },
+        "learn": {
+          "status": "Unverified",
+          "expected": "Authenticated #69/#107 five original review cases, preserved 68 studies, 116/17."
+        },
+        "distribution": {
+          "status": "Unverified",
+          "expected": "Merged release source, public tag and exact four assets; website and README."
+        },
+        "identity": {
+          "status": "Unverified",
+          "expected": "Existing app/plugin and audience; no production project/source/media mutations."
+        }
+      },
+      "recordDigest": "ad7018e483a06b81ed33d6b13de691acfa6fc7983c1ac938b244ec93ca514b87"
     }
   ]
 }
