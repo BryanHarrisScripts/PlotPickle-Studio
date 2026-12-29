@@ -1,0 +1,27 @@
+{
+  "baseAssets": {
+    "PlotPickle-Studio-3.1.15-cloud-install-kit-preview.zip": "81347ddd34f0b6f937e6dd6452e451e4bdfaa3d52f35aae11410b0d6834e612e",
+    "PlotPickle-Studio-3.1.15.zip": "ca7763e9896f4ef88727191384bb5627139e67e0fba9e9bc03f5f5c6635f5339",
+    "SHA256SUMS-cloud-install-kit-preview.txt": "fefb12722737eb2931bc4e97c7908b0e9ad0052d1e1933f9dd7903f8fa5e969f",
+    "SHA256SUMS.txt": "a52fa76e4095880c2fb59e96ef2886e0f270e9f4d15fe1a6642d4967d95b88a8"
+  },
+  "baseCommit": "0620dfaa2918f221bd8c0417cb2e78c1e30ea4a4",
+  "schema": "plotpickle.preview-31117-approved-inputs.v1",
+  "sourceSha256": {
+    ".codex-plugin/plugin.json": "8a47af6b8822a0a1028184874c94c5b429b27727fdf670f406bfd8f08fa7a115",
+    "plugin.json": "e570a0d3ae2e2ad76180d27a0147550d88e268a6a760aec449e9399a5af963a3",
+    "releases/3.1.17-preview/cloud-setup.md": "51fc76374f6194f16d3b3aea7de81f0156cbcc7cd15aa66065376dd8ea860c17",
+    "web-components/native-studio/control-shell.mjs": "a126038df236bceb4b682368a26c9499234e7dded2c76d4a7e2a72d1b8ba2db4",
+    "web-components/native-studio/integrated-learn-overlay.mjs": "00a989a6d7260ab8203888b3a144080e0735c3054fb6328e55aa365b61683d64",
+    "web-components/native-studio/knowledge-data.mjs": "4ea170163d243736e83ed26e8a54bf8f50f3a3db50a675c9ce3f67df01982d05",
+    "web-components/native-studio/knowledge-retrieval.mjs": "dbd2c4176ce1b1711b76f978832e3669f7865a6da6b5f1deb238ec0f0263a239",
+    "web-components/native-studio/learn-action.mjs": "6c9036ae92a03c0a7082ca0244ba78b5040dc9c1951e0d1e9275703b97d66f52",
+    "web-components/native-studio/native-launch.mjs": "4d087e26dfb6125ae8ec2380fb53cad597286b5b332935cd5cf78bd736b186c2",
+    "web-components/native-studio/native-panel.mjs": "921469efd547ef2fc3d0fdf582c14cafeb9d07c7e4cdbb6910efd615a5df77bb",
+    "web-components/native-studio/native-registration.mjs": "fc7329d623ffbc9395ce4a862891565d2c53965a5c5d3498f2ea2e5e87365df6",
+    "web-components/native-studio/persistent-navigation.mjs": "23f3b592d9fb3795fd346894682c8f5d94e20820ecc5f50e690e2e2914abbe35",
+    "web-components/native-studio/production-native-worker.mjs": "de26b855a6da489a5c9ee2aa105f73c015ffb55dff91a1f1a03c0b40ec8b837e",
+    "web-components/native-studio/release.mjs": "50d9de267c35430c344b30e072142ee3fa9e3e9e563db287de1757cff46229bd",
+    "web-components/native-studio/studio-design-overlay.mjs": "566e02e37b1decac15a6918f549afacedbe04f44a3d36d01864b57b50cd30ba0"
+  }
+}
