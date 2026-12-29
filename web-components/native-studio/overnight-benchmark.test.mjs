@@ -81,7 +81,7 @@ test('future dated studies expand the archive count without changing the reader'
 });
 
 test('each dated Markdown report is in the archive and no title is scored twice',()=>{
- const files=readdirSync(new URL('../../skills/plotpickle-creative/references/',import.meta.url)).filter(n=>/^overnight-benchmark-\d{4}-\d{2}-\d{2}\.md$/.test(n)).sort();
+ const files=readdirSync(new URL('../../skills/plotpickle-creative/references/',import.meta.url)).filter(n=>/^overnight-benchmark-\d{4}-\d{2}-\d{2}(?:-evening)?\.md$/.test(n)).sort((a,b)=>a.slice(20,30).localeCompare(b.slice(20,30))||Number(a.includes("-evening"))-Number(b.includes("-evening")));
  assert.deepEqual(OVERNIGHT_BENCHMARK_REPORTS.map(r=>r.id+'.md'),files);
  const seen=new Set();
  for(const r of OVERNIGHT_BENCHMARK_REPORTS){

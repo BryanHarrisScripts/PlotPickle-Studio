@@ -17,12 +17,12 @@ test('245 original underdog lesson, no new topic, usable reference',()=>{
   assert.match(read('skills/plotpickle-elara/SKILL.md'),/human-underdog\.md/);
 });
 test('246 preserves 32 and adds sixteen title-labelled exact educational reports',()=>{
- assert.deepEqual(OVERNIGHT_BENCHMARK_REPORTS.map(x=>x.scoredDrafts),[16,16,16]);
+ assert.deepEqual(OVERNIGHT_BENCHMARK_REPORTS.map(x=>x.scoredDrafts),[16,16,16,4]);
  const r=OVERNIGHT_BENCHMARK_REPORTS[2];assert.equal(r.studies.length,16);
  assert.equal(new Set(r.studies.map(s=>s.title)).size,16);
  const index=read('skills/plotpickle-creative/references/overnight-benchmark-index.md');
  const html=renderBenchmarkReader(OVERNIGHT_BENCHMARK_REPORTS,esc);
- assert.match(html,/48 scored drafts across 3 dated studies/);
+ assert.match(html,/52 scored drafts across 4 dated studies/);
  for(const s of r.studies){
    const path=r.id+'-studies/'+s.id+'.md';
    assert.ok(index.includes(path));assert.equal(s.markdown,read('skills/plotpickle-creative/references/'+path));
@@ -31,7 +31,7 @@ test('246 preserves 32 and adds sixteen title-labelled exact educational reports
  }
  assert.match(html,/Consolidated scorecard and craft synthesis/);
  assert.match(r.markdown,/6,293 PDF pages/);assert.match(r.markdown,/1,996 PDF pages/);
- assert.match(read('skills/plotpickle-creative/references/screenplay-craft-calibration.md'),/forty-eight distinct scored screenplays/);
+ assert.match(read('skills/plotpickle-creative/references/screenplay-craft-calibration.md'),/fifty-two distinct scored screenplays/);
 });
 test('249 shared twelve adjustable lenses, context and source boundaries',()=>{
  const l=lessons.find(x=>x.number===105);

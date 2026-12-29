@@ -1,6 +1,6 @@
 {
   "schema": "plotpickle.engineering.release-index.v1",
-  "currentVersion": "3.1.9",
+  "currentVersion": "3.1.10",
   "storagePolicy": {
     "customArchivesPerRelease": 0,
     "bundlePrivateProjectAssets": false,
@@ -2874,6 +2874,64 @@
         }
       },
       "recordDigest": "10013c8cad99b3843a61fb57f8a2b389b04d453cff6398dd44e66261a5b2cda9"
+    },
+    {
+      "surfaceLockRefs": [
+        "PP-SKIN-V2-HOME-LOCK-2026-12-11-02",
+        "PP-SKIN-V1-STORYBOARD-APPROVAL-2026-11-09-01"
+      ],
+      "patternRefs": [
+        "skills/plotpickle-release-lock/references/system-health.md",
+        "skills/plotpickle-skin-v1/SKILL.md",
+        "web-components/native-studio/story-intake.mjs",
+        "web-components/native-studio/studio-design-overlay.mjs",
+        "skills/plotpickle-creative/references/cinematic-look-lab.md",
+        "skills/plotpickle-creative/references/evening-benchmark-creative-practice.md",
+        "docs/developer-briefs/motion-native-evaluation-272.md"
+      ],
+      "inventionRefs": [],
+      "patentFilingRefs": [],
+      "version": "3.1.10",
+      "state": "LOCKED",
+      "change": "#253 public Meet Elara guarded copy/fallback; existing native unsent handoff preserved, Windows Classic and physical iPhone unverified, issue remains open pending those checks. #271 ten original independent film responses with Learn #17; #272 evaluated browser-native alternatives and added no dependency; #273 four evening studies and six existing craft sections. No new provider or project mutation.",
+      "checks": {
+        "unit": true,
+        "integration": true,
+        "preservation": true
+      },
+      "sourceFingerprint": "228bbcf82b5ac42cd1f47e090c4c1490355d1def49c5648686816fff334b10b0",
+      "ownerReleaseApproval": "Bryan explicitly approved the coordinated four-issue 3.1.10 rollout after QA on Dec 29 at 00:47 ET and reiterated production installation once completed at 01:04. No additional Codex.",
+      "rollbackRef": "Studio 3.1.9 Site v39 source f1c5abe9c976b5a8c3969ffe2d132fcc8d8b5fc6; website v224 source 90fa2b168ba59bf498b089503f2047c61851ae08; GitHub v3.1.9-preview.1; public stable 3.0.0 retained.",
+      "deploymentVerified": false,
+      "evidence": "Exact versioned source b0b31fd46932dcadb20972e406262aec6218e1ac; private candidate QA v105 source d0f805de4a03b29640376f02c6493b73ed8f7af9, archive SHA d4882330de2f9cd854559fe5758b742a5e88692fb89aa54b63470f79faf0ebb0. Actual authenticated Windows Chrome QA Dec 29 verified internal 3.1.10, 52 scored drafts, four dated studies, all four evening selectable and synthesis, Sound of Metal report opens; Learn #17 ten new original exercises. Source-only Paper Anchor fictional MB02 revision 1 / Studio revision 9: Lookbook read, ten response selector options, Signal Bleed preview notes unchanged Save disabled, Add produces one marker, repeat rejected no duplicate, discard restores blank notes and exact revisions, no real writes/messages. 84 source/native tests, 39 clean-kit host tests and segment join, 35 feature regression tests, four website command copy tests, 13 curriculum tests, nine release-lock tests; all pass. 340 records/339 distinct actual worker catalogue, 51 skills/116 lessons/17 topics. #272 local actual Chrome 320/360/640/1024: native baseline and experimental opacity transition same selection actions/read/focus/pin/no horizontal overflow; no measured improvement; 2D native diagrams and exact frame controls possible; no upstream dependency, license and limitations recorded. #253 web worktree commit 5dfb7a9bb22c444b33af6d0cbf397f1dedaebbfc; prior native signed-in composer six click proof and web tests, physical Classic/iPhone unavailable. Production deployment and independent installation unverified.",
+      "testedPanelSha256": "88ed497a91bafc7b433bf980d95ef062bef0b48e55234944a2e973f91347fb07",
+      "acceptance": {
+        "browser": {
+          "status": "Unverified",
+          "expected": "Production permanent external name, exact current panel/footer and sidebar; verify native Elara handoff and Lookbook."
+        },
+        "desktop": {
+          "status": "Unverified",
+          "expected": "Fully relaunched Windows Classic app, current panel, permanent name, sidebar and command handoff. Browser QA is not desktop app evidence."
+        },
+        "mobile": {
+          "status": "Unverified",
+          "expected": "Actual iPhone personal-plugin listing, Details, connected app/title/description/permission notice, current panel and single command/fallback."
+        },
+        "learn": {
+          "status": "Unverified",
+          "expected": "Production signed-in 52 studies, four evening reports and synthesis, six improved lessons, Learn #17 13 looks and 10 responses, 340/339 catalogue and preserved counts."
+        },
+        "distribution": {
+          "status": "Unverified",
+          "expected": "Release PR and tag tests, exact public four assets, public website/README and both checksums."
+        },
+        "identity": {
+          "status": "Unverified",
+          "expected": "Existing single App, plugin identity, private audience, ownership, permissions, no story/media writes."
+        }
+      },
+      "recordDigest": "7f3f98903afce5f1ebd6b9e39ab92082e95bb2c5feeef42d464380fbe88d737c"
     }
   ]
 }

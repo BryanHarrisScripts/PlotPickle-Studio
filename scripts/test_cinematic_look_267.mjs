@@ -24,7 +24,7 @@ test('One canonical original 13-recipe catalogue and Learn projection, all field
  const fields=['intent','palette','lighting','optics','environment','performance','continuity','motion','handoff','exercise','pitfall'];
  for(const f of fields){assert.equal(new Set(rows.map(x=>x[f])).size,13,f);for(const x of rows)assert.ok(x[f].trim());}
  assert.equal(section.heading,'Optional Cinematic Look Lab: Select, adapt and preserve');
- assert.deepEqual(section,lesson.sections.at(-1));assert.equal(section.points.length,13);
+ assert.deepEqual(section,lesson.sections.at(-1));assert.equal(section.points.slice(0,13).length,13);assert.equal(section.points.length,23);
  for(const r of rows){const line=section.points.find(x=>x.includes('['+r.id+']'));assert.ok(line,r.id);for(const f of fields)assert.ok(line.includes(r[f]),r.id+' '+f);}
  const previous={...lesson,sections:lesson.sections.slice(0,-1)};
  assert.deepEqual(withProductionCraftSection(previous),lesson);
@@ -32,7 +32,7 @@ test('One canonical original 13-recipe catalogue and Learn projection, all field
  const cache={...previous};delete cache.topic;
  const expected={...lesson};delete expected.topic;
  assert.deepEqual(withProductionCraftSection(cache,{...PRODUCTION_CRAFT_LABS,...CINEMATIC_LOOK_LABS},'visual-storytelling'),expected);
- assert.equal(Object.keys(PRODUCTION_CRAFT_LABS).length,3);assert.equal(OVERNIGHT_BENCHMARK_REPORTS.reduce((a,b)=>a+b.scoredDrafts,0),48);
+ assert.equal(Object.keys(PRODUCTION_CRAFT_LABS).length,3);assert.equal(OVERNIGHT_BENCHMARK_REPORTS.reduce((a,b)=>a+b.scoredDrafts,0),52);
  const idx=JSON.parse(read('skills/plotpickle-creative/data/curriculum-index.json'));
  assert.equal(idx.lessonCount,116);assert.equal(idx.topicCount,17);assert.equal(idx.sourceCount,162);assert.equal(bookLinks.length,24);
  assert.ok(bookLinks.slice(12,18).some(x=>x.lesson===lesson.id));
