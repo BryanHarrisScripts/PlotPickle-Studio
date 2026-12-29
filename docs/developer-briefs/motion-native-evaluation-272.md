@@ -10,4 +10,3 @@ Owner approved the combined 3.1.10 release (#253, #271, #272, #273) after QA. **
 - Upstream root MIT license verified for [Motion](https://github.com/motiondivision/motion/blob/main/LICENSE.md), [Konva](https://github.com/konvajs/konva/blob/master/LICENSE), [Motion Canvas](https://github.com/motion-canvas/motion-canvas/blob/main/LICENSE), and [Three.js](https://github.com/mrdoob/three.js/blob/dev/LICENSE); no binaries, dependencies, third-party assets, Motion+ or code imported. Exact pinned version/transitive license/security audit required before any future adoption. Credit maintainers as evaluated references, not dependencies.
 
 Release deliverable is the research/decision record with existing functionality preserved. #272 remains open until the approved combined release gate; no production change or Codex consumed.
-
