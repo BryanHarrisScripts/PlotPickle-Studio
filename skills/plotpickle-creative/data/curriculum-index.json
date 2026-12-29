@@ -21,7 +21,7 @@
       "file": "industry.json",
       "lessons": 2,
       "sources": 2,
-      "gitBlobSha1": "0fdc45101ee070f124d9891aecc9a5bc01703574",
+      "gitBlobSha1": "cacd2aa621788f6d033fb9f862f519856d63622f",
       "completion": "source-imported"
     },
     {
@@ -75,7 +75,7 @@
       "file": "visual-storytelling.json",
       "lessons": 7,
       "sources": 6,
-      "gitBlobSha1": "8a1bf4ad7bcf5e5e90ecc034da1c9aeb80739608",
+      "gitBlobSha1": "37c4f215b9a91b73d98ea6dbc5efef0dc3425424",
       "completion": "source-imported"
     },
     {
@@ -147,7 +147,7 @@
       "file": "writing-craft-lab.json",
       "lessons": 8,
       "sources": 2,
-      "gitBlobSha1": "3ecd1ea61510a2fa6f6eeb3b22545d9ba8297cc9",
+      "gitBlobSha1": "9f24f844f434573fc9d9ef334632f79d320fadac",
       "completion": "cinematic-supplements-candidate-local-tested"
     },
     {

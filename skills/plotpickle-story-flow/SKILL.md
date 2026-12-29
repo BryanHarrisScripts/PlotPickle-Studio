@@ -42,3 +42,6 @@ For explicit shot handoff, reference-role review, interrupted motion recovery or
 ## Scene Pass: one scoped production decision
 
 When the creator wants to shape a selected scene or Block into a playable picture-and-sound draft, use the [Scene Pass](../plotpickle-editor/references/scene-pass.md) to continue conversation-first. Lead with the dramatic intention, audition exact proposed sound against already verified picture/voice, then request one explicit scoped decision covering only the reviewed candidates and their guarded technical steps. Preserve the story, existing picture/voice and separate final approval.
+
+## Optional short-film / episode / motion-comic practice (#274)
+When asked to develop, review or plan a short drama, episode or motion comic, use [Short-form story and motion-comic practice](../plotpickle-creative/references/short-form-story-practice.md). Start with character choice and changed audience understanding; carry the same authorized source through StoryMap, verified continuity, one timed shot brief, and the existing Edit workflow. Check actual provider capability separately from the editorial frame interval; no provider default, automatic generation, silent repair, extra project type, Save, Lock or spend. Preserve original and approved versions; check/recover the exact failed result before proposing an authorized revision.

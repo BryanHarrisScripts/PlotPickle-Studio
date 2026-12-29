@@ -15,7 +15,7 @@ const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replac
 const clean=()=>({palette:'Existing author palette',lighting:'Existing light',camera:'Existing angle',notes:'Original note',references:[{id:'fixture-ref',sha256:'a'.repeat(64)}]});
 test('canonical 10 responses are independent; existing 13 recipe identities and all fields preserved in Learn #17',()=>{
  assert.deepEqual(responses,canon.filmResponses);assert.equal(responses.length,10);assert.equal(new Set(responses.map(r=>r.id)).size,10);assert.deepEqual(looks,canon.recipes);assert.equal(looks.length,13);
- const section=CINEMATIC_LOOK_LABS['visual-storytelling/'+lesson.id];assert.deepEqual(section,lesson.sections.at(-1));assert.equal(section.points.length,23);
+ const section=CINEMATIC_LOOK_LABS['visual-storytelling/'+lesson.id];assert.deepEqual(section,lesson.sections.at(-1));assert.equal(section.points.slice(0,23).length,23);assert.equal(section.points.length,33);
  for(const [i,r] of responses.entries())for(const val of Object.values(r))assert.ok(section.points[13+i].includes(val),r.id);
 });
 test('response preview escapes all content and every item is selectable; persisted label shown without applying any field',()=>{

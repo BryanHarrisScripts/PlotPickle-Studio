@@ -17,9 +17,9 @@
     },
     "industry": {
       "file": "industry.json",
-      "sha256": "251905b95c08605bfd1652962e1883192c622e90a8831a89d8d90063c43c27f1",
-      "gitBlobSha1": "0fdc45101ee070f124d9891aecc9a5bc01703574",
-      "sizeBytes": 23333,
+      "sha256": "49843a5240fc6b920c6c4816278b76c876e259a2c97d6125fd2eb4f06f7aa9f1",
+      "gitBlobSha1": "cacd2aa621788f6d033fb9f862f519856d63622f",
+      "sizeBytes": 25784,
       "lessons": 2,
       "sources": 2,
       "curationStatus": "source-imported"
@@ -71,9 +71,9 @@
     },
     "visual-storytelling": {
       "file": "visual-storytelling.json",
-      "sha256": "33d96e0ff5d8a4cd3bc41bc9d20a1239f73592427e27ccf75804e6dd4d94e424",
-      "gitBlobSha1": "8a1bf4ad7bcf5e5e90ecc034da1c9aeb80739608",
-      "sizeBytes": 113242,
+      "sha256": "744f594b0e49e95e2896e12abadeb0fcc5d856ea71c52d29ad49f81b2e48643a",
+      "gitBlobSha1": "37c4f215b9a91b73d98ea6dbc5efef0dc3425424",
+      "sizeBytes": 130425,
       "lessons": 7,
       "sources": 6,
       "curationStatus": "source-imported"
@@ -143,9 +143,9 @@
     },
     "writing-craft-lab": {
       "file": "writing-craft-lab.json",
-      "sha256": "73acc23f8eb5b8685f3c1efc28217058e6477a9f1fd5633a5fe677ee39b31440",
-      "gitBlobSha1": "3ecd1ea61510a2fa6f6eeb3b22545d9ba8297cc9",
-      "sizeBytes": 83464,
+      "sha256": "ee94c016781c6c2d46250f6ba3f3cf3004764dd521bdaffbd349e202adf30ae7",
+      "gitBlobSha1": "9f24f844f434573fc9d9ef334632f79d320fadac",
+      "sizeBytes": 84854,
       "lessons": 8,
       "sources": 2,
       "curationStatus": "cinematic-supplements-candidate-local-tested"

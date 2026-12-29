@@ -1,0 +1,284 @@
+{
+  "schema": "plotpickle.editorial-illustration-labs.v1",
+  "attribution": {
+    "issues": [
+      276,
+      279
+    ],
+    "source": "User-provided reference compilations; original creators and source URLs unresolved. General craft ideas only; no source images, prompts, examples, or proprietary model sequences retained. Do not claim affiliation or redistribution clearance."
+  },
+  "editing": [
+    {
+      "id": "j-cut",
+      "title": "J-cut",
+      "intent": "Let incoming sound prepare the next image.",
+      "avoid": "Avoid implying a sound source the story has not established.",
+      "exercise": "A: hear a classroom clock before showing it. B: reveal image and sound together. Compare anticipation.",
+      "evidence": "Verified incoming audio with pre-roll handles; silence or a textual placeholder if absent."
+    },
+    {
+      "id": "l-cut",
+      "title": "L-cut",
+      "intent": "Carry the first shot's sound over the next image to preserve an emotional link.",
+      "avoid": "Avoid an audible tail that contradicts location, time or listener perspective.",
+      "exercise": "A: a goodbye continues over an empty chair. B: the voice ends before the chair appears. Compare loss.",
+      "evidence": "Verified outgoing audio tail and next shot; room tone separately accounted for."
+    },
+    {
+      "id": "match-cut",
+      "title": "Match cut",
+      "intent": "Connect images by shape, action or changed meaning.",
+      "avoid": "Avoid a visual rhyme that fabricates causal or spatial continuity.",
+      "exercise": "A: cut a circular clock to a wheel. B: cut through a neutral establishing frame. Compare connection.",
+      "evidence": "Two verified images; intentional matching axis, shape or gesture and source order."
+    },
+    {
+      "id": "jump-cut",
+      "title": "Jump cut",
+      "intent": "Make omission inside a continuous setup visible: time, agitation or disruption.",
+      "avoid": "Avoid accidental missing action or dialogue meaning.",
+      "exercise": "A: compress a worker folding cloth with visible jumps. B: retain the unbroken action. Compare urgency.",
+      "evidence": "Verified same setup and source timecodes; mark intentional gaps."
+    },
+    {
+      "id": "smash-cut",
+      "title": "Smash cut",
+      "intent": "Create sharp emotional or informational contrast.",
+      "avoid": "Avoid shock merely to replace an earned turn.",
+      "exercise": "A: cut a quiet planning room to a crowded foyer. B: add a transitional shot. Compare surprise.",
+      "evidence": "Verified contrasting shots; assess audio peak and audience orientation."
+    },
+    {
+      "id": "cutaway",
+      "title": "Cutaway",
+      "intent": "Redirect attention briefly to a relevant detail or reaction.",
+      "avoid": "Avoid padding or concealing missing coverage as if it were verified.",
+      "exercise": "A: show a hand gripping a ticket during a difficult conversation. B: hold the speakers. Compare subtext.",
+      "evidence": "Verified detail at compatible time and location; position and continuity evidence."
+    },
+    {
+      "id": "cross-cutting",
+      "title": "Cross-cutting",
+      "intent": "Alternate separate actions to build expectation or thematic comparison.",
+      "avoid": "Avoid asserting simultaneous events where chronology is unknown.",
+      "exercise": "A: alternate two people arriving at different rooms. B: present the arrivals separately. Compare expectation.",
+      "evidence": "Established distinct geography; known chronology or explicitly uncertain time."
+    },
+    {
+      "id": "invisible-cut",
+      "title": "Invisible cut",
+      "intent": "Hide a boundary when continuous attention is the goal.",
+      "avoid": "Avoid claiming a one-take or flawless join without inspection.",
+      "exercise": "A: use an actor crossing the foreground to conceal a cut. B: retain an overt cut. Compare orientation.",
+      "evidence": "Matching coverage and obstruction/motion at the intended join; frame inspection."
+    },
+    {
+      "id": "cut-on-action",
+      "title": "Cut on action",
+      "intent": "Continue a movement through a boundary so the action carries attention.",
+      "avoid": "Avoid duplicated or lost movement, reversed direction, mismatched prop positions.",
+      "exercise": "A: begin a latch turn in wide and complete it in close. B: cut after the turn. Compare clarity.",
+      "evidence": "Same source action phase and screen direction; verified handles at both ends."
+    },
+    {
+      "id": "montage",
+      "title": "Montage",
+      "intent": "Compress a process using observable changes that preserve cause and payoff.",
+      "avoid": "Avoid deleting the choice or consequence that gives the process meaning.",
+      "exercise": "A: show three stages of repairing a kite. B: hold one repair beat. Compare progression.",
+      "evidence": "Source-backed ordered progress beats and deliberate duration budget."
+    },
+    {
+      "id": "whip-pan",
+      "title": "Whip pan",
+      "intent": "Use fast motivated camera movement to redirect attention or bridge matched movement.",
+      "avoid": "Avoid a distracting pan that erases geography or motion readability.",
+      "exercise": "A: pan after a performer turns toward a door. B: use a direct cut. Compare motivation.",
+      "evidence": "Verified compatible movement direction and handles; no fabricated motion if only stills exist."
+    },
+    {
+      "id": "punch-in",
+      "title": "Punch-in",
+      "intent": "A closer crop or shot can change dramatic emphasis.",
+      "avoid": "Avoid arbitrary emphasis, loss of image quality or cropping a vital gesture.",
+      "exercise": "A: close on a held expression. B: maintain the composition. Compare emotional distance.",
+      "evidence": "Approved source and intended focal point; sufficient resolution or actual closer coverage."
+    },
+    {
+      "id": "speed-ramp",
+      "title": "Speed ramp",
+      "intent": "Change apparent movement speed deliberately to shape sensation or emphasis.",
+      "avoid": "Avoid false timing, unreadable performance, or accidental dialogue distortion.",
+      "exercise": "A: mark a brief slowed reaction against surrounding normal timing. B: retain original speed. Compare attention.",
+      "evidence": "Verified source duration/frames; separate dialogue and sound implications; proposal only."
+    },
+    {
+      "id": "freeze-frame",
+      "title": "Freeze frame",
+      "intent": "Suspend attention on an action or image for reflection or punctuation.",
+      "avoid": "Avoid implying playback is stalled or losing a necessary consequence.",
+      "exercise": "A: hold a hand hovering over a letter. B: let the action finish normally. Compare tension.",
+      "evidence": "Verified chosen frame and duration; account for remaining audio, next shot and continuity."
+    },
+    {
+      "id": "split-screen",
+      "title": "Split screen",
+      "intent": "Show parallel perspectives or simultaneous information when their relationship matters.",
+      "avoid": "Avoid falsely claiming synchronicity or crowding tiny mobile screens.",
+      "exercise": "A: juxtapose two hands opening envelopes. B: cut between them. Compare juxtaposition.",
+      "evidence": "Separate verified assets, labels or readable layout, timing relationship and accessible viewing."
+    },
+    {
+      "id": "cut-to-musical-rhythm",
+      "title": "Cut to musical rhythm",
+      "intent": "Coordinate a proposed visual beat with a lawful, available musical pulse when it supports story.",
+      "avoid": "Avoid sacrificing action or thought merely to hit every beat.",
+      "exercise": "A: mark an untimed silent paper-cut pulse. B: mark scene-driven cuts. Compare emotional pacing.",
+      "evidence": "Original or authorized audio only; otherwise a silent timeline with generic beat markers. Never reconstruct protected melody, hook or soundtrack."
+    },
+    {
+      "id": "strategic-silence",
+      "title": "Strategic silence",
+      "intent": "Allow a change in listening or attention to become the dramatic event.",
+      "avoid": "Avoid removing essential context or mistaking absent media for purposeful silence.",
+      "exercise": "A: specify deliberate quiet after a confession. B: retain room tone. Compare response.",
+      "evidence": "Verified sound sources, intentional silence cue and listener point of view; never claim actual mute without verification."
+    },
+    {
+      "id": "sound-layers",
+      "title": "Sound layers",
+      "intent": "Separate foreground dialogue, actions, Foley, ambience and optional original sound/music so attention stays clear.",
+      "avoid": "Avoid masking speech, double-cueing actions or flattening every sound to equal weight.",
+      "exercise": "A: foreground a paper rustle during hesitation. B: foreground general room ambience. Compare listener perspective.",
+      "evidence": "Existing six-track routing, independently verified lawful audio, level/overlap notes and scene position."
+    },
+    {
+      "id": "color-grade",
+      "title": "Color grade",
+      "intent": "Align tonal and color relationships with a dramatic goal and continuity.",
+      "avoid": "Avoid using a look to overwrite approved identity, obscure information or replace source evidence.",
+      "exercise": "A: plan a gentle contrast adjustment. B: preserve existing tone. Compare attention and skin readability.",
+      "evidence": "Approved current images, consistent light source, scope and color reference; no actual grading claim."
+    },
+    {
+      "id": "masking-compositing",
+      "title": "Masking/compositing",
+      "intent": "Isolate a local element or combine source-compatible layers to support readability.",
+      "avoid": "Avoid inventing unavailable coverage, inconsistent lighting, edges, perspective or identity.",
+      "exercise": "A: plan a matte around a window reflection. B: retain the unaltered shot. Compare meaning.",
+      "evidence": "Verified source layers, boundaries, perspective, light and occlusion; no composite or new asset claimed."
+    }
+  ],
+  "illustration": [
+    {
+      "id": "prism-haze",
+      "title": "Prism Haze",
+      "intent": "Make a private uncertainty feel suspended.",
+      "light": "Low, diffuse sidelight with modest spectral separation only at edges.",
+      "palette": "Matte charcoal against quiet violet and cool gray; reserve bright colors for one small cue.",
+      "texture": "Grain and feathered edges; retain hard contours where a decision is read.",
+      "depth": "Near dark shape, middle face plane, distant hazed space; isolate the key gesture.",
+      "exercise": "A bicycle messenger waiting by a closed library door: orient, show fingers relaxing around a key, then return to the door. Preserve facial proportions and key placement.",
+      "avoid": "Haze that hides faces or unreadable color cues."
+    },
+    {
+      "id": "alloy-light",
+      "title": "Alloy & Light",
+      "intent": "Make a sturdy exterior contrast vulnerable human behavior.",
+      "light": "Directional broad light exposes material differences; avoid impossible reflections.",
+      "palette": "Cool steel against subdued warm fabric, with highlights localized to metal.",
+      "texture": "Worn brushed surfaces, stitched textile, restrained reflections.",
+      "depth": "Medium framing contrasts a gloved hand with a soft cuff; retain separate foreground and back plane.",
+      "exercise": "A volunteer mending a telescope case: establish bench, close on the cloth and fastener, then show the volunteer deciding to leave it open. Preserve wear marks and reflection direction.",
+      "avoid": "Polished metal overwhelming performance or changing reflection sources."
+    },
+    {
+      "id": "coral-sky-brushwork",
+      "title": "Coral Sky Brushwork",
+      "intent": "Let a hopeful horizon coexist with apprehension.",
+      "light": "Soft open-sky light with gentle warm accents on selected surfaces.",
+      "palette": "Muted cool sky and delicate coral warmth; distinguish foreground values.",
+      "texture": "Broad painterly strokes with smaller marks around narrative details.",
+      "depth": "Layered landscape and generous sky; keep people small but readable.",
+      "exercise": "A gardener brings a seed tray to a roof: establish the skyline, read the hesitant lift, return to the wider rooftop. Preserve sun direction and tray shape.",
+      "avoid": "Treating decorative brushwork as permission to change character or geography."
+    },
+    {
+      "id": "foundry-twilight",
+      "title": "Foundry Twilight",
+      "intent": "Convey endurance and fellowship in an aging workplace.",
+      "light": "Cool ambient dusk with warm practical islands where work occurs.",
+      "palette": "Iron gray and restrained indigo contrasted with localized copper warmth.",
+      "texture": "Weathered brick, granular matte iron, small practical glow.",
+      "depth": "Strong foreground silhouettes and receding workstations; retain a readable route.",
+      "exercise": "A retired mechanic collects a lunch tin: establish the aisle, show worn handle, return to the empty workbench. Preserve aisle direction and lamp locations.",
+      "avoid": "Drowning story evidence in industrial darkness or invented flare."
+    },
+    {
+      "id": "chalk-cold-light",
+      "title": "Chalk & Cold Light",
+      "intent": "Give a reflective pause a tactile, quiet intimacy.",
+      "light": "Broad cool illumination with soft shadow edges and one restrained warm practical.",
+      "palette": "Dusty pale values, bluish neutrals, a small warm focal patch.",
+      "texture": "Opaque gouache-like planes, dry grain and moderated edge softness.",
+      "depth": "Flatten less relevant background planes; preserve value separation around the hand.",
+      "exercise": "An attendant arranges cups at a community rink: establish counter, reveal an extra cup, return to a waiting chair. Keep cup count and orientation unchanged.",
+      "avoid": "All-over low contrast hiding the important object."
+    },
+    {
+      "id": "lantern-hour",
+      "title": "Lantern Hour",
+      "intent": "Suggest welcome that remains fragile at the boundary of night.",
+      "light": "Warm localized rim or practical against a cool twilight environment.",
+      "palette": "Soft warm orange opposed by subdued deep blue; preserve natural hue of faces.",
+      "texture": "Soft contour around the practical; matte clothing and restrained luminous edges.",
+      "depth": "One clear spatial threshold between near practical and distant dusk.",
+      "exercise": "A caretaker sets a lantern beside a garden gate: establish gate, observe an arriving silhouette, return to the lantern as the caretaker opens the gate. Preserve distance and light side.",
+      "avoid": "A glowing outline without a plausible source."
+    },
+    {
+      "id": "angled-graphic-light",
+      "title": "Angled Graphic Light",
+      "intent": "Express determination through readable, directional graphic form.",
+      "light": "A clear diagonal key direction yields simplified hard-shadow shapes.",
+      "palette": "A limited cool/neutral base and contrasting accent with legible values.",
+      "texture": "Clean, simplified cel-like edges; consistent line weight around character identity.",
+      "depth": "Asymmetric diagonal framing with clear silhouettes and logical axes.",
+      "exercise": "A fictional postworker chooses between two stacks of letters: establish desk, show selecting one letter, return to the figure leaving. Preserve hand and object position.",
+      "avoid": "Artificial angular drama that changes the geometry across shots."
+    },
+    {
+      "id": "clearline-3d",
+      "title": "Clearline 3D",
+      "intent": "Balance friendly dimensionality with readable illustrative simplicity.",
+      "light": "Soft directional modeling; distinct planes and contact shadows.",
+      "palette": "Simple flat value groups and restrained hue transitions.",
+      "texture": "Smooth stylized planes and modest material detail; no actual 3D claim.",
+      "depth": "Clear overlapping shapes, stable size relationships and a consistent eye level.",
+      "exercise": "A baker lifts a tray from a shelf: establish depth, show the lift, return to a wider position. Preserve contact point, character silhouette and tray scale.",
+      "avoid": "Confusing a dimensional illustration with created 3D geometry or real parallax."
+    },
+    {
+      "id": "pocket-puppet",
+      "title": "Pocket Puppet",
+      "intent": "Make a small, vulnerable action feel intimate and tangible.",
+      "light": "Soft motivated light reveals weave, seam and miniature scale.",
+      "palette": "Muted wool colors with one gentle complementary accent.",
+      "texture": "Felt-like fibers, stitched seams and crafted matte surfaces.",
+      "depth": "Close to miniature eye level; readable hands and expressive spacing.",
+      "exercise": "A tiny fictional gardener carries a folded paper basket: establish path, show adjustment of handle, return to the gate. Preserve seams, scale and hand proportions.",
+      "avoid": "Texture obscuring expression or unverified animation claims."
+    },
+    {
+      "id": "paper-tide",
+      "title": "Paper & Tide",
+      "intent": "Let quiet space and a changing wash suggest acceptance.",
+      "light": "Diffuse daylight with unpainted paper acting as high-value space.",
+      "palette": "Muted ink blue and warm paper with a carefully reserved hue accent.",
+      "texture": "Waterlike ink washes, broken edges and subtle paper grain.",
+      "depth": "Open negative space around a restrained figure, layered sparse shoreline.",
+      "exercise": "A fictional ferryman sets a folded scarf on a railing: establish waterline, show the hand releasing cloth, return to the railing. Preserve scarf position, water horizon and direction.",
+      "avoid": "Overly empty space that makes source action illegible."
+    }
+  ]
+}

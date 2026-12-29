@@ -1,5 +1,9 @@
 # PlotPickle Studio release notes
 
+## [3.1.11 hosted Studio and developer preview](releases/3.1.11-preview/README.md)
+
+- Five optional original craft improvements: short-form planning, editorial decisions, film-performance interpretation, coverage planning and illustration families. Existing curriculum, providers and creator control preserved. The command handoff remains separately tracked for physical device acceptance.
+
 ## [3.0.17 hosted Studio and developer preview](releases/3.0.17-preview/README.md)
 
 - Storage and media lifecycle: source-pinned read-only inventory, explicit immutable metadata checkpoint with exact PPF and selected registered picture/audio ranges, verified private Space relay, optional resumable desktop archive and restore preview. Native 10-minute cap is unchanged; isolated synthetic 30-minute 1080p segment export passed independent frame-order verification, not yet the signed-in 30-minute UI. No automatic move, deletion, new provider, or source/approval/timeline mutation. 51 skills, 116 lessons, 17 topics retained. Stable public remains 3.0.0; independent-account install is unverified.

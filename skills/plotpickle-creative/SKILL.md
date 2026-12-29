@@ -155,3 +155,11 @@ For a reusable cinematic look, use the [Cinematic Look Lab](references/cinematic
 For optional #262 design-refinement coaching, read [plotpickle-creative design-refinement companion](references/design-refinement-labs.md). Select the relevant original exercise; keep creator control and approved source/visual identity. No automatic generation, saving, publishing, or protected interface changes.
 
 For optional [evening benchmark creative practice](references/evening-benchmark-creative-practice.md), select one relevant source-aware lens: motive/need and choice, motivated hold/reveal, listener perspective/silence or evidence-aware associative editing. Coach only, preserve approved source and media, and never infer completed generation or source change.
+
+## Optional short-form and industry practice
+
+For explicit short-drama, serial-episode or motion-comic planning, use [Short-form story and motion-comic practice](references/short-form-story-practice.md). In existing Learn #105/#109, start from character choice and consequence, pin the source and current references, compare a timed brief and retain the original. Reverify model capability independently; no automatic generation, rewrite, Save, Lock or spend.
+
+For explicit screenplay-to-film performance comparison or shooting-ratio/coverage planning, use [Film Performance Lab](references/film-performance-lab.md) and [Shooting Ratio and Coverage Lab](references/shooting-ratio-coverage-lab.md), Learn #13. Keep source-pinned craft scores independent, film reception and commercial evidence distinct, and plan from current verified placed moving frames and store/hash bytes (or explicitly fictional assumptions). No generation, scoring change, production write, transfer or deletion.
+
+For original optional PickleCut visual decisions and PicklePalette illustration look families, consult [Editorial and illustration labs](references/editorial-illustration-labs.md) in existing Learn #97/#17. Use source-linked dramatic intention, continuity checks, a small reversible comparison and creator approval rather than applying effects or changing approved assets automatically. No provider switching, unsupported capability claims, generation, Save, Lock or spending without explicit authorization.
