@@ -1,6 +1,6 @@
 {
   "schema": "plotpickle.engineering.release-index.v1",
-  "currentVersion": "3.1.14",
+  "currentVersion": "3.1.15",
   "storagePolicy": {
     "customArchivesPerRelease": 0,
     "bundlePrivateProjectAssets": false,
@@ -3161,6 +3161,64 @@
         }
       },
       "recordDigest": "ad7018e483a06b81ed33d6b13de691acfa6fc7983c1ac938b244ec93ca514b87"
+    },
+    {
+      "surfaceLockRefs": [
+        "PP-SKIN-V2-HOME-LOCK-2026-12-11-02",
+        "PP-SKIN-V1-STORYBOARD-APPROVAL-2026-11-09-01"
+      ],
+      "patternRefs": [
+        "skills/plotpickle-release-lock/references/system-health.md",
+        "skills/plotpickle-skin-v1/SKILL.md",
+        "skills/plotpickle-studio/references/native-studio-v3.md",
+        "skills/plotpickle-studio-design/references/loaded-story-design.md",
+        "web-components/native-studio/story-intake.mjs",
+        "web-components/native-studio/library-display-preferences.mjs",
+        "web-components/native-studio/studio-design-overlay.mjs"
+      ],
+      "inventionRefs": [],
+      "patentFilingRefs": [],
+      "version": "3.1.15",
+      "state": "LOCKED",
+      "checks": {
+        "unit": true,
+        "integration": true,
+        "preservation": true
+      },
+      "sourceFingerprint": "6cd2113b3d690d5abac4cc4ab8df3cfa7f35daae2197d88f94171750b96e06cf",
+      "testedPanelSha256": "3d473efb3e48e46e76da5b2242efcd58aaeb330ec64c2c8d0425b86e88c2f8f1",
+      "change": "#291: Library display groups All / PlotPickle Space (default) / My ChatGPT Stories, per-account exact-entry reversible alias/scope/visibility preferences, and Design-first loaded Workspace. Original story/source/media never moved, renamed, deleted, imported or modified. Existing 51 skills, 116 lessons, 17 topics, 162 sources, 68 studies, 340 records / 339 distinct preserved. No Codex or new provider.",
+      "ownerReleaseApproval": "Bryan explicitly approved the #291 3.1.15 production release after passing checks; owner-directed release scope and authorization confirmed by Elara task coordinator. No Codex used.",
+      "rollbackRef": "Studio 3.1.14 Site v44 source cf6adb7f5944f395077e6dfb8cf23d4e02056a37; website v229 source 06e5457745250c1b9e6d404c6dec7253a46dd90e; GitHub immutable v3.1.14-preview.1; private plugin splugrel_6b33c4b85a188191b04066542330b348.",
+      "deploymentVerified": false,
+      "evidence": "Exact tested candidate 563970d1b3ce232aa571219ef16d170b83604221. Full offline 103 native, 39 clean-host, 8 prior host and 2 actual preference host tests; source/storage/curriculum and exact preservation checks pass. Synthetic QA fixture independently signed-in through existing owner-private QA plugin: source ee5f3b9575f7223b34b1650d83c2dee3cfb8f7c6, deployment appgdep_6b33d1743fcc819184f844c87b1dd318 succeeded, returned 3.1.15-candidate, read-only fictional; all eighteen markers true, 116/17/68. QA worker isolated to exact panel after inherited startup exceeded CPU limit, retaining prior QA source history. Production-bound exact source 213a91db1a52b5d788844ce89fc261b622e3a994 archive content sha256 3f90eea7437663a713542b4d09961af97764af53f8c1158f6fd98445c45f81b1 staged and independently tested (8 preserved native routes + 2 actual-host preference controls); exact predecessor projections and original engine unchanged. No actual project or account preference changes performed during QA; physical client visual acceptance pending.",
+      "acceptance": {
+        "browser": {
+          "status": "Unverified",
+          "expected": "Exact current native 3.1.15, Library group filter and Manage display controls, Design-first workspace with original children."
+        },
+        "desktop": {
+          "status": "Unverified",
+          "expected": "Current client stable labels and persisted exact-entry preference controls."
+        },
+        "mobile": {
+          "status": "Unverified",
+          "expected": "Actual mobile panel with compact filter and accessible preference controls; physical iPhone not tested."
+        },
+        "learn": {
+          "status": "Unverified",
+          "expected": "Preserved 68 studies, 116 lessons and 17 topics, 340 records and 339 distinct."
+        },
+        "distribution": {
+          "status": "Unverified",
+          "expected": "Merged release source, public tag, four exact assets, website and README."
+        },
+        "identity": {
+          "status": "Unverified",
+          "expected": "Same existing app/plugin and audience; original projects, registry and media unchanged."
+        }
+      },
+      "recordDigest": "8d3c55c93d99f948a051d31b3f6f7fdf5ae4c738d05d0187e043e49b8b2e3ecd"
     }
   ]
 }
