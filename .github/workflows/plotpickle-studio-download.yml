@@ -78,7 +78,44 @@ jobs:
               node scripts/screenplay-intelligence/build-pdf-inventory.mjs "$pin" "$index" --check-current
             fi
           fi
+      - name: Verify immutable 3.1.11 preview download
+        if: ${{ inputs.verify_preview_31111 || (github.ref_type == 'tag' && github.ref_name == 'v3.1.11-preview.1') }}
+        run: |
+          set -euo pipefail
+          test "${{ inputs.verify_preview_308 }}" != "true"
+          # Verify the exact published preview without changing the release tag,
+          # its assets, or the stable manifest-version guard.
+          test "$(git rev-parse HEAD)" = "4a12a95e5fcd3859bc61ec8635606cd37588849c"
+          test "$(python3 -c 'import json; print(json.load(open("plugin.json"))["version"])')" = "3.1.11"
+          python3 scripts/package_studio_download.py --check-live --tag v3.1.11
+          mkdir -p "$RUNNER_TEMP/preview31111"
+          for asset in PlotPickle-Studio-3.1.11.zip PlotPickle-Studio-3.1.11-cloud-install-kit-preview.zip SHA256SUMS.txt SHA256SUMS-cloud-install-kit-preview.txt; do
+            curl --fail --location --silent --show-error --retry 3 "https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/v3.1.11-preview.1/$asset" -o "$RUNNER_TEMP/preview31111/$asset"
+          done
+          python3 - "$RUNNER_TEMP/preview31111" <<'PY'
+          import hashlib,json,pathlib,sys,zipfile
+          record=json.loads(pathlib.Path('releases/3.1.11-preview/preview-evidence.json').read_text())
+          name='PlotPickle-Studio-3.1.11.zip'
+          cloud='PlotPickle-Studio-3.1.11-cloud-install-kit-preview.zip'
+          root=pathlib.Path('dist')
+          public=pathlib.Path(sys.argv[1])
+          sha=lambda b: hashlib.sha256(b).hexdigest()
+          assert record['tag']=='v3.1.11-preview.1'
+          assert set(record['assets'])=={name,cloud,'SHA256SUMS.txt','SHA256SUMS-cloud-install-kit-preview.txt'}
+          for asset,digest in record['assets'].items():
+              assert sha((public/asset).read_bytes())==digest,asset
+          for archive_path in (root/name,public/name,public/cloud):
+              with zipfile.ZipFile(archive_path) as z:
+                  assert len(z.namelist())==len(set(z.namelist())) and z.testzip() is None
+                  members=''.join(sha(z.read(n))+'  '+n+'\n' for n in sorted(z.namelist()))
+                  assert sha(members.encode())==record['memberFingerprints'][archive_path.name],archive_path
+          assert (root/'SHA256SUMS.txt').read_bytes()==(sha((root/name).read_bytes())+'  '+name+'\n').encode()
+          for asset,checksum in ((name,'SHA256SUMS.txt'),(cloud,'SHA256SUMS-cloud-install-kit-preview.txt')):
+              assert (public/checksum).read_bytes()==(sha((public/asset).read_bytes())+'  '+asset+'\n').encode()
+          print('3.1.11 immutable preview: four public digests and all three ZIP member-fingerprint checks passed.')
+          PY
       - name: Verify the connection and build the ZIP
+        if: ${{ !inputs.verify_preview_31111 && !(github.ref_type == 'tag' && github.ref_name == 'v3.1.11-preview.1') }}
         run: |
           if [[ "${{ inputs.verify_preview_308 }}" == "true" || ( "$GITHUB_REF_TYPE" == "tag" && "$GITHUB_REF_NAME" == "v3.0.8-preview.1" ) ]]; then
             # Explicit historical preview only. Do not rewrite the release tag or
@@ -101,38 +138,6 @@ jobs:
           PY
             cmp dist/PlotPickle-Studio-3.0.8.zip "$RUNNER_TEMP/preview308/PlotPickle-Studio-3.0.8.zip"
             cmp dist/SHA256SUMS.txt "$RUNNER_TEMP/preview308/SHA256SUMS.txt"
-          elif [[ "${{ inputs.verify_preview_31111 }}" == "true" || ( "$GITHUB_REF_TYPE" == "tag" && "$GITHUB_REF_NAME" == "v3.1.11-preview.1" ) ]]; then
-            # Verify the exact published preview without changing the release tag,
-            # its assets, or the stable manifest-version guard.
-            test "$(git rev-parse HEAD)" = "4a12a95e5fcd3859bc61ec8635606cd37588849c"
-            test "$(python3 -c 'import json; print(json.load(open("plugin.json"))["version"])')" = "3.1.11"
-            python3 scripts/package_studio_download.py --check-live --tag v3.1.11
-            mkdir -p "$RUNNER_TEMP/preview31111"
-            for asset in PlotPickle-Studio-3.1.11.zip PlotPickle-Studio-3.1.11-cloud-install-kit-preview.zip SHA256SUMS.txt SHA256SUMS-cloud-install-kit-preview.txt; do
-              curl --fail --location --silent --show-error --retry 3 "https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/v3.1.11-preview.1/$asset" -o "$RUNNER_TEMP/preview31111/$asset"
-            done
-            python3 - "$RUNNER_TEMP/preview31111" <<'PY'
-          import hashlib,json,pathlib,sys,zipfile
-          record=json.loads(pathlib.Path('releases/3.1.11-preview/preview-evidence.json').read_text())
-          name='PlotPickle-Studio-3.1.11.zip'
-          cloud='PlotPickle-Studio-3.1.11-cloud-install-kit-preview.zip'
-          root=pathlib.Path('dist')
-          public=pathlib.Path(sys.argv[1])
-          sha=lambda b: hashlib.sha256(b).hexdigest()
-          assert record['tag']=='v3.1.11-preview.1'
-          assert set(record['assets'])=={name,cloud,'SHA256SUMS.txt','SHA256SUMS-cloud-install-kit-preview.txt'}
-          for asset,digest in record['assets'].items():
-              assert sha((public/asset).read_bytes())==digest,asset
-          for archive_path in (root/name,public/name,public/cloud):
-              with zipfile.ZipFile(archive_path) as z:
-                  assert len(z.namelist())==len(set(z.namelist())) and z.testzip() is None
-                  members=''.join(sha(z.read(n))+'  '+n+'\n' for n in sorted(z.namelist()))
-                  assert sha(members.encode())==record['memberFingerprints'][archive_path.name],archive_path
-          assert (root/'SHA256SUMS.txt').read_bytes()==(sha((root/name).read_bytes())+'  '+name+'\n').encode()
-          for asset,checksum in ((name,'SHA256SUMS.txt'),(cloud,'SHA256SUMS-cloud-install-kit-preview.txt')):
-              assert (public/checksum).read_bytes()==(sha((public/asset).read_bytes())+'  '+asset+'\n').encode()
-          print('3.1.11 immutable preview: four public digests and all three ZIP member-fingerprint checks passed.')
-          PY
           elif [[ "$GITHUB_REF_TYPE" == "tag" && "$GITHUB_REF_NAME" == "v3.1.10-preview.1" ]]; then
             test "$(python3 -c 'import json; print(json.load(open("plugin.json"))["version"])')" = "3.1.10"
             python3 scripts/package_studio_download.py --check-live --tag v3.1.10
