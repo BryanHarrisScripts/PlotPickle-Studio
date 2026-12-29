@@ -1,0 +1,24 @@
+{
+  "baseAssets": {
+    "PlotPickle-Studio-3.1.15-cloud-install-kit-preview.zip": "81347ddd34f0b6f937e6dd6452e451e4bdfaa3d52f35aae11410b0d6834e612e",
+    "PlotPickle-Studio-3.1.15.zip": "ca7763e9896f4ef88727191384bb5627139e67e0fba9e9bc03f5f5c6635f5339",
+    "SHA256SUMS-cloud-install-kit-preview.txt": "fefb12722737eb2931bc4e97c7908b0e9ad0052d1e1933f9dd7903f8fa5e969f",
+    "SHA256SUMS.txt": "a52fa76e4095880c2fb59e96ef2886e0f270e9f4d15fe1a6642d4967d95b88a8"
+  },
+  "baseCommit": "0620dfaa2918f221bd8c0417cb2e78c1e30ea4a4",
+  "schema": "plotpickle.preview-31116-approved-inputs.v1",
+  "sourceSha256": {
+    ".codex-plugin/plugin.json": "a4aad7bad1707a4d18d897ba5564a7bafa4476f0fe8aa17e671f82f748053db4",
+    "plugin.json": "0e3e5e7fb7a16ed53d3bb077ad2339a8f97e1ce6f4063281d5aa59b85fdf3f86",
+    "releases/3.1.16-preview/cloud-setup.md": "01cf582e3a0bb2e129de039ca22eca0193d2258c39011aaef1af724473f5e42a",
+    "web-components/native-studio/integrated-learn-overlay.mjs": "00a989a6d7260ab8203888b3a144080e0735c3054fb6328e55aa365b61683d64",
+    "web-components/native-studio/knowledge-data.mjs": "4ea170163d243736e83ed26e8a54bf8f50f3a3db50a675c9ce3f67df01982d05",
+    "web-components/native-studio/knowledge-retrieval.mjs": "dbd2c4176ce1b1711b76f978832e3669f7865a6da6b5f1deb238ec0f0263a239",
+    "web-components/native-studio/learn-action.mjs": "6c9036ae92a03c0a7082ca0244ba78b5040dc9c1951e0d1e9275703b97d66f52",
+    "web-components/native-studio/native-launch.mjs": "a77199dcb3ea0022069c384a89f2e76b60eb7d00b4b8053f2cd497d38ba07048",
+    "web-components/native-studio/native-panel.mjs": "286d08e1c9429b222eb2a5ded8a5a73f0595e8688ca3c98e6ce562b6ab2218fc",
+    "web-components/native-studio/native-registration.mjs": "045c0d9bd2a86cc7d4ffe7a4d709382705fa1286abb35ea5b07858d28a9c05a2",
+    "web-components/native-studio/production-native-worker.mjs": "92dd883b62fa35e341dc5cb31a352fc7c9b0bdfe96e395575498bde1f7920f61",
+    "web-components/native-studio/release.mjs": "f81e0251c9c17ee7c63de726e7720480fbb19d246eac5b0a7a78d100a5175974"
+  }
+}
