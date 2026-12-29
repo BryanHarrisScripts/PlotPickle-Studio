@@ -32,7 +32,7 @@ test('One canonical original 13-recipe catalogue and Learn projection, all field
  const cache={...previous};delete cache.topic;
  const expected={...lesson};delete expected.topic;
  assert.deepEqual(withProductionCraftSection(cache,{...PRODUCTION_CRAFT_LABS,...CINEMATIC_LOOK_LABS},'visual-storytelling'),expected);
- assert.equal(Object.keys(PRODUCTION_CRAFT_LABS).length,3);assert.equal(OVERNIGHT_BENCHMARK_REPORTS.reduce((a,b)=>a+b.scoredDrafts,0),48);
+ assert.equal(Object.keys(PRODUCTION_CRAFT_LABS).length,3);assert.equal(OVERNIGHT_BENCHMARK_REPORTS.reduce((a,b)=>a+b.scoredDrafts,0),52);
  const idx=JSON.parse(read('skills/plotpickle-creative/data/curriculum-index.json'));
  assert.equal(idx.lessonCount,116);assert.equal(idx.topicCount,17);assert.equal(idx.sourceCount,162);assert.equal(bookLinks.length,24);
  assert.ok(bookLinks.slice(12,18).some(x=>x.lesson===lesson.id));

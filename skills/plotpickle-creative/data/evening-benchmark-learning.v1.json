@@ -1,0 +1,54 @@
+{
+  "schema": "plotpickle.evening-benchmark-learning.v1",
+  "source": "Four original screenplay-only reports and synthesis, December 28 evening; private issue #273",
+  "augmentations": [
+    {
+      "topic": "visual-storytelling",
+      "number": 95,
+      "lessonId": "plan-the-move",
+      "heading": "Pitch: Explain the effect you intend",
+      "field": "paragraphs",
+      "addition": "Evening study practice — Anchor, trigger, change: name the fixed comparator and moving element; distinguish actor motion from camera motion. In a fictional printshop, a returning worker notices a coat is still hanging after a row of empty hooks. Compare a locked frame where the worker turns and a slow camera reveal. At 24 fps, plan the same 72-frame span [0,72) with discovery at frame 36 or 48; specify what each viewer knows before/after, preserve the approved look and no actual clip claim."
+    },
+    {
+      "topic": "visual-storytelling",
+      "number": 100,
+      "lessonId": "stage-the-shot-check-the-clip",
+      "heading": "Optional Motion Lab: Motivate the move",
+      "field": "points",
+      "addition": "Evening study practice — In an original bakery scene, a loose ribbon moves near a window while the note pinned beside it does not. Give the viewer a readable anchor, a moving comparator, a recognition beat and a final hold; first test a still camera. In the alternate, move the camera only when it reveals a consequential detail. Keep the same 24-fps shot duration and geography; mark blocking and look inheritance as source or proposal, never a rendered or approved result."
+    },
+    {
+      "topic": "visual-storytelling",
+      "number": 97,
+      "lessonId": "hold-or-cut",
+      "heading": "Optional Editing Lab: Cut for a change in meaning",
+      "field": "points",
+      "addition": "Evening study practice — In a fictional classroom, an old paper star first looks ordinary, then gains meaning in a later visit. Keep the six source images and approved edit unchanged; compare chronological and associative paper edits. Use half-open frame ranges at 24 fps, identify observations versus reported, inferred, corroborated, contradicted or unknown claims before/after each cut, and note that multiple copies of one message are not independent verification. A reaction is not proof. Choose a hold, J-cut or L-cut using available handles; never render or apply the alternate without authorization."
+    },
+    {
+      "topic": "writing-craft-lab",
+      "number": 107,
+      "lessonId": "dialogue-breath-test-lab",
+      "heading": "Optional Sound Lab: Direct the listening perspective",
+      "field": "points",
+      "addition": "Evening study practice — A station caretaker and a visitor hear different parts of an original announcement. For each proposed cue, record source event, intended listener, diegetic or non-diegetic status, foreground/background/intentional absence, information change, intelligibility/captions, transition and approved 24-fps interval. Compare sound-led, image-led and deliberate silence while maintaining the same underlying story. Do not simulate or generalize anyone’s disability, copy a score/recording, invent the measured mix or replace approved takes. OpenAI-first capability checks apply only if actual original audio generation is separately authorized."
+    },
+    {
+      "topic": "writing-craft-lab",
+      "number": 103,
+      "lessonId": "precision-inference-lab",
+      "heading": "Optional craft calibration: observation, belief and testimony",
+      "field": "points",
+      "addition": "Evening study practice — The community hall desk receives an unconfirmed message about lost keys; two noticeboards repeat precisely that message. Map the original claim, repeated source, independent observation if any, character belief, audience inference and later correction. Label perception, claim, inference, corroboration, contradiction and unknown separately. The scene can preserve uncertainty without losing clarity. Use benign fictional scenarios; treat any real tragedy with dignity and omit harmful details or reconstruction."
+    },
+    {
+      "topic": "writing-craft-lab",
+      "number": 106,
+      "lessonId": "scene-hinge-lab",
+      "heading": "Optional craft calibration: choice, price and downstream consequence",
+      "field": "points",
+      "addition": "Evening study practice — A volunteer continually repairs chairs to avoid deciding whether to ask a friend for help. Trace the immediate objective, deeper value, protective belief, another character’s independent objective, observable choice, cost and changed relational state. An external success can leave the need unresolved; a later ordinary repeated action can earn emotional payoff. Compare two plausible non-diagnostic readings and one source-backed question instead of imposing a mandatory beat or explanatory speech."
+    }
+  ]
+}

@@ -54,3 +54,5 @@ Before narration, dialogue, Foley, ambience or original music, use [OpenAI-first
 ## Optional production craft practice
 
 For source-linked sound planning, use [Sound Lab](../plotpickle-creative/references/production-craft-labs.md) and Learn #107: specify cue, perspective, priority and evidence; OpenAI-first actual capability check, safe original or authorized audio only, no silent provider switch or generation.
+
+For optional [evening benchmark creative practice](../plotpickle-creative/references/evening-benchmark-creative-practice.md), select one relevant source-aware lens: motive/need and choice, motivated hold/reveal, listener perspective/silence or evidence-aware associative editing. Coach only, preserve approved source and media, and never infer completed generation or source change.

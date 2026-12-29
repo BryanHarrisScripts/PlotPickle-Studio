@@ -1,6 +1,6 @@
 # PlotPickle screenplay benchmark archive
 
-48 distinct scored drafts in 3 dated studies. Original craft analysis only; familiar-reader calibration, not evidence of model superiority or commercial ratings.
+52 distinct scored drafts in 4 dated studies. Original craft analysis only; familiar-reader calibration, not evidence of model superiority or commercial ratings.
 
 - [December 25, 2026 · 16 screenplay studies](overnight-benchmark-2026-12-25.md)
 - [December 26, 2026 · 16 screenplay studies](overnight-benchmark-2026-12-26.md)
@@ -21,3 +21,8 @@
   - [L.A. Confidential](overnight-benchmark-2026-12-28-studies/Overnight-Benchmark-3-14-LA-Confidential.md)
   - [The Northman](overnight-benchmark-2026-12-28-studies/Overnight-Benchmark-3-15-The-Northman.md)
   - [First Cow](overnight-benchmark-2026-12-28-studies/Overnight-Benchmark-3-16-First-Cow.md)
+- [December 28, 2026 (evening) · 4 screenplay studies](overnight-benchmark-2026-12-28-evening.md)
+  - [Sound of Metal](overnight-benchmark-2026-12-28-evening-studies/01-sound-of-metal.md)
+  - [Nope](overnight-benchmark-2026-12-28-evening-studies/02-nope.md)
+  - [Aftersun](overnight-benchmark-2026-12-28-evening-studies/03-aftersun.md)
+  - [September 5](overnight-benchmark-2026-12-28-evening-studies/04-september-5.md)

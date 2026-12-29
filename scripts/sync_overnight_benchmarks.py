@@ -16,7 +16,10 @@ MARKER = "export const OVERNIGHT_BENCHMARK_REPORTS = "
 PRIVATE = re.compile(r"libfile_|chatgpt\.com/library|Bryan Harris|appgprj_|asdk_app_sites_|<script\b", re.I)
 
 def record(path):
-    day = date.fromisoformat(path.stem[len("overnight-benchmark-"):])
+    match_id = re.fullmatch(r"overnight-benchmark-(\d{4}-\d{2}-\d{2})(-evening)?", path.stem)
+    if not match_id: raise ValueError(f"Invalid archive identity: {path.name}")
+    day = date.fromisoformat(match_id.group(1))
+    evening_label = " (evening)" if match_id.group(2) else ""
     md = path.read_text(encoding="utf-8")
     if PRIVATE.search(md):
         raise ValueError(f"Private or unsafe content in {path.name}")
@@ -27,7 +30,7 @@ def record(path):
     if not rows or len({s.casefold() for s in rows}) != len(rows):
         raise ValueError(f"No unique scored drafts in {path.name}")
     count = len(rows)
-    report = dict(id=path.stem, date=day.isoformat(), title=f"{day:%B} {day.day}, {day.year} \u00b7 {count} screenplay {'study' if count == 1 else 'studies'}", scoredDrafts=count, markdown=md)
+    report = dict(id=path.stem, date=day.isoformat(), title=f"{day:%B} {day.day}, {day.year}{evening_label} \u00b7 {count} screenplay {'study' if count == 1 else 'studies'}", scoredDrafts=count, markdown=md)
     studies_dir = path.with_name(path.stem + "-studies")
     if studies_dir.is_dir():
         studies = []
@@ -35,7 +38,7 @@ def record(path):
             content = study.read_text(encoding="utf-8")
             if PRIVATE.search(content):
                 raise ValueError(f"Private or unsafe content in {study.name}")
-            heading = re.match(r"^# (.+) [–—-] Overnight Benchmark", content)
+            heading = re.match(r"^# (.+) [-–—] (?:Overnight|Evening) Benchmark", content)
             if not heading:
                 raise ValueError(f"Study heading missing {study.name}")
             studies.append(dict(id=study.stem, title=heading.group(1), markdown=content))
@@ -46,7 +49,7 @@ def record(path):
 
 def project():
     reports, seen = [], set()
-    for path in sorted(REFS.glob("overnight-benchmark-????-??-??.md")):
+    for path in sorted((p for p in REFS.glob("overnight-benchmark-*.md") if re.fullmatch(r"overnight-benchmark-\d{4}-\d{2}-\d{2}(?:-evening)?\.md", p.name)), key=lambda p: (p.stem[20:30], p.stem.endswith("-evening"))):
         report, titles = record(path)
         keys = {v.strip().casefold() for v in titles}
         if keys & seen:

@@ -90,3 +90,5 @@ Before narration, dialogue, Foley, ambience or original music, use [OpenAI-first
 ## Optional production craft practice
 
 For a sound cue sheet or A/B cut comparison, use [Production Craft Labs](../plotpickle-creative/references/production-craft-labs.md) with Learn #107/#97. Keep dialogue, action/Foley, ambience and original music priorities explicit; propose J/L cuts with exact frames and verified handles, never commit by coaching.
+
+For optional [evening benchmark creative practice](../plotpickle-creative/references/evening-benchmark-creative-practice.md), select one relevant source-aware lens: motive/need and choice, motivated hold/reveal, listener perspective/silence or evidence-aware associative editing. Coach only, preserve approved source and media, and never infer completed generation or source change.

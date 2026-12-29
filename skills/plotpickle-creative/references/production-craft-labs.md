@@ -21,3 +21,7 @@ Ideas independently developed from October, November and December 2026 Radar and
 - [December 17 Draft to Take research](https://github.com/BryanHarrisScripts/PlotPickle-Studio/issues/42#issuecomment-7801453354): [Draft to Take](https://github.com/jayspiffy/draft-to-take), Apache-2.0 app source, voice audition and distinct sound layers concept.
 
 These are research references, not installations, copied lessons, copied source, assets, proof of interoperability or authorizations to execute software. No provider credentials or model weights used. Model/asset terms differ from repository source licences. The exercises and case are original and useful with paper, existing PlotPickle and Elara alone.
+
+## Evening study extension (Issue #273)
+
+Use [original evening creative practice](evening-benchmark-creative-practice.md) with the existing lessons #95/#100, #107 and #97; compare a motivated hold/reveal, intended listener and meaningful silence, and before/after knowledge with evidence-status labels. Do not change approved media or infer realized audio/video from the screenplay. The verified source and creator control remain authoritative.
