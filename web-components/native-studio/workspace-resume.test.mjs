@@ -25,11 +25,12 @@ function setup(refresh,page='Storyboard'){
  const status={textContent:''},dom={},scope={act:4,sequence:11,block:22,mini:4},shot={shot:25,scopeKey:'Act IV / Block 22 / Mini 4',draft:'keep'};
  const app=new Function('refresh','pin','page','status','dom','scope','shot',`
  let J={pin},Bt={...pin},Tt=pin,sc="Editor",G=shot,Qt={value:4},Ls=()=>{},ue=false,oe=false,Ms=1,Re=page;
- const Ae={refresh},Dh=[["Edit",["Editor"]]],views=[],renders=[];
+ const Ae={refresh},Dh=[["Edit",["Editor","Voices"]]],views=[],renders=[],asks=[];
+ const __ppNav={pendingRoute:()=>null,consume:f=>f,valid:v=>["StoryMap","Editor","Voices"].includes(v),sync(){},ask:(route,button,origin)=>asks.push({route,origin})};
  function F(s){return s==="#prodCatalogStatus"?status:(dom[s]??={classList:{remove(){}}});}
  const Ns=v=>views.push(v),br=v=>renders.push(v);
  ${html.slice(start,end)}
- return {resume:__ppResumeCached,state:()=>({J,Tt,G,oe,ue,sc,views,renders}),navigate:p=>{Re=p;Ms++;oe=false}};
+ return {resume:__ppResumeCached,state:()=>({J,Tt,G,oe,ue,sc,views,renders,asks}),navigate:p=>{Re=p;Ms++;oe=false}};
  `)(refresh,pin,page,status,dom,scope,shot);
  return {app,status,dom,scope,shot};
 }
@@ -66,4 +67,14 @@ test('both manual and automatic routes use guarded warm resume and show loading 
  assert.match(html,/Loading and verifying story workspace/);
  assert.match(html,/Ms!==ppResumeEpoch\|\|!\["Library","Storyboard"\].includes\(Re\)/);
  assert.match(html,/data-view="StoryMap"[^;]*eh\("StoryMap"\)/);
+});
+
+test('explicit warm workspace route from Learn coalesces and last requested destination wins',async()=>{
+ let calls=0,resolve;const f=setup(()=>{calls++;return new Promise(r=>resolve=r)},'Learn');
+ const first=f.app.resume(undefined,'Editor'),second=f.app.resume(undefined,'Voices');assert.equal(calls,1);resolve(catalog());
+ assert.equal(await first,true);assert.equal(await second,true);assert.deepEqual(f.app.state().views,['Voices']);assert.equal(f.app.state().G,f.shot);
+});
+test('stale explicit warm route asks for selection, does not reopen and preserves original global view',async()=>{
+ const f=setup(async()=>catalog({studioRevision:9}),'Home');assert.equal(await f.app.resume(undefined,'Editor'),false);
+ assert.deepEqual(f.app.state().asks,[{route:'Editor',origin:'Home'}]);assert.deepEqual(f.app.state().views,[]);assert.equal(f.app.state().J,null);
 });

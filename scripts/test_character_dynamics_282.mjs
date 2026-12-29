@@ -4,7 +4,7 @@ import {readFileSync,readdirSync} from 'node:fs';
 import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {Script} from 'node:vm';
-import {INTEGRATED_LEARN_TOPICS,OVERNIGHT_BENCHMARK_68_LABS,OVERNIGHT_BENCHMARK_REPORTS} from '../web-components/native-studio/integrated-learn-lessons.mjs';
+import {INTEGRATED_LEARN_TOPICS,OVERNIGHT_BENCHMARK_68_LABS,OVERNIGHT_BENCHMARK_REPORTS,LONG_MONOLOGUE_LABS} from '../web-components/native-studio/integrated-learn-lessons.mjs';
 import {augmentIntegratedLearnPanel,craftPrompt} from '../web-components/native-studio/integrated-learn-overlay.mjs';
 import {augmentNativePanel} from '../web-components/native-studio/wardrobe-native-overlay.mjs';
 import panel from '../web-components/native-studio/native-panel.mjs';
@@ -31,6 +31,7 @@ test('one exact optional #106 section, all previous sections intact and native e
  const p=data+'learn/writing-craft-lab.json',b=raw(p),current=JSON.parse(b),before=JSON.parse(prev(p));const expected=structuredClone(before);
  expected.lessons.find(x=>x.number===106).sections.push(src.section);
  const second=read(data+"second-viewing-practice.v1.json");assert.equal(second.number,104);expected.lessons.find(x=>x.number===104).sections.push(second.section);
+ const monologue=LONG_MONOLOGUE_LABS['dialogue/dialogue-speech-silence-action'];assert.equal(monologue.heading,'Optional Long Monologue Lab — an argument in motion');expected.lessons.find(x=>x.number===107).sections.push(monologue);
  assert.deepEqual(current,expected);assert.equal(current.lessonCount,8);assert.equal(current.sourceCount,before.sourceCount);
  assert.deepEqual(INTEGRATED_LEARN_TOPICS.find(x=>x.topic.id==='writing-craft-lab'),current);
  const entry=read(data+'curriculum-index.json').topics.find(t=>t.id==='writing-craft-lab');

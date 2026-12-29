@@ -47,3 +47,7 @@ For relationship/subtext practice, [Character Dynamics](../plotpickle-character-
 ## Optional second-viewing practice (#286)
 
 When asked for a second-viewing or reveal review, compare exact earlier and later passage evidence, a plausible first reading, an informed interpretation and remaining uncertainty. A proposed clue or rearrangement stays unsaved; preserve valid ambiguity and existing story structure. See [The Art of the Second Viewing](../plotpickle-creative/references/second-viewing.md). Critique and coaching remain read-only: no automatic rewrite, Save, Lock, generation, timeline change or spend.
+
+## Optional Long Monologue Lab (#287)
+
+For an explicit long monologue, map changing question, evidence, tactic, personal stake and consequential choice. Distinguish a long-but-earned speech, concise-but-flat reply, repetitive lecture and meaningful recurrence; use the optional named examples only after authorized original review. See [Long Monologue Lab](../plotpickle-creative/references/long-monologue-lab.md). Critique and coaching remain read-only; no automatic rewrite, Save, Lock, media generation, project changes or spend.

@@ -35,6 +35,7 @@ test('native entry, saved-story resume and explicit grid/editor routes',async()=
  const story=fixture(),calls=[];
  const resume=new Function('Ae','Ns',`
   let Z={callServerTool:true},Fg=false,J,Bt,Tt,ue,oe,sc,G,Ms=0,Re="Library",Qt={},Ls=()=>{},F=()=>({classList:{remove(){}}});
+  const __ppNav={consume:f=>f};
   ${section('async function oO(','var qg=')}
   return async()=>{await oO({dataset:{prodCatalog:'resume',prodId:'signal'}});return {J,Tt,ue,oe}}
  `)({resume:async id=>{calls.push(id);return story}},view=>calls.push(view));

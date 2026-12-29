@@ -34,7 +34,11 @@ def sync(check=False):
         lesson=next(x for x in current['lessons'] if x['number']==r['number'] and x['id']==r['lessonId'])
         prev=[s for s in lesson['sections'] if s['heading']==section['heading']]
         if len(prev)>1:raise ValueError('Duplicate lab section')
-        lesson['sections']=[s for s in lesson['sections'] if s['heading']!=section['heading']]+[section]
+        if prev:
+            # Update the existing section in place: later optional labs must not
+            # be displaced by a rerun of this earlier benchmark projection.
+            lesson['sections']=[section if s['heading']==section['heading'] else s for s in lesson['sections']]
+        else:lesson['sections'].append(section)
         if topic not in embedded_ids:projection[key]=section
     if len(projection)!=5:raise ValueError('Expected five non-embedded labs')
     for export in ('PRODUCTION_CRAFT_LABS','CINEMATIC_LOOK_LABS','DESIGN_REFINEMENT_LABS','INDUSTRY_LABS'):
@@ -59,11 +63,11 @@ def sync(check=False):
         text=text.replace(ANCHOR,block+ANCHOR,1)
     files[path]=text.encode()
     overlay=NATIVE/'integrated-learn-overlay.mjs';text=overlay.read_text(encoding='utf8')
-    if ','+NAME+'} from' not in text:
+    if ','+NAME+'} from' not in text and ','+NAME+',LONG_MONOLOGUE_LABS,LONG_MONOLOGUE_CASES} from' not in text:
         before='INDUSTRY_LABS} from'
         assert text.count(before)==1
         text=text.replace(before,'INDUSTRY_LABS,'+NAME+'} from',1)
-    if '...'+NAME+'}' not in text:
+    if '...'+NAME+'}' not in text and '...'+NAME+',...LONG_MONOLOGUE_LABS}' not in text:
         before='...INDUSTRY_LABS}'
         assert text.count(before)==2
         text=text.replace(before,'...INDUSTRY_LABS,...'+NAME+'}')
@@ -82,7 +86,9 @@ def patch_host(raw):
     new_import=b'INDUSTRY_LABS, OVERNIGHT_BENCHMARK_68_LABS } from'
     old_clause=b"?? INDUSTRY_LABS[topic.topic.id + '/' + lesson.id];"
     new_clause=b"?? INDUSTRY_LABS[topic.topic.id + '/' + lesson.id] ?? OVERNIGHT_BENCHMARK_68_LABS[topic.topic.id + '/' + lesson.id];"
-    if raw.count(new_import)==raw.count(new_clause)==1:return raw
+    continuation_import=b'INDUSTRY_LABS, OVERNIGHT_BENCHMARK_68_LABS, LONG_MONOLOGUE_LABS } from'
+    continuation_clause=b"?? INDUSTRY_LABS[topic.topic.id + '/' + lesson.id] ?? OVERNIGHT_BENCHMARK_68_LABS[topic.topic.id + '/' + lesson.id] ?? LONG_MONOLOGUE_LABS[topic.topic.id + '/' + lesson.id];"
+    if raw.count(new_import)==raw.count(new_clause)==1 or raw.count(continuation_import)==raw.count(continuation_clause)==1:return raw
     if raw.count(old_import)!=1 or raw.count(old_clause)!=1:raise ValueError('Unexpected hosted Learn boundary')
     return raw.replace(old_import,new_import,1).replace(old_clause,new_clause,1)
 if __name__=='__main__':

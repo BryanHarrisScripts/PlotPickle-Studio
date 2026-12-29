@@ -1,0 +1,104 @@
+/** #289: local navigation state only. No host access, storage or project actions. */
+export function createPersistentNavigation(groups,api){
+ const q=id=>document.getElementById(id);
+ const valid=route=>route==='StoryMap'||groups.some(([,children])=>children.includes(route));
+ let pending=null,proposal=null,trigger=null,current={kind:'page',route:'Home'};
+ const setExpanded=(button,open)=>{const body=q(button.getAttribute('aria-controls'));if(!body)return;button.setAttribute('aria-expanded',String(open));body.hidden=!open;const caret=button.querySelector('.pp-nav-caret');if(caret)caret.textContent=open?'▾':'▸';};
+ const heading=key=>document.querySelector('[data-pp-nav-group="'+key+'"]');
+ const phaseFor=route=>groups.find(([,children])=>children.includes(route))?.[0];
+ function mark(){
+  for(const button of document.querySelectorAll('[data-pp-nav-group]')){
+   const key=button.dataset.ppNavGroup,active=key==='Studio'?current.kind==='page':key==='Workspace'?current.kind==='view':current.kind==='view'&&phaseFor(current.route)===key;
+   const node=button.querySelector('.pp-nav-current');node.textContent=active&&button.getAttribute('aria-expanded')==='false'?'Current: '+current.route:'';
+   node.hidden=!node.textContent;
+  }
+ }
+ function sync(kind,route,pin,activate=false){
+  if((kind==='page'||kind==='view')&&route){
+   const changed=current.kind!==kind||current.route!==route;current={kind,route};
+   if(activate&&changed){const group=heading(kind==='page'?'Studio':'Workspace');if(group)setExpanded(group,true);const phase=kind==='view'&&phaseFor(route);if(phase&&heading(phase))setExpanded(heading(phase),true);}
+  }
+  const status=q('ppWorkspaceStatus');
+  if(status)status.textContent=pin&&typeof pin.title==='string'&&Number.isSafeInteger(pin.sourceRevision)&&Number.isSafeInteger(pin.studioRevision)?'Active story: '+pin.title+' · PPF revision '+pin.sourceRevision+' · Studio revision '+pin.studioRevision+(current.kind==='page'?' · recheck on return':''):'No story selected';
+  mark();
+ }
+ function dismiss(){
+  proposal=null;
+  const dialog=q('ppWorkspaceChoice');
+  if(dialog?.open)dialog.close();
+  if(trigger?.isConnected)trigger.focus();
+  trigger=null;
+ }
+ function ask(route,button,origin){
+  if(!valid(route))return;
+  proposal={route,origin:pending?.origin??origin};trigger=button??null;
+  const dialog=q('ppWorkspaceChoice');
+  q('ppWorkspaceChoiceRoute').textContent=route;
+  if(!dialog.open){if(typeof dialog.showModal!=='function'){q('ppWorkspaceStatus').textContent='Select a saved story in Library, or start one with Elara.';proposal=null;trigger=null;return;}dialog.showModal();}
+  q('ppWorkspaceChooseResume').focus();
+ }
+ function choose(choice){
+  if(!proposal||!['resume','new'].includes(choice))return;
+  pending={...proposal};dismiss();
+  api.goGlobal(choice==='resume'?'Library':'Elara');
+ }
+ function onGlobal(page){
+  if(pending&&!['Library','Elara','Storyboard'].includes(page))pending=null;
+ }
+ function pendingRoute(){return pending?.route??null;}
+ function consume(fallback){const route=pending?.route;pending=null;return valid(route)?route:fallback;}
+ function clear(){pending=null;dismiss();}
+ function banner(root,page){
+  if(!pending||!['Library','Elara','Storyboard'].includes(page))return;
+  const box=document.createElement('section');box.className='card pp-workspace-intent';box.setAttribute('aria-label','Pending workspace destination');
+  const text=document.createElement('p');text.textContent='After you explicitly select and verify a story, open '+pending.route+'. No story is created or selected by this message.';
+  const btn=document.createElement('button');btn.type='button';btn.textContent='Cancel workspace selection';
+  btn.addEventListener('click',()=>{if(api.busy()){text.textContent='An explicitly selected story is still being verified. Wait for that operation to finish.';return;}const origin=pending?.origin??'Home';pending=null;if(origin===page)box.remove();else api.goGlobal(origin);});
+  box.append(text,btn);root.prepend(box);
+ }
+ document.addEventListener('click',event=>{const button=event.target.closest?.('[data-pp-nav-group]');if(!button)return;setExpanded(button,button.getAttribute('aria-expanded')!=='true');mark();});
+ const dialog=q('ppWorkspaceChoice');
+ q('ppWorkspaceChooseResume').addEventListener('click',()=>choose('resume'));
+ q('ppWorkspaceChooseNew').addEventListener('click',()=>choose('new'));
+ q('ppWorkspaceChooseCancel').addEventListener('click',dismiss);
+ dialog.addEventListener('cancel',event=>{event.preventDefault();dismiss();});
+ return {ask,onGlobal,pendingRoute,consume,clear,banner,sync,valid};
+}
+export const persistentNavigationStyles='.home-shell{grid-template-columns:minmax(176px,218px) minmax(0,1fr)}.home-shell .side{display:block}@media(max-width:640px){.home-shell{grid-template-columns:1fr}}#nav .pp-nav-section{display:flex;align-items:center;justify-content:space-between;gap:5px;width:100%;min-height:44px;padding:7px 8px;font-weight:650;border-color:var(--line);background:var(--surface);text-align:left;white-space:normal;overflow-wrap:anywhere}#nav .pp-nav-section span:first-child{min-width:0}#nav .pp-nav-current{display:block;font-size:11px;color:var(--highlight);font-weight:400}#nav .pp-nav-caret{flex:none}#nav .pp-nav-phase{margin-top:4px;font-size:13px}#nav .pp-nav-body{display:grid;gap:4px;padding-left:3px;min-width:0}#nav [data-page],#nav [data-view]{min-height:44px;min-width:0;overflow-wrap:anywhere}#ppWorkspaceStatus{font-size:12px;line-height:1.4;margin:5px 0;overflow-wrap:anywhere}#ppWorkspaceChoice{width:min(440px,calc(100vw - 24px));max-height:calc(100vh - 24px);overflow:auto;color:var(--text);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px;box-sizing:border-box}#ppWorkspaceChoice::backdrop{background:#0009}#ppWorkspaceChoice .bar{display:flex;gap:8px;flex-wrap:wrap}#ppWorkspaceChoice button,.pp-workspace-intent button{min-height:44px}#nav .pp-nav-section:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.side{position:static}@media(max-width:640px){#nav .pp-nav-body{padding-left:0}#ppWorkspaceChoice .bar button{flex:1 1 140px}}';
+/** Only replaces authenticated app's existing single sidebar and narrow route glue. Existing renderers and guards remain authoritative. */
+export function augmentPersistentNavigation(html){
+ const one=(a,b)=>{if(html.split(a).length!==2)throw Error('Persistent navigation anchor changed: '+a.slice(0,100));html=html.replace(a,()=>b);};
+ const header=(label,id,body,expanded,phase=false)=>'<button type="button" class="pp-nav-section'+(phase?' pp-nav-phase':'')+'" data-pp-nav-group="'+id+'" aria-expanded="'+expanded+'" aria-controls="'+body+'"><span>'+label+'<small class="pp-nav-current" hidden></small></span><span class="pp-nav-caret" aria-hidden="true">'+(expanded?'▾':'▸')+'</span></button>';
+ one('<button class="home" data-page="Home" aria-current="true">Home</button><div class="group">Workspace</div><div id="homeNav" class="nav"></div><div id="storyNav" hidden></div>',header('Studio','Studio','ppStudioBody',true)+'<div id="ppStudioBody" class="pp-nav-body"><button class="home" data-page="Home" aria-current="true">Home</button><div id="homeNav" class="nav"></div></div>'+header('Workspace','Workspace','ppWorkspaceBody',true)+'<div id="ppWorkspaceBody" class="pp-nav-body"><p id="ppWorkspaceStatus" class="dim">No story selected</p><div id="storyNav"></div></div>');
+ one('</nav></aside>','</nav></aside><dialog id="ppWorkspaceChoice" aria-labelledby="ppWorkspaceChoiceTitle" aria-describedby="ppWorkspaceChoiceDescription"><h2 id="ppWorkspaceChoiceTitle">Choose a story</h2><p id="ppWorkspaceChoiceDescription">Opening <strong id="ppWorkspaceChoiceRoute"></strong> requires a selected, verified story. Choose whether to resume a saved story or start a new one with Elara. Nothing is opened or created automatically.</p><div class="bar"><button type="button" id="ppWorkspaceChooseResume">Resume story</button><button type="button" id="ppWorkspaceChooseNew">New story</button><button type="button" id="ppWorkspaceChooseCancel">Cancel</button></div></dialog>');
+ const source=`F("#storyNav").innerHTML='<div class="nav"><button data-view="StoryMap">'+eh("StoryMap")+'<span>StoryMap</span></button></div>'+Dh.map(([e,t])=>'<div class="group">'+ir(e)+'</div><div class="nav">'+t.map(r=>'<button data-view="'+ir(r)+'">'+eh(r)+"<span>"+ir(r)+"</span></button>").join("")+"</div>").join("");`;
+ const target=`F("#storyNav").innerHTML='<div class="nav"><button data-view="StoryMap">'+eh("StoryMap")+'<span>StoryMap</span></button></div>'+Dh.map(([e,t],i)=>'<button type="button" class="pp-nav-section pp-nav-phase" data-pp-nav-group="'+ir(e)+'" aria-expanded="false" aria-controls="ppPhase'+i+'"><span>'+ir(e)+'<small class="pp-nav-current" hidden></small></span><span class="pp-nav-caret" aria-hidden="true">▸</span></button><div id="ppPhase'+i+'" class="nav" hidden>'+t.map(r=>'<button data-view="'+ir(r)+'">'+eh(r)+"<span>"+ir(r)+"</span></button>").join("")+"</div>").join("");const __ppNav=(${createPersistentNavigation.toString()})(Dh,{goGlobal:page=>nc(page),busy:()=>Fg||Boolean(__ppResumeInFlight)});`;
+ one(source,target);
+ // Do not hide either section on global/loaded navigation; grouping's private expansion state controls only its own body.
+ one('F("#homeNav").hidden=true;F("#storyNav").hidden=false;','F("#homeNav").hidden=false;F("#storyNav").hidden=false;');
+ one('F("#homeNav").hidden=!1,F("#storyNav").hidden=!0,','F("#homeNav").hidden=!1,F("#storyNav").hidden=!1,');
+ const two='F("#homeNav").hidden=!0,F("#storyNav").hidden=!1,';if(html.split(two).length!==3)throw Error('Unexpected direct resume/open anchors');html=html.replaceAll(two,'F("#homeNav").hidden=!1,F("#storyNav").hidden=!1,');
+ one('function AP(e,t){document.querySelectorAll("[data-view],[data-page]").forEach(r=>{r.dataset[e]===t?r.setAttribute("aria-current","true"):r.removeAttribute("aria-current")})}','function AP(e,t){document.querySelectorAll("[data-view],[data-page]").forEach(r=>{r.dataset[e]===t?r.setAttribute("aria-current","true"):r.removeAttribute("aria-current")});__ppNav.sync(e,t,J&&Bt?J.pin:null,true)}');
+ // Existing global route callback still renders and performs the same authorized catalogue/lesson operations.
+ one('oe=!1,ue=!1,Re=e,Ms++,','oe=!1,ue=!1,Re=e,__ppNav.onGlobal(e),Ms++,');
+ // br() is called after catalogue asynchronous refresh, so reattach a single cancellable selection-flow notice each time.
+ one('function br(e){let t=F("#page");','function br(e){let t=F("#page");__ppNav.sync("page",e,J&&Bt?J.pin:null,false);');
+ // Native renderer has one final function closing anchor and may gain other mounts downstream.
+ one('__ppReader.mount(t,e,Ae?.catalogue?.projects?.find(p=>p.active))','__ppReader.mount(t,e,Ae?.catalogue?.projects?.find(p=>p.active));__ppNav.banner(t,e)');
+ // Warm restore uses identical account-scoped catalogue recheck (#259), only broader allowed return pages and exact requested destination.
+ one('async function __ppResumeCached(catalogId){\n   const old=J,epoch=Ms,page=Re,view=sc;\n   if(!old||!Bt||!Ae||!["Library","Storyboard"].includes(page))return false;\n   if(__ppResumeInFlight?.epoch===epoch)return __ppResumeInFlight.promise;','async function __ppResumeCached(catalogId,route,button){\n   const old=J,epoch=Ms,page=Re,view=route??__ppNav.pendingRoute()??sc;\n   if(!old||!Bt||!Ae||(!route&&!["Library","Storyboard"].includes(page)))return false;\n   if(__ppResumeInFlight?.epoch===epoch){if(route){__ppResumeInFlight.view=route;__ppResumeInFlight.requested=true;__ppResumeInFlight.button=button;}return __ppResumeInFlight.promise;}');
+ one('const token={epoch,promise:null};__ppResumeInFlight=token;','const token={epoch,promise:null,view,requested:Boolean(route),button};__ppResumeInFlight=token;');
+ one('__ppDiscardWorkspace();br(Re);message("The active story or revision changed. Resume the verified story to continue.");return false;','__ppDiscardWorkspace();if(token.requested){__ppNav.sync("page",Re,null,false);__ppNav.ask(token.view,token.button,Re)}else{br(Re);message("The active story or revision changed. Resume the verified story to continue.");}return false;');
+ one('Tt=old.pin;__ppShowLoaded(view==="StoryMap"||Dh.some(([,items])=>items.includes(view))?view:"StoryMap");','Tt=old.pin;__ppNav.consume(null);__ppShowLoaded(__ppNav.valid(token.view)?token.view:"StoryMap");');
+ one('if(visible()){__ppDiscardWorkspace();br(Re);message("Could not verify the active story. Refresh stories to continue safely.");}','if(visible()){__ppDiscardWorkspace();if(token.requested){__ppNav.sync("page",Re,null,false);__ppNav.ask(token.view,token.button,Re)}else{br(Re);message("Could not verify the active story. Refresh stories to continue safely.");}}');
+ one('F("#storyWorkspace").hidden=!1,Ns("StoryMap");return','F("#storyWorkspace").hidden=!1,Ns(__ppNav.consume("StoryMap"));return');
+ // Explicit native route handoff: reuse a warm in-flight recheck rather than start a second native workspace read.
+ one('!!e.view)try{Ae??=zn(Z,{includeTestFixtures:!1});let t=await Ae.refresh(),r=t.projects.find(a=>a.active);if(!r||oe||Re!=="Storyboard")return;let i=await Ae.resume(r.catalogId);if(oe||Re!=="Storyboard")return;','!!e.view)try{if(J&&Bt&&Ae){await __ppResumeCached(undefined,__ppNav.pendingRoute()??e.view);return;}const ppLaunchEpoch=Ms;Ae??=zn(Z,{includeTestFixtures:!1});let t=await Ae.refresh(),r=t.projects.find(a=>a.active);if(!r||oe||Re!=="Storyboard"||Ms!==ppLaunchEpoch)return;let i=await Ae.resume(r.catalogId);if(oe||Re!=="Storyboard"||Ms!==ppLaunchEpoch)return;');
+ one('F("#storyWorkspace").hidden=!1,Ns(e.view)}catch','F("#storyWorkspace").hidden=!1,Ns(__ppNav.consume(e.view))}catch');
+
+ one('if(t.dataset.view&&(oe?Ns(t.dataset.view):(t.dataset.view,void 0)),','if(t.dataset.view&&__ppOpenWorkspace(t.dataset.view,t),');
+ // Source-preserving route selection: first click with no selection only opens a local dialog.
+ one('function K6(){','function __ppOpenWorkspace(route,button){if(!__ppNav.valid(route)||Ar||Qg||Fg)return;if(oe&&ue){Ns(route);return;}if(J&&Bt&&Ae){__ppResumeCached(undefined,route,button);return;}__ppNav.ask(route,button,Re)}function K6(){');
+ one('</head>','<style id="pp-persistent-navigation-style">'+persistentNavigationStyles+'</style></head>');
+ return html;
+}

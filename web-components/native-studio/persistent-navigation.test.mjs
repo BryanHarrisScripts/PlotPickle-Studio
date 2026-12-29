@@ -1,0 +1,35 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {Script} from 'node:vm';
+import panel from './native-panel.mjs';
+import {augmentNativePanel} from './wardrobe-native-overlay.mjs';
+import {augmentIntegratedLearnPanel} from './integrated-learn-overlay.mjs';
+import {studioDesignGroups} from './studio-design-overlay.mjs';
+const html=augmentIntegratedLearnPanel(augmentNativePanel(panel));
+test('exact integrated panel uses two local independent headings and one existing navigation with all routes',()=>{
+ for(const m of html.matchAll(/<script(?:[^>]*)>([\s\S]*?)<\/script>/g))if(m[1].trim())new Script(m[1]);
+ const first=html.slice(html.indexOf('<nav id="nav"'),html.indexOf('</nav></aside>'));
+ assert.equal((first.match(/data-pp-nav-group=/g)||[]).length,2);
+ for(const group of ['Studio','Workspace'])assert.match(first,new RegExp('data-pp-nav-group="'+group+'" aria-expanded="true"'));
+ for(const name of ['homeNav','storyNav','ppStudioBody','ppWorkspaceBody','ppWorkspaceStatus'])assert.equal((first.match(new RegExp('id="'+name+'"','g'))||[]).length,1);
+ assert.match(first,/No story selected/);assert.match(html,/data-view="StoryMap"[^;]*eh\("StoryMap"\)/);
+ assert.deepEqual(studioDesignGroups.map(x=>x[0]),['Develop','Design','Make','Edit','Share']);
+ assert.equal(studioDesignGroups.flatMap(x=>x[1]).length,18);
+ assert.match(html,/data-pp-nav-group="\'\+ir\(e\)\+\'" aria-expanded="false"/);
+ assert.doesNotMatch(html,/F\("#homeNav"\)\.hidden=(?:true|!0)/);
+ assert.doesNotMatch(html,/F\("#storyNav"\)\.hidden=(?:true|!0)/);
+ assert.match(html,/ppWorkspaceChooseResume/);assert.match(html,/ppWorkspaceChooseNew/);assert.match(html,/ppWorkspaceChooseCancel/);
+});
+test('exact route glue does not make a source read before explicit selection and preserves existing guarded route',()=>{
+ assert.match(html,/if\(oe&&ue\)\{Ns\(route\);return;\}if\(J&&Bt&&Ae\)\{__ppResumeCached\(undefined,route,button\);return;\}__ppNav.ask\(route,button,Re\)/);
+ assert.match(html,/if\(Ms!==ppResumeEpoch\|\|!\["Library","Storyboard"\]\.includes\(Re\)\|\|oe\)return/);
+ assert.match(html,/Ns\(__ppNav.consume\("StoryMap"\)\)/);
+ assert.match(html,/__ppSameActiveWorkspace\(old.pin,catalogue,catalogId\)/);
+ assert.match(html,/__ppNav.pendingRoute\(\)\?\?e.view/);
+ assert.match(html,/if\(api.busy\(\)\)/);
+ assert.match(html,/aria-expanded/);
+ assert.match(html,/min-height:44px/);
+ assert.match(html,/<style id="pp-persistent-navigation-style">\.home-shell\{grid-template-columns:minmax\(176px,218px\) minmax\(0,1fr\)\}\.home-shell \.side\{display:block\}/);
+ assert.match(html,/@media\(max-width:640px\)\{\.home-shell\{grid-template-columns:1fr\}\}/);
+ assert.match(html,/data-direct-image="approve-lock"/);
+});
