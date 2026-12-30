@@ -190,8 +190,8 @@ export function renderStoryCatalogue(catalogue, saved, checked, options={filter:
     const title=s?(sp.alias||s.title):(refPref(primary).alias||primary.title);
     let h='<article class="card"><h2>'+esc(title)+'</h2><p>'+rev(revision)+'</p>';
     if(s){
-      h+='<p><strong>'+esc(labels[sp.location??'plotpickle'])+' - Saved Studio project</strong>'+(sp.location&&sp.location!=='plotpickle'?' · Display classification only':'')+(s.sourceOnly?' · Source-only PPF; Studio working-copy images may be separate':'')+' · '+esc(s.registeredShots)+' registered shots · '+esc(s.verifiedImages)+' verified originals'+(s.active?' · Active story':'')+'</p><button data-prod-catalog="'+(s.active?'resume':'verify')+'" data-prod-id="'+esc(s.catalogId)+'">'+(s.active?'Resume story':'Verify source')+'</button>';
-      if(checked?.target?.catalogId===s.catalogId)h+='<p>'+esc(checked.validation.status)+'</p><button data-prod-catalog="open" data-prod-id="'+esc(s.catalogId)+'">Open verified story</button>';
+      h+='<p><strong>'+esc(labels[sp.location??'plotpickle'])+' - Saved Studio project</strong>'+(sp.location&&sp.location!=='plotpickle'?' · Display classification only':'')+(s.sourceOnly?' · Source-only PPF; Studio working-copy images may be separate':'')+' · '+esc(s.registeredShots)+' registered shots · '+esc(s.verifiedImages)+' verified originals'+(s.active?' · Active story':'')+'</p><button data-prod-catalog="'+(s.active?'resume':'resume-saved')+'" data-prod-id="'+esc(s.catalogId)+'" data-prod-source-revision="'+esc(s.sourceRevision)+'" data-prod-source-sha="'+esc(s.ppfSha256)+'">Resume story</button>';
+      if(checked?.target?.catalogId===s.catalogId)h+='<details><summary>Source verification</summary><p>'+esc(checked.validation.status)+'</p></details>';
     } else {
       h+='<p><strong>Source only - not saved in Studio</strong> · '+(r.readiness==='needs-ppf'?'PPF needed':'Needs import')+'</p>';
     }
@@ -342,7 +342,7 @@ export function makeStoryReader(api) {
       if(out?.isError||!Array.isArray(d?.stories)||d.legacyProjectModified!==false)throw Error('Separate story list not available. Refresh to retry.');
       status.textContent=d.stories.length?'Separate new-story workspaces (creative editing; no legacy project switch)':'No separate new-story drafts saved.';
       for(const record of d.stories){
-        const row=el('article'),open=button('Open separate story',async()=>{
+        const row=el('article'),open=button('Resume story',async()=>{
           open.disabled=true;
           try{
             await api.openSeparate(record);
@@ -567,7 +567,7 @@ export function makeStoryReader(api) {
       card = el('article');
       card.className = 'card pp-intake';
       const actions = el('div'), body = el('div');
-      actions.className = 'pp-intake-actions';
+      actions.className = 'pp-intake-actions';body.setAttribute('data-pp-intake-body','true');
       const run = (intent,expected) => {
         sequence++;
         body.replaceChildren();
@@ -581,22 +581,21 @@ export function makeStoryReader(api) {
         body.scrollIntoView?.({block:'nearest'});
       };
       card.run = run;
-      actions.append(button(resume?'Continue '+resume.title:'Continue this conversation',()=>run('continue')),
-                     button('Open existing screenplay',()=>run('file')));
+      actions.append(button(resume?'Continue '+resume.title:'Continue this conversation',()=>run('continue')),button(name==='Library'?'Import or review screenplay':'Open existing screenplay',()=>run('file')));
       if (name==='Elara') actions.append(button('Browse saved stories',api.library));
       card.append(el('h2',resume ? 'From this conversation' : 'Pick up your story'),el('p'));
       if (resume?.lastDecision) card.append(el('p','Last decision · '+resume.lastDecision));
       if (resume?.next) card.append(el('p','Next · '+resume.next));
-      if(name==='Library'){const separate=el('section'),listing=el('div');separate.dataset.separateIntakes='true';const refresh=button('Refresh separate stories',()=>{listing.replaceChildren();void separateCatalogue(listing);});separate.append(refresh,listing);card.append(separate);void separateCatalogue(listing);}card.append(actions,body);
+      if(name==='Library'){const separate=el('section'),listing=el('div');separate.dataset.separateIntakes='true';const refresh=button('Refresh separate stories',()=>{listing.replaceChildren();void separateCatalogue(listing);});separate.append(refresh,listing);card.append(separate);void separateCatalogue(listing);}if(name==='Library'){const secondary=el('details');secondary.append(el('summary','Import, attach or recovery options'),actions,body);card.append(secondary);}else card.append(actions,body);
     }
     card.children[1].textContent = active?.title ?
       'Active in Studio · '+active.title+'. You can read a different screenplay here without closing it.' :
-      'Resume from this chat or review an FDX, PlotPickle file, Fountain, Markdown or text screenplay.';
+      'Resume a saved story directly in StoryMap. Import or recovery is optional.';
     card.querySelector("[data-first-draft]")?.remove();
-    if(active?.sourceOnly){const b=button("Attach working-copy image",()=>{sequence++;card.lastElementChild.replaceChildren();firstDraft(card.lastElementChild,active);});b.dataset.firstDraft="true";card.querySelector(".pp-intake-actions").append(b);}
+    if(active?.sourceOnly){const b=button("Attach working-copy image",()=>{sequence++;const target=card.querySelector('[data-pp-intake-body]');target.replaceChildren();firstDraft(target,active);});b.dataset.firstDraft="true";card.querySelector(".pp-intake-actions").append(b);}
     const hero = name==='Elara' && root.querySelector('section');
     if (hero) hero.after(card); else root.prepend(card);
-    (root.querySelectorAll?.('[data-pp-review-source]')||[]).forEach(b=>b.onclick=()=>{card.run('file',JSON.parse(b.dataset.ppReviewSource));});
+    (root.querySelectorAll?.('[data-pp-review-source]')||[]).forEach(b=>b.onclick=()=>{const secondary=card.querySelector('details');if(secondary)secondary.open=true;card.run('file',JSON.parse(b.dataset.ppReviewSource));});
   }
   return {mount, discard, remember(value) {
     discard();

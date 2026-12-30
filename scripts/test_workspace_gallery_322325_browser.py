@@ -16,7 +16,7 @@ with sync_playwright() as pw:
     page.on('pageerror',lambda e:errors.append(str(e)))
     page.goto(base)
     page.locator('[data-page="Library"]').first.click()
-    page.get_by_role('button',name='Open separate story',exact=True).first.click()
+    page.get_by_role('button',name='Resume story',exact=True).first.click()
     root=page.locator('#ppSeparateWorkspace')
     expect(root.locator('h1')).to_contain_text('A Fictional Clock')
     def route(group,name):
@@ -56,17 +56,17 @@ with sync_playwright() as pw:
     route('Design','Wardrobe')
     expect(root.locator('.pp-design-tile:visible')).to_have_count(6)
     root.locator('.pp-design-tile:visible').first.click()
-    expect(root).to_contain_text('Stable character ID: cast-0')
+    root.get_by_text('Source identity (advanced)',exact=True).first.click();expect(root).to_contain_text('Stable character ID: cast-0')
     root.locator('.pp-design-tile:visible').filter(has_text='Top').click()
     expect(root).to_contain_text('Gold shirt and black boots')
     root.get_by_role('button',name='All outfit items',exact=True).click()
     expect(root.get_by_label('Wardrobe and appearance')).to_have_value('Gold shirt and black boots')
     route('Design','World')
     root.locator('.pp-design-tile:visible').filter(has_text='INT. CLOCK SHOP - DAY').click()
-    expect(root).to_contain_text('Original passage IDs: p1')
+    root.get_by_text('Source identity (advanced)',exact=True).first.click();expect(root).to_contain_text('Original passage IDs: p1')
     root.get_by_role('button',name='All locations',exact=True).click()
     root.locator('.pp-design-tile:visible').filter(has_text='EXT. HILL - NIGHT').click()
-    expect(root).to_contain_text('Original passage IDs: p3')
+    root.get_by_text('Source identity (advanced)',exact=True).first.click();expect(root).to_contain_text('Original passage IDs: p3')
     for name,color,phrase in [('Story','yellow','New or revised'),('Structure','red','Required work not started'),('Bible','red','Clarify the keeper family relationship')]:
         route('Develop',name)
         expect(root.locator('.pp-section-review')).to_have_attribute('data-review-state',color)
@@ -76,11 +76,9 @@ with sync_playwright() as pw:
         before=field.input_value()
         field.fill(before+' User unsaved notes.')
         root.get_by_role('button',name='Ask Elara',exact=True).click()
-        prompt=root.get_by_label('Unsent Elara proposal request').input_value()
-        for text in [name,'fictional-clock','workspaceRevision', 'sectionRevision','original passage IDs','No edits, saves, approvals','User unsaved notes.']:
-            assert text.lower() in prompt.lower(),text
+        expect(root).to_contain_text('This ChatGPT host has not exposed native model sampling')
         expect(field).to_have_value(before+' User unsaved notes.')
-        root.get_by_role('button',name='Discard prompt',exact=True).click()
+        assert evidence()['samplingCalls']==0
         assert evidence()['writes']==0
     route('Make','ScratchVoices')
     expect(root).to_contain_text('Native stock catalogue search, official preview playback and exact-ID assignment storage are not exposed')
@@ -117,7 +115,7 @@ with sync_playwright() as pw:
     assert result['first']['sections']['Story']['status']=='draft' and result['first']['sections']['Story']['approved'] is None
     assert result['second']['sections']['Story']['content']['text']=='A clock stops and the keeper chooses to repair it.'
     root.get_by_role('button',name='Return to Library',exact=True).click()
-    page.get_by_role('button',name='Open separate story',exact=True).nth(1).click()
+    page.get_by_role('button',name='Resume story',exact=True).nth(1).click()
     route('Design','Characters')
     expect(root.locator('.pp-design-tile:visible')).to_have_count(1)
     expect(root.locator('.pp-design-tile:visible')).to_contain_text('Other cast')
@@ -127,4 +125,4 @@ with sync_playwright() as pw:
         assert root.evaluate('(n)=>n.scrollWidth<=n.clientWidth+2'),width
     assert not errors,errors
     browser.close()
-print('PASS: actual Library selection and 6 distinct profiles/back/focus; wardrobe item, two locations, palette swatch; matching reasons; unsent proposals; explicit save/readback; another story isolation; responsive widths.')
+print('PASS: actual Library selection and 6 distinct profiles/back/focus; wardrobe item, two locations, palette swatch; matching reasons; unavailable sampling blocked; explicit save/readback; another story isolation; responsive widths.')

@@ -41,6 +41,10 @@ on:
         description: Verify the immutable 3.1.14 developer preview and all four public assets
         type: boolean
         default: false
+      verify_preview_31128:
+        description: Verify immutable 3.1.28 preview and exact locked public assets
+        type: boolean
+        default: false
       verify_preview_31127:
         description: Verify immutable 3.1.27 preview and exact locked public assets
         type: boolean
@@ -103,8 +107,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ inputs.verify_preview_31127 && 'v3.1.27-preview.1' || inputs.verify_preview_31126 && 'v3.1.26-preview.1' || inputs.verify_preview_31125 && 'v3.1.25-preview.1' || inputs.verify_preview_31124 && 'v3.1.24-preview.1' || inputs.verify_preview_31123 && 'v3.1.23-preview.1' || inputs.verify_preview_31122 && 'v3.1.22-preview.1' || inputs.verify_preview_31121 && 'v3.1.21-preview.1' || inputs.verify_preview_31120 && 'v3.1.20-preview.1' || inputs.verify_preview_31119 && 'v3.1.19-preview.1' || inputs.verify_preview_31118 && 'v3.1.18-preview.1' || inputs.verify_preview_31117 && 'v3.1.17-preview.1' || inputs.verify_preview_31116 && 'v3.1.16-preview.1' || inputs.verify_preview_31115 && 'v3.1.15-preview.1' || inputs.verify_preview_31114 && 'v3.1.14-preview.1' || inputs.verify_preview_31113 && 'v3.1.13-preview.1' || inputs.verify_preview_31112 && 'v3.1.12-preview.1' || inputs.verify_preview_31111 && 'v3.1.11-preview.1' || inputs.verify_preview_308 && 'v3.0.8-preview.1' || github.sha }}
-          fetch-depth: 24
+          ref: ${{ inputs.verify_preview_31128 && 'v3.1.28-preview.1' || inputs.verify_preview_31127 && 'v3.1.27-preview.1' || inputs.verify_preview_31126 && 'v3.1.26-preview.1' || inputs.verify_preview_31125 && 'v3.1.25-preview.1' || inputs.verify_preview_31124 && 'v3.1.24-preview.1' || inputs.verify_preview_31123 && 'v3.1.23-preview.1' || inputs.verify_preview_31122 && 'v3.1.22-preview.1' || inputs.verify_preview_31121 && 'v3.1.21-preview.1' || inputs.verify_preview_31120 && 'v3.1.20-preview.1' || inputs.verify_preview_31119 && 'v3.1.19-preview.1' || inputs.verify_preview_31118 && 'v3.1.18-preview.1' || inputs.verify_preview_31117 && 'v3.1.17-preview.1' || inputs.verify_preview_31116 && 'v3.1.16-preview.1' || inputs.verify_preview_31115 && 'v3.1.15-preview.1' || inputs.verify_preview_31114 && 'v3.1.14-preview.1' || inputs.verify_preview_31113 && 'v3.1.13-preview.1' || inputs.verify_preview_31112 && 'v3.1.12-preview.1' || inputs.verify_preview_31111 && 'v3.1.11-preview.1' || inputs.verify_preview_308 && 'v3.0.8-preview.1' || github.sha }}
+          fetch-depth: 64
           persist-credentials: false
       - name: Test the complete embedded curriculum
         run: python3 skills/plotpickle-creative/scripts/test-embedded-curriculum.py
@@ -116,7 +120,7 @@ jobs:
         run: |
           python3 skills/plotpickle-release-lock/scripts/release_lock.py validate
           node --test scripts/screenplay-intelligence/*.test.mjs
-          if [[ "$GITHUB_REF_TYPE" != "tag" && "${{ inputs.verify_preview_308 }}" != "true" && "${{ inputs.verify_preview_31111 }}" != "true" && "${{ inputs.verify_preview_31112 }}" != "true" && "${{ inputs.verify_preview_31113 }}" != "true" && "${{ inputs.verify_preview_31114 }}" != "true" && "${{ inputs.verify_preview_31127 }}" != "true" && "${{ inputs.verify_preview_31126 }}" != "true" && "${{ inputs.verify_preview_31125 }}" != "true" && "${{ inputs.verify_preview_31124 }}" != "true" && "${{ inputs.verify_preview_31123 }}" != "true" && "${{ inputs.verify_preview_31122 }}" != "true" && "${{ inputs.verify_preview_31121 }}" != "true" && "${{ inputs.verify_preview_31120 }}" != "true" && "${{ inputs.verify_preview_31119 }}" != "true" && "${{ inputs.verify_preview_31118 }}" != "true" && "${{ inputs.verify_preview_31117 }}" != "true" && "${{ inputs.verify_preview_31116 }}" != "true" && "${{ inputs.verify_preview_31115 }}" != "true" ]] && [[ -f skills/plotpickle-creative/data/educational-screenplay-inventory.v1.json ]]; then
+          if [[ "$GITHUB_REF_TYPE" != "tag" && "${{ inputs.verify_preview_308 }}" != "true" && "${{ inputs.verify_preview_31111 }}" != "true" && "${{ inputs.verify_preview_31112 }}" != "true" && "${{ inputs.verify_preview_31113 }}" != "true" && "${{ inputs.verify_preview_31114 }}" != "true" && "${{ inputs.verify_preview_31128 }}" != "true" && "${{ inputs.verify_preview_31127 }}" != "true" && "${{ inputs.verify_preview_31126 }}" != "true" && "${{ inputs.verify_preview_31125 }}" != "true" && "${{ inputs.verify_preview_31124 }}" != "true" && "${{ inputs.verify_preview_31123 }}" != "true" && "${{ inputs.verify_preview_31122 }}" != "true" && "${{ inputs.verify_preview_31121 }}" != "true" && "${{ inputs.verify_preview_31120 }}" != "true" && "${{ inputs.verify_preview_31119 }}" != "true" && "${{ inputs.verify_preview_31118 }}" != "true" && "${{ inputs.verify_preview_31117 }}" != "true" && "${{ inputs.verify_preview_31116 }}" != "true" && "${{ inputs.verify_preview_31115 }}" != "true" ]] && [[ -f skills/plotpickle-creative/data/educational-screenplay-inventory.v1.json ]]; then
             index=skills/plotpickle-creative/data/educational-screenplay-inventory.v1.json
             pin=$(node -p "require('./$index').revision")
             staged=education/screenplay-inventory.v1.json
@@ -296,6 +300,25 @@ jobs:
               assert (public/checksum).read_bytes()==(sha((public/asset).read_bytes())+'  '+asset+'\n').encode()
           print('3.1.14 immutable preview: four public digests and all three ZIP member-fingerprint checks passed.')
           PY
+      - name: Verify immutable 3.1.28 preview download
+        if: ${{ inputs.verify_preview_31128 || (github.ref_type == 'tag' && github.ref_name == 'v3.1.28-preview.1') }}
+        run: |
+          set -euo pipefail
+          tag_ref="$(git ls-remote origin 'refs/tags/v3.1.28-preview.1' 'refs/tags/v3.1.28-preview.1^{}')"
+          test -n "$tag_ref"
+          source="$(printf '%s\n' "$tag_ref" | tail -1 | cut -f1)"
+          test "$(git rev-parse HEAD)" = "$source"
+          test "$(python3 -c 'import json; print(json.load(open("plugin.json"))["version"])')" = "3.1.28"
+          python3 skills/plotpickle-release-lock/scripts/release_lock.py check --version 3.1.28
+          mkdir -p "$RUNNER_TEMP/published-31127" dist
+          for asset in PlotPickle-Studio-3.1.27.zip PlotPickle-Studio-3.1.27-cloud-install-kit-preview.zip SHA256SUMS.txt SHA256SUMS-cloud-install-kit-preview.txt; do
+            curl --fail --location --silent --show-error --retry 3 "https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/v3.1.27-preview.1/$asset" -o "$RUNNER_TEMP/published-31127/$asset"
+          done
+          for asset in PlotPickle-Studio-3.1.28.zip PlotPickle-Studio-3.1.28-cloud-install-kit-preview.zip SHA256SUMS.txt SHA256SUMS-cloud-install-kit-preview.txt; do
+            curl --fail --location --silent --show-error --retry 3 "https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/v3.1.28-preview.1/$asset" -o "dist/$asset"
+          done
+          tested="$(python3 -c 'import json; print(json.load(open("releases/3.1.28-preview/preview-evidence.json"))["testedSource"])')"
+          python3 scripts/build_cloud_preview_31128.py --root "$PWD" --published "$RUNNER_TEMP/published-31127" --approved releases/3.1.28-preview/approved-inputs.json --tested-source "$tested" --stage-report releases/3.1.28-preview/stage-evidence.json --preview-record releases/3.1.28-preview/preview-evidence.json --verify dist >> "$GITHUB_STEP_SUMMARY"
       - name: Verify immutable 3.1.27 preview download
         if: ${{ inputs.verify_preview_31127 || (github.ref_type == 'tag' && github.ref_name == 'v3.1.27-preview.1') }}
         run: |
@@ -584,7 +607,7 @@ jobs:
           print('3.1.15 immutable preview: four public digests and all three ZIP member-fingerprint checks passed.')
           PY
       - name: Verify the connection and build the ZIP
-        if: ${{ !inputs.verify_preview_31127 && !(github.ref_type == 'tag' && github.ref_name == 'v3.1.27-preview.1') && !inputs.verify_preview_31126 && !(github.ref_type == 'tag' && github.ref_name == 'v3.1.26-preview.1') && !inputs.verify_preview_31125 && !(github.ref_type == 'tag' && github.ref_name == 'v3.1.25-preview.1') && !inputs.verify_preview_31124 && !(github.ref_type == 'tag' && github.ref_name == 'v3.1.24-preview.1') && !inputs.verify_preview_31123 && !(github.ref_type == 'tag' && github.ref_name == 'v3.1.23-preview.1') && !inputs.verify_preview_31122 && !(github.ref_type == 'tag' && github.ref_name == 'v3.1.22-preview.1') && !inputs.verify_preview_31121 && !(github.ref_type == 'tag' && github.ref_name == 'v3.1.21-preview.1') && !inputs.verify_preview_31120 && !(github.ref_type == 'tag' && github.ref_name == 'v3.1.20-preview.1') && !inputs.verify_preview_31119 && !(github.ref_type == 'tag' && github.ref_name == 'v3.1.19-preview.1') && !inputs.verify_preview_31118 && !(github.ref_type == 'tag' && github.ref_name == 'v3.1.18-preview.1') && !inputs.verify_preview_31117 && !(github.ref_type == 'tag' && github.ref_name == 'v3.1.17-preview.1') && !inputs.verify_preview_31116 && !(github.ref_type == 'tag' && github.ref_name == 'v3.1.16-preview.1') && !inputs.verify_preview_31115 && !(github.ref_type == 'tag' && github.ref_name == 'v3.1.15-preview.1') && !inputs.verify_preview_31114 && !inputs.verify_preview_31113 && !inputs.verify_preview_31112 && !inputs.verify_preview_31111 && !(github.ref_type == 'tag' && (github.ref_name == 'v3.1.11-preview.1' || github.ref_name == 'v3.1.12-preview.1' || github.ref_name == 'v3.1.13-preview.1' || github.ref_name == 'v3.1.14-preview.1')) }}
+        if: ${{ !inputs.verify_preview_31128 && !(github.ref_type == 'tag' && github.ref_name == 'v3.1.28-preview.1') && !inputs.verify_preview_31127 && !(github.ref_type == 'tag' && github.ref_name == 'v3.1.27-preview.1') && !inputs.verify_preview_31126 && !(github.ref_type == 'tag' && github.ref_name == 'v3.1.26-preview.1') && !inputs.verify_preview_31125 && !(github.ref_type == 'tag' && github.ref_name == 'v3.1.25-preview.1') && !inputs.verify_preview_31124 && !(github.ref_type == 'tag' && github.ref_name == 'v3.1.24-preview.1') && !inputs.verify_preview_31123 && !(github.ref_type == 'tag' && github.ref_name == 'v3.1.23-preview.1') && !inputs.verify_preview_31122 && !(github.ref_type == 'tag' && github.ref_name == 'v3.1.22-preview.1') && !inputs.verify_preview_31121 && !(github.ref_type == 'tag' && github.ref_name == 'v3.1.21-preview.1') && !inputs.verify_preview_31120 && !(github.ref_type == 'tag' && github.ref_name == 'v3.1.20-preview.1') && !inputs.verify_preview_31119 && !(github.ref_type == 'tag' && github.ref_name == 'v3.1.19-preview.1') && !inputs.verify_preview_31118 && !(github.ref_type == 'tag' && github.ref_name == 'v3.1.18-preview.1') && !inputs.verify_preview_31117 && !(github.ref_type == 'tag' && github.ref_name == 'v3.1.17-preview.1') && !inputs.verify_preview_31116 && !(github.ref_type == 'tag' && github.ref_name == 'v3.1.16-preview.1') && !inputs.verify_preview_31115 && !(github.ref_type == 'tag' && github.ref_name == 'v3.1.15-preview.1') && !inputs.verify_preview_31114 && !inputs.verify_preview_31113 && !inputs.verify_preview_31112 && !inputs.verify_preview_31111 && !(github.ref_type == 'tag' && (github.ref_name == 'v3.1.11-preview.1' || github.ref_name == 'v3.1.12-preview.1' || github.ref_name == 'v3.1.13-preview.1' || github.ref_name == 'v3.1.14-preview.1')) }}
         run: |
           if [[ "${{ inputs.verify_preview_308 }}" == "true" || ( "$GITHUB_REF_TYPE" == "tag" && "$GITHUB_REF_NAME" == "v3.0.8-preview.1" ) ]]; then
             # Explicit historical preview only. Do not rewrite the release tag or

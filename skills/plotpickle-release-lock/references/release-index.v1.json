@@ -1,6 +1,6 @@
 {
   "schema": "plotpickle.engineering.release-index.v1",
-  "currentVersion": "3.1.27",
+  "currentVersion": "3.1.28",
   "storagePolicy": {
     "customArchivesPerRelease": 0,
     "bundlePrivateProjectAssets": false,
@@ -4042,6 +4042,81 @@
         }
       },
       "recordDigest": "85b4b1018872c5c7103e491b1b9d29a3009955c48fe5699655b2f23b842470a7"
+    },
+    {
+      "surfaceLockRefs": [
+        "PP-SKIN-V2-HOME-LOCK-2026-12-11-02",
+        "PP-SKIN-V1-STORYBOARD-APPROVAL-2026-11-09-01"
+      ],
+      "patternRefs": [
+        "skills/plotpickle-release-lock/references/system-health.md",
+        "skills/plotpickle-skin-v1/SKILL.md",
+        "skills/plotpickle-studio/references/native-studio-v3.md",
+        "skills/plotpickle-studio-design/references/loaded-story-design.md",
+        "web-components/native-studio/story-intake.mjs",
+        "web-components/native-studio/library-display-preferences.mjs",
+        "web-components/native-studio/studio-design-overlay.mjs",
+        "web-components/native-studio/integrated-learn-overlay.mjs",
+        "web-components/native-studio/learn-action.mjs",
+        "web-components/native-studio/knowledge-retrieval.mjs",
+        "web-components/native-studio/control-shell.mjs",
+        "web-components/native-studio/persistent-navigation.mjs",
+        "web-components/native-studio/control-graph.mjs",
+        "web-components/native-studio/screenplay-scoreboard.mjs",
+        "web-components/native-studio/screenplay-scoreboard-data.mjs",
+        "web-components/native-studio/native-sound-handoff.mjs",
+        "scripts/stage_chatgpt_sound_252.py",
+        "web-components/native-studio/knowledge-data.mjs",
+        "skills/plotpickle-creative/references/overnight-benchmark-2026-12-30.md",
+        "scripts/test_overnight_benchmark_20261230.mjs",
+        "web-components/native-studio/isolated-workspace-panel.mjs",
+        "web-components/native-studio/isolated-workspace-record.mjs",
+        "web-components/native-studio/wardrobe-native-overlay.mjs",
+        "scripts/test_workspace_gallery_322325_browser.py"
+      ],
+      "inventionRefs": [],
+      "patentFilingRefs": [],
+      "version": "3.1.28",
+      "state": "LOCKED",
+      "checks": {
+        "unit": true,
+        "integration": true,
+        "preservation": true
+      },
+      "sourceFingerprint": "6436c322251740e48cff60faf833929a9bc465790559f6371a4a406ffcdcb52c",
+      "testedPanelSha256": "c69b344395725206a4b814da62139c0e24a1d6f93ef44b9923d75ecf1c9f2cc0",
+      "change": "#328: one-click exact saved-story resume, actionable exact revision review, technical evidence collapsed, Elara portrait crop, source/account-bound verified original image references and native sandbox-safe rendering. Host does not advertise sampling, stock voices unavailable; #323 and #325 open. No provider or legacy recovery changes.",
+      "ownerReleaseApproval": true,
+      "rollbackRef": "Live 3.1.27 Studio Site v57 commit ecde275251c3973a840e4bbfa590c40649e29c07, marketing v241, installed plugin splugrel_6b357a369cf881918fa51897b4db4eef, four exact download assets independently verified.",
+      "deploymentVerified": false,
+      "evidence": "Owner approved bounded release Dec 30 17:15 ET conditional on image QA. Exact tested source 047966cbab3df8c8a6065c74b6de14a428ba160f. 175 native tests, 25 packaged/host tests; local Chromium all four design original galleries and resume/review/old fence, 360/768/1200; actual private native QA 0.4.65 original 2,950,373 bytes independently verified and displayed with exact SHA. Actual Chrome host sampling not advertised; no stock voice tools; #323/#325 remain open. No real project writes in QA, native PPF/fence unchanged.",
+      "acceptance": {
+        "browser": {
+          "status": "Unverified",
+          "expected": "3.1.28 one-click exact resume, review target and verified image gallery."
+        },
+        "desktop": {
+          "status": "Unverified",
+          "expected": "3.1.28 native same workspace and existing host identity."
+        },
+        "mobile": {
+          "status": "Unverified",
+          "expected": "3.1.28 responsive review and galleries; physical device separately verified."
+        },
+        "learn": {
+          "status": "Unverified",
+          "expected": "Preserve 84 studies, 116 lessons, 51 skills, 17 topics, 340 catalogue records and graph relationships."
+        },
+        "distribution": {
+          "status": "Unverified",
+          "expected": "Merged source, tag, four exact assets, website and README."
+        },
+        "identity": {
+          "status": "Unverified",
+          "expected": "Preserve existing owner app/plugin and access; no legacy/PPF mutation; approved private design references never included in public package."
+        }
+      },
+      "recordDigest": "77e507f850fef6de05cce781271db183697f4f268e5617f1651176e30c841363"
     }
   ]
 }

@@ -313,6 +313,7 @@ export function augmentStudioDesignPanel(html){
    __ppMap.mount(root,J,e);
    return;
   }`);
+ replace('r==="resume"||r==="open"','r==="resume"||r==="open"||r==="resume-saved"');
  replace('function Ns(e){__ppReader.remember(null);',`
  const __ppMap=(${createStoryMap.toString()})(${JSON.stringify(bookLinks)},{
   current:()=>oe&&ue&&ne==="StoryMap"?J:null,render:()=>Ve(),
@@ -384,11 +385,12 @@ export function augmentStudioDesignPanel(html){
  }
  function nc(e){let t=F("#footerWorkspaceStatus");if(!oe&&Re===e&&e==="Storyboard"&&__ppResumeInFlight?.epoch===Ms)return;__ppStudioDesign.closeDrawer();F("#ppAssetsButton").hidden=true;`);
  replace('["Library","Storyboard"].includes(e)&&Zg(),','["Library","Storyboard"].includes(e)&&(e==="Storyboard"&&J&&Bt&&Ae?__ppResumeCached():Zg()),');
- replace('let r=e.dataset.prodCatalog,i=e.dataset.prodId;if(r==="refresh")','let r=e.dataset.prodCatalog,i=e.dataset.prodId,ppResumeEpoch=Ms;if(r==="resume"&&J&&Bt){await __ppResumeCached(i);return}if(r==="refresh")');
+ replace('let r=e.dataset.prodCatalog,i=e.dataset.prodId;if(r==="refresh")','let r=e.dataset.prodCatalog,i=e.dataset.prodId,ppResumeEpoch=Ms;if(r==="refresh")');
  replace('await Ae.close(),Bt=null,J=null,Tt=null','await Ae.close(),__ppDiscardWorkspace()');
  replace('t.textContent="Checking original Studio\\u2026"','t.textContent="Loading and verifying story workspace…"');
- replace('J=r==="resume"?await Ae.resume(i):await Ae.open(i,{confirmed:!0}),Bt={kind:"real",...J.pin}','if(r==="open")__ppDiscardWorkspace();const ppCandidate=r==="resume"?await Ae.resume(i):await Ae.open(i,{confirmed:!0});if(Ms!==ppResumeEpoch||!["Library","Storyboard"].includes(Re)||oe)return;J=ppCandidate,Bt={kind:"real",...J.pin}');
+ replace('J=r==="resume"?await Ae.resume(i):await Ae.open(i,{confirmed:!0}),Bt={kind:"real",...J.pin}','if(r==="resume"||r==="resume-saved"){await Ae.refresh();if(Ms!==ppResumeEpoch||!["Library","Storyboard"].includes(Re)||oe)return;const target=Ae.catalogue?.projects.find(p=>p.catalogId===i);if(!target||String(target.sourceRevision)!==e.dataset.prodSourceRevision||target.ppfSha256!==e.dataset.prodSourceSha)throw Error("Saved story changed or unavailable; refresh Library.");if(target.active)r="resume";else{await Ae.verify(i);if(Ms!==ppResumeEpoch||!["Library","Storyboard"].includes(Re)||oe)return;r="open";}}const ppCandidate=r==="resume"?await Ae.resume(i):await Ae.open(i,{confirmed:!0});if(Ms!==ppResumeEpoch||!["Library","Storyboard"].includes(Re)||oe)return;__ppNav.consume("StoryMap");J=ppCandidate,Bt={kind:"real",...J.pin}');
 
+ replace('r==="resume"||r==="open"','r==="resume"||r==="open"||r==="resume-saved"');
  replace('function Ns(e){__ppReader.remember(null);','function Ns(e){if(e==="Export / Package")e="Export";__ppStudioDesign.closeDrawer();__ppReader.remember(null);');
  replace('+" \\xB7 PPF revision "+J.pin.sourceRevision+" \\xB7 "+J.pin.sourceUpdatedAt.slice(0,10)', '+" \\xB7 PPF revision "+J.pin.sourceRevision+" \\xB7 Studio revision "+J.pin.studioRevision+" \\xB7 "+J.pin.sourceUpdatedAt.slice(0,10)');
  // Reuse the existing bounded, exact-byte MP4 decoder when the ChatGPT host blocks native blob playback.
