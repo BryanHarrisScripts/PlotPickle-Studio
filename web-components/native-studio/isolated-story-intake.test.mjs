@@ -9,7 +9,7 @@ const pin=({projectId,sourceRevision,ppfSha256})=>({projectId,sourceRevision,ppf
 function harness(){
  const keys=new Map([['studio/v1/alice/third-bell.json','OLD ORIGINAL'],['studio-controls/v1/alice/write-lock.json','OLD FENCE']]);
  let putCount=0,legacyCalls=0;
- const bucket={async get(k){assert.ok(k.startsWith('studio-isolated-intake/v1/'));return keys.has(k)?{etag:digest(keys.get(k)),json:async()=>JSON.parse(keys.get(k))}:null},async put(k,v,opts){assert.ok(k.startsWith('studio-isolated-intake/v1/'));const old=keys.get(k);if(opts.onlyIf?.etagDoesNotMatch==='*'&&old||opts.onlyIf?.etagMatches&&(!old||digest(old)!==opts.onlyIf.etagMatches))return null;assert.ok(opts.onlyIf?.etagMatches||opts.onlyIf?.etagDoesNotMatch==='*');keys.set(k,v);putCount++;return {etag:digest(v)}},async list({prefix}){assert.ok(prefix.startsWith('studio-isolated-intake/v1/'));return {objects:[...keys.keys()].filter(k=>k.startsWith(prefix)).map(key=>({key})),truncated:false}}};
+ const bucket={async get(k){assert.ok(k.startsWith('studio-isolated-intake/v1/')||k.startsWith('studio-isolated-design/v1/'));return keys.has(k)?{etag:digest(keys.get(k)),json:async()=>JSON.parse(keys.get(k))}:null},async put(k,v,opts){assert.ok(k.startsWith('studio-isolated-intake/v1/')||k.startsWith('studio-isolated-design/v1/'));const old=keys.get(k);if(opts.onlyIf?.etagDoesNotMatch==='*'&&old||opts.onlyIf?.etagMatches&&(!old||digest(old)!==opts.onlyIf.etagMatches))return null;assert.ok(opts.onlyIf?.etagMatches||opts.onlyIf?.etagDoesNotMatch==='*');keys.set(k,v);putCount++;return {etag:digest(v)}},async list({prefix}){assert.ok(prefix.startsWith('studio-isolated-intake/v1/'));return {objects:[...keys.keys()].filter(k=>k.startsWith(prefix)).map(key=>({key})),truncated:false}}};
  const invoke=(name,args={},uid='alice')=>handleIsolatedIntake({name,args,uid,bucket,callOriginal:async n=>{assert.equal(n,'studio_list_projects');legacyCalls++;return {projects:[{projectId:'legacy'}],availableStories:[{projectId:'legacy-ref'}]}}});
  return {invoke,keys,get putCount(){return putCount},get legacyCalls(){return legacyCalls}};
 }
@@ -51,5 +51,30 @@ test('explicit discard is isolated, removes exact copy and cannot overwrite orig
  await assert.rejects(h.invoke(discard,{...pin(a),expectedWorkspaceRevision:0,confirmed:true}),/changed/);await assert.rejects(h.invoke(discard,{...pin(a),expectedWorkspaceRevision:1,confirmed:false}),/confirmed/);
  const d=await h.invoke(discard,{...pin(a),expectedWorkspaceRevision:s.creative.revision,confirmed:true});assert.equal(d.separateCopyDiscarded,true);assert.equal((await h.invoke(list)).stories.length,0);await assert.rejects(h.invoke(read,pin(a)),/not found/);await assert.rejects(h.invoke(save,a),/discarded/);
  const k=[...h.keys.keys()].find(k=>k.startsWith('studio-isolated-intake/'));assert.ok(!h.keys.get(k).includes('A lantern stays on.'));
+ assert.equal(h.keys.get('studio/v1/alice/third-bell.json'),'OLD ORIGINAL');assert.equal(h.keys.get('studio-controls/v1/alice/write-lock.json'),'OLD FENCE');
+});
+
+const [listDesign,readDesign,attachDesign]=isolatedIntakeTools.slice(5).map(x=>x.name);
+const tinyPNG='iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aUu0AAAAASUVORK5CYII=';
+const tinyBytes=Buffer.from(tinyPNG,'base64'),tinyHash=digest(tinyBytes);
+const designPin=(a,r)=>({...pin(a),expectedWorkspaceRevision:r.creative.revision});
+test('separate artwork exact binding, source/account isolation, immutable bytes, no approvals',async()=>{
+ const h=harness(),a=fixture(),other=fixture('other'),initial=await h.invoke(save,a);await h.invoke(save,other);
+ let r=await h.invoke(edit,payload(a,initial,'Characters','stage',{profiles:[profile],evidenceIds:[]}));
+ const args={...designPin(a,r),section:'Characters',target:'keeper',name:'fictional.png',mime:'image/png',sha256:tinyHash,base64:tinyPNG,confirmed:true};
+ for(const bad of [{...args,confirmed:false},{...args,target:'unknown'},{...args,base64:'https://example.com/image.png'},{...args,sha256:'f'.repeat(64)},{...args,name:'../fictional.png'},{...args,externalUrl:'https://example.com/image.png'}])await assert.rejects(h.invoke(attachDesign,bad));
+ await assert.rejects(h.invoke(attachDesign,args,'other-account'),/not found/);
+ await assert.rejects(h.invoke(attachDesign,{...args,projectId:other.projectId}),/not found/);
+ const receipt=await h.invoke(attachDesign,args);assert.equal(receipt.originalBytesVerified,true);assert.equal(receipt.creatorApprovalAdded,false);assert.equal(receipt.source.expectedWorkspaceRevision,r.creative.revision+1);
+ await assert.rejects(h.invoke(attachDesign,args),/revision/);
+ const current=await h.invoke(read,pin(a));assert.equal(current.sourceText,a.sourceText);assert.deepEqual(current.creative.sections,r.creative.sections);assert.equal(current.creative.revision,r.creative.revision+1);
+ const p=designPin(a,current),index=await h.invoke(listDesign,p);assert.equal(index.references.length,1);assert.equal(index.references[0].base64,undefined);
+ const got=await h.invoke(readDesign,{...p,section:'Characters',target:'keeper',sha256:tinyHash});assert.equal(got.reference.base64,tinyPNG);assert.equal(got.originalBytesVerified,true);
+ const replay=await h.invoke(attachDesign,{...args,...p});assert.equal(replay.replayed,true);
+ for(const section of ['Wardrobe','Lookbook','World']){const target={Wardrobe:'keeper:Top',Lookbook:'Lighting',World:'p1'}[section],receipt=await h.invoke(attachDesign,{...args,...designPin(a,r=await h.invoke(read,pin(a))),section,target});assert.equal(receipt.originalBytesVerified,true);}
+ const latest=await h.invoke(read,pin(a));assert.equal((await h.invoke(listDesign,designPin(a,latest))).references.length,4);
+ assert.equal((await h.invoke(listDesign,designPin(other,await h.invoke(read,pin(other))))).references.length,0);
+ const media=[...h.keys.keys()].find(k=>k.startsWith('studio-isolated-design/'));const m=JSON.parse(h.keys.get(media));m.base64=Buffer.from('tampered image').toString('base64');h.keys.set(media,JSON.stringify(m));
+ await assert.rejects(h.invoke(readDesign,{...designPin(a,latest),section:'Characters',target:'keeper',sha256:tinyHash}),/PNG|hash/);
  assert.equal(h.keys.get('studio/v1/alice/third-bell.json'),'OLD ORIGINAL');assert.equal(h.keys.get('studio-controls/v1/alice/write-lock.json'),'OLD FENCE');
 });

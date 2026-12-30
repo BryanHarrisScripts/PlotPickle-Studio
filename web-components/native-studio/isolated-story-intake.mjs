@@ -4,6 +4,7 @@ import {readDraftPpf} from './screenplay-source.mjs';
 import {canSaveSourceOnly} from './source-only-import.mjs';
 import {projectNativeWorkspace} from './native-engine-projection.mjs';
 import {creativeSections,emptyCreativeWorkspace,validateCreativeWorkspace,applyCreativeOperation} from './isolated-workspace-record.mjs';
+import {separateDesignTools,separateDesignNames,validateDesignReferenceIndex,handleSeparateDesign} from './separate-design-references.mjs';
 
 const schema='plotpickle.isolated-story-workspace.v2',tomb='plotpickle.isolated-story-discard.v1';
 const encoder=new TextEncoder();
@@ -26,7 +27,8 @@ export const isolatedIntakeTools=[
  tool('studio_list_separate_story_intakes','List separate stories','Read only this account’s independently scoped new stories, without switching the legacy active project.',{},false),
  tool('studio_read_separate_story_intake','Open separate story','Reopen exact independently saved new story source, source map and creative workspace. No write or legacy switch.',pinProps,false),
  tool('studio_edit_separate_story_section','Save or review separate story section','Stage a creative proposal, explicitly approve exact current content, or mark needs-work, for a separate new story only. Scope by source, workspace revision, section revision and operation ID. Never changes the original PPF, legacy story, asset lock or timeline. contentJson is required for stage; approval/needs-work require contentSha256 and null contentJson. Requires creator permission; opening never approves.',{...pinProps,section:{type:'string',enum:creativeSections},operation:{type:'string',enum:['stage','approve','needs-work']},operationId:{type:'string',pattern:'^[a-zA-Z0-9][a-zA-Z0-9_-]{0,79}$'},expectedWorkspaceRevision:version,expectedSectionRevision:version,contentJson:{type:['string','null'],maxLength:350000},contentSha256:{type:['string','null']},reason:{type:['string','null'],maxLength:1000},confirmed:confirmation},true),
- tool('studio_discard_separate_story_intake','Discard separate Studio copy','Explicitly remove the exact separate new-story Studio copy and its creative records, never the original Library PPF, legacy projects or global data. Cannot undo this through Studio; use only after direct creator confirmation.',{...pinProps,expectedWorkspaceRevision:version,confirmed:confirmation},true,true)
+ tool('studio_discard_separate_story_intake','Discard separate Studio copy','Explicitly remove the exact separate new-story Studio copy and its creative records, never the original Library PPF, legacy projects or global data. Cannot undo this through Studio; use only after direct creator confirmation.',{...pinProps,expectedWorkspaceRevision:version,confirmed:confirmation},true,true),
+ ...separateDesignTools
 ];
 function samePin(a,b){return a.projectId===b.projectId&&a.sourceRevision===b.sourceRevision&&a.ppfSha256===b.ppfSha256}
 async function source(a){
@@ -43,10 +45,11 @@ async function reopen(bucket,uid,id){
  if(!o.etag)throw Error('Separate story storage unavailable');
  const r=await o.json();
  if(r.schema===tomb){if(!exact(r,['schema','projectId','sourceRevision','ppfSha256','discardedAt'])||r.projectId!==id||!validPin(r))throw Error('Invalid discard record');return {discarded:true,r,etag:o.etag};}
- if(!exact(r,['schema','projectId','title','sourceRevision','ppfSha256','sourceText','passageCount','createdAt','creative'])||r.schema!==schema||id!==r.projectId||!r.createdAt)throw Error('Separate story record cannot be safely reopened');
+ if(!(exact(r,['schema','projectId','title','sourceRevision','ppfSha256','sourceText','passageCount','createdAt','creative'])||exact(r,['schema','projectId','title','sourceRevision','ppfSha256','sourceText','passageCount','createdAt','creative','designReferences']))||r.schema!==schema||id!==r.projectId||!r.createdAt)throw Error('Separate story record cannot be safely reopened');
  const d=await source(r);
  if(r.title!==d.title||r.passageCount!==d.passageCount)throw Error('Separate story record does not match original source');
  await validateCreativeWorkspace(r.creative,d.ids);
+ if(r.designReferences!==undefined)validateDesignReferenceIndex(r.designReferences);
  return {r,d,etag:o.etag};
 }
 const boundary={readbackVerified:true,legacyProjectModified:false,legacyFenceModified:false,originalRegistryModified:false,nativePpfModified:false,activeProjectSwitched:false,providerJobSubmitted:false};
@@ -55,6 +58,17 @@ const currentResult=(x,extra={})=>result(x.r,{sourceText:x.r.sourceText,workspac
 const limit=r=>{const serialized=JSON.stringify(r);if(encoder.encode(serialized).length>3800000)throw Error('Separate story record exceeds safe capacity. Export before adding more content.');return serialized;};
 export async function handleIsolatedIntake({name,args,uid,bucket,callOriginal}){
  if(!identity(uid)||!bucket?.get||!bucket?.put||!bucket?.list)throw Error('Signed-in private intake storage required');
+ if(separateDesignNames.has(name)){
+  if(!validPin(args))throw Error('Exact separate story pin required');
+  const get=()=>reopen(bucket,uid,args.projectId),opened=await get();
+  if(!opened||opened.discarded||!samePin(opened.r,args))throw Error('Separate story not found at exact revision');
+  const saveRecord=async(next,etag)=>{
+   const stored=await bucket.put(await key(uid,next.projectId),limit(next),{onlyIf:{etagMatches:etag},httpMetadata:{contentType:'application/json',cacheControl:'private, no-store'}});
+   if(!stored)throw Error('Concurrent design attachment; reopen and review before retrying');
+   return get();
+  };
+  return handleSeparateDesign({name,args,uid,bucket,opened,reopen:get,saveRecord});
+ }
  if(name===isolatedIntakeTools[1].name){
   if(!exact(args,[]))throw Error('No caller-supplied account scope allowed');
   const stories=[];let cursor;
