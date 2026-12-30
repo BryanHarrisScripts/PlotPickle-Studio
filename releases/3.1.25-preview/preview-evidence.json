@@ -10,17 +10,17 @@
   "stableReleaseVerified": false,
   "baseSha256": "28a7541751a180414b70f75617e18f61233e2db112ed3b73e95ad700417174ab",
   "assets": {
-    "PlotPickle-Studio-3.1.25-cloud-install-kit-preview.zip": "8e6f90e31a9e0c778bd2dffd8a3640e716251b58305b4f02f15734c7bfb583ff",
-    "PlotPickle-Studio-3.1.25.zip": "b4e17f131c342ae3073532e738f181d241593a944eab35b5d6d8f129ad7ffa7d",
-    "SHA256SUMS-cloud-install-kit-preview.txt": "19dc3807c6b60b2a0b3960da185db4eb6dc095965c6d7b5ec8b803ca28479592",
-    "SHA256SUMS.txt": "6f1100529d61914d2118a0765ca3aec0025654d926ddf6d2006aa42e8f383e09"
+    "PlotPickle-Studio-3.1.25-cloud-install-kit-preview.zip": "b72a8d356a16e472986b2b6e2831c604826be53e89065bfad71dce2182532a69",
+    "PlotPickle-Studio-3.1.25.zip": "b528e649c3f230d431dbff5bc2ae75a539808088db96eff23905ca7dfbcab526",
+    "SHA256SUMS-cloud-install-kit-preview.txt": "6a39ce5aa710b93e3d17cc2db1550065911430ca7a334c18033eb5479c2bfd02",
+    "SHA256SUMS.txt": "52c1ae4c3bfc7daf6a0d2e358b2a210cb0f6150d3ef660b51cb92d542b70cb05"
   },
-  "approvedRecordDigest": "0647af32e7027c019e9627b7e68adf5fa2ddaca68daa04e123d1a782de5dfa31",
-  "testedSource": "107a9c4d5fcfd4c264dfdd0ef6e6d70f4ae4da4d",
+  "approvedRecordDigest": "b735b51be4d1dfc9ee07c05179312e38e28ae6ce87c8496821a6a236aeeed0ce",
+  "testedSource": "81806508cc42d38f9c71342383ddba2e96bfb9dc",
   "testedPanelSha256": "d33bb5d89dda6bafc228e8a2d9727e3bc89bfd060a26807be9f355e41c33bcf0",
-  "testedRuntimeSha256": "cba0c350e113b4624fc9f4b3566a63af71185c3f352aa33fa0262f78f8384020",
+  "testedRuntimeSha256": "58bea17a3098c3770af43f0b36e1cd8525ee0a73c352b25b14eb3202ad64bbca",
   "memberFingerprints": {
-    "PlotPickle-Studio-3.1.25-cloud-install-kit-preview.zip": "77adc1576248d196162ce4e58a1d768545b6f567d518e30b9ff915f5d1672c20",
-    "PlotPickle-Studio-3.1.25.zip": "2bb96954b9667881dbf0cc1c2f02a0c5f9ba0a039eca823de3043fa0ed360131"
+    "PlotPickle-Studio-3.1.25-cloud-install-kit-preview.zip": "d63d12b8a413dfe8750f184652e0c603db6d32551575b521bd94760774059d52",
+    "PlotPickle-Studio-3.1.25.zip": "eb5a78519fa9521ea566828793de82369e8c27a6577882f1eaae2bc13b26de94"
   }
 }
