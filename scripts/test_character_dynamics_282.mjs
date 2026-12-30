@@ -17,13 +17,13 @@ const src=read(data+'character-dynamics-282.v1.json');
 const ref='skills/plotpickle-character-psychology/references/character-dynamics.md';
 const reftext=raw(ref).toString();
 const existing='skills/plotpickle-character-psychology/references/personality-motivation.md';
-test('the 12 existing lenses, 116/17 curriculum, 68 studies and current Book navigation are preserved',()=>{
+test('the 12 existing lenses, 116/17 curriculum, 84 studies and current Book navigation are preserved',()=>{
  assert.equal(readdirSync(new URL('../skills',import.meta.url),{withFileTypes:true}).filter(e=>e.isDirectory()).length,51);
  assert.equal(read(data+'curriculum-index.json').lessonCount,116);
  assert.equal(read(data+'curriculum-package-manifest.json').topicCount,17);
- assert.equal(OVERNIGHT_BENCHMARK_REPORTS.reduce((n,r)=>n+r.scoredDrafts,0),68);
+ assert.equal(OVERNIGHT_BENCHMARK_REPORTS.reduce((n,r)=>n+r.scoredDrafts,0),84);
  assert.deepEqual(raw(existing),prev(existing));assert.equal(raw(existing).toString().split('## Twelve flexible lenses')[1].split('## Motivation engine')[0].split('\n').filter(s=>s.startsWith('- ')).length,12);
- for(const p of [data+'learn/character.json','web-components/native-studio/storymap.mjs'])assert.deepEqual(raw(p),prev(p));
+ assert.deepEqual(raw('web-components/native-studio/storymap.mjs'),prev('web-components/native-studio/storymap.mjs')); const preserved=JSON.parse(prev(data+'learn/character.json'));for(const old of preserved.lessons){const cur=read(data+'learn/character.json').lessons.find(l=>l.id===old.id);for(const sec of old.sections){const next=cur.sections.find(s=>s.heading===sec.heading);assert.ok(next);if(sec.heading.startsWith('Optional overnight practice:')){for(let i=0;i<sec.paragraphs.length;i++)assert.ok(next.paragraphs[i].startsWith(sec.paragraphs[i]));assert.deepEqual(next.points,sec.points)}else assert.deepEqual(next,sec)}}
  assert.equal(bookLinks.length,24);
  assert.equal(OVERNIGHT_BENCHMARK_68_LABS['character/characters-relationships'].heading,'Optional overnight practice: Reciprocal counterpressure');
 });
@@ -32,7 +32,7 @@ test('one exact optional #106 section, all previous sections intact and native e
  expected.lessons.find(x=>x.number===106).sections.push(src.section);
  const second=read(data+"second-viewing-practice.v1.json");assert.equal(second.number,104);expected.lessons.find(x=>x.number===104).sections.push(second.section);
  const monologue=LONG_MONOLOGUE_LABS['dialogue/dialogue-speech-silence-action'];assert.equal(monologue.heading,'Optional Long Monologue Lab — an argument in motion');expected.lessons.find(x=>x.number===107).sections.push(monologue);
- assert.deepEqual(current,expected);assert.equal(current.lessonCount,8);assert.equal(current.sourceCount,before.sourceCount);
+ for(const lab of read(data+'overnight-benchmark-68-learning.v1.json').labs.filter(x=>x.topic==='writing-craft-lab')){const sec=expected.lessons.find(x=>x.number===lab.number).sections;sec[sec.findIndex(x=>x.heading===lab.section.heading)]=lab.section;}assert.deepEqual(current,expected);assert.equal(current.lessonCount,8);assert.equal(current.sourceCount,before.sourceCount);
  assert.deepEqual(INTEGRATED_LEARN_TOPICS.find(x=>x.topic.id==='writing-craft-lab'),current);
  const entry=read(data+'curriculum-index.json').topics.find(t=>t.id==='writing-craft-lab');
  const sha1=createHash('sha1').update('blob '+b.length+'\0').update(b).digest('hex');assert.equal(entry.gitBlobSha1,sha1);

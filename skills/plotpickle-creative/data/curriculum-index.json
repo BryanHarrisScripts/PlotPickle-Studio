@@ -30,7 +30,7 @@
       "file": "theme.json",
       "lessons": 5,
       "sources": 2,
-      "gitBlobSha1": "8094006942ca7932fcf964d9598049f6f5f37aa8",
+      "gitBlobSha1": "d50f076590e0be77740f2a9a59de22a0198af3c8",
       "completion": "source-imported"
     },
     {
@@ -39,7 +39,7 @@
       "file": "character.json",
       "lessons": 11,
       "sources": 14,
-      "gitBlobSha1": "548070595fbe6a4236d6691a6a3e586b5a5c8922",
+      "gitBlobSha1": "2c35a84aa528c5a03cd8db221da9da24dcd6f78e",
       "completion": "source-imported"
     },
     {
@@ -57,7 +57,7 @@
       "file": "structure.json",
       "lessons": 13,
       "sources": 16,
-      "gitBlobSha1": "9cfed6204537662325bae7557efe7ae1af6a2016",
+      "gitBlobSha1": "cfc3d41dd8c92654a15d8a9d37de293ec00b23c5",
       "completion": "source-imported"
     },
     {
@@ -120,7 +120,7 @@
       "file": "screenplay-study.json",
       "lessons": 3,
       "sources": 3,
-      "gitBlobSha1": "51acbdad524035310d583cd9fde1d7a84263006d",
+      "gitBlobSha1": "bf102a12c8ded1916fdc8f03b248e4dd94d2366a",
       "completion": "complete"
     },
     {
@@ -147,7 +147,7 @@
       "file": "writing-craft-lab.json",
       "lessons": 8,
       "sources": 2,
-      "gitBlobSha1": "5e81888b4ce103c520a9475bc066cade3c0458ca",
+      "gitBlobSha1": "9f07740f0b07f2d1c1d5ecf46531aed01fa0060f",
       "completion": "cinematic-supplements-candidate-local-tested"
     },
     {
