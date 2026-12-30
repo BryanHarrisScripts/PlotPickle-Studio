@@ -1,0 +1,66 @@
+{
+  "approvedInputsSha256": "ec97b6fcb4aa598edf3099c983d6cee9e7616168e4837de6f327c84624306dad",
+  "baseAssets": {
+    "PlotPickle-Studio-3.1.23-cloud-install-kit-preview.zip": "82e232229fc3fa135e6cdc2eb2aae035db2b1279b0a4dcb7328aa9ba9bca6a22",
+    "PlotPickle-Studio-3.1.23.zip": "8f178ad6b82694a53cc8436ce555ae0bb7c118e7ea73fe32ec0d7091296fe5fb",
+    "SHA256SUMS-cloud-install-kit-preview.txt": "4f484ad79acc8291a985c6c92f2939b897fb3632c6f1f743dfce207d37d02e25",
+    "SHA256SUMS.txt": "d267b3ddd35c777bacda244cc781cc52fce0634c298732edee129e474c1ca68a"
+  },
+  "candidateAssets": {
+    "PlotPickle-Studio-3.1.24-cloud-install-kit-preview.zip": "1a40ce887280f96a44f4344c8f5a9c0f7709a22992b7cc0f6176f9f0c4d4dd58",
+    "PlotPickle-Studio-3.1.24.zip": "26208252f20e61edd32e96fcbfb7cbf7c36b45b1a9630cec166076c6b5ba9b6f"
+  },
+  "candidateOnly": true,
+  "changedCloudMembers": {
+    "README.md": "ab5f8ebbbb02403be41538599df966586a6d7a6eeb7d1ad380f9a6eea1d66708",
+    "intake.test.mjs": "3222a9bbd6d645bf74d827aee967ea7c1b57e4edf0042489126ac2c53def4ed5",
+    "learn.test.mjs": "1449d3b8ef5f308f8da30994ba41f557e70a164186a01c0a12a38bc6aaddb017",
+    "private-export-host.test.mjs": "83f522a8e798e2e3062647e16b6da2aea1149b250cf48fc9cbf8c2bd9883612e",
+    "runtime/clean-worker.mjs": "d43f742229315ff2ed08331b50cc68fee646ad23e244efbb1f5ddb164ef807ec",
+    "runtime/integrated-learn-lessons.mjs": "14f171ea2a9a5d0c0cae2ecb67872744d9e1619d5db8494efea68f770e93106d",
+    "runtime/native/integrated-learn-overlay.mjs": "7d6ae2c7d0e6988befea3460b5729635090ef1906c506fc363f350828728a799",
+    "runtime/native/knowledge-data.mjs": "64da1f7a37df06cde21336b69adf612a62991a01d96c2774d1d40053389f024a",
+    "runtime/native/knowledge-retrieval.mjs": "194aefda96ada69fa35bdb438c99972276e0d6ee30e238d271366dccf4eaeb37",
+    "runtime/native/native-launch.mjs": "df468be749515610213edc8e274584b58f520ff7004974a7c58d745a0386611c",
+    "runtime/native/native-panel.mjs": "0d123991901989258da30d1c5e70fd00507aea9b628b15ff89c84d0262da44a6",
+    "runtime/native/native-registration.mjs": "8794dd28f35cfa082c52bf552fcaf486174a9ea3561ba5007da12a0ab1c131cf",
+    "runtime/native/production-native-worker.mjs": "86161f8c1a14c5bb58ea191b7aac5126e2047142034c651204783fc7a23ccd25",
+    "runtime/release.mjs": "425d90156dc69ed4d083a0b865feb1f306fe0696f6668335288ddcd04adff6ea",
+    "skills-overlay/skills/plotpickle-creative-reviewer/SKILL.md": "b6809684ed3dc9a947ffadba8bd8d7603a4068d0ac256d1f729429fcc80b5a0c",
+    "skills-overlay/skills/plotpickle-creative/SKILL.md": "a63328404b0502d16a7474ff2dfee9bfc457d248cb8a246e3e33e01459ab2676",
+    "skills-overlay/skills/plotpickle-creative/data/curriculum-index.json": "da6663bf93211efef6097e1179bf18b3bebb6e6c22725e65e57d376d6374a719",
+    "skills-overlay/skills/plotpickle-creative/data/curriculum-package-manifest.json": "dddf1a7746939c1885a38d8e8d0cbc01311a1de2a6708f6d2896bc42d21c2fb0",
+    "skills-overlay/skills/plotpickle-creative/data/dramatic-inference-practice.v1.json": "3b423957b221e1e7edb1512fbf4da837155f1a64e7c2612dbadcdc815a6706c6",
+    "skills-overlay/skills/plotpickle-creative/data/learn/writing-craft-lab.json": "2515a1ee12b746202e37aa74cbc0f9b35ba6662296aed1046005ac9aa0d29841",
+    "skills-overlay/skills/plotpickle-creative/references/dramatic-inference.md": "0900d8db2f691982bf042ff3d7e61ddbc667915dcb8ab8b73f7c156bc800fe5c",
+    "skills-overlay/skills/plotpickle-writer/SKILL.md": "a57514ba45c85a453daeb8fd1267e690ac71040ed43144c449b0b8c00783a9d9"
+  },
+  "changedPortableMembers": {
+    ".codex-plugin/plugin.json": "47b451c041bd02c79d59df2fda955aa44af34c383c5cd7c1c33884e16646bb3a",
+    "plugin.json": "1f7974bd0625878f64a9d5ac687a6570a61b377728b226ae9d8706fa85255b1c",
+    "skills/plotpickle-creative-reviewer/SKILL.md": "b6809684ed3dc9a947ffadba8bd8d7603a4068d0ac256d1f729429fcc80b5a0c",
+    "skills/plotpickle-creative/SKILL.md": "a63328404b0502d16a7474ff2dfee9bfc457d248cb8a246e3e33e01459ab2676",
+    "skills/plotpickle-creative/data/curriculum-index.json": "da6663bf93211efef6097e1179bf18b3bebb6e6c22725e65e57d376d6374a719",
+    "skills/plotpickle-creative/data/curriculum-package-manifest.json": "dddf1a7746939c1885a38d8e8d0cbc01311a1de2a6708f6d2896bc42d21c2fb0",
+    "skills/plotpickle-creative/data/dramatic-inference-practice.v1.json": "3b423957b221e1e7edb1512fbf4da837155f1a64e7c2612dbadcdc815a6706c6",
+    "skills/plotpickle-creative/data/learn/writing-craft-lab.json": "2515a1ee12b746202e37aa74cbc0f9b35ba6662296aed1046005ac9aa0d29841",
+    "skills/plotpickle-creative/references/dramatic-inference.md": "0900d8db2f691982bf042ff3d7e61ddbc667915dcb8ab8b73f7c156bc800fe5c",
+    "skills/plotpickle-writer/SKILL.md": "a57514ba45c85a453daeb8fd1267e690ac71040ed43144c449b0b8c00783a9d9"
+  },
+  "counts": {
+    "distinct": 339,
+    "lessons": 116,
+    "records": 340,
+    "skills": 51,
+    "sources": 162,
+    "studies": 84,
+    "topics": 17
+  },
+  "deploymentVerified": false,
+  "independentAccountVerified": false,
+  "publicationVerified": false,
+  "sourceFingerprint": "94f1416c0a1d03ada05347af9e4f8aafbfc030ebfa43658229ad630a27ea2457",
+  "testedPanelSha256": "0d123991901989258da30d1c5e70fd00507aea9b628b15ff89c84d0262da44a6",
+  "testedPanelSourceSha256": "ce91df679af7c951a84f7538a71351889277471e57afe19f3f1aa4ac005cf92a",
+  "testedRuntimeSha256": "39342549e528e3363e13c704a07c9e1c9fc721e09e54b49edbfeee68e4b2c683"
+}
