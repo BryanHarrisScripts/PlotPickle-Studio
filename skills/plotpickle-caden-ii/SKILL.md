@@ -1,13 +1,13 @@
 ---
 name: plotpickle-caden-ii
-description: Use when a PlotPickle creator asks for Caden II, a synthetic table read, or distinct stock voices reading a scene. Produce private multivoice WAVs with KittenTTS on cloud CPU. Not Caden narration or First Read coverage.
+description: Compatibility alias for old PlotPickle table-read commands. Prepare exact multi-character dialogue for native ChatGPT Sound only; never execute the retired Caden II or other TTS engines.
 ---
 
-# Caden II table read
+# ChatGPT Sound table read
 
-Caden II is a synthetic cast read of a selected scene, not an assessment, screenplay rewrite, or soundtrack. Original Caden remains the single narrator.
+The old Caden II table-read engine is retired for new speech. Preserve and replay existing recordings only. For new character dialogue, use only native ChatGPT Sound on the existing permitted ChatGPT plan; no legacy TTS, third-party service, paid API, cloned voice or fallback.
 
-1. Confirm a private Linux cloud workspace can run the packaged script and return a private WAV. Ordinary chat without execution may route to ChatGPT Work with this plugin, but must not claim to render. See [runner](references/runner.md).
-2. Use only the selected saved or supplied script version and scene. Read that exact source; if the locator is ambiguous, ask which scene. Preserve names, line text and order. Map audible dialogue to stable stock voices and lines of action to a separate voice unless action is omitted. Do not read stage directions placed inside dialogue or invent unsupplied speech; if action is included, read its authored wording. Reuse established voice assignments. Never emulate an actor or upload creative text to a model provider.
-3. Create a bounded scene job using the included example. For a large scene, keep a consistent cast and split at a natural boundary; never silently truncate. If there are more roles than available distinct voices, ask which excerpt to read.
-4. Run the private renderer; confirm cue order and voice assignments, verify clean WAV decode, and return the actual file as a private attachment. Disclose exactly what was read. Do not alter the PPF, screenplay, storyboard, approvals, or original Caden audio.
+1. Reopen the exact selected source revision and scene; identify the original dialogue, speaker and passage IDs. Show the creator the exact intended lines and proposed timing. Never recite speaker names, action or parentheticals unless they are expressly authored spoken words. Ask about unclear attribution or narration. No rewrite or automatic generation.
+2. Check actual Sound speech and retrieval capability in this ChatGPT conversation. If unavailable, prepare a draft for a ChatGPT conversation with Sound selected. Stop until creator confirms. Pin one exact verified stock voice ID per fictional character in private manifest before rendering. Render each speaker separately using the exact approved words and timed rows; no unapproved retry or charges.
+3. Retain original WAV and continuation/receipt for every speaker privately; verify SHA-256, decode and exact word-by-word transcription independently and creator playback, speaker stability, intelligibility and handoffs. Any doubtful or altered word is failed, not approved. Keep separate stems and non-destructive timings/gain. No mix can be approved if a line fails. Do not replace earlier approved audio.
+4. Only after exact take approval, and if normal source-pinned Editor writes are available, offer the existing candidate import/Save/Lock steps. No automatic timeline or story mutation. Stop at private draft if safe write protection is active.

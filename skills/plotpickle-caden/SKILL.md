@@ -1,15 +1,13 @@
 ---
 name: plotpickle-caden
-description: Use when a PlotPickle writer asks to narrate a storyboard using Caden or pastes the Studio Storyboard prompt. Render a private rough cut from the selected images and screenplay, using the provided Caden preset in an available private cloud runtime.
+description: Compatibility alias for older PlotPickle narration commands. For new narration, prepare a source-pinned native ChatGPT Sound draft; never execute the retired Caden voice renderer.
 ---
 
-# Narrate using Caden
+# ChatGPT Sound narration
 
-One preset, one rough cut. This skill is a recipe and cloud runner, not a hosted MCP rendering service. Installing the plugin or subscribing to Plus does not enable cloud execution in a chat by itself.
+The Caden voice generator is retired for new speech. For any legacy Caden narration command, use the following native ChatGPT Sound only workflow. Existing recorded Caden assets may be reopened, played, imported or exported without regeneration. Never call the historical renderer, create a substitute recording, run Pocket TTS, KittenTTS, VelvetVoice, another provider, or a separately billed API.
 
-1. Preflight before reading or moving private files. Require a private cloud execution tool that can read this packaged skill's scripts and assets, run Linux Python/PyTorch CPU and FFmpeg, and return a private file to the requester. Use Caden only. If any capability is missing, say which one and point the user to the same prompt in ChatGPT Work with cloud execution, if available to them. Do not switch voices, run locally, sign up for a provider, use a paid API, or simulate an MP4.
-2. Use only the user's explicitly selected source revision and ordered original stills. Verify project, revision, shot numbers and actual image bytes using the existing PlotPickle source checks. If the connected Studio does not deliver those bytes, ask for the selected original stills or a verified portable export in this chat. Never use a thumbnail, another storyboard, guesses or unsupported dialogue. Do not regenerate stills. Follow the existing Studio prompt for narration content. Start with 3–5 shots unless the user requests another range.
-3. Create one job capsule in the private cloud workspace and synthesize offline after acquiring public dependencies. Read [the runner reference](references/runner.md) for exact pins, format and tests. Do not send user media or text to model registries or any third-party service. Do not change the screenplay, Storyboard, approval, or Save/Lock. Keep artwork and script evidence private.
-4. Only after success, attach the actual MP4 from this session. Report the source revision and included shot range. A silent mockup, narration script, existing demo, tool setup, or play link that was not created for this user does not count. Keep credits with public playback if separately requested.
-
-Caden is a stock-derived synthetic voice, not Bryan Dot, Bryan Harris, or a ChatGPT call voice.
+1. Pin the selected project and exact saved source, block/mini-block and authored spoken narration. If narration has not been authored, ask the creator what to speak; do not turn action prose into approved narration automatically. Show exact words and timing proposal for review.
+2. Verify actual native Sound speech generation with stock `voice_id` and original WAV/continuation retrieval in this ChatGPT conversation. If unavailable, offer the editable draft for a ChatGPT conversation with Sound selected; stop at draft. Do not generate until the creator explicitly requests and approves the exact words/voice and no extra cost. No custom or cloned voice.
+3. Before submitting the approved take, record the exact stock voice ID privately, source pin, words and timings. Render dry speech with explicit exact transcript. Save the actual original WAV and continuation privately with the verified receipt. Verify independent hash, duration, decode, exact transcript and creator listening; preserve separate candidate status. If a word differs or voice identity is uncertain, reject that candidate and ask for direction; never silently substitute.
+4. Use the existing source-linked, creator-approved Editor import/Save/Lock workflow only when the actual project is safe to write and explicitly authorized. If storage is interrupted, stop at private candidate. No automatic generation, attachment, mix, story change, lock or export. Existing recordings and approvals remain unchanged.

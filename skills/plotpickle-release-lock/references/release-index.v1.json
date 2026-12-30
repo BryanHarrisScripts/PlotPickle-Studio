@@ -1,6 +1,6 @@
 {
   "schema": "plotpickle.engineering.release-index.v1",
-  "currentVersion": "3.1.19",
+  "currentVersion": "3.1.20",
   "storagePolicy": {
     "customArchivesPerRelease": 0,
     "bundlePrivateProjectAssets": false,
@@ -3473,6 +3473,74 @@
         }
       },
       "recordDigest": "b83697e53101cbd6c2a4e5aae40bc9ba319eb27c895160a656b7d122ba68077f"
+    },
+    {
+      "surfaceLockRefs": [
+        "PP-SKIN-V2-HOME-LOCK-2026-12-11-02",
+        "PP-SKIN-V1-STORYBOARD-APPROVAL-2026-11-09-01"
+      ],
+      "patternRefs": [
+        "skills/plotpickle-release-lock/references/system-health.md",
+        "skills/plotpickle-skin-v1/SKILL.md",
+        "skills/plotpickle-studio/references/native-studio-v3.md",
+        "skills/plotpickle-studio-design/references/loaded-story-design.md",
+        "web-components/native-studio/story-intake.mjs",
+        "web-components/native-studio/library-display-preferences.mjs",
+        "web-components/native-studio/studio-design-overlay.mjs",
+        "web-components/native-studio/integrated-learn-overlay.mjs",
+        "web-components/native-studio/learn-action.mjs",
+        "web-components/native-studio/knowledge-retrieval.mjs",
+        "web-components/native-studio/control-shell.mjs",
+        "web-components/native-studio/persistent-navigation.mjs",
+        "web-components/native-studio/control-graph.mjs",
+        "web-components/native-studio/screenplay-scoreboard.mjs",
+        "web-components/native-studio/screenplay-scoreboard-data.mjs",
+        "web-components/native-studio/native-sound-handoff.mjs",
+        "scripts/stage_chatgpt_sound_252.py"
+      ],
+      "inventionRefs": [],
+      "patentFilingRefs": [],
+      "version": "3.1.20",
+      "state": "LOCKED",
+      "checks": {
+        "unit": true,
+        "integration": true,
+        "preservation": true
+      },
+      "sourceFingerprint": "db8ed7acccaaa0507c3c73d0737cf0171edb08107030216038dc2cdbb7dbdf7a",
+      "testedPanelSha256": "da1acb0df9b09ffd0f26758dd80b962aaa9f749af14b00b8364f726bf415b580",
+      "change": "#252 Scratch and Final Voices stage a source-verified unsent native ChatGPT Sound draft. Retire legacy speech generation and preserve existing media. Speech fidelity remains unqualified.",
+      "ownerReleaseApproval": true,
+      "rollbackRef": "Studio v48 1d75aa7deb3a2b181322779e32466c7ad1b9f5af, website v233 e7521fdc2b01fa692423650c3d3c89fb790c781d, installed 3.1.19. Both official archives reproduced.",
+      "deploymentVerified": false,
+      "evidence": "Owner approved safe draft handoff after gates. Tested 747fcd1b75fff7fa30a132579fa708206f534b53. Signed-in private v126 Orange Semaphore B10 MB1, unchecked refusal, exact unsent Scratch draft, stale Final refused. Clip endpoint retired. No audio or project writes.",
+      "acceptance": {
+        "browser": {
+          "status": "Unverified",
+          "expected": "Verify 3.1.20 browser Scratch and Final Voices, unsent draft and stale-source refusal."
+        },
+        "desktop": {
+          "status": "Unverified",
+          "expected": "Verify 3.1.20 desktop Scratch and Final Voices, unsent draft and stale-source refusal."
+        },
+        "mobile": {
+          "status": "Unverified",
+          "expected": "Verify 3.1.20 mobile Scratch and Final Voices, unsent draft and stale-source refusal."
+        },
+        "learn": {
+          "status": "Unverified",
+          "expected": "Preserved 68 studies, 116 lessons and 17 topics, 340 records and 339 distinct."
+        },
+        "distribution": {
+          "status": "Unverified",
+          "expected": "Merged release source, public tag, four exact assets, website and README."
+        },
+        "identity": {
+          "status": "Unverified",
+          "expected": "Same existing app/plugin and audience; original projects, registry and media unchanged."
+        }
+      },
+      "recordDigest": "24369f6efde20c12a301408d50a751cca827c5f11a41a7871244e5a21e1343a5"
     }
   ]
 }
