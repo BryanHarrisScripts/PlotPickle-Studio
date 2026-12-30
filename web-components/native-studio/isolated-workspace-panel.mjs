@@ -96,8 +96,8 @@ export function installSeparateWorkspace(api,sections,mapFactory,books,castingDr
  }
  // Existing private image bytes only. Per-render scope prevents stale asynchronous
  // thumbnails from appearing in another selected story. No external image URLs.
- let designEpoch=0,designInventory=null,designCache=new Map();
- function resetDesignImages(){designEpoch++;designInventory=null;designCache.clear();}
+ let designEpoch=0,designInventory=null,designCache=new Map(),voiceUrl=null,voiceChoice=null;
+ function resetDesignImages(){designEpoch++;designInventory=null;designCache.clear();if(voiceUrl){URL.revokeObjectURL(voiceUrl);voiceUrl=null;}}
  function designPin(){return {...sourcePin(),expectedWorkspaceRevision:selected.creative.revision};}
  const sameDesign=(r,p)=>Object.keys(p).every(k=>r?.source?.[k]===p[k])&&r.legacyProjectModified===false&&r.legacyFenceModified===false&&r.nativePpfModified===false&&r.creatorApprovalAdded===false;
  const bytesHash=async b=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',b)),x=>x.toString(16).padStart(2,'0')).join('');
@@ -337,19 +337,53 @@ export function installSeparateWorkspace(api,sections,mapFactory,books,castingDr
   }else if(sections.includes(route)){
    const s=selected.creative.sections[route];root.append(el('p','Section revision '+s.revision));reviewSnapshot(root,s);formSection(root,route,s);
   }else if(['ScratchVoices','Voices'].includes(route)){
-   const heading=el('h2','Stock voice casting — unsent Sound handoff');root.append(heading,el('p','Native stock catalogue search, official preview playback and exact-ID assignment storage are not exposed in this Studio host. No role is cast or audio generated here. Scratch and Final share the same intended identity; existing recordings stay unchanged.'));
+   root.append(el('h2','Character voice casting'),el('p','Native Sound runs in a Sound-enabled ChatGPT conversation. Studio can prepare a role-specific audition request and reopen an attached original WAV. Stock search, direct generation and provider identity verification are not exposed here.'));
    const profiles=selected.creative.sections.Characters.content?.profiles??[];
-   if(!profiles.length){root.append(el('p','Save character profiles first, to identify a stable role and its authored voice brief.'),button('Open Characters',()=>show('Characters')));return;}
+   if(!profiles.length){root.append(el('p','Save character profiles first.'),button('Open Characters',()=>show('Characters')));return;}
    const label=el('label','Choose saved character'),select=el('select');label.append(select);root.append(label);
    for(const c of profiles){const option=el('option',c.name);option.value=c.id;select.append(option);}
-   const brief=el('p'),draft=el('textarea'),notice=el('p');draft.readOnly=true;draft.rows=10;draft.setAttribute('aria-label','Unsent native Sound casting draft');notice.setAttribute('role','status');
-   const confirm=el('input');confirm.type='checkbox';const consent=el('label','Composer is empty; stage only, do not send');consent.append(confirm);
-   const routeAtOpen=route,token=epoch;let staged=false,inFlight=false;
+   const p=sourcePin(),routeAtOpen=route,token=epoch;if(voiceChoice?.projectId===p.projectId&&voiceChoice.ppfSha256===p.ppfSha256&&profiles.some(c=>c.id===voiceChoice.id))select.value=voiceChoice.id;
    const current=()=>selected&&showing&&route===routeAtOpen&&token===epoch&&root.isConnected;
-   const update=()=>{const x=castingDraft?.(selected,select.value,routeAtOpen);brief.textContent=x?'Saved voice brief: '+(x.role.voice||'Not authored')+' | Studio assignment: unverified':'Exact role unavailable';draft.value=x?.text??'';notice.textContent='Draft only; no provider called.';};
-   select.onchange=()=>{confirm.checked=false;update();};
-   const prepare=async stage=>{if(inFlight||(stage&&staged)||!current())return;const x=castingDraft?.(selected,select.value,routeAtOpen),p=sourcePin();if(!x)return;if(stage&&!confirm.checked){notice.textContent='Confirm empty composer first.';return;}inFlight=true;try{const fresh=await verify(await call('studio_read_separate_story_intake',p),p);const y=castingDraft?.(fresh,select.value,routeAtOpen);if(!current()||!y||JSON.stringify(x)!==JSON.stringify(y))throw Error('Source, character or workspace changed; refresh before handing off.');if(stage){const result=await api.stage(api.host(),{role:'user',content:[{type:'text',text:x.text}],_meta:{'openai/message':{target:'active',send:false}}},true);staged=result==='draft-staged';notice.textContent=staged?'Unsent draft staged in ChatGPT. Review before sending.':'Native stage unavailable; copy the unsent draft.';}else{await navigator.clipboard.writeText(x.text);notice.textContent='Copied verified unsent draft only.';}}catch(e){if(current())notice.textContent=e.message||'Handoff unavailable; nothing verified.';if(stage)staged=true;}finally{inFlight=false;}};
-   root.append(brief,draft,consent,button('Copy verified draft',()=>prepare(false)),button('Stage in ChatGPT',()=>prepare(true)),notice);update();
+   const direction=labelInput(root,'Creative direction (optional)','',true),brief=labelInput(root,'Editable casting brief','',true),line=labelInput(root,'Audition line (optional)','',true);
+   const context=el('p'),notice=el('p'),draft=el('textarea');notice.setAttribute('role','status');draft.readOnly=true;draft.rows=6;draft.setAttribute('aria-label','Unsent Sound audition request');draft.hidden=true;
+   const player=el('audio');player.controls=true;player.hidden=true;const wavInput=el('input'),receiptInput=el('input');wavInput.type=receiptInput.type='file';wavInput.accept='.wav,audio/wav';receiptInput.accept='.json,application/json';
+   const wavLabel=el('label','Original WAV'),receiptLabel=el('label','Matching private Sound receipt JSON');wavLabel.append(wavInput);receiptLabel.append(receiptInput);
+   const consent=el('label','I reviewed and select this exact audition for this character'),check=el('input');check.type='checkbox';consent.append(check);
+   const stageLabel=el('label','Composer is empty; stage only, do not send'),stageCheck=el('input');stageCheck.type='checkbox';stageLabel.append(stageCheck);
+   let prior=null,ready=false,working=false,serial=0,prepared=null,staged=false;
+   const vp=()=>({...p,expectedWorkspaceRevision:selected.creative.revision,characterId:select.value});
+   const same=(r,q)=>r?.characterId===q.characterId&&Object.keys(p).every(k=>r?.source?.[k]===p[k])&&r.legacyProjectModified===false&&r.nativePpfModified===false&&r.providerIdentityVerified===false;
+   const setAudio=b=>{if(voiceUrl)URL.revokeObjectURL(voiceUrl);voiceUrl=URL.createObjectURL(new Blob([b],{type:'audio/wav'}));player.src=voiceUrl;player.hidden=false;};
+   const options=()=>({mode:'original',direction:direction.value,brief:brief.value,line:line.value,prior:prior?.identity??null});
+   const build=async(fresh,opts)=>{let refs=[];try{refs=await inventory(designPin());}catch{}return castingDraft?.(fresh,select.value,routeAtOpen,{...opts,references:refs});};
+   async function read(){
+    const n=++serial,q=vp(),role=profiles.find(c=>c.id===q.characterId);voiceChoice={...p,id:q.characterId};ready=false;prior=null;prepared=null;staged=false;draft.hidden=true;stageCheck.checked=check.checked=false;wavInput.value=receiptInput.value='';player.hidden=true;if(voiceUrl){URL.revokeObjectURL(voiceUrl);voiceUrl=null;}
+    direction.value='';brief.value=(role.voice?'Authored voice: '+role.voice+'\n':'')+'Register / texture: \nRhythm / pace / diction: \nAccent (if supported): \nRange / public versus private: ';line.value='';
+    context.textContent='Source context: '+['Story','Structure','Bible','Treatment','Screenplay','Lookbook','Characters','Wardrobe','World'].map(k=>k+' '+(selected.creative.sections[k]?.content?'saved':'missing')).join(' · ');
+    notice.textContent='Checking saved audition…';
+    try{const r=await call('studio_read_separate_voice_audition',q);if(!current()||n!==serial||!same(r,q)||r.source.expectedWorkspaceRevision!==q.expectedWorkspaceRevision)throw Error('Audition scope changed');
+     if(r.audition){const a=r.audition,b=Uint8Array.from(atob(a.base64),x=>x.charCodeAt(0));if(r.originalBytesVerified!==true||await bytesHash(b)!==a.sha256||await digest(a.receiptText)!==a.receiptSha256)throw Error('Audition fingerprint changed');if(!current()||n!==serial)return;const m=JSON.parse(a.receiptText);prior={identity:{voice_id:m.voice_id,task_ids:m.sources.map(x=>x.task_id).filter(Boolean),wavSha256:a.sha256}};setAudio(b);notice.textContent='Saved original audition verified. Creator-supplied Sound identity is not authenticated by Studio.'+(r.previousTakes?' Previous takes retained: '+r.previousTakes+'.':'')+(r.characterRevised?' Character profile has since changed.':'');}
+     else notice.textContent='No audition attached. Prepare one in Sound.';
+     ready=true;
+    }catch(e){if(current()&&n===serial)notice.textContent=e.message;}
+   }
+   select.onchange=read;
+   const revokeDraft=()=>{prepared=null;draft.hidden=true;stageCheck.checked=false;};for(const x of [direction,brief,line])x.oninput=revokeDraft;
+   async function prepare(stage=false,copy=false){
+    if(working||!ready||!current())return;const q=vp(),n=serial,opts=options();working=true;
+    try{const fresh=await verify(await call('studio_read_separate_story_intake',p),p);const x=await build(fresh,opts);if(!current()||n!==serial||fresh.creative.revision!==q.expectedWorkspaceRevision||JSON.stringify(opts)!==JSON.stringify(options())||!x)throw Error('Source or brief changed; prepare again');
+     if(stage||copy){if(!prepared||prepared!==x.text)throw Error('Review the current prepared request first');if(stage){if(!stageCheck.checked||staged)throw Error('Confirm empty composer; do not send twice');const result=await api.stage(api.host(),{role:'user',content:[{type:'text',text:x.text}],_meta:{'openai/message':{target:'active',send:false}}},true);staged=result==='draft-staged';notice.textContent=staged?'Unsent request staged. Review in Sound-enabled ChatGPT.':'Stage unavailable; copy request to Sound-enabled ChatGPT.';}else{try{await navigator.clipboard.writeText(x.text);notice.textContent='Copied request for Sound chat; nothing sent.';}catch{draft.focus();draft.select();notice.textContent='Copy selected request to Sound-enabled ChatGPT.';}}}
+     else{prepared=x.text;staged=false;draft.value=x.text;draft.hidden=false;notice.textContent='Source-linked request ready. Review in Sound chat before generation.';}
+    }catch(e){if(current())notice.textContent=e.message;}finally{working=false;}
+   }
+   wavInput.onchange=async()=>{check.checked=false;const f=wavInput.files[0],n=serial;if(!f||f.size>4194304)return;const b=new Uint8Array(await f.arrayBuffer());if(current()&&n===serial)setAudio(b);};
+   receiptInput.onchange=()=>check.checked=false;
+   const attach=button('Attach reviewed audition',async()=>{
+    if(working||!ready||!current())return;if(!check.checked){notice.textContent='Review and confirm the exact audition first.';return;}const q=vp(),n=serial,f=wavInput.files[0],m=receiptInput.files[0];if(!f||!m||f.size>4194304||m.size>65536){notice.textContent='Choose original WAV (up to 4 MiB) and matching private JSON receipt.';return;}working=true;
+    try{const b=new Uint8Array(await f.arrayBuffer()),sha256=await bytesHash(b),receiptText=await m.text();let raw='';for(let i=0;i<b.length;i+=8192)raw+=String.fromCharCode(...b.subarray(i,i+8192));if(!current()||n!==serial||!check.checked)throw Error('Selection changed');const r=await call('studio_attach_separate_voice_audition',{...q,name:f.name,sha256,base64:btoa(raw),receiptText,confirmed:true});if(!same(r,q)||r.originalBytesVerified!==true||r.readbackVerified!==true||r.audition?.sha256!==sha256)throw Error('Attachment readback unverified');if(current()&&n===serial){notice.textContent='Original WAV attached; reopening exact role.';await refresh();}}
+    catch(e){if(current())notice.textContent=e.message;}finally{working=false;}
+   });
+   root.append(context,button('Prepare Sound audition request',()=>prepare()),draft,button('Copy verified draft',()=>prepare(false,true)),stageLabel,button('Stage in ChatGPT',()=>prepare(true)),el('h3','Listen / attach original audition'),player,wavLabel,receiptLabel,consent,attach,notice);read();
   }else root.append(el('h2','Production step unavailable for this separate story'),el('p','The new-story creative workspace does not yet qualify media, generation, provider jobs, audio/video timeline or export. The old project is never used as a substitute.'));
  }
  // Existing Control and native global navigation must not route a separate
