@@ -14,7 +14,8 @@ def sync(check=False):
     assert topic['lessonCount']==8
     lesson=next(x for x in topic['lessons'] if x['number']==106 and x['id']=='scene-hinge-lab')
     existing=[x for x in lesson['sections'] if x['heading']==HEADING]; assert len(existing)<=1
-    lesson['sections']=[x for x in lesson['sections'] if x['heading']!=HEADING]+[section]
+    if existing:assert existing==[section], 'Character Dynamics section drift'
+    else:lesson['sections'].append(section)
     raw=dump(topic);sha1=hashlib.sha1(b'blob '+str(len(raw)).encode()+b'\0'+raw).hexdigest()
     index=read(DATA/'curriculum-index.json');manifest=read(DATA/'curriculum-package-manifest.json')
     assert index['lessonCount']==116 and manifest['lessonCount']==116 and manifest['topicCount']==17

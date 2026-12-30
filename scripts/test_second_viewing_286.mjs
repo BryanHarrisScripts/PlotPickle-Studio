@@ -21,7 +21,7 @@ test('one original opt-in section in existing Reader Lab, earlier sections and r
  assert.equal(lesson.number,104);
  assert.deepEqual(lesson.sections.filter(s=>s.heading===canon.section.heading),[canon.section]);
  assert.deepEqual(native,topic);
- const old={...lesson,sections:lesson.sections.filter(s=>s.heading!==canon.section.heading)};
+ const added=json(data+"dramatic-inference-practice.v1.json").sections.filter(a=>a.lessonId===lesson.id);for(const a of added)assert.deepEqual(lesson.sections.filter(s=>s.heading===a.section.heading),[a.section]); const old={...lesson,sections:lesson.sections.filter(s=>s.heading!==canon.section.heading&&!added.some(a=>a.section.heading===s.heading))};
  assert.equal(sha(JSON.stringify(old)),'e21511563e7c0a96612d3cb036f3de46042eef69794040356d0d8fe8eb3ef08a');
  const idx=json(data+'curriculum-index.json'),manifest=json(data+'curriculum-package-manifest.json');
  assert.deepEqual([idx.lessonCount,idx.topicCount,idx.sourceCount],[116,17,162]);

@@ -28,7 +28,7 @@ export function selectKnowledge(graph,{query,stage=null,commit=null,limit=null}=
    const w=e.type==='RECOMMENDS_LESSON'||e.type==='RECOMMENDS_SKILL'?3.5:e.type==='ILLUSTRATES_CONCEPT'?5:1.5;
    const prior=ranked.get(n.id)||{node:n,score:0,reasons:[]};
    const direct=(n.title&&includes(n.title,nq))?3:0;
-   const titleHit=c.hits.some(a=>includes(n.title,a))?4:0; const sourceQuality=n.type==="study"&&n.state==="individual-original-report"?2.5:0; const evidenceHit=c.hits.some(a=>includes(e.reason??"",a))?1.5:0; prior.score+=c.score*w+direct+titleHit+sourceQuality+evidenceHit;
+   const titleHit=c.hits.some(a=>includes(n.title,a))?4:0; const sourceQuality=n.type==="study"&&n.state==="individual-original-report"?2.5:0; const evidenceHit=c.hits.some(a=>includes(e.reason??"",a))?1.5:0; const practiceHit=Array.isArray(e.matchAliases)&&e.matchAliases.some(a=>c.hits.includes(a))?100:0; prior.score+=c.score*w+direct+titleHit+sourceQuality+evidenceHit+practiceHit;
    prior.reasons.push({concept:c.node.title,status:e.status,reason:e.reason,source:e.source});
    ranked.set(n.id,prior);
  }

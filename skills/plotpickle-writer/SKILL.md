@@ -51,3 +51,6 @@ When asked for a second-viewing or reveal review, compare exact earlier and late
 ## Optional Long Monologue Lab (#287)
 
 For an explicit long monologue, map changing question, evidence, tactic, personal stake and consequential choice. Distinguish a long-but-earned speech, concise-but-flat reply, repetitive lecture and meaningful recurrence; use the optional named examples only after authorized original review. See [Long Monologue Lab](../plotpickle-creative/references/long-monologue-lab.md). Critique and coaching remain read-only; no automatic rewrite, Save, Lock, media generation, project changes or spend.
+
+### Originality and dramatic inference
+For an explicit craft review of generic choices, fair revelation or less predictable but earned outcomes, apply [Dramatic inference and originality](../plotpickle-creative/references/dramatic-inference.md). Preserve source, distinct voice and creator authority; alternatives only when requested.

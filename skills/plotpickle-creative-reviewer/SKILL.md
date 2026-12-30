@@ -47,3 +47,5 @@ For a requested informed reread, separate the original first-read assessment fro
 ## Optional Long Monologue Lab (#287)
 
 For an explicit monologue review, retain independent scoring, read the selected passage and report evidence, uncertain performance/timing and original craft interpretations separately. Ask which change a shorter or longer version actually loses; never infer audience behavior from the written page. See [Long Monologue Lab](../plotpickle-creative/references/long-monologue-lab.md). Critique and coaching remain read-only; no automatic rewrite, Save, Lock, media generation, project changes or spend.
+
+For optional originality evaluation or fair revelation, use [Dramatic inference and originality](../plotpickle-creative/references/dramatic-inference.md). Report evidence and uncertainty; do not change the rubric or auto-adopt alternatives.
