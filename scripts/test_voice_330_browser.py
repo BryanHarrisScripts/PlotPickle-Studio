@@ -19,6 +19,8 @@ with tempfile.TemporaryDirectory() as td, sync_playwright() as pw:
         nav.click()
     route('Make','ScratchVoices')
     expect(root).to_contain_text('No audition attached')
+    assert 'Original profile of Iris' in root.get_by_label('Editable casting brief').input_value()
+    assert 'Keep the clock working' in root.get_by_label('Editable casting brief').input_value()
     root.get_by_label('Creative direction (optional)').fill('Measured and warm')
     root.get_by_role('button',name='Prepare Sound audition request').click()
     box=root.get_by_label('Unsent Sound audition request')

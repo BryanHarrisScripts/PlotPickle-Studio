@@ -337,7 +337,7 @@ export function installSeparateWorkspace(api,sections,mapFactory,books,castingDr
   }else if(sections.includes(route)){
    const s=selected.creative.sections[route];root.append(el('p','Section revision '+s.revision));reviewSnapshot(root,s);formSection(root,route,s);
   }else if(['ScratchVoices','Voices'].includes(route)){
-   root.append(el('h2','Character voice casting'),el('p','Native Sound runs in a Sound-enabled ChatGPT conversation. Studio can prepare a role-specific audition request and reopen an attached original WAV. Stock search, direct generation and provider identity verification are not exposed here.'));
+   root.append(el('h2','Character voice casting'),el('p','1. Review the source-backed brief; add direction or an audition line. 2. Prepare and review with Elara in Sound-enabled ChatGPT; return with the original WAV and receipt.'),el('p','Native Sound runs in a Sound-enabled ChatGPT conversation. Studio can prepare a role-specific audition request and reopen an attached original WAV. Stock search, direct generation and provider identity verification are not exposed here.'));
    const profiles=selected.creative.sections.Characters.content?.profiles??[];
    if(!profiles.length){root.append(el('p','Save character profiles first.'),button('Open Characters',()=>show('Characters')));return;}
    const label=el('label','Choose saved character'),select=el('select');label.append(select);root.append(label);
@@ -358,7 +358,7 @@ export function installSeparateWorkspace(api,sections,mapFactory,books,castingDr
    const build=async(fresh,opts)=>{let refs=[];try{refs=await inventory(designPin());}catch{}return castingDraft?.(fresh,select.value,routeAtOpen,{...opts,references:refs});};
    async function read(){
     const n=++serial,q=vp(),role=profiles.find(c=>c.id===q.characterId);voiceChoice={...p,id:q.characterId};ready=false;prior=null;prepared=null;staged=false;draft.hidden=true;stageCheck.checked=check.checked=false;wavInput.value=receiptInput.value='';player.hidden=true;player.onerror=player.onloadedmetadata=null;player.removeAttribute('src');player.load();audioState.textContent='No audio loaded.';
-    direction.value='';brief.value=(role.voice?'Authored voice: '+role.voice+'\n':'')+'Register / texture: \nRhythm / pace / diction: \nAccent (if supported): \nRange / public versus private: ';line.value='';
+    direction.value='';const anchors=[['Authored voice',role.voice],['Character description',role.description],['Motivation / playable goal',role.motivation],['Relationships',role.relationships]].filter(([,v])=>typeof v==='string'&&v.trim()).map(([k,v])=>k+': '+v.slice(0,900));brief.value='SOURCE-BACKED START (not inferred vocal identity)\n'+(anchors.join('\n')||'No authored vocal direction yet.')+'\n\nPROPOSED DIRECTION (editable, Elara to review)\nRegister / texture: \nRhythm / pace / diction: \nAccent (if appropriate): \nRange / public versus private: ';line.value='';
     context.textContent='Source context: '+['Story','Structure','Bible','Treatment','Screenplay','Lookbook','Characters','Wardrobe','World'].map(k=>k+' '+(selected.creative.sections[k]?.content?'saved':'missing')).join(' · ');
     notice.textContent='Checking saved audition…';
     try{const r=await call('studio_read_separate_voice_audition',q);if(!current()||n!==serial||!same(r,q)||r.source.expectedWorkspaceRevision!==q.expectedWorkspaceRevision)throw Error('Audition scope changed');
