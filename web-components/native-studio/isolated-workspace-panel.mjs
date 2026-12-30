@@ -43,7 +43,7 @@ export function installSeparateWorkspace(api,sections,mapFactory,books,castingDr
  }
  function mark(){
   if(!selected)return;
-  if(showing){const active=route.startsWith('Control')?'control':'view';if(active==='view')api.sync(route,pin());document.querySelectorAll('[data-page],[data-view],[data-control]').forEach(b=>{if(b.dataset[active]===route)b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')});if(active==='control'){const group=document.querySelector('[data-pp-nav-group="Control"]');if(group){group.setAttribute('aria-expanded','true');$('ppControlBody').hidden=false;}}}
+  if(showing){const active=route.startsWith('Control')?'control':'view';if(active==='view')api.sync(route,pin());document.querySelectorAll('[data-page],[data-view],[data-control]').forEach(b=>{if(b.dataset[active]===route||(active==='view'&&route==='Storyboard'&&b.dataset.view==='StoryMap'))b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')});if(active==='control'){const group=document.querySelector('[data-pp-nav-group="Control"]');if(group){group.setAttribute('aria-expanded','true');$('ppControlBody').hidden=false;}}}
   $('ppWorkspaceStatus').textContent='Selected separate story: '+selected.story.title+' · PPF revision '+selected.story.sourceRevision+' · Workspace revision '+selected.creative.revision;
   dots();
  }
@@ -323,13 +323,13 @@ export function installSeparateWorkspace(api,sections,mapFactory,books,castingDr
  function render(){
   if(!selected||!showing)return;
   resetDesignImages();
-  const head=el('div'),headline=el('h1',selected.story.title+' · '+(route==='ControlApprovals'?'Approvals':route==='ControlAudit'?'Audit':route==='ScratchVoices'?'Voices':route));
+  const head=el('div'),headline=el('h1',selected.story.title+' · '+(route==='ControlApprovals'?'Approvals':route==='ControlAudit'?'Audit':route==='ScratchVoices'?'Voices':route==='StoryMap'?'Storyboard':route));
   const banner=el('p','Independent new-story workspace · Original screenplay unchanged · Workspace revision '+selected.creative.revision);
   const state=el('p',status);state.dataset.separateStatus='';state.setAttribute('role','status');
   head.append(headline,banner,...(!route.startsWith('Control')?[statusIndicator(route)]:[]),state,button('Refresh saved workspace',refresh),button('Return to Library',()=>api.library()),button('Leave separate story',()=>{clear();api.library()}));
   const root=el('section');screen.replaceChildren(head,root);
   if(route==='StoryMap'){
-   map=mapFactory(books,{current:snapshot,select:mapSelect,render,lesson});root.innerHTML=map.render(snapshot(),mapScope);map.mount(root,snapshot(),mapScope);const reviews=el('section');reviews.className='card';const pending=sections.filter(n=>sectionState(n).color==='yellow');const blocked=sections.filter(n=>sectionState(n).color==='red');if(pending.length){reviews.append(el('h2','Ready for review'));for(const n of pending){const item=button(n+' · revision '+selected.creative.sections[n].revision,()=>{show(n);const card=screen.querySelector('[data-pp-review-card]');if(card){if(card.parentElement.tagName==='DETAILS')card.parentElement.open=true;card.querySelector('h2')?.focus();}});item.title=sectionState(n).label;reviews.append(item);}}if(blocked.length){const more=el('details');more.append(el('summary','Needs work ('+blocked.length+')'));for(const n of blocked)more.append(button(n+' · '+sectionState(n).label,()=>show(n)));reviews.append(more);}if(pending.length||blocked.length)root.prepend(reviews);
+   map=mapFactory(books,{current:snapshot,select:mapSelect,render,lesson});root.innerHTML=map.render(snapshot(),mapScope);map.mount(root,snapshot(),mapScope);root.prepend(button("Open shot planning",()=>show("Storyboard")));const reviews=el('section');reviews.className='card';const pending=sections.filter(n=>sectionState(n).color==='yellow');const blocked=sections.filter(n=>sectionState(n).color==='red');if(pending.length){reviews.append(el('h2','Ready for review'));for(const n of pending){const item=button(n+' · revision '+selected.creative.sections[n].revision,()=>{show(n);const card=screen.querySelector('[data-pp-review-card]');if(card){if(card.parentElement.tagName==='DETAILS')card.parentElement.open=true;card.querySelector('h2')?.focus();}});item.title=sectionState(n).label;reviews.append(item);}}if(blocked.length){const more=el('details');more.append(el('summary','Needs work ('+blocked.length+')'));for(const n of blocked)more.append(button(n+' · '+sectionState(n).label,()=>show(n)));reviews.append(more);}if(pending.length||blocked.length)root.prepend(reviews);
   }else if(route==='ControlApprovals'||route==='ControlAudit'){
    root.append(el('h2','Current creative section evidence'));
    for(const name of sections){const s=selected.creative.sections[name],v=sectionState(name),b=button(name+' · '+v.label+(s.revision?' · revision '+s.revision:''),()=>show(name));root.append(b);}

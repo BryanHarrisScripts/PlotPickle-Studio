@@ -106,9 +106,9 @@ PLOTPICKLE STUDIO · CHATGPT + ELARA
 │   ├── 4. Library · saved stories, file preview and explicit project import
 │   ├── 5. Plugins · connected and optional creative services
 │   └── 6. Reports · run a review with Elara or reopen a saved review
-├── Workspace · StoryMap and the creative tools after selecting a saved story
+├── Workspace · Storyboard and the creative tools after selecting a saved story
 │   ├── Develop: Story (First Read), Structure, Bible, Treatment, Screenplay
-│   ├── Design: Lookbook, Characters, Wardrobe, World, Storyboard
+│   ├── Design: Lookbook, Characters, Wardrobe, World
 │   ├── Make: Voices (PickleScratch), Motion
 │   ├── Edit: Editor, Voices (PickleFinal), Foley, Music
 │   └── Share: Posters, Pitch, Export (PicklePack)

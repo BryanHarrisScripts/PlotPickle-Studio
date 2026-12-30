@@ -308,7 +308,7 @@ export function augmentStudioDesignPanel(html){
   if(ne==="StoryMap"){
    F("#scopeLabel").textContent="Working on · "+be(e);
    const root=F("#workSurface");
-   root.innerHTML=__ppStudioDesign.render(J,ne)+__ppMap.render(J,e);
+   root.innerHTML=__ppStudioDesign.render(J,ne)+'<button type="button" data-view="Storyboard">Open shot planning</button>'+__ppMap.render(J,e);
    __ppStudioDesign.mount(J,ne);
    __ppMap.mount(root,J,e);
    return;
@@ -341,7 +341,7 @@ export function augmentStudioDesignPanel(html){
  replace('Pinned, read-only story source. No poster asset linked in this QA view.','Pinned, read-only story source. Existing verified originals can be reviewed from Assets; no poster approval is inferred.');
  replace('case"Pitch":return db(e,t)','case"ScratchVoices":case"Lookbook":case"Export":return "";case"Pitch":return db(e,t)');
  replace('<h1 id="title">What will you create today?</h1>','<h1 id="title">What will you create today?</h1><p id="ppDesignSubtitle" class="pp-design-subtitle" hidden></p>');
- replace('function Gg(e,t){F("#title").textContent=e,F("#eyebrow").textContent=t}','function Gg(e,t){F("#title").textContent=e==="ScratchVoices"?"Voices":e,F("#eyebrow").textContent=t;const subtitle=('+JSON.stringify(studioDesignSubtitles)+')[e]||"",node=F("#ppDesignSubtitle");node.textContent=oe&&ue?subtitle:"";node.hidden=!node.textContent}');
+ replace('function Gg(e,t){F("#title").textContent=e,F("#eyebrow").textContent=t}','function Gg(e,t){F("#title").textContent=e==="ScratchVoices"?"Voices":e==="StoryMap"?"Storyboard":e,F("#eyebrow").textContent=t;const subtitle=('+JSON.stringify(studioDesignSubtitles)+')[e]||"",node=F("#ppDesignSubtitle");node.textContent=oe&&ue?subtitle:"";node.hidden=!node.textContent}');
  replace('<span class="flag studio-version">','<div class="pp-top-actions"><button id="ppAssetsButton" type="button" hidden aria-haspopup="dialog">Assets</button><span class="flag studio-version">');
  replace('</span></header><section id="page"','</span></div></header><section id="page"');
  replace('<section id="workSurface" aria-live="polite"></section>','<section id="workSurface" aria-live="polite"></section><dialog id="ppAssetsDrawer" aria-label="Active story assets"><header class="pp-drawer-head"><h2>Story assets</h2><button type="button" id="ppDrawerClose" autofocus>Close</button></header><p class="dim">Current story only. Verified originals and separate review copies, never a personal Space scan.</p><div id="ppDrawerBody"></div></dialog>');
