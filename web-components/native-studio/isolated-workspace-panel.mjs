@@ -1,6 +1,6 @@
 // Runs inside the existing authenticated native panel; selects an exact separate
 // workspace locally. No unscoped legacy read/write calls are made by this controller.
-export function installSeparateWorkspace(api,sections,mapFactory,books){
+export function installSeparateWorkspace(api,sections,mapFactory,books,castingDraft){
  const $=id=>document.getElementById(id);
  const el=(tag,text)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;return n};
  const button=(t,fn)=>{const b=el('button',t);b.type='button';b.onclick=fn;return b};
@@ -232,6 +232,20 @@ export function installSeparateWorkspace(api,sections,mapFactory,books){
    root.append(el('p','Media, locks, rendering and delivery are not qualified by these creative approvals.'));
   }else if(sections.includes(route)){
    const s=selected.creative.sections[route];root.append(el('p','Section revision '+s.revision));reviewSnapshot(root,s);formSection(root,route,s);
+  }else if(['ScratchVoices','Voices'].includes(route)){
+   const heading=el('h2','Stock voice casting — unsent Sound handoff');root.append(heading,el('p','Native stock catalogue search, official preview playback and exact-ID assignment storage are not exposed in this Studio host. No role is cast or audio generated here. Scratch and Final share the same intended identity; existing recordings stay unchanged.'));
+   const profiles=selected.creative.sections.Characters.content?.profiles??[];
+   if(!profiles.length){root.append(el('p','Save character profiles first, to identify a stable role and its authored voice brief.'),button('Open Characters',()=>show('Characters')));return;}
+   const label=el('label','Choose saved character'),select=el('select');label.append(select);root.append(label);
+   for(const c of profiles){const option=el('option',c.name);option.value=c.id;select.append(option);}
+   const brief=el('p'),draft=el('textarea'),notice=el('p');draft.readOnly=true;draft.rows=10;draft.setAttribute('aria-label','Unsent native Sound casting draft');notice.setAttribute('role','status');
+   const confirm=el('input');confirm.type='checkbox';const consent=el('label','Composer is empty; stage only, do not send');consent.append(confirm);
+   const routeAtOpen=route,token=epoch;let staged=false,inFlight=false;
+   const current=()=>selected&&showing&&route===routeAtOpen&&token===epoch&&root.isConnected;
+   const update=()=>{const x=castingDraft?.(selected,select.value,routeAtOpen);brief.textContent=x?'Saved voice brief: '+(x.role.voice||'Not authored')+' | Studio assignment: unverified':'Exact role unavailable';draft.value=x?.text??'';notice.textContent='Draft only; no provider called.';};
+   select.onchange=()=>{confirm.checked=false;update();};
+   const prepare=async stage=>{if(inFlight||(stage&&staged)||!current())return;const x=castingDraft?.(selected,select.value,routeAtOpen),p=sourcePin();if(!x)return;if(stage&&!confirm.checked){notice.textContent='Confirm empty composer first.';return;}inFlight=true;try{const fresh=await verify(await call('studio_read_separate_story_intake',p),p);const y=castingDraft?.(fresh,select.value,routeAtOpen);if(!current()||!y||JSON.stringify(x)!==JSON.stringify(y))throw Error('Source, character or workspace changed; refresh before handing off.');if(stage){const result=await api.stage(api.host(),{role:'user',content:[{type:'text',text:x.text}],_meta:{'openai/message':{target:'active',send:false}}},true);staged=result==='draft-staged';notice.textContent=staged?'Unsent draft staged in ChatGPT. Review before sending.':'Native stage unavailable; copy the unsent draft.';}else{await navigator.clipboard.writeText(x.text);notice.textContent='Copied verified unsent draft only.';}}catch(e){if(current())notice.textContent=e.message||'Handoff unavailable; nothing verified.';if(stage)staged=true;}finally{inFlight=false;}};
+   root.append(brief,draft,consent,button('Copy verified draft',()=>prepare(false)),button('Stage in ChatGPT',()=>prepare(true)),notice);update();
   }else root.append(el('h2','Production step unavailable for this separate story'),el('p','The new-story creative workspace does not yet qualify media, generation, provider jobs, audio/video timeline or export. The old project is never used as a substitute.'));
  }
  // Existing Control and native global navigation must not route a separate

@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';import {createHash} from 'node:crypto';
-import {buildSoundVoiceDraft,checkSoundVoiceDraft,stageSoundVoiceDraft} from './native-sound-handoff.mjs';
+import {buildSoundVoiceDraft,checkSoundVoiceDraft,stageSoundVoiceDraft,buildSeparateCastingDraft} from './native-sound-handoff.mjs';
 import panel from './native-panel.mjs';import {augmentNativePanel} from './wardrobe-native-overlay.mjs';import {augmentIntegratedLearnPanel} from './integrated-learn-overlay.mjs';
 const pass={id:'p1',blockNumber:1,miniBlockNumber:1,type:'dialogue',text:'Did you hear the bell?'},other={id:'p2',blockNumber:2,miniBlockNumber:1,type:'dialogue',text:'Not selected.'};
 const sourceDocument=JSON.stringify({id:'fixture',revision:1,sourceEvidence:{screenplay:{passages:[pass,other]}}}),ppfSha256=createHash('sha256').update(sourceDocument).digest('hex');
@@ -9,3 +9,29 @@ test('scratch and final, exact scope and native ChatGPT-only draft, never genera
 test('no blank, unscoped, oversized, duplicate or incorrect-source draft',()=>{for(const s of [{block:1,miniBlock:null},{block:25,miniBlock:1},{block:3,miniBlock:1}])assert.equal(buildSoundVoiceDraft(d,s,'Voices'),null);assert.equal(buildSoundVoiceDraft(d,scope,'Music'),null);assert.equal(buildSoundVoiceDraft({...d,unpagedPassages:[d.unpagedPassages[0],d.unpagedPassages[0]]},scope,'Voices'),null);assert.equal(buildSoundVoiceDraft({...d,unpagedPassages:[{...d.unpagedPassages[0],text:'x'.repeat(12001)}]},scope,'Voices'),null);assert.equal(buildSoundVoiceDraft({...d,pin:{...pin,ppfSha256:'bad'}},scope,'Voices'),null)});
 test('one guarded read-only stage, refuses stale state, changed bytes or changed scope',async()=>{let read=0,staged=0;const host={callServerTool:async x=>{read++;assert.deepEqual(x,{name:'studio_get_state',arguments:{}});return {structuredContent:state}}};const send=async(h,m,confirmed)=>{staged++;assert.equal(h,host);assert.equal(confirmed,true);assert.equal(m._meta['openai/message'].send,false);assert.equal(m.content[0].text,draft().text);return 'draft-staged'};assert.equal(await stageSoundVoiceDraft(host,draft(),{stage:send}),'confirmation-required');assert.equal(read,0);assert.equal(await stageSoundVoiceDraft(host,draft(),{confirmed:true,stage:send}),'draft-staged');assert.equal(read,1);assert.equal(staged,1);const stale={callServerTool:async()=>({structuredContent:{...state,revision:3}})};assert.equal(await stageSoundVoiceDraft(stale,draft(),{confirmed:true,stage:send}),'stale');const wrong={callServerTool:async()=>({structuredContent:{...state,sourceDocument:'{}'}})};assert.equal(await checkSoundVoiceDraft(wrong,draft()),'stale');const wrongScope={...draft(),scope:{block:2,miniBlock:1}};assert.equal(await checkSoundVoiceDraft(host,wrongScope),'stale');assert.equal(await checkSoundVoiceDraft(undefined,draft()),'unavailable');let current=true;assert.equal(await checkSoundVoiceDraft({callServerTool:async()=>{current=false;return {structuredContent:state}}},draft(),{stillCurrent:()=>current}),'stale');assert.equal(staged,1)});
 test('actual integrated native UI includes both voice routes, retains original audio import and never sends',()=>{const html=augmentIntegratedLearnPanel(augmentNativePanel(panel));assert.match(html,/ChatGPT Sound — /);assert.match(html,/data-pp-voice-mode/);assert.match(html,/data-pp-voice-stage/);assert.match(html,/\[\x27ScratchVoices\x27,\x27Voices\x27\]/);assert.match(html,/Existing narration/);assert.match(html,/Existing dialogue/);assert.match(html,/Choose an existing MP3 or PCM WAV from Sound or your existing accessible recordings/);assert.doesNotMatch(html,/Caden II.*table read.{0,100}No registered Caden II/);assert.match(html,/data-pp-voice-confirm/);const scripts=[...html.matchAll(/<script(?:[^>]*)>([\s\S]*?)<\/script>/g)].map(x=>x[1]);for(const script of scripts)new Function(script);});
+
+test('#323 stock casting fallback uses exact verified scope in Scratch and Final without generation or simulated provider',async()=>{
+ for(const view of ['ScratchVoices','Voices']){
+  const x=buildSoundVoiceDraft(d,scope,view,'casting');assert.ok(x);
+  assert.match(x.text,/list_voices\(source=voicecaster\)/);assert.match(x.text,/include_preview=true/);assert.match(x.text,/no independently verified assignment persistence route/);assert.match(x.text,/Do not generate/);assert.doesNotMatch(x.text,/Not selected/);
+  let reads=0;const host={callServerTool:async req=>{assert.equal(req.name,'studio_get_state');reads++;return {structuredContent:state}}};
+  assert.equal(await stageSoundVoiceDraft(host,x,{confirmed:true,stage:async(h,msg)=>{assert.equal(h,host);assert.equal(msg._meta['openai/message'].send,false);return 'draft-staged';}}),'draft-staged');assert.equal(reads,1);
+ }
+ assert.equal(buildSoundVoiceDraft(d,{block:3,miniBlock:1},'Voices','casting'),null);
+});
+test('#323 separate roles are selected by exact saved IDs; no cross-story or inferred provider identity',()=>{
+ const profiles=[{id:'role-a',name:'Fictional Alma',voice:'Measured and warm'},{id:'role-b',name:'Fictional Bo',voice:'Quick, dry delivery'}];
+ const separate={story:{projectId:'fixture-a',title:'Fictional Test',ppfSha256:'a'.repeat(64),sourceRevision:1},creative:{revision:3,sections:{Characters:{revision:2,contentSha256:'b'.repeat(64),content:{profiles}}}}};
+ const a=buildSeparateCastingDraft(separate,'role-a','ScratchVoices'),b=buildSeparateCastingDraft(separate,'role-b','Voices'),final=buildSeparateCastingDraft(separate,'role-a','Voices');
+ assert.deepEqual(a.role,final.role);assert.deepEqual(a.pin,final.pin);assert.notDeepEqual(a.role,b.role);assert.doesNotMatch(a.text,/Fictional Bo/);assert.doesNotMatch(b.text,/Fictional Alma/);
+ assert.match(a.text,/never use the legacy active story/);assert.match(a.text,/no verified assignment store/);assert.match(a.text,/No generation/);
+ assert.equal(buildSeparateCastingDraft(separate,'missing','Voices'),null);
+ const other=structuredClone(separate);other.story.projectId='other';assert.notDeepEqual(buildSeparateCastingDraft(other,'role-a','Voices').pin,a.pin);
+ const stale=structuredClone(separate);stale.creative.sections.Characters.content.profiles.push(profiles[0]);assert.equal(buildSeparateCastingDraft(stale,'role-a','Voices'),null);
+});
+test('#323 production native resource renders fallback text and both controls, without provider API route',()=>{
+ const html=augmentIntegratedLearnPanel(augmentNativePanel(panel));
+ assert.match(html,/Native stock catalogue search, official preview playback and exact-ID assignment storage are not exposed/);
+ assert.match(html,/Stock casting/);assert.match(html,/Choose saved character/);assert.match(html,/Copy verified draft/);assert.match(html,/buildSeparateCastingDraft/);
+ assert.doesNotMatch(html,/name:\s*['"](?:list_voices|get_voice|extend_audio)['"]/);
+});
