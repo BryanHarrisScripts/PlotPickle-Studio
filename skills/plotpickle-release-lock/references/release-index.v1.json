@@ -1,6 +1,6 @@
 {
   "schema": "plotpickle.engineering.release-index.v1",
-  "currentVersion": "3.1.20",
+  "currentVersion": "3.1.21",
   "storagePolicy": {
     "customArchivesPerRelease": 0,
     "bundlePrivateProjectAssets": false,
@@ -3541,6 +3541,77 @@
         }
       },
       "recordDigest": "24369f6efde20c12a301408d50a751cca827c5f11a41a7871244e5a21e1343a5"
+    },
+    {
+      "surfaceLockRefs": [
+        "PP-SKIN-V2-HOME-LOCK-2026-12-11-02",
+        "PP-SKIN-V1-STORYBOARD-APPROVAL-2026-11-09-01"
+      ],
+      "patternRefs": [
+        "skills/plotpickle-release-lock/references/system-health.md",
+        "skills/plotpickle-skin-v1/SKILL.md",
+        "skills/plotpickle-studio/references/native-studio-v3.md",
+        "skills/plotpickle-studio-design/references/loaded-story-design.md",
+        "web-components/native-studio/story-intake.mjs",
+        "web-components/native-studio/library-display-preferences.mjs",
+        "web-components/native-studio/studio-design-overlay.mjs",
+        "web-components/native-studio/integrated-learn-overlay.mjs",
+        "web-components/native-studio/learn-action.mjs",
+        "web-components/native-studio/knowledge-retrieval.mjs",
+        "web-components/native-studio/control-shell.mjs",
+        "web-components/native-studio/persistent-navigation.mjs",
+        "web-components/native-studio/control-graph.mjs",
+        "web-components/native-studio/screenplay-scoreboard.mjs",
+        "web-components/native-studio/screenplay-scoreboard-data.mjs",
+        "web-components/native-studio/native-sound-handoff.mjs",
+        "scripts/stage_chatgpt_sound_252.py",
+        "web-components/native-studio/knowledge-data.mjs",
+        "skills/plotpickle-creative/references/overnight-benchmark-2026-12-30.md",
+        "scripts/test_overnight_benchmark_20261230.mjs"
+      ],
+      "inventionRefs": [],
+      "patentFilingRefs": [],
+      "version": "3.1.21",
+      "state": "LOCKED",
+      "checks": {
+        "unit": true,
+        "integration": true,
+        "preservation": true
+      },
+      "sourceFingerprint": "e61838bba48bdd571fafda2047e129aa931e9b78581bb222c0bb693e1e595de9",
+      "testedPanelSha256": "f35bbfbd440ff49a71019a9a2eb126957c6be3fb42bee9f6b7673d2815f9bb60",
+      "change": "#310: 84 frozen screenplay craft scores and sixteen original individual studies; seven refined existing Learn practices and source-linked PickleGraph. No media or real story writes.",
+      "ownerReleaseApproval": true,
+      "rollbackRef": "Live 3.1.20 Studio Site v49 commit 9a15e8d, website v234 and installed plugin 3.1.20; published archive hashes independently verified.",
+      "deploymentVerified": false,
+      "evidence": "Owner approved 3.1.21 production after checks. Tested 041d2c592e2876ed6d9eb3ba1f88c266b2ef23c9 (source runtime 161f382). 161 source and 10 actual hosted tests; private signed-in v127 actual 3.1.21 native panel with 20 passing checks, all 84 records, individual May December, consolidated synthesis, scoreboard 27 inclusive top-group, source-bound reciprocal agency retrieval. No real story, audio or other writes.",
+      "acceptance": {
+        "browser": {
+          "status": "Unverified",
+          "expected": "3.1.21 actual Learn archive and source-linked graph retrieval; no changes to projects."
+        },
+        "desktop": {
+          "status": "Unverified",
+          "expected": "3.1.21 native Studio title and Learn reader."
+        },
+        "mobile": {
+          "status": "Unverified",
+          "expected": "3.1.21 native Studio title and compact Learn navigation."
+        },
+        "learn": {
+          "status": "Unverified",
+          "expected": "84 studies, 116 lessons, 17 topics, 340 records and 339 distinct catalogue files."
+        },
+        "distribution": {
+          "status": "Unverified",
+          "expected": "Merged release source, public tag, four exact assets, website and README."
+        },
+        "identity": {
+          "status": "Unverified",
+          "expected": "Existing app/plugin and access unchanged; no project, registry or media changes."
+        }
+      },
+      "recordDigest": "d3cda94e898ba8adbce958d72ba5279f0188d9b8d46c0e1fbfbba71376ec5424"
     }
   ]
 }
