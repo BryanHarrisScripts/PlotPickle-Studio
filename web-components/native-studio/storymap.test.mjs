@@ -37,11 +37,24 @@ test('native entry, saved-story resume and explicit grid/editor routes',async()=
   let Z={callServerTool:true},Fg=false,J,Bt,Tt,ue,oe,sc,G,Ms=0,Re="Library",Qt={},Ls=()=>{},F=()=>({classList:{remove(){}}});
   const __ppNav={consume:f=>f};
   ${section('async function oO(','var qg=')}
-  return async()=>{await oO({dataset:{prodCatalog:'resume',prodId:'signal'}});return {J,Tt,ue,oe}}
- `)({resume:async id=>{calls.push(id);return story}},view=>calls.push(view));
+  return async()=>{await oO({dataset:{prodCatalog:'resume',prodId:'signal',prodSourceRevision:String(Ae.catalogue.projects[0].sourceRevision),prodSourceSha:Ae.catalogue.projects[0].ppfSha256}});return {J,Tt,ue,oe}}
+ `)({refresh:async()=>{},catalogue:{projects:[{catalogId:'signal',active:true,sourceRevision:story.pin.sourceRevision,ppfSha256:story.pin.ppfSha256}]},resume:async id=>{calls.push(id);return story}},view=>calls.push(view));
  const loaded=await resume();
  assert.deepEqual(calls,['signal','StoryMap']);assert.equal(loaded.J,story);assert.equal(loaded.Tt,story.pin);
  assert.ok(loaded.ue&&loaded.oe);
+});
+test('one-click inactive saved-story resume verifies the exact card; stale or fenced selection never opens',async()=>{
+ const story=fixture(),calls=[],entry={catalogId:'signal',active:false,sourceRevision:story.pin.sourceRevision,ppfSha256:story.pin.ppfSha256};
+ const run=new Function('Ae','Ns',`
+   let Z={callServerTool:true},Fg=false,J,Bt,Tt,ue,oe,sc,G,Ms=0,Re="Library",Qt={},Ls=()=>{},notice='',F=()=>({isConnected:true,classList:{remove(){}},set textContent(t){notice=t},get textContent(){return notice}});
+   const __ppNav={consume:f=>f};
+   ${section('async function oO(','var qg=')}
+   return async sha=>{await oO({isConnected:true,dataset:{prodCatalog:'resume-saved',prodId:'signal',prodSourceRevision:String(Ae.catalogue.projects[0].sourceRevision),prodSourceSha:sha}});return {J,Tt,ue,oe,notice}}
+ `);
+ const ae={refresh:async()=>calls.push('refresh'),catalogue:{projects:[entry]},verify:async id=>calls.push('verify:'+id),open:async(id,opts)=>{assert.equal(opts.confirmed,true);calls.push('open:'+id);return story}};
+ const invoke=run(ae,view=>calls.push(view)),result=await invoke(entry.ppfSha256);assert.deepEqual(calls,['refresh','verify:signal','open:signal','StoryMap']);assert.equal(result.J,story);
+ calls.length=0;const stopped=await run(ae,view=>calls.push(view))((entry.ppfSha256[0]==='f'?'e':'f').repeat(64));assert.deepEqual(calls,['refresh']);assert.equal(stopped.J,undefined);assert.match(stopped.notice,/changed or unavailable/);
+ calls.length=0;const blocked=await run({...ae,open:async()=>{calls.push('blocked');throw Error('Interrupted write; recovery required')}},view=>calls.push(view))(entry.ppfSha256);assert.deepEqual(calls,['refresh','verify:signal','blocked']);assert.equal(blocked.J,undefined);assert.match(blocked.notice,/Interrupted write/);
 });
 test('scaffold, independent evidence, unavailable state and safe titles',()=>{
  const d=fixture(),map=createStoryMap(bookLinks,{}),s=d.shots[0];

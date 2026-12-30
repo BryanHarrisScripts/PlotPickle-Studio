@@ -61,9 +61,11 @@ test('late response after leaving does not reopen or discard a different screen'
  const job=f.app.resume();f.app.navigate('Home');resolve(catalog());
  assert.equal(await job,false);assert.deepEqual(f.app.state().views,[]);assert.equal(f.app.state().J.pin,pin);
 });
-test('both manual and automatic routes use guarded warm resume and show loading text',()=>{
+test('automatic route retains guarded warm resume; explicit library resume checks exact source and starts StoryMap',()=>{
  assert.match(html,/e==="Storyboard"&&J&&Bt&&Ae\?__ppResumeCached\(\):Zg\(\)/);
- assert.match(html,/r==="resume"&&J&&Bt\)\{await __ppResumeCached\(i\);return\}/);
+ assert.match(html,/r==="resume"\|\|r==="resume-saved"\)\{await Ae.refresh\(\)/);
+ assert.match(html,/String\(target.sourceRevision\)!==e.dataset.prodSourceRevision\|\|target.ppfSha256!==e.dataset.prodSourceSha/);
+ assert.match(html,/await Ae.verify\(i\).*?r="open"/);
  assert.match(html,/Loading and verifying story workspace/);
  assert.match(html,/Ms!==ppResumeEpoch\|\|!\["Library","Storyboard"\].includes\(Re\)/);
  assert.match(html,/data-view="StoryMap"[^;]*eh\("StoryMap"\)/);

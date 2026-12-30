@@ -22,13 +22,13 @@ export function installSeparateWorkspace(api,sections,mapFactory,books,castingDr
    if(incomplete[displayed])return {color:'red',label:incomplete[displayed]};
    return {color:null,label:'Approved and complete for the current revision'};
   }
-  if(s?.status==='draft')return {color:'yellow',label:s.reason?.trim()||'Reason not yet recorded'};
-  return {color:'red',label:s?s.reason?.trim()||'Reason not yet recorded':'Production step unavailable for this separate story'};
+  if(s?.status==='draft')return {color:'yellow',label:(s.reason?.trim()||'Reason not yet recorded')+' · '+name+' revision '+s.revision+(s.approved?' (revised since approved revision '+s.approved.revision+')':' (not yet approved)')};
+  return {color:'red',label:s?(s.reason?.trim()||'Reason not yet recorded')+(!s.content?' · '+name+' material has not been saved.':''):'Production step unavailable for this separate story'};
  }
  function statusIndicator(name){
   const v=sectionState(name),row=el('p');row.className='pp-section-review';row.dataset.reviewState=v.color||'complete';
   if(v.color){const dot=el('span');dot.dataset.separateDot=v.color;dot.setAttribute('aria-hidden','true');row.append(dot);}
-  row.append(el('span',(v.color==='yellow'?'Review: ':v.color==='red'?'Needs work: ':'')+v.label));return row;
+  row.append(el('span',(v.color==='yellow'?'Review: ':v.color==='red'?'Needs work: ':'')+v.label));if(v.color==='yellow'){const section=name==='StoryMap'?'Structure':name;const b=button('Review saved revision',()=>{if(name==='StoryMap')show(section);const card=screen.querySelector('[data-pp-review-card]');if(card){const d=card.parentElement;if(d.tagName==='DETAILS')d.open=true;card.scrollIntoView({block:'nearest'});card.querySelector('h2')?.focus();}});row.append(b);}return row;
  }
  function dots(){
   for(const b of document.querySelectorAll('#storyNav [data-view]')){
@@ -61,7 +61,7 @@ export function installSeparateWorkspace(api,sections,mapFactory,books,castingDr
  async function open(record){
   if(busy||api.legacyBusy())throw Error("Wait for the currently authorized Studio operation to finish.");const p={projectId:record.projectId,sourceRevision:record.sourceRevision,ppfSha256:record.ppfSha256},token=++epoch;
   if(!p.projectId||!Number.isSafeInteger(p.sourceRevision)||!hex(p.ppfSha256))throw Error('Exact new story identity required.');
-  busy=true;try{const d=await verify(await call('studio_read_separate_story_intake',p),p);if(token!==epoch)return;selected=d;unresolved.clear();mapScope={};status='Exact separate story verified. Old Studio project unchanged.';show(api.pending()||'StoryMap');}finally{if(token===epoch)busy=false;}
+  busy=true;try{const d=await verify(await call('studio_read_separate_story_intake',p),p);if(token!==epoch)return;selected=d;unresolved.clear();mapScope={};status='Exact separate story verified. Old Studio project unchanged.';api.pending();show('StoryMap');}finally{if(token===epoch)busy=false;}
  }
  function show(r){
   if(!selected||!valid(r))return false;
@@ -84,7 +84,8 @@ export function installSeparateWorkspace(api,sections,mapFactory,books,castingDr
   finally{if(token===epoch)busy=false;}
  }
  const labelInput=(root,name,value,multi=true)=>{const l=el('label',name),x=el(multi?'textarea':'input');x.value=value??'';if(multi)x.rows=4;l.append(x);root.append(l);return x;};
- const evidenceInput=(root,ids)=>labelInput(root,'Original passage IDs (optional, one per line)',(ids??[]).join('\n'),true);
+ const evidenceInput=(root,ids)=>{const d=el('details');d.dataset.ppTechnical='true';d.append(el('summary','Source evidence (advanced)'));root.append(d);return labelInput(d,'Original passage IDs (optional, one per line)',(ids??[]).join('\n'),true);};
+ const technical=(root,text)=>{const d=el('details');d.dataset.ppTechnical='true';d.append(el('summary','Source identity (advanced)'),el('p',text));root.append(d);};
  const readIds=x=>x.value.split(/[\s,]+/).filter(Boolean);
  const sourceLines=()=>[...(selected.workspace.pages??[]),...(selected.workspace.unpagedPassages??[])];
  function sourceDisplay(root){
@@ -120,8 +121,8 @@ export function installSeparateWorkspace(api,sections,mapFactory,books,castingDr
    // Multiple images remain independently selectable inside the detail. A tile
    // previews only one independently fetched and decoded original.
    const img=await verifiedImage(rows[0],p,active);if(!active())return;
-   const thumb=tile.querySelector('.pp-design-thumb');thumb.replaceChildren(img);thumb.dataset.verifiedImage='true';tile.querySelector('small').textContent='Verified original image � select for details';
-  }catch(e){if(active())tile.querySelector('small').textContent='Image unavailable � '+e.message;}})();
+   const thumb=tile.querySelector('.pp-design-thumb');thumb.replaceChildren(img);thumb.dataset.verifiedImage='true';tile.querySelector('small').textContent='Verified original image · select for details';
+  }catch(e){if(active())tile.querySelector('small').textContent='Image unavailable · '+e.message;}})();
  }
  function artworkDetail(container,section,target,canAttach=()=>true){
   const p=designPin(),token=designEpoch,box=el('section'),result=el('p','Checking attached originals.'),images=el('div');
@@ -131,8 +132,8 @@ export function installSeparateWorkspace(api,sections,mapFactory,books,castingDr
    if(!rows.length){result.textContent='No verified artwork attached.';return;}
    let verified=0;for(const row of rows){
     const card=el('details'),sum=el('summary',row.name),label=el('p','Reopening original bytes.');card.append(sum,label);images.append(card);
-    try{const img=await verifiedImage(row,p,active);if(!active())return;card.append(img);label.textContent='Verified original � SHA-256 '+row.sha256;card.open=verified===0;verified++;}
-    catch(e){if(active())label.textContent='Original unavailable � '+e.message;}
+    try{const img=await verifiedImage(row,p,active);if(!active())return;card.append(img);label.textContent='Verified original · SHA-256 '+row.sha256;card.open=verified===0;verified++;}
+    catch(e){if(active())label.textContent='Original unavailable · '+e.message;}
    }if(active())result.textContent=verified?'Verified displayed originals: '+verified+' of '+rows.length+' bound candidates. No approval or lock inferred.':'No original could be independently displayed.';
   }catch(e){if(active())result.textContent=e.message;}})();
   const input=el('input'),label=el('label','Choose existing PNG, JPEG or WebP original');input.type='file';input.accept='image/png,image/jpeg,image/webp';label.append(input);
@@ -179,7 +180,7 @@ export function installSeparateWorkspace(api,sections,mapFactory,books,castingDr
    const unmatched=authored.filter(x=>!categories.some(([,re])=>re.test(x)));const other=g.add('Other visual notes','Authored notes / artwork not verified',d=>{d.append(el('p',unmatched.join('\n')||'No other authored notes.'));artworkDetail(d,'Lookbook','Other visual notes',canAttach);});artworkTile(other,'Lookbook','Other visual notes');
   }else if(name==='World'){
    const g=gallery(fields,'All locations');const locations=new Map();for(const p of sourceLines().filter(p=>p.type==='scene-heading')){const title=p.text.trim();if(!locations.has(title))locations.set(title,[]);locations.get(title).push(p.id);}
-   for(const [title,ids] of locations){const tile=g.add(title,'Screenplay location � artwork not verified',d=>{d.append(el('p','Exact screenplay heading: '+title),el('p','Original passage IDs: '+ids.join(', ')));artworkDetail(d,'World',ids[0],canAttach);});artworkTile(tile,'World',ids[0]);}
+   for(const [title,ids] of locations){const tile=g.add(title,'Screenplay location · artwork not verified',d=>{d.append(el('p','Exact screenplay heading: '+title));technical(d,'Original passage IDs: '+ids.join(', '));artworkDetail(d,'World',ids[0],canAttach);});artworkTile(tile,'World',ids[0]);}
    if(!locations.size)fields.append(el('p','No verified original scene headings available.'));
    if(authored.length)g.add('World notes','Story-wide · artwork not verified',d=>d.append(el('p',authored.join('\n'))));
   }
@@ -218,8 +219,22 @@ export function installSeparateWorkspace(api,sections,mapFactory,books,castingDr
   notice.textContent=supported()?'Request an unsaved proposal.':'Direct Elara requires native ChatGPT sampling.';
   root.append(ask,notice,draft);
  }
+ function reviewMaterial(name,s){
+  const panel=el('section');panel.className='card pp-exact-review';panel.dataset.ppReviewCard='true';
+  const title=el('h2','Review saved '+name+' · revision '+s.revision);title.tabIndex=-1;panel.append(title,el('p',s.reason?.trim()||'Reason not yet recorded'));
+  const content=s.content,pre=el('div');pre.className='readable';
+  if(content.text!==undefined)pre.append(el('p',content.text));
+  else if(content.rows)for(const r of content.rows)pre.append(el('h3',r.locator),el('p',r.change));
+  else if(content.profiles)for(const p of content.profiles){pre.append(el('h3',p.name));for(const [label,k] of [['Age','age'],['Description','description'],['Backstory','backstory'],['Relationships','relationships'],['Motivation','motivation'],['Dialogue and voice','voice']])if(p[k])pre.append(el('p',label+': '+p[k]));}
+  else if(content.looks)for(const w of content.looks){const p=selected.creative.sections.Characters.content?.profiles?.find(c=>c.id===w.characterId);pre.append(el('h3',p?.name||'Saved wardrobe entry'),el('p',w.description));if(w.variants)pre.append(el('p','Variants: '+w.variants));if(w.props)pre.append(el('p','Props: '+w.props));}
+  panel.append(pre);
+  const evidence=el('details');evidence.append(el('summary','Read linked screenplay evidence'));
+  const passages=new Map(sourceLines().map(p=>[p.id,p]));let found=0;for(const id of content.evidenceIds??[]){const p=passages.get(id);if(p){found++;evidence.append(el('blockquote',p.text));}}
+  if(!found)evidence.append(el('p','No original passage evidence is linked to this saved material yet.'));
+  panel.append(evidence);technical(panel,'Source PPF revision '+selected.story.sourceRevision+'; section revision '+s.revision+'; content SHA-256 '+s.contentSha256+'; original passage IDs '+(content.evidenceIds??[]).join(', '));return panel;
+ }
  function formSection(root,name,s){
-  const form=el('div'),state=s.content,contentIds=evidenceInput(form,state?.evidenceIds),fields=el('div');form.append(fields);if(['Characters','Wardrobe','Lookbook','World'].includes(name))form.append(contentIds.parentElement);
+  const form=el('div'),state=s.content,contentIds=evidenceInput(form,state?.evidenceIds),fields=el('div');form.append(fields);form.append(contentIds.closest('details'));
   let dirty=false;
   const change=()=>{dirty=true;const approve=form.querySelector('[data-separate-approve]');if(approve)approve.disabled=true;const c=form.querySelector('[data-separate-confirm]');if(c)c.checked=false;};
   form.addEventListener('input',change);form.addEventListener('change',change);
@@ -240,7 +255,7 @@ export function installSeparateWorkspace(api,sections,mapFactory,books,castingDr
    const keys=['name','age','description','backstory','relationships','motivation','voice'];
    const labels={name:'Character name',age:'Age',description:'Description',backstory:'Backstory',relationships:'Relationships',motivation:'Motivation',voice:'Dialogue and voice'};
    function add(x={id:crypto.randomUUID()},select=false){
-    const card=el('article');card.className='card';card.append(el('p','Stable character ID: '+x.id));
+    const card=el('article');card.className='card';technical(card,'Stable character ID: '+x.id);
     const item={id:x.id,card,inputs:Object.fromEntries(keys.map(k=>[k,labelInput(card,labels[k],x[k],!['name','age'].includes(k))]))};
     const tile=g.add(x.name||'New character','Portrait unavailable · '+sectionState(name).label,d=>{d.append(card);artworkDetail(d,'Characters',x.id,()=>!dirty);});artworkTile(tile,'Characters',x.id);item.tile=tile;const v=sectionState(name);if(v.color){const state=el('span',v.color==='yellow'?'Review':'Needs work');state.className='pp-tile-status';state.dataset.reviewState=v.color;tile.append(state);}records.push(item);
     item.inputs.name.addEventListener('input',()=>{tile.querySelector('strong').textContent=item.inputs.name.value||'New character';if(!tile.querySelector('.pp-design-thumb img'))tile.querySelector('.pp-design-thumb').textContent=(item.inputs.name.value||'New').slice(0,2).toUpperCase();});
@@ -254,11 +269,11 @@ export function installSeparateWorkspace(api,sections,mapFactory,books,castingDr
    const characters=selected.creative.sections.Characters.content?.profiles??[],looks=[],g=gallery(fields,'All characters');
    if(!characters.length)fields.append(el('p','Add the character profiles first; wardrobe uses the same stable character identities.'));
    for(const c of characters){
-    const prior=state?.looks?.find(x=>x.characterId===c.id),card=el('article');card.className='card';card.append(el('p','Stable character ID: '+c.id),el('p','Complete look'));
+    const prior=state?.looks?.find(x=>x.characterId===c.id),card=el('article');card.className='card';card.append(el('p','Complete look'));technical(card,'Stable character ID: '+c.id);
     const description=labelInput(card,'Wardrobe and appearance',prior?.description),variants=labelInput(card,'Scene and time variants',prior?.variants),props=labelInput(card,'Props and continuity',prior?.props);
     const include=el('input'),l=el('label','Include this character in wardrobe plan');include.type='checkbox';include.checked=!!prior;l.append(include);card.append(l);looks.push({c,include,description,variants,props});
     const tile=g.add(c.name,prior?'Authored look · artwork not verified':'Look not yet authored',d=>{const items=gallery(d,'All outfit items');const kind=[['Top',/shirt|blouse|top|sweater/i],['Bottom',/pants|trousers|skirt/i],['Jacket',/jacket|coat|blazer/i],['Shoes',/shoe|boot/i],['Belt',/belt/i],['Jewelry',/jewel|necklace|ring|earring/i],['Accessories',/accessor|hat|scarf|bag/i]];const lines=(prior?.description||'').split(/\r?\n/);
-     for(const [label,re] of kind){const notes=lines.filter(x=>re.test(x)),target=c.id+':'+label;const item=items.add(label,notes.length?'Mentioned in authored notes � image pending':'Not specified � image pending',x=>{x.append(el('p',notes.join('\n')||'No individual item identified.'));artworkDetail(x,'Wardrobe',target,()=>!dirty);});artworkTile(item,'Wardrobe',target);}
+     for(const [label,re] of kind){const notes=lines.filter(x=>re.test(x)),target=c.id+':'+label;const item=items.add(label,notes.length?'Mentioned in authored notes · image pending':'Not specified · image pending',x=>{x.append(el('p',notes.join('\n')||'No individual item identified.'));artworkDetail(x,'Wardrobe',target,()=>!dirty);});artworkTile(item,'Wardrobe',target);}
      d.append(card);artworkDetail(d,'Wardrobe',c.id+':Complete look',()=>!dirty);});artworkTile(tile,'Wardrobe',c.id+':Complete look');
    }
    build=()=>({looks:looks.filter(x=>x.include.checked||x.description.value.trim()).map(x=>({characterId:x.c.id,description:x.description.value,variants:x.variants.value,props:x.props.value})),evidenceIds:readIds(contentIds)});
@@ -276,7 +291,8 @@ export function installSeparateWorkspace(api,sections,mapFactory,books,castingDr
    const footer=el('div'),check=el('input'),l=el('label','I approve the current exact saved section, not unsaved edits.');check.type='checkbox';check.dataset.separateConfirm='true';l.append(check);
    const approveBtn=button('Approve exact saved revision',()=>{if(check.checked&&!dirty)void mutation(name,'approve',null)});approveBtn.dataset.separateApprove='true';approveBtn.disabled=true;check.addEventListener('input',e=>e.stopPropagation());check.addEventListener('change',e=>{e.stopPropagation();approveBtn.disabled=!check.checked||dirty||!['draft','needs-work'].includes(s.status);});
    const reason=labelInput(footer,'Reason further work is needed','',false);reason.addEventListener('input',e=>e.stopPropagation());reason.addEventListener('change',e=>e.stopPropagation());
-   footer.append(l,approveBtn,button('Mark saved section as needs work',()=>{if(reason.value.trim())void mutation(name,'needs-work',null,reason.value.trim());}));
+   if(['draft','needs-work'].includes(s.status)){const review=reviewMaterial(name,s);review.append(l,approveBtn);if(['Characters','Wardrobe','Lookbook','World'].includes(name)){const d=el('details');d.append(el('summary','Review saved '+name+' · revision '+s.revision),review);form.append(d);}else form.prepend(review);}
+   footer.append(button('Mark saved section as needs work',()=>{if(reason.value.trim())void mutation(name,'needs-work',null,reason.value.trim());}));
    form.append(footer);
   }
   root.append(form);
@@ -313,7 +329,7 @@ export function installSeparateWorkspace(api,sections,mapFactory,books,castingDr
   head.append(headline,banner,...(!route.startsWith('Control')?[statusIndicator(route)]:[]),state,button('Refresh saved workspace',refresh),button('Return to Library',()=>api.library()),button('Leave separate story',()=>{clear();api.library()}));
   const root=el('section');screen.replaceChildren(head,root);
   if(route==='StoryMap'){
-   map=mapFactory(books,{current:snapshot,select:mapSelect,render,lesson});root.innerHTML=map.render(snapshot(),mapScope);map.mount(root,snapshot(),mapScope);
+   map=mapFactory(books,{current:snapshot,select:mapSelect,render,lesson});root.innerHTML=map.render(snapshot(),mapScope);map.mount(root,snapshot(),mapScope);const reviews=el('section');reviews.className='card';const pending=sections.filter(n=>sectionState(n).color==='yellow');const blocked=sections.filter(n=>sectionState(n).color==='red');if(pending.length){reviews.append(el('h2','Ready for review'));for(const n of pending){const item=button(n+' · revision '+selected.creative.sections[n].revision,()=>{show(n);const card=screen.querySelector('[data-pp-review-card]');if(card){if(card.parentElement.tagName==='DETAILS')card.parentElement.open=true;card.querySelector('h2')?.focus();}});item.title=sectionState(n).label;reviews.append(item);}}if(blocked.length){const more=el('details');more.append(el('summary','Needs work ('+blocked.length+')'));for(const n of blocked)more.append(button(n+' · '+sectionState(n).label,()=>show(n)));reviews.append(more);}if(pending.length||blocked.length)root.prepend(reviews);
   }else if(route==='ControlApprovals'||route==='ControlAudit'){
    root.append(el('h2','Current creative section evidence'));
    for(const name of sections){const s=selected.creative.sections[name],v=sectionState(name),b=button(name+' · '+v.label+(s.revision?' · revision '+s.revision:''),()=>show(name));root.append(b);}

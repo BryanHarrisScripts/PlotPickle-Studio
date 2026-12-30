@@ -55,7 +55,7 @@ test('native tools registered and template has single separate source path with 
  assert.equal(all.find(x=>x.name==='studio_save_separate_story_intake').inputSchema.properties.confirmed.const,true);
  const uri=all.find(x=>x.name==='open_studio_home')._meta.ui.resourceUri;
  const html=(await rpc(env,'resources/read',{uri})).body.result.contents[0].text;
- for(const str of ['Save separate new story','Open separate story','Refresh separate stories','Save draft for review','Approve exact saved revision','Selected separate story'])assert.ok(html.includes(str),str);
+ for(const str of ['Save separate new story','Resume story','Refresh separate stories','Save draft for review','Approve exact saved revision','Selected separate story'])assert.ok(html.includes(str),str);
 });
 
 test('actual MCP worker edits and approves exact separate content under historical interrupted guard',async()=>{
