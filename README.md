@@ -59,7 +59,7 @@ Studio also updates dialogue and long-form coaching, portable continuity checkpo
 
 **Voices in ChatGPT.** Scratch and Final Voices prepare an editable, unsent Sound prompt for a selected mini-block. Check the lines before sending. Separate-story stock casting prepares an unsent source-pinned role handoff; native catalogue search, official preview and assignment persistence are unavailable. Existing recordings remain available. [Read the 3.1.27 release guide](releases/3.1.27-preview/README.md). Control includes the interactive shared Knowledge Graph and consistent compact navigation icons. Learn includes the original-score, link-only screenplay scoreboard. Other Control capabilities remain planned. The earlier 3.1.16 candidate was not published.
 
-**PlotPickle Studio 3.1.27** is the developer-preview version. Remote service deployment is independently verified. Use the authorized native app in ChatGPT. The [website](https://plotpickle.com/) offers the published files. Installing a portable package does not upgrade the remote service.
+**PlotPickle Studio 3.1.27** is the current service version. Use the authorized native app in ChatGPT. The [website](https://plotpickle.com/) offers the published files. Installing a portable package does not upgrade the remote service.
 
 The [developer preview](#public-downloads) retains cinematic shot and sequence review and **Motion → Revise clip**, which prepares an editable prompt. You choose whether to send it. Downloading a ZIP does not update your existing private installation.
 
