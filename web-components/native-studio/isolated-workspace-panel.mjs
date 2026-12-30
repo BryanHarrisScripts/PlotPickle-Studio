@@ -16,6 +16,7 @@ export function installSeparateWorkspace(api,sections,mapFactory,books,castingDr
  function sectionState(name){
   const displayed=name;if(name==='StoryMap')name='Structure';
   const s=selected?.creative.sections[name];
+  if(['ScratchVoices','Voices'].includes(name))return {color:'red',label:selected?.creative.sections.Characters.content?.profiles?.length?'Review or attach each character audition; direct Sound generation runs in ChatGPT.':'Save the character profiles before voice casting.'};
   if(unresolved.has(name)||unresolved.has('*'))return {color:'red',label:unresolved.get(name)||unresolved.get('*')};
   if(approved(s)){
    const incomplete={StoryMap:'Approved structure notes; source map adoption not yet verified',Screenplay:'Working text approved; original screenplay adoption unqualified',Characters:'Text approved; character visual references not verified',Wardrobe:'Wardrobe plan approved; look references not verified',Lookbook:'Lookbook plan approved; pictures not verified',World:'World plan approved; reference images not verified',Storyboard:'Shot plan approved; no verified storyboard media'};
