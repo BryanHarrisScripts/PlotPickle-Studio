@@ -96,8 +96,8 @@ export function installSeparateWorkspace(api,sections,mapFactory,books,castingDr
  }
  // Existing private image bytes only. Per-render scope prevents stale asynchronous
  // thumbnails from appearing in another selected story. No external image URLs.
- let designEpoch=0,designInventory=null,designCache=new Map(),designUrls=new Set();
- function resetDesignImages(){designEpoch++;designInventory=null;designCache.clear();for(const u of designUrls)URL.revokeObjectURL(u);designUrls.clear();}
+ let designEpoch=0,designInventory=null,designCache=new Map();
+ function resetDesignImages(){designEpoch++;designInventory=null;designCache.clear();}
  function designPin(){return {...sourcePin(),expectedWorkspaceRevision:selected.creative.revision};}
  const sameDesign=(r,p)=>Object.keys(p).every(k=>r?.source?.[k]===p[k])&&r.legacyProjectModified===false&&r.legacyFenceModified===false&&r.nativePpfModified===false&&r.creatorApprovalAdded===false;
  const bytesHash=async b=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',b)),x=>x.toString(16).padStart(2,'0')).join('');
@@ -108,7 +108,7 @@ export function installSeparateWorkspace(api,sections,mapFactory,books,castingDr
    const r=await call('studio_read_separate_design_reference',{...p,section:row.section,target:row.target,sha256:row.sha256}),x=r.reference;
    if(!active()||!sameDesign(r,p)||r.originalBytesVerified!==true||!x||!['section','target','sha256','mime','bytes','name','width','height'].every(k=>x[k]===row[k])||!['image/png','image/jpeg','image/webp'].includes(x.mime)||!hex(x.sha256)||typeof x.base64!=='string'||x.base64.length>5592412)throw Error('Image source or verification mismatch');
    const b=Uint8Array.from(atob(x.base64),c=>c.charCodeAt(0));if(b.length!==x.bytes||await bytesHash(b)!==x.sha256||!active())throw Error('Image fingerprint changed');
-   const u=URL.createObjectURL(new Blob([b],{type:x.mime}));designUrls.add(u);return u;
+   return 'data:'+x.mime+';base64,'+x.base64;
   })());return designCache.get(k);
  }
  async function verifiedImage(row,p,active){
