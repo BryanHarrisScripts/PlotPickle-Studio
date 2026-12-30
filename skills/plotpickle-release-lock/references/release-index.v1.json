@@ -1,6 +1,6 @@
 {
   "schema": "plotpickle.engineering.release-index.v1",
-  "currentVersion": "3.1.17",
+  "currentVersion": "3.1.18",
   "storagePolicy": {
     "customArchivesPerRelease": 0,
     "bundlePrivateProjectAssets": false,
@@ -3343,6 +3343,70 @@
         }
       },
       "recordDigest": "22883de9ab0b5cc73817b3be109342f2d2d6dab37b1cdd4155506517bb114eab"
+    },
+    {
+      "surfaceLockRefs": [
+        "PP-SKIN-V2-HOME-LOCK-2026-12-11-02",
+        "PP-SKIN-V1-STORYBOARD-APPROVAL-2026-11-09-01"
+      ],
+      "patternRefs": [
+        "skills/plotpickle-release-lock/references/system-health.md",
+        "skills/plotpickle-skin-v1/SKILL.md",
+        "skills/plotpickle-studio/references/native-studio-v3.md",
+        "skills/plotpickle-studio-design/references/loaded-story-design.md",
+        "web-components/native-studio/story-intake.mjs",
+        "web-components/native-studio/library-display-preferences.mjs",
+        "web-components/native-studio/studio-design-overlay.mjs",
+        "web-components/native-studio/integrated-learn-overlay.mjs",
+        "web-components/native-studio/learn-action.mjs",
+        "web-components/native-studio/knowledge-retrieval.mjs",
+        "web-components/native-studio/control-shell.mjs",
+        "web-components/native-studio/persistent-navigation.mjs",
+        "web-components/native-studio/control-graph.mjs"
+      ],
+      "inventionRefs": [],
+      "patentFilingRefs": [],
+      "version": "3.1.18",
+      "state": "LOCKED",
+      "checks": {
+        "unit": true,
+        "integration": true,
+        "preservation": true
+      },
+      "sourceFingerprint": "6cd2113b3d690d5abac4cc4ab8df3cfa7f35daae2197d88f94171750b96e06cf",
+      "testedPanelSha256": "b54f7b5425495ea0c1df01511cad13d73761da18a926f8fea5ebababc5721843",
+      "change": "#303 compact one-line navigation and actual interactive read-only shared PickleGraph via Control; no story or project writes.",
+      "ownerReleaseApproval": true,
+      "rollbackRef": "Studio v46 1c45c8623ecd43dffabf46efe659aee898de9149; verified sha256 cff7673dfc46617d0f20d81c9e8fb87d223f508bfe2fc310b33c7f7929b682da; marketing v231 c047f05bde2c5505cdc9135127ebb91af1dd91aa; installed 3.1.17.",
+      "deploymentVerified": false,
+      "evidence": "Owner release approval after checks. Tested d1cadfd3a8445d9db9750dab100a6cd2a1a758f8. 135 native tests and 12 staged host tests passed; isolated Chrome fictional navigation/Graph retrieval verified; hosted private QA v118 readback passed. Actual current device acceptance pending.",
+      "acceptance": {
+        "browser": {
+          "status": "Unverified",
+          "expected": "Verify 3.1.18 compact navigation and Control Graph, inspect source and no auto-write. Physical device verification separate."
+        },
+        "desktop": {
+          "status": "Unverified",
+          "expected": "Verify 3.1.18 compact navigation and Control Graph, inspect source and no auto-write. Physical device verification separate."
+        },
+        "mobile": {
+          "status": "Unverified",
+          "expected": "Verify 3.1.18 compact navigation and Control Graph, inspect source and no auto-write. Physical device verification separate."
+        },
+        "learn": {
+          "status": "Unverified",
+          "expected": "Preserved 68 studies, 116 lessons and 17 topics, 340 records and 339 distinct."
+        },
+        "distribution": {
+          "status": "Unverified",
+          "expected": "Merged release source, public tag, four exact assets, website and README."
+        },
+        "identity": {
+          "status": "Unverified",
+          "expected": "Same existing app/plugin and audience; original projects, registry and media unchanged."
+        }
+      },
+      "recordDigest": "d6ccb6272e0049dbfc3084235874f0235fe21e3b52fd1f6c78658a9965638b25"
     }
   ]
 }

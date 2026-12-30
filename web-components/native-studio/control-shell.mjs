@@ -14,7 +14,7 @@ export const controlGroups=[
   ['Camera','PickleLens','Compare framing, lens, movement and lighting with the creative intent.'],
   ['Grade','PickleGrade','Identify color differences and picture artifacts for the edit.'],
   ['AudioMix','PickleMix','Review dialogue, Foley, ambience, original music and mix specifications.'],
-  ['Graph','PickleGraph','Trace which craft references were retrieved, reviewed or applied. Explore references in Learn.']]],
+  ['Graph','PickleGraph','Explore shared craft resources and their source-backed relationships; retrieval does not establish application.']]],
  ['Delivery',[
   ['Rights','PickleClear','Check documented use permissions and unresolved restrictions.'],
   ['Provenance','PickleTrace','Review origins, licences and available watermark evidence.'],
@@ -22,13 +22,13 @@ export const controlGroups=[
   ['Credits','PickleCredit','Review creator and third-party attribution.'],
   ['Export','PickleReady','Review delivery blockers before using Export in Workspace.']]]
 ];
-export function installControl(groups,labels,busy){
+export function installControl(groups,labels,busy,mountGraph){
  const by=id=>document.getElementById(id);
  const button=id=>document.querySelector('[data-pp-nav-group="'+id+'"]');
  const rail=by('ppControlBody'),screen=by('ppControlScreen'),work=screen.parentNode;
  const entries=new Map(),buttons=new Map();
  const text=(tag,value)=>{const n=document.createElement(tag);n.textContent=value;return n};
- let route='ControlAudit',showing=false,previous=null,selected=null;
+ let route='ControlAudit',showing=false,previous=null,selected=null,graphDispose=null;
  const showGroup=(key,open)=>{
   const b=button(key);b.setAttribute('aria-expanded',String(open));
   by(b.getAttribute('aria-controls')).hidden=!open;
@@ -46,15 +46,15 @@ export function installControl(groups,labels,busy){
   }else rail.append(box);
   for(const [title,label,purpose] of items){
    const id='Control'+title,b=text('button',title);
-   b.type='button';b.dataset.control=id;b.append(text('small',label));
-   b.setAttribute('aria-label',title+' \u00b7 '+label);
+   b.type='button';b.dataset.control=id;
+   b.setAttribute('aria-label',title);b.setAttribute('aria-description',label);
    entries.set(id,{title,label,purpose,group});buttons.set(id,b);box.append(b);
   }
  }
  for(const b of by('storyNav').querySelectorAll('[data-view]')){
   const id=b.dataset.view,title=id==='ScratchVoices'?'Voices':id;
   const span=b.querySelector('span');span.textContent=title;
-  span.append(text('small',labels[id]));b.setAttribute('aria-label',title+' \u00b7 '+labels[id]);
+  b.setAttribute('aria-label',title);b.setAttribute('aria-description',labels[id]+(id==='ScratchVoices'?' — Make':id==='Voices'?' — Edit':''));
  }
  function status(){
   const s=by('ppWorkspaceStatus').textContent;
@@ -71,7 +71,17 @@ export function installControl(groups,labels,busy){
  }
  function paint(focus){
   const {title,label,purpose}=entries.get(route);
-  screen.replaceChildren(text('p','Control'),text('h1',title),text('p',label),text('p',status()),text('p',purpose),text('strong','Planned \u2014 not yet available.'));
+  if(route==='ControlGraph'&&typeof mountGraph==='function'){
+   if(!screen.querySelector('[data-control-graph-host]')){
+    if(graphDispose)graphDispose();
+    const host=text('div','');host.dataset.controlGraphHost='';
+    screen.replaceChildren(text('p','Control'),text('h1',title),text('p',label),host);
+    graphDispose=mountGraph(host);
+   }
+  }else{
+   if(graphDispose){graphDispose();graphDispose=null}
+   screen.replaceChildren(text('p','Control'),text('h1',title),text('p',label),text('p',status()),text('p',purpose),text('strong','Planned \u2014 not yet available.'));
+  }
   screen.dataset.route=route;
   for(const [id,b] of buttons)b.setAttribute('aria-current',String(id===route));
   mark();if(focus)screen.focus();
@@ -91,7 +101,7 @@ export function installControl(groups,labels,busy){
  }
  function leave(target){
   if(showing){
-   work.classList.remove('pp-in-control');screen.hidden=true;screen.replaceChildren();showing=false;
+   if(graphDispose){graphDispose();graphDispose=null}work.classList.remove('pp-in-control');screen.hidden=true;screen.replaceChildren();showing=false;
    showGroup('Control',false);
    ['Studio','Workspace'].forEach((k,i)=>showGroup(k,k===target||(!target&&previous[i])));
    for(const b of buttons.values())b.removeAttribute('aria-current');
