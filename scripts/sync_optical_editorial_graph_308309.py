@@ -1,0 +1,48 @@
+"""Replay #308/#309 graph additions from the exact 3.1.25 baseline; preserve original relationships."""
+import argparse,hashlib,json,subprocess
+from pathlib import Path
+ROOT=Path(__file__).resolve().parents[1];OUT=ROOT/'web-components/native-studio/knowledge-data.mjs'
+BASE='c39da86574595b5d9fe4cb29d287c609f25a53ec';PIN='c7ee4c0750e26f08a222f3f1e6605e6a9513ab11';PREFIX='export default ';TOPIC='skills/plotpickle-creative/data/learn/writing-craft-lab.json'
+SKILLS=['plotpickle-creative','plotpickle-cinematographer','plotpickle-director','plotpickle-continuity','plotpickle-creative-editor','plotpickle-creative-reviewer','plotpickle-animation-motion-v1','plotpickle-elara','plotpickle-writer']
+LINKS=[
+('perspective','screen-evidence-lab','Optional PickleLens: Distance, framing and the point of attention',['optical perspective','camera distance','focal length and perspective','capture format'],'Compare viewpoint, field of view, format and framing; distinguish proposed optics from measured metadata.'),
+('motion','screen-evidence-lab','Optional PickleLens: Distance, framing and the point of attention',['motivated camera movement','focus reveal','focus timing'],'Choose a viewpoint, camera movement, attention and focus in/out with a stationary alternative.'),
+('visual','screen-evidence-lab','Optional PickleGrade: Motivated light, optical texture and continuity',['optical texture','double grade','motivated lighting and grade','neutral finish'],'Compare untreated source with intended optical/colour treatment; check readability, order and continuity.'),
+('performance','dialogue-breath-test-lab','Optional PickleCrew: Intention, observable behavior and inference',['observable behavior','playable objective','action and inference','same action different motive'],'Compare playable objective, visible/audible action, consequence and plausible audience inference without diagnosing emotion.'),
+('editing','revision-loss-test-lab','Optional PickleCut: Exact frame decisions without changing originals',['frame-addressable edit','frame interval','exact frame decision','reaction cut'],'Source-pinned half-open frame ranges, candidate vs verified output, protect other tracks and creator approval.')]
+def gitfile(commit,p):return subprocess.check_output(['git','-C',str(ROOT),'show',commit+':'+p])
+def sync(check=False):
+ orig=gitfile(BASE,OUT.relative_to(ROOT).as_posix()).decode('utf8');assert orig.startswith(PREFIX);g=json.loads(orig[len(PREFIX):].strip().removesuffix(';'))
+ nodes={x['id']:x for x in g['nodes']};t=json.loads(gitfile(PIN,TOPIC))
+ changed=[TOPIC]+[f'skills/{s}/SKILL.md' for s in SKILLS];pins={p:hashlib.sha256(gitfile(PIN,p)).hexdigest() for p in changed}
+ for p,h in pins.items():
+  assert (ROOT/p).read_bytes()==gitfile(PIN,p),p
+  assert p in g['sources'],p
+  g['sources'][p]['sha256']=h;g['sources'][p]['url']='https://github.com/BryanHarrisScripts/PlotPickle-Studio/blob/'+PIN+'/'+p
+ def refresh(v):
+  if isinstance(v,dict):
+   if v.get('path') in pins and 'sha256' in v:v['sha256']=pins[v['path']]
+   for a in v.values():refresh(a)
+  elif isinstance(v,list):
+   for a in v:refresh(a)
+ refresh(g['nodes']);refresh(g['edges'])
+ g['commit']=PIN;g['pluginVersion']='3.1.25'
+ for concept,lid,heading,aliases,reason in LINKS:
+  c=nodes['concept:'+concept];l=nodes['lesson:'+lid]
+  for a in aliases:
+   if a not in c['aliases']:c['aliases'].append(a)
+  li=next(i for i,v in enumerate(t['lessons']) if v['id']==lid);si=next(i for i,v in enumerate(t['lessons'][li]['sections']) if v['heading']==heading)
+  key=(c['id'],l['id'],'RECOMMENDS_LESSON')
+  hits=[e for e in g['edges'] if (e['from'],e['to'],e['type'])==key];assert len(hits)<=1
+  e={'from':key[0],'to':key[1],'type':key[2],'status':'proposed-original-mapping','reason':reason,'matchAliases':aliases,'source':{'path':TOPIC,'sha256':pins[TOPIC],'locator':f'/lessons/{li}/sections/{si}'}}
+  if hits:
+   previous=hits[0];assert previous.get('matchAliases') in ([],None),'Would replace earlier targeted alias evidence'
+   e['reason']=previous['reason']+' '+reason
+   g['edges'][g['edges'].index(previous)]=e
+  else:g['edges'].append(e)
+ g['coverage']['edgeCount']=len(g['edges']);b=(PREFIX+json.dumps(g,ensure_ascii=False,sort_keys=True,separators=(',',':'))+';\n').encode()
+ if check:assert OUT.read_bytes()==b,'Optical/editorial graph drift'
+ else:OUT.write_bytes(b)
+ print('Five contextual graph paths, exact prior relationship preservation and original source pins checked.')
+if __name__=='__main__':
+ p=argparse.ArgumentParser();p.add_argument('--check',action='store_true');sync(p.parse_args().check)

@@ -9,7 +9,7 @@ const byid=new Map(g.nodes.map(x=>[x.id,x]));
 const q=(query,stage=null)=>selectKnowledge(g,{query,stage});
 const nums=r=>r.groups.lesson.map(x=>x.number);
 const ids=r=>Object.values(r.groups).flat().map(x=>x.id);
-test('canonical exact inventory 116 lessons 17 topics 51 skills 84 studies',()=>{assert.equal(g.coverage.actual.lesson,116);assert.equal(g.coverage.actual.topic,17);assert.equal(g.coverage.actual.skill,51);assert.equal(g.coverage.actual.study,84);assert.equal(g.pluginVersion,'3.1.23');assert.equal(g.coverage.actual.catalogue,340);assert.equal(g.coverage.distinctCatalogueBlobs,339);assert.equal(byid.size,g.nodes.length)});
+test('canonical exact inventory 116 lessons 17 topics 51 skills 84 studies',()=>{assert.equal(g.coverage.actual.lesson,116);assert.equal(g.coverage.actual.topic,17);assert.equal(g.coverage.actual.skill,51);assert.equal(g.coverage.actual.study,84);assert.equal(g.pluginVersion,'3.1.25');assert.equal(g.coverage.actual.catalogue,340);assert.equal(g.coverage.distinctCatalogueBlobs,339);assert.equal(byid.size,g.nodes.length)});
 test('all 24 exact book and block links resolve to real canonical lessons; book is planned',()=>{assert.equal(g.books.length,24);for(let i=0;i<24;i++){let x=g.books[i];assert.equal(byid.get(x.id).block,i+1);assert.equal(byid.get(x.id).act,Math.ceil((i+1)/6));assert.match(byid.get(x.id).state,/planned/);assert.equal(byid.get(x.lesson).type,'lesson')}});
 test('every edge resolves to two recorded nodes; canonical resource source hashes match',()=>{for(const e of g.edges){assert.ok(byid.has(e.from)&&byid.has(e.to));if(e.source.path)assert.equal(e.source.sha256,g.sources[e.source.path]?.sha256);assert.ok(e.status)}for(const n of g.nodes.filter(x=>x.source))assert.equal(n.source.sha256,g.sources[n.source.path]?.sha256)});
 test('all lessons and skills have associated concepts without changing canonical content',()=>{assert.deepEqual(g.coverage.conceptCoverage.lesson,116);assert.deepEqual(g.coverage.conceptCoverage.skill,51);assert.equal(g.coverage.sourceReferenceCount,162)});
@@ -42,6 +42,6 @@ test('Learn control text remains valid UTF-8 and shared source retains exact pro
  const ui=decode('./integrated-learn-overlay.mjs');
  assert.ok(ui.includes('Finding references'+String.fromCodePoint(8230)));
  const raw=decode('./knowledge-data.mjs').slice('export default '.length);
- assert.equal(createHash('sha256').update(raw.trimEnd()+'\r\n').digest('hex'),'ae6c5b980ce9fc4af54e8ab55c14c741e66ba138e5f0a40286b0eb6723858590');
+ assert.equal(createHash('sha256').update(raw.trimEnd()+'\r\n').digest('hex'),'cc0a994a7503816ceb6b899f16fff08ff811e18e17b05d90ac04e8af5e2b5636');
  assert.doesNotMatch(raw,/libfile_|owner-private|chatgpt.com\/library/i);
 });
