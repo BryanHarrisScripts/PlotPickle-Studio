@@ -1,6 +1,6 @@
 {
   "schema": "plotpickle.engineering.release-index.v1",
-  "currentVersion": "3.1.21",
+  "currentVersion": "3.1.22",
   "storagePolicy": {
     "customArchivesPerRelease": 0,
     "bundlePrivateProjectAssets": false,
@@ -3612,6 +3612,77 @@
         }
       },
       "recordDigest": "d3cda94e898ba8adbce958d72ba5279f0188d9b8d46c0e1fbfbba71376ec5424"
+    },
+    {
+      "surfaceLockRefs": [
+        "PP-SKIN-V2-HOME-LOCK-2026-12-11-02",
+        "PP-SKIN-V1-STORYBOARD-APPROVAL-2026-11-09-01"
+      ],
+      "patternRefs": [
+        "skills/plotpickle-release-lock/references/system-health.md",
+        "skills/plotpickle-skin-v1/SKILL.md",
+        "skills/plotpickle-studio/references/native-studio-v3.md",
+        "skills/plotpickle-studio-design/references/loaded-story-design.md",
+        "web-components/native-studio/story-intake.mjs",
+        "web-components/native-studio/library-display-preferences.mjs",
+        "web-components/native-studio/studio-design-overlay.mjs",
+        "web-components/native-studio/integrated-learn-overlay.mjs",
+        "web-components/native-studio/learn-action.mjs",
+        "web-components/native-studio/knowledge-retrieval.mjs",
+        "web-components/native-studio/control-shell.mjs",
+        "web-components/native-studio/persistent-navigation.mjs",
+        "web-components/native-studio/control-graph.mjs",
+        "web-components/native-studio/screenplay-scoreboard.mjs",
+        "web-components/native-studio/screenplay-scoreboard-data.mjs",
+        "web-components/native-studio/native-sound-handoff.mjs",
+        "scripts/stage_chatgpt_sound_252.py",
+        "web-components/native-studio/knowledge-data.mjs",
+        "skills/plotpickle-creative/references/overnight-benchmark-2026-12-30.md",
+        "scripts/test_overnight_benchmark_20261230.mjs"
+      ],
+      "inventionRefs": [],
+      "patentFilingRefs": [],
+      "version": "3.1.22",
+      "state": "LOCKED",
+      "checks": {
+        "unit": true,
+        "integration": true,
+        "preservation": true
+      },
+      "sourceFingerprint": "e61838bba48bdd571fafda2047e129aa931e9b78581bb222c0bb693e1e595de9",
+      "testedPanelSha256": "713f439f7815c7d314f10a8e6bc33374989afed4b4e815c1b4c3063739f2f580",
+      "change": "#307: Graph directly below Audit; preserve exactly 17 route IDs, icon geometry and active story context, add honest planned destination descriptions. Existing interactive graph and 84-study archive unchanged.",
+      "ownerReleaseApproval": true,
+      "rollbackRef": "Live 3.1.21 Studio Site v50 commit 8f2724ae85bc3bd440cb217de3770a83563cee41, website v235 and installed plugin 3.1.21; published release hashes verified.",
+      "deploymentVerified": false,
+      "evidence": "Owner approved sequential 3.1.22 production after checks. Tested 8dd26d6ebe08a46540e059951ca5ec6e19791e61 (source b104ade). 146 source and 11 hosted tests. Signed-in owner-private v128 actual native panel, all 20 checks, all 17 Control destinations and descriptive placeholders checked without a story, Graph source retrieval returned Cmon Cmon and Capernaum, fictional selected story context updates in Graph and Locks; no real project writes or task executions.",
+      "acceptance": {
+        "browser": {
+          "status": "Unverified",
+          "expected": "3.1.22 actual Control menu, all seventeen routes, Graph direct under Audit and title/purpose/planned status; active story context intact."
+        },
+        "desktop": {
+          "status": "Unverified",
+          "expected": "3.1.22 Control compact route layout and Graph."
+        },
+        "mobile": {
+          "status": "Unverified",
+          "expected": "3.1.22 responsive Control rail and content."
+        },
+        "learn": {
+          "status": "Unverified",
+          "expected": "Preserve 84 studies, 116 lessons, 51 skills, 17 topics and 340 catalogue records."
+        },
+        "distribution": {
+          "status": "Unverified",
+          "expected": "Merged release source, public tag, four exact assets, website and README."
+        },
+        "identity": {
+          "status": "Unverified",
+          "expected": "Existing app/plugin and access unchanged; no project, registry or media changes."
+        }
+      },
+      "recordDigest": "27a944c0cd0d192c914b6b31df94fe04bb65cd68315ee27eb33e4219a8b8351e"
     }
   ]
 }
