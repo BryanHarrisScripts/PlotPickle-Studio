@@ -50,3 +50,6 @@ For a requested second-viewing/presentation-order review, compare source-linked 
 ## Optional Long Monologue Lab (#287)
 
 For an explicit monologue editing question, compare a held moment and a motivated listener reaction from the same authorized source as unsaved paper alternatives. Verify actual speaking and elapsed time, pause and cue bounds only from authorized playback, not word count or clip metadata. See [Long Monologue Lab](../plotpickle-creative/references/long-monologue-lab.md). Critique and coaching remain read-only; no automatic rewrite, Save, Lock, media generation, project changes or spend.
+
+## Optional optical and editorial decision practice (#308/#309)
+When the creator asks for a camera, light, grade, performance or edit decision, use [Optical, performance and editorial craft](../plotpickle-creative/references/optical-editorial.md) and existing Learn #105/#107/#109. Pin exact source; distinguish observable evidence from motivation and proposed from measured settings or verified output. Compare one alternative, preserve continuity, unchanged assets and creator approval. Read-only coaching by default; no implicit editing, rendering, save or paid provider.

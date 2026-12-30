@@ -54,3 +54,6 @@ For an explicit long monologue, map changing question, evidence, tactic, persona
 
 ### Originality and dramatic inference
 For an explicit craft review of generic choices, fair revelation or less predictable but earned outcomes, apply [Dramatic inference and originality](../plotpickle-creative/references/dramatic-inference.md). Preserve source, distinct voice and creator authority; alternatives only when requested.
+
+## Optional optical and editorial decision practice (#308/#309)
+When the creator asks for a camera, light, grade, performance or edit decision, use [Optical, performance and editorial craft](../plotpickle-creative/references/optical-editorial.md) and existing Learn #105/#107/#109. Pin exact source; distinguish observable evidence from motivation and proposed from measured settings or verified output. Compare one alternative, preserve continuity, unchanged assets and creator approval. Read-only coaching by default; no implicit editing, rendering, save or paid provider.

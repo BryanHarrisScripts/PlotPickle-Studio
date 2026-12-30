@@ -24,7 +24,7 @@ test('exact existing curricula and counts preserved; one original new optional s
  assert.deepEqual(LONG_MONOLOGUE_LABS,{'dialogue/dialogue-speech-silence-action':section(l69)[0]});
  assert.deepEqual(INTEGRATED_LEARN_TOPICS.find(t=>t.topic.id==='writing-craft-lab'),craft);
  for(const [lesson,old] of [[l69,'357fef5a5b9e6081fd5bf072b27c0c51676a8fdf366781025c07c90bc628b5df'],[l107,'7ad0bb0663e99685b09502171d92794bd082c8f995bd1d528dc8cd56d09a2a67']]){
-  const priorSections=lesson.sections.filter(s=>s.heading!==heading).map(s=>s.heading.startsWith("Optional overnight practice:")&&lesson.number===107?{...s,paragraphs:[s.paragraphs[0].split(" Fifth benchmark refinement:")[0],s.paragraphs[1].split(" Second exercise:")[0]]}:s); assert.equal(sha(JSON.stringify({...lesson,sections:priorSections})),old);
+  const added=json(data+'optical-editorial-practice.v1.json').sections.filter(x=>x.number===lesson.number);for(const x of added)assert.deepEqual(lesson.sections.filter(s=>s.heading===x.section.heading),[x.section]);const priorSections=lesson.sections.filter(s=>s.heading!==heading&&!added.some(x=>x.section.heading===s.heading)).map(s=>s.heading.startsWith("Optional overnight practice:")&&lesson.number===107?{...s,paragraphs:[s.paragraphs[0].split(" Fifth benchmark refinement:")[0],s.paragraphs[1].split(" Second exercise:")[0]]}:s); assert.equal(sha(JSON.stringify({...lesson,sections:priorSections})),old);
  }
  const idx=json(data+'curriculum-index.json'),manifest=json(data+'curriculum-package-manifest.json');
  assert.deepEqual([idx.lessonCount,idx.topicCount,idx.sourceCount],[116,17,162]);

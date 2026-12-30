@@ -1,0 +1,16 @@
+# Original optical, performance and editorial craft (#308/#309)
+
+Use existing Learn #105 (Visual Lab), #107 (Performance Lab) and #109 (Revision Lab) for the four optional supplements. Related foundations: #17 Lookbook, #95 planned motion, #97 editorial rhythm, #100 stage/check a shot, #62 relationships, #69 speech and action. The corresponding 24-book references are Books 04, 05, 08, 09, 13, 15–17, 19–21 and 24. No new topic or tool.
+
+## One source-linked decision at a time
+- Pin the exact story/revision, selected scene or bounded frame interval and verified original media if available. A coach may work with a fictional or source-text-only exercise; never fabricate media evidence.
+- State desired viewer knowledge/emotion. Independently choose camera position/perspective, angle of view, composition and format/crop, focus intent and motivated movement. Consider a still alternative. Actual optics and exposure are unknown unless observed/verified.
+- Separate lookbook intention, per-shot exposure/colour and spatial/temporal texture; compare an untreated source and proposed finish, protect readability and continuity, avoid duplicate treatments.
+- Translate a motivation into an actionable choice, observable action, consequence and possible inference. Consider two plausible readings of the same gesture. Direct dialogue and narration remain valid creative choices.
+- Record source, exact project/revision, timeline range [in,out), source offset, track and actual media hash when present; frame rate, approval state and targeted fields. Distinguish hypothetical planned settings, approved originals, candidate edits, and independently verified exported media. Reject negative/invalid or stale spans. Preserve the other tracks and source bytes. An unsent comparison is not a saved or locked edit. Review actual frame/audio evidence if available and clearly identify unknowns.
+- Compare one meaningful alternative and ask the creator one useful question. Use Control → Camera (PickleLens), Grade (PickleGrade), or existing Editor (PickleCut) only for capabilities they actually support; other production coordination remains planned. No automatic editing, render, approval, paid provider, asset replacement or unsupported measurement. Actual historical recovery remains #292, audio QA #315, and creative milestone execution #251.
+- Retrieve relevant graph source IDs, record what was actually consulted and how it informed the decision. Do not claim retrieval equals application.
+
+Original practice examples A–F are in `../data/optical-editorial-practice.v1.json`. The final example is a 24fps frame-range exercise only; the 72 source frames may be compared as [0,48) and [24,72), each 48 frames. No real render or media has been created.
+
+Research acknowledgements: STAGES AI Lens Lab (public repo and manual, general optics and finishing ideas, no code, media, presets, named simulations or text copied); OpenFilm public project (general frame-addressable editorial workflow ideas, no code or asset adoption); @Outstanding.Screenplays (owner-supplied reference; observable behavior teaching inspiration only, original examples, no post wording or chart copied). No endorsement or asset licence claim. 

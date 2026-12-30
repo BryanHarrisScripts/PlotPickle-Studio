@@ -46,3 +46,6 @@ For optional PickleLens composition and perspective coaching, use [original comp
 ## Optional second-viewing practice (#286)
 
 For a requested second-viewing or recontextualized visual, distinguish source-observed action, alternative framing and an evidenced later interpretation. Compare a hold and a motivated reveal without claiming imagery or rendered behavior exists. See [The Art of the Second Viewing](../plotpickle-creative/references/second-viewing.md). Critique and coaching remain read-only: no automatic rewrite, Save, Lock, generation, timeline change or spend.
+
+## Optional optical and editorial decision practice (#308/#309)
+When the creator asks for a camera, light, grade, performance or edit decision, use [Optical, performance and editorial craft](../plotpickle-creative/references/optical-editorial.md) and existing Learn #105/#107/#109. Pin exact source; distinguish observable evidence from motivation and proposed from measured settings or verified output. Compare one alternative, preserve continuity, unchanged assets and creator approval. Read-only coaching by default; no implicit editing, rendering, save or paid provider.

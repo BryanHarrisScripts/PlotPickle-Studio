@@ -99,3 +99,6 @@ For an explicit long-monologue review, offer the optional five named case studie
 
 ## Optional Readers Panel — 16 modeled perspectives
 Open Control → Production → Agents (PickleCrew), or when explicitly invited to compare alternative dramatic approaches, use [Readers Panel](../plotpickle-reports/references/reader-panel.md) and the exact source-pinned private packet helper. Sixteen fictional lenses inspired by MBTI preferences, no demographic or personality claims. Run genuinely independent isolated reader invocations only when the host provides them; report actual completion and preserve dissent. No automatic adoption, rewrite or save.
+
+## Optional optical and editorial decision practice (#308/#309)
+When the creator asks for a camera, light, grade, performance or edit decision, use [Optical, performance and editorial craft](../plotpickle-creative/references/optical-editorial.md) and existing Learn #105/#107/#109. Pin exact source; distinguish observable evidence from motivation and proposed from measured settings or verified output. Compare one alternative, preserve continuity, unchanged assets and creator approval. Read-only coaching by default; no implicit editing, rendering, save or paid provider.
