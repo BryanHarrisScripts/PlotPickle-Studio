@@ -324,12 +324,12 @@ export function makeStoryReader(api) {
         const pin={projectId:source.projectId,sourceRevision:source.revision,ppfSha256:sha256};
         const out=await host.callServerTool({name:'studio_save_separate_story_intake',arguments:{...pin,confirmed:true,sourceText:text}}),d=out?.structuredContent;
         if(out?.isError||d?.readbackVerified!==true||d?.legacyProjectModified!==false||d?.legacyFenceModified!==false||d?.activeProjectSwitched!==false||d.story?.projectId!==pin.projectId||d.story?.sourceRevision!==pin.sourceRevision||d.story?.ppfSha256!==pin.ppfSha256)throw Error(out?.content?.[0]?.text||'Separate story save not verified. Refresh Library before retrying.');
-        status.textContent='Separate new story source saved and independently verified. Open it in Library for review. Old active story unchanged.';
+        status.textContent='Separate new story saved and independently verified. Open it in Library to develop and review. Old active story unchanged.';
         api.library();
       }catch(e){status.textContent=e.message;check.disabled=false;}
     });
     save.disabled=true;check.onchange=()=>save.disabled=!check.checked;
-    status.setAttribute('role','status');section.append(el('h4','Separate new story'),el('p','Save a source-only draft without switching or writing the existing active project. Review screenplay now; production editing remains unavailable in this separate intake.'),label,save,status);
+    status.setAttribute('role','status');section.append(el('h4','Separate new story'),el('p','Save a new source-only creative workspace without switching or writing the existing active project. Original screenplay stays immutable; creative proposals and reviews are independently editable.'),label,save,status);
     parent.append(section);
   }
   async function separateCatalogue(parent){
@@ -340,24 +340,25 @@ export function makeStoryReader(api) {
       const out=await host.callServerTool({name:'studio_list_separate_story_intakes',arguments:{}}),d=out?.structuredContent;
       if(!parent.isConnected)return;
       if(out?.isError||!Array.isArray(d?.stories)||d.legacyProjectModified!==false)throw Error('Separate story list not available. Refresh to retry.');
-      status.textContent=d.stories.length?'Separate new-story drafts (read-only; no current project switch)':'No separate new-story drafts saved.';
+      status.textContent=d.stories.length?'Separate new-story workspaces (creative editing; no legacy project switch)':'No separate new-story drafts saved.';
       for(const record of d.stories){
         const row=el('article'),open=button('Open separate story',async()=>{
           open.disabled=true;
           try{
-            const a={projectId:record.projectId,sourceRevision:record.sourceRevision,ppfSha256:record.ppfSha256};
-            const res=await host.callServerTool({name:'studio_read_separate_story_intake',arguments:a}),x=res?.structuredContent;
-            if(res?.isError||x?.readbackVerified!==true||x?.activeProjectSwitched!==false||x?.readOnly!==true||x?.story?.projectId!==a.projectId||x?.story?.sourceRevision!==a.sourceRevision||x?.story?.ppfSha256!==a.ppfSha256||typeof x.sourceText!=='string')throw Error('Separate story readback did not pass.');
-            const s=api.ppf(JSON.parse(x.sourceText),api.index);
-            if(s.projectId!==a.projectId||s.revision!==a.sourceRevision||await fingerprint(new TextEncoder().encode(x.sourceText))!==a.ppfSha256)throw Error('Exact screenplay source changed.');
-            if(!row.isConnected)return;
-            const body=card.lastElementChild;body.replaceChildren(el('p','Reading separate story draft. Existing Studio selection unchanged; no editing or approvals are implied.'));
-            showScenes(body,s,a.ppfSha256);
-            body.append(button('Close preview',()=>body.replaceChildren()));
-            body.scrollIntoView?.({block:'nearest'});
+            await api.openSeparate(record);
           }catch(e){status.textContent=e.message;}finally{open.disabled=false;}
         });
-        row.className='card';row.append(el('h3',record.title),el('p','Source revision '+record.sourceRevision+' · '+record.passageCount+' passages'),open);rows.append(row);
+        const discard=el('details'),notice=el('p','Discard only this separate Studio copy and its creative notes. Original Library PPF and historical stories remain intact. This cannot be undone through Studio.'),confirm=el('input'),label=el('label','I explicitly confirm discarding this exact separate copy.');
+        confirm.type='checkbox';label.append(confirm);
+        const clear=button('Discard separate Studio copy',async()=>{
+          if(!confirm.checked||clear.disabled)return;clear.disabled=true;confirm.checked=false;
+          try{const out=await host.callServerTool({name:'studio_discard_separate_story_intake',arguments:{projectId:record.projectId,sourceRevision:record.sourceRevision,ppfSha256:record.ppfSha256,expectedWorkspaceRevision:record.workspaceRevision,confirmed:true}}),d=out?.structuredContent;
+           if(out?.isError||d?.separateCopyDiscarded!==true||d?.legacyProjectModified!==false)throw Error(out?.content?.[0]?.text||'Discard not verified.');
+           notice.textContent='Separate copy discarded; original source and old stories unchanged.';row.remove();api.clearSeparate(record.projectId);
+          }catch(e){notice.textContent=e.message;}
+        });
+        clear.disabled=true;confirm.onchange=()=>clear.disabled=!confirm.checked;discard.append(el('summary','Manage separate copy'),notice,label,clear);
+        row.className='card';row.append(el('h3',record.title),el('p','Source revision '+record.sourceRevision+' · '+record.passageCount+' passages · Workspace revision '+record.workspaceRevision),open,discard);rows.append(row);
       }
     }catch(e){if(parent.isConnected)status.textContent=e.message;}
   }
@@ -642,7 +643,7 @@ export function withStoryIntake(html) {
   once('function Ns(e){let t=F("#footerWorkspaceStatus");','function Ns(e){__ppReader.remember(null);let t=F("#footerWorkspaceStatus");');
   once('i&&(tc=i,yP())','i&&(__ppReader.remember(i.intent==="REEL"?r.structuredContent.resume:null),tc=i,yP())');
   once('e.intent&&Re==="Elara"','e.intent==="ONCE"&&Re==="Elara"');
-  const inject='const __ppLibrary=('+createLibraryDisplayController.toString()+')({host:()=>Z,render:page=>{if(!oe&&Re===page)br(page)}});const __ppReader=('+makeStoryReader.toString()+')({host:()=>Z,stage:_b,library:()=>nc("Library"),'+
+  const inject='const __ppLibrary=('+createLibraryDisplayController.toString()+')({host:()=>Z,render:page=>{if(!oe&&Re===page)br(page)}});const __ppReader=('+makeStoryReader.toString()+')({host:()=>Z,stage:_b,library:()=>nc("Library"),openSeparate:record=>__ppIsolated.open(record),clearSeparate:id=>{if(__ppIsolated.pin()?.projectId===id){__ppIsolated.clear();nc("Library")}},'+
     'link:'+proposeSourceLink.toString()+',hint:'+conversationHint.toString()+',prompt:'+storyPrompt.toString()+',index:'+indexScreenplay.toString()+',ppf:'+readDraftPpf.toString()+
     ',canSaveSourceOnly:'+canSaveSourceOnly.toString()+',read:'+readSelectedScript.toString()+',preview:'+previewPicture.toString()+',describe:'+describePlacement.toString()+'});';
   once('nc("Home");if(window.parent',inject+'nc("Home");if(window.parent');
