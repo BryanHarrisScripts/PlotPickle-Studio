@@ -1,0 +1,13 @@
+{
+  "assets": {
+    "PlotPickle-Studio-3.1.19-cloud-install-kit-preview.zip": "https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/v3.1.19-preview.1/PlotPickle-Studio-3.1.19-cloud-install-kit-preview.zip",
+    "PlotPickle-Studio-3.1.19.zip": "https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/v3.1.19-preview.1/PlotPickle-Studio-3.1.19.zip",
+    "SHA256SUMS-cloud-install-kit-preview.txt": "https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/v3.1.19-preview.1/SHA256SUMS-cloud-install-kit-preview.txt",
+    "SHA256SUMS.txt": "https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/v3.1.19-preview.1/SHA256SUMS.txt"
+  },
+  "candidate": "3.1.19",
+  "phase": "LOCKED",
+  "production": "3.1.18",
+  "publish": true,
+  "tag": "v3.1.19-preview.1"
+}
