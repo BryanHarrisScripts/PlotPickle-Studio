@@ -38,6 +38,8 @@ with tempfile.TemporaryDirectory() as td, sync_playwright() as pw:
     expect(player).to_be_visible()
     page.wait_for_function("document.querySelector('#ppSeparateWorkspace audio').readyState>=1")
     assert 23.79<=player.evaluate('n=>n.duration')<=23.81
+    assert player.get_attribute('src').startswith('data:audio/wav;base64,')
+    expect(root).to_contain_text('Audio decoded: 23.80 seconds')
     root.get_by_role('button',name='Prepare Sound audition request').click()
     expect(box).to_be_visible()
     assert 'Reuse ONLY the exact prior voice' in box.input_value()
