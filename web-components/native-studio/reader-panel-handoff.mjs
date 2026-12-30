@@ -1,4 +1,4 @@
-// #318 Reports handoff: prepare an unsent request; no autonomous execution or source reads.
+// #318 Control Agents / PickleCrew handoff: prepare an unsent request; no autonomous execution or source reads.
 export const readerLensLabels=Object.freeze([["ISTJ", "Detail and reliability", true], ["ISFJ", "Care and memory", true], ["INFJ", "Subtext and purpose", true], ["INTJ", "Strategy and coherence", true], ["ISTP", "Practical mechanics", true], ["ISFP", "Sensory authenticity", true], ["INFP", "Personal values", true], ["INTP", "Conceptual logic", true], ["ESTP", "Immediate stakes", true], ["ESFP", "Performance energy", true], ["ENFP", "Unexpected possibilities", true], ["ENTP", "Counterargument", true], ["ESTJ", "Execution and cost", true], ["ESFJ", "Social obligation", true], ["ENFJ", "Relationships and growth", true], ["ENTJ", "Decisive agency", true]]);
 export function buildReaderPanelDraft(selected,labels=readerLensLabels){
  if(!Array.isArray(selected)||selected.length!==16||new Set(selected).size!==selected.length||selected.some(x=>!labels.some(([id])=>id===x)))return null;

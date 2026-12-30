@@ -44,7 +44,7 @@ export const controlIconPaths=Object.freeze({
  Credits:'M3 5h18v14H3z M7 10a2 2 0 1 0 4 0 2 2 0 0 0-4 0z M5 16a4 4 0 0 1 8 0 M15 9h3 M15 13h3',
  Export:'M4 5h16v14H4z M8 5V3h8v2 M8 12l3 3 5-6 M8 18h8'
 });
-export function installControl(groups,labels,busy,mountGraph,icons){
+export function installControl(groups,labels,busy,mountGraph,icons,mountReaders){
  const by=id=>document.getElementById(id);
  const button=id=>document.querySelector('[data-pp-nav-group="'+id+'"]');
  const rail=by('ppControlBody'),screen=by('ppControlScreen'),work=screen.parentNode;
@@ -104,6 +104,13 @@ export function installControl(groups,labels,busy,mountGraph,icons){
     const host=text('div','');host.dataset.controlGraphHost='';
     screen.replaceChildren(text('p','Control'),text('h1',title),text('p',label),context(),text('p',purpose),text('strong','Available — source-linked graph'),text('p',details),text('p',boundary),host);
     graphDispose=mountGraph(host);
+   }else{const node=screen.querySelector('[data-pp-control-context]');if(node)node.textContent=status();}
+  }else if(route==='ControlAgents'&&typeof mountReaders==='function'){
+   if(graphDispose){graphDispose();graphDispose=null}
+   if(!screen.querySelector('[data-control-reader-host]')){
+    const host=text('div','');host.dataset.controlReaderHost='';
+    screen.replaceChildren(text('p','Control'),text('h1',title),text('p',label),context(),text('p',purpose),text('strong','Available - Readers Panel'),host,text('h2','Planned production coordination'),text('p',details),text('p',boundary));
+    mountReaders(host);
    }else{const node=screen.querySelector('[data-pp-control-context]');if(node)node.textContent=status();}
   }else{
    if(graphDispose){graphDispose();graphDispose=null}
