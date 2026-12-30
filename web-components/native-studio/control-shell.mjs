@@ -88,7 +88,7 @@ export function installControl(groups,labels,busy,mountGraph,icons){
  }
  function mark(){
   for(const name of ['Studio','Workspace','Control']){
-   const active=showing?name==='Control':name===(by('storyWorkspace').hidden?'Studio':'Workspace');
+   const separate=by('ppSeparateWorkspace');const active=showing?name==='Control':separate&&!separate.hidden?name===(separate.dataset.route?.startsWith('Control')?'Control':'Workspace'):name===(by('storyWorkspace').hidden?'Studio':'Workspace');
    const chosen=!showing&&selected?name===selected:active;
    button(name).classList.toggle('pp-selected',chosen);
    button(name).setAttribute('aria-pressed',String(chosen));
@@ -167,4 +167,5 @@ export function installControl(groups,labels,busy,mountGraph,icons){
  observer.observe(by('ppWorkspaceStatus'),{subtree:true,childList:true,characterData:true});
  observer.observe(by('storyWorkspace'),{attributes:true,attributeFilter:['hidden']});
  mark();
+ return {leave};
 }

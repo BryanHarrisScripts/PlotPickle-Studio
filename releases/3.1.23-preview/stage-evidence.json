@@ -1,0 +1,52 @@
+{
+  "approvedInputsSha256": "ca48f05878d40a0552a55b02183d546a0e0cb71cb863678b589a70b1d0c306b6",
+  "baseAssets": {
+    "PlotPickle-Studio-3.1.22-cloud-install-kit-preview.zip": "081db5ce34734cc4ee6cba01d652acad6de6af10ab48d5803baaa99cdc1891ea",
+    "PlotPickle-Studio-3.1.22.zip": "468e635ae73c1b1703d1ea17b09d6267230cdbb7914c748786d5e4bc248e3850",
+    "SHA256SUMS-cloud-install-kit-preview.txt": "5ea36f02cc912a4e22b647190a52a9ad81dc080c1d4bbacb1928fb8ecc9f8b72",
+    "SHA256SUMS.txt": "0b5c88a605909c2565a7156b221c4686b04e57591394c046ae4689216cd0f41a"
+  },
+  "candidateAssets": {
+    "PlotPickle-Studio-3.1.23-cloud-install-kit-preview.zip": "3475be7abcd6d49aac8dc4b1b2da1bf890e70d541db9ea47e03c4d68c046c0dd",
+    "PlotPickle-Studio-3.1.23.zip": "05078eadee42b3b95699805c93c8e2525ccd9214eec8817149dcf1700b6261bb"
+  },
+  "candidateOnly": true,
+  "changedCloudMembers": {
+    "README.md": "02421c886a54e03a4d29e6628ae4e1ad0b9c60a24e9a33a7cabf4ff600abe07a",
+    "intake.test.mjs": "6f48aa5f3bd9834849266e1519d944fa023f0ca34e1c0d8e165408c99d7671c2",
+    "learn.test.mjs": "d414e8004a016821278f9abe9972b214e58d63d81ffc3244fe8f6b8888b3115c",
+    "private-export-host.test.mjs": "94ffaedc77e6e7d0dc656eff0bb353809c2fd6d91aa4df8e63772e3da77a97df",
+    "runtime/clean-worker.mjs": "ea03b7fd240056f1fd0d031ce9548f6fdaf0f7a3cb764e4869dd3a2a86993355",
+    "runtime/native/control-shell.mjs": "58a3b166c3b059653f7c2b6ee3f6bb6956a6921e2ab624d07562fcce9cccd095",
+    "runtime/native/isolated-story-intake.mjs": "b9d90754ef39e424b0233ed5843f333438af24b26e99944c06b91c3683e58eba",
+    "runtime/native/isolated-workspace-panel.mjs": "e9e19b9d00231820feb590f6520fb462e276f5072a198f1e65c1ef3571dafc9d",
+    "runtime/native/isolated-workspace-record.mjs": "9491cbce97aa6375bd4a6b1a1b3342a8b0f16bc171788a3c930bf5c839129511",
+    "runtime/native/native-launch.mjs": "1750f217b1bf2b12de0154a3fa178a2c857c5a545cfdd1b3e0d74be7ece235c6",
+    "runtime/native/native-panel.mjs": "bc7c5f258dfee0eca4d27f64bfda595bfc089d9e516ae3cd80501ca09b872a03",
+    "runtime/native/native-registration.mjs": "3ef05e1f062fb9aa0318e3f647cd8e1bdbe372c6c8e971eedeebb90ded2d55a2",
+    "runtime/native/persistent-navigation.mjs": "6a20f4da3bb89e3eea356bfd35e53ecedb67fe208c39712ab64af8879615c899",
+    "runtime/native/production-native-worker.mjs": "76a3eccbbaa3bcb3270038e0ebc7cb275dcbededb9b2cd7394550153c7275ca5",
+    "runtime/native/story-intake.mjs": "67df7819696cb6f18eaf00b4f5ab2b606f010f3f5ec1026bf48d337148bc9242",
+    "runtime/release.mjs": "68a01befb529e37b95557ca72d2ecdaec57afa946208f99244a8d48ca81e2ca3"
+  },
+  "changedPortableMembers": {
+    ".codex-plugin/plugin.json": "0fa593614dcbfddf28da09ce0c848ca117815ec637803ef81489a0c1b1c34435",
+    "plugin.json": "dfb34c22f50fc386a47065de4fac40c7a120896c01cc98c5a181b7a3a5d94d42"
+  },
+  "counts": {
+    "distinct": 339,
+    "lessons": 116,
+    "records": 340,
+    "skills": 51,
+    "sources": 162,
+    "studies": 84,
+    "topics": 17
+  },
+  "deploymentVerified": false,
+  "independentAccountVerified": false,
+  "publicationVerified": false,
+  "sourceFingerprint": "e61838bba48bdd571fafda2047e129aa931e9b78581bb222c0bb693e1e595de9",
+  "testedPanelSha256": "bc7c5f258dfee0eca4d27f64bfda595bfc089d9e516ae3cd80501ca09b872a03",
+  "testedPanelSourceSha256": "5889aa3ab02a62ec462980a1e309a4b04f5e13d9f274a5e3586c6d29ef623e4a",
+  "testedRuntimeSha256": "1678920ba3943370acea245db737f57f950adfa0f1252cc8139b533f51e481ce"
+}

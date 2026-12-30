@@ -1,6 +1,6 @@
 {
   "schema": "plotpickle.engineering.release-index.v1",
-  "currentVersion": "3.1.22",
+  "currentVersion": "3.1.23",
   "storagePolicy": {
     "customArchivesPerRelease": 0,
     "bundlePrivateProjectAssets": false,
@@ -3683,6 +3683,77 @@
         }
       },
       "recordDigest": "27a944c0cd0d192c914b6b31df94fe04bb65cd68315ee27eb33e4219a8b8351e"
+    },
+    {
+      "surfaceLockRefs": [
+        "PP-SKIN-V2-HOME-LOCK-2026-12-11-02",
+        "PP-SKIN-V1-STORYBOARD-APPROVAL-2026-11-09-01"
+      ],
+      "patternRefs": [
+        "skills/plotpickle-release-lock/references/system-health.md",
+        "skills/plotpickle-skin-v1/SKILL.md",
+        "skills/plotpickle-studio/references/native-studio-v3.md",
+        "skills/plotpickle-studio-design/references/loaded-story-design.md",
+        "web-components/native-studio/story-intake.mjs",
+        "web-components/native-studio/library-display-preferences.mjs",
+        "web-components/native-studio/studio-design-overlay.mjs",
+        "web-components/native-studio/integrated-learn-overlay.mjs",
+        "web-components/native-studio/learn-action.mjs",
+        "web-components/native-studio/knowledge-retrieval.mjs",
+        "web-components/native-studio/control-shell.mjs",
+        "web-components/native-studio/persistent-navigation.mjs",
+        "web-components/native-studio/control-graph.mjs",
+        "web-components/native-studio/screenplay-scoreboard.mjs",
+        "web-components/native-studio/screenplay-scoreboard-data.mjs",
+        "web-components/native-studio/native-sound-handoff.mjs",
+        "scripts/stage_chatgpt_sound_252.py",
+        "web-components/native-studio/knowledge-data.mjs",
+        "skills/plotpickle-creative/references/overnight-benchmark-2026-12-30.md",
+        "scripts/test_overnight_benchmark_20261230.mjs"
+      ],
+      "inventionRefs": [],
+      "patentFilingRefs": [],
+      "version": "3.1.23",
+      "state": "LOCKED",
+      "checks": {
+        "unit": true,
+        "integration": true,
+        "preservation": true
+      },
+      "sourceFingerprint": "e61838bba48bdd571fafda2047e129aa931e9b78581bb222c0bb693e1e595de9",
+      "testedPanelSha256": "5889aa3ab02a62ec462980a1e309a4b04f5e13d9f274a5e3586c6d29ef623e4a",
+      "change": "Independent editable new-story workspace: exact immutable source, account/project-scoped CAS, section drafts and exact approvals, StoryMap, character-linked wardrobe, yellow/red review state. Historical interrupted-write recovery, legacy migration and media writes excluded.",
+      "ownerReleaseApproval": true,
+      "rollbackRef": "Live 3.1.22 Studio Site v51 commit 7f5d5c16c6e9780a9c3a35bb1bad45212aa5a3a1, website v236 and installed plugin 3.1.22; exact prior published archives verified.",
+      "deploymentVerified": false,
+      "evidence": "Owner explicitly approved Release 3.1.23 after final checks at 12:16 ET Dec 30. Tested 23a6d9f75f3605e4f9352e843e1162054344df21. 154 native + 3 actual MCP host intake + 35 packaged host + 11 version-specific host tests. Owner-private hosted actual durable fixture and ChatGPT native panel: saved/reopened Treatment, Characters, Wardrobe; approved exact revision, revised back to yellow, marked red reason in exact 3.1.23; source revision 0 and previous active story unchanged. 22/22 exact private panel checks. Production untouched.",
+      "acceptance": {
+        "browser": {
+          "status": "Unverified",
+          "expected": "3.1.23, separate intake tools and editable workspace, exact original and existing save fence unchanged."
+        },
+        "desktop": {
+          "status": "Unverified",
+          "expected": "3.1.23 compact workspace and review dots."
+        },
+        "mobile": {
+          "status": "Unverified",
+          "expected": "3.1.23 responsive workspace."
+        },
+        "learn": {
+          "status": "Unverified",
+          "expected": "Preserve 84 studies, 116 lessons, 51 skills, 17 topics and 340 catalogue records."
+        },
+        "distribution": {
+          "status": "Unverified",
+          "expected": "Merged release source, public tag, four exact assets, website and README."
+        },
+        "identity": {
+          "status": "Unverified",
+          "expected": "Existing app/plugin and access unchanged; no old project, registry or media changes."
+        }
+      },
+      "recordDigest": "0d5396395d257375b12734d5e8fb7a4cd59777e82ed48f6aac5dae60d1b8707c"
     }
   ]
 }
