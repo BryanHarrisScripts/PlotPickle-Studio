@@ -1,31 +1,33 @@
 // #301. Navigation metadata only. No capability, story or approval data.
 export const controlGroups=[
- ['', [['Audit','PickleCheck','Review the health of the whole story and identify findings that need attention.']]],
+ ['', [
+  ['Audit','PickleCheck','Review the overall readiness of the selected film.','Source-backed findings, missing prerequisites, continuity concerns and delivery blockers, with locations and recommendations.','Viewing Audit does not generate media, run an audit or repair a story.'],
+  ['Graph','PickleGraph','Explore connections between Learn, Elara skills, screenplay studies, and StoryMap Blocks.','Related resources and authenticated reference retrieval are available. Consulted and applied knowledge require separate evidence.','Retrieval does not establish consultation or application; no story changes.']]],
  ['Production',[
-  ['Agents','PickleCrew','Review authorized jobs and their progress.'],
-  ['Approvals','PickleGate','Find pending decisions and the evidence behind approvals.'],
-  ['Budget','PickleSpend','Compare documented usage and costs with creator limits.']]],
+  ['Agents','PickleCrew','Coordinate Elara’s creative disciplines and authorized production tasks.','Task purpose, discipline, source, queued/running/blocked/completed state, evidence, next decision and cancellation when supported.','No simulated crew, automatic spawning or unverified job counts.'],
+  ['Approvals','PickleGate','Review genuine creator decisions before work proceeds.','Pending and completed approvals, exact item and revision, prior decisions and supporting evidence.','Existing Save and Lock authority remains unchanged; opening this view cannot approve an item.'],
+  ['Budget','PickleSpend','Understand actual production and compute usage.','Verified allowance and provider usage, estimates versus actual costs, owner limits, and explicitly unknown values.','No invented credits, estimated costs presented as actual, or automatic purchases.']]],
  ['Continuity',[
-  ['Locks','PickleLock','Review reference locks across characters, wardrobe, locations and media.'],
-  ['Alerts','PickleProof','Find continuity changes in identity, costume, props, setting and action.'],
-  ['Versions','PickleTrack','Trace revisions and authorized version freezes.']]],
+  ['Locks','PickleLock','Protect approved characters, wardrobe, worlds, reference images and saved media.','Exact locked revisions, approved scope, reference evidence and lock history/logs.','Opening this view does not lock, unlock or alter any asset.'],
+  ['Alerts','PickleProof','Identify potential drift, missing assets and conflicting information.','Evidence-backed finding, severity, affected scene or shot, explanation and suggested resolution.','Distinguish a warning from a confirmed error; no automatic repair.'],
+  ['Versions','PickleTrack','Understand changes to drafts, approved revisions and media.','Revision identity, timestamps, comparison and version-freeze evidence.','No silent rollback, overwrite or deletion.']]],
  ['Quality Control',[
-  ['Shots','PickleGrid','Review shot coverage by Act, Block, Mini-block and shot.'],
-  ['Camera','PickleLens','Compare framing, lens, movement and lighting with the creative intent.'],
-  ['Grade','PickleGrade','Identify color differences and picture artifacts for the edit.'],
-  ['AudioMix','PickleMix','Review dialogue, Foley, ambience, original music and mix specifications.'],
-  ['Graph','PickleGraph','Explore shared craft resources and their source-backed relationships; retrieval does not establish application.']]],
+  ['Shots','PickleGrid','Review shot-by-shot readiness mapped to StoryMap and Storyboard.','Act, Block, Mini-block and shot; planned versus actual duration, verified media, approval evidence and links to shot review.','No invented coverage or approval state; use existing Storyboard review for actual work.'],
+  ['Camera','PickleLens','Review how framing, perspective, lens, movement, lighting and staging serve the story.','Shot intention, camera plan, observed visual evidence and continuity differences.','Recommendations are not automatic camera or media edits.'],
+  ['Grade','PickleGrade','Review picture tone, color, exposure, artifacts and visual intention.','Lookbook references, shot and sequence comparisons, and corrective recommendations for the Editor.','No duplicate grading editor or automatic picture edits.'],
+  ['AudioMix','PickleMix','Review dialogue intelligibility, timing, Foley, ambience, music and balance.','Actual measurements, stems, clipping, synchronization and delivery-specific loudness requirements.','Separate measurements from recommendations; no universal loudness preset or unsupported mixing claim.']]],
  ['Delivery',[
-  ['Rights','PickleClear','Check documented use permissions and unresolved restrictions.'],
-  ['Provenance','PickleTrace','Review origins, licences and available watermark evidence.'],
-  ['Captions','PickleCaption','Check caption availability, timing and accessibility.'],
-  ['Credits','PickleCredit','Review creator and third-party attribution.'],
-  ['Export','PickleReady','Review delivery blockers before using Export in Workspace.']]]
+  ['Rights','PickleClear','Identify documented usage permissions, restrictions and missing rights evidence.','Source and asset-specific rights, authorized scope, unresolved restrictions and applicable findings.','Unknown is not cleared; opening this view does not grant rights.'],
+  ['Provenance','PickleTrace','Trace media and creative inputs to known origins.','Origin, version, generation or import history, verification and metadata.','No watermark, licence or origin claim without evidence.'],
+  ['Captions','PickleCaption','Review subtitle and caption text, timing, speaker identification and accessibility.','Language, missing/draft/verified caption status and actual audio comparison.','No caption completion or correctness is claimed without evidence.'],
+  ['Credits','PickleCredit','Review cast, crew, creator and third-party acknowledgements.','Documented credits, research/source attribution and clearly proposed entries.','Distinguish documented attribution from unverified suggestions.'],
+  ['Export','PickleReady','Review delivery readiness before using the existing Workspace Export.','Approved picture and sound, captions, credits, rights, technical specifications and unresolved blockers.','Opening Control does not render, export or publish a film.']]]
 ];
 // #305: source-local, decorative 24x24 line glyphs, using the same nav-icon
 // geometry and currentColor conventions as Studio and Workspace.
 export const controlIconPaths=Object.freeze({
  Audit:'M9 3h6v3H9z M8 5H5v16h14V5h-3 M8 12l2 2 5-5 M8 18h8',
+ Graph:'M6 4a2 2 0 1 0 0 4 2 2 0 1 0 0-4z M18 4a2 2 0 1 0 0 4 2 2 0 1 0 0-4z M12 16a2 2 0 1 0 0 4 2 2 0 1 0 0-4z M8 6h8 M7 8l4 8 M17 8l-4 8',
  Agents:'M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6z M3 20v-2a6 6 0 0 1 12 0v2 M16 5a3 3 0 0 1 0 6 M21 20v-2a5 5 0 0 0-4-5',
  Approvals:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0z M8 12l3 3 5-6',
  Budget:'M4 6h14a2 2 0 0 1 2 2v12H4a2 2 0 0 1-2-2V6l12-3 3 3 M20 11h-6a2 2 0 0 0 0 4h6 M15 13h1',
@@ -36,7 +38,6 @@ export const controlIconPaths=Object.freeze({
  Camera:'M3 7h5l2-3h4l2 3h5v13H3z M16 13a4 4 0 1 1-8 0 4 4 0 1 1 8 0z',
  Grade:'M4 5v14 M12 5v14 M20 5v14 M2 9h4 M10 15h4 M18 8h4',
  AudioMix:'M3 13v2 M7 10v8 M11 5v14 M15 8v8 M19 11v4 M22 13v2',
- Graph:'M6 4a2 2 0 1 0 0 4 2 2 0 1 0 0-4z M18 4a2 2 0 1 0 0 4 2 2 0 1 0 0-4z M12 16a2 2 0 1 0 0 4 2 2 0 1 0 0-4z M8 6h8 M7 8l4 8 M17 8l-4 8',
  Rights:'M12 3l8 3v6c0 4-3 7-8 9-5-2-8-5-8-9V6z M8 12l3 3 5-6',
  Provenance:'M10 7l2-2a4 4 0 0 1 6 6l-2 2 M14 17l-2 2a4 4 0 0 1-6-6l2-2 M9 15l6-6',
  Captions:'M3 5h18v14H3z M5 11h5 M14 11h5 M5 15h8 M16 15h3',
@@ -65,7 +66,7 @@ export function installControl(groups,labels,busy,mountGraph,icons){
    box.id='ppBody'+id;b.setAttribute('aria-controls',box.id);
    rail.append(b,box);showGroup(id,false);
   }else rail.append(box);
-  for(const [title,label,purpose] of items){
+  for(const [title,label,purpose,details,boundary] of items){
    const id='Control'+title,b=document.createElement('button');
    const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
    for(const [key,value] of Object.entries({class:'nav-icon',viewBox:'0 0 24 24',fill:'none',stroke:'currentColor','stroke-width':'1.65','stroke-linecap':'round','stroke-linejoin':'round','aria-hidden':'true',focusable:'false'}))svg.setAttribute(key,value);
@@ -73,7 +74,7 @@ export function installControl(groups,labels,busy,mountGraph,icons){
    b.append(svg,text('span',title));
    b.type='button';b.dataset.control=id;
    b.setAttribute('aria-label',title);b.setAttribute('aria-description',label);
-   entries.set(id,{title,label,purpose,group});buttons.set(id,b);box.append(b);
+   entries.set(id,{title,label,purpose,details,boundary,group});buttons.set(id,b);box.append(b);
   }
  }
  for(const b of by('storyNav').querySelectorAll('[data-view]')){
@@ -95,17 +96,18 @@ export function installControl(groups,labels,busy,mountGraph,icons){
   by('ppControlStatus').textContent=status();
  }
  function paint(focus){
-  const {title,label,purpose}=entries.get(route);
+  const {title,label,purpose,details,boundary}=entries.get(route);
+  const context=()=>{const n=text('p',status());n.dataset.ppControlContext='';return n};
   if(route==='ControlGraph'&&typeof mountGraph==='function'){
    if(!screen.querySelector('[data-control-graph-host]')){
     if(graphDispose)graphDispose();
     const host=text('div','');host.dataset.controlGraphHost='';
-    screen.replaceChildren(text('p','Control'),text('h1',title),text('p',label),host);
+    screen.replaceChildren(text('p','Control'),text('h1',title),text('p',label),context(),text('p',purpose),text('strong','Available — source-linked graph'),text('p',details),text('p',boundary),host);
     graphDispose=mountGraph(host);
-   }
+   }else{const node=screen.querySelector('[data-pp-control-context]');if(node)node.textContent=status();}
   }else{
    if(graphDispose){graphDispose();graphDispose=null}
-   screen.replaceChildren(text('p','Control'),text('h1',title),text('p',label),text('p',status()),text('p',purpose),text('strong','Planned \u2014 not yet available.'));
+   screen.replaceChildren(text('p','Control'),text('h1',title),text('p',label),context(),text('p',purpose),text('strong','Planned — not yet available.'),text('h2','What this view will show'),text('p',details),text('p',boundary));
   }
   screen.dataset.route=route;
   for(const [id,b] of buttons)b.setAttribute('aria-current',String(id===route));
