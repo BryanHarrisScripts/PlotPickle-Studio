@@ -184,3 +184,6 @@ In Learn #69/#107 use the optional original Long Monologue Lab: five named films
 
 ### Dramatic inference and creative risk (optional)
 For fair revelation, limited viewpoint, playable emotion, scene entry/exit, pattern breaks or originality review, use [Dramatic inference and originality](references/dramatic-inference.md) and existing Learn lessons 104, 105, 106 and 109. Follow Creator Control; no automatic rewrite, scoring, save or media generation.
+
+## Optional optical and editorial decision practice (#308/#309)
+When the creator asks for a camera, light, grade, performance or edit decision, use [Optical, performance and editorial craft](../plotpickle-creative/references/optical-editorial.md) and existing Learn #105/#107/#109. Pin exact source; distinguish observable evidence from motivation and proposed from measured settings or verified output. Compare one alternative, preserve continuity, unchanged assets and creator approval. Read-only coaching by default; no implicit editing, rendering, save or paid provider.

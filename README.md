@@ -285,3 +285,5 @@ When new creative research leads to a PlotPickle lesson, skill, feature or book,
 See the repository [LICENSE](LICENSE), [Open Technology](docs/licensing/OPEN-TECHNOLOGY.md), [Shared Creativity](docs/licensing/SHARED-CREATIVITY.md) and [Third-Party Notices](THIRD-PARTY-NOTICES.md). The licence supplied with a particular file or release governs it. Some designated software is MIT and designated creative material is CC BY-NC-SA 4.0; the repository includes the AGPLv3 licence. Creator-owned stories and third-party material are not automatically licensed for redistribution. Preserve notices and attribution.
 
 **The human remains the author.**
+
+- **Optical and editorial practice research:** [STAGES Lens Lab](https://github.com/STAGES-AI/lens-lab) and [OpenFilm](https://github.com/openfilm/openfilm), plus the owner-supplied @Outstanding.Screenplays craft reference, informed original PlotPickle visual decision and observable-action exercises. No third-party code, media, presets, diagrams or lesson prose copied. No endorsement implied.

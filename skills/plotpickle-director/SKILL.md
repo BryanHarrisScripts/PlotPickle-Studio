@@ -57,3 +57,6 @@ For a requested informed reread, compare a playable gesture or silence with earl
 ## Optional Long Monologue Lab (#287)
 
 For an explicit monologue rehearsal, use the Long Monologue Lab alongside Actor Pass. Identify a playable objective through changing thought, welcome the listener’s independent decision, and compare optional breaths/pauses and held attention without asserting the original film’s actual shots or performance. See [Long Monologue Lab](../plotpickle-creative/references/long-monologue-lab.md). Critique and coaching remain read-only; no automatic rewrite, Save, Lock, media generation, project changes or spend.
+
+## Optional optical and editorial decision practice (#308/#309)
+When the creator asks for a camera, light, grade, performance or edit decision, use [Optical, performance and editorial craft](../plotpickle-creative/references/optical-editorial.md) and existing Learn #105/#107/#109. Pin exact source; distinguish observable evidence from motivation and proposed from measured settings or verified output. Compare one alternative, preserve continuity, unchanged assets and creator approval. Read-only coaching by default; no implicit editing, rendering, save or paid provider.

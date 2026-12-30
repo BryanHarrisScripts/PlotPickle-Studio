@@ -1,0 +1,73 @@
+{
+  "schema": "plotpickle.optical-editorial-practice.v1",
+  "issues": [
+    308,
+    309
+  ],
+  "sections": [
+    {
+      "issue": 308,
+      "number": 105,
+      "lessonId": "screen-evidence-lab",
+      "section": {
+        "heading": "Optional PickleLens: Distance, framing and the point of attention",
+        "paragraphs": [
+          "Begin with what the viewer should know, feel or suspect in the beat. Camera position determines viewpoint and relative spatial scale; focal length and capture width determine angle of view. For an equally framed subject, moving farther away and narrowing the angle changes foreground/background relationships. Format, aspect ratio, crop and delivery raster are distinct choices. A generative prompt is visual intent, not proof of measured lens or sensor settings.",
+          "Choose a starting and ending composition, subject mark, viewing direction and reason for movement. A push, lateral reveal, orbit or still frame can each serve a different story question. Plan focus start/end and where a viewer should notice a detail; scene distance, aperture, lighting and movement affect focus. F-number is geometric, T-stop measures transmission; don't equate them. Preserve spatial continuity and ask whether the stationary alternative is stronger. Review actual frames before calling them sharp or physically accurate."
+        ],
+        "points": [
+          "Practice A: a night receptionist receives a sealed letter. Hold her apparent size roughly constant while comparing a nearby wide view with a more distant narrow view. Describe the changing background scale and what each arrangement lets us learn. No rendering required.",
+          "Practice B: two coworkers exchange an envelope. Compare deep staging with a delayed selective-focus reveal of the listener. At 24 fps, a three-second plan is 72 frames with zero-based indices 0–71; a transition beginning at frame 48 leaves 24 frames. Identify the narrative reason and whether a held frame serves it better."
+        ]
+      }
+    },
+    {
+      "issue": 308,
+      "number": 105,
+      "lessonId": "screen-evidence-lab",
+      "section": {
+        "heading": "Optional PickleGrade: Motivated light, optical texture and continuity",
+        "paragraphs": [
+          "Separate capture intention, exposure placement, white balance, contrast and colour from optical or spatial treatments such as blur, grain, glow, distortion and flare. A colour transform alone does not add spatial or temporal effects. A lookbook expresses a stable dramatic intention; individual shots may need different adjustments to preserve face detail, highlight separation and sequence readability. No universal palette or film-stock claim.",
+          "Use an untreated source and compare neutral and proposed finishes at the same crop, timing and shot identity. Record treatment order and whether any look was already applied; avoid stacking a grade twice. Explain a proposed departure in relation to story and geography. An image without verified technical metadata supports an observed visual comparison, not a claim about exposure, lens chemistry or equipment."
+        ],
+        "points": [
+          "Practice C: compare imagined warm practical interior light against a cool exterior, keeping framing/exposure intent consistent. One pass favours natural separation and another a more expressive tonal transition; note what each does to readable expressions and continuity.",
+          "Practice D: for an original fictional late-night radio booth, compare a changing apparent depth while holding the broadcaster's framing with an unmoving frame and restrained focus. Choose based on the character's pressure, not visual novelty. Amber, tobacco browns and burnt orange are optional creative intent, not a mandatory grade."
+        ]
+      }
+    },
+    {
+      "issue": 309,
+      "number": 107,
+      "lessonId": "dialogue-breath-test-lab",
+      "section": {
+        "heading": "Optional PickleCrew: Intention, observable behavior and inference",
+        "paragraphs": [
+          "Separate the character's objective, obstacle and private interpretation from what can actually be heard or seen. A performer can choose a physical task, interruption, a line at odds with behavior, a pause or a shift in proximity. None is a one-to-one decoder of emotion. A gesture can have different causes in different relationships, cultures, situations and abilities. A plain spoken explanation may be the right choice when it improves clarity or pace.",
+          "Trace the chain: intended purpose → visible or audible choice → consequence → audience inference. Give a performer an actionable objective rather than prescribing a face or a diagnosis. Compare how a listener reaction, camera placement, sound perspective or a cut can change the interpretation of an unchanged action. Keep source evidence and inferred motive distinct; report what remains unknown."
+        ],
+        "points": [
+          "Practice E: a volunteer notices another person's name on their rehearsal cue sheet, straightens the stack and asks whether rehearsal is late. One plausible intention is to protect a colleague; another is fear of losing a role. Let subsequent observable action or a decision establish which, without asserting the first action proves either.",
+          "Compare the same moment with a brief direct line of exposition. Ask whether the added clarity earns its time and whether a reaction shot or silence conveys the information instead."
+        ]
+      }
+    },
+    {
+      "issue": 309,
+      "number": 109,
+      "lessonId": "revision-loss-test-lab",
+      "section": {
+        "heading": "Optional PickleCut: Exact frame decisions without changing originals",
+        "paragraphs": [
+          "Pin the selected story and source revision, shot, track, source media identity/hash and actual timeline range. Distinguish a planned shot, source media, candidate edit and independently verified export. Use half-open frame intervals [in,out) at the actual frame rate; a three-second 24 fps span contains 72 frames. Use source offset separately from timeline position. Record the selected action, intended emotional effect and competing cut before asking the creator to choose.",
+          "A proposed edit is not a saved edit. Preserve the original bytes, locked assets and unrelated tracks; reject stale revisions or invalid ranges. A repeat request must not generate duplicate clips or proposals. Compare before/after frames or listening evidence only if actually available; distinguish planned from measured results. Use the existing six-track editor; no new renderer, paid provider or legacy write bypass."
+        ],
+        "points": [
+          "Practice F: a hypothetical 72-frame reaction at 24 fps has source range [0,72). Compare a shorter [0,48) hold and a [24,72) reaction using the same source. Both contain 48 frames; they preserve distinct information and can alter an audience inference. No real edit or clip generated.",
+          "Record why each proposed cut matters, source/timeline boundaries and what must remain unchanged. Before any separately authorized real change, verify exact revision, permissions, media and approval, and independently reopen the result; actual preview/export and future long-runtime qualification are separate gates."
+        ]
+      }
+    }
+  ]
+}
