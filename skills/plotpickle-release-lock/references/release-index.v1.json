@@ -1,6 +1,6 @@
 {
   "schema": "plotpickle.engineering.release-index.v1",
-  "currentVersion": "3.1.25",
+  "currentVersion": "3.1.26",
   "storagePolicy": {
     "customArchivesPerRelease": 0,
     "bundlePrivateProjectAssets": false,
@@ -3896,6 +3896,77 @@
         }
       },
       "recordDigest": "b735b51be4d1dfc9ee07c05179312e38e28ae6ce87c8496821a6a236aeeed0ce"
+    },
+    {
+      "surfaceLockRefs": [
+        "PP-SKIN-V2-HOME-LOCK-2026-12-11-02",
+        "PP-SKIN-V1-STORYBOARD-APPROVAL-2026-11-09-01"
+      ],
+      "patternRefs": [
+        "skills/plotpickle-release-lock/references/system-health.md",
+        "skills/plotpickle-skin-v1/SKILL.md",
+        "skills/plotpickle-studio/references/native-studio-v3.md",
+        "skills/plotpickle-studio-design/references/loaded-story-design.md",
+        "web-components/native-studio/story-intake.mjs",
+        "web-components/native-studio/library-display-preferences.mjs",
+        "web-components/native-studio/studio-design-overlay.mjs",
+        "web-components/native-studio/integrated-learn-overlay.mjs",
+        "web-components/native-studio/learn-action.mjs",
+        "web-components/native-studio/knowledge-retrieval.mjs",
+        "web-components/native-studio/control-shell.mjs",
+        "web-components/native-studio/persistent-navigation.mjs",
+        "web-components/native-studio/control-graph.mjs",
+        "web-components/native-studio/screenplay-scoreboard.mjs",
+        "web-components/native-studio/screenplay-scoreboard-data.mjs",
+        "web-components/native-studio/native-sound-handoff.mjs",
+        "scripts/stage_chatgpt_sound_252.py",
+        "web-components/native-studio/knowledge-data.mjs",
+        "skills/plotpickle-creative/references/overnight-benchmark-2026-12-30.md",
+        "scripts/test_overnight_benchmark_20261230.mjs"
+      ],
+      "inventionRefs": [],
+      "patentFilingRefs": [],
+      "version": "3.1.26",
+      "state": "LOCKED",
+      "checks": {
+        "unit": true,
+        "integration": true,
+        "preservation": true
+      },
+      "sourceFingerprint": "6436c322251740e48cff60faf833929a9bc465790559f6371a4a406ffcdcb52c",
+      "testedPanelSha256": "2d62d2a406b98db8462b533af8b7a755f472755d92555b04210f7acd75d27f6d",
+      "change": "#308/#309: four original optional optical, motivated light, observable behavior and frame-addressable editorial learning practices; source-pinned graph, nine existing skill routes, credit and original exercises; no new engine or dependencies. Actual render/recovery qualifications remain separately tracked.",
+      "ownerReleaseApproval": true,
+      "rollbackRef": "Live 3.1.25 Studio Site v55 commit d0fb05d24b624b4e8df6909a74e36f1cc6354da0, website v239, installed plugin 3.1.25; four assets verified.",
+      "deploymentVerified": false,
+      "evidence": "Owner approved Dec 30 at 13:27 ET. Exact tested commit 9e02c54b9c2839f03567f4a974ba581da881735c. 167 native, 19 packaged host and 11 host regression; 25/25 private QA 0.4.61; all four sections via fictional browser and five hosted graph paths verified. No actual story or media writes, source graph pin c7ee4c0750e26f08a222f3f1e6605e6a9513ab11, no paid provider or Codex.",
+      "acceptance": {
+        "browser": {
+          "status": "Unverified",
+          "expected": "3.1.26 four optional Learn practices and unchanged workspace."
+        },
+        "desktop": {
+          "status": "Unverified",
+          "expected": "3.1.26 native Learn and knowledge references."
+        },
+        "mobile": {
+          "status": "Unverified",
+          "expected": "3.1.26 responsive Learn."
+        },
+        "learn": {
+          "status": "Unverified",
+          "expected": "Preserve 84 studies, 116 lessons, 51 skills, 17 topics and 340 catalogue records; four original optional practices."
+        },
+        "distribution": {
+          "status": "Unverified",
+          "expected": "Merged source, public tag, four exact assets, website and README."
+        },
+        "identity": {
+          "status": "Unverified",
+          "expected": "Existing app/plugin and access unchanged; no project, registry or media mutations."
+        }
+      },
+      "recordDigest": "72e8c062909190d5c58f470dc8306d6eaa012ea54f1c2ecefe9953b229845bef"
     }
   ]
 }

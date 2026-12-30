@@ -1,0 +1,40 @@
+{
+  "baseAssets": {
+    "PlotPickle-Studio-3.1.25-cloud-install-kit-preview.zip": "b72a8d356a16e472986b2b6e2831c604826be53e89065bfad71dce2182532a69",
+    "PlotPickle-Studio-3.1.25.zip": "b528e649c3f230d431dbff5bc2ae75a539808088db96eff23905ca7dfbcab526",
+    "SHA256SUMS-cloud-install-kit-preview.txt": "6a39ce5aa710b93e3d17cc2db1550065911430ca7a334c18033eb5479c2bfd02",
+    "SHA256SUMS.txt": "52c1ae4c3bfc7daf6a0d2e358b2a210cb0f6150d3ef660b51cb92d542b70cb05"
+  },
+  "baseCommit": "c39da86574595b5d9fe4cb29d287c609f25a53ec",
+  "schema": "plotpickle.preview-31126-approved-inputs.v1",
+  "sourceSha256": {
+    ".codex-plugin/plugin.json": "3570dfd9fc36cf8c66dbdbc20d43c3041862f2746956e19e45d0cc710e25f5ee",
+    "plugin.json": "8a523e455935750bc99e5767275ac8d49deb06d7b47351464590f2832c8bbb9b",
+    "releases/3.1.26-preview/cloud-setup.md": "c2403938b76145e0beea3fc1a397f5c2fca67c2155b33e0a335be0f71b321d0a",
+    "skills/plotpickle-animation-motion-v1/SKILL.md": "0c3470a571f5d4a4b2bcd7ad29703b002f75386bd60747befc8b1ed9135eb635",
+    "skills/plotpickle-cinematographer/SKILL.md": "5d8d4682e6feb657b85bd7576ecf6e5546528b14af88fc5e3783441db967e2c4",
+    "skills/plotpickle-continuity/SKILL.md": "623e6e7bc1236b3774656784bf1b90551b12274857ca90727b5d8aebea92f270",
+    "skills/plotpickle-creative-editor/SKILL.md": "54a758d85b5c1e412b340cf4293b383daf94e87905c153f5b61f0fe22c5ca281",
+    "skills/plotpickle-creative-reviewer/SKILL.md": "e67e7de0e3e4e5426fb68c393a3a916121f29b9853c9c99de16f2f60609d9989",
+    "skills/plotpickle-creative/SKILL.md": "dde9e891bb17ca15b64346c458d6efa5e7ac958d26ad51b7f5b168abee9b6bec",
+    "skills/plotpickle-creative/data/curriculum-index.json": "4f62f8f329c461efcb38475ab0b143504fc9b29c318f6f9de187707ddbe67989",
+    "skills/plotpickle-creative/data/curriculum-package-manifest.json": "f45b0d27421d54b838c7f5988feee427fbec4482f7719dfa1b373392468772ae",
+    "skills/plotpickle-creative/data/learn/writing-craft-lab.json": "a9a086b8fafbf3791a02cf6e7c60a98199456ec892f1928144e7cfa107302b44",
+    "skills/plotpickle-creative/data/optical-editorial-practice.v1.json": "868b5645227fa8b98391b20020e2a89ce11ed06d1160fa9e7eeab7d30b5ce8b5",
+    "skills/plotpickle-creative/references/optical-editorial.md": "7db1a83dc299f7dbdcd1dc9c3ee2b79af116c912411f346ed9f8228729a02279",
+    "skills/plotpickle-director/SKILL.md": "f1a7bf106f77fc8533ca892c6433fb2a2a14aca474df5112419142bb166e79b4",
+    "skills/plotpickle-elara/SKILL.md": "aca27b3ab3b9f91c5c69fc73f61cac9517c6bed4dd43ffab7ea8d608586905fd",
+    "skills/plotpickle-writer/SKILL.md": "aaeceda4a0e5a9a46c058b45d11633000cac9b0825b0b1163756eea0ad738b84",
+    "web-components/native-studio/integrated-learn-lessons.mjs": "5c9388be3521c2ded53b9d439b3dab7747401f6c2483a1f0632ce4631640ed60",
+    "web-components/native-studio/integrated-learn-overlay.mjs": "ad3b6ed40f7b30c71a9d4af35b2d227f9c2484396adce67af0b226f0cbc8e7ce",
+    "web-components/native-studio/knowledge-data.mjs": "9b103837f07e037c1404aa20b72af573f09088a352d84e651ba5191516bf8ec1",
+    "web-components/native-studio/native-launch.mjs": "2c6cb841376a92d874e8c68b6a67ff768286fa33b75e51c21b658d452bbda7e5",
+    "web-components/native-studio/native-panel.mjs": "2d62d2a406b98db8462b533af8b7a755f472755d92555b04210f7acd75d27f6d",
+    "web-components/native-studio/native-registration.mjs": "30e6504926d5fac9a3057943dd2b81e74eaa6547ae0001e3b2730663d7be1008",
+    "web-components/native-studio/native-sound-handoff.mjs": "923d3970a149bd0197b4c8ec32e431dcdd67446262a2292fcaeaa177d103c55c",
+    "web-components/native-studio/production-native-worker.mjs": "9f08e4681895e3f1b964fd35eda3ea2e34ee626b6a44cdb94be514aed6c9c624",
+    "web-components/native-studio/release.mjs": "7b7fc418e8ac3f7f9f171a8a21f51c5eae783df89f153d03c77ca902486069ef",
+    "web-components/native-studio/studio-design-overlay.mjs": "b0c1a547d626c54ed12ca454323d3fde270c62426ff4a61442fc260d331116d9",
+    "web-components/native-studio/wardrobe-native-overlay.mjs": "2d613b741527ca911eda48fc9fd1a16a5dae30b6206ee7dcddd922d4802f565a"
+  }
+}
