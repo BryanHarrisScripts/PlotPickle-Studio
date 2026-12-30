@@ -81,18 +81,26 @@ with sync_playwright() as pw:
         assert evidence()['samplingCalls']==0
         assert evidence()['writes']==0
     route('Make','ScratchVoices')
-    expect(root).to_contain_text('Native stock catalogue search, official preview playback and exact-ID assignment storage are not exposed')
+    expect(root).to_contain_text('Stock search, direct generation and provider identity verification are not exposed')
     select=root.get_by_label('Choose saved character')
     select.select_option('cast-0')
-    prompt=root.get_by_label('Unsent native Sound casting draft')
+    expect(root).to_contain_text('No audition attached')
+    root.get_by_label('Creative direction (optional)').fill('Measured and warm')
+    root.get_by_role('button',name='Prepare Sound audition request',exact=True).click()
+    prompt=root.get_by_label('Unsent Sound audition request')
+    expect(prompt).to_be_visible()
     first=prompt.input_value()
-    assert all(x in first for x in ['cast-0','Iris','fictional-clock','workspaceRevision','Scratch','No generation'])
+    assert all(x in first for x in ['cast-0','Iris','fictional-clock','workspaceRevision','Measured and warm','BEFORE generation'])
     root.get_by_role('button',name='Stage in ChatGPT',exact=True).click()
-    expect(root).to_contain_text('Confirm empty composer first.')
+    expect(root).to_contain_text('Confirm empty composer')
     route('Edit','Voices')
     root.get_by_label('Choose saved character').select_option('cast-1')
-    final=root.get_by_label('Unsent native Sound casting draft').input_value()
-    assert all(x in final for x in ['cast-1','Evan','fictional-clock','Final','No generation']) and 'Iris' not in final
+    expect(root).to_contain_text('No audition attached')
+    root.get_by_role('button',name='Prepare Sound audition request',exact=True).click()
+    prompt=root.get_by_label('Unsent Sound audition request')
+    expect(prompt).to_be_visible()
+    final=prompt.input_value()
+    assert all(x in final for x in ['cast-1','Evan','fictional-clock','BEFORE generation'])
     assert evidence()['writes']==0
     route('Develop','Story')
     draft='Reviewed fictional proposal: the keeper fixes the clock.'

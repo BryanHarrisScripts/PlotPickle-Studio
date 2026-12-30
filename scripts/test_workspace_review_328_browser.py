@@ -20,8 +20,20 @@ with sync_playwright() as pw:
     separate=page.locator('[data-separate-intakes] article').filter(has_text='A Fictional Clock')
     separate.get_by_role('button',name='Resume story',exact=True).click()
     root=page.locator('#ppSeparateWorkspace')
-    expect(root.locator('h1')).to_contain_text('A Fictional Clock · StoryMap')
+    expect(root.locator('h1')).to_contain_text('A Fictional Clock · Storyboard')
     expect(root.get_by_role('heading',name='Ready for review')).to_be_visible()
+    nav=page.locator('#storyNav')
+    assert nav.locator('[data-view="StoryMap"]').count()==1
+    assert nav.locator('[data-view="StoryMap"] > span').first.inner_text()=='Storyboard'
+    assert nav.locator('[data-view="Storyboard"]').count()==0
+    assert nav.locator('#ppPhase0 [data-view]').evaluate_all('(x)=>x.map(n=>n.dataset.view)')==['Story','Structure','Bible','Treatment','Screenplay']
+    assert nav.locator('#ppPhase1 [data-view]').evaluate_all('(x)=>x.map(n=>n.dataset.view)')==['Lookbook','Characters','Wardrobe','World']
+    root.get_by_role('button',name='Open shot planning').click()
+    expect(root).to_have_attribute('data-route','Storyboard')
+    expect(nav.locator('[data-view="StoryMap"]')).to_have_attribute('aria-current','true')
+    nav.locator('[data-view="StoryMap"]').click()
+    expect(root.get_by_role('heading',name='Ready for review')).to_be_visible()
+
     initial=evidence();before=initial['first']['sections']['Story'];beforeWrites=initial['writes']
     root.get_by_role('button',name='Story · revision '+str(before['revision']),exact=True).click()
     expect(root.locator('h1')).to_contain_text('A Fictional Clock · Story')
@@ -48,7 +60,7 @@ with sync_playwright() as pw:
     root.get_by_role('button',name='Return to Library',exact=True).click()
     expect(page.get_by_text('Import, attach or recovery options',exact=True)).to_be_visible()
     separate.get_by_role('button',name='Resume story',exact=True).click()
-    expect(root.locator('h1')).to_contain_text('StoryMap')
+    expect(root.locator('h1')).to_contain_text('Storyboard')
     expect(root.get_by_role('button',name='Story · revision '+str(saved['revision']),exact=True)).to_have_count(0)
     for width in [360,768,1200]:
         page.set_viewport_size({'width':width,'height':900})

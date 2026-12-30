@@ -1,5 +1,5 @@
 import test from 'node:test';import assert from 'node:assert/strict';import {createHash} from 'node:crypto';
-import {buildSoundVoiceDraft,checkSoundVoiceDraft,stageSoundVoiceDraft,buildSeparateCastingDraft} from './native-sound-handoff.mjs';
+import {buildSoundVoiceDraft,checkSoundVoiceDraft,stageSoundVoiceDraft,buildSeparateCastingDraft,readLegacyVoiceCast,buildLegacyVoiceDraft} from './native-sound-handoff.mjs';
 import panel from './native-panel.mjs';import {augmentNativePanel} from './wardrobe-native-overlay.mjs';import {augmentIntegratedLearnPanel} from './integrated-learn-overlay.mjs';
 const pass={id:'p1',blockNumber:1,miniBlockNumber:1,type:'dialogue',text:'Did you hear the bell?'},other={id:'p2',blockNumber:2,miniBlockNumber:1,type:'dialogue',text:'Not selected.'};
 const sourceDocument=JSON.stringify({id:'fixture',revision:1,sourceEvidence:{screenplay:{passages:[pass,other]}}}),ppfSha256=createHash('sha256').update(sourceDocument).digest('hex');
@@ -34,4 +34,22 @@ test('#323 production native resource renders fallback text and both controls, w
  assert.match(html,/Native stock catalogue search, official preview playback and exact-ID assignment storage are not exposed/);
  assert.match(html,/Stock casting/);assert.match(html,/Choose saved character/);assert.match(html,/Copy verified draft/);assert.match(html,/buildSeparateCastingDraft/);
  assert.doesNotMatch(html,/name:\s*['"](?:list_voices|get_voice|extend_audio)['"]/);
+});
+
+test('#330 original voice brief uses all nine exact saved section contexts and distinguishes other cast, missing inputs and original dialogue',()=>{
+ const keys=['Story','Structure','Bible','Treatment','Screenplay','Lookbook','Characters','Wardrobe','World'];
+ const r=(content,status='draft')=>({revision:1,contentSha256:'b'.repeat(64),content,status});
+ const roles=[{id:'alma',name:'Alma',voice:'Warm, measured.'},{id:'bo',name:'Bo',voice:'Clipped and sharp.'}];
+ const sections=Object.fromEntries(keys.map(k=>[k,r({text:k+' exact notes',evidenceIds:['p3']})]));sections.Characters=r({profiles:roles,evidenceIds:['p3']});sections.Wardrobe=r({looks:[{characterId:'alma',description:'Blue coat'},{characterId:'bo',description:'Other coat'}],evidenceIds:['p3']});sections.World=r(null,'incomplete');
+ const ps=[{id:'p1',type:'character',text:'ALMA'},{id:'p2',type:'dialogue',text:'I heard it.'},{id:'p3',type:'action',text:'Clock stops.'},{id:'p4',type:'character',text:'BO'},{id:'p5',type:'dialogue',text:'What now?'}];const sourceText=JSON.stringify({id:'fixture-a',revision:1,sourceEvidence:{screenplay:{passages:ps}}});
+ const d={story:{projectId:'fixture-a',title:'Fictional',ppfSha256:createHash('sha256').update(sourceText).digest('hex'),sourceRevision:1},creative:{revision:3,sections},sourceText,workspace:{pages:[],unpagedPassages:ps}};
+ const a=buildSeparateCastingDraft(d,'alma','ScratchVoices',{mode:'original',direction:'Quiet',brief:'Measured diction',line:'I heard it.'}),b=buildSeparateCastingDraft(d,'bo','Voices',{mode:'original',direction:'Sharp'});
+ assert.deepEqual(a.context.map(x=>x.section),keys);assert.equal(a.context.at(-1).missing,true);assert.match(a.text,/I heard it/);assert.doesNotMatch(a.text,/What now\?/);assert.doesNotMatch(a.text,/Other coat/);assert.match(b.text,/What now\?/);assert.doesNotMatch(b.text,/Blue coat/);assert.match(a.text,/BEFORE generation/);assert.match(a.text,/private JSON receipt/);
+ assert.equal(buildSeparateCastingDraft(d,'wrong','Voices',{mode:'original'}),null);
+});
+test('#330 legacy original casting reads exact PPF and actual speaker cue, never fabricates assignment',async()=>{
+ const ps=[{id:'c1',type:'character',text:'ALMA'},{id:'d1',type:'dialogue',text:'I heard it.'},{id:'c2',type:'character',text:'BO'},{id:'d2',type:'dialogue',text:'What now?'}];
+ const sourceDocument=JSON.stringify({id:'fixture',title:'Fictional',revision:1,sourceEvidence:{screenplay:{passages:ps}}}),ppfSha256=createHash('sha256').update(sourceDocument).digest('hex'),snapshot={pin:{projectId:'fixture',ppfSha256,sourceRevision:1,studioRevision:2}};
+ const host={callServerTool:async()=>({structuredContent:{revision:2,project:{id:'fixture',ppfSha256,sourceRevision:1},sourceDocument}})},cast=await readLegacyVoiceCast(host,snapshot);
+ assert.deepEqual(cast.roles.map(r=>r.name),['ALMA','BO']);const a=buildLegacyVoiceDraft(cast,'c1','ScratchVoices','Natural');assert.match(a.text,/I heard it/);assert.doesNotMatch(a.text,/What now/);assert.equal(await checkSoundVoiceDraft(host,a),'verified');assert.equal(buildLegacyVoiceDraft(cast,'missing','Voices'),null);
 });

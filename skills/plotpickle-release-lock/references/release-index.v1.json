@@ -1,6 +1,6 @@
 {
   "schema": "plotpickle.engineering.release-index.v1",
-  "currentVersion": "3.1.28",
+  "currentVersion": "3.1.29",
   "storagePolicy": {
     "customArchivesPerRelease": 0,
     "bundlePrivateProjectAssets": false,
@@ -4117,6 +4117,85 @@
         }
       },
       "recordDigest": "77e507f850fef6de05cce781271db183697f4f268e5617f1651176e30c841363"
+    },
+    {
+      "surfaceLockRefs": [
+        "PP-SKIN-V2-HOME-LOCK-2026-12-11-02",
+        "PP-SKIN-V1-STORYBOARD-APPROVAL-2026-11-09-01"
+      ],
+      "patternRefs": [
+        "skills/plotpickle-release-lock/references/system-health.md",
+        "skills/plotpickle-skin-v1/SKILL.md",
+        "skills/plotpickle-studio/references/native-studio-v3.md",
+        "skills/plotpickle-studio-design/references/loaded-story-design.md",
+        "web-components/native-studio/story-intake.mjs",
+        "web-components/native-studio/library-display-preferences.mjs",
+        "web-components/native-studio/studio-design-overlay.mjs",
+        "web-components/native-studio/integrated-learn-overlay.mjs",
+        "web-components/native-studio/learn-action.mjs",
+        "web-components/native-studio/knowledge-retrieval.mjs",
+        "web-components/native-studio/control-shell.mjs",
+        "web-components/native-studio/persistent-navigation.mjs",
+        "web-components/native-studio/control-graph.mjs",
+        "web-components/native-studio/screenplay-scoreboard.mjs",
+        "web-components/native-studio/screenplay-scoreboard-data.mjs",
+        "web-components/native-studio/native-sound-handoff.mjs",
+        "scripts/stage_chatgpt_sound_252.py",
+        "web-components/native-studio/knowledge-data.mjs",
+        "skills/plotpickle-creative/references/overnight-benchmark-2026-12-30.md",
+        "scripts/test_overnight_benchmark_20261230.mjs",
+        "web-components/native-studio/isolated-workspace-panel.mjs",
+        "web-components/native-studio/isolated-workspace-record.mjs",
+        "web-components/native-studio/wardrobe-native-overlay.mjs",
+        "scripts/test_workspace_gallery_322325_browser.py",
+        "web-components/native-studio/separate-voice-auditions.mjs",
+        "docs/developer-briefs/character-voice-casting-330.md",
+        "scripts/test_voice_330_browser.py",
+        "web-components/native-studio/storymap.mjs"
+      ],
+      "inventionRefs": [],
+      "patentFilingRefs": [],
+      "version": "3.1.29",
+      "state": "LOCKED",
+      "checks": {
+        "unit": true,
+        "integration": true,
+        "preservation": true
+      },
+      "sourceFingerprint": "571d5541d273ea5d2c3b9c1e6b469a8630dbfeae2d377b1426b6efff3413188c",
+      "testedPanelSha256": "d82bc2a5f09178472648f7b30f10a8b3db8a8704b246ee48bb0915e305ec73ca",
+      "change": "#330: standalone Storyboard, preserve original blueprint, remove duplicate Design row, contextual private original Sound character casting handoff, creator-selected WAV/receipt attach and reopen in Scratch/Final, native exact-byte playback with capability boundary. No paid API, retired engine, real story edits or legacy recovery.",
+      "ownerReleaseApproval": true,
+      "rollbackRef": "Live 3.1.28 Studio Site v58 commit 57139983e26053e5b83c82a450c871e28d7c961e, marketing v242 commit 3e713aebd37a6cd6d31b80d6c3f198b671c4cf22, installed 3.1.28; four exact public download assets verified.",
+      "deploymentVerified": false,
+      "evidence": "Owner requested 3.1.29 production on Dec 30 at 17:54 ET. Exact tested source a8a40902aea8235139bee9a8244eba99f0b37026. 195 focused native/host and 39 packaged regressions passed; actual browser separate role and receipt readback, responsive 360/768/1200, original source and historical write fence preserved. Actual signed-in private native QA 0.4.67 and 0.4.68: full 2,284,844-byte fictional technical PCM and synthetic receipt attached; saved revision 7 to 8 and exact separate source reopened in Scratch and Final; both actual hosted Web Audio playback paths decoded 23.80 seconds and Stop verified. Direct Sound creation requires Sound-enabled ChatGPT, creator receipt is not provider authentication; no independent-account or physical iPhone acceptance claimed.",
+      "acceptance": {
+        "browser": {
+          "status": "Unverified",
+          "expected": "3.1.29 standalone Storyboard and contextual casting; exact private WAV and receipt reopen."
+        },
+        "desktop": {
+          "status": "Unverified",
+          "expected": "3.1.29 native app and actual voice audition playback capability."
+        },
+        "mobile": {
+          "status": "Unverified",
+          "expected": "Responsive Storyboard and casting; physical device separately verified."
+        },
+        "learn": {
+          "status": "Unverified",
+          "expected": "Preserve 84 studies, 116 lessons, 51 skills, 17 topics, 340 catalogue records and graph."
+        },
+        "distribution": {
+          "status": "Unverified",
+          "expected": "Merged source, exact public tag and four downloads, website and README."
+        },
+        "identity": {
+          "status": "Unverified",
+          "expected": "Same owner app and audience; protect original PPF and legacy fence, private voice receipts never public."
+        }
+      },
+      "recordDigest": "25f86ca867591ce21de44a1444ba6b53bc785e178606cd459bffaca118a6c201"
     }
   ]
 }

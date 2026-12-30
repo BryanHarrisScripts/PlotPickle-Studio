@@ -55,7 +55,7 @@ export function createStoryMap(books,api){
    return rows.length+' shots · '+['Saved','Approved','Locked','Placed'].map(k=>k+' '+(k==='Placed'&&states.some(x=>x.includes('Placement unknown'))?'unknown':states.filter(x=>x.includes(k)).length)).join(' · ');
   };
   const actStart=(a-1)*6+1;
-  let h='<section class="pp-map" aria-label="StoryMap" style="--act:var(--a'+a+')"><nav aria-label="StoryMap path">'+btn('overview','Overview')+btn('a'+a,'Act '+roman[a-1])+(q?btn('s'+q,'Sequence '+pad(q)):'')+(b?btn('b'+b,'Block '+pad(b)):'')+(m?' Mini-Block '+m:'')+'</nav>';
+  let h='<section class="pp-map" aria-label="Storyboard" style="--act:var(--a'+a+')"><nav aria-label="Storyboard path">'+btn('overview','Overview')+btn('a'+a,'Act '+roman[a-1])+(q?btn('s'+q,'Sequence '+pad(q)):'')+(b?btn('b'+b,'Block '+pad(b)):'')+(m?' Mini-Block '+m:'')+'</nav>';
   h+='<div class="acts">'+roman.map((r,i)=>btn('a'+(i+1),'Act '+r,a===i+1,'style="border-top:4px solid var(--a'+(i+1)+')"')).join('')+'</div>';
   if(!s.act&&!b)h+='<p>All 24 Blocks · '+summary(1,24)+'</p>';
   h+='<p>'+esc(d.pin.title)+' · Act '+roman[a-1]+' · '+summary(actStart,actStart+5)+'</p>';

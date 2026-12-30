@@ -41,7 +41,7 @@ class SurfaceNavigationTest(unittest.TestCase):
                          [card["label"] for card in contract["cards"]])
         expected = {
             "Develop": "Story (First Read), Structure, Bible, Treatment, Screenplay",
-            "Design": "Lookbook, Characters, Wardrobe, World, Storyboard",
+            "Design": "Lookbook, Characters, Wardrobe, World",
             "Make": "Voices (PickleScratch), Motion",
             "Edit": "Editor, Voices (PickleFinal), Foley, Music",
             "Share": "Posters, Pitch, Export (PicklePack)",
