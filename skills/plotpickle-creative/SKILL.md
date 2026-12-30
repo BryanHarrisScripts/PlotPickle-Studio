@@ -181,3 +181,6 @@ Use Learn #104 for optional first-pass and informed-reread practice: immediate s
 ## Optional Long Monologue Lab (#287)
 
 In Learn #69/#107 use the optional original Long Monologue Lab: five named films with link-first authorized access, scene and timing limitations, listener agency and independent craft hypotheses. Distinguish written evidence from viewed performance. No additional rubric or compulsory monologue format. See [Long Monologue Lab](references/long-monologue-lab.md). Critique and coaching remain read-only; no automatic rewrite, Save, Lock, media generation, project changes or spend.
+
+### Dramatic inference and creative risk (optional)
+For fair revelation, limited viewpoint, playable emotion, scene entry/exit, pattern breaks or originality review, use [Dramatic inference and originality](references/dramatic-inference.md) and existing Learn lessons 104, 105, 106 and 109. Follow Creator Control; no automatic rewrite, scoring, save or media generation.
