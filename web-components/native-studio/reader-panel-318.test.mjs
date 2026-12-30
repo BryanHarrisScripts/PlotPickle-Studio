@@ -8,3 +8,8 @@ test('partial reveal only explicit; complete sixteen; retain originals and no ed
 test('receipt linkage, evidence, scores and duplicate executions fail closed',()=>{for(const mutation of [r=>r.packetId='0'.repeat(64),r=>r.options[0].evidence='not in excerpt',r=>r.options[0].scores.causality=9,r=>r.executionRef=rs[1].executionRef,r=>r.status='failed']){const copied=structuredClone(rs);mutation(copied[0]);assert.throws(()=>summarizePanel(bundle,copied))}});
 test('Reports handoff unsent and sixteen only',()=>{const labels=readerLensLabels.map(x=>x[0]);assert.deepEqual(labels,Object.keys(READER_LENSES));const d=buildReaderPanelDraft(labels);assert.equal(d._meta['openai/message'].send,false);assert.match(d.content[0].text,/sixteen/);assert.equal(buildReaderPanelDraft(labels.slice(0,4)),null)});
 
+import {augmentIntegratedLearnPanel} from './integrated-learn-overlay.mjs';
+import {augmentNativePanel} from './wardrobe-native-overlay.mjs';
+import panel from './native-panel.mjs';
+import {Script} from 'node:vm';
+test('actual Reports overlay contains all sixteen lenses and valid script',()=>{const h=augmentIntegratedLearnPanel(augmentNativePanel(panel));assert.match(h,/View all 16 reading lenses/);assert.match(h,/Prepare Readers Panel draft/);for(const m of h.matchAll(/<script(?:[^>]*)>([\s\S]*?)<\/script>/g))if(m[1].trim())new Script(m[1]);assert.match(h,/if\(e==="Reports"\)__ppReaderPanel.mount/);});
