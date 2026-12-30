@@ -31,7 +31,7 @@ export function unpackControlGraph(packed){
   sources:Object.fromEntries(packed.sources.map(([k,h,u])=>[get(k),decode(['sha256','url'],[h,u])]))};
 }
 export const controlGraphStyles = `
-.pp-graph{color:var(--text,#eeedf2);background:var(--bg,#111113);min-width:0;font-size:13px;line-height:1.45}
+.pp-graph{color:var(--text,#eeedf2);background:var(--bg,#111113);min-width:0;font-size:14px;line-height:1.45}
 .pp-graph *{box-sizing:border-box}
 .pp-graph h2,.pp-graph h3{margin:0 0 8px;color:var(--text,#eeedf2)}
 .pp-graph p{margin:8px 0;color:var(--dim,#aba8b3)}
