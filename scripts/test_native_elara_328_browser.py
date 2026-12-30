@@ -5,11 +5,11 @@ from playwright.sync_api import sync_playwright,expect
 base='http://127.0.0.1:'+sys.argv[1]
 def evidence():return json.load(urllib.request.urlopen(base+'/evidence'))
 with sync_playwright() as pw:
-    browser=pw.chromium.launch(headless=True)
+    browser=pw.chromium.launch(headless=True,executable_path=sys.argv[2] if len(sys.argv)>2 else None)
     page=browser.new_page(viewport={'width':1200,'height':900})
     page.goto(base)
     page.locator('[data-page="Library"]').first.click()
-    page.get_by_role('button',name='Open separate story',exact=True).first.click()
+    page.get_by_role('button',name='Resume story',exact=True).first.click()
     root=page.locator('#ppSeparateWorkspace')
     for index,(group,name) in enumerate([('Develop','Story'),('Develop','Structure'),('Develop','Bible'),('Design','Storyboard')],1):
         nav=page.locator('[data-view="'+name+'"]')

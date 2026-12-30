@@ -29,7 +29,7 @@ with sync_playwright() as pw:
     page.on('pageerror',lambda e:errors.append(str(e)))
     page.goto(base)
     page.locator('[data-page="Library"]').first.click()
-    page.get_by_role('button',name='Open separate story',exact=True).first.click()
+    page.get_by_role('button',name='Resume story',exact=True).first.click()
     root=page.locator('#ppSeparateWorkspace')
     expect(root.locator('h1')).to_contain_text('A Fictional Clock')
     def route(name):
@@ -86,7 +86,7 @@ with sync_playwright() as pw:
     assert result['writes']==8 and result['originalsUnchanged'] and result['legacyAndFenceUntouched'],result
     assert result['first']['sections']['Characters']['approved'] is None
     root.get_by_role('button',name='Return to Library',exact=True).click()
-    page.get_by_role('button',name='Open separate story',exact=True).nth(1).click()
+    page.get_by_role('button',name='Resume story',exact=True).nth(1).click()
     route('Characters')
     expect(tile('Other cast')).to_be_visible()
     expect(root.locator('img')).to_have_count(0)
