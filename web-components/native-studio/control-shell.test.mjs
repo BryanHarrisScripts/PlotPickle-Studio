@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {controlGroups,installControl} from './control-shell.mjs';
+import {controlGroups,controlIconPaths,installControl} from './control-shell.mjs';
 import {studioDesignGroups,studioDesignSubtitles} from './studio-design-overlay.mjs';
 test('301 exact independent route and subtitle inventory',()=>{
  const workspace=['StoryMap',...studioDesignGroups.flatMap(([,items])=>items)];
@@ -29,4 +29,19 @@ test('301 Control panel never invokes the host, storage, a job or external navig
  assert.match(src,/aria-description/);assert.match(src,/ScratchVoices/);
  assert.match(src,/route==='ControlGraph'&&typeof mountGraph==='function'/);
  assert.match(src,/graphDispose/);
+});
+
+test('305 every Control route receives one unique decorative line icon',()=>{
+ const routes=controlGroups.flatMap(([,items])=>items.map(([title])=>title));
+ assert.deepEqual(Object.keys(controlIconPaths),routes);
+ assert.equal(new Set(Object.values(controlIconPaths)).size,17);
+ for(const d of Object.values(controlIconPaths))assert.match(d,/^M[0-9 .a-zA-Z-]+$/);
+ const src=installControl.toString();
+ assert.match(src,/createElementNS\('http:\/\/www\.w3\.org\/2000\/svg','svg'\)/);
+ assert.match(src,/'aria-hidden':'true',focusable:'false'/);
+ assert.match(src,/stroke:'currentColor'/);
+ assert.match(src,/class:'nav-icon'/);
+ assert.match(src,/icons\[title\]/);
+ assert.match(src,/b.append\(svg,text\('span',title\)\)/);
+ assert.match(src,/b.setAttribute\('aria-label',title\)/);
 });

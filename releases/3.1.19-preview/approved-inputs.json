@@ -1,0 +1,25 @@
+{
+  "baseAssets": {
+    "PlotPickle-Studio-3.1.18-cloud-install-kit-preview.zip": "d3f1f51fa1c5ff24aec20cb23d8dad7167fe36ee986f3ee3d5969c5b4d23e0c5",
+    "PlotPickle-Studio-3.1.18.zip": "6b5e6ed21002b8e60942d87fa3975be1f6b90468f7b9eac008afef9b3a9f831e",
+    "SHA256SUMS-cloud-install-kit-preview.txt": "15eda58eaff9d44f08cbc016b460d1eb19b53ff9dd045c035fb98c739c5352fc",
+    "SHA256SUMS.txt": "767ce6d13a668cb1785269ac6c68770dde83afc64610e1fc02a19f1b0e14ec93"
+  },
+  "baseCommit": "3e958d1bf5f90b06c9ae41361f111b96ddb2cf19",
+  "schema": "plotpickle.preview-31119-approved-inputs.v1",
+  "sourceSha256": {
+    ".codex-plugin/plugin.json": "338e6a0dc13b8e4b37642f64af056de9ae4dff7f586403937385b5b61f24d9f8",
+    "plugin.json": "8d188d1147cc01fc27cd8463bdf617d43174753f8e5b00bad770c89a7e8f4825",
+    "releases/3.1.19-preview/cloud-setup.md": "b514f96fa783b73fd8ba7d764186736bf0ef7ad07f90049bf1136b9f48cb1075",
+    "web-components/native-studio/control-shell.mjs": "0d0384e4f4f5c930f63d8b395db6ccdc77421e1def87a14789327bca8398bb2f",
+    "web-components/native-studio/integrated-learn-overlay.mjs": "c3ae19075a78fb59897c371c4113d3c63b4dfe39a506b317b63f21b6188f7c38",
+    "web-components/native-studio/native-launch.mjs": "9e6ecc5fb3b3382c4255803f02f1674b9f752f7e68bc9b44838d51fd91cb99a7",
+    "web-components/native-studio/native-panel.mjs": "f35e009f80faca574c5bce328619a80abf2d32f12626b9eecb3240198f5461d2",
+    "web-components/native-studio/native-registration.mjs": "f438f6001df2c06baf9cc6a0f5635fc2253d8ef857dd3a0ebeb257fab69527a3",
+    "web-components/native-studio/persistent-navigation.mjs": "35a1f43769a446c98479a506106745dd2ef97d368cabe9ff2da90379b9f6c2f9",
+    "web-components/native-studio/production-native-worker.mjs": "627526d5555603c4cc7195323cc2c9703d64afb76343b89b0a05a0ad83190199",
+    "web-components/native-studio/release.mjs": "3dbade366c4ad7afb72ae5b92248db06c2d435799eb631b3676e25e5a04e4df1",
+    "web-components/native-studio/screenplay-scoreboard-data.mjs": "60c8a49ff1f673f2c9b902f7bb961ab73f5c69f43bddba85f634d318b8085444",
+    "web-components/native-studio/screenplay-scoreboard.mjs": "992dabe6e23605b59150c484b8d8cff8415abbe9a9066d0f3d927ba21f9c95a4"
+  }
+}
