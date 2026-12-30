@@ -309,6 +309,59 @@ export function makeStoryReader(api) {
     parent.append(box);
   }
 
+  // Separate source-only intake is an immutable draft, not an active-project
+  // switch. It uses the same exact source preview, separate creator consent,
+  // and independent readback. No old Studio writer is invoked.
+  function separateSourceSave(parent,source,sha256,text){
+    const section=el('section'),check=el('input'),label=el('label'),status=el('p','Nothing saved.');
+    check.type='checkbox';label.append(check,document.createTextNode(' I authorize saving this exact PPF as a separate new story. Keep the current Studio project and its save protection unchanged.'));
+    const save=button('Save separate new story',async()=>{
+      if(!check.checked||save.disabled||!section.isConnected)return;
+      check.checked=false;check.disabled=true;save.disabled=true;
+      try{
+        const host=api.host();
+        if(!host?.callServerTool)throw Error('Private Studio connection unavailable.');
+        const pin={projectId:source.projectId,sourceRevision:source.revision,ppfSha256:sha256};
+        const out=await host.callServerTool({name:'studio_save_separate_story_intake',arguments:{...pin,confirmed:true,sourceText:text}}),d=out?.structuredContent;
+        if(out?.isError||d?.readbackVerified!==true||d?.legacyProjectModified!==false||d?.legacyFenceModified!==false||d?.activeProjectSwitched!==false||d.story?.projectId!==pin.projectId||d.story?.sourceRevision!==pin.sourceRevision||d.story?.ppfSha256!==pin.ppfSha256)throw Error(out?.content?.[0]?.text||'Separate story save not verified. Refresh Library before retrying.');
+        status.textContent='Separate new story source saved and independently verified. Open it in Library for review. Old active story unchanged.';
+        api.library();
+      }catch(e){status.textContent=e.message;check.disabled=false;}
+    });
+    save.disabled=true;check.onchange=()=>save.disabled=!check.checked;
+    status.setAttribute('role','status');section.append(el('h4','Separate new story'),el('p','Save a source-only draft without switching or writing the existing active project. Review screenplay now; production editing remains unavailable in this separate intake.'),label,save,status);
+    parent.append(section);
+  }
+  async function separateCatalogue(parent){
+    const status=el('p','Checking separate new stories…'),rows=el('div');
+    status.setAttribute('role','status');parent.append(status,rows);
+    try{
+      const host=api.host();if(!host?.callServerTool){status.textContent='Separate stories require a private Studio connection.';return;}
+      const out=await host.callServerTool({name:'studio_list_separate_story_intakes',arguments:{}}),d=out?.structuredContent;
+      if(!parent.isConnected)return;
+      if(out?.isError||!Array.isArray(d?.stories)||d.legacyProjectModified!==false)throw Error('Separate story list not available. Refresh to retry.');
+      status.textContent=d.stories.length?'Separate new-story drafts (read-only; no current project switch)':'No separate new-story drafts saved.';
+      for(const record of d.stories){
+        const row=el('article'),open=button('Open separate story',async()=>{
+          open.disabled=true;
+          try{
+            const a={projectId:record.projectId,sourceRevision:record.sourceRevision,ppfSha256:record.ppfSha256};
+            const res=await host.callServerTool({name:'studio_read_separate_story_intake',arguments:a}),x=res?.structuredContent;
+            if(res?.isError||x?.readbackVerified!==true||x?.activeProjectSwitched!==false||x?.readOnly!==true||x?.story?.projectId!==a.projectId||x?.story?.sourceRevision!==a.sourceRevision||x?.story?.ppfSha256!==a.ppfSha256||typeof x.sourceText!=='string')throw Error('Separate story readback did not pass.');
+            const s=api.ppf(JSON.parse(x.sourceText),api.index);
+            if(s.projectId!==a.projectId||s.revision!==a.sourceRevision||await fingerprint(new TextEncoder().encode(x.sourceText))!==a.ppfSha256)throw Error('Exact screenplay source changed.');
+            if(!row.isConnected)return;
+            const body=card.lastElementChild;body.replaceChildren(el('p','Reading separate story draft. Existing Studio selection unchanged; no editing or approvals are implied.'));
+            showScenes(body,s,a.ppfSha256);
+            body.append(button('Close preview',()=>body.replaceChildren()));
+            body.scrollIntoView?.({block:'nearest'});
+          }catch(e){status.textContent=e.message;}finally{open.disabled=false;}
+        });
+        row.className='card';row.append(el('h3',record.title),el('p','Source revision '+record.sourceRevision+' · '+record.passageCount+' passages'),open);rows.append(row);
+      }
+    }catch(e){if(parent.isConnected)status.textContent=e.message;}
+  }
+
   function reader(parent, expected) {
     const content = el('div'), message = el('p','The file stays in this panel. Closing the preview clears it. No Studio story will be switched.');
     message.setAttribute('role','status');
@@ -328,7 +381,7 @@ export function makeStoryReader(api) {
         if (sequence !== id || !content.isConnected) return;
         message.textContent = 'Read-only preview. No artwork required. Your active Studio story is unchanged.';
         showScenes(content, source, sha256);
-        if(source.projectId&&!text.startsWith('\uFEFF')&&bytes.byteLength<=2000000&&api.canSaveSourceOnly?.(JSON.parse(text)))sourceSave(content,source,sha256,text);
+        if(source.projectId&&!text.startsWith('\uFEFF')&&bytes.byteLength<=2000000&&api.canSaveSourceOnly?.(JSON.parse(text))){separateSourceSave(content,source,sha256,text);sourceSave(content,source,sha256,text);}
       } catch (error) {
         if (id === sequence) message.textContent = error instanceof TypeError ?
           'Use a UTF-8 file, or attach the original in this chat.' : error.message;
@@ -533,7 +586,7 @@ export function makeStoryReader(api) {
       card.append(el('h2',resume ? 'From this conversation' : 'Pick up your story'),el('p'));
       if (resume?.lastDecision) card.append(el('p','Last decision · '+resume.lastDecision));
       if (resume?.next) card.append(el('p','Next · '+resume.next));
-      card.append(actions,body);
+      if(name==='Library'){const separate=el('section'),listing=el('div');separate.dataset.separateIntakes='true';const refresh=button('Refresh separate stories',()=>{listing.replaceChildren();void separateCatalogue(listing);});separate.append(refresh,listing);card.append(separate);void separateCatalogue(listing);}card.append(actions,body);
     }
     card.children[1].textContent = active?.title ?
       'Active in Studio · '+active.title+'. You can read a different screenplay here without closing it.' :
