@@ -78,7 +78,7 @@ export function installControl(groups,labels,busy,mountGraph,icons,mountReaders)
   }
  }
  for(const b of by('storyNav').querySelectorAll('[data-view]')){
-  const id=b.dataset.view,title=id==='ScratchVoices'?'Voices':id;
+  const id=b.dataset.view,title=id==='ScratchVoices'?'Voices':id==='StoryMap'?'Storyboard':id;
   const span=b.querySelector('span');span.textContent=title;
   b.setAttribute('aria-label',title);b.setAttribute('aria-description',labels[id]+(id==='ScratchVoices'?' — Make':id==='Voices'?' — Edit':''));
  }
