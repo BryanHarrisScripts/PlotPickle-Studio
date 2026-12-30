@@ -76,11 +76,9 @@ with sync_playwright() as pw:
         before=field.input_value()
         field.fill(before+' User unsaved notes.')
         root.get_by_role('button',name='Ask Elara',exact=True).click()
-        prompt=root.get_by_label('Unsent Elara proposal request').input_value()
-        for text in [name,'fictional-clock','workspaceRevision', 'sectionRevision','original passage IDs','No edits, saves, approvals','User unsaved notes.']:
-            assert text.lower() in prompt.lower(),text
+        expect(root).to_contain_text('This ChatGPT host has not exposed native model sampling')
         expect(field).to_have_value(before+' User unsaved notes.')
-        root.get_by_role('button',name='Discard prompt',exact=True).click()
+        assert evidence()['samplingCalls']==0
         assert evidence()['writes']==0
     route('Make','ScratchVoices')
     expect(root).to_contain_text('Native stock catalogue search, official preview playback and exact-ID assignment storage are not exposed')
@@ -127,4 +125,4 @@ with sync_playwright() as pw:
         assert root.evaluate('(n)=>n.scrollWidth<=n.clientWidth+2'),width
     assert not errors,errors
     browser.close()
-print('PASS: actual Library selection and 6 distinct profiles/back/focus; wardrobe item, two locations, palette swatch; matching reasons; unsent proposals; explicit save/readback; another story isolation; responsive widths.')
+print('PASS: actual Library selection and 6 distinct profiles/back/focus; wardrobe item, two locations, palette swatch; matching reasons; unavailable sampling blocked; explicit save/readback; another story isolation; responsive widths.')
