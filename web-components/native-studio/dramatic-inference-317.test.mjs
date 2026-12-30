@@ -1,0 +1,13 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import g from './knowledge-data.mjs';
+import {selectKnowledge} from './knowledge-retrieval.mjs';
+import {INTEGRATED_LEARN_TOPICS} from './integrated-learn-lessons.mjs';
+const raw=readFileSync(new URL('../../skills/plotpickle-creative/data/learn/writing-craft-lab.json',import.meta.url));
+const topic=JSON.parse(raw);const original=JSON.parse(readFileSync(new URL('../../skills/plotpickle-creative/data/dramatic-inference-practice.v1.json',import.meta.url)));
+const source='skills/plotpickle-creative/data/learn/writing-craft-lab.json';
+test('six optional original practices, no lesson addition or duplicate, exact embedded projection',()=>{assert.equal(original.sections.length,6);assert.deepEqual(INTEGRATED_LEARN_TOPICS.find(x=>x.topic.id==='writing-craft-lab'),topic);for(const x of original.sections){const l=topic.lessons.find(y=>y.id===x.lessonId);assert.equal(l.number,x.number);assert.deepEqual(l.sections.filter(y=>y.heading===x.section.heading),[x.section])}assert.equal(g.coverage.actual.lesson,116);assert.equal(g.coverage.actual.skill,51);assert.equal(g.coverage.actual.topic,17)});
+test('specific questions retrieve real updated lesson and exact source-linked optional section',()=>{assert.equal(g.sources[source].sha256,createHash('sha256').update(raw).digest('hex'));const cases=[['fair misdirection',104],['unreliable viewpoint',104],['late scene entry',104],['playable emotion',105],['causal hinge',106],['pattern breaking',109],['emotional turning point',109],['creative risk',109]];for(const [query,number] of cases){const r=selectKnowledge(g,{query,stage:'Develop',limit:2});assert.equal(r.groups.lesson[0].number,number,query);const reasons=r.groups.lesson[0].reasons;assert.ok(reasons.some(x=>x.source.path===source&&/\/sections\//.test(x.source.locator)),query);assert.equal(r.trace.applied.length,0);assert.equal(r.trace.reviewed.length,0)}});
+test('all graph references to revised canonical topic point to same fresh pin and valid section indices',()=>{for(const e of g.edges.filter(x=>x.matchAliases)){assert.equal(e.source.sha256,g.sources[e.source.path].sha256);const match=/^\/lessons\/(\d+)\/sections\/(\d+)$/.exec(e.source.locator);assert.ok(match);assert.ok(topic.lessons[+match[1]].sections[+match[2]])}assert.equal(g.coverage.edgeCount,g.edges.length)});
