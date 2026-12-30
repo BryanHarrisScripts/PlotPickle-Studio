@@ -1,6 +1,6 @@
 {
   "schema": "plotpickle.engineering.release-index.v1",
-  "currentVersion": "3.1.18",
+  "currentVersion": "3.1.19",
   "storagePolicy": {
     "customArchivesPerRelease": 0,
     "bundlePrivateProjectAssets": false,
@@ -3407,6 +3407,72 @@
         }
       },
       "recordDigest": "d6ccb6272e0049dbfc3084235874f0235fe21e3b52fd1f6c78658a9965638b25"
+    },
+    {
+      "surfaceLockRefs": [
+        "PP-SKIN-V2-HOME-LOCK-2026-12-11-02",
+        "PP-SKIN-V1-STORYBOARD-APPROVAL-2026-11-09-01"
+      ],
+      "patternRefs": [
+        "skills/plotpickle-release-lock/references/system-health.md",
+        "skills/plotpickle-skin-v1/SKILL.md",
+        "skills/plotpickle-studio/references/native-studio-v3.md",
+        "skills/plotpickle-studio-design/references/loaded-story-design.md",
+        "web-components/native-studio/story-intake.mjs",
+        "web-components/native-studio/library-display-preferences.mjs",
+        "web-components/native-studio/studio-design-overlay.mjs",
+        "web-components/native-studio/integrated-learn-overlay.mjs",
+        "web-components/native-studio/learn-action.mjs",
+        "web-components/native-studio/knowledge-retrieval.mjs",
+        "web-components/native-studio/control-shell.mjs",
+        "web-components/native-studio/persistent-navigation.mjs",
+        "web-components/native-studio/control-graph.mjs",
+        "web-components/native-studio/screenplay-scoreboard.mjs",
+        "web-components/native-studio/screenplay-scoreboard-data.mjs"
+      ],
+      "inventionRefs": [],
+      "patentFilingRefs": [],
+      "version": "3.1.19",
+      "state": "LOCKED",
+      "checks": {
+        "unit": true,
+        "integration": true,
+        "preservation": true
+      },
+      "sourceFingerprint": "6cd2113b3d690d5abac4cc4ab8df3cfa7f35daae2197d88f94171750b96e06cf",
+      "testedPanelSha256": "f35e009f80faca574c5bce328619a80abf2d32f12626b9eecb3240198f5461d2",
+      "change": "#305 17 consistent Control icons and #296 approved link-only 68 original-score scoreboard; no new third-party metrics or story mutation.",
+      "ownerReleaseApproval": true,
+      "rollbackRef": "Studio v47 3ceecdc829203627f518ef1692a751e5126ad6cf, canonical archive sha256 5284f2bf0fd8a2f11df58a56245a72828e47b14d60c953143539e813b11c0f4f; marketing v232 ad0e1f3a4560ab8518d9fbb531fbccb8e4fd611e; installed 3.1.18.",
+      "deploymentVerified": false,
+      "evidence": "Owner approved icons and link-only scoreboard release after QA. Tested 240a13c3ba79bcfbf5e276ffe8f32b6fa8f7254b. 139 native tests and 12 staged host tests passed. Isolated Chrome 68 craft rows, 168 source links, title filter, ascending rank, 390px no document overflow, 17 icons/34px rows, unchanged fixture calls. Private expanded research excluded entirely. Physical clients remain separately unverified.",
+      "acceptance": {
+        "browser": {
+          "status": "Unverified",
+          "expected": "Verify 3.1.19 17 Control icons, original-score link-only scoreboard, no auto-write. Physical device verification separate."
+        },
+        "desktop": {
+          "status": "Unverified",
+          "expected": "Verify 3.1.19 17 Control icons, original-score link-only scoreboard, no auto-write. Physical device verification separate."
+        },
+        "mobile": {
+          "status": "Unverified",
+          "expected": "Verify 3.1.19 17 Control icons, original-score link-only scoreboard, no auto-write. Physical device verification separate."
+        },
+        "learn": {
+          "status": "Unverified",
+          "expected": "Preserved 68 studies, 116 lessons and 17 topics, 340 records and 339 distinct."
+        },
+        "distribution": {
+          "status": "Unverified",
+          "expected": "Merged release source, public tag, four exact assets, website and README."
+        },
+        "identity": {
+          "status": "Unverified",
+          "expected": "Same existing app/plugin and audience; original projects, registry and media unchanged."
+        }
+      },
+      "recordDigest": "b83697e53101cbd6c2a4e5aae40bc9ba319eb27c895160a656b7d122ba68077f"
     }
   ]
 }
