@@ -1,6 +1,6 @@
 {
   "schema": "plotpickle.engineering.release-index.v1",
-  "currentVersion": "3.1.24",
+  "currentVersion": "3.1.25",
   "storagePolicy": {
     "customArchivesPerRelease": 0,
     "bundlePrivateProjectAssets": false,
@@ -3825,6 +3825,77 @@
         }
       },
       "recordDigest": "e368fc19bb85cd37590f9044d8ab96cda92b7f2b2c565610757a199987f720e2"
+    },
+    {
+      "surfaceLockRefs": [
+        "PP-SKIN-V2-HOME-LOCK-2026-12-11-02",
+        "PP-SKIN-V1-STORYBOARD-APPROVAL-2026-11-09-01"
+      ],
+      "patternRefs": [
+        "skills/plotpickle-release-lock/references/system-health.md",
+        "skills/plotpickle-skin-v1/SKILL.md",
+        "skills/plotpickle-studio/references/native-studio-v3.md",
+        "skills/plotpickle-studio-design/references/loaded-story-design.md",
+        "web-components/native-studio/story-intake.mjs",
+        "web-components/native-studio/library-display-preferences.mjs",
+        "web-components/native-studio/studio-design-overlay.mjs",
+        "web-components/native-studio/integrated-learn-overlay.mjs",
+        "web-components/native-studio/learn-action.mjs",
+        "web-components/native-studio/knowledge-retrieval.mjs",
+        "web-components/native-studio/control-shell.mjs",
+        "web-components/native-studio/persistent-navigation.mjs",
+        "web-components/native-studio/control-graph.mjs",
+        "web-components/native-studio/screenplay-scoreboard.mjs",
+        "web-components/native-studio/screenplay-scoreboard-data.mjs",
+        "web-components/native-studio/native-sound-handoff.mjs",
+        "scripts/stage_chatgpt_sound_252.py",
+        "web-components/native-studio/knowledge-data.mjs",
+        "skills/plotpickle-creative/references/overnight-benchmark-2026-12-30.md",
+        "scripts/test_overnight_benchmark_20261230.mjs"
+      ],
+      "inventionRefs": [],
+      "patentFilingRefs": [],
+      "version": "3.1.25",
+      "state": "LOCKED",
+      "checks": {
+        "unit": true,
+        "integration": true,
+        "preservation": true
+      },
+      "sourceFingerprint": "06a1fbf0faac227e8d42155a35c84398128a9ca21896cc42e50c3a68e8eb4f17",
+      "testedPanelSha256": "e5bf00676b14cc840deb13f5ef63a4f4eeca4540143cfe54b7a20af28ada7355",
+      "change": "#318: optional sixteen-lens blinded Readers Panel, genuine independent modeled-reader receipts, exact evidence validation, unsent Reports handoff; no demographic or audience claims and no automatic adoption. #317 and all project data preserved.",
+      "ownerReleaseApproval": true,
+      "rollbackRef": "Live 3.1.24 Studio Site v53 commit 22d3bc01daeb9af11c4e559fed992651ba9328df, marketing v238, installed plugin 3.1.24; four published assets verified.",
+      "deploymentVerified": false,
+      "evidence": "Owner approved #318 production on Dec 30 at 12:30 ET and expanded to 16 at 12:36 ET. Exact tested commit 107a9c4d5fcfd4c264dfdd0ef6e6d70f4ae4da4d. 163 native tests and 19 hosted regression tests passed; 16 separate genuine modeled readers returned 48 exact blinded reviews, no source edits. Private native QA 0.4.59 checks 24/24; browser directly verified all sixteen labels, unsent copy fallback, repeat click remains one draft, no reader or real project invoked. Existing release counts and frozen scores preserved.",
+      "acceptance": {
+        "browser": {
+          "status": "Unverified",
+          "expected": "3.1.25 Reports Readers Panel, all 16 lenses and unsent request."
+        },
+        "desktop": {
+          "status": "Unverified",
+          "expected": "3.1.25 native Reports handoff."
+        },
+        "mobile": {
+          "status": "Unverified",
+          "expected": "3.1.25 responsive Reports."
+        },
+        "learn": {
+          "status": "Unverified",
+          "expected": "Preserve 84 studies, 116 lessons, 51 skills, 17 topics and 340 catalogue records."
+        },
+        "distribution": {
+          "status": "Unverified",
+          "expected": "Merged source, public tag, four exact assets, website and README."
+        },
+        "identity": {
+          "status": "Unverified",
+          "expected": "Existing app/plugin and access unchanged; no project, registry or media mutations."
+        }
+      },
+      "recordDigest": "0647af32e7027c019e9627b7e68adf5fa2ddaca68daa04e123d1a782de5dfa31"
     }
   ]
 }

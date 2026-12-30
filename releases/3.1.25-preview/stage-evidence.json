@@ -1,0 +1,56 @@
+{
+  "approvedInputsSha256": "be2d8e39a1e1e8785e5f021dc37c332a1f7de24a38a9e08c19afb5a5c8859005",
+  "baseAssets": {
+    "PlotPickle-Studio-3.1.24-cloud-install-kit-preview.zip": "28a7541751a180414b70f75617e18f61233e2db112ed3b73e95ad700417174ab",
+    "PlotPickle-Studio-3.1.24.zip": "fd158fd19c3d6df501cc431750746e9da19ae07c4133ce3ddba5fcdd77f966c8",
+    "SHA256SUMS-cloud-install-kit-preview.txt": "c134db7d2144f7b78da9718df310df07988d5051c26cb894e0159e4a3b1044a4",
+    "SHA256SUMS.txt": "f43df8d87da71e409c6d4fda23616d28883d4e82d5da211f5b936caadb3c953d"
+  },
+  "candidateAssets": {
+    "PlotPickle-Studio-3.1.25-cloud-install-kit-preview.zip": "cc3fe16554a17761d3bdc98c7a77f2e30c33fb9659e6a01f51eab68f2c43198d",
+    "PlotPickle-Studio-3.1.25.zip": "66896a1561e3b822e0f8eca5e9af9c5f03136d59bac76afd59b47cff8483ab5e"
+  },
+  "candidateOnly": true,
+  "changedCloudMembers": {
+    "README.md": "5e49b09364f4045f0985eb5a052538290e58c49e33e42be5a9ab7d445eb7ff2f",
+    "intake.test.mjs": "02f5a6cc06db3ae43df6850a8270380b9a194807dd938b14e8c6585bbbe3c194",
+    "learn.test.mjs": "e9f795fa76b74450e30e3857f4be48716f36133da137d4ae351da8d9bb6395b3",
+    "private-export-host.test.mjs": "649554c720638eaea2116519ec52c340b0dfb114ecd77b78c6e12ebe85a30c05",
+    "runtime/clean-worker.mjs": "58567d1211739fe40f4a5719b62ae11da03c3c89bbd5c872e05d772b25830d38",
+    "runtime/native/integrated-learn-overlay.mjs": "ccc5be58fb9231c7f4aac2a04fd693786162d8565a6856ed9c8215b122013c03",
+    "runtime/native/native-launch.mjs": "b0f6f3efb048eded130f498202d8a797af2435d5102b17be3e5f04ca58a131d3",
+    "runtime/native/native-panel.mjs": "d33bb5d89dda6bafc228e8a2d9727e3bc89bfd060a26807be9f355e41c33bcf0",
+    "runtime/native/native-registration.mjs": "b5a83c5dbf31968f9480da81167cd7840956154a5891e3b8bd3784ab55a81791",
+    "runtime/native/production-native-worker.mjs": "afe7f0e08b3ad505c58e9fa94123eb876dd1a491ba1babf44cffa7dc7cd7811a",
+    "runtime/native/reader-panel-handoff.mjs": "bd21bdcaf6b54943fa2e90b281144d54da3344723984399076b718df6b170d38",
+    "runtime/release.mjs": "e0621ce99a6992b3cb51fb453bf26ea3e46be961ef591ffd9ae204f0cbe426a7",
+    "skills-overlay/skills/plotpickle-elara/SKILL.md": "9c786bfc46cdcb1a4eacecf8e4717d083adcaf0941c5c5331d49763c827d694f",
+    "skills-overlay/skills/plotpickle-reports/SKILL.md": "f54495bfa22d11f41c7863df6e010c9f2cef044dfc76f5a3c29753fc1e294a9f",
+    "skills-overlay/skills/plotpickle-reports/references/reader-panel.md": "b5e1bb4a686550259d62377bd8149528e3a2e1976651ccb1b35c21945a6ab2b5",
+    "skills-overlay/skills/plotpickle-reports/scripts/reader-panel.mjs": "04d9138c5e990f85163b3cbdb5c7c8cd60910d4994aa57ccea71c1733ce39246"
+  },
+  "changedPortableMembers": {
+    ".codex-plugin/plugin.json": "7a6c8a4dc36544bdb4a5db14c08df765ce1c809699653a46c6c0ef0d513fe37a",
+    "plugin.json": "237541c1a5137fd07da1ff26a62664542854542bc0e317774ca48357db607ca6",
+    "skills/plotpickle-elara/SKILL.md": "9c786bfc46cdcb1a4eacecf8e4717d083adcaf0941c5c5331d49763c827d694f",
+    "skills/plotpickle-reports/SKILL.md": "f54495bfa22d11f41c7863df6e010c9f2cef044dfc76f5a3c29753fc1e294a9f",
+    "skills/plotpickle-reports/references/reader-panel.md": "b5e1bb4a686550259d62377bd8149528e3a2e1976651ccb1b35c21945a6ab2b5",
+    "skills/plotpickle-reports/scripts/reader-panel.mjs": "04d9138c5e990f85163b3cbdb5c7c8cd60910d4994aa57ccea71c1733ce39246"
+  },
+  "counts": {
+    "distinct": 339,
+    "lessons": 116,
+    "records": 340,
+    "skills": 51,
+    "sources": 162,
+    "studies": 84,
+    "topics": 17
+  },
+  "deploymentVerified": false,
+  "independentAccountVerified": false,
+  "publicationVerified": false,
+  "sourceFingerprint": "06a1fbf0faac227e8d42155a35c84398128a9ca21896cc42e50c3a68e8eb4f17",
+  "testedPanelSha256": "d33bb5d89dda6bafc228e8a2d9727e3bc89bfd060a26807be9f355e41c33bcf0",
+  "testedPanelSourceSha256": "e5bf00676b14cc840deb13f5ef63a4f4eeca4540143cfe54b7a20af28ada7355",
+  "testedRuntimeSha256": "cba0c350e113b4624fc9f4b3566a63af71185c3f352aa33fa0262f78f8384020"
+}
