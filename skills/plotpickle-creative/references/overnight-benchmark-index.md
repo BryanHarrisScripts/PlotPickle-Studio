@@ -1,6 +1,6 @@
 # PlotPickle screenplay benchmark archive
 
-68 distinct scored drafts in 5 dated studies. Original craft analysis only; familiar-reader calibration, not evidence of model superiority or commercial ratings.
+84 distinct scored drafts in 6 dated studies. Original craft analysis only; familiar-reader calibration, not evidence of model superiority or commercial ratings.
 
 - [December 25, 2026 · 16 screenplay studies](overnight-benchmark-2026-12-25.md)
 - [December 26, 2026 · 16 screenplay studies](overnight-benchmark-2026-12-26.md)
@@ -43,3 +43,20 @@
   - [The Iron Claw](overnight-benchmark-2026-12-29-studies/14-the-iron-claw.md)
   - [Nomadland](overnight-benchmark-2026-12-29-studies/15-nomadland.md)
   - [tick, tick...BOOM!](overnight-benchmark-2026-12-29-studies/16-tick-tick-boom.md)
+- [December 30, 2026 · 16 screenplay studies](overnight-benchmark-2026-12-30.md)
+  - [C’mon C’mon](overnight-benchmark-2026-12-30-studies/01-cmon-cmon.md)
+  - [Capernaum](overnight-benchmark-2026-12-30-studies/02-capernaum.md)
+  - [All of Us Strangers](overnight-benchmark-2026-12-30-studies/03-all-of-us-strangers.md)
+  - [A Real Pain](overnight-benchmark-2026-12-30-studies/04-a-real-pain.md)
+  - [BlackBerry](overnight-benchmark-2026-12-30-studies/05-blackberry.md)
+  - [Captain Fantastic](overnight-benchmark-2026-12-30-studies/06-captain-fantastic.md)
+  - [Dìdi](overnight-benchmark-2026-12-30-studies/07-didi.md)
+  - [The Lost Daughter](overnight-benchmark-2026-12-30-studies/08-the-lost-daughter.md)
+  - [The Rider](overnight-benchmark-2026-12-30-studies/09-the-rider.md)
+  - [May December](overnight-benchmark-2026-12-30-studies/10-may-december.md)
+  - [The Nice Guys (2003 draft)](overnight-benchmark-2026-12-30-studies/11-the-nice-guys.md)
+  - [Encanto](overnight-benchmark-2026-12-30-studies/12-encanto.md)
+  - [Thelma](overnight-benchmark-2026-12-30-studies/13-thelma.md)
+  - [Nebraska](overnight-benchmark-2026-12-30-studies/14-nebraska.md)
+  - [A Fantastic Woman](overnight-benchmark-2026-12-30-studies/15-a-fantastic-woman.md)
+  - [Nightmare Alley](overnight-benchmark-2026-12-30-studies/16-nightmare-alley.md)
