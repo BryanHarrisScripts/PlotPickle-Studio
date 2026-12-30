@@ -43,3 +43,12 @@ test('303 exact compact rail and shared graph are wired in the integrated panel'
  assert.doesNotMatch(html,/owner-private-enrichment\.json|libfile_[a-f0-9]{32}/);
  assert.ok(Buffer.byteLength(html)<2850000,'Keep the native HTML payload bounded');
 });
+
+test('305 integrated native rail shares existing icon geometry and compact responsive spacing',()=>{
+ assert.match(html,/#nav \[data-control\]\{display:flex;align-items:center;gap:9px;text-align:left\}/);
+ assert.match(html,/\.nav \.nav-icon\{width:17px;height:17px;flex:0 0 17px;color:var\(--dim\)\}/);
+ assert.match(html,/\.nav button\[aria-current=true\] \.nav-icon\{color:var\(--accent\)\}/);
+ assert.match(html,/\[data-control\]\)\{min-height:44px\}/);
+ assert.match(html,/"Audit":"M9 3h6v3H9z/);
+ assert.match(html,/b\.append\(svg,text\('span',title\)\)/);
+});
