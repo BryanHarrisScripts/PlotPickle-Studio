@@ -131,7 +131,7 @@ export function installStudioDesign(api,zipBuilder,continueFilmFactory,segmentPl
   if(view==='Story')return sectionCard(d,'story');
   if(view==='Pitch')return sectionCard(d,'story',true);
   if(view==='Lookbook')return sectionCard(d,'lookbook');
-  if(view==='ScratchVoices')return '<article class="card"><p>'+esc(d.pin.title)+'</p><p>Plan temporary dialogue and performance timing before motion.</p><strong>Planned &mdash; not yet available.</strong></article>';
+  if(view==='ScratchVoices')return '<article class="card"><p>'+esc(d.pin.title)+'</p><p>Plan temporary dialogue and performance timing before motion. Draft a native ChatGPT Sound request below.</p></article>';
   if(view==='Export')return exportCard(d);
   if(view==='Structure')return '<article class="card"><h2>Story structure lens</h2><p>Four acts · twelve sequences · twenty-four blocks remain the source system.</p><details><summary>Optional three-act lens</summary><p>Discuss setup, escalating conflict and payoff with Elara as a craft perspective only. No remapping, renumbering, rewrite or save occurs; the original four-act structure remains intact.</p></details></article>';
   return '';

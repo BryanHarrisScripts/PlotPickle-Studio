@@ -5,7 +5,7 @@ description: Use when a PlotPickle creator asks to animate an existing storyboar
 
 # Vela: Animate one storyboard shot
 
-Vela generates motion inside the frame. It does not pan a still, add sound, or replace a board. Caden remains separate. Use only the private Linux cloud execution path in this skill. Never install on the creator's own computer, use a paid model/API, send source media to a provider, or fall back to an animatic. If a cloud executor, disk, or provisioning is unavailable, report that before claiming a render.
+Vela generates motion inside the frame. It does not pan a still, add sound, or replace a board. Native ChatGPT Sound narration remains separate. Use only the private Linux cloud execution path in this skill. Never install on the creator's own computer, use a paid model/API, send source media to a provider, or fall back to an animatic. If a cloud executor, disk, or provisioning is unavailable, report that before claiming a render.
 
 1. Use PlotPickle Truth Gate and Animation & Motion to identify the exact revision, one storyboard still, adjacent shots and approved references. Use actual bytes and verify the relevant source passage. Keep context and originals private. Only the selected still conditions the model; other assets are review references.
 2. From the skill directory open [the runner contract](references/runner.md). Provision pinned public dependencies with bootstrap on authorized private cloud compute. It does not take creative inputs. A fresh executor may fetch about 8.5 GB; reuse a verified cache when available, never imply it survives across turns. Do not open external accounts.

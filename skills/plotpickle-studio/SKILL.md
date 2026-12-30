@@ -66,9 +66,9 @@ Before design changes, developer work, version bumps or publication, use `../plo
 ## Story version display (2.0.64)
 For every authenticated saved project title in Chat status, Library / Your Stories, Continue Story, Story Map, Storyboard, Review, Editor and System Records, follow `references/story-version-identifier.md`. Calculate the label from the same record's Studio and source revisions, or show unavailable. Never mutate or rename a project merely to display it; retain existing layout, asset naming and revision/hash guards. The hosted core 2.0.61 is an approved compatibility exception. Do not claim a hosted UI change from this packaged skill alone.
 
-### Caden II table read
+### ChatGPT Sound voices
 
-Use `plotpickle-caden-ii` for a private multi-character scene reading, not original Caden narration. If the current chat cannot run the cloud renderer, guide the creator to ChatGPT Work without sending screenplay content automatically.
+Use native ChatGPT Sound only for new narration, scratch/final voices and dialogue. `plotpickle-caden` and `plotpickle-caden-ii` are compatibility aliases for the new native Sound draft workflow, not runnable legacy renderers. If native Sound is unavailable, prepare an unsent draft and stop; do not generate with a different system. Preserve existing audio, exact source and locked creator decisions. Require exact-word and voice verification plus creator approval before existing Editor import; never bypass protected writes.
 
 
 ## Studio interface design and review
