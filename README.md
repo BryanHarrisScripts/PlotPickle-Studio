@@ -45,7 +45,7 @@ Library distinguishes PlotPickle Space from registered My ChatGPT Space sources 
 
 **Screenplay benchmark archive.** Open Learn > Overnight screenplay benchmarks to read the original craft reports, scorecards and exercises for 68 studied drafts across five batches, including individually readable studies and syntheses. Elara can select relevant craft lenses when developing a new REEL or ONCE story, without rewriting or saving automatically. Daily study additions are synchronized in reviewed releases. Titles and exact filenames are visible together with a direct reader link. Optional OpenAI-first Sound planning checks actual speech, ambience, Foley and original music capabilities; planning does not establish generation availability. Optional Human Underdog and PicklePsyche personality and motivation coaching uses existing lessons and original exercises, not rigid personality types.
 
-[Release checks and setup guide](releases/3.1.22-preview/README.md)
+[Release checks and setup guide](releases/3.1.23-preview/README.md)
 
 **Return to a screenplay.** In Elara, choose **Continue this conversation** or the named story if its title is available. Check the last decision and next step. When a different Studio story is active, leave it open. **Start a new REEL story** is the separate route for a fresh premise.
 
@@ -57,9 +57,9 @@ Studio also updates dialogue and long-form coaching, portable continuity checkpo
 
 **84 screenplay studies.** Six dated collections, seven strengthened optional craft exercises and source-linked PickleGraph retrieval. The scoreboard preserves independent screenplay scores; new external reception links remain unverified.
 
-**Voices in ChatGPT.** Scratch and Final Voices prepare an editable, unsent Sound prompt for a selected mini-block. Check the lines before sending. Existing recordings remain available. [Read the 3.1.22 release guide](releases/3.1.22-preview/README.md). Control includes the interactive shared Knowledge Graph and consistent compact navigation icons. Learn includes the original-score, link-only screenplay scoreboard. Other Control capabilities remain planned. The earlier 3.1.16 candidate was not published.
+**Voices in ChatGPT.** Scratch and Final Voices prepare an editable, unsent Sound prompt for a selected mini-block. Check the lines before sending. Existing recordings remain available. [Read the 3.1.23 release guide](releases/3.1.23-preview/README.md). Control includes the interactive shared Knowledge Graph and consistent compact navigation icons. Learn includes the original-score, link-only screenplay scoreboard. Other Control capabilities remain planned. The earlier 3.1.16 candidate was not published.
 
-**PlotPickle Studio 3.1.22** is the current service version. Use the authorized native app in ChatGPT. The [website](https://plotpickle.com/) offers the published files. Installing a portable package does not upgrade the remote service.
+**PlotPickle Studio 3.1.23** is the current service version. Use the authorized native app in ChatGPT. The [website](https://plotpickle.com/) offers the published files. Installing a portable package does not upgrade the remote service.
 
 The [developer preview](#public-downloads) retains cinematic shot and sequence review and **Motion → Revise clip**, which prepares an editable prompt. You choose whether to send it. Downloading a ZIP does not update your existing private installation.
 
@@ -136,14 +136,14 @@ Each private story and its files belong to its creator. Keep the current PlotPic
 
 ## Public downloads
 
-**3.1.22 developer preview** · [Release notes and all four assets](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/tag/v3.1.22-preview.1)
+**3.1.23 developer preview** · [Release notes and all four assets](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/tag/v3.1.23-preview.1)
 
 Choose **one** ZIP and its matching SHA-256 file. GitHub’s automatic source archives are for developers. They do not install Studio.
 
 | Choose this file | What it does | Verify |
 | --- | --- | --- |
-| [Cloud setup kit · preview](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/v3.1.22-preview.1/PlotPickle-Studio-3.1.22-cloud-install-kit-preview.zip) | For a new personal Site with its own private storage and app. Extract the kit and follow its README. It is **not a direct Plugin Creator upload**. | [Cloud SHA-256](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/v3.1.22-preview.1/SHA256SUMS-cloud-install-kit-preview.txt) |
-| [Portable plugin · preview](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/v3.1.22-preview.1/PlotPickle-Studio-3.1.22.zip) | For an existing compatible OAuth connection. It does **not** create the new private cloud app. | [Portable SHA-256](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/v3.1.22-preview.1/SHA256SUMS.txt) |
+| [Cloud setup kit · preview](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/v3.1.23-preview.1/PlotPickle-Studio-3.1.23-cloud-install-kit-preview.zip) | For a new personal Site with its own private storage and app. Extract the kit and follow its README. It is **not a direct Plugin Creator upload**. | [Cloud SHA-256](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/v3.1.23-preview.1/SHA256SUMS-cloud-install-kit-preview.txt) |
+| [Portable plugin · preview](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/v3.1.23-preview.1/PlotPickle-Studio-3.1.23.zip) | For an existing compatible OAuth connection. It does **not** create the new private cloud app. | [Portable SHA-256](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/v3.1.23-preview.1/SHA256SUMS.txt) |
 
 Check the ZIP before installation. In PowerShell run `Get-FileHash -Algorithm SHA256 .\filename.zip`. On macOS use `shasum -a 256 filename.zip`. On Linux use `sha256sum filename.zip`. Substitute the exact filename. Compare all 64 characters against the matching checksum, ignoring letter case. Stop if they differ.
 
@@ -174,7 +174,7 @@ In [ChatGPT](https://chatgpt.com/), select your authorized PlotPickle Studio fro
 
 For a new personal Plus account with ChatGPT Sites and Plugin Creator available, the intended path is to create a **separate, empty, owner-private Site and associated app**, not share the original creator's private app. The preview kit is a source/setup archive, **not a direct Plugin Creator upload**. Follow its included `README.md` in ChatGPT Work or Codex:
 
-1. Download the **PlotPickle-Studio-3.1.22-cloud-install-kit-preview.zip** and matching preview checksum above, and verify the downloaded bytes. Choose the historical release only if reproducing that earlier snapshot.
+1. Download the **PlotPickle-Studio-3.1.23-cloud-install-kit-preview.zip** and matching preview checksum above, and verify the downloaded bytes. Choose the historical release only if reproducing that earlier snapshot.
 2. Extract the kit and use its README to provision a new private Site with its own storage and MCP capability. Configure the newly issued Site origin and build the runtime using the documented script. Publish it privately.
 3. After the Site owner publishes the Site with its MCP server, review the generated plugin card, select **Install**, and complete the connection flow for your account. Use that newly generated plugin's own app identity to configure its native launcher. Add the matching preview overlay (51 skills in the preview) to the same canonical private plugin, preserving that account's generated binding.
 4. In ChatGPT web, verify the Studio sidebar opens, the library starts empty, the matching kit’s skills are available, and the Home, Learn and Storyboard workflows work. Test privacy, explicit save/lock and media with original or synthetic test files before relying on the app for real work.
@@ -188,7 +188,7 @@ For help with the **preview**, paste the following into a ChatGPT Work conversat
 ```text
 Help me test a clean, personal installation of PlotPickle Studio using the developer preview.
 Use the cloud installation kit preview and its matching SHA-256 from:
-https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/tag/v3.1.22-preview.1
+https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/tag/v3.1.23-preview.1
 Choose the exact preview asset, not the legacy portable plugin ZIP. Verify the checksum and follow the kit's README. Provision my own new private
 Site and associated app, with empty storage. Do not connect to another person's
 private Studio or import their files. Preserve my new App ID, add the matching skill overlay
@@ -203,7 +203,7 @@ fallback a successful native installation.
 
 Use a portable ZIP only with a compatible connection. It includes the raw hosted MCP configuration and does **not** create the new private cloud app or guarantee a ChatGPT web sidebar launcher. Some account configurations may label it Desktop only. For compatible accounts:
 
-1. Pick **PlotPickle-Studio-3.1.22.zip** for the preview or the linked historical ZIP for stable. Get `SHA256SUMS.txt` from the same release and verify the checksum.
+1. Pick **PlotPickle-Studio-3.1.23.zip** for the preview or the linked historical ZIP for stable. Get `SHA256SUMS.txt` from the same release and verify the checksum.
 2. On ChatGPT web, open **Plugins**, select **Add ZIP file**, and choose the portable ZIP. Keep the plugin personal. The imported plugin is a copy: it does not carry over the original audience or public URL, or receive ongoing updates from the creator. You still need access to included apps and must complete any required app authorization; importing does not grant access.
 3. Choose the installed plugin in a fresh conversation and ask **Open Studio Home**. Verify the actual interface and account access before opening a story. If it cannot open natively, do not assume that installing the ZIP fixed the connection.
 
