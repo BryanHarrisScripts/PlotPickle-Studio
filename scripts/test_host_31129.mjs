@@ -151,7 +151,8 @@ test('3.1.29 bounded separate Workspace surfaces and native Sound capability bou
  assert.equal(tools.filter(x=>/voicecaster|list_voices|get_voice|voice_preview|voice_assign|assign_voice|extend_audio|generate_audio|sound.*(?:voice|stock)|stock.*voice/.test(x.name)).length,0);
  for(const x of ['Native stock catalogue search, official preview playback and exact-ID assignment storage are not exposed','Stock casting','Choose saved character','Copy verified draft','pp-design-tile','pp-section-review','Direct Elara requires native ChatGPT sampling.','Existing design image attached and independently verified.','Resume story','Ready for review'])assert.ok(html.includes(x),x);
  assert.ok(html.includes('Portrait unavailable'));
- for(const n of ['studio_list_separate_design_references','studio_read_separate_design_reference','studio_attach_separate_design_reference'])assert.equal(tools.filter(x=>x.name===n).length,1);
+ for(const x of ['Prepare Sound audition request','Editable casting brief','Attach reviewed audition','data:audio/wav;base64,','Open shot planning'])assert.ok(html.includes(x),x);
+ for(const n of ['studio_list_separate_design_references','studio_read_separate_design_reference','studio_attach_separate_design_reference','studio_read_separate_voice_audition','studio_attach_separate_voice_audition'])assert.equal(tools.filter(x=>x.name===n).length,1);
  assert.ok(html.includes('createSamplingMessage')&&html.includes('No proposal generated.'));
 
 });

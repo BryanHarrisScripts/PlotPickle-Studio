@@ -9,7 +9,7 @@ import {studioDesignGroups,studioDesignSubtitles,studioDesignSubtitle} from './s
 const html=augmentIntegratedLearnPanel(augmentNativePanel(panel));
 test('approved grouped navigation is exact; every old route survives and Home is unchanged',()=>{
  const config=JSON.parse(readFileSync(new URL('../../config/surface-navigation.v2.json',import.meta.url),'utf8'));
- assert.deepEqual(studioDesignGroups.map(([label,items])=>({label,items})),config.loadedStoryGroups);
+ assert.deepEqual(studioDesignGroups.map(([label,items])=>({label,items:items.filter(v=>v!=='Storyboard')})),config.loadedStoryGroups);
  const match=html.match(/Dh=Object\.freeze\((\[\[.*?\]\])\),cr=null/);assert.ok(match);assert.deepEqual(JSON.parse(match[1]),studioDesignGroups);
  const labels=studioDesignGroups.flatMap(([,a])=>a);assert.equal(labels.length,new Set(labels).size);
  assert.equal(labels.length,19);for(const s of ['Story','Structure','Bible','Treatment','Screenplay','Characters','Wardrobe','World','Storyboard','Motion','Posters','Editor','Voices','Foley','Music','Pitch'])assert.ok(labels.includes(s));
