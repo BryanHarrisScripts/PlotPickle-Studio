@@ -24,7 +24,7 @@ test('shared projection preserves relationships without private overlays or dupl
  assert.equal(p.nodes.length,graph.nodes.length);
  assert.equal(p.edges.length,graph.edges.length);
  assert.equal(p.books.length,24);
- assert.equal(p.coverage.studyIndividual,36);
+ assert.equal(p.coverage.studyIndividual,52);
  assert.equal(p.coverage.studySynthesisOnly,32);
  const json=JSON.stringify(p);
  assert.ok(json.length<800000);
@@ -49,11 +49,11 @@ test('stringified mount opens read-only graph and authenticates retrieval eviden
  assert.ok(text(root).includes('Act IV'));
  assert.ok(text(root).includes('24 Publishing'));
  find(root,'Coverage').events.click();
- assert.ok(text(root).includes('36'));
+ assert.ok(text(root).includes('52'));
  assert.ok(text(root).includes('32'));
- assert.ok(text(root).includes('65/68'));
+ assert.ok(text(root).includes('81/84'));
  find(root,'Browse resources').events.click();
- assert.ok(text(root).includes('1506 resources'));
+ assert.ok(text(root).includes('1523 resources'));
  const query=descendants(root).find(x=>x.attributes['aria-label']==='Search graph resources');
  query.value='The Matrix';query.events.input();
  assert.ok(text(root).includes('The Matrix'));

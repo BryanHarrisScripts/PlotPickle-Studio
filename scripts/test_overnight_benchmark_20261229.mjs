@@ -16,19 +16,19 @@ const exact=[93,92.75,92.75,92.75,90.25,93,93.75,89.75,93.50,91.25,93,93.75,87.2
 const expectedBlob=['56abde0ace578aff039332267052db13b54b4cfd','cfc2228251c67efcd80e968e967d476772e72024','19343698269f9aa6d0653602ea6e18d53a8697c8','c36921db3ac3931c49ab056d79ac72cbbc5318a8','6340e490775e52b052a4afc21e7841a0ee017774','b598380472cfb265ba8b4a6662b7c1d810697805','194764e9da0dc64dbdc4538a42bc5163eb0c9131','1d0d90374721cd9754071eecf397794ef52beda4','e2ffcc1579fd93ee00ab10b3cf829a9808aa7e28','b44fd8c5a5602021c88bfbf0010600f99748c68d','d1489c8a96f2b33fd113bec140e408353c968b40','e9a2c16fe58d84da3241bb8347363e0a0bc4a09f','da7dc3fd48b40dcfaef0f1601d2243f10aa23290','b4f513ac7bb43c0b6244d7742c6788a3e7fcac69','936e8faeaa4bfa368d167e8d69d5a15605961b0d','70823dfc4dd9647652b9b6dd10af85c48556c2b7'];
 const expectedSha=['978cea10bc3da9f432dc9ee2cea03fc67fb77ecb396c1e5d25487859f85241d3','7daacabef790d1f5b9f738acf8fb80dc4a8931ea6245b5c3137b7343eafa0c44','10af0f6c4c1195fe79ea059a188be8e54b20bbc8dfe2fd5f56b596bef7f3129b','01be9332d100659f3d12313d54260450d2ef3755331af0ad7de0065d381944ca','7045fbe620bd6fe42b5c3da1f7aaa4c1e4e85838bc796e867f4176804990e7f8','f2330595e9a2d932f04228666382863dae2bb3f4250b8f5095f3883de2aaa4b5','6b7c38447034d8be9f1c7ee47e21a4e139f67069279f162c8129290cee0dbbc1','ea9be37b6a592935c3996a3c3c79743cfac3337447ee0382d69edc7a837dd5ec','169739db5f05b184d88d99841920729842a8a01508d3b5f575da0bcc7a1eb2e5','d5eb5b63ce9dbb3ae99390e1018b5588e19def607fb129a01e6d70fa9cdfa99a','2928f8ab4495c13fe76dc91408f1c7fa8c48307692bf333b86869cbc0d93ba40','39c64bcd129eb26ae7561142703fa41df72022dfa948026de79dfb8f63b95342','8e6e225a7b8d859350807c7bf9749e56ca5fc3f9ba2a6262c836d7375dac35dc','aca1b2eb37a0e0baa15885d2bf4abeca18f381bbab488d5a88750d92bd091ada','c815294f8499fa1428733da14592e4472ea3ea0df550dbc1d585a181ca7031b6','8ac260c7e9936502d3723c6958ff57d847d0ee69fa162bdaad88fc462f23ca52'];
 const titleList=r=>[...r.markdown.split(/## (?:Ranked|Complete) scorecard/)[1].split('\n## ')[0].matchAll(/^\|\s*\d+\s*\|\s*([^|]+?)\s*\|/gm)].map(m=>m[1].trim());
-const newest=reports.at(-1);
+const newest=reports.find(r=>r.id==="overnight-benchmark-2026-12-29");
 const privatePattern=/libfile_|file_000|chatgpt\.com\/library|Bryan(?:HarrisScripts|\b)|appgprj_|asdk_app_sites_|education\/screenplays|\/workspace\/|\bCodex\b|\b07:02\b|\.pdf\b|<script\b/i;
 const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
-test('every earlier report and individual Markdown projection is byte-identical; 68 unique counted drafts',()=>{
+test('every earlier report and individual Markdown projection is byte-identical; 84 unique counted drafts',()=>{
  assert.equal(sha(JSON.stringify(reports.slice(0,4))),'2f6db0265248a3c44102c428d560b335b4189aaf9e53e0cf7c64223b7e973d39');
- assert.deepEqual(reports.map(r=>r.scoredDrafts),[16,16,16,4,16]);
- assert.equal(new Set(reports.flatMap(titleList).map(t=>t.toLowerCase())).size,68);
+ assert.deepEqual(reports.map(r=>r.scoredDrafts),[16,16,16,4,16,16]);
+ assert.equal(new Set(reports.flatMap(titleList).map(t=>t.toLowerCase())).size,84);
  assert.equal(newest.id,'overnight-benchmark-2026-12-29');
  assert.deepEqual(newest.studies.map(s=>s.title),ids);
  assert.deepEqual(titleList(newest),ids);
  assert.equal(newest.markdown,read(ref+newest.id+'.md'));assert.doesNotMatch(newest.markdown,privatePattern);
  assert.match(newest.markdown,/8,422 physical PDF pages/);assert.match(newest.markdown,/1,727/);assert.match(newest.markdown,/92\.03125/);
- assert.match(read(ref+'overnight-benchmark-index.md'),/68 distinct scored drafts in 5 dated studies/);
+ assert.match(read(ref+'overnight-benchmark-index.md'),/84 distinct scored drafts in 6 dated studies/);
 });
 test('16 source edition fingerprints, exact rubric component arithmetic, coverage and original practice; no private source path',()=>{
  const inventory=JSON.parse(read('skills/plotpickle-creative/data/educational-screenplay-inventory.v1.json'));
@@ -80,8 +80,8 @@ test('existing title filter exposes every new study individually, normalizes apo
  assert.equal(applyBenchmarkFilter(root,'The Teachers’ Lounge'),1);
  assert.equal(applyBenchmarkFilter(root,'Aftersun'),1);assert.ok(gs[4].hidden);
  assert.equal(applyBenchmarkFilter(root,'not any title zzq'),0);assert.match(status.textContent,/0 matching/);
- assert.equal(applyBenchmarkFilter(root,''),68);assert.ok(gs.every(x=>!x.hidden));assert.equal(gs[0].top.open,true);assert.equal(gs[4].top.open,false);
- const html=renderBenchmarkReader(reports,esc);assert.match(html,/68 scored drafts across 5 dated studies/);
+ assert.equal(applyBenchmarkFilter(root,''),84);assert.ok(gs.every(x=>!x.hidden));assert.equal(gs[0].top.open,true);assert.equal(gs[4].top.open,false);
+ const html=renderBenchmarkReader(reports,esc);assert.match(html,/84 scored drafts across 6 dated studies/);
  assert.equal((renderBenchmarkReader([newest],esc).match(/data-benchmark-document="individual"/g)??[]).length,16);
  for(const s of newest.studies)assert.ok(html.includes(esc(s.markdown)));
  assert.doesNotMatch(html,/<iframe|<script|<form|data-coach-lesson/);
