@@ -108,7 +108,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: ${{ inputs.verify_preview_31128 && 'v3.1.28-preview.1' || inputs.verify_preview_31127 && 'v3.1.27-preview.1' || inputs.verify_preview_31126 && 'v3.1.26-preview.1' || inputs.verify_preview_31125 && 'v3.1.25-preview.1' || inputs.verify_preview_31124 && 'v3.1.24-preview.1' || inputs.verify_preview_31123 && 'v3.1.23-preview.1' || inputs.verify_preview_31122 && 'v3.1.22-preview.1' || inputs.verify_preview_31121 && 'v3.1.21-preview.1' || inputs.verify_preview_31120 && 'v3.1.20-preview.1' || inputs.verify_preview_31119 && 'v3.1.19-preview.1' || inputs.verify_preview_31118 && 'v3.1.18-preview.1' || inputs.verify_preview_31117 && 'v3.1.17-preview.1' || inputs.verify_preview_31116 && 'v3.1.16-preview.1' || inputs.verify_preview_31115 && 'v3.1.15-preview.1' || inputs.verify_preview_31114 && 'v3.1.14-preview.1' || inputs.verify_preview_31113 && 'v3.1.13-preview.1' || inputs.verify_preview_31112 && 'v3.1.12-preview.1' || inputs.verify_preview_31111 && 'v3.1.11-preview.1' || inputs.verify_preview_308 && 'v3.0.8-preview.1' || github.sha }}
-          fetch-depth: 24
+          fetch-depth: 64
           persist-credentials: false
       - name: Test the complete embedded curriculum
         run: python3 skills/plotpickle-creative/scripts/test-embedded-curriculum.py
