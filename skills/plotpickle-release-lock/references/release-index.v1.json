@@ -1,6 +1,6 @@
 {
   "schema": "plotpickle.engineering.release-index.v1",
-  "currentVersion": "3.1.26",
+  "currentVersion": "3.1.27",
   "storagePolicy": {
     "customArchivesPerRelease": 0,
     "bundlePrivateProjectAssets": false,
@@ -3967,6 +3967,81 @@
         }
       },
       "recordDigest": "72e8c062909190d5c58f470dc8306d6eaa012ea54f1c2ecefe9953b229845bef"
+    },
+    {
+      "surfaceLockRefs": [
+        "PP-SKIN-V2-HOME-LOCK-2026-12-11-02",
+        "PP-SKIN-V1-STORYBOARD-APPROVAL-2026-11-09-01"
+      ],
+      "patternRefs": [
+        "skills/plotpickle-release-lock/references/system-health.md",
+        "skills/plotpickle-skin-v1/SKILL.md",
+        "skills/plotpickle-studio/references/native-studio-v3.md",
+        "skills/plotpickle-studio-design/references/loaded-story-design.md",
+        "web-components/native-studio/story-intake.mjs",
+        "web-components/native-studio/library-display-preferences.mjs",
+        "web-components/native-studio/studio-design-overlay.mjs",
+        "web-components/native-studio/integrated-learn-overlay.mjs",
+        "web-components/native-studio/learn-action.mjs",
+        "web-components/native-studio/knowledge-retrieval.mjs",
+        "web-components/native-studio/control-shell.mjs",
+        "web-components/native-studio/persistent-navigation.mjs",
+        "web-components/native-studio/control-graph.mjs",
+        "web-components/native-studio/screenplay-scoreboard.mjs",
+        "web-components/native-studio/screenplay-scoreboard-data.mjs",
+        "web-components/native-studio/native-sound-handoff.mjs",
+        "scripts/stage_chatgpt_sound_252.py",
+        "web-components/native-studio/knowledge-data.mjs",
+        "skills/plotpickle-creative/references/overnight-benchmark-2026-12-30.md",
+        "scripts/test_overnight_benchmark_20261230.mjs",
+        "web-components/native-studio/isolated-workspace-panel.mjs",
+        "web-components/native-studio/isolated-workspace-record.mjs",
+        "web-components/native-studio/wardrobe-native-overlay.mjs",
+        "scripts/test_workspace_gallery_322325_browser.py"
+      ],
+      "inventionRefs": [],
+      "patentFilingRefs": [],
+      "version": "3.1.27",
+      "state": "LOCKED",
+      "checks": {
+        "unit": true,
+        "integration": true,
+        "preservation": true
+      },
+      "sourceFingerprint": "6436c322251740e48cff60faf833929a9bc465790559f6371a4a406ffcdcb52c",
+      "testedPanelSha256": "eb65c7c769dc8125aa3c8758b7229bc91929c5dd144c75d14e966c8ed5490857",
+      "change": "#322 separate-story gallery shells with source-linked placeholders, #323 native Sound stock casting unsent role handoff, #324 review status and reasons, #325 unsent source-pinned Ask Elara proposals, revised synthetic Elara presentation portrait. Actual cast media binding, provider stock search/preview/assignment persistence and direct response-to-field remain unqualified.",
+      "ownerReleaseApproval": true,
+      "rollbackRef": "Live 3.1.26 Studio Site v56 commit 13e5dc0f9a1a29c0afa4b110638c0d96b35fe392; independently read back four 3.1.26 release assets with exact pinned SHA-256 checks.",
+      "deploymentVerified": false,
+      "evidence": "Owner approved Dec 30 2026 at 16:32 ET. Exact tested commit 480a76f68f8a1b1849f818fff01026981d085d07. Combined private QA commit 4cea086d94ac5275e620e0dbd0b08ecf4677055e. 170 native, 19 isolated packaged host and storage/recovery/Sound guard tests, 39 packaged clean-host and fictional media tests; 9 release-lock tests; localhost isolated browser verified six cast roles, two source locations, wardrobe/Lookbook, reasons, unsent proposals and Scratch/Final handoff distinct role IDs, explicit fictional save/reopen, two-story isolation and responsive widths. New approved portrait WebP SHA-256 5dc3a884ad2f0db671b5bcfa94a0a307f60ab2ab2ec682d24e345fb6f92beee0; existing PNG unchanged. Archive deltas allowlisted; no production or real story or media operations, no provider calls, paid services or Codex. GitHub CI and actual deployment pending.",
+      "acceptance": {
+        "browser": {
+          "status": "Unverified",
+          "expected": "3.1.27 native workspace galleries, source-pinned Voice and Elara handoffs, reasons, revised presentation portrait, and readback."
+        },
+        "desktop": {
+          "status": "Unverified",
+          "expected": "3.1.27 native panel and existing route/approval behavior."
+        },
+        "mobile": {
+          "status": "Unverified",
+          "expected": "3.1.27 responsive Workspace and native navigation, physical iPhone acceptance separate."
+        },
+        "learn": {
+          "status": "Unverified",
+          "expected": "Preserve 84 studies, 116 lessons, 51 skills, 17 topics and 340 catalogue records."
+        },
+        "distribution": {
+          "status": "Unverified",
+          "expected": "GitHub CI, merged source, public tag, four exact assets, website and README."
+        },
+        "identity": {
+          "status": "Unverified",
+          "expected": "Existing app/plugin and access unchanged; no real project, registry or media mutations."
+        }
+      },
+      "recordDigest": "85b4b1018872c5c7103e491b1b9d29a3009955c48fe5699655b2f23b842470a7"
     }
   ]
 }
