@@ -1,0 +1,24 @@
+{
+  "baseAssets": {
+    "PlotPickle-Studio-3.1.21-cloud-install-kit-preview.zip": "8ea901768a9e1e4d064537e0a3e488e06663146c9ef7ce14ce498bb3b1aa1218",
+    "PlotPickle-Studio-3.1.21.zip": "cf01573973757528f1376909d18e608446885b32c86aec6c599fbe6e6d392702",
+    "SHA256SUMS-cloud-install-kit-preview.txt": "7e01f364a4734fa84e2fc150727ef94d9d8cab9a9b6518db54c681b26791fa3d",
+    "SHA256SUMS.txt": "79d92c77c8770455b832954e8027d0d9ac40f2a267f66e3607b8808d64a57abd"
+  },
+  "baseCommit": "3d95cf9b7c9495fc63c3035c0f06ffccb7ae4ef8",
+  "schema": "plotpickle.preview-31122-approved-inputs.v1",
+  "sourceSha256": {
+    ".codex-plugin/plugin.json": "225768ca029d36c44467015ae20d0f4417232d064049a3153239c53bd59cbdac",
+    "plugin.json": "f63d8596c5b3bcb93db26870a4fa91fb8e981b6888c456daee4a3bd3d16c8023",
+    "releases/3.1.22-preview/cloud-setup.md": "d92ca50ac7025db3016965ea5c5ee6026a885a038355bc500c5a59d2035e26dd",
+    "web-components/native-studio/control-shell.mjs": "d49158850283e799194a3b21dc72f673d0cc1fe3b441f7c94cae6fc61dc93113",
+    "web-components/native-studio/native-launch.mjs": "13fc05217b292eba357afa404a307256b3afef75d92efaa535acd9b03d38c61f",
+    "web-components/native-studio/native-panel.mjs": "713f439f7815c7d314f10a8e6bc33374989afed4b4e815c1b4c3063739f2f580",
+    "web-components/native-studio/native-registration.mjs": "80b924badda5a810b54879a0515c0c551c4b9d7476381d7dd1a3a97b12b2cd4b",
+    "web-components/native-studio/native-sound-handoff.mjs": "923d3970a149bd0197b4c8ec32e431dcdd67446262a2292fcaeaa177d103c55c",
+    "web-components/native-studio/production-native-worker.mjs": "e9dc5f354e73ad99dde5d74a2f0c0e7e289aafb072a19589ab93dc85cb764825",
+    "web-components/native-studio/release.mjs": "45910d012aa51ddb7aca6cff9ad4251921bdefeb64ce289d706f1a56331e8654",
+    "web-components/native-studio/studio-design-overlay.mjs": "b0c1a547d626c54ed12ca454323d3fde270c62426ff4a61442fc260d331116d9",
+    "web-components/native-studio/wardrobe-native-overlay.mjs": "2d613b741527ca911eda48fc9fd1a16a5dae30b6206ee7dcddd922d4802f565a"
+  }
+}
