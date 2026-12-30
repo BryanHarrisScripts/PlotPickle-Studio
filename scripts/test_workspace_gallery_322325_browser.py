@@ -82,6 +82,20 @@ with sync_playwright() as pw:
         expect(field).to_have_value(before+' User unsaved notes.')
         root.get_by_role('button',name='Discard prompt',exact=True).click()
         assert evidence()['writes']==0
+    route('Make','ScratchVoices')
+    expect(root).to_contain_text('Native stock catalogue search, official preview playback and exact-ID assignment storage are not exposed')
+    select=root.get_by_label('Choose saved character')
+    select.select_option('cast-0')
+    prompt=root.get_by_label('Unsent native Sound casting draft')
+    first=prompt.input_value()
+    assert all(x in first for x in ['cast-0','Iris','fictional-clock','workspaceRevision','Scratch','No generation'])
+    root.get_by_role('button',name='Stage in ChatGPT',exact=True).click()
+    expect(root).to_contain_text('Confirm empty composer first.')
+    route('Edit','Voices')
+    root.get_by_label('Choose saved character').select_option('cast-1')
+    final=root.get_by_label('Unsent native Sound casting draft').input_value()
+    assert all(x in final for x in ['cast-1','Evan','fictional-clock','Final','No generation']) and 'Iris' not in final
+    assert evidence()['writes']==0
     route('Develop','Story')
     draft='Reviewed fictional proposal: the keeper fixes the clock.'
     root.get_by_label('Story development notes').fill(draft)
