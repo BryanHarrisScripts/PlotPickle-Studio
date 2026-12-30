@@ -22,3 +22,11 @@ test('301 Control panel never invokes the host, storage, a job or external navig
  assert.match(src,/popstate/);
  assert.match(src,/menu[?]\.getClientRects[(][)]\.length && menu\.getAttribute/);
 });
+
+ test('303 one-line rail keeps unique route identities, brand descriptions, and mounts only Graph',()=>{
+ const src=installControl.toString();
+ assert.doesNotMatch(src,/append\(text\('small'/);
+ assert.match(src,/aria-description/);assert.match(src,/ScratchVoices/);
+ assert.match(src,/route==='ControlGraph'&&typeof mountGraph==='function'/);
+ assert.match(src,/graphDispose/);
+});

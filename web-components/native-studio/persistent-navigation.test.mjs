@@ -33,3 +33,13 @@ test('exact route glue does not make a source read before explicit selection and
  assert.match(html,/@media\(max-width:640px\)\{\.home-shell\{grid-template-columns:1fr\}\}/);
  assert.match(html,/data-direct-image="approve-lock"/);
 });
+
+test('303 exact compact rail and shared graph are wired in the integrated panel',()=>{
+ assert.match(html,/#nav \.pp-nav-section\{[^}]*min-height:34px/);
+ assert.match(html,/@media\(max-width:640px\),\(pointer:coarse\)/);
+ assert.match(html,/pp-control-graph-style/);
+ assert.match(html,/studio_learn_in_action/);
+ assert.match(html,/Knowledge Graph views/);
+ assert.doesNotMatch(html,/owner-private-enrichment\.json|libfile_[a-f0-9]{32}/);
+ assert.ok(Buffer.byteLength(html)<2850000,'Keep the native HTML payload bounded');
+});
