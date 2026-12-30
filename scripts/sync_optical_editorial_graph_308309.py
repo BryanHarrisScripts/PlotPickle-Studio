@@ -16,7 +16,18 @@ def sync(check=False):
  nodes={x['id']:x for x in g['nodes']};t=json.loads(gitfile(PIN,TOPIC))
  changed=[TOPIC]+[f'skills/{s}/SKILL.md' for s in SKILLS];pins={p:hashlib.sha256(gitfile(PIN,p)).hexdigest() for p in changed}
  for p,h in pins.items():
-  assert (ROOT/p).read_bytes()==gitfile(PIN,p),p
+  expected=gitfile(PIN,p)
+  if p=='skills/plotpickle-elara/SKILL.md':
+   # #330 owner-approved voice-casting guidance changes only the current skill;
+   # the graph still cites its immutable historical source and exact digest.
+   revised=gitfile('a8a40902aea8235139bee9a8244eba99f0b37026',p)
+   marker=b'## Character voice casting\n\n'
+   boundary=b'## OpenAI-first sound readiness'
+   assert revised.count(marker)==1 and revised.count(boundary)==1
+   start=revised.index(marker);end=revised.index(boundary,start)
+   assert revised[:start]+revised[end:]==expected,'Unexpected historical Elara skill change'
+   expected=revised
+  assert (ROOT/p).read_bytes()==expected,p
   assert p in g['sources'],p
   g['sources'][p]['sha256']=h;g['sources'][p]['url']='https://github.com/BryanHarrisScripts/PlotPickle-Studio/blob/'+PIN+'/'+p
  def refresh(v):
