@@ -5,7 +5,7 @@ export function installSeparateWorkspace(api,sections,mapFactory,books,castingDr
  const el=(tag,text)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;return n};
  const button=(t,fn)=>{const b=el('button',t);b.type='button';b.onclick=fn;return b};
  const screen=$('ppSeparateWorkspace'),main=screen.parentElement;
- let selected=null,showing=false,busy=false,route='StoryMap',epoch=0,mapScope={},status='';
+ let selected=null,showing=false,busy=false,route='StoryMap',epoch=0,mapScope={},status='',productionCache=null,openSelectedStill=false;
  const unresolved=new Map(); let voiceCastSnapshot=null;
  const navigationDrafts=new Map();
  const draftKey=(name,s)=>JSON.stringify([selected?.story.projectId,selected?.story.ppfSha256,name,s.revision]);
@@ -18,7 +18,7 @@ export function installSeparateWorkspace(api,sections,mapFactory,books,castingDr
  function sectionState(name){
   const displayed=name;if(name==='StoryMap')name='Structure';
   const s=selected?.creative.sections[name];
-  if(name==='Editor')return {color:'red',label:'No verified separate production timeline. Read-only source planning is available.'};
+  if(name==='Editor')return {color:'red',label:productionCache?.data?.production?.videoClips?productionCache.data.production.videoClips+' planned picture clips; motion, audio and render not qualified.':'No verified separate production timeline. Read-only source planning is available.'};
   if(['ScratchVoices','Voices'].includes(name)){
    const roles=selected?.creative.sections.Characters.content?.profiles??[];
    if(!roles.length)return {color:'red',label:'Save the character profiles before voice casting.'};
@@ -62,7 +62,7 @@ export function installSeparateWorkspace(api,sections,mapFactory,books,castingDr
   dots();
  }
  function suspend(){resetDesignImages();showing=false;screen.hidden=true;main.classList.remove('pp-in-separate');if(selected)queueMicrotask(mark);}
- function clear(){boardCache=null;boardChoice={};epoch++;voiceCastSnapshot=null;navigationDrafts.clear();selected=null;busy=false;unresolved.clear();suspend();dots();}
+ function clear(){openSelectedStill=false;productionCache=null;boardCache=null;boardChoice={};epoch++;voiceCastSnapshot=null;navigationDrafts.clear();selected=null;busy=false;unresolved.clear();suspend();dots();}
  async function call(name,args){
   const h=api.host();if(!h?.callServerTool)throw Error('Private Studio connection unavailable.');
   const r=await h.callServerTool({name,arguments:args});if(r?.isError||!r?.structuredContent)throw Error(r?.content?.[0]?.text||'Separate story operation unavailable.');
@@ -75,11 +75,12 @@ export function installSeparateWorkspace(api,sections,mapFactory,books,castingDr
  async function open(record){
   if(busy||api.legacyBusy())throw Error("Wait for the currently authorized Studio operation to finish.");const p={projectId:record.projectId,sourceRevision:record.sourceRevision,ppfSha256:record.ppfSha256},token=++epoch;
   if(!p.projectId||!Number.isSafeInteger(p.sourceRevision)||!hex(p.ppfSha256))throw Error('Exact new story identity required.');
-  busy=true;try{const d=await verify(await call('studio_read_separate_story_intake',p),p);if(token!==epoch)return;selected=d;boardCache=null;boardChoice={};unresolved.clear();mapScope={};status='Exact separate story verified. Old Studio project unchanged.';api.pending();show('StoryMap');}finally{if(token===epoch)busy=false;}
+  busy=true;try{const d=await verify(await call('studio_read_separate_story_intake',p),p);if(token!==epoch)return;selected=d;productionCache=null;boardCache=null;boardChoice={};unresolved.clear();mapScope={};status='Exact separate story verified. Old Studio project unchanged.';api.pending();show('StoryMap');}finally{if(token===epoch)busy=false;}
  }
  function show(r){
   if(r==='Outline')r='Story';
   if(!selected||!valid(r))return false;
+  if(route==='Editor'&&r==='StoryMap')productionCache=null;
   showing=true;route=r;screen.dataset.route=r;api.leaveControl(r);main.classList.remove('pp-in-control');main.classList.add('pp-in-separate');screen.hidden=false;
   document.querySelector('.shell')?.classList.remove('home-shell');
   $('storyNav').hidden=false;$('homeNav').hidden=false;
@@ -87,14 +88,14 @@ export function installSeparateWorkspace(api,sections,mapFactory,books,castingDr
  }
  async function refresh(){
   if(!selected||busy)return;const p=sourcePin(),token=++epoch;busy=true;
-  try{const d=await verify(await call('studio_read_separate_story_intake',p),p);if(token!==epoch)return;selected=d;boardCache=null;unresolved.clear();status='Verified current saved section and revision.';render();mark();}
+  try{const d=await verify(await call('studio_read_separate_story_intake',p),p);if(token!==epoch)return;selected=d;productionCache=null;boardCache=null;unresolved.clear();status='Verified current saved section and revision.';render();mark();}
   catch(e){status=e.message;unresolved.set('*','Current saved revision could not be verified. '+status);screen.querySelector('[data-separate-status]').textContent=status;screen.querySelector('.pp-section-review')?.replaceWith(statusIndicator(route));mark();}
   finally{if(token===epoch)busy=false;}
  }
  async function mutation(section,operation,content,reason=null){
   if(busy||!selected)return;const p=sourcePin(),s=selected.creative.sections[section],token=++epoch;busy=true;
   const args={...p,section,operation,operationId:crypto.randomUUID(),expectedWorkspaceRevision:selected.creative.revision,expectedSectionRevision:s.revision,contentJson:operation==='stage'?JSON.stringify(content):null,contentSha256:operation==='stage'?null:s.contentSha256,reason,confirmed:true};
-  try{const d=await verify(await call('studio_edit_separate_story_section',args),p);if(token!==epoch)return;navigationDrafts.delete(draftKey(section,s));selected=d;boardCache=null;unresolved.clear();status=operation==='stage'?'Draft saved and verified. Ready for review.':operation==='approve'?'Current exact revision approved and verified.':'Marked as needing work. Original source unchanged.';render();mark();}
+  try{const d=await verify(await call('studio_edit_separate_story_section',args),p);if(token!==epoch)return;navigationDrafts.delete(draftKey(section,s));selected=d;productionCache=null;boardCache=null;unresolved.clear();status=operation==='stage'?'Draft saved and verified. Ready for review.':operation==='approve'?'Current exact revision approved and verified.':'Marked as needing work. Original source unchanged.';render();mark();}
   catch(e){status=e.message;unresolved.set(section,'Requested change not verified. '+status);screen.querySelector('[data-separate-status]').textContent=status;screen.querySelector('.pp-section-review')?.replaceWith(statusIndicator(route));mark();screen.querySelectorAll('button').forEach(b=>{if(b.dataset.busyButton)b.disabled=false;});}
   finally{if(token===epoch)busy=false;}
  }
@@ -323,14 +324,16 @@ export function installSeparateWorkspace(api,sections,mapFactory,books,castingDr
   root.append(form);
  }
  let map=null;
- const snapshot=()=>selected?{pin:pin(),...selected.workspace}:null;
+ const productionKey=()=>JSON.stringify([sourcePin(),selected?.creative.revision,selected?.creative.sections.Screenplay.revision]);
+ function loadProduction(force=false){const key=productionKey(),s=selected?.creative.sections.Screenplay;if(!approved(s))return Promise.resolve(null);if(!force&&productionCache?.key===key)return productionCache.promise;const p=sourcePin(),revision=selected.creative.revision,entry={key};const promise=call('studio_read_separate_production_state',{originalPin:p,expectedScreenplayRevision:s.revision,expectedScreenplaySha256:s.contentSha256,projection:'production-board',expectedWorkspaceRevision:revision}).then(r=>{if(productionKey()!==key||!r.readbackVerified||r.legacyProjectModified!==false||r.originalSourceModified!==false)throw Error('Production evidence changed');if(r.status==='NOT_ACCEPTED'){entry.data=null;return null;}if(!r.boardVerified||r.workspaceRevision!==revision||r.screenplayRevision!==s.revision||r.screenplaySha256!==s.contentSha256||!Object.keys(p).every(x=>r.originalPin?.[x]===p[x])||r.acceptedPin?.projectId!==p.projectId||!Array.isArray(r.production?.inventory)||!Array.isArray(r.passageAddresses))throw Error('Exact production evidence unavailable');entry.data=r;return r;}).catch(e=>{entry.error=e.message;throw e});entry.promise=promise;productionCache=entry;return promise;}
+ const snapshot=()=>{if(!selected)return null;const d={pin:pin(),...selected.workspace},r=productionCache?.data;if(r){const rows=r.production.inventory;return {...d,workingCopyProjection:true,blocks:d.blocks.map(b=>({...b,title:r.blockTitles?.find(x=>x.number===b.number)?.title??'Block '+String(b.number).padStart(2,'0'),sourcePresent:r.passageAddresses.some(x=>x.block===b.number),minis:(b.minis??[]).map(m=>({...m,sourcePresent:r.passageAddresses.some(x=>x.block===b.number&&x.mini===m.number)}))})),pages:[],unpagedPassages:r.passageAddresses,shots:rows.map(x=>({block:x.block,mini:x.miniBlock,shot:x.shot,engineShot:x.engineShot,sha256:x.sha256,origin:'studio-working-copy',verifiedWorkingCopySave:true,verifiedWorkingCopyLock:x.locked})),clips:{...d.clips,video:rows.filter(x=>x.frames!==null).map(x=>({engineShot:x.engineShot,sha256:x.sha256}))}};}return approved(selected.creative.sections.Screenplay)&&productionCache?.data!==null?{...d,shots:null}:d;};
  function mapSelect(kind,n){
   if(kind==='o')mapScope={};
   else if(kind==='a')mapScope={act:n};
   else if(kind==='s')mapScope={act:Math.ceil(n/3),sequence:n};
   else if(kind==='b')mapScope={act:Math.ceil(n/6),sequence:Math.ceil(n/2),block:n};
-  else if(kind==='m')mapScope={...mapScope,miniBlock:n};
-  else if(kind==='p'){status='Planning position '+n+' has no verified production media.';screen.querySelector('[data-separate-status]').textContent=status;return;}
+  else if(kind==='m')mapScope={...mapScope,miniBlock:n,shot:1};
+  else if(kind==='p'){mapScope={...mapScope,shot:n};openSelectedStill=true;show('Editor');return;}
   render();mark();
  }
  const lessonCache=new Map();
@@ -393,16 +396,17 @@ export function installSeparateWorkspace(api,sections,mapFactory,books,castingDr
   const old=el('details');old.className='pp-bible-notes';old.append(el('summary','Manage existing Bible notes (optional)'));formSection(old,'Bible',selected.creative.sections.Bible);root.append(old);
   root.append(el('p','Artwork, motion, audio, locks and delivery are separate verified assets; this compiled text does not establish their approval or readiness.'));
  }
- function separateProductionSource(card,s){
+ function separateProductionSource(card,s,updatePicture){
 if(!approved(s))return;
 const r=el('form'),sc={originalPin:sourcePin(),expectedScreenplayRevision:s.revision,expectedScreenplaySha256:s.contentSha256};r.dataset.ppProductionPair='true';r.innerHTML='<fieldset><label>Production PPF and FDX<input name=p type=file accept=.ppf,.json,.fdx multiple></label><button value=preview>Review source pair</button><pre></pre><label><input name=c type=checkbox> Accept files; preserve original.</label><button name=a value=accept disabled>Accept production source</button><button value=read>Reopen production source</button><p role=status></p></fieldset>';card.append(r);
-const {p,c,a}=r.elements,f=r.firstChild,msg=r.querySelector('p');let prep;
+const {p,c,a}=r.elements,f=r.firstChild,msg=r.querySelector('p');let prep;const primary=el('div');card.prepend(primary);const collapse=()=>{if(r.parentElement.tagName==='DETAILS')return;const details=el('details');details.append(el('summary','Accepted source files and verification'),r);card.append(details);};const offer=d=>{if(!d?.acceptedPin||!d.initialEditorReady)return;primary.replaceChildren(el('p','Accepted screenplay · select exact working-copy original'));const x=button('Opening Still',async()=>{x.disabled=true;try{const v=await call('open_separate_opening_still',{...sc,acceptedPin:d.acceptedPin,block:mapScope.block??1,miniBlock:mapScope.miniBlock??1,shot:mapScope.shot??1});if(!r.isConnected)return;const panel=el('section');primary.after(panel);await mountOpeningReview(panel,async(n,a)=>{const result=await call(n,a);if(result?.production&&productionCache?.data&&productionCache.key===productionKey()&&JSON.stringify(result.production)!==JSON.stringify(productionCache.data.production)){productionCache.data={...productionCache.data,production:result.production};updatePicture(productionCache.data);mark();}return result;},v);}catch(e){msg.textContent=e.message;x.disabled=false}});x.textContent='Review still · B'+String(mapScope.block??1).padStart(2,'0')+' / MB'+String(mapScope.miniBlock??1).padStart(2,'0');x.dataset.opening='';primary.append(x);if(openSelectedStill){openSelectedStill=false;x.click();}};
 r.onchange=e=>{if(e.target===p){prep=null;c.checked=false;r.querySelector('pre').textContent=msg.textContent='';}a.disabled=!prep||!c.checked;};
-r.onsubmit=async e=>{e.preventDefault();const m=e.submitter.value;if(f.disabled||m==='accept'&&(!prep||!c.checked))return;f.disabled=true;let q=m==='accept'?{...prep,confirmed:true}:sc;prep=null;c.checked=false;try{if(m==='preview'){const x=[...p.files].sort((a,b)=>/\.fdx$/i.test(a.name)-/\.fdx$/i.test(b.name)),[u,v]=x;if(x.length!==2||u.size+v.size>2000000)throw Error('Choose PPF + FDX <=2 MB');const read=async x=>new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(await x.arrayBuffer()),b=await read(u),d=JSON.parse(b);q={...sc,expectedWorkspaceRevision:selected.creative.revision,acceptedPin:{projectId:d.id,sourceRevision:d.revision,ppfSha256:await digest(b)},acceptedSourceText:b,acceptedFdxText:await read(v)};}if(!r.isConnected)return;const d=await call('studio_'+(m==='read'?'read_separate_production_state':m+'_separate_production_source'),q);if(!d.readbackVerified)throw Error('Receipt not verified');if(d.acceptedPin)r.querySelector('pre').textContent=JSON.stringify({PPF:d.acceptedPin,FDX:d.representation.fdxSha256});if(d.readOnly)prep=q;if(d.initialEditorReady&&!r.querySelector('[data-opening]')){const x=button('Opening Still',async()=>{x.disabled=true;try{const v=await call('open_separate_opening_still',{...sc,acceptedPin:d.acceptedPin});if(!r.isConnected)return;const panel=el('section');r.after(panel);await mountOpeningReview(panel,call,v);}catch(e){msg.textContent=e.message;x.disabled=false}});x.dataset.opening='';r.append(x);}msg.textContent=d.initialEditorReady&&d.fps===24&&!d.renderAttached?(d.verifiedClips?'24 fps still planned; no render.':'24 fps ready; no clips/render.'):prep?'Review only. Confirm to save.':'No accepted source.';}catch(e){msg.textContent=e.message;}finally{f.disabled=false;a.disabled=!prep||!c.checked;}};
+r.onsubmit=async e=>{e.preventDefault();const m=e.submitter.value;if(f.disabled||m==='accept'&&(!prep||!c.checked))return;f.disabled=true;let q=m==='accept'?{...prep,confirmed:true}:sc;prep=null;c.checked=false;try{if(m==='preview'){const x=[...p.files].sort((a,b)=>/\.fdx$/i.test(a.name)-/\.fdx$/i.test(b.name)),[u,v]=x;if(x.length!==2||u.size+v.size>2000000)throw Error('Choose PPF + FDX <=2 MB');const read=async x=>new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(await x.arrayBuffer()),b=await read(u),d=JSON.parse(b);q={...sc,expectedWorkspaceRevision:selected.creative.revision,acceptedPin:{projectId:d.id,sourceRevision:d.revision,ppfSha256:await digest(b)},acceptedSourceText:b,acceptedFdxText:await read(v)};}if(!r.isConnected)return;const d=await call('studio_'+(m==='read'?'read_separate_production_state':m+'_separate_production_source'),q);if(!d.readbackVerified)throw Error('Receipt not verified');if(d.acceptedPin)r.querySelector('pre').textContent=JSON.stringify({PPF:d.acceptedPin,FDX:d.representation.fdxSha256});if(d.readOnly)prep=q;if(d.initialEditorReady){if(!primary.querySelector('[data-opening]'))offer(d);collapse();loadProduction(true).then(updatePicture).catch(e=>msg.textContent=e.message);}msg.textContent=d.initialEditorReady&&d.fps===24&&!d.renderAttached?(d.production?.videoClips?'24 fps stills planned; no render.':'24 fps ready; no clips/render.'):prep?'Review only. Confirm to save.':'No accepted source.';}catch(e){msg.textContent=e.message;}finally{f.disabled=false;a.disabled=!prep||!c.checked;}};
+loadProduction().then(d=>{if(!r.isConnected||!d)return;offer({...d,initialEditorReady:true});collapse();}).catch(e=>msg.textContent=e.message);
 }
  function separateSourcePlan(root,editor=false){
   const card=el('section');card.className='card';card.dataset.ppSeparatePlanning='true';
-  card.append(el('h2',editor?'Editor readiness - read-only':'Original source planning - read-only'));
+  card.append(el('h2',editor?'Editor · planned picture':'Original source planning - read-only'));
   root.append(card);
   try{
    const w=selected.workspace,p=sourcePin(),source=w?.source,t=w?.timeline,lanes=['video','dialogue','action','foley','ambience','music'];
@@ -424,8 +428,8 @@ r.onsubmit=async e=>{e.preventDefault();const m=e.submitter.value;if(f.disabled|
     if(t?.fps!==24||!Array.isArray(w.shots)||w.shots.length!==0||!lanes.every(l=>t.tracks?.[l]===0&&Array.isArray(w.clips?.[l])&&w.clips[l].length===0)||t.attachedRender!==null)throw Error('Timeline not qualified');
     const list=el('ul');list.dataset.ppEmptyTimeline='true';
     for(const name of lanes)list.append(el('li',name[0].toUpperCase()+name.slice(1)+' - 0 verified clips'));
-    card.append(el('p','24 fps source-only planning. No saved production timeline or render exists; no film duration is measured.'),list,button('Open shot planning',()=>show('Storyboard')));
-    separateProductionSource(card,script);
+    const note=el('p','Reopening accepted production timeline. No render is measured.');card.append(note,list,button('Open Storyboard',()=>show('StoryMap')));const updatePicture=d=>{if(!list.isConnected)return;if(!d){note.textContent='No accepted production picture. No film duration measured.';return;}const rows=d.production.inventory.filter(x=>x.frames!==null);list.replaceChildren(...lanes.map(n=>el('li',n[0].toUpperCase()+n.slice(1)+' - '+(n==='video'?rows.length:0)+' verified planned clips')));note.textContent=d.production.totalFrames+' planned frames · '+(d.production.totalFrames/24).toFixed(2)+' seconds at 24 fps. No render.';card.querySelector('[data-pp-picture-clips]')?.remove();const timeline=el('details');timeline.dataset.ppPictureClips='';timeline.append(el('summary','Planned picture clips ('+rows.length+')'));for(const x of rows){const row=button('B'+x.block+' / MB'+x.miniBlock+' / S'+x.shot+' · '+x.startFrame+'–'+(x.startFrame+x.frames)+'f',()=>{mapScope={block:x.block,miniBlock:x.miniBlock,shot:x.shot};openSelectedStill=true;show('Editor');});timeline.append(row);}list.after(timeline);mark();};loadProduction().then(updatePicture).catch(e=>{if(list.isConnected)note.textContent='Production evidence unavailable: '+e.message;});
+    separateProductionSource(card,script,updatePicture);
    }
    const sceneGroups=[];let group=null;
    for(const x of passages){
@@ -438,7 +442,7 @@ r.onsubmit=async e=>{e.preventDefault();const m=e.submitter.value;if(f.disabled|
    picker.dataset.ppPlanningScene='true';result.dataset.ppPlanningPassages='true';
    for(const [i,g] of sceneGroups.entries()){const option=el('option',String(i+1)+'. '+g.title.slice(0,120));option.value=String(i);picker.append(option);}
    const display=()=>{result.replaceChildren();const g=sceneGroups[Number(picker.value)];if(!g)return;for(const row of g.rows){const item=el('article'),locator=(row.page===undefined?'Unpaged source':'Page '+row.page)+' - '+(row.block!==null&&row.mini!==null?'Block '+row.block+', Mini-Block '+row.mini:'Unmapped');const text=el('p',row.text);text.style.whiteSpace='pre-wrap';item.append(el('small',locator),text);result.append(item);}};
-   field.append(picker);card.append(field,result);picker.onchange=display;display();
+   field.append(picker);if(editor){const reference=el('details');reference.append(el('summary','Original intake scene reference (unchanged)'),field,result);card.append(reference);}else card.append(field,result);picker.onchange=display;display();
 
    if(!editor)card.append(button('Inspect Editor readiness',()=>show('Editor')));
   }catch(e){card.replaceChildren(el('h2','Source planning unavailable'),el('p',e.message+'; reopen exact story. No legacy fallback.'));}
@@ -452,7 +456,7 @@ r.onsubmit=async e=>{e.preventDefault();const m=e.submitter.value;if(f.disabled|
   head.append(headline,banner,...(!route.startsWith('Control')?[statusIndicator(route)]:[]),state,button('Refresh saved workspace',refresh),button('Return to Library',()=>api.library()),button('Leave separate story',()=>{clear();api.library()}));
   const root=el('section');screen.replaceChildren(head,root);
   if(route==='StoryMap'){
-   map=mapFactory(books,{current:snapshot,select:mapSelect,render,lesson});root.innerHTML=map.render(snapshot(),mapScope);map.mount(root,snapshot(),mapScope);root.prepend(button("Open shot planning",()=>show("Storyboard")));const reviews=el('section');reviews.className='card';const pending=sections.filter(n=>sectionState(n).color==='yellow');const blocked=sections.filter(n=>sectionState(n).color==='red');if(pending.length){reviews.append(el('h2','Ready for review'));for(const n of pending){const item=button(displaySection(n)+' · revision '+selected.creative.sections[n].revision,()=>{show(n);const card=screen.querySelector('[data-pp-review-card]');if(card){if(card.parentElement.tagName==='DETAILS')card.parentElement.open=true;card.querySelector('h2')?.focus();}});item.title=sectionState(n).label;reviews.append(item);}}if(blocked.length){const more=el('details');more.append(el('summary','Needs work ('+blocked.length+')'));for(const n of blocked)more.append(button(displaySection(n)+' · '+sectionState(n).label,()=>show(n)));reviews.append(more);}if(pending.length||blocked.length)root.prepend(reviews);
+   map=mapFactory(books,{current:snapshot,select:mapSelect,render,lesson});root.innerHTML=map.render(snapshot(),mapScope);map.mount(root,snapshot(),mapScope);root.prepend(button("Review storyboard stills",()=>{openSelectedStill=true;show("Editor")}));if(approved(selected.creative.sections.Screenplay)&&productionCache?.key!==productionKey()){loadProduction().then(()=>{if(root.isConnected&&route==='StoryMap'){render();mark();}}).catch(e=>{if(root.isConnected)root.prepend(el('p','Production evidence unavailable: '+e.message));});}const reviews=el('section');reviews.className='card';const pending=sections.filter(n=>sectionState(n).color==='yellow');const blocked=sections.filter(n=>sectionState(n).color==='red');if(pending.length){reviews.append(el('h2','Ready for review'));for(const n of pending){const item=button(displaySection(n)+' · revision '+selected.creative.sections[n].revision,()=>{show(n);const card=screen.querySelector('[data-pp-review-card]');if(card){if(card.parentElement.tagName==='DETAILS')card.parentElement.open=true;card.querySelector('h2')?.focus();}});item.title=sectionState(n).label;reviews.append(item);}}if(blocked.length){const more=el('details');more.append(el('summary','Needs work ('+blocked.length+')'));for(const n of blocked)more.append(button(displaySection(n)+' · '+sectionState(n).label,()=>show(n)));reviews.append(more);}if(pending.length||blocked.length)root.prepend(reviews);
   }else if(route==='ControlApprovals'||route==='ControlAudit'){
    root.append(el('h2','Current creative section evidence'));
    for(const name of ['Story','Structure',...sections.filter(n=>!['Story','Structure','Bible'].includes(n)),'Bible']){const s=selected.creative.sections[name],v=sectionState(name),b=button(displaySection(name)+' · '+v.label+(s.revision?' · revision '+s.revision:''),()=>show(name));root.append(b);}

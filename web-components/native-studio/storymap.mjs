@@ -23,9 +23,9 @@ export function createStoryMap(books,api){
   if(!s)return [Array.isArray(d.shots)?'Empty':'Unknown'];
   const flags=[];
   if(s.origin==='studio-working-copy')flags.push('Working copy');
-  if(s.verifiedNativeSave===true)flags.push('Saved');
-  if(s.verifiedHumanApproval===true)flags.push('Approved');
-  if(s.verifiedNativeLock===true)flags.push('Locked');
+  if(s.verifiedNativeSave===true||s.verifiedWorkingCopySave===true)flags.push('Saved');
+  if(s.verifiedHumanApproval===true||s.verifiedWorkingCopyLock===true)flags.push('Approved');
+  if(s.verifiedNativeLock===true||s.verifiedWorkingCopyLock===true)flags.push('Locked');
   if(!flags.length)flags.push(s.savedMarker?'Save unverified':'In progress');
   if(!Array.isArray(d.clips?.video))flags.push('Placement unknown');
   else if(s.engineShot!=null){
@@ -58,7 +58,7 @@ export function createStoryMap(books,api){
   let h='<section class="pp-map" aria-label="Storyboard" style="--act:var(--a'+a+')"><nav aria-label="Storyboard path">'+btn('overview','Overview')+btn('a'+a,'Act '+roman[a-1])+(q?btn('s'+q,'Sequence '+pad(q)):'')+(b?btn('b'+b,'Block '+pad(b)):'')+(m?' Mini-Block '+m:'')+'</nav>';
   h+='<div class="acts">'+roman.map((r,i)=>btn('a'+(i+1),'Act '+r,a===i+1,'style="border-top:4px solid var(--a'+(i+1)+')"')).join('')+'</div>';
   if(!s.act&&!b)h+='<p>All 24 Blocks · '+summary(1,24)+'</p>';
-  h+='<p>'+esc(d.pin.title)+' · Act '+roman[a-1]+' · '+summary(actStart,actStart+5)+'</p>';
+  h+=(d.workingCopyProjection?'<p>Accepted screenplay · source-linked working-copy receipts. Select any shot to reopen its exact media.</p>':'')+'<p>'+esc(d.pin.title)+' · Act '+roman[a-1]+' · '+summary(actStart,actStart+5)+'</p>';
   for(let i=0;i<3;i++){
    const n=(a-1)*3+i+1,start=2*n-1;
    h+='<section class="seq">'+btn('s'+n,'Sequence '+pad(n),n===q)+' <small>'+summary(start,start+1)+'</small><div class="pair">';
