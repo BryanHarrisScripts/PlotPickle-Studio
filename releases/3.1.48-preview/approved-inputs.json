@@ -1,0 +1,24 @@
+{
+  "baseAssets": {
+    "PlotPickle-Studio-3.1.47-cloud-install-kit-preview.zip": "a3eb2df79c02d15642f4bca3f3024f573d5254182b5fe457de34a041e48f165c",
+    "PlotPickle-Studio-3.1.47.zip": "c8305edb88a7a50141875acbfe35831e209a4af0c11416ff899b55afeab0504f",
+    "SHA256SUMS-cloud-install-kit-preview.txt": "290ea5cf255cb1eabe922a3458b841be58b2c1089f46895d0fa50d35bb9e9dbc",
+    "SHA256SUMS.txt": "ff2db02d6eaab6b0226c237487646bb6c952d7d82f346861392f47fd6b262a05"
+  },
+  "baseCommit": "b9fc5c4058b2d2c675611b2889482f97ab617456",
+  "schema": "plotpickle.preview-31148-approved-inputs.v1",
+  "sourceSha256": {
+    ".codex-plugin/plugin.json": "de621b3ae5e46f74d5b7b944f1f1d423aa7101969171962808b6130e0bce39ae",
+    "plugin.json": "9a0ae33f3fe547c99b61f95cdc18f308edc44aa56fe779e53a3f186b83ae73e3",
+    "releases/3.1.48-preview/cloud-setup.md": "112f9147a817449df9a6ebbe5cc4ef75bad4273ddde3d7473c1e41c42fa4b582",
+    "web-components/native-studio/isolated-workspace-panel.mjs": "6e2051b3c05875e862a530185ad551d345d644aa5efc4fc51fe534022b74e07e",
+    "web-components/native-studio/native-launch.mjs": "697811936c69d0950cfc00cacff2171ce951c9e3198a930e18387483cc80b509",
+    "web-components/native-studio/native-panel.mjs": "099467db7f7daf7044eb333b7eb6db3aee4a716e1344f0d0373acfd08c2e9a99",
+    "web-components/native-studio/native-registration.mjs": "415781e3bb383c2148a3e68c12f8d2fe8a509bd2ec7bb1be30dec90cbb7410c4",
+    "web-components/native-studio/release.mjs": "3e4e0cdac84b1089836007b8a7c9f6abb3dcbf0fc134b68632580ed045143d75",
+    "web-components/native-studio/separate-opening-surface.mjs": "ac2d6ba0d0f1ef3f49ec87110456f336925d8552c68589f66c7cc8581539ef60",
+    "web-components/native-studio/separate-production-opening.mjs": "50840ce67fb0946db808eba6d1ddd9ddb12a0bf51c039cc0f92aa64a4819b295",
+    "web-components/native-studio/separate-production-source.mjs": "272cef2202b82bc974aa28850005d21c95010fd96063546856edbf03d299bbef",
+    "web-components/native-studio/storymap.mjs": "c7f43f1c0f1cbaac7dcd4bda1f031f0a78badcc437e0ba8924363e9d5e0c8692"
+  }
+}
