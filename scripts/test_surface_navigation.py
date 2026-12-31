@@ -42,7 +42,7 @@ class SurfaceNavigationTest(unittest.TestCase):
         if "navLabelAmendment337" in contract:
             self.assertEqual(contract["navLabelAmendment337"]["topLevel"],{"Control":"Oversight"})
             self.assertEqual(contract["navLabelAmendment337"]["workspaceGroups"],{"Quality Control":"Control"})
-            expected={"Create":"Outline, Structure, Treatment, Screenplay","Design":"Style, Characters, Wardrobe, World","Assets":"Casting, Motion, Foley, Music, Posters","Edit":"Editor, Voices","Control":"Shots, Camera, Grade, AudioMix","Share":"Bible, Pitch, Export"}
+            expected={"Create":"Outline, Structure, Treatment, Screenplay","Design":"Style, Characters, Wardrobe, World","Assets":"Casting, Motion, Foley, Music, Posters","Edit":"Editor, Voices, Grade" if "navPlacementAmendment339" in contract else "Editor, Voices","Control":"Shots, Camera" if "navPlacementAmendment339" in contract else "Shots, Camera, Grade, AudioMix","Share":"Bible, Pitch, Export"}
             self.assertEqual(dict(re.findall(r"│   [├└]── (Create|Design|Assets|Edit|Control|Share): (.+)", sitemap)), expected)
             self.assertIn("Oversight · Audit, Live Read, Graph, Production, Continuity, Delivery",sitemap)
             self.assertIn("Delivery: Rights, Provenance, Captions, Credits",sitemap)

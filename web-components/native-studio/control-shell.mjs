@@ -62,6 +62,8 @@ export function installControl(groups,labels,busy,mountGraph,icons,mountReaders,
  const text=(tag,value)=>{const n=document.createElement(tag);n.textContent=value;return n};
  let route='ControlAudit',showing=false,previous=null,selected=null,graphDispose=null;
  const workQuality=id=>quality.some(r=>'Control'+r[0]===id);
+ const workGroup=id=>['ControlGrade','ControlAudioMix'].includes(id)?'Edit':'Quality Control';
+ const workLabel=id=>workQuality(id)?(workGroup(id)==='Edit'?'Workspace / Edit':'Workspace / Control'):'Oversight';
  const titleFor=id=>id==='Agents'?'Live Read':id;
  const goto=(textValue,fn,target='Workspace')=>{const b=text('button',textValue);b.type='button';b.onclick=()=>{leave(target);fn()};return b;};
  const showGroup=(key,open)=>{
@@ -92,7 +94,8 @@ export function installControl(groups,labels,busy,mountGraph,icons,mountReaders,
    b.setAttribute('aria-label',title);b.setAttribute('aria-description',label);
    buttons.set(id,b);if(box)box.append(b);
  }
- for(const item of quality)register(item,'Quality Control',null);
+ // Keep AudioMix registered for historical/direct route history, without a nav button.
+ for(const item of quality)register(item,workGroup('Control'+item[0]),null);
  if(version)register(version,'Library',null);
  for(const b of by('storyNav').querySelectorAll('[data-view]')){
   const id=b.dataset.view,title=id==='ScratchVoices'?'Casting':id==='StoryMap'?'Storyboard':id==='Lookbook'?'Style':id==='Story'?'Outline':id;
@@ -119,14 +122,14 @@ export function installControl(groups,labels,busy,mountGraph,icons,mountReaders,
    if(!screen.querySelector('[data-control-graph-host]')){
     if(graphDispose)graphDispose();
     const host=text('div','');host.dataset.controlGraphHost='';
-    screen.replaceChildren(text('p',workQuality(route)?'Workspace / Control':'Oversight'),text('h1',title),text('p',label),context(),text('p',purpose),text('strong','Available — source-linked graph'),text('p',details),text('p',boundary),host);
+    screen.replaceChildren(text('p',workLabel(route)),text('h1',title),text('p',label),context(),text('p',purpose),text('strong','Available — source-linked graph'),text('p',details),text('p',boundary),host);
     graphDispose=mountGraph(host);
    }else{const node=screen.querySelector('[data-pp-control-context]');if(node)node.textContent=status();}
   }else if(route==='ControlAgents'&&typeof mountReaders==='function'){
    if(graphDispose){graphDispose();graphDispose=null}
    if(!screen.querySelector('[data-control-reader-host]')){
     const host=text('div','');host.dataset.controlReaderHost='';
-    screen.replaceChildren(text('p',workQuality(route)?'Workspace / Control':'Oversight'),text('h1',title),text('p',label),context(),text('p',purpose),text('strong','Available - Readers Panel'),host,text('p','Reader lenses are simulated perspectives, not actual people or representative audience predictions.'),text('p',boundary));
+    screen.replaceChildren(text('p',workLabel(route)),text('h1',title),text('p',label),context(),text('p',purpose),text('strong','Available - Readers Panel'),host,text('p','Reader lenses are simulated perspectives, not actual people or representative audience predictions.'),text('p',boundary));
     mountReaders(host);
    }else{const node=screen.querySelector('[data-pp-control-context]');if(node)node.textContent=status();}
   }else if(route==='ControlAudit'){
@@ -136,10 +139,10 @@ export function installControl(groups,labels,busy,mountGraph,icons,mountReaders,
    screen.append(goto('Open Storyboard',()=>api.workspace?.('StoryMap')),goto('Open Library versions',()=>api.library?.(),'Studio'),text('p','Planned production coordination: '+details),text('p',boundary));
   }else{
    if(graphDispose){graphDispose();graphDispose=null}
-   screen.replaceChildren(text('p',workQuality(route)?'Workspace / Control':'Oversight'),text('h1',title),text('p',label),context(),text('p',purpose),text('strong','Planned — not yet available.'),text('h2','What this view will show'),text('p',details),text('p',boundary));if(workQuality(route))screen.append(goto('Open Editor',()=>api.workspace?.('Editor')),goto('Open Storyboard',()=>api.workspace?.('StoryMap')));if(route==='ControlExport')screen.append(goto('Open Workspace Export',()=>api.workspace?.('Export')));
+   screen.replaceChildren(text('p',workLabel(route)),text('h1',title),text('p',label),context(),text('p',purpose),text('strong','Planned — not yet available.'),text('h2','What this view will show'),text('p',details),text('p',boundary));if(workQuality(route))screen.append(goto('Open Editor',()=>api.workspace?.('Editor')),goto('Open Storyboard',()=>api.workspace?.('StoryMap')));if(route==='ControlExport')screen.append(goto('Open Workspace Export',()=>api.workspace?.('Export')));
   }
   screen.dataset.route=route;
-  screen.setAttribute('aria-label',workQuality(route)?'Workspace Control':'Oversight');
+  screen.setAttribute('aria-label',workLabel(route).replace(' / ',' '));
   for(const [id,b] of buttons)b.setAttribute('aria-current',String(id===route));
   mark();if(focus)screen.focus();
  }
@@ -156,7 +159,7 @@ export function installControl(groups,labels,busy,mountGraph,icons,mountReaders,
   }
   selected=null;showGroup('Control',!workQuality(id));showGroup('Workspace',workQuality(id));
   const group=entries.get(id).group;
-  if(workQuality(id))showGroup('Quality Control',true);else if(group)showGroup('Control'+group.replaceAll(' ',''),true);
+  if(workQuality(id))showGroup(group,true);else if(group)showGroup('Control'+group.replaceAll(' ',''),true);
   if(record&&history.state?.ppControl!==id)try{history.pushState({ppControl:id},'')}catch{}
   route=id;paint(true);
  }

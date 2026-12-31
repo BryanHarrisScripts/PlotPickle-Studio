@@ -12,7 +12,7 @@ test('approved grouped navigation is exact; every old route survives and Home is
  assert.deepEqual(studioDesignGroups.map(([label,items])=>({label,items:items.filter(v=>v!=='Storyboard')})),config.loadedStoryGroups);
  const match=html.match(/Dh=Object\.freeze\((\[\[.*?\]\])\),cr=null/);assert.ok(match);assert.deepEqual(JSON.parse(match[1]),studioDesignGroups);
  const labels=studioDesignGroups.flatMap(([,a])=>a);assert.equal(labels.length,new Set(labels).size);
- assert.equal(labels.length,22);for(const s of ['Story','Structure','Bible','Treatment','Screenplay','Characters','Wardrobe','World','Motion','Posters','Editor','Voices','Foley','Music','Pitch'])assert.ok(labels.includes(s));
+ assert.equal(labels.length,21);for(const s of ['Story','Structure','Bible','Treatment','Screenplay','Characters','Wardrobe','World','Motion','Posters','Editor','Voices','Foley','Music','Pitch'])assert.ok(labels.includes(s));
  assert.match(html,/Nh=Object\.freeze\(\[\["Elara"/);assert.deepEqual(config.cards.map(c=>c.label),['Elara','Learn','Storyboard','Library','Plugins','Reports']);
  assert.match(html,/function Ns\(e\).*?Dh\.some/);assert.match(html,/Studio revision "\+J\.pin\.studioRevision/);
 });

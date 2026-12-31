@@ -4,11 +4,13 @@ import {controlGroups,controlIconPaths,installControl,workspaceQuality,libraryVe
 import {studioDesignGroups,studioDesignSubtitles} from './studio-design-overlay.mjs';
 test('332 exact independent route inventory; stable former IDs retained',()=>{
  const workspace=['StoryMap',...studioDesignGroups.flatMap(([,items])=>items)];
- assert.equal(workspace.join(' '),'StoryMap Story Structure Treatment Screenplay Lookbook Characters Wardrobe World ScratchVoices Motion Foley Music Posters Editor Voices ControlShots ControlCamera ControlGrade ControlAudioMix Bible Pitch Export');
+ assert.equal(workspace.join(' '),'StoryMap Story Structure Treatment Screenplay Lookbook Characters Wardrobe World ScratchVoices Motion Foley Music Posters Editor Voices ControlGrade ControlShots ControlCamera Bible Pitch Export');
  const controls=controlGroups.flatMap(([,items])=>items);
  assert.deepEqual(controlGroups.map(([name])=>name),['','Production','Continuity','Delivery']);
  assert.equal(controls.map(([n])=>n).join(' '),'Audit Agents Graph Approvals Budget Locks Alerts Rights Provenance Captions Credits');
  assert.deepEqual(workspaceQuality.map(r=>r[0]),['Shots','Camera','Grade','AudioMix']);assert.equal(libraryVersion[0],'Versions');
+ assert.ok(!workspace.includes('ControlAudioMix'),'legacy route hidden from nav');
+ assert.match(installControl.toString(),/const workGroup=id=>\['ControlGrade','ControlAudioMix'\]\.includes\(id\)\?'Edit':'Quality Control'/);
  for(const [,,purpose,details,boundary] of [...controls,...workspaceQuality,libraryVersion]){assert.ok(purpose.length>20);assert.ok(details.length>30);assert.ok(boundary.length>20);}
 });
 test('301 Control panel never invokes the host, storage, a job or external navigation',()=>{

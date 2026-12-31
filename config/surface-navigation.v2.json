@@ -106,16 +106,15 @@
       "label": "Edit",
       "items": [
         "Editor",
-        "Voices"
+        "Voices",
+        "ControlGrade"
       ]
     },
     {
       "label": "Quality Control",
       "items": [
         "ControlShots",
-        "ControlCamera",
-        "ControlGrade",
-        "ControlAudioMix"
+        "ControlCamera"
       ]
     },
     {
@@ -200,6 +199,13 @@
     "workspaceGroups": {
       "Quality Control": "Control"
     },
+    "stableInternalIdsPreserved": true
+  },
+  "navPlacementAmendment339": {
+    "castingIcon": "person",
+    "hiddenLegacyWorkspaceRoutes": [
+      "ControlAudioMix"
+    ],
     "stableInternalIdsPreserved": true
   }
 }

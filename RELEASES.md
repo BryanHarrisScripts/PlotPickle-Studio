@@ -1,5 +1,11 @@
 # PlotPickle Studio — Version Archive
 
+## [3.1.33 hosted Studio and developer preview](releases/3.1.33-preview/README.md)
+
+- #339: Grade moves to Edit, AudioMix is removed from navigation while the legacy route and audio functionality remain intact; Control retains Shots and Camera; Casting uses a person icon.
+- #340: one optional, source-linked behavioral design, dramatic choice and learning-method reference is discoverable through Learn in Action and the existing Graph. No new lesson, mandatory checklist, score or project write.
+- Preserve 51 skills, 116 lessons, 17 topics, 84 studies and 340 catalogue records. Stable 3.0.0 unchanged.
+
 ## [3.1.32 hosted Studio and developer preview](releases/3.1.32-preview/README.md)
 
 - Owner-approved #337 naming-only update: top-level Control becomes Oversight; Workspace Quality Control becomes Control. Stable internal group identifiers, routing, six Home cards, story data, auditions, approvals and production capability boundaries remain unchanged. Prior Outline/compiled Bible and shared beat evidence preserved.

@@ -14,7 +14,7 @@ test('exact integrated panel uses three local headings and one existing navigati
  for(const name of ['homeNav','storyNav','ppStudioBody','ppWorkspaceBody','ppWorkspaceStatus'])assert.equal((first.match(new RegExp('id="'+name+'"','g'))||[]).length,1);
  assert.match(first,/No story selected/);assert.match(html,/data-view="StoryMap"[^;]*eh\("StoryMap"\)/);
  assert.deepEqual(studioDesignGroups.map(x=>x[0]),['Create','Design','Assets','Edit','Quality Control','Share']);
- assert.equal(studioDesignGroups.flatMap(x=>x[1]).length,22);
+ assert.equal(studioDesignGroups.flatMap(x=>x[1]).length,21);
  assert.match(html,/data-pp-nav-group="\'\+ir\(e\)\+\'" aria-expanded="false"/);
  assert.doesNotMatch(html,/F\("#homeNav"\)\.hidden=(?:true|!0)/);
  assert.doesNotMatch(html,/F\("#storyNav"\)\.hidden=(?:true|!0)/);
@@ -57,7 +57,11 @@ test('305 integrated native rail shares existing icon geometry and compact respo
  const first=html.slice(html.indexOf('<nav id="nav"'),html.indexOf('</nav></aside>'));
  assert.match(first,/data-pp-nav-group="Control"[^>]*><span>Oversight<small/);
  assert.match(html,/ir\(e==="Quality Control"\?"Control":e\)/);
- assert.deepEqual(studioDesignGroups.find(([g])=>g==='Quality Control')[1],['ControlShots','ControlCamera','ControlGrade','ControlAudioMix']);
+ assert.deepEqual(studioDesignGroups.find(([g])=>g==='Quality Control')[1],['ControlShots','ControlCamera']);
+ assert.deepEqual(studioDesignGroups.find(([g])=>g==='Edit')[1],['Editor','Voices','ControlGrade']);
+ assert.match(html,/ScratchVoices:'<circle cx="12" cy="7" r="3"\/>/);
+ assert.match(html,/\['StoryMap','Storyboard','ControlAudioMix'\]\.includes\(route\)/);
+ assert.match(html,/Workspace \/ Edit/);
  assert.match(html,/Workspace \/ Control/);
  assert.match(html,/aria-label="Oversight"/);
  });

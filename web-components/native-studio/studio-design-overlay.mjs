@@ -10,8 +10,8 @@ export const studioDesignGroups=Object.freeze([
  ['Create',['Story','Structure','Treatment','Screenplay']],
  ['Design',['Lookbook','Characters','Wardrobe','World']],
  ['Assets',['ScratchVoices','Motion','Foley','Music','Posters']],
- ['Edit',['Editor','Voices']],
- ['Quality Control',['ControlShots','ControlCamera','ControlGrade','ControlAudioMix']],
+ ['Edit',['Editor','Voices','ControlGrade']],
+ ['Quality Control',['ControlShots','ControlCamera']],
  ['Share',['Bible','Pitch','Export']]
 ]);
 
@@ -350,7 +350,7 @@ export function augmentStudioDesignPanel(html){
  function Ns(e){__ppReader.remember(null);`);
  replace('</head>','<style>'+mapStyles+'</style></head>');
  replace('Dh=Object.freeze([["Develop",["Story","Structure","Bible","Treatment","Screenplay"]],["Make",["Characters","Wardrobe","World","Storyboard","Motion","Posters"]],["Edit",["Editor","Voices","Foley","Music"]],["Share",["Pitch"]]])','Dh=Object.freeze('+JSON.stringify(studioDesignGroups)+')');
- replace("var fM=Object.freeze({Home:","var fM=Object.freeze({StoryMap:'<path d=\"m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15\"/>',Lookbook:'<rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><circle cx=\"8\" cy=\"8\" r=\"2\"/><path d=\"m4 18 6-7 4 4 3-3 3 4\"/>','Export':'<path d=\"M3 7h18v14H3zM3 7l3-4h12l3 4M8 12h8M12 10v7m-3-3 3 3 3-3\"/>',Home:");
+ replace("var fM=Object.freeze({Home:","var fM=Object.freeze({ScratchVoices:'<circle cx=\"12\" cy=\"7\" r=\"3\"/><path d=\"M5 21v-2a7 7 0 0 1 14 0v2\"/>',StoryMap:'<path d=\"m3 6 6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15\"/>',Lookbook:'<rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"2\"/><circle cx=\"8\" cy=\"8\" r=\"2\"/><path d=\"m4 18 6-7 4 4 3-3 3 4\"/>','Export':'<path d=\"M3 7h18v14H3zM3 7l3-4h12l3 4M8 12h8M12 10v7m-3-3 3 3 3-3\"/>',Home:");
  replace('Pinned, read-only story source. No poster asset linked in this QA view.','Pinned, read-only story source. Existing verified originals can be reviewed from Assets; no poster approval is inferred.');
  replace('case"Pitch":return db(e,t)','case"ScratchVoices":case"Lookbook":case"Export":return "";case"Pitch":return db(e,t)');
  replace('<h1 id="title">What will you create today?</h1>','<h1 id="title">What will you create today?</h1><p id="ppDesignSubtitle" class="pp-design-subtitle" hidden></p>');

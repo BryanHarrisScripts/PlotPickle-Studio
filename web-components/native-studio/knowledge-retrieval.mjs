@@ -2,7 +2,42 @@
 export function normalize(s=''){return String(s).normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim()}
 const includes=(s,a)=>(' '+normalize(s)+' ').includes(' '+normalize(a)+' ');
 const stable=(a,b)=>(b.score-a.score)||a.node.id.localeCompare(b.node.id);
-const LIMITS={lesson:5,skill:4,study:3,case:3,practice:2};
+// #340: one optional original reference, independent of the immutable base graph.
+export const DECISION_REFERENCE_ID='optional-reference:behavioral-design-storytelling';
+const DECISION_REFERENCE_PATH='docs/behavioral-design-storytelling-reference.md';
+const DECISION_REFERENCE_SHA='6d7a92dac02ad36f142a7f139d11f2582e30ec2bef6b5c7d2fb11acf6ddde173';
+const DECISION_REFERENCE_URL='https://github.com/BryanHarrisScripts/PlotPickle-Studio/blob/2a369efdec5637000cd94595026d413990d2c36f/'+DECISION_REFERENCE_PATH;
+const decisionSource={path:DECISION_REFERENCE_PATH,sha256:DECISION_REFERENCE_SHA,locator:'Edition 1.2 — optional decision reference'};
+const decisionReference={id:DECISION_REFERENCE_ID,type:'optional-reference',title:'Behavioral design & dramatic choice — Edition 1.2',state:'optional-contextual-reference',
+ summary:'Original PlotPickle behavioral-design, audience-attention, dramatic-choice and learning-method lenses for selective creative and product decisions; not a lesson, checklist, score, rule or audience prediction.',
+ evidenceScope:'Original reference; read the relevant section before applying. Human and simulated feedback differ. No story or product changes authorized by retrieval.',
+ source:decisionSource};
+const decisionRoutes=[
+ ['concept:workspace',['behavioral design','behavioural design','optional decision reference','decision reference','hick s law','hicks law','decision load','progressive disclosure','paradox of choice','cognitive fluency','default bias','endowment effect','ikea effect','creator ownership','graduated commitment','foot in the door','usability','friction','product design','user experience','ux','return to the work'],'Consider decision load, information hierarchy, reversible defaults and creator control.'],
+ ['concept:motivation',['loss aversion','endowment effect','ikea effect','goal gradient','commitment and consistency','commitment consistency','scarcity and urgency','character stakes'],'Explore plausible fictional motivation and consequences; no diagnosis or universal claims.'],
+ ['concept:audience',['curiosity gap','primacy effect','primacy','specificity effect','specificity','serial position','peak end','peak end rule','negativity bias','halo effect','audience attention','emotional payoff','emotional memory','self reference effect','audience self reference','generation effect','social proof','framing effect','picture superiority','watch time','retention metrics'],'Consider expectations, meaningful contrast and emotional memory, not a formula or audience prediction.'],
+ ['concept:perspective',['framing effect','framing','anchoring','information hierarchy','progressive disclosure','curiosity gap','halo effect'],'Consider perspective, interpretation and selective revelation without distortions.'],
+ ['concept:conflict',['commitment and consistency','commitment consistency','decoy effect','reciprocity','scarcity and urgency','loss aversion','dramatic choice','dramatic stakes'],'Consider dramatic choices, incompatible motives and credible consequences.'],
+ ['concept:pacing',['dramatic momentum','opening promise','curiosity gap','serial position','peak end','peak end rule','chunking','pattern break','final consequence'],'Consider suspense, opening promises, consequence, meaningful variation and pauses.'],
+ ['concept:visual',['picture superiority','visual specificity','von restorff effect','selective contrast','cognitive fluency','observable detail'],'Consider what an image, detail or contrast contributes without mere decoration.'],
+ ['concept:research',['active recall','spaced recall','retrieval practice','feynman technique','question led learning','curiosity anchoring','learning through projects','project based learning','feedback cycles','learning cycles','70 30 rule','calibrate challenge','generation effect','interleaving','interleaved learning','second brain','external memory','knowledge retrieval','credible research','information diet','experienced practitioners','independent challenge','independent readers','learning methods','learning and application','learning strategy'],'Choose an appropriate inquiry, credible evidence, explanation, challenge and real application.'],
+ ['concept:revision',['contrasting versions','contrasting drafts','compare drafts','alternative approaches','test alternatives','creative risk','independent readers','active recall','reader lenses'],'Compare alternatives or hypotheses without assuming simulated feedback proves audience response.'],
+ ['concept:responsible-ai',['labor illusion','labour illusion','truthful progress','verified progress','source verification','external knowledge repository','knowledge application','human model training'],'Distinguish retrieved, considered, applied and verified evidence; never fabricate progress or model improvement.'],
+ ['concept:relationship',['reciprocity','commitment and consistency','commitment consistency','social proof','halo effect'],'Explore reciprocal agency, trust, social signals and conflicting interpretations.'],
+ ['concept:pitch',['price anchoring','anchoring','decoy effect','social proof','scarcity and urgency','framing effect','opening promise','engagement evidence'],'Use truthful scope, meaningful comparisons and authorized observations; avoid manipulative pressure.']
+];
+const decisionDisciplines=['plotpickle-creative','plotpickle-writer','plotpickle-director','plotpickle-cinematographer','plotpickle-creative-editor','plotpickle-creative-reviewer','plotpickle-elara','plotpickle-studio-design','plotpickle-character-psychology'];
+// Same graph used by retrieval and browser projection; immutable original graph remains untouched.
+export function withDecisionReference(graph){
+ if(!graph||graph.nodes.some(n=>n.id===DECISION_REFERENCE_ID))return graph;
+ const ids=new Set(graph.nodes.map(n=>n.id)),edges=[];
+ for(const [from,,reason] of decisionRoutes)if(ids.has(from))edges.push({from,to:DECISION_REFERENCE_ID,type:'OPTIONAL_CONTEXT_REFERENCE',status:'proposed-original-mapping',reason,source:{...decisionSource}});
+ for(const discipline of decisionDisciplines){const from='skill:'+discipline;if(ids.has(from))edges.push({from,to:DECISION_REFERENCE_ID,type:'OPTIONAL_DISCIPLINE_REFERENCE',status:'proposed-original-mapping',reason:'Optional contextual lenses; existing discipline remains authoritative.',source:{...decisionSource}})}
+ const extraSources={...graph.sources,[DECISION_REFERENCE_PATH]:{sha256:DECISION_REFERENCE_SHA,url:DECISION_REFERENCE_URL}};
+ return {...graph,nodes:[...graph.nodes,{...decisionReference,source:{...decisionSource}}],edges:[...graph.edges,...edges],
+  sources:extraSources,coverage:{...graph.coverage,actual:{...graph.coverage.actual,'optional-reference':1},edgeCount:graph.edges.length+edges.length,sourceDocumentCount:Object.keys(extraSources).length}};
+}
+const LIMITS={lesson:5,skill:4,study:3,case:3,practice:2,'optional-reference':1};
 const ROUTES=new Set(['RECOMMENDS_LESSON','RECOMMENDS_SKILL','CONCEPT_MATCH','ILLUSTRATES_CONCEPT']);
 function require(ok,msg){if(!ok)throw new Error(msg)}
 export function selectKnowledge(graph,{query,stage=null,commit=null,limit=null}={}){
@@ -10,7 +45,9 @@ export function selectKnowledge(graph,{query,stage=null,commit=null,limit=null}=
  require(!commit||commit===graph.commit,'STALE_GRAPH');
  require(typeof query==='string'&&query.trim()&&query.length<=600,'INVALID_QUERY');
  require(stage===null||['Design','Develop','Make','Edit','Share'].includes(stage),'INVALID_STAGE');
+ graph=withDecisionReference(graph);
  const nq=normalize(query), byId=new Map(graph.nodes.map(x=>[x.id,x]));
+ const relevant=decisionRoutes.map(([id,aliases,reason])=>({id,hits:aliases.filter(a=>includes(nq,a)),reason})).filter(x=>x.hits.length);
  const concepts=graph.nodes.filter(x=>x.type==='concept').map(node=>{
    const hits=node.aliases.filter(a=>includes(nq,a));
    if(!hits.length)return null;
@@ -18,6 +55,11 @@ export function selectKnowledge(graph,{query,stage=null,commit=null,limit=null}=
    const weight=hits.reduce((v,x)=>v+(normalize(x).includes(' ')?4:2)+(normalize(x)===normalize(node.title)?2:0),0);
    return {node,score:weight+(stage&&node.stages?.includes(stage)?.5:0),hits};
  }).filter(Boolean).sort(stable).slice(0,7);
+ // If only an optional-reference phrase matched, expose its existing canonical concept links
+ // as a fallback, without changing ranking of any prior matched concept/lesson.
+ if(!concepts.length)for(const r of relevant.slice(0,7)){
+   const node=byId.get(r.id);if(node)concepts.push({node,score:2,hits:r.hits});
+ }
  const cm=new Map(concepts.map(x=>[x.node.id,x])), ranked=new Map();
  for(const e of graph.edges){
    if(!ROUTES.has(e.type))continue;
@@ -41,6 +83,15 @@ export function selectKnowledge(graph,{query,stage=null,commit=null,limit=null}=
       const p=ranked.get(n.id)||{node:n,score:0,reasons:[]};
       p.score+=70;p.reasons.unshift({concept:'Literal resource lookup',status:'canonical',reason:'Exact title or identifier match.',source:n.source});ranked.set(n.id,p);
    }
+ }
+ // Match only contextual phrases or the exact resource title/ID; do not inflate ordinary lesson rankings.
+ const reference=byId.get(DECISION_REFERENCE_ID);
+
+ if(reference&&relevant.length&&reference.source?.sha256===DECISION_REFERENCE_SHA){
+   const prior=ranked.get(reference.id)||{node:reference,score:0,reasons:[]};
+   prior.score+=relevant.reduce((sum,v)=>sum+v.hits.length*4,0);
+   for(const r of relevant)prior.reasons.push({concept:byId.get(r.id)?.title||'Contextual lens',status:'optional-contextual-match',reason:r.reason,source:reference.source});
+   ranked.set(reference.id,prior);
  }
  const max=Object.fromEntries(Object.entries(LIMITS).map(([k,v])=>[k,Math.min(v,Number.isSafeInteger(limit)&&limit>0?limit:v)]));
  const groups=Object.fromEntries(Object.keys(max).map(k=>[k,[]]));
