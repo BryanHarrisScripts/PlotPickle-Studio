@@ -1,4 +1,4 @@
-// Private QA projection verifier for the deliberately narrow, known Fountain-to-
+// Strict approved-source projection verifier for the deliberately narrow, known Fountain-to-
 // FDX exporter representation. Unsupported syntax or XML fails closed. This is
 // an independent verification of the existing canonical importer, never a new
 // screenplay importer or authorization to adopt a real source.

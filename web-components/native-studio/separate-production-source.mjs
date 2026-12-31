@@ -1,6 +1,6 @@
 // Separate approved production-source adoption. Reuses the verified projection
 // and original source-only engine, never its account-level unwrapped storage.
-import {verifyApprovedFountainProjection} from './separate-production-fountain-qa.mjs';
+import {verifyApprovedFountainProjection} from './separate-production-fountain.mjs';
 import {canSaveSourceOnly} from './source-only-import.mjs';
 import {readDraftPpf} from './screenplay-source.mjs';
 const enc=new TextEncoder(),bytes=x=>enc.encode(x).length;

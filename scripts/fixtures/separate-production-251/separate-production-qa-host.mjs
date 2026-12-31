@@ -1,7 +1,7 @@
 // Private QA-only hosted Worker adapter for one explicitly configured fictional
 // account/project. Deliberately not imported/registered by production-native-worker;
 // no provider, renderer, active legacy project switch or real story access.
-import {verifyApprovedFountainProjection} from './separate-production-fountain-qa.mjs';
+import {verifyApprovedFountainProjection} from '../../../web-components/native-studio/separate-production-fountain.mjs';
 const encode=new TextEncoder();
 const sha=async value=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',encode.encode(value))),b=>b.toString(16).padStart(2,'0')).join('');
 const hex=x=>typeof x==='string'&&/^[a-f0-9]{64}$/.test(x);

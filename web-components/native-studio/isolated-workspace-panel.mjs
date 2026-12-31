@@ -369,9 +369,7 @@ export function installSeparateWorkspace(api,sections,mapFactory,books,castingDr
   const old=el('details');old.className='pp-bible-notes';old.append(el('summary','Manage existing Bible notes (optional)'));formSection(old,'Bible',selected.creative.sections.Bible);root.append(old);
   root.append(el('p','Artwork, motion, audio, locks and delivery are separate verified assets; this compiled text does not establish their approval or readiness.'));
  }
- // #251 first milestone: inspect only the exact independently reopened original.
- // The source-only engine projection uses a one-frame placeholder, not a saved cut.
- // Do not call active legacy editor, asset, shot, render or source-adoption tools.
+ // #251 source planning only.
  function separateProductionSource(card,s){
 if(!approved(s))return;
 const r=el('form'),sc={originalPin:sourcePin(),expectedScreenplayRevision:s.revision,expectedScreenplaySha256:s.contentSha256};r.dataset.ppProductionPair='true';r.innerHTML='<fieldset><label>Production PPF and FDX<input name=p type=file accept=.ppf,.json,.fdx multiple></label><button value=preview>Review source pair</button><pre></pre><label><input name=c type=checkbox> Accept files; preserve original.</label><button name=a value=accept disabled>Accept production source</button><button value=read>Reopen production source</button><p role=status></p></fieldset>';card.append(r);

@@ -8,7 +8,7 @@ import {tmpdir} from 'node:os';
 import {spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import {pathToFileURL} from 'node:url';
-import {createPrivateSeparateProductionQaWorker,privateProductionBucket} from '../../../web-components/native-studio/separate-production-qa-host.mjs';
+import {createPrivateSeparateProductionQaWorker,privateProductionBucket} from './separate-production-qa-host.mjs';
 const sha=x=>createHash('sha256').update(x).digest('hex');
 const enginePath=process.env.PLOTPICKLE_251_ENGINE;
 assert.ok(enginePath,'Set PLOTPICKLE_251_ENGINE to exact local verified 3.1.35 engine path');
