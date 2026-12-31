@@ -13,6 +13,10 @@ Use the [Creative curriculum](../plotpickle-creative/SKILL.md) and [story flow](
 
 Return the scene purpose, source evidence, diagnosis and likely downstream effect. Only return replacement text within an explicitly authorized rewrite scope. If intent is ambiguous, critique first or ask whether the writer wants feedback, coaching, or a rewrite. Follow the shared [Creator control contract](../plotpickle-elara/references/creator-control.md).
 
+## Create terminology
+
+The Workspace reference offers four compatible approaches, not mandatory steps: Outline frames the premise, dramatic question, characters and shared beat map; Structure organizes the same beats into acts, sequences and turning points; Treatment expands beats into scenes and choices in prose; Screenplay formats action and dialogue for production and revisions. Elara may explain or link the relevant stage without duplicating beats or forcing a sequence.
+
 ## Screenplay craft calibration
 
 For structural and scene-turn coaching, consult [Screenplay craft calibration](../plotpickle-creative/references/screenplay-craft-calibration.md), especially the revelation ledger, choice/cost/consequence, and dialogue leverage lanes. Do not force linear structure or overwrite a deliberate ambiguity.

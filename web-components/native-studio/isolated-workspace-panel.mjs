@@ -7,7 +7,6 @@ export function installSeparateWorkspace(api,sections,mapFactory,books,castingDr
  const screen=$('ppSeparateWorkspace'),main=screen.parentElement;
  let selected=null,showing=false,busy=false,route='StoryMap',epoch=0,mapScope={},status='';
  const unresolved=new Map(); let voiceCastSnapshot=null;
- // Navigation-only unsaved draft memory, exact story and saved section revision.
  const navigationDrafts=new Map();
  const draftKey=(name,s)=>JSON.stringify([selected?.story.projectId,selected?.story.ppfSha256,name,s.revision]);
  const valid=r=>sections.includes(r)||r==='StoryMap'||['ScratchVoices','Motion','Editor','Voices','Foley','Music','Posters','Pitch','Export','ControlApprovals','ControlAudit'].includes(r);
@@ -45,7 +44,7 @@ export function installSeparateWorkspace(api,sections,mapFactory,books,castingDr
   row.append(el('span',(v.color==='yellow'?'Review: ':v.color==='red'?'Needs work: ':'')+v.label));if(v.color==='yellow'&&['ScratchVoices','Voices'].includes(name)){row.append(button('Review audition in Casting',()=>{if(route!=='ScratchVoices')show('ScratchVoices');else screen.querySelector('.pp-cast-steps')?.scrollIntoView({block:'nearest'});}));return row;}if(v.color==='yellow'){const section=name==='StoryMap'?'Structure':name;const b=button('Review saved revision',()=>{if(name==='StoryMap')show(section);if(name==='Bible'){const legacy=screen.querySelector('.pp-bible-notes');if(legacy)legacy.open=true;}const card=screen.querySelector('[data-pp-review-card]');if(card){const d=card.parentElement;if(d.tagName==='DETAILS')d.open=true;card.scrollIntoView({block:'nearest'});card.querySelector('h2')?.focus();}});row.append(b);}return row;
  }
  function dots(){
-  for(const b of document.querySelectorAll('#storyNav [data-view]')){
+  for(const b of document.querySelectorAll('#storyNav [data-view],#ppControlBody [data-view]')){
    b.querySelector('[data-separate-dot]')?.remove();
    if(b.dataset.separateOriginalLabel!==undefined){b.setAttribute('aria-label',b.dataset.separateOriginalLabel);delete b.dataset.separateOriginalLabel;}
    if(!selected)continue;
@@ -58,7 +57,7 @@ export function installSeparateWorkspace(api,sections,mapFactory,books,castingDr
  function mark(){
   if(!selected)return;
   if(showing){const active=route.startsWith('Control')?'control':'view';if(active==='view')api.sync(route,pin());document.querySelectorAll('[data-page],[data-view],[data-control]').forEach(b=>{if(b.dataset[active]===route||(active==='view'&&route==='Storyboard'&&b.dataset.view==='StoryMap'))b.setAttribute('aria-current','true');else b.removeAttribute('aria-current')});if(active==='control'){const group=document.querySelector('[data-pp-nav-group="Control"]');if(group){group.setAttribute('aria-expanded','true');$('ppControlBody').hidden=false;}}}
-  $('ppWorkspaceStatus').textContent='Selected separate story: '+selected.story.title+' · PPF revision '+selected.story.sourceRevision+' · Workspace revision '+selected.creative.revision;
+  document.getElementById('ppSelectStory')?.classList.remove('pp-select-needed');$('ppWorkspaceStatus').textContent='Selected separate story: '+selected.story.title+' · PPF revision '+selected.story.sourceRevision+' · Workspace revision '+selected.creative.revision;
   dots();
  }
  function suspend(){resetDesignImages();showing=false;screen.hidden=true;main.classList.remove('pp-in-separate');if(selected)queueMicrotask(mark);}
@@ -80,7 +79,7 @@ export function installSeparateWorkspace(api,sections,mapFactory,books,castingDr
  function show(r){
   if(r==='Outline')r='Story';
   if(!selected||!valid(r))return false;
-  showing=true;route=r;screen.dataset.route=r;api.leaveControl();main.classList.remove('pp-in-control');main.classList.add('pp-in-separate');screen.hidden=false;
+  showing=true;route=r;screen.dataset.route=r;api.leaveControl(r);main.classList.remove('pp-in-control');main.classList.add('pp-in-separate');screen.hidden=false;
   document.querySelector('.shell')?.classList.remove('home-shell');
   $('storyNav').hidden=false;$('homeNav').hidden=false;
   render();mark();return true;
@@ -110,8 +109,6 @@ export function installSeparateWorkspace(api,sections,mapFactory,books,castingDr
  function reviewSnapshot(root,s){
   if(s.approved&&s.approved.contentSha256!==s.contentSha256){const d=el('details'),p=el('pre',JSON.stringify(s.approved.content,null,2));p.className='readable';d.append(el('summary','Compare previously approved revision '+s.approved.revision),p);root.append(d);}
  }
- // Existing private image bytes only. Per-render scope prevents stale asynchronous
- // thumbnails from appearing in another selected story. No external image URLs.
  let designEpoch=0,designInventory=null,designCache=new Map(),voiceChoice=null,stopVoicePlayback=null,voiceDrafts=new Map();
  function resetDesignImages(){designEpoch++;designInventory=null;designCache.clear();stopVoicePlayback?.();stopVoicePlayback=null;}
  function designPin(){return {...sourcePin(),expectedWorkspaceRevision:selected.creative.revision};}
@@ -134,8 +131,6 @@ export function installSeparateWorkspace(api,sections,mapFactory,books,castingDr
  function artworkTile(tile,section,target){
   const p=designPin(),token=designEpoch,active=()=>token===designEpoch&&showing&&tile.isConnected;
   void (async()=>{try{const rows=(await inventory(p)).filter(r=>r.section===section&&r.target===target);if(!rows.length||!active())return;
-   // Multiple images remain independently selectable inside the detail. A tile
-   // previews only one independently fetched and decoded original.
    const img=await verifiedImage(rows[0],p,active);if(!active())return;
    const thumb=tile.querySelector('.pp-design-thumb');thumb.replaceChildren(img);thumb.dataset.verifiedImage='true';tile.querySelector('small').textContent='Verified original image · select for details';
   }catch(e){if(active())tile.querySelector('small').textContent='Image unavailable · '+e.message;}})();
@@ -171,7 +166,6 @@ export function installSeparateWorkspace(api,sections,mapFactory,books,castingDr
    }catch(e){if(active())result.textContent=e.message;}finally{busy=false;attach.disabled=false;}
   });box.append(label,review,attach);
  }
- // Cards and details are view-only unless the existing form's explicit Save is used.
  function gallery(container,label){
   const grid=el('div'),detail=el('div');grid.className='pp-design-gallery';grid.setAttribute('aria-label',label);detail.hidden=true;container.append(grid,detail);
   let last=null;
@@ -254,7 +248,6 @@ export function installSeparateWorkspace(api,sections,mapFactory,books,castingDr
   let dirty=!!cached;
   const change=()=>{dirty=true;if(build)navigationDrafts.set(key,build());const approve=form.querySelector('[data-separate-approve]');if(approve)approve.disabled=true;const c=form.querySelector('[data-separate-confirm]');if(c)c.checked=false;};
   form.addEventListener('input',change);form.addEventListener('change',change);
-  // Checkbox for approval does not mark the text dirty.
   let build,applyProposal;
   if(name==='Treatment'){
    const rows=[];
@@ -337,7 +330,6 @@ export function installSeparateWorkspace(api,sections,mapFactory,books,castingDr
   }
   throw Error('Related lesson unavailable');
  }
- // #335: projections of the verified current workspace, never new persisted records.
  function sharedBeatMap(root){
   const card=el('details');card.className='card pp-shared-beats';card.open=route==='Story';card.append(el('summary','Shared beat map'),el('p','Current saved Structure and Treatment evidence. These are the same records in all three views; draft proposals are not established screenplay beats.'));
   const structure=selected.creative.sections.Structure,treatment=selected.creative.sections.Treatment;
@@ -369,7 +361,6 @@ export function installSeparateWorkspace(api,sections,mapFactory,books,castingDr
   const old=el('details');old.className='pp-bible-notes';old.append(el('summary','Manage existing Bible notes (optional)'));formSection(old,'Bible',selected.creative.sections.Bible);root.append(old);
   root.append(el('p','Artwork, motion, audio, locks and delivery are separate verified assets; this compiled text does not establish their approval or readiness.'));
  }
- // #251 source planning only.
  function separateProductionSource(card,s){
 if(!approved(s))return;
 const r=el('form'),sc={originalPin:sourcePin(),expectedScreenplayRevision:s.revision,expectedScreenplaySha256:s.contentSha256};r.dataset.ppProductionPair='true';r.innerHTML='<fieldset><label>Production PPF and FDX<input name=p type=file accept=.ppf,.json,.fdx multiple></label><button value=preview>Review source pair</button><pre></pre><label><input name=c type=checkbox> Accept files; preserve original.</label><button name=a value=accept disabled>Accept production source</button><button value=read>Reopen production source</button><p role=status></p></fieldset>';card.append(r);
@@ -517,8 +508,6 @@ r.onsubmit=async e=>{e.preventDefault();const m=e.submitter.value;if(f.disabled|
    read();
   }else root.append(el('h2','Production step unavailable for this separate story'),el('p','The new-story creative workspace does not yet qualify media, generation, provider jobs, audio/video timeline or export. The old project is never used as a substitute.'));
  }
- // Separate stories retain the exact selected story when opening shared read-only
- // graph/readers/QC/planned oversight; only Audit and Approvals use real section evidence.
  document.addEventListener('click',e=>{
   const b=e.target.closest?.('[data-control],[data-pp-nav-group="Control"]');
   if(!selected||!b)return;
