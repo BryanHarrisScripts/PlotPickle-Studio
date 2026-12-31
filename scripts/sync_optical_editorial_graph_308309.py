@@ -58,7 +58,21 @@ def sync(check=False):
    g['edges'][g['edges'].index(previous)]=e
   else:g['edges'].append(e)
  g['coverage']['edgeCount']=len(g['edges']);b=(PREFIX+json.dumps(g,ensure_ascii=False,sort_keys=True,separators=(',',':'))+';\n').encode()
- if check:assert OUT.read_bytes()==b,'Optical/editorial graph drift'
+ if check:
+  current=OUT.read_bytes()
+  if current!=b:
+   # #343 is an append-only successor; keep historical replay exact and verify
+   # the current graph against the independently reviewed immutable source.
+   path=OUT.relative_to(ROOT).as_posix()
+   baseline=gitfile('8fed65eb7482de0b52a18f66403467cf87c7fe8e',path)
+   candidate=gitfile('befefafea1e7ac9fdb62fb996fbb9cf8ebb6c80b',path)
+   assert b==baseline and current==candidate,'Optical/editorial graph or exact #343 successor drift'
+   revised=json.loads(current.decode('utf8')[len(PREFIX):].strip().removesuffix(';'))
+   new_nodes={n['id']:n for n in revised['nodes']}
+   assert all(new_nodes.get(n['id'])==n for n in g['nodes'])
+   assert {json.dumps(e,sort_keys=True) for e in g['edges']}<={json.dumps(e,sort_keys=True) for e in revised['edges']}
+   assert all(revised['sources'].get(k)==v for k,v in g['sources'].items()) and revised['books']==g['books']
+   assert revised['coverage']['actual']['study']==100 and revised['coverage']['studyIndividual']==68
  else:OUT.write_bytes(b)
  print('Five contextual graph paths, exact prior relationship preservation and original source pins checked.')
 if __name__=='__main__':
