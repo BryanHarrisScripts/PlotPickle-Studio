@@ -1,0 +1,20 @@
+# #251 — Native batch original-still intake (private candidate)
+
+## Creator need / scope
+Replace the repeated file chooser with one local multi-file selection. The creator selects an Elara-prepared, approval-receipt-derived JSON manifest plus 1–20 exact original PNGs, reviews the source/shot/frame and SHA match summary, then clicks **Import Selection**. The manifest is not a cryptographic signature or substitute for creator approval. It pins the accepted production PPF, approved screenplay revision/hash, B01/MB01 address, exact filename, byte count, original hash, source passage IDs and planned frame count.
+
+This is the existing separate-story opening-still path, widened from six to the native 25-shot Mini-Block maximum; at most 20 originals per selection. No B02+ generalization, audio, render, provider, source rewrite, legacy project access, automatic approval, automatic lock, placement or duplicate workflow. Existing individual import, correction, exact reopen, lock and timeline placement stay intact. Approved planned frames populate the current session's per-shot controls; durable placement remains a separate creator-confirmed action, not a claim of film duration.
+
+## Exact transport and safety
+- Validate every selected filename, byte size, original SHA, PNG decode, unique address/hash, approved source, one exact source scene (except the preserved first-still opening prefix), supported frame value and existing verified source inventory before the first write. Reject wrong/missing/ambiguous files, duplicates, mismatched source/scene or conflicting prior slot/placed duration. Never replace existing media through batch.
+- The existing owner/account-scoped Worker still conditionally stages 256 KiB chunks under the exact original manifest, verifies each chunk, registers only complete original SHA with the existing full decoder, and independently reopens the resulting record. Each subsequent step checks exact accepted pin and engine revision. No generation or direct backend bypass.
+- A partial failure stops at its item and records a visible stopped status. Re-clicking Import Selection (or reselecting the same exact files/manifest after reopening) repeats preflight and skips only already registered matching originals after independent server original verification. An earlier staged incompatible original fails closed, never overwritten. Exact locked/placed prior originals and source remain intact. Explicit individual readback, Lock and Place remain separate.
+
+## Acceptance
+1. Native browser 10- and 20-file preflight; wrong hash, wrong source and duplicate address produce no writes. Select 20 actual fictional PNGs incl realistic multi-chunk originals; deliberate interruption after five registrations, retry skips exact five and registers remaining fifteen.
+2. New browser independently reopens all 23 originals; first three previously locked, 120/168/72 frames unchanged; new twenty unlocked/unplaced. Replaying entire exact selection performs zero additional writes.
+3. Existing native 25-slot contract, 24fps timing, individual correction and source/engine CAS remain scoped. Actual Worker serialized panel stays below unchanged 3,400,000-byte cap. No new dependency or paid services. Losslessly serialize repeated immutable Learn strings once; preserve exact content digests and independent nested identities.
+4. Separate owner-only existing QA Site, fixed fictional namespace and exact synthetic source/PNG hashes only; conditional one-time test fault, old fixture namespaces untouched. Actual hosted file selection + interruption + retry + independent repeat required before any production approval/release. Local fake conditional storage is not hosted R2.
+
+## Explicit boundaries
+Native chunk processing remains serial; the user selects once but transfer time scales with original sizes. The manifest+PNGs are selected in the native browser file picker, not uploaded through the normal ChatGPT composer. No claim of actual film completion; #251 remains open. Future later Blocks, atomic lock/placement workflow and 30-minute rendering are separate evidenced milestones.

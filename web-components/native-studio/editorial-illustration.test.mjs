@@ -66,3 +66,15 @@ test('lossless panel packing clones exactly equal lesson sections without changi
  assert.equal((emitted.match(/JSON\.parse\(JSON\.stringify/g)||[]).length,1);
  assert.deepEqual(new Function('__ppIntegratedTopics','return ('+emitted+')')(fixtureTopics),values);
 });
+test('literal topic packing retains exact JSON and independent nested object/array identities',async()=>{
+ const {packedTopicData}=await import('./integrated-learn-overlay.mjs');
+ const {INTEGRATED_LEARN_TOPICS:topics}=await import('./integrated-learn-lessons.mjs');
+ const expr=packedTopicData(topics),value=new Function('return '+expr)(),before=JSON.stringify(topics);
+ assert.equal(JSON.stringify(value),before);assert.deepEqual(value,topics);
+ assert.ok(Buffer.byteLength(before)-Buffer.byteLength(expr)>15000);
+ const repeated='fictional immutable lesson text '.repeat(8),fixture=JSON.parse(JSON.stringify([{value:repeated,items:[{text:repeated}]},{value:repeated,items:[{text:repeated}]}]));
+ Object.defineProperty(fixture[0],'__proto__',{value:repeated,enumerable:true});
+ const unpacked=new Function('return '+packedTopicData(fixture))();
+ assert.equal(JSON.stringify(unpacked),JSON.stringify(fixture));assert.notEqual(unpacked[0].items,unpacked[1].items);assert.notEqual(unpacked[0].items[0],unpacked[1].items[0]);
+ unpacked[0].items[0].text='edited';assert.equal(unpacked[1].items[0].text,repeated);assert.equal(fixture[0].items[0].text,repeated);
+});
