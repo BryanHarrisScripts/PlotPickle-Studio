@@ -207,5 +207,30 @@
       "ControlAudioMix"
     ],
     "stableInternalIdsPreserved": true
+  },
+  "navAmendment353": {
+    "studio": [
+      "Home",
+      "Library",
+      "Learn",
+      "Elara",
+      "Plugins",
+      "Reports"
+    ],
+    "createReference": "Terminology",
+    "workspaceGroups": [
+      "Create",
+      "Design",
+      "Assets",
+      "Edit",
+      "Quality Control"
+    ],
+    "oversightShare": [
+      "Bible",
+      "Pitch",
+      "Export"
+    ],
+    "selectStoryAccent": "no-selected-story-only",
+    "stableInternalIdsPreserved": true
   }
 }
