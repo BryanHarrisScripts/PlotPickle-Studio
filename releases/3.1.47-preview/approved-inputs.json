@@ -1,0 +1,21 @@
+{
+  "baseAssets": {
+    "PlotPickle-Studio-3.1.46-cloud-install-kit-preview.zip": "7b9986e394eb8f8bbea5cce69e6f63e8da96923f5ffb01f87bbd91f0a1191155",
+    "PlotPickle-Studio-3.1.46.zip": "85e0c9a85e2ea6ea53dc00cd059db6975947f79bf46c8efedbb7805dbfe368f6",
+    "SHA256SUMS-cloud-install-kit-preview.txt": "2dd3540d5f6ba9d0654b9199deb155722997c3b43105a9321ac036af9ad5e0cd",
+    "SHA256SUMS.txt": "8c89973880bd4f53384bd12ebb8290989094378a1e11ab2e5b2a7ebd9c1a2308"
+  },
+  "baseCommit": "5917e900d0a01aa9dba9918fa1560e33ac93e12d",
+  "schema": "plotpickle.preview-31147-approved-inputs.v1",
+  "sourceSha256": {
+    ".codex-plugin/plugin.json": "1b67b017b77ee5595a1dbcf8758cb140e33498a0f62aede3b200aaded9e1eb87",
+    "plugin.json": "acd2bd16a687e589d03f9a32b591a714526d5c71db48d9350dc65584b988f9db",
+    "releases/3.1.47-preview/cloud-setup.md": "d6b9af3865e44f941234edd6b1c09fa24286172b620675c96f806b233473ad0c",
+    "web-components/native-studio/native-launch.mjs": "e6acb665c4f8a1ad8c91b1e6fa2634e2fd82d6ab037f7ba74d259725c0c1f4c1",
+    "web-components/native-studio/native-panel.mjs": "fdf8c5fca99575ec0840f1776b31a16a5bc7d28d9ceffdfa920f0dd8e599e1a9",
+    "web-components/native-studio/native-registration.mjs": "33e0ae4f6358c202ebf561018b5bdc3ff741f81f824e2bf075872cdeba420182",
+    "web-components/native-studio/release.mjs": "787d9e22680e57e0c152f2a1c35599773f3db827d7d7d122cf4194d79cec52e8",
+    "web-components/native-studio/separate-opening-surface.mjs": "297c21696f2ac1a39582866fd318f3737e72bf1a64bdd613e64611322c13dcda",
+    "web-components/native-studio/separate-production-opening.mjs": "e6b9cbe34b192ac9b7b01e48163004f40bd1fb42b1ec7a0f78ae3979b3d802a7"
+  }
+}
