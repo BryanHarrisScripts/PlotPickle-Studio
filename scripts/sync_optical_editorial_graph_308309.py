@@ -27,6 +27,12 @@ def sync(check=False):
    start=revised.index(marker);end=revised.index(boundary,start)
    assert revised[:start]+revised[end:]==expected,'Unexpected historical Elara skill change'
    expected=revised
+   # #332 explicitly approved append-only Casting/Edit guidance. The historical
+   # graph still resolves the immutable PIN, never the later edited skill bytes.
+   current=gitfile('92ccfedf27385b08ec11eed37aa53cedc8d61faf',p)
+   marker=b'\n### 3.1.30 Casting and approved playback\n'
+   assert current.count(marker)==1 and current[:current.index(marker)]==revised,'Unexpected #332 skill change'
+   expected=current
   assert (ROOT/p).read_bytes()==expected,p
   assert p in g['sources'],p
   g['sources'][p]['sha256']=h;g['sources'][p]['url']='https://github.com/BryanHarrisScripts/PlotPickle-Studio/blob/'+PIN+'/'+p
