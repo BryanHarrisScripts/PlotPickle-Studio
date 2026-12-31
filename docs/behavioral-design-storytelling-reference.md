@@ -1,6 +1,6 @@
 # Behavioral design & dramatic choice
 ## PlotPickle reference for Elara, creators, and product design
-**Edition 1.1 · December 30, 2026 · Optional decision support**
+**Edition 1.2 · December 30, 2026 · Optional decision support**
 
 ### Purpose
 A filmmaker is designing an experience in two senses: the writer shapes what a viewer notices, hopes for, fears losing and understands; the studio designer shapes what a creator can understand and do. Both involve attention, motivation, uncertainty and memory. This reference puts twenty behavioral-design concepts at Elara's disposal in either context. It is neither a mandatory checklist nor a prescription for manipulating people. It adds possibilities for consideration, not compulsory story beats, features, scores, or marketing tactics.
@@ -122,5 +122,42 @@ Short-form click-through, viewing duration and completion metrics can inform a t
 ### Selecting a relevant reference
 A difficult hook may benefit from curiosity and first-impression lenses; a hard-to-follow speech from visual specificity, dialogue rhythm or information grouping; a weak payoff from earlier promises and the final consequence; a thin character from commitments, loss or independent agency; a cluttered UI from cognitive fluency, choice and disclosure. Select the smallest useful set, then inspect the actual evidence. The aim is meaningful work that holds attention honestly, not viral-format conformity, a prescribed sequence, or a checklist.
 
+## Learning and application companion — making knowledge usable
+
+These ten optional learning approaches are adapted from additional creator-supplied educational notes. They are intended for students and filmmakers in Learn, and for the structure of Elara's source-grounded coaching and evaluation. They do not imply that Elara has human memory, motivation or attention, or that reviewing a lesson retrains a model. The purpose is better retrieval, reasoning and demonstrated application through the existing knowledge and creative workflow.
+
+### Begin with a problem worth investigating
+A learner may arrive with a question about why a confession feels flat rather than a request to study dialogue broadly. Elara can identify what is already supported by the script, what is uncertain, retrieve relevant craft evidence and propose a focused investigation. Each useful answer can reveal a further question, but the creator need not follow every branch. In a film, the same curiosity can motivate a character's discoveries.
+
+### Short learning cycles with meaningful feedback
+A small, attainable practice lets a creator see what they understand before moving to a larger task: test one line, review one beat or compare one shot. Offer specific feedback on the result rather than rewarding mere completion. Use the creator's available time and complexity of the work; fixed times, scores and artificial streaks are unnecessary.
+
+### Calibrate the level of challenge
+Build from something familiar and introduce enough difficulty to stretch judgment, for example moving from a simple two-character conflict to one with different private objectives and incomplete information. If a learner is overwhelmed, reduce needless complexity; if too easy, add a meaningful constraint. The supplied 70/30 proportions are a suggested heuristic rather than a tested PlotPickle setting, required content distribution or universal optimum.
+
+### Retrieve before consulting the answer
+Where the learner wants practice, invite them to explain a mechanism or predict a scene's effect before reopening the lesson. Compare the answer with source-backed explanations and revisit it later if useful. For Elara, a parallel evaluation may test whether a technique can be named, explained and distinguished in an original example before checking the authoritative source. Reopen actual relevant sources for creative decisions and correct gaps, rather than treating unchecked recall or generated text as proof of knowledge.
+
+### Explain clearly enough to reveal the gaps
+A plain-language explanation can expose what the learner understands and what remains vague. Invite explanation through a playable example: how does a pause convey a power shift if no dialogue is changed? The explanation should identify the causal mechanism and the context where it may fail. If a term cannot be explained without jargon, return to the relevant evidence. Simplicity should preserve important nuance, uncertainty and contrary cases.
+
+### Learn through a real creative project
+Use a film, screenplay or scene to create a practical need for knowledge. If an ending lacks an earned emotional consequence, retrieve relevant craft lessons, compare approaches, and test a small change in an unsaved proposal. Show how the proposed decision follows from the actual script, not from a generic maxim. Creator-approved changes use existing revision and save safeguards. The result may become evidence of application only when it is actually produced and independently verified.
+
+### Interleave related disciplines
+Alternate related questions when that helps distinguish techniques: compare character motivation, dialogue, camera perspective and editorial rhythm for one pivotal scene. Connect lessons across disciplines through PickleGraph. When a learner is new to a technique or needs deep focus, sustained practice can be more useful than alternating; avoid prescribing a schedule for everyone.
+
+### Make it easy to return to the work
+Keep the relevant lesson and current story close to the task, and allow a learner to resume from a meaningful existing question or unfinished creative decision. Offer the next feasible step when requested, while preserving exploration and pauses. This aligns with the Studio workflow, progressive disclosure and truthful Audit states; no distraction-blocking, compulsory reminders or gamification is needed.
+
+### Build a usable external knowledge repository
+The Knowledge Graph and Learn corpus form a shared reference, with original craft notes, source links, lesson and concept relationships, open questions and application evidence. The value lies in discovering the right connection when a problem arises, not in increasing lesson counts or storing protected source expression. Distinguish a reference that is available, retrieved, considered, applied in a proposal, or demonstrated in an approved result. Do not pretend to have skimmed every resource at each step; retrieve contextually, verify current evidence, and surface significant gaps.
+
+### Learning through independent challenge
+A creator can deepen understanding by explaining an intention to someone else and considering objections. Elara may use the existing sixteen simulated reader lenses to expose different plausible reactions, and compare those hypotheses with actual independent human readers when feedback is authorized and available. Do not equate simulated readers with a diverse measured audience or use agreement as proof of quality. Protect disagreement, the writer's intent, and alternatives that are worth exploring.
+
+### Connecting learning with the filmmaking milestones
+When relevant, Elara can use the existing cycle of Learn → assessment → creative proposal → creator decision → creation → review to demonstrate that a lesson affected an actual decision in a coherent film. For instance, a learner could identify a weak dramatic turn, explain the concept in their own words, compare one revised beat with the original, and assess the observed consequences at a table read. This provides an optional evidence trail for the filmmaking qualification without adding another score, mandatory exercise, new navigation surface, or a claim of automatic model improvement.
+
 ### Provenance and status
-Original PlotPickle synthesis of the twenty general concepts in the creator-provided *Psychology of Better Products* screenshots, expanded with the general editorial concepts in the creator-supplied MrBeast-attributed short-form guidance and Paul Suvadeep field-guide excerpts. Named concepts are retained as conventional terms for discoverability; the application, fictional examples and writing are new. The source author's identity and the brand examples' underlying empirical claims have not been independently established. No source artwork, prompt templates, brand images, exact quotations, private creative material or external dataset is distributed. This document is a reference candidate; actual inclusion in the installed Learn/Graph/Elara system requires a normal verified release. Existing lessons, scoring, approvals and production remain unchanged.
+Original PlotPickle synthesis of the twenty general concepts in the creator-provided *Psychology of Better Products* screenshots, expanded with the general editorial concepts in the creator-supplied MrBeast-attributed short-form guidance and Paul Suvadeep field-guide excerpts, and the creator-supplied ten learning-strategy notes. Named concepts are retained as conventional terms for discoverability; the application, fictional examples and writing are new. The source author's identity and the brand examples' underlying empirical claims have not been independently established. No source artwork, prompt templates, brand images, exact quotations, private creative material or external dataset is distributed. This document is a reference candidate; actual inclusion in the installed Learn/Graph/Elara system requires a normal verified release. Existing lessons, scoring, approvals and production remain unchanged.
