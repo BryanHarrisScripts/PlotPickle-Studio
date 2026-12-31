@@ -1,0 +1,24 @@
+{
+  "baseAssets": {
+    "PlotPickle-Studio-3.1.33-cloud-install-kit-preview.zip": "19a15632cfb6be75e7627dd5bffffd8f9da02ae6ac401eba4fbd6a247651ab59",
+    "PlotPickle-Studio-3.1.33.zip": "b7137ee9ae9d509036cc9cb5fd52c40034e8ba1f91c6766a80ff39af52852b8d",
+    "SHA256SUMS-cloud-install-kit-preview.txt": "041aa353a168b5f99e68810b5c51c669694280d11aac17b1753cf69896524a7a",
+    "SHA256SUMS.txt": "6a79e3e442fa23ef088179a306fe849211bf4ded9b3e8a9bc2095d84dcab84df"
+  },
+  "baseCommit": "1b3777eeffbcbd4328b99c5aeda7591201e56945",
+  "schema": "plotpickle.preview-31134-approved-inputs.v1",
+  "sourceSha256": {
+    ".codex-plugin/plugin.json": "96f0fe681c63d12ea362341d8ab880a15ff948033add1e0007bf17d858d2a33f",
+    "plugin.json": "468243e8188efe452aa5a992ace45048b5d42aab1bb02410721970d83c95c101",
+    "releases/3.1.34-preview/cloud-setup.md": "8a6d7511fe8909703b17956755a89df857f6815235274a69f3f6fc9b2e311216",
+    "skills/plotpickle-creative/references/behavioral-design-storytelling-reference.md": "25935aa54b286c7e342c0e4d8c965069ff9d588bae3a70204a9eaebada67a73b",
+    "skills/plotpickle-creative/references/curriculum-guidance.md": "add301564dea120b35737af878c8cf8ae506af8efadbbd9963e2660baeb30aa1",
+    "web-components/native-studio/control-graph.mjs": "1334be6a3eddbcae99952c406100ce82d29e5f1f719b59d598aad0463d4d775d",
+    "web-components/native-studio/integrated-learn-overlay.mjs": "8e132e5f8249c221ab59f628e4b9724244d33dafd55a5e78cde86e9941362955",
+    "web-components/native-studio/knowledge-retrieval.mjs": "a4b39b98a809405d02a65b25abbc80fa98860d45b5f4124e4093fb2b7ba45d6b",
+    "web-components/native-studio/native-launch.mjs": "a25a4a21566056ad06de1e0675e0c2d53a2092933d3392f034344c0e6a8090ea",
+    "web-components/native-studio/native-panel.mjs": "e312aecfb87c7721690185ec7747190f76852e6d0d87df3b316d3dda2561d5a0",
+    "web-components/native-studio/native-registration.mjs": "450dd34efe2337ba91ba3e5cd1bf98a7d066443cb90207abb6b74f1b34a339f3",
+    "web-components/native-studio/release.mjs": "6b96ee63ee23dd823648c7e6f46027e42b2a99f6e6f2eccc82d6352464155232"
+  }
+}
