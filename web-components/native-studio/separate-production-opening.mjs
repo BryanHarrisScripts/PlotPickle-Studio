@@ -6,7 +6,7 @@ const exact=(x,k)=>x&&typeof x==='object'&&!Array.isArray(x)&&Object.keys(x).sor
 const hex=x=>typeof x==='string'&&/^[a-f0-9]{64}$/.test(x),int=x=>Number.isSafeInteger(x)&&x>=0,eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
 const pinFields=['projectId','sourceRevision','ppfSha256'],pin=p=>exact(p,pinFields)&&typeof p.projectId==='string'&&int(p.sourceRevision)&&hex(p.ppfSha256),same=(a,b)=>a?.projectId===b?.projectId&&a?.sourceRevision===b?.sourceRevision&&a?.ppfSha256===b?.ppfSha256;
 const fail=(v,m)=>{if(!v)throw Error(m);},json=JSON.stringify,sha=async b=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',b)),x=>x.toString(16).padStart(2,'0')).join('');
-const CHUNK=262144,MAX=6291456,addressFor=shot=>({block:1,miniBlock:1,shot}),durations=[72,96,120,144,168],meta={contentType:'application/json',cacheControl:'private, no-store'};
+const CHUNK=262144,MAX=6291456,addressFor=shot=>({block:1,miniBlock:1,shot}),durations=Array.from({length:18},(_,i)=>(i+3)*24),meta={contentType:'application/json',cacheControl:'private, no-store'};
 function encode(b){let s='';for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode(...b.subarray(i,i+8192));return btoa(s);}
 function decode(s,max=MAX){fail(typeof s==='string'&&s.length<=Math.ceil(max/3)*4&&s.length%4===0&&/^[A-Za-z0-9+/]*={0,2}$/.test(s),'Exact bounded original base64 required');const b=Uint8Array.from(atob(s),c=>c.charCodeAt(0));fail(b.length>0&&b.length<=max&&encode(b)===s,'Noncanonical original bytes');return b;}
 const shaProp={type:'string',pattern:'^[a-f0-9]{64}$'},num={type:'integer',minimum:0},pinSchema={type:'object',properties:{projectId:{type:'string'},sourceRevision:num,ppfSha256:shaProp},required:pinFields,additionalProperties:false};

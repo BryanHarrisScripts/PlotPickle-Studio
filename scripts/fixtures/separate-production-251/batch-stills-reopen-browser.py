@@ -12,10 +12,12 @@ with sync_playwright() as p:
  for n in range(1,24):
   if n!=1:shot.select_option(str(n))
   path=root/('fictional-batch-S%02d.png'%n);sha=hashlib.sha256(path.read_bytes()).hexdigest();receipt.get_by_text(sha,exact=False).wait_for(timeout=30000);f.locator('#ppOpening-shot:not([disabled])').wait_for(timeout=30000);st.get_by_text('Exact original reopened.',exact=True).wait_for(timeout=30000)
-  rec=receipt.inner_text();assert sha in rec and ('Locked: true' if n<=3 else 'Locked: false') in rec,(n,rec)
-  if n<=3:assert str([120,168,72][n-1])+' frames' in rec
+  if n==1:
+   values=f.locator('#ppOpening-frames option').evaluate_all('(es)=>es.map(e=>[e.value,e.disabled])');print('S01 duration choices',values);assert [int(v[0]) for v in values if not v[1]]==[72,120]
+  rec=receipt.inner_text();assert sha in rec and ('Locked: true' if n<=7 else 'Locked: false') in rec,(n,rec)
+  if n<=7:assert str([120,168,72,192,240,480,216][n-1])+' frames' in rec
   else:assert 'Verified draft still' not in rec
  assert evidence()['writeCount']==before
  f.get_by_text('Batch import (up to 20)',exact=True).click();f.locator('#ppOpening-batch').set_input_files([str(m)]+[str(x) for x in paths]);msg=f.locator('#ppOpening-batchRows');msg.get_by_text('Already saved; verify',exact=False).wait_for(timeout=30000);assert msg.inner_text().count('Already saved; verify')==20
  f.locator('#ppOpening-batchImport').click();st.get_by_text('Batch saved/skipped; no lock or placement.',exact=True).wait_for(timeout=120000);assert msg.inner_text().count('Verified; skipped')==20 and evidence()['writeCount']==before
- assert not errs,errs; print('PASS all 23 independently reopened, prior S01/02/03 locked 120/168/72 frames unchanged, 20 new remain unlocked/unplaced; all 20 replay skipped, zero additional writes');b.close()
+ assert not errs,errs; print('PASS all 23 independently reopened, prior S01/02/03 locked 120/168/72 frames unchanged, S04–S07 independently reopen exact 192/240/480/216 frames, S08–S23 remain unlocked/unplaced; all 20 replay skipped, zero additional writes');b.close()
