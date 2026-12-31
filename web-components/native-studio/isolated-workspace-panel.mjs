@@ -372,6 +372,30 @@ export function installSeparateWorkspace(api,sections,mapFactory,books,castingDr
  // #251 first milestone: inspect only the exact independently reopened original.
  // The source-only engine projection uses a one-frame placeholder, not a saved cut.
  // Do not call active legacy editor, asset, shot, render or source-adoption tools.
+ function separateProductionSource(card,script){
+if(!approved(script)){card.append(el('p','Approve screenplay.'));return;}
+const J=JSON.stringify,r=el('section'),originalPin=sourcePin(),sc={originalPin,expectedScreenplayRevision:script.revision,expectedScreenplaySha256:script.contentSha256},wr=selected.creative.revision;
+r.dataset.ppProductionPair='true';
+const msg=el('p',''),pr=el('pre'),c=el('input'),label=el('label');msg.role='status';c.type='checkbox';label.append(c,' Accept files; preserve original.');
+let prep=null,b2=false;
+const live=()=>r.isConnected&&route==='Editor'&&J(sourcePin())===J(originalPin)&&selected.creative.revision===wr;
+const pick=(title,accept)=>{const l=el('label',title),i=el('input');i.type='file';i.accept=accept;i.setAttribute('aria-label',title);l.append(i);r.append(l);return i;};
+r.append(el('h3','Production source'));
+const ppf=pick('Production PPF','.ppf,.json'),fdx=pick('Matching FDX','.fdx');
+const up=()=>{ppf.disabled=fdx.disabled=reopen.disabled=b2;review.disabled=b2||!ppf.files[0]||!fdx.files[0];c.disabled=b2||!prep;accept.disabled=b2||!prep||!c.checked;};
+const read=async f=>{const text=new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(await f.arrayBuffer());if(text.startsWith('\uFEFF'))throw Error('UTF-8 required');return {text,hash:await digest(text)};};
+const go=async mode=>{if(!live()||b2||mode==='accept'&&(!prep||!c.checked))return;b2=true;up();try{
+let args=sc;if(mode==='preview'){const a=ppf.files[0],b=fdx.files[0];if(!a?.size||!b?.size||a.size+b.size>2000000)throw Error('Both files ≤2 MB.');const x=await read(a),y=await read(b),doc=JSON.parse(x.text);args={...sc,expectedWorkspaceRevision:wr,acceptedPin:{projectId:doc.id,sourceRevision:doc.revision,ppfSha256:x.hash},acceptedSourceText:x.text,acceptedFdxText:y.text};}else if(mode==='accept')args={...prep,confirmed:true};
+prep=null;c.checked=false;if(!live())return;const d=await call({preview:'studio_preview_separate_production_source',accept:'studio_accept_separate_production_source',read:'studio_read_separate_production_state'}[mode],args);if(!live())return;
+if(d.status==='NOT_ACCEPTED'){msg.textContent='No accepted source.';return;}
+if(!d.readbackVerified||d.originalSourceModified!==false||d.renderAttached||d.screenplaySha256!==script.contentSha256||args.acceptedPin&&J(d.acceptedPin)!==J(args.acceptedPin))throw Error('Receipt not verified');
+pr.textContent=J({PPF:d.acceptedPin,FDX:d.representation.fdxSha256},null,2);
+if(d.initialEditorReady&&d.fps===24&&d.verifiedClips===0){msg.textContent='24 fps ready; no clips/render.';return;}
+if(!d.readOnly||d.representation.fdxSha256!==await digest(args.acceptedFdxText))throw Error('Preview not verified');prep=args;msg.textContent='Review only. Confirm to save.';
+}catch(e){prep=null;c.checked=false;if(live())msg.textContent=e.message;}finally{b2=false;up();}};
+const review=button('Review source pair',()=>go('preview')),accept=button('Accept production source',()=>go('accept')),reopen=button('Reopen production source',()=>go('read'));
+ppf.onchange=fdx.onchange=()=>{prep=null;c.checked=false;pr.textContent=msg.textContent='';up();};c.onchange=up;r.append(review,pr,label,accept,reopen,msg);card.append(r);up();
+}
  function separateSourcePlan(root,editor=false){
   const card=el('section');card.className='card';card.dataset.ppSeparatePlanning='true';
   card.append(el('h2',editor?'Editor readiness - read-only':'Original source planning - read-only'));
@@ -391,12 +415,13 @@ export function installSeparateWorkspace(api,sections,mapFactory,books,castingDr
    const mapped=lines.filter(x=>x.block!==null&&x.mini!==null).length;
    const script=selected.creative.sections.Screenplay;
    card.append(el('p','Original PPF revision '+p.sourceRevision+' - workspace revision '+selected.creative.revision+'. '+lines.length+' verified original passages; '+mapped+' mapped to an explicit Block/Mini-Block, '+(lines.length-mapped)+' without exact mapping. No new shot mapping is created.'));
-   card.append(el('p',script.content?'Working screenplay revision '+script.revision+' ('+script.status+') is separate from the original source. It has not been adopted as a production PPF.':'No working screenplay revision saved; original source is unchanged.'));
+   card.append(el('p',script.content?'Working screenplay revision '+script.revision+' ('+script.status+') is distinct from the immutable original. Use Editor to verify production-source acceptance.':'No working screenplay revision saved; original source is unchanged.'));
    if(editor){
     if(t?.fps!==24||!Array.isArray(w.shots)||w.shots.length!==0||!lanes.every(l=>t.tracks?.[l]===0&&Array.isArray(w.clips?.[l])&&w.clips[l].length===0)||t.attachedRender!==null)throw Error('Separate timeline data not qualified for this read-only view');
     const list=el('ul');list.dataset.ppEmptyTimeline='true';
     for(const name of lanes)list.append(el('li',name[0].toUpperCase()+name.slice(1)+' - 0 verified clips'));
     card.append(el('p','24 fps source-only planning. No saved production timeline or render exists; no film duration is measured.'),list,button('Open shot planning',()=>show('Storyboard')));
+    separateProductionSource(card,script);
    }
    const sceneGroups=[];let group=null;
    for(const x of passages){
