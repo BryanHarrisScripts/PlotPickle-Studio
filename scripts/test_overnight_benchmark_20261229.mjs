@@ -21,14 +21,14 @@ const privatePattern=/libfile_|file_000|chatgpt\.com\/library|Bryan(?:HarrisScri
 const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 test('every earlier report and individual Markdown projection is byte-identical; 84 unique counted drafts',()=>{
  assert.equal(sha(JSON.stringify(reports.slice(0,4))),'2f6db0265248a3c44102c428d560b335b4189aaf9e53e0cf7c64223b7e973d39');
- assert.deepEqual(reports.map(r=>r.scoredDrafts),[16,16,16,4,16,16]);
- assert.equal(new Set(reports.flatMap(titleList).map(t=>t.toLowerCase())).size,84);
+ assert.deepEqual(reports.map(r=>r.scoredDrafts),[16,16,16,4,16,16,16]);
+ assert.equal(new Set(reports.slice(0,6).flatMap(titleList).map(t=>t.toLowerCase())).size,84);
  assert.equal(newest.id,'overnight-benchmark-2026-12-29');
  assert.deepEqual(newest.studies.map(s=>s.title),ids);
  assert.deepEqual(titleList(newest),ids);
  assert.equal(newest.markdown,read(ref+newest.id+'.md'));assert.doesNotMatch(newest.markdown,privatePattern);
  assert.match(newest.markdown,/8,422 physical PDF pages/);assert.match(newest.markdown,/1,727/);assert.match(newest.markdown,/92\.03125/);
- assert.match(read(ref+'overnight-benchmark-index.md'),/84 distinct scored drafts in 6 dated studies/);
+ assert.match(read(ref+'overnight-benchmark-index.md'),/100 distinct scored drafts in 7 dated studies/);
 });
 test('16 source edition fingerprints, exact rubric component arithmetic, coverage and original practice; no private source path',()=>{
  const inventory=JSON.parse(read('skills/plotpickle-creative/data/educational-screenplay-inventory.v1.json'));
@@ -80,8 +80,8 @@ test('existing title filter exposes every new study individually, normalizes apo
  assert.equal(applyBenchmarkFilter(root,'The Teachers’ Lounge'),1);
  assert.equal(applyBenchmarkFilter(root,'Aftersun'),1);assert.ok(gs[4].hidden);
  assert.equal(applyBenchmarkFilter(root,'not any title zzq'),0);assert.match(status.textContent,/0 matching/);
- assert.equal(applyBenchmarkFilter(root,''),84);assert.ok(gs.every(x=>!x.hidden));assert.equal(gs[0].top.open,true);assert.equal(gs[4].top.open,false);
- const html=renderBenchmarkReader(reports,esc);assert.match(html,/84 scored drafts across 6 dated studies/);
+ assert.equal(applyBenchmarkFilter(root,''),100);assert.ok(gs.every(x=>!x.hidden));assert.equal(gs[0].top.open,true);assert.equal(gs[4].top.open,false);
+ const html=renderBenchmarkReader(reports,esc);assert.match(html,/100 scored drafts across 7 dated studies/);
  assert.equal((renderBenchmarkReader([newest],esc).match(/data-benchmark-document="individual"/g)??[]).length,16);
  for(const s of newest.studies)assert.ok(html.includes(esc(s.markdown)));
  assert.doesNotMatch(html,/<iframe|<script|<form|data-coach-lesson/);

@@ -30,7 +30,7 @@ test('one original opt-in section in existing Reader Lab, earlier sections and r
  assert.equal(manifest.sourceFiles['writing-craft-lab'].sizeBytes,raw.length);
  const inventory=json(data+'educational-screenplay-inventory.v1.json');
  assert.equal(inventory.count,340);assert.equal(new Set(inventory.files.map(f=>f.blob)).size,339);
- assert.deepEqual(OVERNIGHT_BENCHMARK_REPORTS.map(r=>r.scoredDrafts),[16,16,16,4,16,16]);
+ assert.deepEqual(OVERNIGHT_BENCHMARK_REPORTS.map(r=>r.scoredDrafts),[16,16,16,4,16,16,16]);
  assert.equal(readdirSync(new URL('skills/',root),{withFileTypes:true}).filter(x=>x.isDirectory()).length,51);
 });
 test('one optional unsent prompt, explicitly scoped, no project read from Learn alone',async()=>{
