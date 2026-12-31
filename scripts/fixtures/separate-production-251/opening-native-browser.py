@@ -1,6 +1,6 @@
-"""Actual local Chromium native parent/child surface, synthetic PNG and simulated R2.
+"""Actual local Chromium native inline surface, synthetic PNG and simulated R2.
 Run opening-native-browser-fixture.mjs with PP347_SYNTHETIC_RUNTIME first.
-No hosted ChatGPT child navigation or production claim.
+No hosted ChatGPT inline or production claim.
 """
 from playwright.sync_api import sync_playwright
 from pathlib import Path
@@ -23,18 +23,18 @@ with sync_playwright() as p:
     f.get_by_label('Original PNG').set_input_files(str(root/'opening-synthetic.png'))
     f.get_by_text('Local preview.',exact=False).wait_for(timeout=12000)
     assert page.request.get(url+'/evidence').json()['writeCount']==before['seed']
-    f.locator('#confirm').check();f.get_by_role('button',name='Import reviewed original').click()
+    f.locator('#ppOpening-confirm').check();f.get_by_role('button',name='Import reviewed original').click()
     f.get_by_text('Exact original saved in Studio working copy. Not yet approved or locked.',exact=True).wait_for(timeout=60000)
     assert f.get_by_role('button',name='Place 5-second still (120 frames)').is_disabled()
-    f.locator('#lockConfirm').check();f.get_by_role('button',name='Save and lock working copy').click()
+    f.locator('#ppOpening-lockConfirm').check();f.get_by_role('button',name='Save and lock working copy').click()
     f.get_by_text('Creator-approved Studio working-copy lock independently verified. Original PPF unchanged.',exact=True).wait_for(timeout=60000)
     f.get_by_role('button',name='Place 5-second still (120 frames)').click()
     f.get_by_text('Five-second editorial still placed at 24 fps. No render.',exact=True).wait_for(timeout=60000)
     start=time.monotonic();f.get_by_role('button',name='Play planned still').click()
-    f.locator('#time').get_by_text('120 / 120 planned frames · 5.00s',exact=True).wait_for(timeout=9000)
+    f.locator('#ppOpening-time').get_by_text('120 / 120 planned frames · 5.00s',exact=True).wait_for(timeout=9000)
     elapsed=time.monotonic()-start;assert 4.8<=elapsed<7
     after=page.request.get(url+'/evidence').json();f.get_by_role('button',name='Reopen exact original').click()
     f.get_by_text('Independently reopened exact stored original.',exact=True).wait_for(timeout=60000)
     last=page.request.get(url+'/evidence').json();assert last['writeCount']==after['writeCount'] and not errors
-    print('PASS local native child file chooser/import/lock/120-frame placement/5s browser still preview/reopen',elapsed,'writes',before['seed'],after['writeCount'],'calls',len(last['calls']))
+    print('PASS local native inline file chooser/import/lock/120-frame placement/5s browser still preview/reopen',elapsed,'writes',before['seed'],after['writeCount'],'calls',len(last['calls']))
     b.close()
