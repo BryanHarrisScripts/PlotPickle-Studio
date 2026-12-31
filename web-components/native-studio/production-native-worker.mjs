@@ -1,5 +1,6 @@
 import {knowledgeTool,learnAction} from './learn-action.mjs';
 import {isolatedIntakeTools,handleIsolatedIntake} from './isolated-story-intake.mjs';
+import {separateProductionTools,separateProductionNames,handleSeparateProduction} from './separate-production-source.mjs';
 import {libraryDisplayTools,handleLibraryDisplay} from './library-display-preferences.mjs';
 import {exportTool,handleExportTool} from './private-export-package.mjs';
 import {referenceTools,handleReferenceTool} from './wardrobe-reference-tools.mjs';
@@ -24,7 +25,7 @@ const reviewTools=[false,true].map(write=>{const properties={...treatmentPin,sho
 const mediaTools=['motion','picture'].map(kind=>{const properties={...treatmentPin,...(kind==='motion'?{shot:{type:'integer',minimum:1,maximum:25}}:{})};return {name:'studio_native_read_'+kind,title:kind==='motion'?'Review exact original motion':'Open exact PPF attached picture',description:'Read only original private media for exact source and selection; no generation, approval or timeline mutation.',inputSchema:{type:'object',properties,required:Object.keys(properties),additionalProperties:false},annotations:{readOnlyHint:true,destructiveHint:false,openWorldHint:false},_meta:{ui:{visibility:['app']}}};});
 const latestReportTool={name:'studio_native_latest_report',title:'Read latest saved private screenplay report',description:'Read the caller’s original saved account report and exact private Page link. This legacy account-level report has no PPF source pin; never claim it belongs to the selected project. No report generation or save.',inputSchema:{type:'object',properties:{},additionalProperties:false},annotations:{readOnlyHint:true,destructiveHint:false,openWorldHint:false},_meta:{ui:{visibility:['app']}}};
 const playbackTool={name:'studio_native_read_library_chunk',title:'Read verified private Library playback range',description:'Read only bounded original detached media bytes for the signed-in account and exact current screenplay pin. No PPF, timeline, source, generation, or approval changes.',inputSchema:{type:'object',properties:{projectId:{type:'string'},ppfSha256:{type:'string',pattern:'^[a-f0-9]{64}$'},sourceRevision:{type:'integer'},expectedRevision:{type:'integer'},name:{type:'string',minLength:1,maxLength:240},sha256:{type:'string',pattern:'^[a-f0-9]{64}$'},offset:{type:'integer',minimum:0},length:{type:'integer',minimum:1,maximum:262144}},required:['projectId','ppfSha256','sourceRevision','expectedRevision','name','sha256','offset','length'],additionalProperties:false},annotations:{readOnlyHint:true,destructiveHint:false,openWorldHint:false},_meta:{ui:{visibility:['app']}}};
-const toolNames=new Set([knowledgeTool.name,...isolatedIntakeTools.map(t=>t.name),...libraryDisplayTools.map(t=>t.name),...storageCheckpointTools.map(t=>t.name),exportTool.name,...referenceTools.map(x=>x.name),playbackTool.name,readTool.name,...treatmentTools.map(t=>t.name),...beatTools.map(t=>t.name),...reviewTools.map(t=>t.name),...mediaTools.map(t=>t.name),latestReportTool.name,learnClipTool.name]);
+const toolNames=new Set([knowledgeTool.name,...isolatedIntakeTools.map(t=>t.name),...separateProductionNames,...libraryDisplayTools.map(t=>t.name),...storageCheckpointTools.map(t=>t.name),exportTool.name,...referenceTools.map(x=>x.name),playbackTool.name,readTool.name,...treatmentTools.map(t=>t.name),...beatTools.map(t=>t.name),...reviewTools.map(t=>t.name),...mediaTools.map(t=>t.name),latestReportTool.name,learnClipTool.name]);
 const json=x=>Response.json(x,{headers:{'cache-control':'private, no-store','x-content-type-options':'nosniff'}});
 const complete=x=>({...x,resultType:'complete',cacheScope:'private',ttlMs:0});
 function rpc(id,result){return json({jsonrpc:'2.0',id,result:complete(result)})}
@@ -66,6 +67,12 @@ export function createProductionNativeWorker(engine,panel){
     if(p.name===knowledgeTool.name){
      const data=await learnAction(args,callOriginal);
      return rpc(id,{content:[{type:'text',text:JSON.stringify(data)}],structuredContent:data});
+    }
+    if(separateProductionNames.has(p.name)){
+     const data=await handleSeparateProduction({name:p.name,args,uid,bucket:env?.BUCKET,requestBytes:new TextEncoder().encode(await request.clone().text()).length,
+      readOriginal:originalPin=>handleIsolatedIntake({name:'studio_read_separate_story_intake',args:originalPin,uid,bucket:env?.BUCKET,callOriginal}),
+      callScoped:async(bucket,name,args)=>{const headers=new Headers(request.headers);headers.delete('content-length');const r=await engine.fetch(new Request(request.url,{method:'POST',headers,body:JSON.stringify({jsonrpc:'2.0',id,method:'tools/call',params:{name,arguments:args}})}),{BUCKET:bucket}),j=await r.json();if(!r.ok||j.result?.isError||!j.result?.structuredContent)throw Error(j.result?.content?.[0]?.text||'Scoped production engine unavailable');return j.result.structuredContent;}});
+     return rpc(id,{content:[{type:'text',text:'Separate production source only. Legacy project and original intake unchanged. No media, approval or render.'}],structuredContent:data});
     }
     if(isolatedIntakeTools.some(t=>t.name===p.name))return rpc(id,{content:[{type:"text",text:"Separate new-story intake only; original workspace, registry, and save protection unchanged."}],structuredContent:await handleIsolatedIntake({name:p.name,args,uid,bucket:env?.BUCKET,callOriginal})});
     if(libraryDisplayTools.some(t=>t.name===p.name))return rpc(id,{content:[{type:'text',text:'Private Library display preference operation only. Original stories, registry and media unchanged.'}],structuredContent:await handleLibraryDisplay({name:p.name,args,uid,bucket:env?.BUCKET,callOriginal})});
@@ -207,7 +214,7 @@ export function createProductionNativeWorker(engine,panel){
   if(!j.result||j.error)return response;
   if(q.method==='tools/list'){
    j.result.tools=j.result.tools.map(registerNativeTool);
-   j.result.tools.push(knowledgeTool,...isolatedIntakeTools,...libraryDisplayTools,...storageCheckpointTools,exportTool,...referenceTools,playbackTool,readTool,...treatmentTools,...beatTools,...reviewTools,...mediaTools,latestReportTool,learnClipTool);
+   j.result.tools.push(knowledgeTool,...isolatedIntakeTools,...separateProductionTools,...libraryDisplayTools,...storageCheckpointTools,exportTool,...referenceTools,playbackTool,readTool,...treatmentTools,...beatTools,...reviewTools,...mediaTools,latestReportTool,learnClipTool);
   }else if(q.method==='resources/list'){
    j.result.resources=registerNativeResources(j.result.resources,env);
   }else if(q.method==='server/discover'||q.method==='initialize'){

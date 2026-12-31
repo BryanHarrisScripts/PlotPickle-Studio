@@ -19,6 +19,7 @@ export function installSeparateWorkspace(api,sections,mapFactory,books,castingDr
  function sectionState(name){
   const displayed=name;if(name==='StoryMap')name='Structure';
   const s=selected?.creative.sections[name];
+  if(name==='Editor')return {color:'red',label:'No verified separate production timeline. Read-only source planning is available.'};
   if(['ScratchVoices','Voices'].includes(name)){
    const roles=selected?.creative.sections.Characters.content?.profiles??[];
    if(!roles.length)return {color:'red',label:'Save the character profiles before voice casting.'};
@@ -368,6 +369,57 @@ export function installSeparateWorkspace(api,sections,mapFactory,books,castingDr
   const old=el('details');old.className='pp-bible-notes';old.append(el('summary','Manage existing Bible notes (optional)'));formSection(old,'Bible',selected.creative.sections.Bible);root.append(old);
   root.append(el('p','Artwork, motion, audio, locks and delivery are separate verified assets; this compiled text does not establish their approval or readiness.'));
  }
+ // #251 source planning only.
+ function separateProductionSource(card,s){
+if(!approved(s))return;
+const r=el('form'),sc={originalPin:sourcePin(),expectedScreenplayRevision:s.revision,expectedScreenplaySha256:s.contentSha256};r.dataset.ppProductionPair='true';r.innerHTML='<fieldset><label>Production PPF and FDX<input name=p type=file accept=.ppf,.json,.fdx multiple></label><button value=preview>Review source pair</button><pre></pre><label><input name=c type=checkbox> Accept files; preserve original.</label><button name=a value=accept disabled>Accept production source</button><button value=read>Reopen production source</button><p role=status></p></fieldset>';card.append(r);
+const {p,c,a}=r.elements,f=r.firstChild,msg=r.querySelector('p');let prep;
+r.onchange=e=>{if(e.target===p){prep=null;c.checked=false;r.querySelector('pre').textContent=msg.textContent='';}a.disabled=!prep||!c.checked;};
+r.onsubmit=async e=>{e.preventDefault();const m=e.submitter.value;if(f.disabled||m==='accept'&&(!prep||!c.checked))return;f.disabled=true;let q=m==='accept'?{...prep,confirmed:true}:sc;prep=null;c.checked=false;try{if(m==='preview'){const x=[...p.files].sort((a,b)=>/\.fdx$/i.test(a.name)-/\.fdx$/i.test(b.name)),[u,v]=x;if(x.length!==2||u.size+v.size>2000000)throw Error('Choose PPF + FDX <=2 MB');const read=async x=>new TextDecoder('utf-8',{fatal:true,ignoreBOM:true}).decode(await x.arrayBuffer()),b=await read(u),d=JSON.parse(b);q={...sc,expectedWorkspaceRevision:selected.creative.revision,acceptedPin:{projectId:d.id,sourceRevision:d.revision,ppfSha256:await digest(b)},acceptedSourceText:b,acceptedFdxText:await read(v)};}if(!r.isConnected)return;const d=await call('studio_'+(m==='read'?'read_separate_production_state':m+'_separate_production_source'),q);if(!d.readbackVerified)throw Error('Receipt not verified');if(d.acceptedPin)r.querySelector('pre').textContent=JSON.stringify({PPF:d.acceptedPin,FDX:d.representation.fdxSha256});if(d.readOnly)prep=q;msg.textContent=d.initialEditorReady&&d.fps===24&&!d.verifiedClips&&!d.renderAttached?'24 fps ready; no clips/render.':prep?'Review only. Confirm to save.':'No accepted source.';}catch(e){msg.textContent=e.message;}finally{f.disabled=false;a.disabled=!prep||!c.checked;}};
+}
+ function separateSourcePlan(root,editor=false){
+  const card=el('section');card.className='card';card.dataset.ppSeparatePlanning='true';
+  card.append(el('h2',editor?'Editor readiness - read-only':'Original source planning - read-only'));
+  root.append(card);
+  try{
+   const w=selected.workspace,p=sourcePin(),source=w?.source,t=w?.timeline,lanes=['video','dialogue','action','foley','ambience','music'];
+   if(!source||source.projectId!==p.projectId||source.sourceRevision!==p.sourceRevision||source.ppfSha256!==p.ppfSha256||source.title!==selected.story.title||source.studioRevision!==selected.creative.revision)throw Error('Source projection unavailable');
+   const raw=JSON.parse(selected.sourceText),passages=raw.sourceEvidence?.screenplay?.passages;
+   const lines=sourceLines(),index=new Map(lines.map(x=>[x.id,x]));
+   if(!Array.isArray(passages)||passages.length!==selected.story.passageCount||index.size!==lines.length||lines.length!==passages.length||raw.id!==p.projectId||raw.revision!==p.sourceRevision)throw Error('Original passages differ');
+   const integer=(n,min,max)=>Number.isInteger(n)&&n>=min&&n<=max;
+   for(const x of passages){
+    const y=index.get(x.id),block=integer(x.blockNumber,1,24)?x.blockNumber:null,mini=block!==null&&integer(x.miniBlockNumber,1,4)?x.miniBlockNumber:null;
+    if(!y||y.text!==x.text||y.block!==block||y.mini!==mini||
+       (integer(x.page,0,500)?y.page!==x.page:y.page!==undefined))throw Error('Passage address differs');
+   }
+   const mapped=lines.filter(x=>x.block!==null&&x.mini!==null).length;
+   const script=selected.creative.sections.Screenplay;
+   card.append(el('p',lines.length+' verified original passages; '+mapped+' mapped, '+(lines.length-mapped)+' unmapped. No new shot mapping is created.'));
+   card.append(el('p',script.content?'Screenplay '+script.revision+' ('+script.status+').':'No working screenplay.'));
+   if(editor){
+    if(t?.fps!==24||!Array.isArray(w.shots)||w.shots.length!==0||!lanes.every(l=>t.tracks?.[l]===0&&Array.isArray(w.clips?.[l])&&w.clips[l].length===0)||t.attachedRender!==null)throw Error('Timeline not qualified');
+    const list=el('ul');list.dataset.ppEmptyTimeline='true';
+    for(const name of lanes)list.append(el('li',name[0].toUpperCase()+name.slice(1)+' - 0 verified clips'));
+    card.append(el('p','24 fps source-only planning. No saved production timeline or render exists; no film duration is measured.'),list,button('Open shot planning',()=>show('Storyboard')));
+    separateProductionSource(card,script);
+   }
+   const sceneGroups=[];let group=null;
+   for(const x of passages){
+    const heading=x.type==='scene-heading';
+    if(heading||!group){group={title:heading?x.text:'Opening source passages',rows:[]};sceneGroups.push(group);}
+    group.rows.push(index.get(x.id));
+   }
+   if(!sceneGroups.length){card.append(el('p','No passages.'));return;}
+   const field=el('label','Inspect original source scene'),picker=el('select'),result=el('div');picker.setAttribute('aria-label','Inspect original source scene');
+   picker.dataset.ppPlanningScene='true';result.dataset.ppPlanningPassages='true';
+   for(const [i,g] of sceneGroups.entries()){const option=el('option',String(i+1)+'. '+g.title.slice(0,120));option.value=String(i);picker.append(option);}
+   const display=()=>{result.replaceChildren();const g=sceneGroups[Number(picker.value)];if(!g)return;for(const row of g.rows){const item=el('article'),locator=(row.page===undefined?'Unpaged source':'Page '+row.page)+' - '+(row.block!==null&&row.mini!==null?'Block '+row.block+', Mini-Block '+row.mini:'Unmapped');const text=el('p',row.text);text.style.whiteSpace='pre-wrap';item.append(el('small',locator),text);result.append(item);}};
+   field.append(picker);card.append(field,result);picker.onchange=display;display();
+
+   if(!editor)card.append(button('Inspect Editor readiness',()=>show('Editor')));
+  }catch(e){card.replaceChildren(el('h2','Source planning unavailable'),el('p',e.message+'; reopen exact story. No legacy fallback.'));}
+ }
  function render(){
   if(!selected||!showing)return;
   resetDesignImages();
@@ -385,7 +437,9 @@ export function installSeparateWorkspace(api,sections,mapFactory,books,castingDr
   }else if(route==='Bible'){
    compiledBible(root);
   }else if(sections.includes(route)){
-   const s=selected.creative.sections[route];root.append(el('p','Section revision '+s.revision));if(['Story','Structure','Treatment'].includes(route)) sharedBeatMap(root);reviewSnapshot(root,s);formSection(root,route,s);
+   const s=selected.creative.sections[route];root.append(el('p','Section revision '+s.revision));if(['Story','Structure','Treatment'].includes(route)) sharedBeatMap(root);if(route==='Storyboard')separateSourcePlan(root);reviewSnapshot(root,s);formSection(root,route,s);
+  }else if(route==='Editor'){
+   separateSourcePlan(root,true);
   }else if(['ScratchVoices','Voices'].includes(route)){
    const casting=route==='ScratchVoices',profiles=selected.creative.sections.Characters.content?.profiles??[];
    if(!profiles.length){root.append(el('p','Save character profiles first.'),button('Open Characters',()=>show('Characters')));return;}
