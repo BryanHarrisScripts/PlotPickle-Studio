@@ -178,7 +178,7 @@ export function installSeparateWorkspace(api,sections,mapFactory,books,castingDr
   };
   return {add,back,grid,detail};
  }
- function showFormGallery(fields,name,state,canAttach){
+ function showFormGallery(fields,name,state,canAttach,addStyle){
   const categories=[['Palette',/palette|colou?r|swatch|hue/i],['Fabric & pattern',/fabric|pattern|material|texture/i],['Lighting',/light|shadow|contrast/i],['Film texture',/grain|film stock|film texture/i],['Atmosphere',/atmosphere|mood|interior|exterior/i],['Architecture',/architecture|building|location/i],['Camera & framing',/camera|lens|fram|composition/i]];
   const authored=(state?.text||'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
   if(name==='Lookbook'){
@@ -188,6 +188,16 @@ export function installSeparateWorkspace(api,sections,mapFactory,books,castingDr
     if(hex.length)for(const color of [...new Set(hex)])g.add(color,label,d=>d.append(el('p','Authored palette swatch.'),el('p',lines.join('\n'))),color);
     const tile=g.add(cat,label,d=>{d.append(el('p',lines.join('\n')||'No specific notes for this category yet.'));artworkDetail(d,'Lookbook',cat,canAttach);});artworkTile(tile,'Lookbook',cat);
    }
+   for(const [title,colors,use,technique,avoid] of [
+    ['Violet Hush','#B8A1D1 #E4CDD2 #D9AD98 #76639A #49354D','Memory, intimacy or suspended time.','Muted lavender/mauve, peach highlights and plum shadows; diffuse side or back light, restrained halation, soft atmosphere with a tactile detail sharp.','Purple skin, flat bloom, unclear faces/props or scenes needing objective geography.'],
+    ['Lightstream','#29201C #CBD2B7 #A54C36 #D29766 #77745A','Transit, urgency or subjective disorientation.','Espresso shadows, ember/amber and sage highlights; directional practical light streaks and subtle grain, a stable face, hand or story-object anchor; implied long exposure, not measured shutter.','Smeared focal detail, inconsistent direction or invented moving props.']
+   ])g.add(title,'Optional style - not applied',d=>{
+    const palette=el('p','Palette: ');for(const color of colors.split(' ')){const chip=el('span');chip.style.cssText='display:inline-block;width:1em;height:1em;background:'+color;chip.setAttribute('aria-hidden','true');palette.append(chip,document.createTextNode(' '+color+' '));}
+    const prompt='Use only the selected story’s approved characters, wardrobe, locations and source action. If missing, pause for review. '+technique;
+    const note='[PP-STYLE:'+title+']\n'+use+'\nPalette: '+colors+'\n'+prompt+'\nAvoid: '+avoid;
+    const notice=el('p','Nothing applied or saved.');notice.setAttribute('role','status');
+    d.append(el('p',use),palette,el('p',technique),el('p','Avoid: '+avoid),el('p','Prompt draft: '+prompt),button('Add to notes draft',()=>{notice.textContent=addStyle(title,note);}),notice);
+   },colors.split(' ')[0]);
    const unmatched=authored.filter(x=>!categories.some(([,re])=>re.test(x)));const other=g.add('Other visual notes','Authored notes / artwork not verified',d=>{d.append(el('p',unmatched.join('\n')||'No other authored notes.'));artworkDetail(d,'Lookbook','Other visual notes',canAttach);});artworkTile(other,'Lookbook','Other visual notes');
   }else if(name==='World'){
    const g=gallery(fields,'All locations');const locations=new Map();for(const p of sourceLines().filter(p=>p.type==='scene-heading')){const title=p.text.trim();if(!locations.has(title))locations.set(title,[]);locations.get(title).push(p.id);}
@@ -288,7 +298,12 @@ export function installSeparateWorkspace(api,sections,mapFactory,books,castingDr
    build=()=>({looks:looks.filter(x=>x.include.checked||x.description.value.trim()).map(x=>({characterId:x.c.id,description:x.description.value,variants:x.variants.value,props:x.props.value})),evidenceIds:readIds(contentIds)});
   }else{
    if(name==='Screenplay')sourceDisplay(root);
-   if(['Lookbook','World'].includes(name))showFormGallery(fields,name,state,()=>!dirty);
+   if(['Lookbook','World'].includes(name))showFormGallery(fields,name,state,()=>!dirty,(title,note)=>{
+    if(!x.isConnected||route!==name||draftKey(name,s)!==key)return 'Story or view changed; nothing added.';
+    if(x.value.includes('[PP-STYLE:'+title+']'))return 'Already in notes draft; nothing changed.';
+    const next=x.value+(x.value?'\n\n':'')+note;if(next.length>80000)return 'Notes limit reached; nothing added.';
+    x.value=next;x.dispatchEvent(new Event('input',{bubbles:true}));return 'Added to local notes draft only. Review before Save.';
+   });
    let editRoot=fields;if(['Lookbook','World'].includes(name)){editRoot=el('details');editRoot.append(el('summary','Edit '+name+' notes'));fields.append(editRoot);}
    const x=labelInput(editRoot,name==='Screenplay'?'Separate working screenplay proposal — original remains immutable':displaySection(name)+' development notes',state?.text??(name==='Screenplay'?sourceLines().map(p=>p.text).join('\n\n'):''));x.rows=name==='Screenplay'?20:10;x.dataset.ppDraftText='';
    build=()=>({text:x.value,evidenceIds:readIds(contentIds)});

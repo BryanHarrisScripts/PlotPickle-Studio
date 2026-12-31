@@ -43,3 +43,26 @@ test('existing native Editor and Lookbook integrate closed-by-default read-only 
  for(const m of native.matchAll(/<script(?:[^>]*)>([\s\S]*?)<\/script>/g))if(m[1].trim())new Script(m[1]);
  assert.match(native,/__ppEditorRows/);assert.match(native,/__ppIllustrationRows/);assert.match(native,/renderPractice\(editorial,'editing',esc\)/);assert.match(native,/renderPractice\(illustration,"illustration",esc\)/);
 });
+
+test('lossless panel packing clones exactly equal lesson sections without changing content or identity',async()=>{
+ const d=await import('./integrated-learn-lessons.mjs');
+ const {packedProductionLabs}=await import('./integrated-learn-overlay.mjs');
+ const labs={...d.PRODUCTION_CRAFT_LABS,...d.CINEMATIC_LOOK_LABS,...d.DESIGN_REFINEMENT_LABS,...d.INDUSTRY_LABS,...d.OVERNIGHT_BENCHMARK_68_LABS,...d.LONG_MONOLOGUE_LABS};
+ const topics=d.INTEGRATED_LEARN_TOPICS, expression=packedProductionLabs(labs,topics);
+ const before=JSON.stringify(labs), topicBefore=JSON.stringify(topics);
+ const reconstructed=new Function('__ppIntegratedTopics','return ('+expression+')')(topics);
+ assert.equal(JSON.stringify(reconstructed),before);
+ assert.deepEqual(reconstructed,labs);
+ assert.ok(Buffer.byteLength(before)-Buffer.byteLength(expression)>2100);
+ for(const id of ['writing-craft-lab/pitch-promise-lab','dialogue/dialogue-speech-silence-action']){
+  const match=topics.flatMap(t=>t.lessons.flatMap(l=>l.sections??[])).find(v=>JSON.stringify(v)===JSON.stringify(labs[id]));
+  assert.ok(match);assert.notEqual(reconstructed[id],match);
+  reconstructed[id].heading='independent copy';assert.notEqual(match.heading,reconstructed[id].heading);
+ }
+ assert.equal(JSON.stringify(topics),topicBefore);assert.equal(JSON.stringify(labs),before);
+ const values={same:{heading:'same',points:['full']},different:{heading:'same',points:['different']}};
+ const fixtureTopics=[{lessons:[{sections:[{heading:'same',points:['full']}]}]}];
+ const emitted=packedProductionLabs(values,fixtureTopics);
+ assert.equal((emitted.match(/JSON\.parse\(JSON\.stringify/g)||[]).length,1);
+ assert.deepEqual(new Function('__ppIntegratedTopics','return ('+emitted+')')(fixtureTopics),values);
+});
