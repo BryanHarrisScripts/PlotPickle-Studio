@@ -1,6 +1,7 @@
 import {knowledgeTool,learnAction} from './learn-action.mjs';
 import {isolatedIntakeTools,handleIsolatedIntake} from './isolated-story-intake.mjs';
 import {separateProductionTools,separateProductionNames,handleSeparateProduction} from './separate-production-source.mjs';
+import {OPENING_URI,openingResource,openingHtml} from './separate-opening-surface.mjs';
 import {libraryDisplayTools,handleLibraryDisplay} from './library-display-preferences.mjs';
 import {exportTool,handleExportTool} from './private-export-package.mjs';
 import {referenceTools,handleReferenceTool} from './wardrobe-reference-tools.mjs';
@@ -54,6 +55,7 @@ export function createProductionNativeWorker(engine,panel){
    if(!r.ok||j.result?.isError||!j.result?.structuredContent)throw Error(j.result?.content?.[0]?.text||'Original Studio operation unavailable');
    return j.result.structuredContent;
   }
+  if(q.method==='resources/read'&&p.uri===OPENING_URI){if(!uid)return error(id,'Sign-in required');return rpc(id,{contents:[{...openingResource(url.origin),text:openingHtml}]});}
   const resource=q.method==='resources/read'&&nativeResource(p.uri,env);
   if(resource){
    if(!uid)return engine.fetch(request,env);
@@ -72,7 +74,7 @@ export function createProductionNativeWorker(engine,panel){
      const data=await handleSeparateProduction({name:p.name,args,uid,bucket:env?.BUCKET,requestBytes:new TextEncoder().encode(await request.clone().text()).length,
       readOriginal:originalPin=>handleIsolatedIntake({name:'studio_read_separate_story_intake',args:originalPin,uid,bucket:env?.BUCKET,callOriginal}),
       callScoped:async(bucket,name,args)=>{const headers=new Headers(request.headers);headers.delete('content-length');const r=await engine.fetch(new Request(request.url,{method:'POST',headers,body:JSON.stringify({jsonrpc:'2.0',id,method:'tools/call',params:{name,arguments:args}})}),{BUCKET:bucket}),j=await r.json();if(!r.ok||j.result?.isError||!j.result?.structuredContent)throw Error(j.result?.content?.[0]?.text||'Scoped production engine unavailable');return j.result.structuredContent;}});
-     return rpc(id,{content:[{type:'text',text:'Separate production source only. Legacy project and original intake unchanged. No media, approval or render.'}],structuredContent:data});
+     return rpc(id,{content:[{type:'text',text:'Separate source or working-copy operation. Original intake and legacy unchanged. No provider or render.'}],structuredContent:data});
     }
     if(isolatedIntakeTools.some(t=>t.name===p.name))return rpc(id,{content:[{type:"text",text:"Separate new-story intake only; original workspace, registry, and save protection unchanged."}],structuredContent:await handleIsolatedIntake({name:p.name,args,uid,bucket:env?.BUCKET,callOriginal})});
     if(libraryDisplayTools.some(t=>t.name===p.name))return rpc(id,{content:[{type:'text',text:'Private Library display preference operation only. Original stories, registry and media unchanged.'}],structuredContent:await handleLibraryDisplay({name:p.name,args,uid,bucket:env?.BUCKET,callOriginal})});
@@ -216,7 +218,7 @@ export function createProductionNativeWorker(engine,panel){
    j.result.tools=j.result.tools.map(registerNativeTool);
    j.result.tools.push(knowledgeTool,...isolatedIntakeTools,...separateProductionTools,...libraryDisplayTools,...storageCheckpointTools,exportTool,...referenceTools,playbackTool,readTool,...treatmentTools,...beatTools,...reviewTools,...mediaTools,latestReportTool,learnClipTool);
   }else if(q.method==='resources/list'){
-   j.result.resources=registerNativeResources(j.result.resources,env);
+   j.result.resources=registerNativeResources(j.result.resources,env);if(!j.result.resources.some(x=>x.uri===OPENING_URI))j.result.resources.push(openingResource(url.origin));
   }else if(q.method==='server/discover'||q.method==='initialize'){
    j.result=registerNativeServer(j.result,q.method);
   }
