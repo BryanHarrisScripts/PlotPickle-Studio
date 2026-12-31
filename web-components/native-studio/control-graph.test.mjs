@@ -79,9 +79,9 @@ test('#340 mounted graph finds and opens single optional reference with exact ve
  const mount=Function('return ('+mountControlGraph.toString()+')')();
  mount(root,unpackControlGraph(packControlGraph(controlGraphProjection(graph))),async args=>selectKnowledge(graph,args));
  const input=descendants(root).find(x=>x.attributes['aria-label']==='Craft question');input.value='progressive disclosure';find(root,'Find references').events.click();await tick();
- const candidate=find(root,'Behavioral design & dramatic choice — Edition 1.3 · optional-reference');assert.ok(candidate);
+ const candidate=find(root,'Behavioral design & dramatic choice — Edition 1.4 · optional-reference');assert.ok(candidate);
  candidate.events.click();assert.ok(text(root).includes('Not a required checklist'));
- const link=find(root,'Open source');assert.equal(link.href,'https://github.com/BryanHarrisScripts/PlotPickle-Studio/blob/030121bacc78b3d6b38d2b94b4372c0c8d50e1f2/docs/behavioral-design-storytelling-reference.md');
+ const link=find(root,'Open source');assert.equal(link.href,'https://github.com/BryanHarrisScripts/PlotPickle-Studio/blob/15187b16a40d029b64e9e7592577e8a7c2d7512d/docs/behavioral-design-storytelling-reference.md');
  assert.ok(text(root).includes('plotpickle-writer'));assert.ok(text(root).includes('Workspace'));
  find(root,'Browse resources').events.click();const query=descendants(root).find(x=>x.attributes['aria-label']==='Search graph resources');query.value='Behavioral design';query.events.input();
  assert.ok(text(root).includes('1 resources'));

@@ -135,8 +135,8 @@ export function installIntegratedLearn(api){
      const link=item.type==='lesson'?'Lesson '+item.number:item.type;
      out.append(text('h4',link+' · '+item.title),text('p',item.reasons[0]?.reason||item.state),
        text('small',item.source.path+' · '+(item.source.locator||'')+' · '+item.source.sha256.slice(0,12)));
-     if(item.id==='optional-reference:behavioral-design-storytelling'&&item.type==='optional-reference'&&item.source.sha256==='25935aa54b286c7e342c0e4d8c965069ff9d588bae3a70204a9eaebada67a73b'&&item.source.url==='https://github.com/BryanHarrisScripts/PlotPickle-Studio/blob/030121bacc78b3d6b38d2b94b4372c0c8d50e1f2/docs/behavioral-design-storytelling-reference.md'){
-       const a=text('a','Read optional decision reference (Edition 1.3)');a.href=item.source.url;a.target='_blank';a.rel='noopener noreferrer';out.append(a);
+     if(item.id==='optional-reference:behavioral-design-storytelling'&&item.type==='optional-reference'&&item.source.sha256==='80274c4492cadab80a1151eeed693214631443bf01da046f40a6ce5fef6ecb77'&&item.source.url==='https://github.com/BryanHarrisScripts/PlotPickle-Studio/blob/15187b16a40d029b64e9e7592577e8a7c2d7512d/docs/behavioral-design-storytelling-reference.md'){
+       const a=text('a','Read optional decision reference (Edition 1.4)');a.href=item.source.url;a.target='_blank';a.rel='noopener noreferrer';out.append(a);
      }
     }
     if(!items.length)return;
