@@ -55,7 +55,7 @@ function pin(state,args){
  if(!state.project?.sourceOnly||state.project.id!==args.projectId||state.project.sourceRevision!==args.sourceRevision||state.project.ppfSha256!==args.ppfSha256||state.revision!==args.expectedRevision)throw Error('Saved source-only project or Studio revision changed');
 }
 export async function firstImageDraftCall(name,request,env,args,io){
- const def=FIRST_IMAGES_TOOLS.find(t=>t.name===name);if(!def||!exact(args,def.inputSchema.properties))throw Error('Exact source pin and request fields required');
+ const def=FIRST_IMAGES_TOOLS.find(t=>t.name===name),repair=name==='studio_register_first_image_draft'&&env.PLOTPICKLE_SEPARATE_REPAIR===true&&args.previous; if(!def||!exact(args,repair?{...def.inputSchema.properties,previous:{}}:def.inputSchema.properties))throw Error('Exact source pin and request fields required');
  if(batchTools.some(t=>t.name===name))return imageBatchCall(name,request,env,args,io);
  const {state,etag}=await io.readState(request,env);pin(state,args);
  if(typeof state.sourceDocument!=='string'||await io.hashBytes(new TextEncoder().encode(state.sourceDocument))!==args.ppfSha256)throw Error('Exact original PPF bytes changed');
@@ -80,8 +80,13 @@ export async function firstImageDraftCall(name,request,env,args,io){
  const passages=p.sourceEvidence?.screenplay?.passages??[];
  for(const id of args.passageIds){const matches=passages.filter(x=>x.id===id&&typeof x.text==='string'&&x.blockNumber===args.block&&x.miniBlockNumber===args.miniBlock);if(matches.length!==1)throw Error('Passage is not uniquely in the selected Mini-Block');}
  const sameAddress=x=>x.block===args.block&&x.miniBlock===args.miniBlock&&x.shot===args.shot;
- if(state.shots.some(x=>sameAddress(x.address??{}))||records.some(sameAddress))throw Error('Address already registered; no overwrite or replacement');
- if(records.length>=240)throw Error('Working-copy original limit reached (240); review before expanding');
+ const old=records.find(sameAddress),oldShot=state.shots.find(x=>sameAddress(x.address??{}));
+ if(repair){
+  const n=(args.block-1)*100+(args.miniBlock-1)*25+args.shot,prior=args.previous;
+  if(!exact(prior,{id:0,sha256:0})||!old||!oldShot||old.id!==prior.id||old.sha256!==prior.sha256||old.sha256===args.sha256||old.locked!==false||old.humanApproved!==false||oldShot.humanApprovalVerified!==false||state.reviews?.['image:'+n]||Object.values(state.timeline?.tracks??{}).flat().some(x=>x.sourceShot?.block===args.block&&x.sourceShot?.miniBlock===args.miniBlock&&(x.sourceShot?.localShot??x.sourceShot?.shot)===args.shot)||!same(verifyWorkingCopyRecord(state,oldShot,p),old))throw Error('Exact unlocked unplaced previous original required');
+  await read(old);
+ }else if(oldShot||old)throw Error('Address already registered; no overwrite or replacement');
+ if(!repair&&records.length>=240)throw Error('Working-copy original limit reached (240); review before expanding');
  const info=await decode(request,env,args,io);
  const record={id:crypto.randomUUID(),projectId:args.projectId,sourceRevision:args.sourceRevision,ppfSha256:args.ppfSha256,block:args.block,miniBlock:args.miniBlock,shot:args.shot,passageIds:[...args.passageIds],sha256:args.sha256,label:args.label,mime:args.mime,bytes:info.bytes.length,width:info.width,height:info.height,decode:info.decoder,fullDecodeVerified:true,kind:'studio-working-copy-image',nativePpfRegistered:false,humanApproved:false,locked:false,at:new Date().toISOString()};
  const key=io.mediaKey(request,record.sha256),dataUrl='data:'+args.mime+';base64,'+args.base64,img=JSON.stringify({sha256:record.sha256,dataUrl});
@@ -90,10 +95,10 @@ export async function firstImageDraftCall(name,request,env,args,io){
  else if(!await env.BUCKET.put(key,img,{onlyIf:{etagDoesNotMatch:'*'},httpMetadata:{contentType:'application/json'}}))throw Error('Image storage changed; retry after readback');
  await read(record);
  const shot={origin:'studio-working-copy',workingCopyId:record.id,shot:(record.block-1)*100+(record.miniBlock-1)*25+record.shot,address:{block:record.block,miniBlock:record.miniBlock,shot:record.shot},label:record.label,sha256:record.sha256,mime:record.mime,width:record.width,height:record.height,bytes:record.bytes,passageIds:record.passageIds,script:record.passageIds.map(id=>passages.find(x=>x.id===id).text).join('\n'),mediaVerified:true,ppfSaved:false,ppfLocked:false,nativePpfSaveVerified:false,nativePpfLockVerified:false,humanApproved:'Not approved',humanApprovalVerified:false,verification:'Studio-working-copy full decode and SHA; not a native PPF mapping'};
- const next={...state,shots:[...state.shots,shot],revision:state.revision+1,firstImageDrafts:[...records,record],audit:[...(state.audit??[]),{operation:'register-detached-first-image',at:record.at,id:record.id,sha256:record.sha256}]};
+ const next={...state,shots:repair?state.shots.map(x=>x===oldShot?shot:x):[...state.shots,shot],revision:state.revision+1,firstImageDrafts:repair?records.map(x=>x===old?record:x):[...records,record],audit:[...(state.audit??[]),{operation:repair?'replace-unlocked-first-image':'register-detached-first-image',at:record.at,id:record.id,sha256:record.sha256,...(repair?{superseded:old}: {})}]};
  if(!await env.BUCKET.put(io.keyFor(request),JSON.stringify(next),{onlyIf:{etagMatches:etag},httpMetadata:{contentType:'application/json'}}))throw Error('Studio revision conflict; existing records retained');
  const reopened=(await io.readState(request,env)).state;
- if(reopened.revision!==next.revision||!same(reopened.firstImageDrafts,next.firstImageDrafts)||reopened.sourceDocument!==state.sourceDocument||!same(reopened.shots.map(x=>({origin:x.origin,workingCopyId:x.workingCopyId,sha256:x.sha256})),next.shots.map(x=>({origin:x.origin,workingCopyId:x.workingCopyId,sha256:x.sha256})))||!same(reopened.reviews,state.reviews)||!same(reopened.timeline,state.timeline))throw Error('Draft state readback differs');
+ if(reopened.revision!==next.revision||!same(reopened.audit,next.audit)||!same(reopened.firstImageDrafts,next.firstImageDrafts)||reopened.sourceDocument!==state.sourceDocument||!same(reopened.shots.map(x=>({origin:x.origin,workingCopyId:x.workingCopyId,sha256:x.sha256})),next.shots.map(x=>({origin:x.origin,workingCopyId:x.workingCopyId,sha256:x.sha256})))||!same(reopened.reviews,state.reviews)||!same(reopened.timeline,state.timeline))throw Error('Draft state readback differs');
  await read(record);
  await io.catalogSnapshot(request,env,reopened);
  return {record,receipt:{readbackVerified:true,revision:reopened.revision,nativePpfModified:false,newlyRegisteredWorkingCopyShots:1,newlyRegisteredNativeShots:0,newlyLockedShots:0,timelineModified:false}};
