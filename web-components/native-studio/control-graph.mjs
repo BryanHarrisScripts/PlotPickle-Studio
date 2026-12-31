@@ -90,7 +90,8 @@ export function mountControlGraph(root, graph, retrieve) {
     const path=e('small',s.path+(s.locator?' · '+s.locator:''));
     append(p,path);
     const decisionUrl='https://github.com/BryanHarrisScripts/PlotPickle-Studio/blob/030121bacc78b3d6b38d2b94b4372c0c8d50e1f2/docs/behavioral-design-storytelling-reference.md';
-    const optional=n.id==='optional-reference:behavioral-design-storytelling'&&n.type==='optional-reference'&&s.path==='docs/behavioral-design-storytelling-reference.md'&&url===decisionUrl;
+    const editorialUrl='https://github.com/BryanHarrisScripts/PlotPickle-Studio/blob/7c0727ae35320faf0aa2da863009e8dc44ecfe57/docs/editorial-attention-reference.md';
+    const optional=n.type==='optional-reference'&&((n.id==='optional-reference:behavioral-design-storytelling'&&s.path==='docs/behavioral-design-storytelling-reference.md'&&url===decisionUrl)||(n.id==='optional-reference:editorial-attention'&&s.path==='docs/editorial-attention-reference.md'&&url===editorialUrl&&s.sha256==='c8799a63edc4791433ecb3a81a63705499f84bd9c1fb9d8299caf71ee6171971'));
     if(typeof url==='string'&&(optional||url.startsWith(prefix)&&graph.commit)&&resolved?.sha256&&s.sha256===resolved.sha256){
       const link=e('a','Open source');link.href=url;link.target='_blank';link.rel='noopener noreferrer';append(p,e('br'),link);
     }

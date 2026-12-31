@@ -33,6 +33,14 @@ def sync(check=False):
    marker=b'\n### 3.1.30 Casting and approved playback\n'
    assert current.count(marker)==1 and current[:current.index(marker)]==revised,'Unexpected #332 skill change'
    expected=current
+  if p in {'skills/plotpickle-creative/SKILL.md','skills/plotpickle-creative-editor/SKILL.md','skills/plotpickle-elara/SKILL.md'}:
+   # #348 appended exactly one optional context paragraph to each named skill.
+   previous=gitfile('163df78360294b337c82a85d636890ef1eb892f8',p)
+   successor=gitfile('7c0727ae35320faf0aa2da863009e8dc44ecfe57',p)
+   marker=b'\n## Optional editorial attention and expressive cuts (#348)\n'
+   assert successor.count(marker)==1 and successor[:successor.index(marker)].rstrip()==previous.rstrip()
+   assert previous.rstrip()==expected.rstrip(),p
+   expected=successor
   assert (ROOT/p).read_bytes()==expected,p
   assert p in g['sources'],p
   g['sources'][p]['sha256']=h;g['sources'][p]['url']='https://github.com/BryanHarrisScripts/PlotPickle-Studio/blob/'+PIN+'/'+p

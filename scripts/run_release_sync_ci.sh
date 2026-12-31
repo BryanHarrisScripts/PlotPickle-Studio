@@ -5,7 +5,9 @@ tag="v$version"
 if [[ "$GITHUB_REF_TYPE" == tag ]]; then
   tag="$GITHUB_REF_NAME"
 fi
-if [[ "$version" == "3.1.35" ]] && { [[ "$GITHUB_EVENT_NAME" == pull_request ]] || [[ "$GITHUB_REF_TYPE" == tag && "$GITHUB_REF_NAME" == "v3.1.35-preview.1" ]]; }; then
+if [[ "$version" == "3.1.36" ]] && { [[ "$GITHUB_EVENT_NAME" == pull_request ]] || [[ "$GITHUB_REF_TYPE" == tag && "$GITHUB_REF_NAME" == "v3.1.36-preview.1" ]]; }; then
+  bash scripts/verify_release_31136_ci.sh "$EXPECTED_RELEASE_SHA"
+elif [[ "$version" == "3.1.35" ]] && { [[ "$GITHUB_EVENT_NAME" == pull_request ]] || [[ "$GITHUB_REF_TYPE" == tag && "$GITHUB_REF_NAME" == "v3.1.35-preview.1" ]]; }; then
   bash scripts/verify_release_31135_ci.sh "$EXPECTED_RELEASE_SHA"
 elif [[ "$version" == "3.1.34" ]] && { [[ "$GITHUB_EVENT_NAME" == pull_request ]] || [[ "$GITHUB_REF_TYPE" == tag && "$GITHUB_REF_NAME" == "v3.1.34-preview.1" ]]; }; then
   bash scripts/verify_release_31134_ci.sh "$EXPECTED_RELEASE_SHA"

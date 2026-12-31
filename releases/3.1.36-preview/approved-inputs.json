@@ -1,0 +1,32 @@
+{
+  "baseAssets": {
+    "PlotPickle-Studio-3.1.35-cloud-install-kit-preview.zip": "32890246dbb2618e8366891723105141f5fda240ceed049eebff4b06ce5fbee5",
+    "PlotPickle-Studio-3.1.35.zip": "964100e2a00ba708e01d9ea591c76b9c857d34a7cde526b3906cda4c09b07756",
+    "SHA256SUMS-cloud-install-kit-preview.txt": "00f911955d299ddf601156b72b97bdcd5ac29bf5a0a4411730555690b78778b8",
+    "SHA256SUMS.txt": "19c4b0d79692c12b8162532a3af9b344507d94f3320dc4d5635fb497d91a99fa"
+  },
+  "baseCommit": "83b75265361f8a01c5677a4a0ded1245b9288185",
+  "schema": "plotpickle.preview-31136-approved-inputs.v1",
+  "sourceSha256": {
+    ".codex-plugin/plugin.json": "fbd6929f313a258579a1198b677465ce00b4b96fe08eccb5fc8a331bfd9ace2f",
+    "plugin.json": "679d01d8a5f61ef421035068aae8b3c3534b502a3a26081c42b851145c3493cc",
+    "releases/3.1.36-preview/cloud-setup.md": "82cab11451623b00f48d4edee0dc480f7faf5083abe13cc100f160210b726c7d",
+    "skills/plotpickle-creative-editor/SKILL.md": "3f56547f18eaf01f1cd59f9c53df01fbe0ef45bf30fd638b09153234619dd951",
+    "skills/plotpickle-creative/SKILL.md": "e55203267304b5d9c23ec5b090a96b153e15a950ecff2790b71e59c42825a9a2",
+    "skills/plotpickle-creative/data/curriculum-index.json": "4f51d777bfa92122b1347fab20c00acc9d07d2a39eaa3d08b6738f0f8f110ed6",
+    "skills/plotpickle-creative/data/curriculum-package-manifest.json": "3516f6394957e564705b400e13f23f35e6315d002b7e127b78986951c47468b7",
+    "skills/plotpickle-creative/data/learn/visual-storytelling.json": "ac14efd366268dcb8f2c448caade65b161a6c1f1878024e327685330561716d6",
+    "skills/plotpickle-creative/references/editorial-attention-reference.md": "c8799a63edc4791433ecb3a81a63705499f84bd9c1fb9d8299caf71ee6171971",
+    "skills/plotpickle-elara/SKILL.md": "ebfba7896bfadfdcfe2d133373f0d3c12ea8deb5960c1e56bfe2647bacf171bf",
+    "web-components/native-studio/control-graph.mjs": "7e2888651095cc5d890d4763e734c6e49c2cd9ab4a320169574098fc86250493",
+    "web-components/native-studio/integrated-learn-lessons.mjs": "66a89fd0c958ccb3ed07a1a2cef7ebc91606876fc08515e97801232ba9733700",
+    "web-components/native-studio/knowledge-data.mjs": "ffa22d5a0215ffb3e9a7cf33e8afbd68019b009fc672f8b239db6c6682958837",
+    "web-components/native-studio/knowledge-retrieval.mjs": "476c70e47ba64c454aefbab9f832ada0438bc3e6011aba8ee44e0d37ed8c29e0",
+    "web-components/native-studio/learn-action.mjs": "ae2186b677403cd8875ad4b2387174b1f6e9dbea152b7836ab2759ff8da70d39",
+    "web-components/native-studio/native-launch.mjs": "2e15dede0d74abceff1d24d6357a9c06571895cc79f50276443b98a70cdc044d",
+    "web-components/native-studio/native-panel.mjs": "06ea06db81596691425a0dbc5f51452e9bd46e3a37f30bf41df8a8a87a08b9e8",
+    "web-components/native-studio/native-registration.mjs": "861560a57fa9450084a80bf65885ebb6789c1e5d3f791870dc73a6677f6058c5",
+    "web-components/native-studio/release.mjs": "1a1e40bff651bf11cb3b91b3d5faf6d63fbdfcd907605febdb9b9f8f5f084905",
+    "web-components/native-studio/screenplay-scoreboard-data.mjs": "a0a0781ce7a284f7e6d2124aca31a56e543dcd2de3862f01c1a666833da84d5b"
+  }
+}

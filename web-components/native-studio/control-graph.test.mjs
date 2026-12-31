@@ -86,3 +86,13 @@ test('#340 mounted graph finds and opens single optional reference with exact ve
  find(root,'Browse resources').events.click();const query=descendants(root).find(x=>x.attributes['aria-label']==='Search graph resources');query.value='Behavioral design';query.events.input();
  assert.ok(text(root).includes('1 resources'));
 });
+
+test('#348 mounted graph resolves only the exact immutable optional source link',async()=>{
+ const root=doc.createElement('div'),p=controlGraphProjection(graph);
+ mountControlGraph(root,p,async args=>selectKnowledge(graph,args));
+ const q=descendants(root).find(x=>x.attributes['aria-label']==='Craft question');
+ q.value='eye trace';find(root,'Find references').events.click();await tick();
+ find(root,'Editorial attention and expressive cuts · optional-reference').events.click();
+ const a=descendants(root).find(x=>x.href?.endsWith('/docs/editorial-attention-reference.md'));
+ assert.equal(a?.href,'https://github.com/BryanHarrisScripts/PlotPickle-Studio/blob/7c0727ae35320faf0aa2da863009e8dc44ecfe57/docs/editorial-attention-reference.md');
+});
