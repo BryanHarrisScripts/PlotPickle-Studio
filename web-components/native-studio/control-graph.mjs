@@ -1,7 +1,7 @@
 /** Compact, shared production graph index for read-only native Control > Graph. */
-import {withDecisionReference} from './knowledge-retrieval.mjs';
+import {withContextReferences} from './knowledge-retrieval.mjs';
 export function controlGraphProjection(graph) {
-  graph=withDecisionReference(graph);
+  graph=withContextReferences(graph);
   const src = s => s ? {path:s.path,locator:s.locator,sha256:s.sha256} : undefined;
   const coverage = graph.coverage || {};
   return {

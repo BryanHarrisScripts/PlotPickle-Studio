@@ -21,9 +21,9 @@ const tick=()=>new Promise(resolve=>setImmediate(resolve));
 
 test('shared projection preserves relationships without private overlays or duplicated content',()=>{
  const p=controlGraphProjection({...graph,ownerEvidence:{secret:'never-copy'},nodes:graph.nodes.map(n=>({...n,ownerEvidence:{secret:'never-copy'}}))});
- assert.equal(p.nodes.length,graph.nodes.length+1);
+ assert.equal(p.nodes.length,graph.nodes.length+2);
  assert.deepEqual(p.edges.slice(0,graph.edges.length),graph.edges.map(e=>({from:e.from,to:e.to,type:e.type,status:e.status})));
- assert.ok(p.edges.slice(graph.edges.length).every(e=>e.to==='optional-reference:behavioral-design-storytelling'));
+ assert.ok(p.edges.slice(graph.edges.length).every(e=>['optional-reference:behavioral-design-storytelling','optional-reference:editorial-attention'].includes(e.to)));
  assert.equal(p.books.length,24);
  assert.equal(p.coverage.studyIndividual,68);
  assert.equal(p.coverage.studySynthesisOnly,32);
@@ -54,7 +54,7 @@ test('stringified mount opens read-only graph and authenticates retrieval eviden
  assert.ok(text(root).includes('32'));
  assert.ok(text(root).includes('97/100'));
  find(root,'Browse resources').events.click();
- assert.ok(text(root).includes('1541 resources'));
+ assert.ok(text(root).includes('1542 resources'));
  const query=descendants(root).find(x=>x.attributes['aria-label']==='Search graph resources');
  query.value='The Matrix';query.events.input();
  assert.ok(text(root).includes('The Matrix'));
