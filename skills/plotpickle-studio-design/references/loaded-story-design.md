@@ -38,5 +38,5 @@ The exact visible Studio/Workspace/Control hierarchy in native-studio-v3.md supe
 ## 3.1.31 owner-approved Outline and Bible amendment (#335)
 The exact navigation in native-studio-v3.md supersedes 3.1.30 Create, Assets, Share and Control Delivery labels. Outline is the existing Story record; shared beat evidence is not a second persisted structure. Bible is a read-only compiled production reference by default, with historic authored notes kept under their prior guarded review/save behavior. Posters retains the original surface in Assets; former Delivery Export redirects to Share Export. No production or approval capability created merely by moving a route.
 
-## 3.1.32 label-only candidate amendment
-Display top-level Control as Oversight (Audit, Live Read, Graph, Production, Continuity, Delivery) and Workspace Quality Control as Control (Shots, Camera, Grade, AudioMix). Preserve the stable internal group IDs, all route aliases, source pins, data, capabilities and safeguards. The public 3.1.31 release remains live until the separately approved deployment.
+## 3.1.32 owner-approved label-only amendment (#337)
+Display top-level Control as Oversight (Audit, Live Read, Graph, Production, Continuity, Delivery) and Workspace Quality Control as Control (Shots, Camera, Grade, AudioMix). Preserve the stable internal group IDs, all route aliases, source pins, data, capabilities and safeguards. Check the authenticated service and release health independently to verify the deployed version.
