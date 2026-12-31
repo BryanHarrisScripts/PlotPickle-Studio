@@ -56,12 +56,12 @@ test('#340 adds one source-pinned optional resource with discipline and canonica
  const ref=h.nodes.find(n=>n.id===DECISION_REFERENCE_ID);
  assert.equal(ref.source.sha256,createHash('sha256').update(readFileSync(new URL('../../skills/plotpickle-creative/references/behavioral-design-storytelling-reference.md',import.meta.url))).digest('hex'));
  assert.equal(ref.source.sha256,h.sources[ref.source.path].sha256);
- assert.match(h.sources[ref.source.path].url,/2a369efdec5637000cd94595026d413990d2c36f/);
+ assert.match(h.sources[ref.source.path].url,/030121bacc78b3d6b38d2b94b4372c0c8d50e1f2/);
  for(const id of ['concept:workspace','concept:audience','concept:research','skill:plotpickle-writer','skill:plotpickle-cinematographer','skill:plotpickle-creative-editor','skill:plotpickle-creative-reviewer','skill:plotpickle-studio-design','skill:plotpickle-elara'])assert.ok(h.edges.some(e=>e.from===id&&e.to===DECISION_REFERENCE_ID));
  assert.equal(JSON.stringify(g),before);
 });
 test('#340 actual Learn in Action tool discovers reference by UX, writing and learning phrases without mutating any story',async()=>{
- for(const [query,stage] of [['progressive disclosure','Design'],['loss aversion','Develop'],['curiosity gap','Develop'],['peak-end rule','Edit'],['active recall','Develop'],['interleaving learning methods','Develop'],['decoy effect','Share'],['optional-reference:behavioral-design-storytelling','Develop']]){
+ for(const [query,stage] of [['progressive disclosure','Design'],['loss aversion','Develop'],['curiosity gap','Develop'],['peak-end rule','Edit'],['active recall','Develop'],['interleaving learning methods','Develop'],['decoy effect','Share'],['tactical empathy','Develop'],['steelmanning competing beliefs','Develop'],['earned credibility','Share'],['shared identity','Develop'],['contrast principle','Share'],['ethical persuasion','Develop'],['optional-reference:behavioral-design-storytelling','Develop']]){
   const r=await learnAction({query,stage},()=>assert.fail('no source access'));
   const refs=r.groups['optional-reference'];assert.equal(refs.length,1,query);assert.equal(refs[0].id,DECISION_REFERENCE_ID);assert.equal(refs[0].trace,'candidate-retrieved-not-applied');
   assert.ok(r.concepts.length>0,query);assert.ok(r.groups.lesson.length>0,query);assert.deepEqual(r.trace.consulted,[]);assert.deepEqual(r.trace.applied,[]);assert.deepEqual(r.trace.reviewed,[]);
