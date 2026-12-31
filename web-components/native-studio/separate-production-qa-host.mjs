@@ -1,6 +1,7 @@
 // Private QA-only hosted Worker adapter for one explicitly configured fictional
 // account/project. Deliberately not imported/registered by production-native-worker;
 // no provider, renderer, active legacy project switch or real story access.
+import {verifyApprovedFountainProjection} from './separate-production-fountain-qa.mjs';
 const encode=new TextEncoder();
 const sha=async value=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',encode.encode(value))),b=>b.toString(16).padStart(2,'0')).join('');
 const hex=x=>typeof x==='string'&&/^[a-f0-9]{64}$/.test(x);
@@ -13,7 +14,7 @@ const validPin=p=>exact(p,pinKeys)&&fictional(p.projectId)&&int(p.sourceRevision
 const same=(a,b)=>a?.projectId===b.projectId&&a.sourceRevision===b.sourceRevision&&a.ppfSha256===b.ppfSha256;
 const writes=new Set(['studio_register_first_image_draft','studio_native_set_image_lock','studio_assemble_block_picture']);
 const allowed=new Set(['studio_get_state','studio_native_workspace','studio_read_first_image_draft','studio_check_block_picture','studio_prepare_render',...writes]);
-const bindingSchema='plotpickle.separate-production-qa.v1';
+const bindingSchema='plotpickle.separate-production-qa.v2';
 const qaPrefix=async(uid,projectId)=>'studio-separate-production-qa/v1/'+encodeURIComponent(uid)+'/'+await sha(projectId)+'/';
 export async function privateProductionBucket(bucket,uid,projectId){
  if(!fictional(uid)||!fictional(projectId))throw Error('Configured fictional QA scope required');
@@ -60,14 +61,16 @@ export function createPrivateSeparateProductionQaWorker(worker,{qaOwnerId,qaProj
    };
    const validateOriginal=async b=>{
     const original=await raw({BUCKET:bucket},'studio_read_separate_story_intake',b.originalPin),script=original.creative?.sections?.Screenplay;
-    if(!original.readbackVerified||!same(original.story,b.originalPin)||original.creative.revision!==b.workspaceRevision||script?.status!=='approved'||script.approved?.revision!==script.revision||script.approved?.contentSha256!==script.contentSha256||script.contentSha256!==b.creativeScreenplaySha256)throw Error('Accepted separate screenplay revision changed; QA production is stale');
+    if(!original.readbackVerified||!same(original.story,b.originalPin)||script?.status!=='approved'||script.approved?.revision!==script.revision||script.revision!==b.creativeScreenplayRevision||script.approved?.contentSha256!==script.contentSha256||script.contentSha256!==b.creativeScreenplaySha256)throw Error('Accepted separate screenplay revision changed; QA production is stale');
+    const representation=await verifyApprovedFountainProjection(script.content.text,JSON.parse(b.acceptedSourceText),b.acceptedFdxText);
+    if(canonical(representation)!==canonical(b.representation))throw Error('Approved production projection changed');
     return original;
    };
    const readBinding=async()=>{
     const object=await bucket.get(key);
     if(!object?.etag)return null;
     const b=await object.json();
-    if(!exact(b,['schema','state','uid','originalPin','workspaceRevision','creativeScreenplaySha256','acceptedPin','acceptedSourceText'])||b.schema!==bindingSchema||!['pending','ready'].includes(b.state)||b.uid!==uid||!validPin(b.originalPin)||!validPin(b.acceptedPin)||b.originalPin.projectId!==qaProjectId||b.acceptedPin.projectId!==qaProjectId||!int(b.workspaceRevision)||!hex(b.creativeScreenplaySha256)||typeof b.acceptedSourceText!=='string'||await sha(b.acceptedSourceText)!==b.acceptedPin.ppfSha256)throw Error('QA production binding invalid; no retry or fallback');
+    if(!exact(b,['schema','state','uid','originalPin','workspaceRevision','creativeScreenplayRevision','creativeScreenplaySha256','acceptedPin','acceptedSourceText','acceptedFdxText','representation'])||b.schema!==bindingSchema||!['pending','ready'].includes(b.state)||b.uid!==uid||!validPin(b.originalPin)||!validPin(b.acceptedPin)||b.originalPin.projectId!==qaProjectId||b.acceptedPin.projectId!==qaProjectId||!int(b.workspaceRevision)||!int(b.creativeScreenplayRevision)||!hex(b.creativeScreenplaySha256)||typeof b.acceptedSourceText!=='string'||typeof b.acceptedFdxText!=='string'||await sha(b.acceptedSourceText)!==b.acceptedPin.ppfSha256||await sha(b.acceptedFdxText)!==b.representation?.fdxSha256)throw Error('QA production binding invalid; no retry or fallback');
     return {b,etag:object.etag};
    };
    const verifyState=async b=>{
@@ -77,20 +80,22 @@ export function createPrivateSeparateProductionQaWorker(worker,{qaOwnerId,qaProj
     return state;
    };
    if(q.params.name==='qa_accept_separate_production'){
-    if(!exact(args,['originalPin','expectedWorkspaceRevision','acceptedPin','acceptedSourceText','confirmed'])||args.confirmed!==true||!validPin(args.originalPin)||!validPin(args.acceptedPin)||args.originalPin.projectId!==qaProjectId||args.acceptedPin.projectId!==qaProjectId||!int(args.expectedWorkspaceRevision)||typeof args.acceptedSourceText!=='string'||encode.encode(args.acceptedSourceText).length>2000000)throw Error('Explicit exact fictional production-source acceptance required');
-    const {originalPin,acceptedPin,acceptedSourceText,expectedWorkspaceRevision}=args,doc=JSON.parse(acceptedSourceText);
+    if(!exact(args,['originalPin','expectedWorkspaceRevision','acceptedPin','acceptedSourceText','acceptedFdxText','confirmed'])||args.confirmed!==true||!validPin(args.originalPin)||!validPin(args.acceptedPin)||args.originalPin.projectId!==qaProjectId||args.acceptedPin.projectId!==qaProjectId||!int(args.expectedWorkspaceRevision)||typeof args.acceptedSourceText!=='string'||encode.encode(args.acceptedSourceText).length>2000000||typeof args.acceptedFdxText!=='string'||encode.encode(args.acceptedFdxText).length>2000000)throw Error('Explicit exact fictional production-source acceptance required');
+    const {originalPin,acceptedPin,acceptedSourceText,acceptedFdxText,expectedWorkspaceRevision}=args,doc=JSON.parse(acceptedSourceText);
     if(doc.id!==qaProjectId||doc.revision!==acceptedPin.sourceRevision||acceptedPin.sourceRevision<=originalPin.sourceRevision||await sha(acceptedSourceText)!==acceptedPin.ppfSha256)throw Error('Accepted production source pin differs');
     const original=await raw({BUCKET:bucket},'studio_read_separate_story_intake',originalPin);
     const script=original.creative?.sections?.Screenplay;
-    if(!original.readbackVerified||!same(original.story,originalPin)||original.creative.revision!==expectedWorkspaceRevision||script?.status!=='approved'||script.approved?.revision!==script.revision||script.approved?.contentSha256!==script.contentSha256||!Array.isArray(doc.sourceEvidence?.screenplay?.passages)||doc.sourceEvidence.screenplay.passages.map(x=>x.text).join('\n')!==script.content?.text)throw Error('Exact reviewed fictional screenplay and separate workspace revision required');
-    const binding={schema:bindingSchema,state:'pending',uid,originalPin,workspaceRevision:expectedWorkspaceRevision,creativeScreenplaySha256:script.contentSha256,acceptedPin,acceptedSourceText};
+    if(!original.readbackVerified||!same(original.story,originalPin)||script?.status!=='approved'||script.approved?.revision!==script.revision||script.approved?.contentSha256!==script.contentSha256||typeof script.content?.text!=='string')throw Error('Exact reviewed fictional screenplay and separate workspace revision required');
+    const representation=await verifyApprovedFountainProjection(script.content.text,doc,acceptedFdxText);
+    const binding={schema:bindingSchema,state:'pending',uid,originalPin,workspaceRevision:expectedWorkspaceRevision,creativeScreenplayRevision:script.revision,creativeScreenplaySha256:script.contentSha256,acceptedPin,acceptedSourceText,acceptedFdxText,representation};
     const old=await readBinding();
     if(old){
      if(old.b.state!=='ready')throw Error('QA initialization unresolved; no automatic retry');
-     if(canonical({...old.b,state:'pending'})!==canonical(binding))throw Error('Production binding already differs; no overwrite');
+     if(canonical({...old.b,state:'pending'})!==canonical({...binding,workspaceRevision:old.b.workspaceRevision}))throw Error('Production binding already differs; no overwrite');
      const state=await verifyState(old.b);
-     return result(id,{pin:acceptedPin,workspaceRevision:expectedWorkspaceRevision,engineRevision:state.revision,alreadyAccepted:true,productionApproved:false,renderAttached:false});
+     return result(id,{pin:acceptedPin,acceptedWorkspaceRevision:old.b.workspaceRevision,screenplayRevision:script.revision,screenplaySha256:script.contentSha256,engineRevision:state.revision,alreadyAccepted:true,representation,productionApproved:false,renderAttached:false});
     }
+    if(original.creative.revision!==expectedWorkspaceRevision)throw Error('Initial acceptance workspace revision changed');
     const stored=await bucket.put(key,canonical(binding),{onlyIf:{etagDoesNotMatch:'*'},httpMetadata:{contentType:'application/json',cacheControl:'private, no-store'}});
     if(!stored)throw Error('Concurrent production acceptance; reopen');
     const pending=await readBinding();
@@ -105,11 +110,11 @@ export function createPrivateSeparateProductionQaWorker(worker,{qaOwnerId,qaProj
     if(!await bucket.put(key,canonical(ready),{onlyIf:{etagMatches:pending.etag},httpMetadata:{contentType:'application/json',cacheControl:'private, no-store'}}))throw Error('QA acceptance finalization changed; no automatic retry');
     const final=await readBinding();
     if(!final||canonical(final.b)!==canonical(ready))throw Error('QA production binding readback differs');
-    return result(id,{pin:acceptedPin,workspaceRevision:expectedWorkspaceRevision,engineRevision:state.revision,alreadyAccepted:false,productionApproved:false,renderAttached:false});
+    return result(id,{pin:acceptedPin,acceptedWorkspaceRevision:expectedWorkspaceRevision,screenplayRevision:script.revision,screenplaySha256:script.contentSha256,engineRevision:state.revision,alreadyAccepted:false,representation,productionApproved:false,renderAttached:false});
    }
-   if(!exact(args,['acceptedPin','expectedWorkspaceRevision','engineTool','engineArguments'])||!validPin(args.acceptedPin)||args.acceptedPin.projectId!==qaProjectId||!int(args.expectedWorkspaceRevision)||!allowed.has(args.engineTool)||!args.engineArguments||typeof args.engineArguments!=='object'||Array.isArray(args.engineArguments))throw Error('Stale pin or unauthorized fictional operation');
+   if(!exact(args,['acceptedPin','expectedScreenplayRevision','expectedScreenplaySha256','engineTool','engineArguments'])||!validPin(args.acceptedPin)||args.acceptedPin.projectId!==qaProjectId||!int(args.expectedScreenplayRevision)||!hex(args.expectedScreenplaySha256)||!allowed.has(args.engineTool)||!args.engineArguments||typeof args.engineArguments!=='object'||Array.isArray(args.engineArguments))throw Error('Stale pin or unauthorized fictional operation');
    const opened=await readBinding();
-   if(!opened||opened.b.state!=='ready'||!same(opened.b.acceptedPin,args.acceptedPin)||opened.b.workspaceRevision!==args.expectedWorkspaceRevision)throw Error('Exact ready QA production binding required');
+   if(!opened||opened.b.state!=='ready'||!same(opened.b.acceptedPin,args.acceptedPin)||opened.b.creativeScreenplayRevision!==args.expectedScreenplayRevision||opened.b.creativeScreenplaySha256!==args.expectedScreenplaySha256)throw Error('Exact ready QA production binding required');
    const before=await verifyState(opened.b),p=args.engineArguments,n=args.engineTool;
    if(writes.has(n)&&(!same(p,opened.b.acceptedPin)||p.expectedRevision!==before.revision||p.confirmed!==true))throw Error('Exact current revision and explicit synthetic confirmation required');
    if(n==='studio_register_first_image_draft'&&before.shots.some(s=>s.address?.block===p.block&&s.address?.miniBlock===p.miniBlock&&s.address?.shot===p.shot))throw Error('Address already registered; reopen exact original instead of overwrite');
