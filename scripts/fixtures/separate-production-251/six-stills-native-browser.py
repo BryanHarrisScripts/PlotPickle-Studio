@@ -15,7 +15,7 @@ with sync_playwright() as p:
   data=png(n);digest=hashlib.sha256(data).hexdigest();hashes.append(digest);path=root/('fictional-shot-%s.png'%n);path.write_bytes(data)
   if n>1:f.locator('#ppOpening-shot').select_option(str(n));f.locator('#ppOpening-status').get_by_text('Choose original PNG.',exact=True).wait_for(timeout=20000)
   f.locator('#ppOpening-file').set_input_files(str(path));f.locator('#ppOpening-status').get_by_text('Local preview; unsaved.',exact=False).wait_for();f.locator('#ppOpening-evidence input').first.uncheck();f.locator('#ppOpening-evidence input').nth(1).check();f.locator('#ppOpening-confirm').check();f.locator('#ppOpening-import').click();f.locator('#ppOpening-status').get_by_text('Original saved; not locked.').wait_for(timeout=20000);assert f.locator('#ppOpening-place').is_disabled();f.locator('#ppOpening-lockConfirm').check();f.locator('#ppOpening-lock').click();f.locator('#ppOpening-status').get_by_text('Creator lock independently verified. PPF unchanged.').wait_for(timeout=20000);f.locator('#ppOpening-frames').select_option(str(frames));f.locator('#ppOpening-place').click();f.locator('#ppOpening-status').get_by_text('Still placed; no render.').wait_for(timeout=20000);assert digest in f.locator('#ppOpening-receipt').inner_text();assert str(frames)+' frames' in f.locator('#ppOpening-receipt').inner_text()
-  
+
   if n>1:f.locator('#ppOpening-shot').select_option('1')
   else:f.locator('#ppOpening-reopen').click()
   f.locator('#ppOpening-status').get_by_text('Exact original reopened.').wait_for(timeout=20000);assert hashes[0] in f.locator('#ppOpening-receipt').inner_text();assert '120 frames' in f.locator('#ppOpening-receipt').inner_text()
