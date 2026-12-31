@@ -39,7 +39,16 @@ class SurfaceNavigationTest(unittest.TestCase):
         sitemap = sitemaps[0]
         self.assertEqual(re.findall(r"│   [├└]── [0-9]+\. (.+?) · ", sitemap),
                          [card["label"] for card in contract["cards"]])
-        if contract.get("navAmendment332", {}).get("displayAliases", {}).get("Story")=="Outline":
+        if "navLabelAmendment337" in contract:
+            self.assertEqual(contract["navLabelAmendment337"]["topLevel"],{"Control":"Oversight"})
+            self.assertEqual(contract["navLabelAmendment337"]["workspaceGroups"],{"Quality Control":"Control"})
+            expected={"Create":"Outline, Structure, Treatment, Screenplay","Design":"Style, Characters, Wardrobe, World","Assets":"Casting, Motion, Foley, Music, Posters","Edit":"Editor, Voices","Control":"Shots, Camera, Grade, AudioMix","Share":"Bible, Pitch, Export"}
+            self.assertEqual(dict(re.findall(r"│   [├└]── (Create|Design|Assets|Edit|Control|Share): (.+)", sitemap)), expected)
+            self.assertIn("Oversight · Audit, Live Read, Graph, Production, Continuity, Delivery",sitemap)
+            self.assertIn("Delivery: Rights, Provenance, Captions, Credits",sitemap)
+            self.assertIn("Studio rail · Home, Elara, Learn, Library, Plugins, Reports", sitemap)
+            self.assertEqual(contract["navAmendment332"]["workspaceStandalone"],"StoryMap")
+        elif contract.get("navAmendment332", {}).get("displayAliases", {}).get("Story")=="Outline":
             expected={"Create":"Outline, Structure, Treatment, Screenplay","Design":"Style, Characters, Wardrobe, World","Assets":"Casting, Motion, Foley, Music, Posters","Edit":"Editor, Voices","Quality Control":"Shots, Camera, Grade, AudioMix","Share":"Bible, Pitch, Export"}
             self.assertEqual(dict(re.findall(r"│   [├└]── (Create|Design|Assets|Edit|Quality Control|Share): (.+)", sitemap)), expected)
             self.assertIn("Delivery: Rights, Provenance, Captions, Credits",sitemap)

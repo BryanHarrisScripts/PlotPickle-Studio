@@ -1,5 +1,11 @@
 # PlotPickle Studio release notes
 
+## [3.1.32 hosted Studio and developer preview](releases/3.1.32-preview/README.md)
+
+- Owner-approved #337 naming-only update: top-level Control becomes Oversight; Workspace Quality Control becomes Control. Stable internal group identifiers, routing, six Home cards, story data, auditions, approvals and production capability boundaries remain unchanged. Prior Outline/compiled Bible and shared beat evidence preserved.
+- 51 skills, 116 lessons, 17 topics, 84 studies and 340 catalogue records preserved. Stable 3.0.0 unchanged; independent-account installation and physical-device acceptance unverified.
+
+
 ## [3.1.31 hosted Studio and developer preview](releases/3.1.31-preview/README.md)
 
 - Owner-approved #335: Outline retains the Story record and reads shared saved Structure/Treatment beat evidence; Share Bible compiles actual source-backed records including historic authored notes, with explicit missing/review states and no writes on opening. Posters moves intact to Assets; Control Delivery no longer duplicates Share Export. Existing source pins, creator approvals, Casting/Edit voice records, Graph, Live Read and legacy recovery safeguards preserved.

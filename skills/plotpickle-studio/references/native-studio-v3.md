@@ -33,3 +33,6 @@ Studio rail is Home, Elara, Learn, Library, Plugins, Reports; the six Home cards
 
 ## Owner-approved 3.1.31 navigation amendment (#335)
 Create is Outline (existing Story storage ID), Structure, Treatment, Screenplay. The shared beat map reads the actual saved Structure and Treatment records without creating a competing copy or inventing beats. Assets is Casting, Motion, Foley, Music, Posters. Share is Bible, Pitch, Export; the compiled Bible draws actual saved source-backed notes and references, labels missing and unapproved material, preserves the historic authored Bible record and its guarded review/edit path. Control Delivery is Rights, Provenance, Captions, Credits; historic Control Export resolves to the canonical Share Export. Existing Design/Edit/QC and Studio rail, Home shortcuts, source IDs, story approval history and original PPF are unchanged. Opening the compiled Bible/Outline never rewrites or approves a story.
+
+## 3.1.32 owner-approved label-only amendment (#337)
+Display top-level Control as Oversight (Audit, Live Read, Graph, Production, Continuity, Delivery) and Workspace Quality Control as Control (Shots, Camera, Grade, AudioMix). Preserve the stable internal group IDs, all route aliases, source pins, data, capabilities and safeguards. Check the authenticated service and release health independently to verify the deployed version.
