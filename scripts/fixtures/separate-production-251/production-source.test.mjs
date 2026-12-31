@@ -71,3 +71,24 @@ test('bounded six-shot prefix preserves S01, isolates each original, locks and a
  }
  assert.equal(frame,720);assert.equal(new Set(all.map(x=>x.id)).size,6);assert.ok(s.rows.size>original);assert.equal((await call(s,'studio_get_state')).sourceDocument,f.legacy);
 });
+
+test('observed duplicate original registration is reproducible; existing exact slot cannot be overwritten',async()=>{
+ const s=storage(),{scope,revision}=await approved(s),pair=comparablePair(true),adopted=await call(s,accept,{...scope,expectedWorkspaceRevision:revision,...pair,confirmed:true});
+ const ids=JSON.parse(pair.acceptedSourceText).sourceEvidence.screenplay.passages.filter(x=>x.blockNumber===1&&x.miniBlockNumber===1).slice(1,3).map(x=>x.id);
+ const {readFile}=await import('node:fs/promises');const old=await readFile(join(root,'fictional-shot-3.png')),next=await readFile(join(root,'fictional-shot-4.png'));
+ const oldHash=sha(old),newHash=sha(next);assert.notEqual(oldHash,newHash);assert.ok(old.length<262144&&next.length<262144);
+ const make=(shot,bytes,engineRevision)=>({...scope,acceptedPin:pair.acceptedPin,shot,sha256:sha(bytes),expectedEngineRevision:engineRevision,confirmed:true});
+ const stage=(a,bytes)=>({...a,index:0,totalBytes:bytes.length,passageIds:ids,label:'Fictional exact shot '+a.shot,chunkSha256:a.sha256,base64:bytes.toString('base64')});
+ let a=make(1,old,adopted.engineRevision);await call(s,'studio_stage_separate_opening_chunk',stage(a,old));let r=await call(s,'studio_register_separate_opening_image',a);const firstId=r.openingImage.id;
+ a={...a,id:firstId,expectedEngineRevision:r.engineRevision};r=await call(s,'studio_lock_separate_opening_image',a);r=await call(s,'studio_plan_separate_opening_still',{...a,expectedEngineRevision:r.engineRevision,durationFrames:120});
+ const firstClip=r.openingClip,old1=JSON.stringify(r.openingImage);
+ a=make(2,old,r.engineRevision);await call(s,'studio_stage_separate_opening_chunk',stage(a,old));r=await call(s,'studio_register_separate_opening_image',a);
+ assert.equal(r.openingImage.sha256,oldHash);assert.notEqual(r.openingImage.id,firstId);assert.equal(r.openingImage.workingCopyLocked,false);assert.equal(r.openingClip,null);
+ const snap=JSON.stringify([...s.rows]),writes=s.writes.length,new2=make(2,next,r.engineRevision);
+ const rejected=await raw(s,'studio_stage_separate_opening_chunk',stage(new2,next));assert.ok(rejected.isError);assert.match(rejected.content[0].text,/already registered/);
+ const rejectedRegister=await raw(s,'studio_register_separate_opening_image',new2);assert.ok(rejectedRegister.isError);
+ assert.equal(s.writes.length,writes);assert.equal(JSON.stringify([...s.rows]),snap);
+ const reopened=await call(s,'open_separate_opening_still',{...scope,acceptedPin:pair.acceptedPin,shot:1});
+ assert.equal(JSON.stringify(reopened.openingImage),old1);assert.equal(reopened.openingClip.frames,firstClip.frames);assert.equal(reopened.openingClip.startFrame,firstClip.startFrame);assert.equal((await call(s,'studio_get_state')).sourceDocument,f.legacy);
+ console.log('Confirmed same PNG bytes can occupy S01 and unlocked S02; correct replacement is blocked without any write. S01 exact lock/120 frames unchanged.');
+});
