@@ -38,5 +38,5 @@ test('all 20 loaded feature views have exact subtitles; global pages stay plain'
  assert.match(html,/<h2>Export<\/h2>/);
  assert.match(html,/\['Story','Structure','Bible','Treatment','Screenplay'\]\.includes\(v\)\?v:'Writing Craft Lab'/);
  assert.deepEqual(studioDesignGroups.find(([g])=>g==='Design')[1],['Lookbook','Characters','Wardrobe','World']);
- assert.deepEqual(studioDesignGroups.find(([g])=>g==='Assets')[1],['ScratchVoices','Motion','Foley','Music']);
+ assert.deepEqual(studioDesignGroups.find(([g])=>g==='Assets')[1],['ScratchVoices','Motion','Foley','Music','Posters']);
 });

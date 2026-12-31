@@ -1,0 +1,29 @@
+{
+  "baseAssets": {
+    "PlotPickle-Studio-3.1.30-cloud-install-kit-preview.zip": "493f29317ede1c2424eb4288add5b15d26fdaaf955603776d500c09b80b67ac8",
+    "PlotPickle-Studio-3.1.30.zip": "27f00810f546643d50d9de3b9780becafd7685c2761eca9e7a0a0fd0fd207fe0",
+    "SHA256SUMS-cloud-install-kit-preview.txt": "c625de3b40314aaec00bd9e3cb5b3f6a14a6feeeba01a3a430404810fa166f42",
+    "SHA256SUMS.txt": "9972f9b9d334637a20b188b48589faa381b1ecc561854fef78562e4033ea7fda"
+  },
+  "baseCommit": "13dd6d6fe4920bac18b7c2dda3c1bb34038b19d1",
+  "schema": "plotpickle.preview-31131-approved-inputs.v1",
+  "sourceSha256": {
+    ".codex-plugin/plugin.json": "27ec8265b2bc86449596288e3e308f73e4d14afaf6be772023545c89a93f0654",
+    "plugin.json": "4a2c2b458fa644f552825a265906667a65690fdbf19bfcfe14c31005b5045acd",
+    "releases/3.1.31-preview/cloud-setup.md": "775c7d76e2d0932b5b934585ccc1c9ce6e574389b9027c9c44dc20291c588db1",
+    "skills/plotpickle-studio-design/references/loaded-story-design.md": "1284e16f9999eae62eadc458541351796dd1afbda93546950ef1d656e0ea72a0",
+    "skills/plotpickle-studio/SKILL.md": "4dceb1e41f635420839bc06ccf4733919bb1296737b57be5bc090abfe2840cdb",
+    "skills/plotpickle-studio/references/native-studio-v3.md": "f353c53f359bd2cd4469c1841e5ad2cfe77a764bcb061c0c570d01e2d9e9abee",
+    "web-components/native-studio/control-shell.mjs": "858505cdffbda733aa5c44db4a8e70bf11ed50f0550d83f03ce650b32c40ab23",
+    "web-components/native-studio/isolated-workspace-panel.mjs": "917374ad4e58299aff839a7243d65c6924dfc44c5e589b747b471b9323844533",
+    "web-components/native-studio/native-launch.mjs": "af1453a5d6596c73a14de65d430569e86da1276947269a955615e7512c25e651",
+    "web-components/native-studio/native-panel.mjs": "4caaf73f25468eb8be5d9877451a72041e5115f31cf30535917edb78a2b6676c",
+    "web-components/native-studio/native-registration.mjs": "068b8632e06a9c933c0b8dd55cd0f7102a21a6e7270ffc60bca87939608a1f67",
+    "web-components/native-studio/native-sound-handoff.mjs": "31020523e673ecd7fa6cebfc0e5bc55a0b823e10d90a0f86724d777cf2ccd826",
+    "web-components/native-studio/persistent-navigation.mjs": "80c913f1ae0b38139a7e9c5aab0e66bebc221c5582b5956922e483da30397daf",
+    "web-components/native-studio/production-native-worker.mjs": "a1e51af2d1b6134ff6efd3c485c6c800cafd14586cd46728a1dc0c1763cc8baa",
+    "web-components/native-studio/release.mjs": "ed95633e565b35fe6be66da0e28ce0ace875c8aa8a20eb3114d59f4fe62e0aac",
+    "web-components/native-studio/studio-design-overlay.mjs": "f35e9e6fa701c7e94a9306e1f537f0e5274feab7b07ae0798560900bc5aead44",
+    "web-components/native-studio/wardrobe-native-overlay.mjs": "1fe784b5c5e5e1e146d4784c493bf48d32ea4b7de8903c2ea08d32cce159e432"
+  }
+}

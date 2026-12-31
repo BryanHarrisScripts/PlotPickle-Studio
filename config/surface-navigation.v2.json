@@ -78,7 +78,6 @@
       "label": "Create",
       "items": [
         "Story",
-        "Bible",
         "Structure",
         "Treatment",
         "Screenplay"
@@ -99,7 +98,8 @@
         "ScratchVoices",
         "Motion",
         "Foley",
-        "Music"
+        "Music",
+        "Posters"
       ]
     },
     {
@@ -121,7 +121,7 @@
     {
       "label": "Share",
       "items": [
-        "Posters",
+        "Bible",
         "Pitch",
         "Export"
       ]
@@ -165,7 +165,8 @@
       "StoryMap": "Storyboard",
       "Lookbook": "Style",
       "ScratchVoices": "Casting",
-      "ControlAgents": "Live Read"
+      "ControlAgents": "Live Read",
+      "Story": "Outline"
     },
     "controlStandalone": [
       "Audit",
@@ -185,8 +186,7 @@
         "Rights",
         "Provenance",
         "Captions",
-        "Credits",
-        "Export"
+        "Credits"
       ]
     },
     "libraryVersions": "ControlVersions",

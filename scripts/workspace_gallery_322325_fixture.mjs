@@ -31,6 +31,7 @@ async function seed(id,title,names){const sourceText=JSON.stringify({id,title,re
  await stage('World',generic('Clock shop interior, hillside exterior.'));
  await stage('Story',generic('A clock stops and the keeper chooses to repair it.'));
  await stage('Bible',generic('The clock keeper lives on the hill.'));
+ if(process.argv.includes('--outline-bible')&&id==='fictional-clock'){await stage('Structure',generic('Act I: Repair the broken clock.'));await stage('Treatment',{rows:[{locator:'Page 1',change:'The keeper notices the stopped hands.'}],evidenceIds:['p2']});}
  r=await call('studio_edit_separate_story_section',{...pin,section:'Bible',operation:'needs-work',operationId:randomUUID(),expectedWorkspaceRevision:r.creative.revision,expectedSectionRevision:r.creative.sections.Bible.revision,contentJson:null,contentSha256:r.creative.sections.Bible.contentSha256,reason:'Clarify the keeper family relationship',confirmed:true});
  return {pin,sourceText};}
 const a=await seed('fictional-clock','A Fictional Clock',['Iris','Evan','Nora','Lee','Mara','Tess']);const b=await seed('fictional-other','A Separate Fictional Clock',['Other cast']);

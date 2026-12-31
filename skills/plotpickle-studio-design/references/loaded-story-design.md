@@ -34,3 +34,6 @@ The approved visible workspace starts with standalone **Storyboard** (the existi
 
 ## 3.1.30 owner-approved navigation amendment (#332)
 The exact visible Studio/Workspace/Control hierarchy in native-studio-v3.md supersedes earlier group labels and order. Keep storage IDs, historical aliases and working functions. Style is the existing Lookbook; Casting and Edit Voices share the same verified private role record, with creation/recast only in Casting and approved playback only in Edit. Quality Control is relocated, not a new mastering pipeline. Library preserves source options and verified current version evidence. Do not imply approval, complete coverage, new storage, or provider capability simply by changing navigation.
+
+## 3.1.31 owner-approved Outline and Bible amendment (#335)
+The exact navigation in native-studio-v3.md supersedes 3.1.30 Create, Assets, Share and Control Delivery labels. Outline is the existing Story record; shared beat evidence is not a second persisted structure. Bible is a read-only compiled production reference by default, with historic authored notes kept under their prior guarded review/save behavior. Posters retains the original surface in Assets; former Delivery Export redirects to Share Export. No production or approval capability created merely by moving a route.

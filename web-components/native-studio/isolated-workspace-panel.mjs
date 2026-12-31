@@ -35,13 +35,13 @@ export function installSeparateWorkspace(api,sections,mapFactory,books,castingDr
    if(incomplete[displayed])return {color:'red',label:incomplete[displayed]};
    return {color:null,label:'Approved and complete for the current revision'};
   }
-  if(s?.status==='draft')return {color:'yellow',label:(s.reason?.trim()||'Reason not yet recorded')+' · '+name+' revision '+s.revision+(s.approved?' (revised since approved revision '+s.approved.revision+')':' (not yet approved)')};
-  return {color:'red',label:s?(s.reason?.trim()||'Reason not yet recorded')+(!s.content?' · '+name+' material has not been saved.':''):'Production step unavailable for this separate story'};
+  if(s?.status==='draft')return {color:'yellow',label:(s.reason?.trim()||'Reason not yet recorded')+' · '+(name==='Story'?'Outline':name)+' revision '+s.revision+(s.approved?' (revised since approved revision '+s.approved.revision+')':' (not yet approved)')};
+  return {color:'red',label:s?(s.reason?.trim()||'Reason not yet recorded')+(!s.content?' · '+(name==='Story'?'Outline':name)+' material has not been saved.':''):'Production step unavailable for this separate story'};
  }
  function statusIndicator(name){
   const v=sectionState(name),row=el('p');row.className='pp-section-review';row.dataset.reviewState=v.color||'complete';
   if(v.color){const dot=el('span');dot.dataset.separateDot=v.color;dot.setAttribute('aria-hidden','true');row.append(dot);}
-  row.append(el('span',(v.color==='yellow'?'Review: ':v.color==='red'?'Needs work: ':'')+v.label));if(v.color==='yellow'&&['ScratchVoices','Voices'].includes(name)){row.append(button('Review audition in Casting',()=>{if(route!=='ScratchVoices')show('ScratchVoices');else screen.querySelector('.pp-cast-steps')?.scrollIntoView({block:'nearest'});}));return row;}if(v.color==='yellow'){const section=name==='StoryMap'?'Structure':name;const b=button('Review saved revision',()=>{if(name==='StoryMap')show(section);const card=screen.querySelector('[data-pp-review-card]');if(card){const d=card.parentElement;if(d.tagName==='DETAILS')d.open=true;card.scrollIntoView({block:'nearest'});card.querySelector('h2')?.focus();}});row.append(b);}return row;
+  row.append(el('span',(v.color==='yellow'?'Review: ':v.color==='red'?'Needs work: ':'')+v.label));if(v.color==='yellow'&&['ScratchVoices','Voices'].includes(name)){row.append(button('Review audition in Casting',()=>{if(route!=='ScratchVoices')show('ScratchVoices');else screen.querySelector('.pp-cast-steps')?.scrollIntoView({block:'nearest'});}));return row;}if(v.color==='yellow'){const section=name==='StoryMap'?'Structure':name;const b=button('Review saved revision',()=>{if(name==='StoryMap')show(section);if(name==='Bible'){const legacy=screen.querySelector('.pp-bible-notes');if(legacy)legacy.open=true;}const card=screen.querySelector('[data-pp-review-card]');if(card){const d=card.parentElement;if(d.tagName==='DETAILS')d.open=true;card.scrollIntoView({block:'nearest'});card.querySelector('h2')?.focus();}});row.append(b);}return row;
  }
  function dots(){
   for(const b of document.querySelectorAll('#storyNav [data-view]')){
@@ -77,6 +77,7 @@ export function installSeparateWorkspace(api,sections,mapFactory,books,castingDr
   busy=true;try{const d=await verify(await call('studio_read_separate_story_intake',p),p);if(token!==epoch)return;selected=d;unresolved.clear();mapScope={};status='Exact separate story verified. Old Studio project unchanged.';api.pending();show('StoryMap');}finally{if(token===epoch)busy=false;}
  }
  function show(r){
+  if(r==='Outline')r='Story';
   if(!selected||!valid(r))return false;
   showing=true;route=r;screen.dataset.route=r;api.leaveControl();main.classList.remove('pp-in-control');main.classList.add('pp-in-separate');screen.hidden=false;
   document.querySelector('.shell')?.classList.remove('home-shell');
@@ -100,6 +101,7 @@ export function installSeparateWorkspace(api,sections,mapFactory,books,castingDr
  const evidenceInput=(root,ids)=>{const d=el('details');d.dataset.ppTechnical='true';d.append(el('summary','Source evidence (advanced)'));root.append(d);return labelInput(d,'Original passage IDs (optional, one per line)',(ids??[]).join('\n'),true);};
  const technical=(root,text)=>{const d=el('details');d.dataset.ppTechnical='true';d.append(el('summary','Source identity (advanced)'),el('p',text));root.append(d);};
  const readIds=x=>x.value.split(/[\s,]+/).filter(Boolean);
+ const displaySection=n=>n==='Story'?'Outline':n==='Lookbook'?'Style':n;
  const sourceLines=()=>[...(selected.workspace.pages??[]),...(selected.workspace.unpagedPassages??[])];
  function sourceDisplay(root){
   const details=el('details'),summary=el('summary','Read exact original screenplay (unchanged)'),pre=el('pre',sourceLines().map(p=>p.text).join('\n\n'));pre.className='readable';details.append(summary,pre);root.append(details);
@@ -294,11 +296,11 @@ export function installSeparateWorkspace(api,sections,mapFactory,books,castingDr
    if(name==='Screenplay')sourceDisplay(root);
    if(['Lookbook','World'].includes(name))showFormGallery(fields,name,state,()=>!dirty);
    let editRoot=fields;if(['Lookbook','World'].includes(name)){editRoot=el('details');editRoot.append(el('summary','Edit '+name+' notes'));fields.append(editRoot);}
-   const x=labelInput(editRoot,name==='Screenplay'?'Separate working screenplay proposal — original remains immutable':name+' development notes',state?.text??(name==='Screenplay'?sourceLines().map(p=>p.text).join('\n\n'):''));x.rows=name==='Screenplay'?20:10;
+   const x=labelInput(editRoot,name==='Screenplay'?'Separate working screenplay proposal — original remains immutable':displaySection(name)+' development notes',state?.text??(name==='Screenplay'?sourceLines().map(p=>p.text).join('\n\n'):''));x.rows=name==='Screenplay'?20:10;
    build=()=>({text:x.value,evidenceIds:readIds(contentIds)});
    applyProposal=value=>{x.value=value.text;contentIds.value=value.evidenceIds.join('\n');x.dispatchEvent(new Event('input',{bubbles:true}));};
   }
-  if(['Story','Structure','Bible','Storyboard'].includes(name))askElara(form,name,s,build,applyProposal);
+  if(['Story','Structure','Storyboard'].includes(name))askElara(form,name,s,build,applyProposal);
   const save=button('Save draft for review',()=>mutation(name,'stage',build()));save.dataset.busyButton='true';form.append(save);
   if(s.content){
    const footer=el('div'),check=el('input'),l=el('label','I approve the current exact saved section, not unsaved edits.');check.type='checkbox';check.dataset.separateConfirm='true';l.append(check);
@@ -334,22 +336,56 @@ export function installSeparateWorkspace(api,sections,mapFactory,books,castingDr
   }
   throw Error('Related lesson unavailable');
  }
+ // #335: projections of the verified current workspace, never new persisted records.
+ function sharedBeatMap(root){
+  const card=el('details');card.className='card pp-shared-beats';card.open=route==='Story';card.append(el('summary','Shared beat map'),el('p','Current saved Structure and Treatment evidence. These are the same records in all three views; draft proposals are not established screenplay beats.'));
+  const structure=selected.creative.sections.Structure,treatment=selected.creative.sections.Treatment;
+  card.append(el('h3','Structure · revision '+structure.revision+' · '+structure.status),el('p',structure.content?.text||'No structure notes saved.'));
+  card.append(el('h3','Treatment · revision '+treatment.revision+' · '+treatment.status));
+  if(treatment.content?.rows?.length){for(const r of treatment.content.rows){const row=el('article');row.append(el('strong',r.locator),el('p',r.change));card.append(row);}}else card.append(el('p','No page or scene-linked treatment entries saved.'));
+  const scenes=sourceLines().filter(p=>p.type==='scene-heading');const original=el('details');original.append(el('summary','Original screenplay scene sequence ('+scenes.length+')'));
+  if(scenes.length)for(const p of scenes)original.append(el('p',p.text));else original.append(el('p','No separately identified scene headings in source.'));
+  card.append(original,button('Open Structure',()=>show('Structure')),button('Open Treatment',()=>show('Treatment')));root.append(card);
+ }
+ function compiledBible(root){
+  root.append(el('h2','Production Bible'),el('p','Compiled from the current verified saved workspace. Review source sections and their revision status; viewing this reference does not save, approve, export or publish anything.'));
+  const list=['Story','Structure','Treatment','Screenplay','Lookbook','Characters','Wardrobe','World','Storyboard','Bible'];
+  for(const name of list){
+   const record=selected.creative.sections[name],content=record.content,label=name==='Bible'?'Existing Bible notes':displaySection(name);
+   const part=el('details');part.className='card pp-bible-part';part.append(el('summary',label+' · revision '+record.revision+' · '+record.status));
+   if(!content)part.append(el('p','No saved material for this section.'));
+   else{
+    if(content.text!==undefined)part.append(el('p',content.text));
+    if(content.rows)for(const r of content.rows)part.append(el('h3',r.locator),el('p',r.change));
+    if(content.profiles)for(const r of content.profiles){part.append(el('h3',r.name));for(const [title,key] of [['Age','age'],['Description','description'],['Backstory','backstory'],['Relationships','relationships'],['Motivation','motivation'],['Voice','voice']])if(r[key])part.append(el('p',title+': '+r[key]));}
+    if(content.looks)for(const r of content.looks){const role=selected.creative.sections.Characters.content?.profiles?.find(c=>c.id===r.characterId);part.append(el('h3',role?.name||'Saved character-linked wardrobe'),el('p',r.description));if(r.variants)part.append(el('p','Variants: '+r.variants));if(r.props)part.append(el('p','Props: '+r.props));}
+    const evidence=el('details');evidence.append(el('summary','Source evidence ('+(content.evidenceIds?.length??0)+')'));const source=new Map(sourceLines().map(p=>[p.id,p.text]));for(const id of content.evidenceIds??[]){if(source.has(id))evidence.append(el('blockquote',source.get(id)));}part.append(evidence);reviewSnapshot(part,record);
+   }
+   if(name!=='Bible')part.append(button('Open '+label,()=>show(name)));
+   root.append(part);
+  }
+  sourceDisplay(root);
+  const old=el('details');old.className='pp-bible-notes';old.append(el('summary','Manage existing Bible notes (optional)'));formSection(old,'Bible',selected.creative.sections.Bible);root.append(old);
+  root.append(el('p','Artwork, motion, audio, locks and delivery are separate verified assets; this compiled text does not establish their approval or readiness.'));
+ }
  function render(){
   if(!selected||!showing)return;
   resetDesignImages();
-  const head=el('div'),headline=el('h1',selected.story.title+' · '+(route==='ControlApprovals'?'Approvals':route==='ControlAudit'?'Audit':route==='ScratchVoices'?'Casting':route==='StoryMap'?'Storyboard':route==='Lookbook'?'Style':route));
+  const head=el('div'),headline=el('h1',selected.story.title+' · '+(route==='ControlApprovals'?'Approvals':route==='ControlAudit'?'Audit':route==='ScratchVoices'?'Casting':route==='StoryMap'?'Storyboard':displaySection(route)));
   const banner=el('p','Independent new-story workspace · Original screenplay unchanged · Workspace revision '+selected.creative.revision);
   const state=el('p',status);state.dataset.separateStatus='';state.setAttribute('role','status');
   head.append(headline,banner,...(!route.startsWith('Control')?[statusIndicator(route)]:[]),state,button('Refresh saved workspace',refresh),button('Return to Library',()=>api.library()),button('Leave separate story',()=>{clear();api.library()}));
   const root=el('section');screen.replaceChildren(head,root);
   if(route==='StoryMap'){
-   map=mapFactory(books,{current:snapshot,select:mapSelect,render,lesson});root.innerHTML=map.render(snapshot(),mapScope);map.mount(root,snapshot(),mapScope);root.prepend(button("Open shot planning",()=>show("Storyboard")));const reviews=el('section');reviews.className='card';const pending=sections.filter(n=>sectionState(n).color==='yellow');const blocked=sections.filter(n=>sectionState(n).color==='red');if(pending.length){reviews.append(el('h2','Ready for review'));for(const n of pending){const item=button(n+' · revision '+selected.creative.sections[n].revision,()=>{show(n);const card=screen.querySelector('[data-pp-review-card]');if(card){if(card.parentElement.tagName==='DETAILS')card.parentElement.open=true;card.querySelector('h2')?.focus();}});item.title=sectionState(n).label;reviews.append(item);}}if(blocked.length){const more=el('details');more.append(el('summary','Needs work ('+blocked.length+')'));for(const n of blocked)more.append(button(n+' · '+sectionState(n).label,()=>show(n)));reviews.append(more);}if(pending.length||blocked.length)root.prepend(reviews);
+   map=mapFactory(books,{current:snapshot,select:mapSelect,render,lesson});root.innerHTML=map.render(snapshot(),mapScope);map.mount(root,snapshot(),mapScope);root.prepend(button("Open shot planning",()=>show("Storyboard")));const reviews=el('section');reviews.className='card';const pending=sections.filter(n=>sectionState(n).color==='yellow');const blocked=sections.filter(n=>sectionState(n).color==='red');if(pending.length){reviews.append(el('h2','Ready for review'));for(const n of pending){const item=button(displaySection(n)+' · revision '+selected.creative.sections[n].revision,()=>{show(n);const card=screen.querySelector('[data-pp-review-card]');if(card){if(card.parentElement.tagName==='DETAILS')card.parentElement.open=true;card.querySelector('h2')?.focus();}});item.title=sectionState(n).label;reviews.append(item);}}if(blocked.length){const more=el('details');more.append(el('summary','Needs work ('+blocked.length+')'));for(const n of blocked)more.append(button(displaySection(n)+' · '+sectionState(n).label,()=>show(n)));reviews.append(more);}if(pending.length||blocked.length)root.prepend(reviews);
   }else if(route==='ControlApprovals'||route==='ControlAudit'){
    root.append(el('h2','Current creative section evidence'));
-   for(const name of ['Story','Bible','Structure',...sections.filter(n=>!['Story','Bible','Structure'].includes(n))]){const s=selected.creative.sections[name],v=sectionState(name),b=button((name==='Lookbook'?'Style':name)+' · '+v.label+(s.revision?' · revision '+s.revision:''),()=>show(name));root.append(b);}
+   for(const name of ['Story','Structure',...sections.filter(n=>!['Story','Structure','Bible'].includes(n)),'Bible']){const s=selected.creative.sections[name],v=sectionState(name),b=button(displaySection(name)+' · '+v.label+(s.revision?' · revision '+s.revision:''),()=>show(name));root.append(b);}
    root.append(el('p','Media, locks, rendering and delivery are not qualified by these creative approvals.'));if(route==='ControlAudit')root.append(el('p','Agent/run oversight: no verified run inventory available in this host.'),button('Open Library version evidence',()=>api.library()));
+  }else if(route==='Bible'){
+   compiledBible(root);
   }else if(sections.includes(route)){
-   const s=selected.creative.sections[route];root.append(el('p','Section revision '+s.revision));reviewSnapshot(root,s);formSection(root,route,s);
+   const s=selected.creative.sections[route];root.append(el('p','Section revision '+s.revision));if(['Story','Structure','Treatment'].includes(route)) sharedBeatMap(root);reviewSnapshot(root,s);formSection(root,route,s);
   }else if(['ScratchVoices','Voices'].includes(route)){
    const casting=route==='ScratchVoices',profiles=selected.creative.sections.Characters.content?.profiles??[];
    if(!profiles.length){root.append(el('p','Save character profiles first.'),button('Open Characters',()=>show('Characters')));return;}
