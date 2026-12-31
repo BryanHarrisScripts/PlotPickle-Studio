@@ -18,17 +18,20 @@ export function packControlGraph(projected){
  const dict=[],indexes=new Map(),none=65535,absent=65534;
  const intern=value=>{if(value===undefined)return none;if(!indexes.has(value)){if(dict.length>=absent)throw Error('Graph dictionary exceeds compact format');indexes.set(value,dict.length);dict.push(value)}return indexes.get(value)};
  const fields=['id','type','title','number','act','state','status'];
- const encode=rows=>{let bytes='';for(const row of rows)for(const n of row)bytes+=String.fromCharCode(n>>>8,n&255);return btoa(bytes)};
- const nodes=encode(projected.nodes.map(n=>[...fields.map(k=>intern(n[k])),...(n.source?[intern(n.source.path),intern(n.source.locator),intern(n.source.sha256)]:[absent,absent,absent])]));
- const edges=encode(projected.edges.map(e=>['from','to','type','status'].map(k=>intern(e[k]))));
- const sources=encode(Object.entries(projected.sources).map(([k,v])=>[intern(k),intern(v.sha256),intern(v.url)]));
- return {schema:projected.schema,commit:projected.commit,coverage:projected.coverage,books:projected.books,nodes,edges,sources,dict};
+ const nodes=projected.nodes.map(n=>[...fields.map(k=>intern(n[k])),...(n.source?[intern(n.source.path),intern(n.source.locator),intern(n.source.sha256)]:[absent,absent,absent])]);
+ const edges=projected.edges.map(e=>['from','to','type','status'].map(k=>intern(e[k])));
+ const sources=Object.entries(projected.sources).map(([k,v])=>[intern(k),intern(v.sha256),intern(v.url)]);
+ const width=Math.max(8,Math.ceil(Math.log2(dict.length+2))),mask=(1<<width)-1;
+ const encode=rows=>{let bytes='',acc=0,bits=0;for(const row of rows)for(const n of row){acc=(acc<<width)|(n===none?mask:n===absent?mask-1:n);bits+=width;while(bits>=8){bits-=8;bytes+=String.fromCharCode((acc>>>bits)&255);}}if(bits)bytes+=String.fromCharCode((acc<<(8-bits))&255);return btoa(bytes)};
+ return {schema:projected.schema,commit:projected.commit,coverage:projected.coverage,books:projected.books,width,nodes:encode(nodes),edges:encode(edges),sources:encode(sources),dict};
 }
 export function unpackControlGraph(packed){
  const get=i=>i===65535?undefined:packed.dict[i];
  const fields=['id','type','title','number','act','state','status'];
  const decode=(keys,row)=>Object.fromEntries(keys.map((k,i)=>[k,get(row[i])]).filter(([,v])=>v!==undefined));
- const rows=(str,width)=>{const b=atob(str),out=[];if(b.length%(width*2))throw Error('Malformed graph data');for(let i=0;i<b.length;i+=width*2){const row=[];for(let j=0;j<width*2;j+=2)row.push((b.charCodeAt(i+j)<<8)|b.charCodeAt(i+j+1));out.push(row)}return out};
+ const width=packed.width??16,mask=(1<<width)-1;
+ if(!Number.isInteger(width)||width<8||width>16||packed.dict.length>mask-1)throw Error('Malformed graph dictionary');
+ const rows=(str,columns)=>{const b=atob(str),out=[];let acc=0,bits=0,row=[];for(let i=0;i<b.length;i++){acc=(acc<<8)|b.charCodeAt(i);bits+=8;while(bits>=width){bits-=width;const x=(acc>>>bits)&mask;row.push(x===mask?65535:x===mask-1?65534:x);if(row.length===columns){out.push(row);row=[];}}}if(row.length||(bits&&(acc&((1<<bits)-1))))throw Error('Malformed graph data');return out};
  return {schema:packed.schema,commit:packed.commit,coverage:packed.coverage,books:packed.books,
   nodes:rows(packed.nodes,10).map(n=>({...decode(fields,n),...(n[7]===65534?{}:{source:decode(['path','locator','sha256'],n.slice(7))})})),
   edges:rows(packed.edges,4).map(e=>decode(['from','to','type','status'],e)),
