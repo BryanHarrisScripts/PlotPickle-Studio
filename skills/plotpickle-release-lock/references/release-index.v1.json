@@ -1,6 +1,6 @@
 {
   "schema": "plotpickle.engineering.release-index.v1",
-  "currentVersion": "3.1.29",
+  "currentVersion": "3.1.30",
   "storagePolicy": {
     "customArchivesPerRelease": 0,
     "bundlePrivateProjectAssets": false,
@@ -4196,6 +4196,89 @@
         }
       },
       "recordDigest": "25f86ca867591ce21de44a1444ba6b53bc785e178606cd459bffaca118a6c201"
+    },
+    {
+      "surfaceLockRefs": [
+        "PP-SKIN-V2-HOME-LOCK-2026-12-11-02",
+        "PP-SKIN-V1-STORYBOARD-APPROVAL-2026-11-09-01"
+      ],
+      "patternRefs": [
+        "skills/plotpickle-release-lock/references/system-health.md",
+        "skills/plotpickle-skin-v1/SKILL.md",
+        "skills/plotpickle-studio/references/native-studio-v3.md",
+        "skills/plotpickle-studio-design/references/loaded-story-design.md",
+        "web-components/native-studio/story-intake.mjs",
+        "web-components/native-studio/library-display-preferences.mjs",
+        "web-components/native-studio/studio-design-overlay.mjs",
+        "web-components/native-studio/integrated-learn-overlay.mjs",
+        "web-components/native-studio/learn-action.mjs",
+        "web-components/native-studio/knowledge-retrieval.mjs",
+        "web-components/native-studio/control-shell.mjs",
+        "web-components/native-studio/persistent-navigation.mjs",
+        "web-components/native-studio/control-graph.mjs",
+        "web-components/native-studio/screenplay-scoreboard.mjs",
+        "web-components/native-studio/screenplay-scoreboard-data.mjs",
+        "web-components/native-studio/native-sound-handoff.mjs",
+        "scripts/stage_chatgpt_sound_252.py",
+        "web-components/native-studio/knowledge-data.mjs",
+        "skills/plotpickle-creative/references/overnight-benchmark-2026-12-30.md",
+        "scripts/test_overnight_benchmark_20261230.mjs",
+        "web-components/native-studio/isolated-workspace-panel.mjs",
+        "web-components/native-studio/isolated-workspace-record.mjs",
+        "web-components/native-studio/wardrobe-native-overlay.mjs",
+        "scripts/test_workspace_gallery_322325_browser.py",
+        "web-components/native-studio/separate-voice-auditions.mjs",
+        "docs/developer-briefs/character-voice-casting-330.md",
+        "scripts/test_voice_330_browser.py",
+        "web-components/native-studio/storymap.mjs",
+        "config/surface-navigation.v2.json",
+        "docs/developer-briefs/casting-voices-332.md",
+        "scripts/test_navigation_332_browser.py",
+        "scripts/test_host_31130.mjs"
+      ],
+      "inventionRefs": [],
+      "patentFilingRefs": [],
+      "version": "3.1.30",
+      "state": "LOCKED",
+      "checks": {
+        "unit": true,
+        "integration": true,
+        "preservation": true
+      },
+      "sourceFingerprint": "7db551b49693d34f4dc92acea8398578387fc9c6c7658e8ba22712364ae63bdf",
+      "testedPanelSha256": "283bf0f08b9d111178480a553639d22d840f306a60debbc1d1280a2e0659197e",
+      "change": "#332: consolidated owner-approved navigation, Storyboard and current Library Versions, exact status and unsaved navigation drafts, relocated planned QC, simulated Live Read and original shared Graph, Casting preparation/audition/approval and approved-only Edit Voices. Strict single-object or array original receipt verification, prior approved take retained until explicit replacement. No original project/source edits or new provider.",
+      "ownerReleaseApproval": true,
+      "rollbackRef": "Exact immutable public v3.1.29-preview.1 four readback-verified assets; prior installed 3.1.29 and verified hosted Studio/marketing 3.1.29 retained as rollback targets. Stable 3.0.0 unchanged.",
+      "deploymentVerified": false,
+      "evidence": "Owner explicitly selected release approval (option 0) Dec 30 2026 at 19:35 ET after checks. Exact tested source 92ccfedf27385b08ec11eed37aa53cedc8d61faf; runtime candidate 757759cfac87585059742888d33e2ca72a4596b0. 290 native/host/curriculum automated tests, 39 clean-kit tests, 30 Python verification suites/checks, 2 Library host and 3 cold-read tests passed. Local integrated navigation and casting browser acceptance at desktop and narrow simulated widths. Signed-in isolated fictional hosted QA attached a genuine compatible single-object receipt and reopened 9.2-second audition at workspace revision 9 with prior 23.8-second approved take retained, explicitly approved the replacement at revision 10, and reopened approved-only Edit playback. Final readiness readback verified one of one. Original historical recovery fence, source fingerprints, 51 skills, 116 lessons, 17 topics, 84 studies, 340 catalogue records and graph preserved. Independent-account installation, physical device acceptance, stock provider identity, dialogue fidelity, production deployment and final export remain separate and unverified.",
+      "acceptance": {
+        "browser": {
+          "status": "Unverified",
+          "expected": "3.1.30 production browser reads exact owner-approved navigation and approved-only casting playback after release."
+        },
+        "desktop": {
+          "status": "Unverified",
+          "expected": "3.1.30 installed native app; exact private source/role assignment and one verified player."
+        },
+        "mobile": {
+          "status": "Unverified",
+          "expected": "Responsive navigation, casting and Edit; physical device separately verified."
+        },
+        "learn": {
+          "status": "Unverified",
+          "expected": "Preserve 84 studies, 116 lessons, 51 skills, 17 topics, 340 catalogue records and graph."
+        },
+        "distribution": {
+          "status": "Unverified",
+          "expected": "Merged exact source, immutable public tag, four readback-verified downloads, website and README."
+        },
+        "identity": {
+          "status": "Unverified",
+          "expected": "Same owner-approved app audience and source isolation; preserve original PPF, historical fence, private receipt and sample bytes outside package."
+        }
+      },
+      "recordDigest": "9fd2fa0f231c23292e3bd199d2db7e29bba91d0660b3e064e29701b6b743df39"
     }
   ]
 }
