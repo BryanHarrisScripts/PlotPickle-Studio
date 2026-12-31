@@ -79,3 +79,6 @@ For the updated native gallery, Wardrobe and source-scoped unsent sound prompts,
 
 ### 3.1.30 approved interface amendment
 Use the current native-studio-v3.md navigation contract for the creator-approved #332 hierarchy and Casting/Edit Voices division. Existing Home shortcuts, source aliases and creator safeguards are retained; rail labels supersede older described groups.
+
+### 3.1.31 approved interface amendment
+Use the current native-studio-v3.md #335 navigation contract: Outline preserves the Story record and shared beat evidence, Bible compiles existing source-backed records in Share, Posters moves to Assets. Never duplicate or invent source records or approve on navigation. The former Control Delivery Export is a legacy alias for existing Share Export.

@@ -39,7 +39,14 @@ class SurfaceNavigationTest(unittest.TestCase):
         sitemap = sitemaps[0]
         self.assertEqual(re.findall(r"│   [├└]── [0-9]+\. (.+?) · ", sitemap),
                          [card["label"] for card in contract["cards"]])
-        if "navAmendment332" in contract:
+        if contract.get("navAmendment332", {}).get("displayAliases", {}).get("Story")=="Outline":
+            expected={"Create":"Outline, Structure, Treatment, Screenplay","Design":"Style, Characters, Wardrobe, World","Assets":"Casting, Motion, Foley, Music, Posters","Edit":"Editor, Voices","Quality Control":"Shots, Camera, Grade, AudioMix","Share":"Bible, Pitch, Export"}
+            self.assertEqual(dict(re.findall(r"│   [├└]── (Create|Design|Assets|Edit|Quality Control|Share): (.+)", sitemap)), expected)
+            self.assertIn("Delivery: Rights, Provenance, Captions, Credits",sitemap)
+            self.assertEqual(contract["navAmendment332"]["controlGroups"]["Delivery"],["Rights","Provenance","Captions","Credits"])
+            self.assertIn("Studio rail · Home, Elara, Learn, Library, Plugins, Reports", sitemap)
+            self.assertEqual(contract["navAmendment332"]["workspaceStandalone"],"StoryMap")
+        elif "navAmendment332" in contract:
             expected = {
                 "Create": "Story, Bible, Structure, Treatment, Screenplay",
                 "Design": "Style, Characters, Wardrobe, World",
