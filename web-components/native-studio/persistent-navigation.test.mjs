@@ -52,3 +52,12 @@ test('305 integrated native rail shares existing icon geometry and compact respo
  assert.match(html,/"Audit":"M9 3h6v3H9z/);
  assert.match(html,/b\.replaceChildren\(svg,text\('span',title\)\)/);
 });
+
+ test('3.1.32 labels are distinct while the existing sidebar IDs stay stable',()=>{
+ const first=html.slice(html.indexOf('<nav id="nav"'),html.indexOf('</nav></aside>'));
+ assert.match(first,/data-pp-nav-group="Control"[^>]*><span>Oversight<small/);
+ assert.match(html,/ir\(e==="Quality Control"\?"Control":e\)/);
+ assert.deepEqual(studioDesignGroups.find(([g])=>g==='Quality Control')[1],['ControlShots','ControlCamera','ControlGrade','ControlAudioMix']);
+ assert.match(html,/Workspace \/ Control/);
+ assert.match(html,/aria-label="Oversight"/);
+ });

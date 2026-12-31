@@ -61,6 +61,8 @@ Studio also updates dialogue and long-form coaching, portable continuity checkpo
 
 **3.1.31 creator workflow.** Resume a saved story directly into Storyboard, the original interactive four-act blueprint. Shot planning remains available in that view; Create contains Outline (the original Story record), Structure, Treatment and Screenplay. Outline shares the existing saved beat evidence, without a second beat database. Design is unchanged; Assets includes Casting, Motion, Foley, Music and Posters. Share includes the compiled source-backed Bible with preserved historic notes, Pitch and Export. Control offers Audit, Live Read and Graph above Production, Continuity and Delivery (Rights, Provenance, Captions, Credits). Former Control Export maps to Share Export. Library offers verified current version evidence. Follow exact pending review sections and expandable evidence. Source-scoped separate Design galleries accept and reopen verified original images. Direct Ask Elara still requires host-advertised native sampling; current ChatGPT host does not advertise it.
 
+**3.1.32 private label-only candidate (#337):** the Workspace Quality Control heading becomes Control; top-level Control becomes Oversight. Routes, data and actions remain unchanged. Published 3.1.31 and existing download links remain current until separate verified release.
+
 **PlotPickle Studio 3.1.31** is the current service version. Use the authorized native app in ChatGPT. The [website](https://plotpickle.com/) offers the published files. Installing a portable package does not upgrade the remote service.
 
 The [developer preview](#public-downloads) retains cinematic shot and sequence review and **Motion → Revise clip**, which prepares an editable prompt. You choose whether to send it. Downloading a ZIP does not update your existing private installation.
@@ -112,9 +114,9 @@ PLOTPICKLE STUDIO · CHATGPT + ELARA
 │   ├── Design: Style, Characters, Wardrobe, World
 │   ├── Assets: Casting, Motion, Foley, Music, Posters
 │   ├── Edit: Editor, Voices
-│   ├── Quality Control: Shots, Camera, Grade, AudioMix
+│   ├── Control: Shots, Camera, Grade, AudioMix
 │   └── Share: Bible, Pitch, Export
-├── Control · Audit, Live Read, Graph, Production, Continuity, Delivery
+├── Oversight · Audit, Live Read, Graph, Production, Continuity, Delivery
 │   ├── Delivery: Rights, Provenance, Captions, Credits
 │   └── Other unsupported production and Quality Control actions remain planned
 └── Elara · the native ChatGPT conversation alongside the workspace

@@ -119,26 +119,27 @@ export function installControl(groups,labels,busy,mountGraph,icons,mountReaders,
    if(!screen.querySelector('[data-control-graph-host]')){
     if(graphDispose)graphDispose();
     const host=text('div','');host.dataset.controlGraphHost='';
-    screen.replaceChildren(text('p',workQuality(route)?'Workspace / Quality Control':'Control'),text('h1',title),text('p',label),context(),text('p',purpose),text('strong','Available — source-linked graph'),text('p',details),text('p',boundary),host);
+    screen.replaceChildren(text('p',workQuality(route)?'Workspace / Control':'Oversight'),text('h1',title),text('p',label),context(),text('p',purpose),text('strong','Available — source-linked graph'),text('p',details),text('p',boundary),host);
     graphDispose=mountGraph(host);
    }else{const node=screen.querySelector('[data-pp-control-context]');if(node)node.textContent=status();}
   }else if(route==='ControlAgents'&&typeof mountReaders==='function'){
    if(graphDispose){graphDispose();graphDispose=null}
    if(!screen.querySelector('[data-control-reader-host]')){
     const host=text('div','');host.dataset.controlReaderHost='';
-    screen.replaceChildren(text('p',workQuality(route)?'Workspace / Quality Control':'Control'),text('h1',title),text('p',label),context(),text('p',purpose),text('strong','Available - Readers Panel'),host,text('p','Reader lenses are simulated perspectives, not actual people or representative audience predictions.'),text('p',boundary));
+    screen.replaceChildren(text('p',workQuality(route)?'Workspace / Control':'Oversight'),text('h1',title),text('p',label),context(),text('p',purpose),text('strong','Available - Readers Panel'),host,text('p','Reader lenses are simulated perspectives, not actual people or representative audience predictions.'),text('p',boundary));
     mountReaders(host);
    }else{const node=screen.querySelector('[data-pp-control-context]');if(node)node.textContent=status();}
   }else if(route==='ControlAudit'){
    if(graphDispose){graphDispose();graphDispose=null;}
-   const pin=api.active?.(),counts=api.overview?.();screen.replaceChildren(text('p','Control'),text('h1','Audit'),context(),text('p',pin?'Exact selected story context; no automated audit or agent jobs were run.':'Select a verified story to review readiness.'),text('p','Agent/run oversight: no verified run inventory available in this host.'));
+   const pin=api.active?.(),counts=api.overview?.();screen.replaceChildren(text('p','Oversight'),text('h1','Audit'),context(),text('p',pin?'Exact selected story context; no automated audit or agent jobs were run.':'Select a verified story to review readiness.'),text('p','Agent/run oversight: no verified run inventory available in this host.'));
    if(pin&&counts&&typeof counts==='object'){const list=text('div','');for(const [k,v] of Object.entries(counts))if(Number.isSafeInteger(v)&&v>=0)list.append(text('p',k.replace(/([a-z])([A-Z])/g,'$1 $2')+': '+v));screen.append(list);}
    screen.append(goto('Open Storyboard',()=>api.workspace?.('StoryMap')),goto('Open Library versions',()=>api.library?.(),'Studio'),text('p','Planned production coordination: '+details),text('p',boundary));
   }else{
    if(graphDispose){graphDispose();graphDispose=null}
-   screen.replaceChildren(text('p',workQuality(route)?'Workspace / Quality Control':'Control'),text('h1',title),text('p',label),context(),text('p',purpose),text('strong','Planned — not yet available.'),text('h2','What this view will show'),text('p',details),text('p',boundary));if(workQuality(route))screen.append(goto('Open Editor',()=>api.workspace?.('Editor')),goto('Open Storyboard',()=>api.workspace?.('StoryMap')));if(route==='ControlExport')screen.append(goto('Open Workspace Export',()=>api.workspace?.('Export')));
+   screen.replaceChildren(text('p',workQuality(route)?'Workspace / Control':'Oversight'),text('h1',title),text('p',label),context(),text('p',purpose),text('strong','Planned — not yet available.'),text('h2','What this view will show'),text('p',details),text('p',boundary));if(workQuality(route))screen.append(goto('Open Editor',()=>api.workspace?.('Editor')),goto('Open Storyboard',()=>api.workspace?.('StoryMap')));if(route==='ControlExport')screen.append(goto('Open Workspace Export',()=>api.workspace?.('Export')));
   }
   screen.dataset.route=route;
+  screen.setAttribute('aria-label',workQuality(route)?'Workspace Control':'Oversight');
   for(const [id,b] of buttons)b.setAttribute('aria-current',String(id===route));
   mark();if(focus)screen.focus();
  }

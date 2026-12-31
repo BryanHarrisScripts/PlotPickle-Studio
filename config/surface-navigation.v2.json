@@ -192,5 +192,14 @@
     "libraryVersions": "ControlVersions",
     "hiddenLegacyWorkspaceAlias": "Storyboard",
     "homeStoryboardCard": "Existing shortcut to Workspace StoryMap or Library selection; no duplicate Studio rail entry"
+  },
+  "navLabelAmendment337": {
+    "topLevel": {
+      "Control": "Oversight"
+    },
+    "workspaceGroups": {
+      "Quality Control": "Control"
+    },
+    "stableInternalIdsPreserved": true
   }
 }
