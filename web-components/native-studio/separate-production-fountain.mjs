@@ -80,7 +80,7 @@ function parseFdx(fdx){
  take(/^<TitlePage\s*>/);space();take(/^<Content\s*>/);space();
  const titlePage=[];
  for(let i=0;i<5;i++){
-  take(/^<Paragraph\s+Type="General"\s+Alignment="Center"\s*>/);
+  take(/^<Paragraph\s+(?:Type="General"\s+Alignment="Center"|Alignment="Center"\s+Type="General")\s*>/);
   titlePage.push(readText());
  }
  take(/^<\/Content\s*>/);space();take(/^<\/TitlePage\s*>/);space();take(/^<\/FinalDraft\s*>/);space();
