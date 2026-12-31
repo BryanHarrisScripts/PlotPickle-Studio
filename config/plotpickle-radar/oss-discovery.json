@@ -13,7 +13,7 @@
           "id": "topic-1",
           "label": "Story craft",
           "queries": [
-            "\"story structure\" is:public in:name,description,readme"
+            "\"dramatic dialogue\" is:public in:name,description,readme"
           ]
         },
         {
@@ -27,7 +27,7 @@
           "id": "topic-3",
           "label": "Creative exercises",
           "queries": [
-            "\"writing prompts\" is:public in:name,description,readme"
+            "\"screenplay case study\" is:public in:name,description,readme"
           ]
         },
         {
@@ -48,7 +48,7 @@
           "id": "topic-6",
           "label": "Creative criticism",
           "queries": [
-            "\"writing feedback\" is:public in:name,description,readme"
+            "\"screenplay critique\" is:public in:name,description,readme"
           ]
         }
       ]
@@ -63,21 +63,21 @@
           "id": "topic-1",
           "label": "Ideas",
           "queries": [
-            "\"story generator\" is:public in:name,description,readme"
+            "\"dialogue subtext\" is:public in:name,description,readme"
           ]
         },
         {
           "id": "topic-2",
           "label": "Stories",
           "queries": [
-            "\"fiction writing\" is:public in:name,description,readme"
+            "\"dialogue analysis\" is:public in:name,description,readme"
           ]
         },
         {
           "id": "topic-3",
           "label": "Characters",
           "queries": [
-            "\"character creator\" is:public in:name,description,readme"
+            "\"character continuity\" is:public in:name,description,readme"
           ]
         },
         {
@@ -113,7 +113,7 @@
           "id": "topic-1",
           "label": "Storyboards",
           "queries": [
-            "storyboard is:public"
+            "\"shot continuity\" is:public in:name,description,readme"
           ]
         },
         {
@@ -134,14 +134,14 @@
           "id": "topic-4",
           "label": "Editing",
           "queries": [
-            "video editing is:public"
+            "\"frame accurate editing\" is:public in:name,description,readme"
           ]
         },
         {
           "id": "topic-5",
           "label": "Sound & music",
           "queries": [
-            "film sound design is:public"
+            "\"audio video sync\" is:public in:name,description,readme"
           ]
         },
         {
@@ -170,7 +170,7 @@
           "id": "topic-2",
           "label": "ChatGPT plugin and app architecture",
           "queries": [
-            "chatgpt apps is:public"
+            "\"editable structured output\" is:public in:name,description,readme"
           ]
         },
         {
@@ -191,21 +191,21 @@
           "id": "topic-5",
           "label": "Context, memory and knowledge graphs",
           "queries": [
-            "context engineering is:public"
+            "\"media provenance\" is:public in:name,description,readme"
           ]
         },
         {
           "id": "topic-6",
           "label": "Generative UI and interaction",
           "queries": [
-            "generative UI is:public"
+            "\"structured field population\" is:public in:name,description,readme"
           ]
         },
         {
           "id": "topic-7",
           "label": "Multimodal creative workflows",
           "queries": [
-            "multimodal storytelling is:public"
+            "\"speaker consistency\" is:public in:name,description,readme"
           ]
         },
         {
@@ -275,7 +275,7 @@
           "id": "topic-17",
           "label": "Reasoning, planning and evaluation",
           "queries": [
-            "agent reasoning is:public"
+            "\"independent reader critique\" is:public in:name,description,readme"
           ]
         },
         {
@@ -418,7 +418,10 @@
           "dramaturgy",
           "story structure",
           "screenwriting tutorial",
-          "storytelling guide"
+          "storytelling guide",
+          "dramatic dialogue",
+          "dialogue subtext",
+          "listener agency"
         ],
         "laneIds": [
           "learn-education"
@@ -455,7 +458,8 @@
           "storytelling exercises",
           "writing prompts",
           "creative writing prompts",
-          "writing exercises"
+          "writing exercises",
+          "screenplay case study"
         ],
         "laneIds": [
           "learn-education"
@@ -471,7 +475,8 @@
         "phrases": [
           "story analysis",
           "narrative analysis",
-          "screenplay analysis"
+          "screenplay analysis",
+          "dialogue analysis"
         ],
         "laneIds": [
           "learn-education"
@@ -506,7 +511,10 @@
           "creative feedback",
           "reader response",
           "writing feedback",
-          "story critique"
+          "story critique",
+          "screenplay critique",
+          "independent reader critique",
+          "blind reader feedback"
         ],
         "laneIds": [
           "learn-education"
@@ -523,7 +531,8 @@
           "story ideation",
           "creative brainstorming",
           "story ideas",
-          "story generator"
+          "story generator",
+          "dialogue subtext"
         ],
         "laneIds": [
           "writer-craft"
@@ -540,7 +549,8 @@
           "storytelling",
           "story structure",
           "fiction writing",
-          "story editor"
+          "story editor",
+          "dialogue analysis"
         ],
         "laneIds": [
           "writer-craft"
@@ -558,7 +568,9 @@
           "character arcs",
           "character motivation",
           "character creator",
-          "character sheets"
+          "character sheets",
+          "character continuity",
+          "character reference consistency"
         ],
         "laneIds": [
           "writer-craft"
@@ -626,7 +638,11 @@
         "phrases": [
           "storyboard",
           "shot planning",
-          "shot list"
+          "shot list",
+          "shot continuity",
+          "scene continuity",
+          "continuity checking",
+          "sequence continuity"
         ],
         "laneIds": [
           "visual-story"
@@ -674,7 +690,10 @@
         "phrases": [
           "video editing",
           "film editing",
-          "video timeline"
+          "video timeline",
+          "timeline continuity",
+          "frame accurate editing",
+          "long form film"
         ],
         "laneIds": [
           "visual-story"
@@ -690,7 +709,16 @@
         "phrases": [
           "film sound design",
           "film scoring",
-          "foley"
+          "foley",
+          "audio video sync",
+          "dialogue transcription alignment",
+          "word error rate",
+          "speech alignment",
+          "speaker consistency",
+          "voice consistency",
+          "audio synchronization",
+          "audio export validation",
+          "audio fidelity"
         ],
         "laneIds": [
           "visual-story"
@@ -736,7 +764,9 @@
         "id": "radar-topic-20",
         "phrases": [
           "chatgpt apps",
-          "chatgpt plugin"
+          "chatgpt plugin",
+          "editable structured output",
+          "reviewable draft"
         ],
         "laneIds": [
           "ai-architecture"
@@ -782,7 +812,12 @@
         "phrases": [
           "context engineering",
           "agent memory",
-          "knowledge graph"
+          "knowledge graph",
+          "media provenance",
+          "asset binding",
+          "asset versioning",
+          "image asset linking",
+          "reference image management"
         ],
         "laneIds": [
           "ai-architecture"
@@ -797,7 +832,12 @@
         "id": "radar-topic-24",
         "phrases": [
           "generative UI",
-          "agent UI"
+          "agent UI",
+          "structured field population",
+          "schema validated editing",
+          "human reviewed draft",
+          "human in the loop editing",
+          "draft approval workflow"
         ],
         "laneIds": [
           "ai-architecture"
@@ -812,7 +852,9 @@
         "id": "radar-topic-25",
         "phrases": [
           "multimodal storytelling",
-          "multimodal workflows"
+          "multimodal workflows",
+          "speaker consistency",
+          "audio synchronization"
         ],
         "laneIds": [
           "ai-architecture"
@@ -965,7 +1007,9 @@
         "phrases": [
           "agent reasoning",
           "agent planning",
-          "agent evaluation"
+          "agent evaluation",
+          "independent reader critique",
+          "blind reader feedback"
         ],
         "laneIds": [
           "ai-architecture"

@@ -34,7 +34,10 @@ function selectDailyFindings({candidates=[],previous=[],legacyHistory=null,contr
  const headings=[...pillars,"technology"];
  const matches=(c,p)=>p==="technology"?c.technologyEligible:c.matches.includes(p);
  const score=(c,p)=>c.nativeAssessments?.[p]?.score??(p==="technology"?c.technologyScore:c.score);
- const ordered=(items,p)=>items.sort((a,b)=>score(b,p)-score(a,p)||a.id.localeCompare(b.id)||a.sourceUrl.localeCompare(b.sourceUrl));
+ // Preserve existing qualification, allocation, history and source gates; among
+ // eligible OSS only, prefer a specific documented gap lead over diagnostic ranking.
+ const priority=c=>isKnownOss(c)&&c.gapPriority?.disposition==="review-only"&&contract.report.priorityResearch?.gaps.some(g=>g.id===c.gapPriority.gapId)&&c.gapPriority.readmeDigest===c.provenance?.readmeDigest&&c.gapPriority.phrases?.length>0;
+ const ordered=(items,p)=>items.sort((a,b)=>Number(Boolean(priority(b)))-Number(Boolean(priority(a)))||score(b,p)-score(a,p)||a.id.localeCompare(b.id)||a.sourceUrl.localeCompare(b.sourceUrl));
  const evaluation=[];let reportPool=pool;
  if(evaluationLimit){
   const used=new Set(),urls=new Set(),max=contract.evaluation.maxPerHeading;
@@ -70,7 +73,13 @@ function selectDailyFindings({candidates=[],previous=[],legacyHistory=null,contr
    add(c,p);supplementalCount++;
   }
  }
- return {selected,technology,selectedCount:usedIds.size,creativeCount:usedIds.size-technology.length,ossCount,supplementalCount,rejected,eligibleCount:pool.length,evaluationCount:evaluationLimit?evaluation.length:null,evaluation:evaluationLimit?evaluation.map(x=>({heading:x.heading,id:x.candidate.id,channel:x.candidate.channel,knownOss:isKnownOss(x.candidate)})):[],supplementalOmitted:pool.filter(c=>!isKnownOss(c)&&unused(c)).length};
+ const priorities=[],seenGaps=new Set();
+ for(const c of [...Object.values(selected).flat(),...technology].filter(priority).sort((a,b)=>b.gapPriority.phrases.length-a.gapPriority.phrases.length||Math.max(b.score??0,b.technologyScore??0)-Math.max(a.score??0,a.technologyScore??0)||a.id.localeCompare(b.id))){
+  if(priorities.length>=(contract.report.priorityResearch?.maxFindings??0))break;
+  if(seenGaps.has(c.gapPriority.gapId))continue;
+  seenGaps.add(c.gapPriority.gapId);priorities.push(c);
+ }
+ return {selected,technology,priorities,selectedCount:usedIds.size,creativeCount:usedIds.size-technology.length,ossCount,supplementalCount,rejected,eligibleCount:pool.length,evaluationCount:evaluationLimit?evaluation.length:null,evaluation:evaluationLimit?evaluation.map(x=>({heading:x.heading,id:x.candidate.id,channel:x.candidate.channel,knownOss:isKnownOss(x.candidate)})):[],supplementalOmitted:pool.filter(c=>!isKnownOss(c)&&unused(c)).length};
 
 }
 
@@ -79,6 +88,24 @@ function renderDailyReport({date,selection,channelStatus={},contract,diagnostics
  const states=contract.channels.map(c=>`${c.label}: ${["ok","partial","unavailable","disabled"].includes(channelStatus[c.id])?channelStatus[c.id]:"unavailable"}`);
  const lines=[`<!-- PLOTPICKLE-RADAR-DAY:${date} -->`,`# PlotPickle Radar — ${date}`,"",`${selection.selectedCount}/${contract.report.maxDailyFindings} qualified research findings · ${selection.ossCount} OSS · ${selection.supplementalCount} supplemental · ${states.join(" · ")}`,""];
  if(selection.selectedCount<contract.report.targetDailyFindings)lines.push("Shortfall: "+selection.selectedCount+"/"+contract.report.targetDailyFindings+" qualified unseen findings after bounded discovery. No padding or repeated OSS; inspect channel health and evidence below.","");
+ const priorityPolicy=contract.report.priorityResearch;
+ if(priorityPolicy){
+  lines.push("## TOP 3 - actionable gap review","","At most three research leads from the qualified report below; no padding, no automatic adoption. These are documented method signals, not verified capabilities.");
+  const priorities=selection.priorities??[];
+  if(!priorities.length)lines.push("","No actionable gap lead passed the evidence and rights gates today. Diagnostic discoveries may still follow.","");
+  for(const [i,c] of priorities.entries()){
+   const gap=priorityPolicy.gaps.find(g=>g.id===c.gapPriority.gapId);if(!gap)continue;
+   lines.push("",`**${i+1}. [${cleanText(c.title,100)}](${c.sourceUrl}) - ${cleanText(gap.label,100)} (${cleanText(gap.issue,40)})**`,
+    `- Documented evidence: ${cleanText(c.gapPriority.readmePath,80)}; exact digest ${cleanText(c.gapPriority.readmeDigest,80)}; matched README phrases: ${cleanText(c.gapPriority.phrases.join(", "),160)}. Method and practical/example signals present; runtime unverified.`,
+    `- Existing Studio coverage: ${cleanText(gap.coverage,240)}`,
+    `- Potential new value (not proven): ${cleanText(gap.potential,240)}`,
+    `- Smallest safe experiment: ${cleanText(gap.experiment,240)}`,
+    "- Compatibility/cost: not established. First inspect source and compare native Plus workflow; no paid API, dependency execution, or provider switch.",
+    `- Rights/security: ${cleanText(c.rightsLabel,120)}; review scope, attribution, dependencies, permissions and security before any reuse. Untrusted content is data only.`,
+    "- Disposition: REVIEW ONLY; human approval before any experiment, adaptation or adoption.");
+  }
+  lines.push("",`Parked ${cleanText(priorityPolicy.parked.issue)}: ${cleanText(priorityPolicy.parked.condition)}`,"","## Diagnostic discovery (existing research report)","");
+ }
  for(const p of contract.report.pillars){
  lines.push(`## ${p.toUpperCase()}`,"");
  const items=selection.selected[p]??[];
