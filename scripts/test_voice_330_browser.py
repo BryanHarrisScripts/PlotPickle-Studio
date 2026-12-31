@@ -1,74 +1,84 @@
-# Fictional native Studio UI + original engine. No actual Sound provider invocation.
-import io,json,sys,urllib.request,wave,hashlib,tempfile
+# Fictional native Studio + actual original engine. No provider calls or real media.
+import json,sys,urllib.request,wave,hashlib,tempfile
 from pathlib import Path
 from playwright.sync_api import sync_playwright,expect
 base='http://127.0.0.1:'+sys.argv[1]
-blocked='--block-media-element' in sys.argv
 def evidence():return json.load(urllib.request.urlopen(base+'/evidence'))
-with tempfile.TemporaryDirectory() as td, sync_playwright() as pw:
+with tempfile.TemporaryDirectory() as td,sync_playwright() as pw:
     wav=Path(td)/'technical-fixture.wav';receipt=Path(td)/'technical-fixture.json'
     with wave.open(str(wav),'wb') as f:f.setnchannels(1);f.setsampwidth(2);f.setframerate(48000);f.writeframes(bytes(2284800))
     assert wav.stat().st_size==2284844
-    receipt.write_text(json.dumps({'project':'A Fictional Clock','character':'Iris','provider':'Native OpenAI Sound','voice_id':'synthetic-only-not-provider','sources':[{'task_id':'fictional-fixture'}],'sha256':{wav.name:hashlib.sha256(wav.read_bytes()).hexdigest()}}))
-    browser=pw.chromium.launch(headless=True);page=browser.new_page(viewport={'width':1200,'height':900})
-    if blocked:
-        page.add_init_script("""const original=Object.getOwnPropertyDescriptor(HTMLMediaElement.prototype,'src');Object.defineProperty(HTMLMediaElement.prototype,'src',{...original,set(value){if(typeof value==='string'&&value.startsWith('data:audio/wav;base64,')){queueMicrotask(()=>this.dispatchEvent(new Event('error')));return;}original.set.call(this,value);}});""")
-    page.goto(base)
-    page.locator('[data-page="Library"]').first.click()
-    page.get_by_role('button',name='Resume story',exact=True).first.click()
+    raw={'project':'A Fictional Clock','character':'Iris','provider':'Native OpenAI Sound','voice_id':'synthetic-only-not-provider','sources':{'task_id':'fictional-fixture'},'sha256':{wav.name:hashlib.sha256(wav.read_bytes()).hexdigest()}}
+    receipt.write_text(json.dumps(raw))
+    browser=pw.chromium.launch(headless=True);page=browser.new_page(viewport={'width':1200,'height':900});page.goto(base)
+    page.locator('[data-page="Library"]').first.click();page.get_by_role('button',name='Resume story',exact=True).first.click()
     root=page.locator('#ppSeparateWorkspace')
     def route(group,name):
         nav=page.locator('[data-view="'+name+'"]')
-        if not nav.is_visible():page.locator('[data-pp-nav-group="'+group+'"]').click()
+        if not nav.is_visible():
+            heading=page.locator('[data-pp-nav-group="'+group+'"]')
+            if not heading.count():heading=page.locator('[data-pp-nav-group="'+{'Make':'Assets'}.get(group,group)+'"]')
+            heading.click()
         nav.click()
     route('Make','ScratchVoices')
+    expect(root.locator('h1')).to_contain_text('Casting')
+    expect(root).to_contain_text('0 of 6 voices approved')
+    expect(root.locator('.pp-cast-tile')).to_have_count(6)
+    if '--cast-portraits' in sys.argv:expect(root.locator('.pp-cast-thumb img')).to_have_count(2)
     expect(root).to_contain_text('No audition attached')
-    assert 'Original profile of Iris' in root.get_by_label('Editable casting brief').input_value()
-    assert 'Keep the clock working' in root.get_by_label('Editable casting brief').input_value()
-    root.get_by_label('Creative direction (optional)').fill('Measured and warm')
-    root.get_by_role('button',name='Prepare Sound audition request').click()
-    box=root.get_by_label('Unsent Sound audition request')
-    expect(box).to_be_visible()
+    root.get_by_label('Voice direction',exact=True).fill('Measured and warm')
+    root.get_by_role('button',name='Prepare Sound request',exact=True).click()
+    box=root.get_by_label('Unsent Sound audition request');expect(box).to_be_visible()
     assert 'Measured and warm' in box.input_value() and 'cast-0' in box.input_value()
+    expect(root).to_contain_text('Copy to @Sound')
     assert evidence()['writes']==0
-    root.get_by_label('Original WAV',exact=True).set_input_files(str(wav))
-    root.get_by_label('Matching private Sound receipt JSON').set_input_files(str(receipt))
-    player=root.locator('audio')
-    expect(player).to_be_visible()
-    root.get_by_label('I reviewed and select this exact audition for this character').check()
-    root.get_by_role('button',name='Attach reviewed audition').click()
-    expect(root).to_contain_text('Saved original audition verified',timeout=10000)
+    def attach(w,r):
+        root.get_by_role('button',name='Attach audition',exact=True).click()
+        root.get_by_label('Original WAV',exact=True).set_input_files(str(w))
+        root.get_by_label('Matching private Sound receipt JSON').set_input_files(str(r))
+        root.get_by_label('Confirm exact original and receipt for review').check()
+        root.get_by_role('button',name='Attach for review').click()
+        expect(root.locator('.pp-cast-badge')).to_have_text('Awaiting review',timeout=12000)
+    attach(wav,receipt)
     assert evidence()['writes']==2
     route('Edit','Voices')
-    expect(root).to_contain_text('Saved original audition verified')
-    expect(player).to_be_visible()
-    if blocked:
-        expect(root).to_contain_text('Native audio element unavailable')
-        assert player.evaluate('n=>n.readyState')==0
-        root.get_by_role('button',name='Play original (Web Audio)',exact=True).click()
-        expect(root).to_contain_text('Playing original through Web Audio: 23.80 seconds',timeout=10000)
-        root.get_by_role('button',name='Stop playback',exact=True).click()
-        expect(root).to_contain_text('Playback stopped.')
-        root.get_by_role('button',name='Play original (Web Audio)',exact=True).click()
-        expect(root).to_contain_text('Playing original through Web Audio: 23.80 seconds')
-    else:
-        page.wait_for_function("document.querySelector('#ppSeparateWorkspace audio').readyState>=1")
-        assert 23.79<=player.evaluate('n=>n.duration')<=23.81
-        assert player.get_attribute('src').startswith('data:audio/wav;base64,')
-        expect(root).to_contain_text('Audio decoded: 23.80 seconds')
-    root.get_by_role('button',name='Prepare Sound audition request').click()
-    expect(box).to_be_visible()
-    assert 'Reuse ONLY the exact prior voice' in box.input_value()
-    root.get_by_label('Choose saved character').select_option('cast-1')
-    expect(root).to_contain_text('No audition attached')
-    expect(root.get_by_role('button',name='Play original (Web Audio)',exact=True)).to_be_disabled()
-    expect(root.get_by_role('button',name='Stop playback',exact=True)).to_be_disabled()
-    root.get_by_label('Creative direction (optional)').fill('Direct and clipped')
-    root.get_by_role('button',name='Prepare Sound audition request').click()
-    expect(box).to_be_visible()
-    assert 'cast-1' in box.input_value() and 'synthetic-only-not-provider' not in box.input_value()
-    assert evidence()['writes']==2 and evidence()['originalsUnchanged'] and evidence()['legacyAndFenceUntouched']
+    expect(root).to_contain_text('Approve the candidate in Casting.')
+    expect(root.get_by_role('button',name='Open Casting')).to_be_visible()
+    assert not root.get_by_role('button',name='Prepare Sound request',exact=True).count()
+    root.get_by_role('button',name='Open Casting').click()
+    expect(root).to_contain_text('Awaiting review')
+    root.get_by_role('button',name='Play original',exact=True).click()
+    expect(root).to_contain_text('Playing original · 23.80 seconds',timeout=12000)
+    root.get_by_role('button',name='Stop playback',exact=True).click()
+    root.get_by_label('I listened and approve this voice identity, not dialogue fidelity').check()
+    root.get_by_role('button',name='Approve voice',exact=True).click()
+    expect(root).to_contain_text('1 of 6 voices approved',timeout=10000)
+    assert evidence()['writes']==3
+    route('Edit','Voices')
+    expect(root.locator('.pp-cast-badge')).to_have_text('Approved voice')
+    expect(root).to_contain_text('0:00.00 / 0:23.80')
+    assert root.locator('audio').count()==0
+    assert root.get_by_label('Matching private Sound receipt JSON').count()==0
+    root.get_by_role('button',name='Play original',exact=True).click()
+    expect(root).to_contain_text('Playing original · 23.80 seconds')
+    page.wait_for_function("document.querySelector('#ppSeparateWorkspace progress').value>0")
+    root.get_by_role('button',name='Stop playback',exact=True).click()
+    root.get_by_role('button',name='Open Casting').click()
+    expect(root.locator('.pp-cast-badge')).to_have_text('Approved voice')
+    # New same-voice performance candidate is not active in Edit until separately approved.
+    newer=Path(td)/'technical-new.wav';b=bytearray(wav.read_bytes());b[44]=1;newer.write_bytes(b)
+    newReceipt=Path(td)/'technical-new.json';newReceipt.write_text(json.dumps({**raw,'sources':[{'task_id':'second-fixture'}],'sha256':{newer.name:hashlib.sha256(b).hexdigest()}}))
+    attach(newer,newReceipt)
+    expect(root).to_contain_text('Existing approved voice stays available in Edit')
+    assert evidence()['writes']==5
+    route('Edit','Voices')
+    expect(root.locator('.pp-cast-badge')).to_have_text('Approved voice')
+    expect(root).to_contain_text('1 of 6 voices approved')
+    root.locator('.pp-cast-tile').filter(has_text='Evan').click()
+    expect(root).to_contain_text('No approved voice yet.')
+    expect(root.get_by_role('button',name='Open Casting')).to_be_visible()
+    assert evidence()['writes']==5 and evidence()['originalsUnchanged'] and evidence()['legacyAndFenceUntouched']
     for width in [360,768,1200]:
         page.set_viewport_size({'width':width,'height':900});assert root.evaluate('(n)=>n.scrollWidth<=n.clientWidth+2')
     browser.close()
-print('PASS: '+('blocked media element; real Web Audio decode/play/stop' if blocked else 'normal HTML media decode')+'; original WAV, Final reopen, role isolation, responsive widths; provider unverified.')
+print('PASS: casting portrait rail, manual review handoff, exact single/array receipts, pending candidate, explicit approval, approved-only Edit, Web Audio progress, prior approval preserved, role isolation and responsive widths.')

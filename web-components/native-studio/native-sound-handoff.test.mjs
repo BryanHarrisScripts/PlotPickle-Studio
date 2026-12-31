@@ -32,7 +32,7 @@ test('#323 separate roles are selected by exact saved IDs; no cross-story or inf
 test('#323 production native resource renders fallback text and both controls, without provider API route',()=>{
  const html=augmentIntegratedLearnPanel(augmentNativePanel(panel));
  assert.match(html,/Native stock catalogue search, official preview playback and exact-ID assignment storage are not exposed/);
- assert.match(html,/Stock casting/);assert.match(html,/Choose saved character/);assert.match(html,/Copy verified draft/);assert.match(html,/buildSeparateCastingDraft/);
+ assert.match(html,/Stock casting/);assert.match(html,/Choose saved character/);assert.match(html,/Copy request to @Sound/);assert.match(html,/buildSeparateCastingDraft/);
  assert.doesNotMatch(html,/name:\s*['"](?:list_voices|get_voice|extend_audio)['"]/);
 });
 

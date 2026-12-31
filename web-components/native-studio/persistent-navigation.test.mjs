@@ -13,8 +13,8 @@ test('exact integrated panel uses three local headings and one existing navigati
  for(const group of ['Studio','Workspace'])assert.match(first,new RegExp('data-pp-nav-group="'+group+'" aria-expanded="true"'));
  for(const name of ['homeNav','storyNav','ppStudioBody','ppWorkspaceBody','ppWorkspaceStatus'])assert.equal((first.match(new RegExp('id="'+name+'"','g'))||[]).length,1);
  assert.match(first,/No story selected/);assert.match(html,/data-view="StoryMap"[^;]*eh\("StoryMap"\)/);
- assert.deepEqual(studioDesignGroups.map(x=>x[0]),['Develop','Design','Make','Edit','Share']);
- assert.equal(studioDesignGroups.flatMap(x=>x[1]).length,19);
+ assert.deepEqual(studioDesignGroups.map(x=>x[0]),['Create','Design','Assets','Edit','Quality Control','Share']);
+ assert.equal(studioDesignGroups.flatMap(x=>x[1]).length,22);
  assert.match(html,/data-pp-nav-group="\'\+ir\(e\)\+\'" aria-expanded="false"/);
  assert.doesNotMatch(html,/F\("#homeNav"\)\.hidden=(?:true|!0)/);
  assert.doesNotMatch(html,/F\("#storyNav"\)\.hidden=(?:true|!0)/);
@@ -50,5 +50,5 @@ test('305 integrated native rail shares existing icon geometry and compact respo
  assert.match(html,/\.nav button\[aria-current=true\] \.nav-icon\{color:var\(--accent\)\}/);
  assert.match(html,/\[data-control\]\)\{min-height:44px\}/);
  assert.match(html,/"Audit":"M9 3h6v3H9z/);
- assert.match(html,/b\.append\(svg,text\('span',title\)\)/);
+ assert.match(html,/b\.replaceChildren\(svg,text\('span',title\)\)/);
 });

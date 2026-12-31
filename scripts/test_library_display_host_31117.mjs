@@ -37,7 +37,11 @@ test('real registered worker uses authenticated private tools, denies untrusted 
  assert.ok([...store.db.keys()].every(k=>k.startsWith('studio-library-display/v1/')));
  for(const m of integrated.matchAll(/<script(?:[^>]*)>([\s\S]*?)<\/script>/g))if(m[1].trim())new Script(m[1]);
  for(const marker of ['__ppLibrary.options(e,Re)','__ppLibrary.mount(t,e,Ae?.catalogue)','studio_native_update_library_preference','data-pp-library-filter'])assert.ok(integrated.includes(marker),marker);
- assert.match(integrated,/Dh=Object\.freeze\(\[\["Develop".*?\["Design"/);
+ const {STUDIO_RELEASE}=await load('runtime/release.mjs');
+ if(STUDIO_RELEASE==='3.1.30'){
+  const match=integrated.match(/Dh=Object\.freeze\((\[\[.*?\]\])\),cr=null/);assert.ok(match);
+  assert.deepEqual(JSON.parse(match[1]).map(([g])=>g),['Create','Design','Assets','Edit','Quality Control','Share']);
+ }else assert.match(integrated,/Dh=Object\.freeze\(\[\["Develop".*?\["Design"/);
 });
 
 test('actual original Studio catalogue and native MCP app use separate private display metadata with unchanged source registry',async()=>{

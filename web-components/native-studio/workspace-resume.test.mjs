@@ -62,7 +62,7 @@ test('late response after leaving does not reopen or discard a different screen'
  assert.equal(await job,false);assert.deepEqual(f.app.state().views,[]);assert.equal(f.app.state().J.pin,pin);
 });
 test('automatic route retains guarded warm resume; explicit library resume checks exact source and starts StoryMap',()=>{
- assert.match(html,/e==="Storyboard"&&J&&Bt&&Ae\?__ppResumeCached\(\):Zg\(\)/);
+ assert.match(html,/e==="Storyboard"&&J&&Bt&&Ae&&!__ppIsolated.active\(\)\?__ppResumeCached\(\):Zg\(\)/);
  assert.match(html,/r==="resume"\|\|r==="resume-saved"\)\{await Ae.refresh\(\)/);
  assert.match(html,/String\(target.sourceRevision\)!==e.dataset.prodSourceRevision\|\|target.ppfSha256!==e.dataset.prodSourceSha/);
  assert.match(html,/await Ae.verify\(i\).*?r="open"/);

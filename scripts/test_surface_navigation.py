@@ -39,14 +39,28 @@ class SurfaceNavigationTest(unittest.TestCase):
         sitemap = sitemaps[0]
         self.assertEqual(re.findall(r"│   [├└]── [0-9]+\. (.+?) · ", sitemap),
                          [card["label"] for card in contract["cards"]])
-        expected = {
-            "Develop": "Story (First Read), Structure, Bible, Treatment, Screenplay",
-            "Design": "Lookbook, Characters, Wardrobe, World",
-            "Make": "Voices (PickleScratch), Motion",
-            "Edit": "Editor, Voices (PickleFinal), Foley, Music",
-            "Share": "Posters, Pitch, Export (PicklePack)",
-        }
-        self.assertEqual(dict(re.findall(r"│   [├└]── (Develop|Design|Make|Edit|Share): (.+)", sitemap)), expected)
+        if "navAmendment332" in contract:
+            expected = {
+                "Create": "Story, Bible, Structure, Treatment, Screenplay",
+                "Design": "Style, Characters, Wardrobe, World",
+                "Assets": "Casting, Motion, Foley, Music",
+                "Edit": "Editor, Voices",
+                "Quality Control": "Shots, Camera, Grade, AudioMix",
+                "Share": "Posters, Pitch, Export",
+            }
+            self.assertEqual(dict(re.findall(r"│   [├└]── (Create|Design|Assets|Edit|Quality Control|Share): (.+)", sitemap)), expected)
+            self.assertIn("Studio rail · Home, Elara, Learn, Library, Plugins, Reports", sitemap)
+            self.assertIn("Audit, Live Read, Graph, Production, Continuity, Delivery", sitemap)
+            self.assertEqual(contract["navAmendment332"]["workspaceStandalone"], "StoryMap")
+        else:
+            expected = {
+                "Develop": "Story (First Read), Structure, Bible, Treatment, Screenplay",
+                "Design": "Lookbook, Characters, Wardrobe, World",
+                "Make": "Voices (PickleScratch), Motion",
+                "Edit": "Editor, Voices (PickleFinal), Foley, Music",
+                "Share": "Posters, Pitch, Export (PicklePack)",
+            }
+            self.assertEqual(dict(re.findall(r"│   [├└]── (Develop|Design|Make|Edit|Share): (.+)", sitemap)), expected)
         self.assertIn("native ChatGPT conversation alongside the workspace", sitemap)
 
     def test_hosted_reports_and_public_v1_contract_remain_distinct(self):
