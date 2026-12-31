@@ -1,6 +1,6 @@
 {
   "schema": "plotpickle.engineering.release-index.v1",
-  "currentVersion": "3.1.44",
+  "currentVersion": "3.1.45",
   "storagePolicy": {
     "customArchivesPerRelease": 0,
     "bundlePrivateProjectAssets": false,
@@ -5836,6 +5836,146 @@
         }
       },
       "recordDigest": "777b19ba5496cebdbb93d236929a4a75d3ff0d95c5732f0605b900172c75aea3"
+    },
+    {
+      "surfaceLockRefs": [
+        "PP-SKIN-V2-HOME-LOCK-2026-12-11-02",
+        "PP-SKIN-V1-STORYBOARD-APPROVAL-2026-11-09-01"
+      ],
+      "patternRefs": [
+        "skills/plotpickle-release-lock/references/system-health.md",
+        "skills/plotpickle-skin-v1/SKILL.md",
+        "skills/plotpickle-studio/references/native-studio-v3.md",
+        "skills/plotpickle-studio-design/references/loaded-story-design.md",
+        "web-components/native-studio/story-intake.mjs",
+        "web-components/native-studio/library-display-preferences.mjs",
+        "web-components/native-studio/studio-design-overlay.mjs",
+        "web-components/native-studio/integrated-learn-overlay.mjs",
+        "web-components/native-studio/learn-action.mjs",
+        "web-components/native-studio/knowledge-retrieval.mjs",
+        "web-components/native-studio/control-shell.mjs",
+        "web-components/native-studio/persistent-navigation.mjs",
+        "web-components/native-studio/control-graph.mjs",
+        "web-components/native-studio/screenplay-scoreboard.mjs",
+        "web-components/native-studio/screenplay-scoreboard-data.mjs",
+        "web-components/native-studio/native-sound-handoff.mjs",
+        "scripts/stage_chatgpt_sound_252.py",
+        "web-components/native-studio/knowledge-data.mjs",
+        "skills/plotpickle-creative/references/overnight-benchmark-2026-12-30.md",
+        "scripts/test_overnight_benchmark_20261230.mjs",
+        "web-components/native-studio/isolated-workspace-panel.mjs",
+        "web-components/native-studio/isolated-workspace-record.mjs",
+        "web-components/native-studio/wardrobe-native-overlay.mjs",
+        "scripts/test_workspace_gallery_322325_browser.py",
+        "web-components/native-studio/separate-voice-auditions.mjs",
+        "docs/developer-briefs/character-voice-casting-330.md",
+        "scripts/test_voice_330_browser.py",
+        "web-components/native-studio/storymap.mjs",
+        "config/surface-navigation.v2.json",
+        "docs/developer-briefs/casting-voices-332.md",
+        "scripts/test_navigation_332_browser.py",
+        "scripts/test_host_31130.mjs",
+        "docs/developer-briefs/outline-bible-335.md",
+        "scripts/test_outline_bible_335_browser.py",
+        "scripts/test_host_31131.mjs",
+        ".github/workflows/plotpickle-studio-download.yml",
+        "docs/developer-briefs/oversight-labels-337.md",
+        "scripts/test_oversight_labels_337_browser.py",
+        "scripts/test_host_31132.mjs",
+        "docs/behavioral-design-storytelling-reference.md",
+        "skills/plotpickle-creative/references/behavioral-design-storytelling-reference.md",
+        "scripts/test_workspace_navigation_339_browser.py",
+        "scripts/test_host_31133.mjs",
+        "web-components/native-studio/knowledge-retrieval.mjs",
+        "web-components/native-studio/control-graph.mjs",
+        "docs/persuasion-and-dramatic-dialogue-reference.md",
+        "scripts/test_host_31134.mjs",
+        "skills/plotpickle-creative/references/overnight-benchmark-2026-12-31.md",
+        "web-components/native-studio/benchmark100-343.test.mjs",
+        "scripts/test_host_31135.mjs",
+        "docs/developer-briefs/editorial-attention-348.md",
+        "docs/editorial-attention-reference.md",
+        "scripts/test_editorial_attention_348_browser.py",
+        "web-components/native-studio/editorial-attention-348.test.mjs",
+        "scripts/test_host_31136.mjs",
+        "docs/developer-briefs/separate-production-path-251.md",
+        "web-components/native-studio/separate-production-source.mjs",
+        "web-components/native-studio/separate-production-fountain.mjs",
+        "scripts/fixtures/separate-production-251/production-source.test.mjs",
+        "scripts/fixtures/separate-production-251/production-source-browser.py",
+        "scripts/test_host_31137.mjs",
+        "scripts/test_host_31138.mjs",
+        "web-components/native-studio/persistent-navigation.mjs",
+        "web-components/native-studio/control-shell.mjs",
+        "scripts/test_navigation_353_browser.py",
+        "scripts/test_host_31139.mjs",
+        "skills/plotpickle-reports/references/reader-panel.md",
+        "scripts/test_recall_reference_350_browser.py",
+        "scripts/test_host_31140.mjs",
+        "web-components/native-studio/separate-opening-surface.mjs",
+        "web-components/native-studio/separate-production-opening.mjs",
+        "scripts/fixtures/separate-production-251/opening-native-browser-fixture.mjs",
+        "scripts/fixtures/separate-production-251/opening-native-browser.py",
+        "scripts/test_host_31141.mjs",
+        "docs/developer-briefs/source-linked-boards-325.md",
+        "web-components/native-studio/creative-board-325.mjs",
+        "scripts/fixtures/separate-production-251/creative-boards-native-browser.py",
+        "scripts/test_host_31142.mjs",
+        "scripts/test_host_31143.mjs",
+        "scripts/test_host_31144.mjs",
+        "docs/developer-briefs/separate-opening-stills-251.md",
+        "scripts/fixtures/separate-production-251/six-stills-native-browser.py",
+        "web-components/native-studio/editorial-illustration.test.mjs",
+        "scripts/test_host_31145.mjs",
+        "scripts/build_cloud_preview_31145.py",
+        "web-components/native-studio/first-image-draft.mjs",
+        "web-components/native-studio/production-native-worker.mjs",
+        "scripts/fixtures/separate-production-251/unlocked-repair-native-browser.py",
+        "scripts/fixtures/separate-production-251/unlocked-repair-proof.md"
+      ],
+      "inventionRefs": [],
+      "patentFilingRefs": [],
+      "version": "3.1.45",
+      "state": "LOCKED",
+      "checks": {
+        "unit": true,
+        "integration": true,
+        "preservation": true
+      },
+      "sourceFingerprint": "2e7eefc707fb4922100170bddfb3422a750e3c9df0753692a1774c10b8f1b7aa",
+      "testedPanelSha256": "9c782dff98dc5a3a45896e1380aa24711770de4804d6387ec4bfe591dd3d2629",
+      "change": "3.1.45 combined #322 optional Violet Hush and Lightstream Style recipes with lossless exact Learn panel packing; #251 guarded exact correction of a single unapproved unlocked and unplaced opening working copy, preserve prior original bytes, source, audit, locked stills and timeline. No real correction, wider production scope, provider or render.",
+      "ownerReleaseApproval": true,
+      "rollbackRef": "Immutable prior v3.1.44-preview.1, main/tag 4d34324004f8c28bde918729b4193a9a528ccfb4. Studio v75 source f0f6c948aedcd18ce8a51bbd7adc8c254693f9ae, observed service tar SHA dd21aa9b6d2a8518a57e6c98f7aa6c4117334df1aa0435c3d8ea196b3770088a; verified matching staged tar SHA f419b7b3faa7cad007ed022f3c48afe3130f48b88e2c8bc59cf65b967aa5cbd7. Marketing v258 source cf8f216ba76a13b8f7c33769e768e8b4d4d86c2a; verified prior tar SHA d8eaa17f7a897388b141c2fc3b34490150f9328e9b2bae9e3aaf562c450854dc. Prior four download asset SHA values independently checked against immutable release. Stable 3.0.0 unchanged.",
+      "deploymentVerified": false,
+      "evidence": "Owner explicit Release 3.1.45 after final checks, Sentinel_57205df908348191a07e87ecbc0719f0 at 2026-12-31T20:18:59Z. Exact tested source 0855d7f76b7ab7169eca1631deca9a5f131f26f0, tree 9f60fc92587e3fbf07771ec9af3f056a21153632. Native 220/220, cloud 39/39, exact cloud and actual Site 21/21 each, 6/6 scoped synthetic backend, 7/7 adapter/host, 39 supplemental, benchmark and identity/regression checks, Python synchronization and FFmpeg synthetic join passed. Actual Site exact 115 runtime members matched; native fictional historical duplicate corrected only with exact old receipt and new approved SHA, full-size 2.596MB PNG independently reopened, explicit 168 frames, S01 original lock and 120 frames preserved. Wrong SHA, duplicate, stale, foreign, locked and unplaced boundaries tested. Style exact desktop/phone optional recipe local draft append preserved source and saved approvals, no writes. Cloud 3394312 and actual 3394387 bytes under 3400000 cap. All original references and 100 studies/116 lessons/51 skills preserved. No production or actual story correction claimed.",
+      "acceptance": {
+        "browser": {
+          "status": "Unverified",
+          "expected": "Actual signed-in Style recipes, S01 exact original lock and 120-frame placed still, S02 remains erroneous duplicate unlocked/unplaced, Replace unlocked original visible. No real correction."
+        },
+        "desktop": {
+          "status": "Unverified",
+          "expected": "Signed-in desktop native Studio and installed plugin expose same version and navigation."
+        },
+        "mobile": {
+          "status": "Unverified",
+          "expected": "Actual narrow client responsive Style gallery and independent physical device acceptance; local synthetic Edge narrow fixture already passed."
+        },
+        "learn": {
+          "status": "Unverified",
+          "expected": "All 16 lab values and 2 integrated topics exact canonical JSON and source pins; 100 studies, 116 lessons, 17 topics, 51 skills."
+        },
+        "distribution": {
+          "status": "Unverified",
+          "expected": "Exact authorized 3.1.45 source/token lock, immutable four artifacts, synchronized public pages and installed private plugin."
+        },
+        "identity": {
+          "status": "Unverified",
+          "expected": "Same app/audience and exact original/accepted source, opening still/lock, legacy/fence all preserved."
+        }
+      },
+      "recordDigest": "55905648dbf9e539602f587210bc4cd5f35199330f84164462b3192b8c332e2e"
     }
   ]
 }
