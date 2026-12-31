@@ -32,12 +32,12 @@ test('existing exact native panel compiles with selected shot-only hook and read
  assert.ok(!out.includes('src="data:image/svg+xml,<x>"'));assert.match(c.frame('','02','empty'),/Image unavailable — guides disabled/);
  assert.match(compositionGuideStyles,/pointer-events:none/);assert.match(compositionGuideStyles,/min-height:44px/);
 });
-test('existing Learn #17 keeps 13 cinematic, ten response and ten illustration recipes/points; 84 studies and lesson totals preserved',()=>{
+test('existing Learn #17 keeps 13 cinematic, ten response and ten illustration recipes/points; 100 studies and lesson totals preserved',()=>{
  const l=read('learn/visual-storytelling.json').lessons.find(x=>x.number===17),source=read('composition-practice.v1.json');
  const section=CINEMATIC_LOOK_LABS['visual-storytelling/'+l.id];
  assert.deepEqual(section,l.sections.at(-1));
  for(const p of source.paragraphs)assert.equal(section.paragraphs.filter(x=>x===p).length,1);
  assert.deepEqual(withProductionCraftSection(l),l);
  assert.equal(section.points.length,33);assert.equal(CINEMATIC_LOOK_RECIPES.length,13);assert.equal(FILM_RESPONSE_RECIPES.length,10);assert.equal(ILLUSTRATION_FAMILIES.length,10);
- assert.equal(OVERNIGHT_BENCHMARK_REPORTS.reduce((a,b)=>a+b.scoredDrafts,0),84);const index=read('curriculum-index.json');assert.equal(index.lessonCount,116);assert.equal(index.topicCount,17);
+ assert.equal(OVERNIGHT_BENCHMARK_REPORTS.reduce((a,b)=>a+b.scoredDrafts,0),100);const index=read('curriculum-index.json');assert.equal(index.lessonCount,116);assert.equal(index.topicCount,17);
 });
