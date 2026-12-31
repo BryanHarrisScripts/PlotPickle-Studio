@@ -19,6 +19,7 @@ export function installSeparateWorkspace(api,sections,mapFactory,books,castingDr
  function sectionState(name){
   const displayed=name;if(name==='StoryMap')name='Structure';
   const s=selected?.creative.sections[name];
+  if(name==='Editor')return {color:'red',label:'No verified separate production timeline. Read-only source planning is available.'};
   if(['ScratchVoices','Voices'].includes(name)){
    const roles=selected?.creative.sections.Characters.content?.profiles??[];
    if(!roles.length)return {color:'red',label:'Save the character profiles before voice casting.'};
@@ -368,6 +369,51 @@ export function installSeparateWorkspace(api,sections,mapFactory,books,castingDr
   const old=el('details');old.className='pp-bible-notes';old.append(el('summary','Manage existing Bible notes (optional)'));formSection(old,'Bible',selected.creative.sections.Bible);root.append(old);
   root.append(el('p','Artwork, motion, audio, locks and delivery are separate verified assets; this compiled text does not establish their approval or readiness.'));
  }
+ // #251 first milestone: inspect only the exact independently reopened original.
+ // The source-only engine projection uses a one-frame placeholder, not a saved cut.
+ // Do not call active legacy editor, asset, shot, render or source-adoption tools.
+ function separateSourcePlan(root,editor=false){
+  const card=el('section');card.className='card';card.dataset.ppSeparatePlanning='true';
+  card.append(el('h2',editor?'Editor readiness - read-only':'Original source planning - read-only'));
+  root.append(card);
+  try{
+   const w=selected.workspace,p=sourcePin(),source=w?.source,t=w?.timeline,lanes=['video','dialogue','action','foley','ambience','music'];
+   if(!source||source.projectId!==p.projectId||source.sourceRevision!==p.sourceRevision||source.ppfSha256!==p.ppfSha256||source.title!==selected.story.title||source.studioRevision!==selected.creative.revision)throw Error('Exact separate source projection unavailable');
+   const raw=JSON.parse(selected.sourceText),passages=raw.sourceEvidence?.screenplay?.passages;
+   const lines=sourceLines(),index=new Map(lines.map(x=>[x.id,x]));
+   if(!Array.isArray(passages)||passages.length!==selected.story.passageCount||index.size!==lines.length||lines.length!==passages.length||raw.id!==p.projectId||raw.revision!==p.sourceRevision)throw Error('Original source passages could not be reconciled');
+   const integer=(n,min,max)=>Number.isInteger(n)&&n>=min&&n<=max;
+   for(const x of passages){
+    const y=index.get(x.id),block=integer(x.blockNumber,1,24)?x.blockNumber:null,mini=block!==null&&integer(x.miniBlockNumber,1,4)?x.miniBlockNumber:null;
+    if(!y||y.text!==x.text||y.block!==block||y.mini!==mini||
+       (integer(x.page,0,500)?y.page!==x.page:y.page!==undefined))throw Error('Original passage or source address differs');
+   }
+   const mapped=lines.filter(x=>x.block!==null&&x.mini!==null).length;
+   const script=selected.creative.sections.Screenplay;
+   card.append(el('p','Original PPF revision '+p.sourceRevision+' - workspace revision '+selected.creative.revision+'. '+lines.length+' verified original passages; '+mapped+' mapped to an explicit Block/Mini-Block, '+(lines.length-mapped)+' without exact mapping. No new shot mapping is created.'));
+   card.append(el('p',script.content?'Working screenplay revision '+script.revision+' ('+script.status+') is separate from the original source. It has not been adopted as a production PPF.':'No working screenplay revision saved; original source is unchanged.'));
+   if(editor){
+    if(t?.fps!==24||!Array.isArray(w.shots)||w.shots.length!==0||!lanes.every(l=>t.tracks?.[l]===0&&Array.isArray(w.clips?.[l])&&w.clips[l].length===0)||t.attachedRender!==null)throw Error('Separate timeline data not qualified for this read-only view');
+    const list=el('ul');list.dataset.ppEmptyTimeline='true';
+    for(const name of lanes)list.append(el('li',name[0].toUpperCase()+name.slice(1)+' - 0 verified clips'));
+    card.append(el('p','24 fps source-only planning. No saved production timeline or render exists; no film duration is measured.'),list,button('Open shot planning',()=>show('Storyboard')));
+   }
+   const sceneGroups=[];let group=null;
+   for(const x of passages){
+    const heading=x.type==='scene-heading';
+    if(heading||!group){group={title:heading?x.text:'Opening source passages',rows:[]};sceneGroups.push(group);}
+    group.rows.push(index.get(x.id));
+   }
+   if(!sceneGroups.length){card.append(el('p','No verified source passages available.'));return;}
+   const field=el('label','Inspect original source scene'),picker=el('select'),result=el('div');picker.setAttribute('aria-label','Inspect original source scene');
+   picker.dataset.ppPlanningScene='true';result.dataset.ppPlanningPassages='true';
+   for(const [i,g] of sceneGroups.entries()){const option=el('option',String(i+1)+'. '+g.title.slice(0,120));option.value=String(i);picker.append(option);}
+   const display=()=>{result.replaceChildren();const g=sceneGroups[Number(picker.value)];if(!g)return;for(const row of g.rows){const item=el('article'),locator=(row.page===undefined?'Unpaged source':'Page '+row.page)+' - '+(row.block!==null&&row.mini!==null?'Block '+row.block+', Mini-Block '+row.mini:'No exact Block/Mini-Block mapping');const text=el('p',row.text);text.style.whiteSpace='pre-wrap';item.append(el('small',locator),text);result.append(item);}};
+   field.append(picker);card.append(field,result);picker.onchange=display;display();
+   card.append(el('p','Read-only evidence from the verified original PPF. Working notes and scene review are not shot registration, timeline placement, generation, approval, or export.'));
+   if(!editor)card.append(button('Inspect Editor readiness',()=>show('Editor')));
+  }catch(e){card.replaceChildren(el('h2','Source planning unavailable'),el('p',e.message+'; reopen the exact separate story before reviewing. No legacy fallback.'));}
+ }
  function render(){
   if(!selected||!showing)return;
   resetDesignImages();
@@ -385,7 +431,9 @@ export function installSeparateWorkspace(api,sections,mapFactory,books,castingDr
   }else if(route==='Bible'){
    compiledBible(root);
   }else if(sections.includes(route)){
-   const s=selected.creative.sections[route];root.append(el('p','Section revision '+s.revision));if(['Story','Structure','Treatment'].includes(route)) sharedBeatMap(root);reviewSnapshot(root,s);formSection(root,route,s);
+   const s=selected.creative.sections[route];root.append(el('p','Section revision '+s.revision));if(['Story','Structure','Treatment'].includes(route)) sharedBeatMap(root);if(route==='Storyboard')separateSourcePlan(root);reviewSnapshot(root,s);formSection(root,route,s);
+  }else if(route==='Editor'){
+   separateSourcePlan(root,true);
   }else if(['ScratchVoices','Voices'].includes(route)){
    const casting=route==='ScratchVoices',profiles=selected.creative.sections.Characters.content?.profiles??[];
    if(!profiles.length){root.append(el('p','Save character profiles first.'),button('Open Characters',()=>show('Characters')));return;}
