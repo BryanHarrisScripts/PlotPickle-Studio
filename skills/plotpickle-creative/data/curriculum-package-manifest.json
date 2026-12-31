@@ -71,9 +71,9 @@
     },
     "visual-storytelling": {
       "file": "visual-storytelling.json",
-      "sha256": "e38d43f782a93d091c0f365aa9d2c8932ac8d123ed499f77069a8f0cc040f719",
-      "gitBlobSha1": "f53cafa6c1d7260f79590b589a69349d709c381c",
-      "sizeBytes": 133977,
+      "sha256": "ac14efd366268dcb8f2c448caade65b161a6c1f1878024e327685330561716d6",
+      "gitBlobSha1": "33e3445ff3ef1516fb575ce677376f1f39eee741",
+      "sizeBytes": 134739,
       "lessons": 7,
       "sources": 6,
       "curationStatus": "source-imported"

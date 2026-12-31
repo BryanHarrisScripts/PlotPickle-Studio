@@ -109,3 +109,7 @@ When the creator asks for a camera, light, grade, performance or edit decision, 
 
 ### 3.1.30 Casting and approved playback
 Assets > Casting is the source-pinned voice creation/recast workshop. Review editable voice brief and audition line, stage only an unsent native Sound request where supported, then attach and independently verify original WAV and matching creator receipt. Explicit creator approval selects the active take; earlier approved take remains until replacement approval. Edit > Voices is approved-only playback from the same private record. Do not claim authenticated stock identity or exact dialogue fidelity from a creator receipt. No legacy provider, automatic send or generation.
+
+## Optional editorial attention and expressive cuts (#348)
+
+Read the [original editorial attention reference](../plotpickle-creative/references/editorial-attention-reference.md) selectively when an actual creative or editorial decision concerns spatial attention, holding versus cutting, movement, expressive typography, impact or a promotional ending. A film's clarity, character choices, earned payoff and creative intent take priority over short-form engagement heuristics. Route to the existing Editor and Learn #97/#107/#109; retrieve only relevant contextual evidence, compare a reversible alternative and distinguish consulted from applied. No automatic edit, render, save or approval.

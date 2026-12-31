@@ -187,3 +187,7 @@ For fair revelation, limited viewpoint, playable emotion, scene entry/exit, patt
 
 ## Optional optical and editorial decision practice (#308/#309)
 When the creator asks for a camera, light, grade, performance or edit decision, use [Optical, performance and editorial craft](../plotpickle-creative/references/optical-editorial.md) and existing Learn #105/#107/#109. Pin exact source; distinguish observable evidence from motivation and proposed from measured settings or verified output. Compare one alternative, preserve continuity, unchanged assets and creator approval. Read-only coaching by default; no implicit editing, rendering, save or paid provider.
+
+## Optional editorial attention and expressive cuts (#348)
+
+For attention or pacing choices, use [Editorial attention and expressive cuts](references/editorial-attention-reference.md) with existing PickleCut and Learn #97/#107/#109. It is not a checklist or separate lesson: draw on the relevant context, compare a reversible alternative, protect dramatic pauses and film closure, and preserve exact source/asset approval truth. Do not imply new provider, rendering or caption capabilities from this reference.
