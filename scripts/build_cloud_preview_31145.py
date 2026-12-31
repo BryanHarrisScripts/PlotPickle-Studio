@@ -33,7 +33,7 @@ SOURCE_ONLY = {"skills/plotpickle-editor/windows/fixtures/editor-seed.synthetic.
                "skills/plotpickle-editor/windows/test_seed_fixture.py",
                "skills/plotpickle-story-flow/scripts/test-verify-portable-package.py"}
 VERSION_TARGETS = ("intake.test.mjs","learn.test.mjs","private-export-host.test.mjs","runtime/clean-worker.mjs")
-REQUIRED_NATIVE = ['native-launch.mjs','native-panel.mjs','native-registration.mjs','release.mjs','isolated-workspace-panel.mjs','integrated-learn-overlay.mjs']
+REQUIRED_NATIVE = ['native-launch.mjs','native-panel.mjs','native-registration.mjs','release.mjs','isolated-workspace-panel.mjs','integrated-learn-overlay.mjs','first-image-draft.mjs','production-native-worker.mjs','separate-opening-surface.mjs','separate-production-opening.mjs']
 def need(ok, msg):
     if not ok: raise ValueError(msg)
 def sha(b): return hashlib.sha256(b).hexdigest()
@@ -86,6 +86,9 @@ def projected_native(name,b):
         b=exact_replace(b,b"from './wardrobe-lessons.mjs'",b"from '../wardrobe-lessons.mjs'","native wardrobe import")
     if name in ("integrated-learn-overlay.mjs","studio-design-overlay.mjs"):
         b=exact_replace(b,b"from './integrated-learn-lessons.mjs'",b"from '../integrated-learn-lessons.mjs'","native Learn import "+name)
+    if name=="production-native-worker.mjs":
+        b=exact_replace(b,b"from './library-playback.mjs'",b"from '../library-playback.mjs'","native playback import")
+        b=exact_replace(b,b"from './library-references.mjs'",b"from '../library-references.mjs'","native references import")
     return b
 def projection_export(data,name):
     token=("export const "+name+" = ").encode()

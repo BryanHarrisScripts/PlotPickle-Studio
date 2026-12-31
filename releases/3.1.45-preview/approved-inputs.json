@@ -10,12 +10,16 @@
   "sourceSha256": {
     ".codex-plugin/plugin.json": "14686d61a6524ae447b70e09d2d5248a48b6fbd6e0f2f6f5b454a084bd6874fd",
     "plugin.json": "8c0bfa9a5e5f913b9f22f6dfc12166c1adc4e643513d6d667feb38559d20bb29",
-    "releases/3.1.45-preview/cloud-setup.md": "c3a915c7e3230a0781f0e7dcd4e73e4b289e95da0c697a43410ccfababec5526",
+    "releases/3.1.45-preview/cloud-setup.md": "dd850fb8701691845eb1e7ee8df120043ebe70122c40a7488a226ea1aae27403",
+    "web-components/native-studio/first-image-draft.mjs": "0cfbb0d4b4cf4d7b95f5eaa7c58ca90e48a128a6a441412d85c268b282052ba9",
     "web-components/native-studio/integrated-learn-overlay.mjs": "8bc754fed5b09f934c46013ef47be5d52f9ceead78137a50a9473cc9c33eeb6c",
     "web-components/native-studio/isolated-workspace-panel.mjs": "c6535828df095dde574bbae543cdaf355114f61a3e9c48dab86bc509ba3ab027",
     "web-components/native-studio/native-launch.mjs": "83f925e6f53983678bc1aaaf8f72794f9929032763f444ab46fb7fcee3bda3c3",
     "web-components/native-studio/native-panel.mjs": "9c782dff98dc5a3a45896e1380aa24711770de4804d6387ec4bfe591dd3d2629",
     "web-components/native-studio/native-registration.mjs": "bfa3849dc8606419ada127c882440b1f2ecfd971f2acd6108fb8b0369be11933",
-    "web-components/native-studio/release.mjs": "4d0c281dfdfa71c1062f242a74d026a21cb66c869fd757c7effa2ae4b7187ca3"
+    "web-components/native-studio/production-native-worker.mjs": "9b840d3d4fddc7afbb09e169458c9fce2e07e61acea417c7a7ea2930b6b2edcf",
+    "web-components/native-studio/release.mjs": "4d0c281dfdfa71c1062f242a74d026a21cb66c869fd757c7effa2ae4b7187ca3",
+    "web-components/native-studio/separate-opening-surface.mjs": "73f2045cab304babefaa4936c03624a51fb1f1a3d63da0b6c1b7021fe3fe313f",
+    "web-components/native-studio/separate-production-opening.mjs": "d9978051ecaf4a13bedb6296a206381abd5b3ba42f7eb0ac92560ee55265b3c2"
   }
 }

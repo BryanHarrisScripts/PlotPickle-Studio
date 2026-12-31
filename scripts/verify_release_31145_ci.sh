@@ -24,7 +24,7 @@ python3 -m zipfile -e "$RUNNER_TEMP/rebuilt-31145/PlotPickle-Studio-3.1.45-cloud
 cp releases/3.1.45-preview/stage-evidence.json dist/trial/private-stage-report.json
 curl --fail --location --silent --show-error --retry 3 "https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/v3.1.8-preview.1/PlotPickle-Studio-3.1.8-cloud-install-kit-preview.zip" -o "$RUNNER_TEMP/baseline-318.zip"
 if ! command -v ffmpeg >/dev/null; then sudo apt-get update -qq && sudo apt-get install -y --no-install-recommends ffmpeg; fi
-bash scripts/test_release_31145_offline.sh "$PWD" "$PWD/dist/trial" "$RUNNER_TEMP/baseline-318.zip"
+bash scripts/test_release_31145_offline.sh "$PWD" "$PWD/dist/trial" "$RUNNER_TEMP/baseline-318.zip" "$published/PlotPickle-Studio-3.1.44-cloud-install-kit-preview.zip"
 node scripts/screenplay-intelligence/build-pdf-inventory.mjs 1a21a338a9dd1c63c613cedc371da614a2ae8ecd skills/plotpickle-creative/data/educational-screenplay-inventory.v1.json --check-current
 git diff --exit-code
 echo "3.1.45 preview verified. Stable promotion and independent-account installation remain unverified." >> "$GITHUB_STEP_SUMMARY"

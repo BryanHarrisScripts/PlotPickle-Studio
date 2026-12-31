@@ -3,7 +3,7 @@
 # Usage: verify_release_31145_ci.sh REPO_ROOT STAGED_KIT VERIFIED_318_BASELINE_ZIP
 set -euo pipefail
 HERE="$(cd "$(dirname "$0")" && pwd)"
-root="$(cd "$1" && pwd)"; trial="$(cd "$2" && pwd)"; legacy="$3"
+root="$(cd "$1" && pwd)"; trial="$(cd "$2" && pwd)"; legacy="$3"; openingbase="$4"
 cd "$root"
 export PYTHONDONTWRITEBYTECODE=1
 test -f "$trial/private-stage-report.json"
@@ -57,5 +57,9 @@ python3 scripts/sync_optical_editorial_graph_308309.py --check
 mkdir -p "$root/dist/qa251-proof"
 ln -s "$trial/runtime" "$root/dist/qa251-proof/engine335"
 node scripts/fixtures/separate-production-251/build-qa251-fixture.mjs "$root/dist/qa251-proof/qa251-fixture.mjs"
-PP347_SYNTHETIC_RUNTIME="$root/dist/qa251-proof" node --test scripts/fixtures/separate-production-251/production-source.test.mjs
+printf '%s  %s\n' 'b9474ed06448f96a21f396d88c3c08297fa1d2db8fc65fe6be9720b75075533a' "$openingbase" | sha256sum -c -
+test ! -e "$root/dist/qa251-baseline"
+python3 -m zipfile -e "$openingbase" "$root/dist/qa251-baseline"
+ln -s "$root/dist/qa251-baseline/runtime" "$root/dist/qa251-baseline/engine335"
+PP347_SYNTHETIC_RUNTIME="$root/dist/qa251-proof" PP251_BASELINE_RUNTIME="$root/dist/qa251-baseline" node --test scripts/fixtures/separate-production-251/production-source.test.mjs
 PLOTPICKLE_251_ENGINE="$trial/runtime/studio.mjs" node --test scripts/fixtures/separate-production-251/adapter.test.mjs scripts/fixtures/separate-production-251/qa-host.test.mjs
