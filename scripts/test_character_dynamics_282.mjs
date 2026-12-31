@@ -21,7 +21,7 @@ test('the 12 existing lenses, 116/17 curriculum, 84 studies and current Book nav
  assert.equal(readdirSync(new URL('../skills',import.meta.url),{withFileTypes:true}).filter(e=>e.isDirectory()).length,51);
  assert.equal(read(data+'curriculum-index.json').lessonCount,116);
  assert.equal(read(data+'curriculum-package-manifest.json').topicCount,17);
- assert.equal(OVERNIGHT_BENCHMARK_REPORTS.reduce((n,r)=>n+r.scoredDrafts,0),84);
+ assert.equal(OVERNIGHT_BENCHMARK_REPORTS.slice(0,6).reduce((n,r)=>n+r.scoredDrafts,0),84);
  assert.deepEqual(raw(existing),prev(existing));assert.equal(raw(existing).toString().split('## Twelve flexible lenses')[1].split('## Motivation engine')[0].split('\n').filter(s=>s.startsWith('- ')).length,12);
  const mapBefore=prev('web-components/native-studio/storymap.mjs').toString();assert.equal(mapBefore.split('aria-label="StoryMap"').length,2);assert.equal(mapBefore.split('aria-label="StoryMap path"').length,2);const expectedMap=mapBefore.replace('aria-label="StoryMap"','aria-label="Storyboard"').replace('aria-label="StoryMap path"','aria-label="Storyboard path"');assert.deepEqual(raw('web-components/native-studio/storymap.mjs'),Buffer.from(expectedMap)); const preserved=JSON.parse(prev(data+'learn/character.json'));for(const old of preserved.lessons){const cur=read(data+'learn/character.json').lessons.find(l=>l.id===old.id);for(const sec of old.sections){const next=cur.sections.find(s=>s.heading===sec.heading);assert.ok(next);if(sec.heading.startsWith('Optional overnight practice:')){for(let i=0;i<sec.paragraphs.length;i++)assert.ok(next.paragraphs[i].startsWith(sec.paragraphs[i]));assert.deepEqual(next.points,sec.points)}else assert.deepEqual(next,sec)}}
  assert.equal(bookLinks.length,24);

@@ -1,6 +1,6 @@
 {
   "schema": "plotpickle.engineering.release-index.v1",
-  "currentVersion": "3.1.34",
+  "currentVersion": "3.1.35",
   "storagePolicy": {
     "customArchivesPerRelease": 0,
     "bundlePrivateProjectAssets": false,
@@ -4650,6 +4650,107 @@
         }
       },
       "recordDigest": "b1f670dec1d379c2b09efedc3416eabef38033ad5f79a92c96ca224bc9d5e092"
+    },
+    {
+      "surfaceLockRefs": [
+        "PP-SKIN-V2-HOME-LOCK-2026-12-11-02",
+        "PP-SKIN-V1-STORYBOARD-APPROVAL-2026-11-09-01"
+      ],
+      "patternRefs": [
+        "skills/plotpickle-release-lock/references/system-health.md",
+        "skills/plotpickle-skin-v1/SKILL.md",
+        "skills/plotpickle-studio/references/native-studio-v3.md",
+        "skills/plotpickle-studio-design/references/loaded-story-design.md",
+        "web-components/native-studio/story-intake.mjs",
+        "web-components/native-studio/library-display-preferences.mjs",
+        "web-components/native-studio/studio-design-overlay.mjs",
+        "web-components/native-studio/integrated-learn-overlay.mjs",
+        "web-components/native-studio/learn-action.mjs",
+        "web-components/native-studio/knowledge-retrieval.mjs",
+        "web-components/native-studio/control-shell.mjs",
+        "web-components/native-studio/persistent-navigation.mjs",
+        "web-components/native-studio/control-graph.mjs",
+        "web-components/native-studio/screenplay-scoreboard.mjs",
+        "web-components/native-studio/screenplay-scoreboard-data.mjs",
+        "web-components/native-studio/native-sound-handoff.mjs",
+        "scripts/stage_chatgpt_sound_252.py",
+        "web-components/native-studio/knowledge-data.mjs",
+        "skills/plotpickle-creative/references/overnight-benchmark-2026-12-30.md",
+        "scripts/test_overnight_benchmark_20261230.mjs",
+        "web-components/native-studio/isolated-workspace-panel.mjs",
+        "web-components/native-studio/isolated-workspace-record.mjs",
+        "web-components/native-studio/wardrobe-native-overlay.mjs",
+        "scripts/test_workspace_gallery_322325_browser.py",
+        "web-components/native-studio/separate-voice-auditions.mjs",
+        "docs/developer-briefs/character-voice-casting-330.md",
+        "scripts/test_voice_330_browser.py",
+        "web-components/native-studio/storymap.mjs",
+        "config/surface-navigation.v2.json",
+        "docs/developer-briefs/casting-voices-332.md",
+        "scripts/test_navigation_332_browser.py",
+        "scripts/test_host_31130.mjs",
+        "docs/developer-briefs/outline-bible-335.md",
+        "scripts/test_outline_bible_335_browser.py",
+        "scripts/test_host_31131.mjs",
+        ".github/workflows/plotpickle-studio-download.yml",
+        "docs/developer-briefs/oversight-labels-337.md",
+        "scripts/test_oversight_labels_337_browser.py",
+        "scripts/test_host_31132.mjs",
+        "docs/behavioral-design-storytelling-reference.md",
+        "skills/plotpickle-creative/references/behavioral-design-storytelling-reference.md",
+        "scripts/test_workspace_navigation_339_browser.py",
+        "scripts/test_host_31133.mjs",
+        "web-components/native-studio/knowledge-retrieval.mjs",
+        "web-components/native-studio/control-graph.mjs",
+        "docs/persuasion-and-dramatic-dialogue-reference.md",
+        "scripts/test_host_31134.mjs",
+        "skills/plotpickle-creative/references/overnight-benchmark-2026-12-31.md",
+        "web-components/native-studio/benchmark100-343.test.mjs",
+        "scripts/test_host_31135.mjs"
+      ],
+      "inventionRefs": [],
+      "patentFilingRefs": [],
+      "version": "3.1.35",
+      "state": "LOCKED",
+      "checks": {
+        "unit": true,
+        "integration": true,
+        "preservation": true
+      },
+      "sourceFingerprint": "c5edc8719b984698fccae26eee0a22b8ddd914a8c254eb358aeaf3bee462de5c",
+      "testedPanelSha256": "f6d4260b34fb705d119ef6de21a3d1973af82990371a6172e30d75f6fc211b1b",
+      "change": "#343 original 100-study benchmark and 16 individual learning references; 11,696 pages, original scoreboard and contextual graph retrieval. 84 prior reports, scores and graph evidence preserved; 116 lessons, 17 topics, 51 skills, 35 concepts, 24 books and 340 catalogue records remain unchanged. No new third-party scores or protected screenplay bytes.",
+      "ownerReleaseApproval": true,
+      "rollbackRef": "Immutable v3.1.34-preview.1 four assets independently SHA-256 verified; existing production Site, app binding, plugin and original projects untouched. Stable 3.0.0 unchanged.",
+      "deploymentVerified": false,
+      "evidence": "Owner approved implementation and tested production sequence Dec 31 2026 08:58 ET. Exact tested source 18a4f32521f0ae6283271d1d9c17a9bce3a2c5cc; 183 native tests, historical-cohort source regressions, 39 packaged clean-host tests, 14 actual fictional MCP host tests including all 16 new study titles and browser 360/768/1200 widths passed; 84 earlier scores/reports and all prior graph nodes/edges/sources unchanged; 100 original scores, 68 individual and 32 synthesis entries, 97 concept-connected, 33 tie-inclusive top, mean 90.7655. New source pin 9ce081620389dbc56f6f38310d8690d5f054491e. Actual production, public distribution and independent account remain unverified; candidate only.",
+      "acceptance": {
+        "browser": {
+          "status": "Unverified",
+          "expected": "Actual 3.1.35 native browser displays Edit Editor/Voices/Grade, Control Shots/Camera, person Casting icon, and source-linked optional reference from Learn/Graph."
+        },
+        "desktop": {
+          "status": "Unverified",
+          "expected": "Signed-in desktop native Studio and installed plugin expose same version and navigation."
+        },
+        "mobile": {
+          "status": "Unverified",
+          "expected": "Responsive workspace and actual physical client acceptance independent."
+        },
+        "learn": {
+          "status": "Unverified",
+          "expected": "100 original studies with exact prior 84 preservation, source-pinned contextual retrieval and original scoreboard; existing 116 lessons, 17 topics, 51 skills and 340 records unchanged."
+        },
+        "distribution": {
+          "status": "Unverified",
+          "expected": "Exact tested source PR, immutable four assets, workflow checks, README, marketing site and installed plugin."
+        },
+        "identity": {
+          "status": "Unverified",
+          "expected": "Same app and audience; original projects and approved audition media unchanged, source and recovery fence preserved."
+        }
+      },
+      "recordDigest": "41f2d0697f67781dd331ff5759714a92ca1d62d1e43c72bc67c12a0d9585c16a"
     }
   ]
 }

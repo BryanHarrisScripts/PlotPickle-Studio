@@ -1,0 +1,40 @@
+{
+  "baseAssets": {
+    "PlotPickle-Studio-3.1.34-cloud-install-kit-preview.zip": "ed7649e1f8b9f5cb0da1b05fc8b86076dd13f3f99fb359453d8d44e0cfd36c2c",
+    "PlotPickle-Studio-3.1.34.zip": "214fe55431974612cb3b576b1ba38067743a59f0166f4540b2365b5de4425ed1",
+    "SHA256SUMS-cloud-install-kit-preview.txt": "f0d2fdfe316e3653c247df9983f4c93c87c01b3bfdbc511491dfda02032e65cb",
+    "SHA256SUMS.txt": "db7bdd6f72c2b3d6901379f50e728e6e4627891c9802796cb770d2ae13f7ebb6"
+  },
+  "baseCommit": "8fed65eb7482de0b52a18f66403467cf87c7fe8e",
+  "schema": "plotpickle.preview-31135-approved-inputs.v1",
+  "sourceSha256": {
+    ".codex-plugin/plugin.json": "45a52d8275081ab86fd47c87c6f371522c054e641ef9216df2d1d4435f113bb3",
+    "plugin.json": "94706c8633489b14b71ad18a0a777ece97a1e714c929a093d357f116fdb469cf",
+    "releases/3.1.35-preview/cloud-setup.md": "e2306d16d3c40696d34acddaf90a095edd1ccb1b78b490463a153223501dedc1",
+    "skills/plotpickle-creative/references/overnight-benchmark-2026-12-31-studies/01-nine-days.md": "1b3f4ca40b22529e4a3428aa3c24603dd4ed817aa7d922c4a1bf44fb708fa6d7",
+    "skills/plotpickle-creative/references/overnight-benchmark-2026-12-31-studies/02-cha-cha-real-smooth.md": "a22277d718b57bb946b65102bfa72100315742faa358d62b6bd2bcd5fc0e4227",
+    "skills/plotpickle-creative/references/overnight-benchmark-2026-12-31-studies/03-nimona.md": "dcf3ba2f6461f84a4fd7eeb5e43cf639c9ea0de826af507b38b011172be0bcbe",
+    "skills/plotpickle-creative/references/overnight-benchmark-2026-12-31-studies/04-the-outrun.md": "fdc70a136eacb5adf8706cea4a296dca4e3670602b805a5ce889293bbb0438a4",
+    "skills/plotpickle-creative/references/overnight-benchmark-2026-12-31-studies/05-the-humans.md": "736e69a56f1a6cc2c655064d1e19bfca7a8bda55f94cb9f6d63a3deb314047f6",
+    "skills/plotpickle-creative/references/overnight-benchmark-2026-12-31-studies/06-a-different-man.md": "ca2dc5485338e177b40be4e3c1e46288b1536d14673a55c92bd738e117af3358",
+    "skills/plotpickle-creative/references/overnight-benchmark-2026-12-31-studies/07-all-we-imagine-as-light.md": "3d08ba5fa56caa072f9b5a575fe7e5492c8a0acc65baca1f1bd81ed487f438c8",
+    "skills/plotpickle-creative/references/overnight-benchmark-2026-12-31-studies/08-asteroid-city.md": "baed1e070beafd1143e26313bc22f9448ad04bd280debfa2a2ce181c68f990cc",
+    "skills/plotpickle-creative/references/overnight-benchmark-2026-12-31-studies/09-daddio.md": "10cc7b9586c25a0f6c371c0771c9ef195b30a5ce04cca127923d31c6c9606aa3",
+    "skills/plotpickle-creative/references/overnight-benchmark-2026-12-31-studies/10-dream-scenario.md": "ac555f67706465600f73243f8220c85be905adc6a36143694acedf9236b8abaa",
+    "skills/plotpickle-creative/references/overnight-benchmark-2026-12-31-studies/11-fair-play.md": "b17b59723ffcbdf9cb8e3e81e17588fd24a60317a4bf9f8b70ae7a88d561b0a9",
+    "skills/plotpickle-creative/references/overnight-benchmark-2026-12-31-studies/12-ma-raineys-black-bottom.md": "041844a7a683e3ff08ffc0bd2745ba0d10b9ff99724d4ba58d7d131ff4f395fb",
+    "skills/plotpickle-creative/references/overnight-benchmark-2026-12-31-studies/13-memoir-of-a-snail.md": "9299d442bd686c4dab498e9bd05993bdd01b4d2c0c66bb1a3e6127bea60d2ace",
+    "skills/plotpickle-creative/references/overnight-benchmark-2026-12-31-studies/14-poor-things.md": "b75cc338c96c0ec50acfd4b399f4f9ee9e5b3e3cc801ef91c5c0d135acfa4055",
+    "skills/plotpickle-creative/references/overnight-benchmark-2026-12-31-studies/15-small-things-like-these.md": "85fcbcf21c60fb307a69e68fc73195c24f3a54256349cba55723c509daac75e5",
+    "skills/plotpickle-creative/references/overnight-benchmark-2026-12-31-studies/16-triangle-of-sadness.md": "aec46b7d686185c8294a1f2802e1de2d51df11118875b05d231f5ff79bced8a5",
+    "skills/plotpickle-creative/references/overnight-benchmark-2026-12-31.md": "143098e87070d6cc0522f86a6723bd1ed03946c9eb180a543eccd7f2c9cfafe8",
+    "skills/plotpickle-creative/references/overnight-benchmark-index.md": "cc0be4f43a237971b3d418a930efdd596eb9df5ae15ed48fbb831a56529ea933",
+    "web-components/native-studio/integrated-learn-lessons.mjs": "fd8d7590e878f513a08ed5e07c19988fb3e96e00c5f53de9754150364fad80fb",
+    "web-components/native-studio/knowledge-data.mjs": "ffa22d5a0215ffb3e9a7cf33e8afbd68019b009fc672f8b239db6c6682958837",
+    "web-components/native-studio/native-launch.mjs": "b2feaf5888d973cd5355fe6c25216610fb05c21281e1b8ede3d617202854bab3",
+    "web-components/native-studio/native-panel.mjs": "f6d4260b34fb705d119ef6de21a3d1973af82990371a6172e30d75f6fc211b1b",
+    "web-components/native-studio/native-registration.mjs": "f9e8d353c1acf0cc917dd78a82b0cbddabbc58b624084bb0e2b54a91589950a8",
+    "web-components/native-studio/release.mjs": "d8f09791538c17fd24720a40809af6e6c646bc1529afcc60323dcbe7ffe1fbcd",
+    "web-components/native-studio/screenplay-scoreboard-data.mjs": "a0a0781ce7a284f7e6d2124aca31a56e543dcd2de3862f01c1a666833da84d5b"
+  }
+}
