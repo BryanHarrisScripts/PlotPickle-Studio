@@ -181,7 +181,7 @@ def reconstruct(root,published,approved,locked=False,tested_source=None):
         need(row["version"]==VERSION and row["state"]=="LOCKED" and row["ownerReleaseApproval"] and row["deploymentVerified"] is False and row["checks"]=={"unit":True,"integration":True,"preservation":True},"Missing exact approved release lock")
         need(tested_source and re.fullmatch(r"[0-9a-f]{40}",tested_source) and tested_source in row["evidence"],"Exact tested commit not in lock")
         need(git(root,"merge-base","--is-ancestor",tested_source,"HEAD")==b"","Tested commit not ancestral")
-        need(not git(root,"status","--porcelain","--untracked-files=all","--","skills","web-components/native-studio",*MANIFESTS,CLOUD_SETUP).strip(),"Build requires clean packaged source")
+        need(not git(root,"diff","--name-only","HEAD","--","skills","web-components/native-studio",*MANIFESTS,CLOUD_SETUP).strip() and not git(root,"ls-files","--others","--exclude-standard","--","skills","web-components/native-studio",*MANIFESTS,CLOUD_SETUP).strip(),"Build requires clean packaged source")
         need(all((root/n).is_file() for n in row["patternRefs"]),"Missing release pattern references")
     else:
         need(ledger["releases"]==prior,"Stage before adding release lock")
