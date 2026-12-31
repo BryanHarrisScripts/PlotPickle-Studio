@@ -13,16 +13,15 @@ with sync_playwright() as p:
     page.goto(url);page.wait_for_selector('[data-pp-production-pair]',timeout=12000)
     picker=page.locator('[data-pp-production-pair]'); before=page.request.get(url+'/counts').json()
     assert before['productionWrites']==0
-    picker.get_by_label('Production PPF').set_input_files(str(root/'fixture.ppf'))
-    picker.get_by_label('Matching FDX').set_input_files(str(root/'fixture.fdx'))
+    picker.get_by_label('Production PPF and FDX').set_input_files([str(root/'fixture.ppf'),str(root/'fixture.fdx')])
     picker.get_by_text('Review source pair',exact=True).click()
     picker.get_by_text('Review only. Confirm to save.',exact=True).wait_for(timeout=15000)
     assert page.request.get(url+'/counts').json()==before
     picker.locator('input[type=checkbox]').check()
-    picker.get_by_label('Matching FDX').set_input_files([])
+    picker.get_by_label('Production PPF and FDX').set_input_files([])
     assert picker.get_by_text('Accept production source',exact=True).is_disabled()
     assert page.request.get(url+'/counts').json()==before
-    picker.get_by_label('Matching FDX').set_input_files(str(root/'fixture.fdx'))
+    picker.get_by_label('Production PPF and FDX').set_input_files([str(root/'fixture.ppf'),str(root/'fixture.fdx')])
     picker.get_by_text('Review source pair',exact=True).click()
     picker.get_by_text('Review only. Confirm to save.',exact=True).wait_for(timeout=15000)
     picker.locator('input[type=checkbox]').check()
