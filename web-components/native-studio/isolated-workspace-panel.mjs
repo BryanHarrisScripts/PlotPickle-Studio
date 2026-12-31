@@ -102,7 +102,7 @@ export function installSeparateWorkspace(api,sections,mapFactory,books,castingDr
  const evidenceInput=(root,ids)=>{const d=el('details');d.dataset.ppTechnical='true';d.append(el('summary','Source evidence (advanced)'));root.append(d);return labelInput(d,'Original passage IDs (optional, one per line)',(ids??[]).join('\n'),true);};
  const technical=(root,text)=>{const d=el('details');d.dataset.ppTechnical='true';d.append(el('summary','Source identity (advanced)'),el('p',text));root.append(d);};
  const readIds=x=>x.value.split(/[\s,]+/).filter(Boolean);
- const displaySection=n=>n==='Story'?'Outline':n==='Lookbook'?'Style':n;
+ const displaySection=n=>n==='Story'?'Outline':n==='Lookbook'?'Style':n==='Screenplay'?'Script':n;
  const sourceLines=()=>[...(selected.workspace.pages??[]),...(selected.workspace.unpagedPassages??[])];
  function sourceDisplay(root){
   const details=el('details'),summary=el('summary','Read exact original screenplay (unchanged)'),pre=el('pre',sourceLines().map(p=>p.text).join('\n\n'));pre.className='readable';details.append(summary,pre);root.append(details);
