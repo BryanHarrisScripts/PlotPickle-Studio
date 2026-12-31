@@ -1,6 +1,6 @@
 # PlotPickle screenplay benchmark archive
 
-84 distinct scored drafts in 6 dated studies. Original craft analysis only; familiar-reader calibration, not evidence of model superiority or commercial ratings.
+100 distinct scored drafts in 7 dated studies. Original craft analysis only; familiar-reader calibration, not evidence of model superiority or commercial ratings.
 
 - [December 25, 2026 · 16 screenplay studies](overnight-benchmark-2026-12-25.md)
 - [December 26, 2026 · 16 screenplay studies](overnight-benchmark-2026-12-26.md)
@@ -60,3 +60,20 @@
   - [Nebraska](overnight-benchmark-2026-12-30-studies/14-nebraska.md)
   - [A Fantastic Woman](overnight-benchmark-2026-12-30-studies/15-a-fantastic-woman.md)
   - [Nightmare Alley](overnight-benchmark-2026-12-30-studies/16-nightmare-alley.md)
+- [December 31, 2026 · 16 screenplay studies](overnight-benchmark-2026-12-31.md)
+  - [Nine Days](overnight-benchmark-2026-12-31-studies/01-nine-days.md)
+  - [Cha Cha Real Smooth](overnight-benchmark-2026-12-31-studies/02-cha-cha-real-smooth.md)
+  - [Nimona](overnight-benchmark-2026-12-31-studies/03-nimona.md)
+  - [The Outrun](overnight-benchmark-2026-12-31-studies/04-the-outrun.md)
+  - [The Humans](overnight-benchmark-2026-12-31-studies/05-the-humans.md)
+  - [A Different Man](overnight-benchmark-2026-12-31-studies/06-a-different-man.md)
+  - [All We Imagine as Light](overnight-benchmark-2026-12-31-studies/07-all-we-imagine-as-light.md)
+  - [Asteroid City](overnight-benchmark-2026-12-31-studies/08-asteroid-city.md)
+  - [Daddio](overnight-benchmark-2026-12-31-studies/09-daddio.md)
+  - [Dream Scenario](overnight-benchmark-2026-12-31-studies/10-dream-scenario.md)
+  - [Fair Play](overnight-benchmark-2026-12-31-studies/11-fair-play.md)
+  - [Ma Rainey's Black Bottom](overnight-benchmark-2026-12-31-studies/12-ma-raineys-black-bottom.md)
+  - [Memoir of a Snail](overnight-benchmark-2026-12-31-studies/13-memoir-of-a-snail.md)
+  - [Poor Things](overnight-benchmark-2026-12-31-studies/14-poor-things.md)
+  - [Small Things Like These](overnight-benchmark-2026-12-31-studies/15-small-things-like-these.md)
+  - [Triangle of Sadness](overnight-benchmark-2026-12-31-studies/16-triangle-of-sadness.md)

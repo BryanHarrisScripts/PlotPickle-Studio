@@ -41,7 +41,7 @@ test('303 exact compact rail and shared graph are wired in the integrated panel'
  assert.match(html,/studio_learn_in_action/);
  assert.match(html,/Knowledge Graph views/);
  assert.doesNotMatch(html,/owner-private-enrichment\.json|libfile_[a-f0-9]{32}/);
- assert.ok(Buffer.byteLength(html)<3350000,'Bound the native HTML including sixteen original reports and the expanded graph');
+ assert.ok(Buffer.byteLength(html)<3400000,'Bound the native HTML including the sixteen concise #343 study cards and added graph edges');
 });
 
 test('305 integrated native rail shares existing icon geometry and compact responsive spacing',()=>{
