@@ -56,7 +56,7 @@ test('#340 adds one source-pinned optional resource with discipline and canonica
  const ref=h.nodes.find(n=>n.id===DECISION_REFERENCE_ID);
  assert.equal(ref.source.sha256,createHash('sha256').update(readFileSync(new URL('../../skills/plotpickle-creative/references/behavioral-design-storytelling-reference.md',import.meta.url))).digest('hex'));
  assert.equal(ref.source.sha256,h.sources[ref.source.path].sha256);
- assert.match(h.sources[ref.source.path].url,/030121bacc78b3d6b38d2b94b4372c0c8d50e1f2/);
+ assert.match(h.sources[ref.source.path].url,/15187b16a40d029b64e9e7592577e8a7c2d7512d/);
  for(const id of ['concept:workspace','concept:audience','concept:research','skill:plotpickle-writer','skill:plotpickle-cinematographer','skill:plotpickle-creative-editor','skill:plotpickle-creative-reviewer','skill:plotpickle-studio-design','skill:plotpickle-elara'])assert.ok(h.edges.some(e=>e.from===id&&e.to===DECISION_REFERENCE_ID));
  assert.equal(JSON.stringify(g),before);
 });
@@ -70,3 +70,5 @@ test('#340 actual Learn in Action tool discovers reference by UX, writing and le
   const r=await learnAction({query,stage:'Develop'},()=>assert.fail('no source access'));assert.equal(r.groups['optional-reference'].length,0);
  }
 });
+
+test('#350 fresh revision recall retrieves the same optional reference without scoring or applying it',async()=>{for(const query of ['fresh read','independent recall','generic recognition','pressured choice','spaced revisit']){const r=await learnAction({query,stage:'Develop'},()=>assert.fail('no story access'));assert.equal(r.groups['optional-reference'].length,1);assert.equal(r.groups['optional-reference'][0].source.sha256,'80274c4492cadab80a1151eeed693214631443bf01da046f40a6ce5fef6ecb77');assert.deepEqual(r.trace.consulted,[]);assert.deepEqual(r.trace.applied,[]);} });

@@ -1,6 +1,6 @@
 {
   "schema": "plotpickle.engineering.release-index.v1",
-  "currentVersion": "3.1.39",
+  "currentVersion": "3.1.40",
   "storagePolicy": {
     "customArchivesPerRelease": 0,
     "bundlePrivateProjectAssets": false,
@@ -5199,6 +5199,126 @@
         }
       },
       "recordDigest": "cd7ac184d20071b6e7e78304d75c3e8ccab039ab6245ae3d1aa833646860c2de"
+    },
+    {
+      "surfaceLockRefs": [
+        "PP-SKIN-V2-HOME-LOCK-2026-12-11-02",
+        "PP-SKIN-V1-STORYBOARD-APPROVAL-2026-11-09-01"
+      ],
+      "patternRefs": [
+        "skills/plotpickle-release-lock/references/system-health.md",
+        "skills/plotpickle-skin-v1/SKILL.md",
+        "skills/plotpickle-studio/references/native-studio-v3.md",
+        "skills/plotpickle-studio-design/references/loaded-story-design.md",
+        "web-components/native-studio/story-intake.mjs",
+        "web-components/native-studio/library-display-preferences.mjs",
+        "web-components/native-studio/studio-design-overlay.mjs",
+        "web-components/native-studio/integrated-learn-overlay.mjs",
+        "web-components/native-studio/learn-action.mjs",
+        "web-components/native-studio/knowledge-retrieval.mjs",
+        "web-components/native-studio/control-shell.mjs",
+        "web-components/native-studio/persistent-navigation.mjs",
+        "web-components/native-studio/control-graph.mjs",
+        "web-components/native-studio/screenplay-scoreboard.mjs",
+        "web-components/native-studio/screenplay-scoreboard-data.mjs",
+        "web-components/native-studio/native-sound-handoff.mjs",
+        "scripts/stage_chatgpt_sound_252.py",
+        "web-components/native-studio/knowledge-data.mjs",
+        "skills/plotpickle-creative/references/overnight-benchmark-2026-12-30.md",
+        "scripts/test_overnight_benchmark_20261230.mjs",
+        "web-components/native-studio/isolated-workspace-panel.mjs",
+        "web-components/native-studio/isolated-workspace-record.mjs",
+        "web-components/native-studio/wardrobe-native-overlay.mjs",
+        "scripts/test_workspace_gallery_322325_browser.py",
+        "web-components/native-studio/separate-voice-auditions.mjs",
+        "docs/developer-briefs/character-voice-casting-330.md",
+        "scripts/test_voice_330_browser.py",
+        "web-components/native-studio/storymap.mjs",
+        "config/surface-navigation.v2.json",
+        "docs/developer-briefs/casting-voices-332.md",
+        "scripts/test_navigation_332_browser.py",
+        "scripts/test_host_31130.mjs",
+        "docs/developer-briefs/outline-bible-335.md",
+        "scripts/test_outline_bible_335_browser.py",
+        "scripts/test_host_31131.mjs",
+        ".github/workflows/plotpickle-studio-download.yml",
+        "docs/developer-briefs/oversight-labels-337.md",
+        "scripts/test_oversight_labels_337_browser.py",
+        "scripts/test_host_31132.mjs",
+        "docs/behavioral-design-storytelling-reference.md",
+        "skills/plotpickle-creative/references/behavioral-design-storytelling-reference.md",
+        "scripts/test_workspace_navigation_339_browser.py",
+        "scripts/test_host_31133.mjs",
+        "web-components/native-studio/knowledge-retrieval.mjs",
+        "web-components/native-studio/control-graph.mjs",
+        "docs/persuasion-and-dramatic-dialogue-reference.md",
+        "scripts/test_host_31134.mjs",
+        "skills/plotpickle-creative/references/overnight-benchmark-2026-12-31.md",
+        "web-components/native-studio/benchmark100-343.test.mjs",
+        "scripts/test_host_31135.mjs",
+        "docs/developer-briefs/editorial-attention-348.md",
+        "docs/editorial-attention-reference.md",
+        "scripts/test_editorial_attention_348_browser.py",
+        "web-components/native-studio/editorial-attention-348.test.mjs",
+        "scripts/test_host_31136.mjs",
+        "docs/developer-briefs/separate-production-path-251.md",
+        "web-components/native-studio/separate-production-source.mjs",
+        "web-components/native-studio/separate-production-fountain.mjs",
+        "scripts/fixtures/separate-production-251/production-source.test.mjs",
+        "scripts/fixtures/separate-production-251/production-source-browser.py",
+        "scripts/test_host_31137.mjs",
+        "scripts/test_host_31138.mjs",
+        "web-components/native-studio/persistent-navigation.mjs",
+        "web-components/native-studio/control-shell.mjs",
+        "scripts/test_navigation_353_browser.py",
+        "scripts/test_host_31139.mjs",
+        "skills/plotpickle-reports/references/reader-panel.md",
+        "scripts/test_recall_reference_350_browser.py",
+        "scripts/test_host_31140.mjs"
+      ],
+      "inventionRefs": [],
+      "patentFilingRefs": [],
+      "version": "3.1.40",
+      "state": "LOCKED",
+      "checks": {
+        "unit": true,
+        "integration": true,
+        "preservation": true
+      },
+      "sourceFingerprint": "2e7eefc707fb4922100170bddfb3422a750e3c9df0753692a1774c10b8f1b7aa",
+      "testedPanelSha256": "eee8141038f288dd2eec5f70aa80537199493d908b27daf4deed4c905114011b",
+      "change": "#350 optional Edition 1.4 original reference adds independent recall, contextual pressure, and calibrated learning. Existing Learn, Elara and graph reference, and all sixteen Live Read lenses retain their existing identity, rubric and creator control. No new score, lesson, navigation, media or story mutation.",
+      "ownerReleaseApproval": true,
+      "rollbackRef": "Immutable v3.1.39-preview.1 four assets; source 0dcb842764e0e84ecdf026b14067fe91efbb0dd4. Prior Studio Site v70 source 742c3758afe10c50cf9a67e48edbd9c5cb10cfc3; marketing v253 63e28c50277107b6d84cc736f94eaf83cd9da270. Stable 3.0.0 unchanged.",
+      "deploymentVerified": false,
+      "evidence": "Owner explicitly approved Release 3.1.40 after final checks Dec 31 2026 11:26:27 ET (Sentinel_088bc65e1aec8191ac4b30c4b0f0218e). Tested e3a28a31e62165f7a678c965413681c2be3906cb; 189 native tests; 18 actual hosted Worker checks each cloud and staged Site; 40 focused tests; 5 README sitemap; synthetic 899,004-byte source pair 2/2. Local Chromium 360/768/1200 verifies exact reference link, existing graph and sixteen optional reader lenses, zero writes or invocations. 3,399,789 cloud and 3,399,864 Site under unchanged 3,400,000 native cap. Existing 116 lessons, 51 skills, 100 study scores, 17 topics, 340/339 catalogue preserved. Previous edition retained; no protected content, actual reader generation, story writes or live deployment. Independent account install and deployment unverified.",
+      "acceptance": {
+        "browser": {
+          "status": "Unverified",
+          "expected": "Learn/Graph reference, sixteen existing optional reader lenses, original navigation and no story writes."
+        },
+        "desktop": {
+          "status": "Unverified",
+          "expected": "Signed-in desktop native Studio and installed plugin expose same version and navigation."
+        },
+        "mobile": {
+          "status": "Unverified",
+          "expected": "Responsive workspace and actual physical client acceptance independent."
+        },
+        "learn": {
+          "status": "Unverified",
+          "expected": "Same 100 study scores, 116 lessons, 17 topics, 51 skills; optional original reference edition 1.4."
+        },
+        "distribution": {
+          "status": "Unverified",
+          "expected": "Exact tested source PR, immutable four assets, workflow checks, README, marketing site and installed plugin."
+        },
+        "identity": {
+          "status": "Unverified",
+          "expected": "Same app/audience; actual original and legacy/fence unchanged; user must independently select/confirm valid separate production pair."
+        }
+      },
+      "recordDigest": "e0d6e788e9232c721490813cbef7ef9304a976859595d56364bb875623197f77"
     }
   ]
 }
