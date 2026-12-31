@@ -213,6 +213,14 @@ export function renderLongMonologueLab(lesson,cases,escape){
 }
 
 // Preserve independent values while avoiding a second serialization of identical lesson sections.
+// Lossless native-only literal packing: repeated long strings are immutable primitives.
+export function packedTopicData(topics){
+ const data=JSON.parse(JSON.stringify(topics)),counts=new Map();
+ const visit=v=>{if(typeof v==='string'&&v.length>70)counts.set(v,(counts.get(v)??0)+1);else if(v&&typeof v==='object')Object.values(v).forEach(visit);};visit(data);
+ const repeated=[...counts].filter(([,n])=>n>1).map(([v])=>v),index=new Map(repeated.map((v,i)=>[v,i]));
+ const emit=v=>typeof v==='string'&&index.has(v)?'s['+index.get(v)+']':Array.isArray(v)?'['+v.map(emit).join(',')+']':v&&typeof v==='object'?'{'+Object.entries(v).map(([k,x])=>(k==='__proto__'?'["__proto__"]':JSON.stringify(k))+':'+emit(x)).join(',')+'}':JSON.stringify(v);
+ return '(()=>{const s='+JSON.stringify(repeated)+';return '+emit(data)+'})()';
+}
 export function packedProductionLabs(labs,topics){
  const seen=new Map();
  topics.forEach((t,i)=>t.lessons.forEach((l,j)=>(l.sections??[]).forEach((v,k)=>{seen.set(JSON.stringify(v),'['+i+'].lessons['+j+'].sections['+k+']')})));
@@ -226,7 +234,7 @@ export function augmentIntegratedLearnPanel(html){
  replace('function nc(e){let t=F("#footerWorkspaceStatus");','function nc(e){if(e!=="Learn")__ppIntegrated.reset();let t=F("#footerWorkspaceStatus");');
  replace('(_h=a,i.innerHTML=mP(a))','(a=__ppWithProductionLab(a,__ppProductionLabs,e),_h=a,i.innerHTML=mP(a),__ppIntegrated.lessonRendered(a))');
  // New lessons have explicit draft controls rather than old Coach me auto-request.
- const data=JSON.stringify(INTEGRATED_LEARN_TOPICS).replace(/<\/script/gi,'<\\/script');
+ const data=packedTopicData(INTEGRATED_LEARN_TOPICS).replace(/<\/script/gi,'<\\/script');
  const benchmarkData=JSON.stringify(OVERNIGHT_BENCHMARK_REPORTS).replace(/<\/script/gi,'<\\/script');
  const scoreboardData=JSON.stringify(SCREENPLAY_SCOREBOARD).replace(/<\/script/gi,'<\\/script');
  const scoreboardInjection='const __ppScoreboardData='+scoreboardData+';const __ppScoreboardModel=('+screenplayScoreboardModel.toString()+');const __ppMountScoreboard=('+mountScreenplayScoreboard.toString()+');';
