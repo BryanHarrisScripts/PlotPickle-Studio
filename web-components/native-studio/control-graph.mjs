@@ -89,7 +89,7 @@ export function mountControlGraph(root, graph, retrieve) {
     const prefix='https://github.com/BryanHarrisScripts/PlotPickle-Studio/blob/'+graph.commit+'/';
     const path=e('small',s.path+(s.locator?' · '+s.locator:''));
     append(p,path);
-    const decisionUrl='https://github.com/BryanHarrisScripts/PlotPickle-Studio/blob/2a369efdec5637000cd94595026d413990d2c36f/docs/behavioral-design-storytelling-reference.md';
+    const decisionUrl='https://github.com/BryanHarrisScripts/PlotPickle-Studio/blob/030121bacc78b3d6b38d2b94b4372c0c8d50e1f2/docs/behavioral-design-storytelling-reference.md';
     const optional=n.id==='optional-reference:behavioral-design-storytelling'&&n.type==='optional-reference'&&s.path==='docs/behavioral-design-storytelling-reference.md'&&url===decisionUrl;
     if(typeof url==='string'&&(optional||url.startsWith(prefix)&&graph.commit)&&resolved?.sha256&&s.sha256===resolved.sha256){
       const link=e('a','Open source');link.href=url;link.target='_blank';link.rel='noopener noreferrer';append(p,e('br'),link);
