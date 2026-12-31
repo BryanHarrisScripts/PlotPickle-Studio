@@ -53,3 +53,7 @@ For an explicit monologue editing question, compare a held moment and a motivate
 
 ## Optional optical and editorial decision practice (#308/#309)
 When the creator asks for a camera, light, grade, performance or edit decision, use [Optical, performance and editorial craft](../plotpickle-creative/references/optical-editorial.md) and existing Learn #105/#107/#109. Pin exact source; distinguish observable evidence from motivation and proposed from measured settings or verified output. Compare one alternative, preserve continuity, unchanged assets and creator approval. Read-only coaching by default; no implicit editing, rendering, save or paid provider.
+
+## Optional editorial attention and expressive cuts (#348)
+
+When the current story or cut presents a real attention, continuity, pacing, graphic or delivery decision, read [Editorial attention and expressive cuts](../plotpickle-creative/references/editorial-attention-reference.md), alongside existing Learn #97/#107/#109 and canonical PickleCut. Compare a motivated hold against a source-backed cut or other reversible alternative. Separate physical viewpoint, optical zoom and post crop; consider eye-trace, purposeful silence, captions and short-form motifs without imposing a retention formula on a film. Use existing 24 fps ranges, verified handles and creator-control gates. No implicit timeline edits, media claims, rendering, save, score changes or spend.
