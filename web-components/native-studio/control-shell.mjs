@@ -32,7 +32,7 @@ export const controlGroups=Object.freeze([
  ['', ['Audit','Agents','Graph'].map(row)],
  ['Production',['Approvals','Budget'].map(row)],
  ['Continuity',['Locks','Alerts'].map(row)],
- ['Delivery',['Rights','Provenance','Captions','Credits','Export'].map(row)]
+ ['Delivery',['Rights','Provenance','Captions','Credits'].map(row)]
 ]);
 // #305: source-local, decorative 24x24 line glyphs, using the same nav-icon
 // geometry and currentColor conventions as Studio and Workspace.
@@ -52,8 +52,7 @@ export const controlIconPaths=Object.freeze({
  Rights:'M12 3l8 3v6c0 4-3 7-8 9-5-2-8-5-8-9V6z M8 12l3 3 5-6',
  Provenance:'M10 7l2-2a4 4 0 0 1 6 6l-2 2 M14 17l-2 2a4 4 0 0 1-6-6l2-2 M9 15l6-6',
  Captions:'M3 5h18v14H3z M5 11h5 M14 11h5 M5 15h8 M16 15h3',
- Credits:'M3 5h18v14H3z M7 10a2 2 0 1 0 4 0 2 2 0 0 0-4 0z M5 16a4 4 0 0 1 8 0 M15 9h3 M15 13h3',
- Export:'M4 5h16v14H4z M8 5V3h8v2 M8 12l3 3 5-6 M8 18h8'
+ Credits:'M3 5h18v14H3z M7 10a2 2 0 1 0 4 0 2 2 0 0 0-4 0z M5 16a4 4 0 0 1 8 0 M15 9h3 M15 13h3'
 });
 export function installControl(groups,labels,busy,mountGraph,icons,mountReaders,api={},quality=[],version=null){
  const by=id=>document.getElementById(id);
@@ -96,7 +95,7 @@ export function installControl(groups,labels,busy,mountGraph,icons,mountReaders,
  for(const item of quality)register(item,'Quality Control',null);
  if(version)register(version,'Library',null);
  for(const b of by('storyNav').querySelectorAll('[data-view]')){
-  const id=b.dataset.view,title=id==='ScratchVoices'?'Casting':id==='StoryMap'?'Storyboard':id==='Lookbook'?'Style':id;
+  const id=b.dataset.view,title=id==='ScratchVoices'?'Casting':id==='StoryMap'?'Storyboard':id==='Lookbook'?'Style':id==='Story'?'Outline':id;
   const span=b.querySelector('span');span.textContent=title;
   b.setAttribute('aria-label',title);b.setAttribute('aria-description',labels[id]+(id==='ScratchVoices'?' — Make':id==='Voices'?' — Edit':''));
  }
@@ -144,6 +143,7 @@ export function installControl(groups,labels,busy,mountGraph,icons,mountReaders,
   mark();if(focus)screen.focus();
  }
  function enter(id,record=true){
+  if(id==='ControlExport'){leave('Workspace');api.workspace?.('Export');return;}
   if(id==='ControlVersions'){leave('Studio');api.library?.();return;}
   if(id==='ControlLiveRead')id='ControlAgents';
   if(workQuality(id)&&!api.active?.()){api.workspace?.(id);return;}
@@ -193,7 +193,7 @@ export function installControl(groups,labels,busy,mountGraph,icons,mountReaders,
   }
  },true);
  window.addEventListener('popstate',e=>{
-  if(entries.has(e.state?.ppControl)||e.state?.ppControl==='ControlLiveRead')enter(e.state.ppControl,false);
+  if(entries.has(e.state?.ppControl)||['ControlLiveRead','ControlExport'].includes(e.state?.ppControl))enter(e.state.ppControl,false);
   else {selected=null;leave(null)}
  });
  const observer=new MutationObserver(()=>{selected=null;if(showing)paint(false);else mark()});

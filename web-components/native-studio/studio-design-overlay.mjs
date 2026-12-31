@@ -7,12 +7,12 @@ import {buildPrivateExportZip} from './private-export-zip.mjs';
 import {installContinueFilm,planFilmSegments} from './continue-film-overlay.mjs';
 
 export const studioDesignGroups=Object.freeze([
- ['Create',['Story','Bible','Structure','Treatment','Screenplay']],
+ ['Create',['Story','Structure','Treatment','Screenplay']],
  ['Design',['Lookbook','Characters','Wardrobe','World']],
- ['Assets',['ScratchVoices','Motion','Foley','Music']],
+ ['Assets',['ScratchVoices','Motion','Foley','Music','Posters']],
  ['Edit',['Editor','Voices']],
  ['Quality Control',['ControlShots','ControlCamera','ControlGrade','ControlAudioMix']],
- ['Share',['Posters','Pitch','Export']]
+ ['Share',['Bible','Pitch','Export']]
 ]);
 
 export const studioDesignSubtitles=Object.freeze({"StoryMap": "PickleMap", "Story": "PickleStory", "Structure": "PicklePlot", "Bible": "PickleBible", "Treatment": "PickleTreat", "Screenplay": "PicklePlay", "Lookbook": "PicklePalette", "Characters": "PicklePsyche", "Wardrobe": "PickleStyle", "World": "PickleWorld", "Storyboard": "PickleFrame", "ScratchVoices": "PickleScratch", "Motion": "PickleMotion", "Editor": "PickleCut", "Voices": "PickleFinal", "Foley": "PickleEffects", "Music": "PickleGroove", "Posters": "PickleArt", "Pitch": "PicklePitch", "Export": "PicklePack"});
@@ -104,12 +104,12 @@ export function installStudioDesign(api,zipBuilder,continueFilmFactory,segmentPl
  function validRead(r,d){const p=pin(d),s=r.source;return same(p,s)&&(s?.expectedRevision??s?.studioRevision)===p.expectedRevision&&r.nativePpfModified===false&&r.story&&r.lookbook}
  const refOptions=r=>r?.eligibleReferences??r?.references??[];
  function sectionCard(d,section,readonly=false){
-  const title=section==='story'?(readonly?'Shared story foundation · read-only' :'Story foundation'):'Lookbook';
+  const title=section==='story'?(readonly?'Shared story foundation · read-only' :'Outline foundation'):'Lookbook';
   if(!record)return '<article class="card" data-design-card><h2>'+title+'</h2><p role="status">'+esc(notice||'Read the exact saved source fields.')+'</p><button type="button" data-pp-design="read">Read saved '+(section==='story'?'foundation':'lookbook')+'</button></article>';
   const vals=readonly?record[section]:draft[section]??record[section],fields=section==='story'?storyFields:lookFields;
-  let html='<article class="card pp-design-card" data-design-card><h2>'+title+'</h2><p class="dim">'+(section==='story'?'One stored Studio foundation, used by Story and Pitch. Original PPF title and screenplay remain unchanged.':'Exact source-backed visual notes; empty fields remain unfilled. Referenced originals are not new shot assignments or approvals.')+'</p>';
+  let html='<article class="card pp-design-card" data-design-card><h2>'+title+'</h2><p class="dim">'+(section==='story'?'One stored Studio foundation, used by Outline and Pitch. Original PPF title and screenplay remain unchanged.':'Exact source-backed visual notes; empty fields remain unfilled. Referenced originals are not new shot assignments or approvals.')+'</p>';
   if(readonly){
-   html+='<dl class="pp-design-readonly">'+fields.map(([k,label])=>'<dt>'+esc(label)+'</dt><dd>'+esc(Array.isArray(vals[k])?vals[k].join(', '):vals[k]||'Not saved')+'</dd>').join('')+'</dl><button type="button" data-view="Story">Edit in Story</button>';
+   html+='<dl class="pp-design-readonly">'+fields.map(([k,label])=>'<dt>'+esc(label)+'</dt><dd>'+esc(Array.isArray(vals[k])?vals[k].join(', '):vals[k]||'Not saved')+'</dd>').join('')+'</dl><button type="button" data-view="Story">Edit in Outline</button>';
   }else{
    html+='<div class="pp-design-fields">'+fields.map(([k,label])=>'<label>'+esc(label)+'<textarea rows="'+(k==='title'||k==='tone'||k==='palette'?2:3)+'" maxlength="'+(k==='title'?240:3000)+'" data-design-field="'+k+'">'+esc(Array.isArray(vals[k])?vals[k].join('\n'):vals[k]??'')+'</textarea></label>').join('')+'</div>';
    if(section==='lookbook'){
@@ -126,15 +126,27 @@ export function installStudioDesign(api,zipBuilder,continueFilmFactory,segmentPl
   const r=exportResult;
   return '<article class="card pp-design-card" data-design-card><h2>Export</h2><p>Prepare a private downloadable ZIP from exact verified existing story evidence. Missing and unapproved items remain listed; no file is created merely because a label exists.</p><label><input type="checkbox" id="ppExportDraft" '+(exportIncludeDraft?'checked':'')+'> Include current editorial draft reel if available (not an approved master)</label><div class="bar"><button type="button" data-pp-export="prepare" '+(exportBusy?'disabled':'')+'>Prepare private package</button>'+(r?'<button type="button" data-pp-export="download">Download verified ZIP</button>':'')+'</div><p role="status" data-export-notice>'+esc(exportBusy?'Checking exact originals…':r?'Private ZIP prepared · '+r.zip.bytes.length+' bytes · SHA-256 '+r.zip.sha256:notice||'Nothing prepared yet.')+'</p>'+(r?'<ul class="pp-export-items">'+r.pkg.manifest.items.map(i=>'<li><strong>'+esc(i.label)+'</strong> · '+esc(i.status)+'<br><small>'+esc(i.reason)+(i.filename?' · '+esc(i.filename):'')+'</small></li>').join('')+'</ul>':'')+'<p class="dim">Private local download only. No remote link, password, expiration or revocation is claimed. Public sharing needs a separate explicit creator decision.</p></article>';
  }
+ function legacyBeatMap(d){
+  const scenes=(Array.isArray(d.pages)?d.pages:[]).filter(p=>p.type==='scene-heading');
+  const blocks=Array.isArray(d.blocks)?d.blocks:[];
+  return '<details class="card" open><summary>Shared beat map / source structure</summary><p>Exact saved source structure; no invented beats or duplicate records.</p>'+ (blocks.length?'<ul>'+blocks.map(b=>'<li>'+esc(b.title??b.label??b.name??('Block '+(b.block??b.number??'')))+'</li>').join('')+'</ul>':'<p>No separate block records in this snapshot.</p>')+(scenes.length?'<details><summary>Original scene sequence</summary>'+scenes.map(p=>'<p>'+esc(p.text)+'</p>').join('')+'</details>':'')+'<button data-view="Structure">Open Structure</button><button data-view="Treatment">Open Treatment</button></details>';
+ }
+ function legacyBible(d){
+  const group=(title,value)=>'<details class="card"><summary>'+esc(title)+'</summary>'+ (value&&((typeof value==='string'&&value.trim())||(typeof value==='object'&&Object.keys(value).length))?'<pre class="readable" style="white-space:pre-wrap;overflow-wrap:anywhere">'+esc(typeof value==='string'?value:JSON.stringify(value,null,2))+'</pre>':'<p>No separate saved record in this snapshot.</p>')+'</details>';
+  const f=d.foundation??{},profile=d.profile??{};
+  return '<article class="card"><h2>Production Bible</h2><p>Compiled from the current pinned source and saved reference notes. Nothing is saved, approved or exported by opening this reference.</p>'+group('Outline / foundation',f)+group('Character reference records',profile.characters)+group('Existing Bible notes',profile.bible)+group('Saved wardrobe',profile.wardrobe)+group('Saved treatment',profile.treatment)+group('World / visual language',f.world)+legacyBeatMap(d)+'<button data-view="Screenplay">Read exact screenplay extracts</button><button data-view="Lookbook">Open saved Style</button><button data-view="Characters">Open Characters</button><button data-view="Wardrobe">Open Wardrobe</button><button data-view="World">Open World</button><p>Existing source-backed Bible records remain visible below. Separate creative assets are not automatically approved.</p></article>';
+ }
  function render(d,view){
   reset(d);if(view!=='Editor'||!d)film.leave();if(!d)return '';
   if(view==='Editor')return film.render(d,view)+renderPractice(editorial,'editing',esc);
-  if(view==='Story')return sectionCard(d,'story');
+  if(view==='Story')return sectionCard(d,'story')+legacyBeatMap(d);
+  if(view==='Bible')return legacyBible(d);
+  if(view==='Treatment')return legacyBeatMap(d);
   if(view==='Pitch')return sectionCard(d,'story',true);
   if(view==='Lookbook')return sectionCard(d,'lookbook');
   if(view==='ScratchVoices')return '<article class="card"><p>'+esc(d.pin.title)+'</p><p>Plan temporary dialogue and performance timing before motion. Draft a native ChatGPT Sound request below.</p></article>';
   if(view==='Export')return exportCard(d);
-  if(view==='Structure')return '<article class="card"><h2>Story structure lens</h2><p>Four acts · twelve sequences · twenty-four blocks remain the source system.</p><details><summary>Optional three-act lens</summary><p>Discuss setup, escalating conflict and payoff with Elara as a craft perspective only. No remapping, renumbering, rewrite or save occurs; the original four-act structure remains intact.</p></details></article>';
+  if(view==='Structure')return legacyBeatMap(d)+'<article class="card"><h2>Story structure lens</h2><p>Four acts · twelve sequences · twenty-four blocks remain the source system.</p><details><summary>Optional three-act lens</summary><p>Discuss setup, escalating conflict and payoff with Elara as a craft perspective only. No remapping, renumbering, rewrite or save occurs; the original four-act structure remains intact.</p></details></article>';
   return '';
  }
  async function read(d,refresh=false){
@@ -342,7 +354,7 @@ export function augmentStudioDesignPanel(html){
  replace('Pinned, read-only story source. No poster asset linked in this QA view.','Pinned, read-only story source. Existing verified originals can be reviewed from Assets; no poster approval is inferred.');
  replace('case"Pitch":return db(e,t)','case"ScratchVoices":case"Lookbook":case"Export":return "";case"Pitch":return db(e,t)');
  replace('<h1 id="title">What will you create today?</h1>','<h1 id="title">What will you create today?</h1><p id="ppDesignSubtitle" class="pp-design-subtitle" hidden></p>');
- replace('function Gg(e,t){F("#title").textContent=e,F("#eyebrow").textContent=t}','function Gg(e,t){F("#title").textContent=e==="ScratchVoices"?"Voices":e==="StoryMap"?"Storyboard":e,F("#eyebrow").textContent=t;const subtitle=('+JSON.stringify(studioDesignSubtitles)+')[e]||"",node=F("#ppDesignSubtitle");node.textContent=oe&&ue?subtitle:"";node.hidden=!node.textContent}');
+ replace('function Gg(e,t){F("#title").textContent=e,F("#eyebrow").textContent=t}','function Gg(e,t){F("#title").textContent=e==="ScratchVoices"?"Voices":e==="StoryMap"?"Storyboard":e==="Story"?"Outline":e,F("#eyebrow").textContent=t;const subtitle=('+JSON.stringify(studioDesignSubtitles)+')[e]||"",node=F("#ppDesignSubtitle");node.textContent=oe&&ue?subtitle:"";node.hidden=!node.textContent}');
  replace('<span class="flag studio-version">','<div class="pp-top-actions"><button id="ppAssetsButton" type="button" hidden aria-haspopup="dialog">Assets</button><span class="flag studio-version">');
  replace('</span></header><section id="page"','</span></div></header><section id="page"');
  replace('<section id="workSurface" aria-live="polite"></section>','<section id="workSurface" aria-live="polite"></section><dialog id="ppAssetsDrawer" aria-label="Active story assets"><header class="pp-drawer-head"><h2>Story assets</h2><button type="button" id="ppDrawerClose" autofocus>Close</button></header><p class="dim">Current story only. Verified originals and separate review copies, never a personal Space scan.</p><div id="ppDrawerBody"></div></dialog>');
@@ -392,7 +404,7 @@ export function augmentStudioDesignPanel(html){
  replace('J=r==="resume"?await Ae.resume(i):await Ae.open(i,{confirmed:!0}),Bt={kind:"real",...J.pin}','if(r==="resume"||r==="resume-saved"){await Ae.refresh();if(Ms!==ppResumeEpoch||!["Library","Storyboard"].includes(Re)||oe)return;const target=Ae.catalogue?.projects.find(p=>p.catalogId===i);if(!target||String(target.sourceRevision)!==e.dataset.prodSourceRevision||target.ppfSha256!==e.dataset.prodSourceSha)throw Error("Saved story changed or unavailable; refresh Library.");if(target.active)r="resume";else{await Ae.verify(i);if(Ms!==ppResumeEpoch||!["Library","Storyboard"].includes(Re)||oe)return;r="open";}}const ppCandidate=r==="resume"?await Ae.resume(i):await Ae.open(i,{confirmed:!0});if(Ms!==ppResumeEpoch||!["Library","Storyboard"].includes(Re)||oe)return;__ppNav.consume("StoryMap");J=ppCandidate,Bt={kind:"real",...J.pin}');
 
  replace('r==="resume"||r==="open"','r==="resume"||r==="open"||r==="resume-saved"');
- replace('function Ns(e){__ppReader.remember(null);','function Ns(e){if(e==="Export / Package")e="Export";if(e==="Style")e="Lookbook";if(e==="Casting")e="ScratchVoices";__ppStudioDesign.closeDrawer();__ppReader.remember(null);');
+ replace('function Ns(e){__ppReader.remember(null);','function Ns(e){if(e==="Export / Package")e="Export";if(e==="Outline")e="Story";if(e==="Style")e="Lookbook";if(e==="Casting")e="ScratchVoices";__ppStudioDesign.closeDrawer();__ppReader.remember(null);');
  replace('+" \\xB7 PPF revision "+J.pin.sourceRevision+" \\xB7 "+J.pin.sourceUpdatedAt.slice(0,10)', '+" \\xB7 PPF revision "+J.pin.sourceRevision+" \\xB7 Studio revision "+J.pin.studioRevision+" \\xB7 "+J.pin.sourceUpdatedAt.slice(0,10)');
  // Reuse the existing bounded, exact-byte MP4 decoder when the ChatGPT host blocks native blob playback.
  replace('async function xg(e,t,r=()=>!0){','async function xg(e,t,r=()=>!0,onSegmentEnded=()=>{}){');

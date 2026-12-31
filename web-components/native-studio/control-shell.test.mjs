@@ -4,10 +4,10 @@ import {controlGroups,controlIconPaths,installControl,workspaceQuality,libraryVe
 import {studioDesignGroups,studioDesignSubtitles} from './studio-design-overlay.mjs';
 test('332 exact independent route inventory; stable former IDs retained',()=>{
  const workspace=['StoryMap',...studioDesignGroups.flatMap(([,items])=>items)];
- assert.equal(workspace.join(' '),'StoryMap Story Bible Structure Treatment Screenplay Lookbook Characters Wardrobe World ScratchVoices Motion Foley Music Editor Voices ControlShots ControlCamera ControlGrade ControlAudioMix Posters Pitch Export');
+ assert.equal(workspace.join(' '),'StoryMap Story Structure Treatment Screenplay Lookbook Characters Wardrobe World ScratchVoices Motion Foley Music Posters Editor Voices ControlShots ControlCamera ControlGrade ControlAudioMix Bible Pitch Export');
  const controls=controlGroups.flatMap(([,items])=>items);
  assert.deepEqual(controlGroups.map(([name])=>name),['','Production','Continuity','Delivery']);
- assert.equal(controls.map(([n])=>n).join(' '),'Audit Agents Graph Approvals Budget Locks Alerts Rights Provenance Captions Credits Export');
+ assert.equal(controls.map(([n])=>n).join(' '),'Audit Agents Graph Approvals Budget Locks Alerts Rights Provenance Captions Credits');
  assert.deepEqual(workspaceQuality.map(r=>r[0]),['Shots','Camera','Grade','AudioMix']);assert.equal(libraryVersion[0],'Versions');
  for(const [,,purpose,details,boundary] of [...controls,...workspaceQuality,libraryVersion]){assert.ok(purpose.length>20);assert.ok(details.length>30);assert.ok(boundary.length>20);}
 });
@@ -31,7 +31,7 @@ test('301 Control panel never invokes the host, storage, a job or external navig
 test('305 every Control route receives one unique decorative line icon',()=>{
  const routes=[...controlGroups.flatMap(([,items])=>items),...workspaceQuality,libraryVersion].map(([title])=>title);
  assert.deepEqual(new Set(Object.keys(controlIconPaths)),new Set(routes));
- assert.equal(new Set(Object.values(controlIconPaths)).size,17);
+ assert.equal(new Set(Object.values(controlIconPaths)).size,16);
  for(const d of Object.values(controlIconPaths))assert.match(d,/^M[0-9 .a-zA-Z-]+$/);
  const src=installControl.toString();
  assert.match(src,/createElementNS\('http:\/\/www\.w3\.org\/2000\/svg','svg'\)/);
@@ -45,8 +45,8 @@ test('305 every Control route receives one unique decorative line icon',()=>{
 
 test('307 truthful shared purpose and planned information; Graph and the optional Readers Panel are the only available Control integrations',()=>{
  const entries=[...controlGroups.flatMap(([,items])=>items),...workspaceQuality,libraryVersion];
- assert.equal(entries.length,17);
- assert.equal(new Set(entries.map(([name])=>name)).size,17);
+ assert.equal(entries.length,16);
+ assert.equal(new Set(entries.map(([name])=>name)).size,16);
  for(const [title,label,purpose,details,boundary] of entries){
   assert.ok(label.startsWith('Pickle'));assert.ok(purpose.trim());assert.ok(details.trim());assert.ok(boundary.trim(),title);
   assert.doesNotMatch([purpose,details,boundary].join(' '),/\$\d|\d+ running|\d+ pending|\d+ flagged|\d+ locked/);
@@ -55,7 +55,7 @@ test('307 truthful shared purpose and planned information; Graph and the optiona
  assert.match(dict.Locks[2],/lock history\/logs/);
  assert.match(dict.Graph[3],/does not establish consultation or application/);
  assert.match(dict.Audit[3],/does not generate media/);
- assert.match(dict.Export[3],/does not render, export or publish/);
+ assert.ok(!dict.Export);assert.match(installControl.toString(),/id==='ControlExport'.*api.workspace\?\.\('Export'\)/);
  const src=installControl.toString();
  assert.match(src,/Available/);assert.match(src,/What this view will show/);assert.match(src,/not yet available/);
  assert.match(src,/graphDispose=mountGraph\(host\)/);
