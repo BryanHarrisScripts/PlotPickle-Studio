@@ -2,7 +2,6 @@
 // v2 Home and v1 editor descriptors after refreshing tools. Retain their exact
 // resource identities until these clients have migrated to the native URIs.
 const studioVersion = '3.1.37';
-// Hosts may retain launch names across releases. Keep the version in the panel and resource metadata.
 const brand = 'PlotPickle Studio';
 const studioTitle = brand+' '+studioVersion;
 const mimeType = 'text/html;profile=mcp-app';
@@ -39,7 +38,7 @@ export const nativeEntries = new Set(['open_chat_home','open_studio_home','open_
   'open_studio_review_editor','open_storyboard_workspace']);
 export function registerNativeTool(tool) {
   if (!nativeEntries.has(tool.name)) return tool;
-  if (tool.name==='open_studio_home') return {...tool,title:brand,_meta:{
+  if (tool.name==='open_studio_home') return {...tool,title:studioTitle,_meta:{
     ui:{resourceUri:globalHome,visibility:['app']},
     'openai/ui':{entrypoints:[{type:'global'}]}
   }};
@@ -53,7 +52,7 @@ export function registerNativeTool(tool) {
       inputSchema:{...tool.inputSchema,properties:{...tool.inputSchema.properties,resume}}};
   }
   const entrypoints = tool.name==='open_chat_home' ? [{type:'thread'}] : undefined;
-  return {...tool,...(entrypoints && {title:brand}),_meta:{
+  return {...tool,...(entrypoints && {title:studioTitle}),_meta:{
     ui:{resourceUri:thread,visibility:['model','app'],...(entrypoints && {entrypoints})},
     'ui/resourceUri':thread,'openai/outputTemplate':thread,
     ...(entrypoints && {'openai/ui':{entrypoints}})

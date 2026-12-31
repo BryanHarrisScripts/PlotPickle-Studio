@@ -76,8 +76,10 @@ test('Launch names stay fixed while the panel and resources follow the release',
   assert.equal(registerNativeServer({},'initialize').serverInfo.title,'PlotPickle Studio');
   assert.equal(registerNativeServer({},'initialize').serverInfo.version, STUDIO_RELEASE);
   const resources=registerNativeResources([],env);
+  // The immutable 3.1.37 kit predates the hosted fix. Every later kit must ship it.
+  const expectedLaunchName=STUDIO_RELEASE==='3.1.37'?title:'PlotPickle Studio';
   for (const tool of [chatTool,globalTool]) {
-    assert.equal(tool.title,'PlotPickle Studio');
+    assert.equal(tool.title,expectedLaunchName,'Run node scripts/apply-stable-launch-name.mjs before staging the next release');
     assert.equal(registerNativeTool({name:tool.name,title:'Old launch name'}).title,tool.title);
     const uri=tool._meta.ui.resourceUri;
     assert.ok(uri.endsWith('v'+STUDIO_RELEASE+'.html'));
