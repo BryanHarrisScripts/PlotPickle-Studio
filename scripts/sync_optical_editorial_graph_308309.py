@@ -41,6 +41,16 @@ def sync(check=False):
    assert successor.count(marker)==1 and successor[:successor.index(marker)].rstrip()==previous.rstrip()
    assert previous.rstrip()==expected.rstrip(),p
    expected=successor
+  if p=='skills/plotpickle-writer/SKILL.md':
+   # #353 inserts one optional terminology reference in the current Writer skill.
+   # Historical graph sources stay pinned to their original exact bytes.
+   successor=gitfile('939884dc5d083bc43b2b9b531cbce895a7ed5e4b',p)
+   marker=b'## Create terminology\n\n';boundary=b'## Screenplay craft calibration'
+   assert successor.count(marker)==1 and successor.count(boundary)==1
+   i=successor.index(marker);j=successor.index(boundary,i)
+   assert successor[:i]+successor[j:]==expected,'Unexpected #353 Writer skill change'
+   assert hashlib.sha256(successor).hexdigest()=='e9e68f22a155172bcebd11bd0108920228199440213ff318c5043dc59bbe89d2'
+   expected=successor
   assert (ROOT/p).read_bytes()==expected,p
   assert p in g['sources'],p
   g['sources'][p]['sha256']=h;g['sources'][p]['url']='https://github.com/BryanHarrisScripts/PlotPickle-Studio/blob/'+PIN+'/'+p

@@ -94,7 +94,6 @@ export function installControl(groups,labels,busy,mountGraph,icons,mountReaders,
    b.setAttribute('aria-label',title);b.setAttribute('aria-description',label);
    buttons.set(id,b);if(box)box.append(b);
  }
- // Keep AudioMix registered for historical/direct route history, without a nav button.
  for(const item of quality)register(item,workGroup('Control'+item[0]),null);
  if(version)register(version,'Library',null);
  for(const b of by('storyNav').querySelectorAll('[data-view]')){
@@ -108,7 +107,7 @@ export function installControl(groups,labels,busy,mountGraph,icons,mountReaders,
  }
  function mark(){
   for(const name of ['Studio','Workspace','Control']){
-   const separate=by('ppSeparateWorkspace');const active=showing?name===(workQuality(route)?'Workspace':'Control'):separate&&!separate.hidden?name===(separate.dataset.route?.startsWith('Control')?'Control':'Workspace'):name===(by('storyWorkspace').hidden?'Studio':'Workspace');
+   const separate=by('ppSeparateWorkspace');const active=showing?name===(workQuality(route)?'Workspace':'Control'):separate&&!separate.hidden?name===(separate.dataset.route?.startsWith('Control')||['Bible','Pitch','Export'].includes(separate.dataset.route)?'Control':'Workspace'):name===(by('storyWorkspace').hidden?'Studio':document.querySelector('#ppControlBody [data-view][aria-current=true]')?'Control':'Workspace');
    const chosen=!showing&&selected?name===selected:active;
    button(name).classList.toggle('pp-selected',chosen);
    button(name).setAttribute('aria-pressed',String(chosen));
@@ -147,7 +146,7 @@ export function installControl(groups,labels,busy,mountGraph,icons,mountReaders,
   mark();if(focus)screen.focus();
  }
  function enter(id,record=true){
-  if(id==='ControlExport'){leave('Workspace');api.workspace?.('Export');return;}
+  if(id==='ControlExport'){leave('Control');api.workspace?.('Export');return;}
   if(id==='ControlVersions'){leave('Studio');api.library?.();return;}
   if(id==='ControlLiveRead')id='ControlAgents';
   if(workQuality(id)&&!api.active?.()){api.workspace?.(id);return;}
@@ -166,7 +165,7 @@ export function installControl(groups,labels,busy,mountGraph,icons,mountReaders,
  function leave(target){
   if(showing){
    if(graphDispose){graphDispose();graphDispose=null}work.classList.remove('pp-in-control');screen.hidden=true;screen.replaceChildren();showing=false;
-   showGroup('Control',false);
+   showGroup('Control',target==='Control');
    ['Studio','Workspace'].forEach((k,i)=>showGroup(k,k===target||(!target&&previous[i])));
    for(const b of buttons.values())b.removeAttribute('aria-current');
    mark();
@@ -181,7 +180,7 @@ export function installControl(groups,labels,busy,mountGraph,icons,mountReaders,
    if(menu?.getClientRects().length && menu.getAttribute('aria-expanded')==='true')menu.click();
    screen.focus();return;
   }
-  if(b.dataset.view||b.dataset.page){if(showing)leave(b.dataset.page?'Studio':'Workspace');selected=null;queueMicrotask(mark)}
+  if(b.dataset.view||b.dataset.page){if(showing)leave(b.dataset.page?'Studio':b.closest('#ppControlBody')?'Control':'Workspace');selected=null;queueMicrotask(mark)}
   if(!['Studio','Workspace','Control'].includes(key))return;
   if(!showing&&key!=='Control'&&button(key).getAttribute('aria-pressed')!=='true'){
    event.stopImmediatePropagation();selected=key;showGroup(key,true);mark();return;

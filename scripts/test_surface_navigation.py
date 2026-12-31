@@ -39,7 +39,14 @@ class SurfaceNavigationTest(unittest.TestCase):
         sitemap = sitemaps[0]
         self.assertEqual(re.findall(r"│   [├└]── [0-9]+\. (.+?) · ", sitemap),
                          [card["label"] for card in contract["cards"]])
-        if "navLabelAmendment337" in contract:
+        if "navAmendment353" in contract:
+            expected={"Create":"Terminology, Outline, Structure, Treatment, Screenplay","Design":"Style, Characters, Wardrobe, World","Assets":"Casting, Motion, Foley, Music, Posters","Edit":"Editor, Voices, Grade","Control":"Shots, Camera","Share":"Bible, Pitch, Export"}
+            self.assertEqual(dict(re.findall(r"│   [├└]── (Create|Design|Assets|Edit|Control|Share): (.+)", sitemap)), expected)
+            self.assertRegex(sitemap,r"Studio rail . Home, Library, Learn, Elara, Plugins, Reports")
+            self.assertRegex(sitemap,r"Oversight . Audit, Live Read, Graph, Production, Continuity, Delivery, Share")
+            self.assertGreater(sitemap.index("Share: Bible"),sitemap.index("Oversight "))
+            self.assertEqual(contract["navAmendment353"]["oversightShare"],["Bible","Pitch","Export"])
+        elif "navLabelAmendment337" in contract:
             self.assertEqual(contract["navLabelAmendment337"]["topLevel"],{"Control":"Oversight"})
             self.assertEqual(contract["navLabelAmendment337"]["workspaceGroups"],{"Quality Control":"Control"})
             expected={"Create":"Outline, Structure, Treatment, Screenplay","Design":"Style, Characters, Wardrobe, World","Assets":"Casting, Motion, Foley, Music, Posters","Edit":"Editor, Voices, Grade" if "navPlacementAmendment339" in contract else "Editor, Voices","Control":"Shots, Camera" if "navPlacementAmendment339" in contract else "Shots, Camera, Grade, AudioMix","Share":"Bible, Pitch, Export"}

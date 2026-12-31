@@ -65,3 +65,12 @@ test('305 integrated native rail shares existing icon geometry and compact respo
  assert.match(html,/Workspace \/ Control/);
  assert.match(html,/aria-label="Oversight"/);
  });
+
+test('353 reference is local and Share moves original route buttons into Oversight',()=>{
+ assert.match(html,/id="ppSelectStory" class="pp-select-needed"/);
+ assert.match(html,/id="ppTerminology" aria-labelledby="ppTermTitle"/);
+ for(const route of ['Story','Structure','Treatment','Screenplay'])assert.ok(html.includes('data-pp-term-route="'+route+'"'));
+ assert.ok(html.includes('F("#ppControlBody").append(share'));
+ assert.ok(html.includes('[data-pp-nav-group="Share"]'));
+ assert.ok(html.includes('one shared beat map'));
+});
