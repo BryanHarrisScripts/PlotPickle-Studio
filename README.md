@@ -35,7 +35,7 @@ Storage and media lifecycle: open the shared Assets drawer to inspect verified r
 
 Continue Film now supports exact source-linked storyboard batch registration (up to 113 new originals), one reviewed manifest authorization, resumable verified staging and atomic registration. Registration does not lock pictures or edit the timeline. Review exact selected scene holds across Blocks, then separately approve and save the scene once, preserving prior picture, sound, source and history. The current verified 24 fps limit remains 14,400 frames (10 minutes). Attach independently decoded/hash-verified short MP4 segments, play each with native or bounded decoder fallback, and prepare the source-pinned full-film export in Elara. Cloud retrieval and a verified private Space MP4 were demonstrated on a synthetic 8:45 film. Direct desktop file chooser and host download may be unavailable; transfer existing originals in conversation and use verified cloud export instead. No final approval, automatic generation, rewrite, new paid service, or native PPF changes.
 
-Five loaded-story groups: Develop, Design, Make, Edit, Share; same six-choice Home and native ChatGPT conversation. Story presentation and Lookbook values are explicitly saved and source-pinned; Pitch reads the same stored values. Shared Assets shows verified current-project originals. Design subtitles: PicklePalette (Lookbook), PicklePsyche (Characters), PickleStyle (Wardrobe), PickledWorld (World), and PickleProof (Storyboard). Export privately downloads a manifest and verified available source passages and explicitly included editorial-draft MP4; unavailable original screenplay, approved poster and pitch deck are listed, not fabricated. No public sharing, remote link, password or expiry claims. Four-act source structure and previously saved materials are preserved.
+Six loaded-story groups: Create, Design, Assets, Edit, Quality Control and Share, with standalone Storyboard; same six-choice Home and native ChatGPT conversation. Story presentation and Lookbook values are explicitly saved and source-pinned; Pitch reads the same stored values. Shared Assets shows verified current-project originals. Design subtitles: PicklePalette (Lookbook), PicklePsyche (Characters), PickleStyle (Wardrobe), PickledWorld (World), and PickleProof (Storyboard). Export privately downloads a manifest and verified available source passages and explicitly included editorial-draft MP4; unavailable original screenplay, approved poster and pitch deck are listed, not fabricated. No public sharing, remote link, password or expiry claims. Four-act source structure and previously saved materials are preserved.
 
 **Scene Pass:** shape additional Foley, ambience or music for an existing source-backed Block conversationally, hear an unsaved audition, and explicitly approve one exact sound bundle. The existing picture and voice stay unchanged. The guarded import, creator audio lock, placement and new editorial render can continue from a verified partial prefix without duplicated actions. Verified working-copy PNGs now render via exact 24-fps still holds with independently decoded audio. No native PPF write or final film approval is inferred.
 
@@ -45,7 +45,7 @@ Library distinguishes PlotPickle Space from registered My ChatGPT Space sources 
 
 **Screenplay benchmark archive.** Open Learn > Overnight screenplay benchmarks to read the original craft reports, scorecards and exercises for 68 studied drafts across five batches, including individually readable studies and syntheses. Elara can select relevant craft lenses when developing a new REEL or ONCE story, without rewriting or saving automatically. Daily study additions are synchronized in reviewed releases. Titles and exact filenames are visible together with a direct reader link. Optional OpenAI-first Sound planning checks actual speech, ambience, Foley and original music capabilities; planning does not establish generation availability. Optional Human Underdog and PicklePsyche personality and motivation coaching uses existing lessons and original exercises, not rigid personality types.
 
-[Release checks and setup guide](releases/3.1.29-preview/README.md)
+[Release checks and setup guide](releases/3.1.30-preview/README.md)
 
 **Return to a screenplay.** In Elara, choose **Continue this conversation** or the named story if its title is available. Check the last decision and next step. When a different Studio story is active, leave it open. **Start a new REEL story** is the separate route for a fresh premise.
 
@@ -57,11 +57,11 @@ Studio also updates dialogue and long-form coaching, portable continuity checkpo
 
 **84 screenplay studies.** Six dated collections, seven strengthened optional craft exercises and source-linked PickleGraph retrieval. The scoreboard preserves independent screenplay scores; new external reception links remain unverified.
 
-**Voices in ChatGPT.** Make and Edit Voices let a creator prepare a character-specific casting brief from saved story, screenplay and design evidence. Review the original fictional voice direction and audition line before using native ChatGPT Sound. Existing audio is preserved; privately imported WAV and creator-provided receipt evidence are not a verified direct provider assignment. Native stock catalogue search and direct Sound invocation are not available in this Studio host. [Read the 3.1.29 release guide](releases/3.1.29-preview/README.md). Control includes the interactive shared Knowledge Graph and consistent compact navigation icons. Learn includes the original-score, link-only screenplay scoreboard. Other Control capabilities remain planned. The earlier 3.1.16 candidate was not published.
+**Voices in ChatGPT.** Assets > Casting prepares a character-specific casting brief and audition line from saved story, screenplay and design evidence. Edit > Voices plays only the approved sample from the same private record. Review the original fictional voice direction and audition line before using native ChatGPT Sound. Attach actual private WAV and matching creator receipt, listen, then explicitly approve the exact voice. A recast retains the previous approved take until replacement approval. Valid single-source and array receipts preserve original receipt/hash; this is not verified direct provider assignment, dialogue fidelity or final export. Native stock catalogue search and direct Sound invocation are not available in this Studio host. [Read the 3.1.30 release guide](releases/3.1.30-preview/README.md). Control includes the interactive shared Knowledge Graph and consistent compact navigation icons. Learn includes the original-score, link-only screenplay scoreboard. Other Control capabilities remain planned. The earlier 3.1.16 candidate was not published.
 
-**3.1.29 creator workflow.** Resume a saved story directly into Storyboard, the original interactive four-act blueprint. Shot planning remains available in that view; Design now contains Lookbook, Characters, Wardrobe and World. Follow exact pending review sections and expandable evidence. Source-scoped separate Design galleries accept and reopen verified original images. Direct Ask Elara still requires host-advertised native sampling; current ChatGPT host does not advertise it.
+**3.1.30 creator workflow.** Resume a saved story directly into Storyboard, the original interactive four-act blueprint. Shot planning remains available in that view; Design contains Style (existing Lookbook data), Characters, Wardrobe and World. Create, Assets, Edit, Quality Control and Share have the approved distinct order; Control offers Audit, Live Read and Graph above Production, Continuity and Delivery. Library offers verified current version evidence. Follow exact pending review sections and expandable evidence. Source-scoped separate Design galleries accept and reopen verified original images. Direct Ask Elara still requires host-advertised native sampling; current ChatGPT host does not advertise it.
 
-**PlotPickle Studio 3.1.29** is the current service version. Use the authorized native app in ChatGPT. The [website](https://plotpickle.com/) offers the published files. Installing a portable package does not upgrade the remote service.
+**PlotPickle Studio 3.1.30** is the current service version. Use the authorized native app in ChatGPT. The [website](https://plotpickle.com/) offers the published files. Installing a portable package does not upgrade the remote service.
 
 The [developer preview](#public-downloads) retains cinematic shot and sequence review and **Motion → Revise clip**, which prepares an editable prompt. You choose whether to send it. Downloading a ZIP does not update your existing private installation.
 
@@ -73,8 +73,8 @@ Open Home in a new conversation and look above the logo or in the workspace head
 
 PlotPickle is an independent open-source project. It combines a conversational creative partner, a film-school curriculum and a visual production workspace. It's intended to help a creator learn by doing, not to replace the writer or promise a finished movie.
 
-- **Develop:** Work through premise, theme, character choices, structure, treatment, beats and screenplay pages.
-- **Make:** Explore characters, worlds, storyboard images, motion and poster concepts.
+- **Create:** Work through premise, theme, character choices, structure, treatment, beats and screenplay pages.
+- **Design / Assets:** Explore characters, worlds, visual references, casting, motion, Foley and music.
 - **Edit:** Assemble and review scoped picture, narration, dialogue, Foley and music tracks using existing or explicitly authorized media.
 - **Share:** Prepare pitch material and reports that communicate your creative vision.
 - **Learn** with Writing Craft Lab (103–110), Writers Through History (111–116), and [Character Psychology](skills/plotpickle-character-psychology/SKILL.md). The history lessons feature 28 writers. Prepare a coaching question from a fictional exercise or a verified story selection. You decide when to send it.
@@ -106,13 +106,16 @@ PLOTPICKLE STUDIO · CHATGPT + ELARA
 │   ├── 4. Library · saved stories, file preview and explicit project import
 │   ├── 5. Plugins · connected and optional creative services
 │   └── 6. Reports · run a review with Elara or reopen a saved review
-├── Workspace · Storyboard and the creative tools after selecting a saved story
-│   ├── Develop: Story (First Read), Structure, Bible, Treatment, Screenplay
-│   ├── Design: Lookbook, Characters, Wardrobe, World
-│   ├── Make: Voices (PickleScratch), Motion
-│   ├── Edit: Editor, Voices (PickleFinal), Foley, Music
-│   └── Share: Posters, Pitch, Export (PicklePack)
-├── Control (QA only) · Audit, Production, Continuity, Quality Control and Delivery
+├── Studio rail · Home, Elara, Learn, Library, Plugins, Reports
+├── Workspace · active story selector, standalone Storyboard and creative tools
+│   ├── Create: Story, Bible, Structure, Treatment, Screenplay
+│   ├── Design: Style, Characters, Wardrobe, World
+│   ├── Assets: Casting, Motion, Foley, Music
+│   ├── Edit: Editor, Voices
+│   ├── Quality Control: Shots, Camera, Grade, AudioMix
+│   └── Share: Posters, Pitch, Export
+├── Control · Audit, Live Read, Graph, Production, Continuity, Delivery
+│   └── Other unsupported production and Quality Control actions remain planned
 └── Elara · the native ChatGPT conversation alongside the workspace
 ```
 
@@ -123,7 +126,7 @@ Use **Working on** to choose the entire screenplay, act, sequence, block or mini
 - **Learn** · “Coach me through lesson 103 using the fictional exercise. Ask one question at a time.”
 - **Develop:** “Critique the dialogue in the selected scene. Don't rewrite it.” Ask for a Theme, Tone and Motif audit or a source-backed story review.
 - **Make:** “Show me the selected shot's source, image and continuity notes.” Review its actual original before approving it.
-- **Edit:** Open a verified motion clip or narration, choose a block or mini-block, and review the available picture and audio material. Use **Voices** for Caden narration or Caden II table reads; exact media and execution availability depend on the account and host.
+- **Edit:** Open a verified motion clip or narration, choose a block or mini-block, and review the available picture and audio material. Use **Assets > Casting** for source-pinned native Sound audition preparation and approval, and **Edit > Voices** for approved-only playback. Exact media and execution availability depend on the account and host.
 - **Reports:** Ask for a First Read, screenplay review or project report. Use **Show rubric** for the scoring criteria and bands. [Read the rubric](skills/plotpickle-reports/references/rubric.md).
 
 Optional media workflows such as Vela motion, Caden and Caden II use supported private cloud execution or user-connected services when available. **Sound** and **Creative Production** are optional plugins for media workflows; they are not required to develop a story. Review provider availability and any costs before a generation request. Existing verified media can be used without generating new media. No additional PlotPickle subscription is charged.
@@ -138,14 +141,14 @@ Each private story and its files belong to its creator. Keep the current PlotPic
 
 ## Public downloads
 
-**3.1.29 developer preview** · [Release notes and all four assets](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/tag/v3.1.29-preview.1)
+**3.1.30 developer preview** · [Release notes and all four assets](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/tag/v3.1.30-preview.1)
 
 Choose **one** ZIP and its matching SHA-256 file. GitHub’s automatic source archives are for developers. They do not install Studio.
 
 | Choose this file | What it does | Verify |
 | --- | --- | --- |
-| [Cloud setup kit · preview](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/v3.1.29-preview.1/PlotPickle-Studio-3.1.29-cloud-install-kit-preview.zip) | For a new personal Site with its own private storage and app. Extract the kit and follow its README. It is **not a direct Plugin Creator upload**. | [Cloud SHA-256](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/v3.1.29-preview.1/SHA256SUMS-cloud-install-kit-preview.txt) |
-| [Portable plugin · preview](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/v3.1.29-preview.1/PlotPickle-Studio-3.1.29.zip) | For an existing compatible OAuth connection. It does **not** create the new private cloud app. | [Portable SHA-256](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/v3.1.29-preview.1/SHA256SUMS.txt) |
+| [Cloud setup kit · preview](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/v3.1.30-preview.1/PlotPickle-Studio-3.1.30-cloud-install-kit-preview.zip) | For a new personal Site with its own private storage and app. Extract the kit and follow its README. It is **not a direct Plugin Creator upload**. | [Cloud SHA-256](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/v3.1.30-preview.1/SHA256SUMS-cloud-install-kit-preview.txt) |
+| [Portable plugin · preview](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/v3.1.30-preview.1/PlotPickle-Studio-3.1.30.zip) | For an existing compatible OAuth connection. It does **not** create the new private cloud app. | [Portable SHA-256](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/v3.1.30-preview.1/SHA256SUMS.txt) |
 
 Check the ZIP before installation. In PowerShell run `Get-FileHash -Algorithm SHA256 .\filename.zip`. On macOS use `shasum -a 256 filename.zip`. On Linux use `sha256sum filename.zip`. Substitute the exact filename. Compare all 64 characters against the matching checksum, ignoring letter case. Stop if they differ.
 
@@ -176,7 +179,7 @@ In [ChatGPT](https://chatgpt.com/), select your authorized PlotPickle Studio fro
 
 For a new personal Plus account with ChatGPT Sites and Plugin Creator available, the intended path is to create a **separate, empty, owner-private Site and associated app**, not share the original creator's private app. The preview kit is a source/setup archive, **not a direct Plugin Creator upload**. Follow its included `README.md` in ChatGPT Work or Codex:
 
-1. Download the **PlotPickle-Studio-3.1.29-cloud-install-kit-preview.zip** and matching preview checksum above, and verify the downloaded bytes. Choose the historical release only if reproducing that earlier snapshot.
+1. Download the **PlotPickle-Studio-3.1.30-cloud-install-kit-preview.zip** and matching preview checksum above, and verify the downloaded bytes. Choose the historical release only if reproducing that earlier snapshot.
 2. Extract the kit and use its README to provision a new private Site with its own storage and MCP capability. Configure the newly issued Site origin and build the runtime using the documented script. Publish it privately.
 3. After the Site owner publishes the Site with its MCP server, review the generated plugin card, select **Install**, and complete the connection flow for your account. Use that newly generated plugin's own app identity to configure its native launcher. Add the matching preview overlay (51 skills in the preview) to the same canonical private plugin, preserving that account's generated binding.
 4. In ChatGPT web, verify the Studio sidebar opens, the library starts empty, the matching kit’s skills are available, and the Home, Learn and Storyboard workflows work. Test privacy, explicit save/lock and media with original or synthetic test files before relying on the app for real work.
@@ -190,7 +193,7 @@ For help with the **preview**, paste the following into a ChatGPT Work conversat
 ```text
 Help me test a clean, personal installation of PlotPickle Studio using the developer preview.
 Use the cloud installation kit preview and its matching SHA-256 from:
-https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/tag/v3.1.29-preview.1
+https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/tag/v3.1.30-preview.1
 Choose the exact preview asset, not the legacy portable plugin ZIP. Verify the checksum and follow the kit's README. Provision my own new private
 Site and associated app, with empty storage. Do not connect to another person's
 private Studio or import their files. Preserve my new App ID, add the matching skill overlay
@@ -205,7 +208,7 @@ fallback a successful native installation.
 
 Use a portable ZIP only with a compatible connection. It includes the raw hosted MCP configuration and does **not** create the new private cloud app or guarantee a ChatGPT web sidebar launcher. Some account configurations may label it Desktop only. For compatible accounts:
 
-1. Pick **PlotPickle-Studio-3.1.29.zip** for the preview or the linked historical ZIP for stable. Get `SHA256SUMS.txt` from the same release and verify the checksum.
+1. Pick **PlotPickle-Studio-3.1.30.zip** for the preview or the linked historical ZIP for stable. Get `SHA256SUMS.txt` from the same release and verify the checksum.
 2. On ChatGPT web, open **Plugins**, select **Add ZIP file**, and choose the portable ZIP. Keep the plugin personal. The imported plugin is a copy: it does not carry over the original audience or public URL, or receive ongoing updates from the creator. You still need access to included apps and must complete any required app authorization; importing does not grant access.
 3. Choose the installed plugin in a fresh conversation and ask **Open Studio Home**. Verify the actual interface and account access before opening a story. If it cannot open natively, do not assume that installing the ZIP fixed the connection.
 

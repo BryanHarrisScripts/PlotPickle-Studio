@@ -1,5 +1,11 @@
 # PlotPickle Studio — Version Archive
 
+## [3.1.30 hosted Studio and developer preview](releases/3.1.30-preview/README.md)
+
+- Owner-approved #332 navigation: one Studio rail, Library Versions, standalone Storyboard and Create / Design / Assets / Edit / Quality Control / Share; Audit, Live Read and Graph are distinct. Casting uses one private role-linked audition/receipt record; prior approved take stays active until explicit replacement approval, and Edit Voices plays only the approved take. Native provider invocation/stock identity and fidelity/export remain separate capability gates. No new paid provider or original-source write. Unsupported quality and oversight functions remain planned.
+- Existing 51 skills, 116 lessons, 17 topics, 84 studies, 340 records and historical recovery safeguards preserved. Stable 3.0.0 unchanged; independent-account installation and physical device acceptance unverified.
+
+
 ## [3.1.17 hosted Studio and developer preview](releases/3.1.17-preview/README.md)
 
 - Learn in Action source-backed knowledge retrieval and menu-only Control navigation: 20 Workspace and 17 Control destinations, distinct Scratch and Final Voices and explicit Export routing. Existing 68 studies, 116 lessons, 17 topics and 51 skills preserved; Control capabilities are planned, not implemented. Independent-account installation remains unverified.

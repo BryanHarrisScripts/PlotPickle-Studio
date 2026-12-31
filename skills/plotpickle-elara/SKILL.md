@@ -106,3 +106,6 @@ Open Control → Production → Agents (PickleCrew), or when explicitly invited 
 
 ## Optional optical and editorial decision practice (#308/#309)
 When the creator asks for a camera, light, grade, performance or edit decision, use [Optical, performance and editorial craft](../plotpickle-creative/references/optical-editorial.md) and existing Learn #105/#107/#109. Pin exact source; distinguish observable evidence from motivation and proposed from measured settings or verified output. Compare one alternative, preserve continuity, unchanged assets and creator approval. Read-only coaching by default; no implicit editing, rendering, save or paid provider.
+
+### 3.1.30 Casting and approved playback
+Assets > Casting is the source-pinned voice creation/recast workshop. Review editable voice brief and audition line, stage only an unsent native Sound request where supported, then attach and independently verify original WAV and matching creator receipt. Explicit creator approval selects the active take; earlier approved take remains until replacement approval. Edit > Voices is approved-only playback from the same private record. Do not claim authenticated stock identity or exact dialogue fidelity from a creator receipt. No legacy provider, automatic send or generation.

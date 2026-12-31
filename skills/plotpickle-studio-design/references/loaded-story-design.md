@@ -31,3 +31,6 @@ The phase headings now appear Design, Develop, Make, Edit, Share; StoryMap remai
 ## 3.1.29 owner amendment (#330)
 
 The approved visible workspace starts with standalone **Storyboard** (the existing StoryMap blueprint). Its shot-planning view stays reachable from the blueprint and the original internal grid route. Develop: Story, Structure, Bible, Treatment, Screenplay. Design: Lookbook, Characters, Wardrobe, World only. Make: Voices, Motion. Edit: Editor, Voices, Foley, Music. Share stays unchanged. The six global Studio cards, Control, and stored story state remain unchanged. This is a navigation label and presentation amendment, not a migration of source data.
+
+## 3.1.30 owner-approved navigation amendment (#332)
+The exact visible Studio/Workspace/Control hierarchy in native-studio-v3.md supersedes earlier group labels and order. Keep storage IDs, historical aliases and working functions. Style is the existing Lookbook; Casting and Edit Voices share the same verified private role record, with creation/recast only in Casting and approved playback only in Edit. Quality Control is relocated, not a new mastering pipeline. Library preserves source options and verified current version evidence. Do not imply approval, complete coverage, new storage, or provider capability simply by changing navigation.

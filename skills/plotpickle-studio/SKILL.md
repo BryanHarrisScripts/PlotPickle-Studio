@@ -76,3 +76,6 @@ Use native ChatGPT Sound only for new narration, scratch/final voices and dialog
 If the creator asks for a wireframe, menu redesign, layout review, mobile usability or a new Studio surface, use [Studio Design](../plotpickle-studio-design/SKILL.md). This is a proposal and acceptance workflow, not another skin or permission to change the approved interface. Ordinary navigation stays here; preserve Skin V1 and Skin V2 roles and require explicit approval before a protected UI change or release.
 
 For the updated native gallery, Wardrobe and source-scoped unsent sound prompts, follow [Native Characters, Wardrobe and Sound](references/native-character-wardrobe-sound.md). This guidance grants no automatic save, lock, generation or provider spend.
+
+### 3.1.30 approved interface amendment
+Use the current native-studio-v3.md navigation contract for the creator-approved #332 hierarchy and Casting/Edit Voices division. Existing Home shortcuts, source aliases and creator safeguards are retained; rail labels supersede older described groups.
