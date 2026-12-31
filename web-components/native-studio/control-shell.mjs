@@ -97,7 +97,7 @@ export function installControl(groups,labels,busy,mountGraph,icons,mountReaders,
  for(const item of quality)register(item,workGroup('Control'+item[0]),null);
  if(version)register(version,'Library',null);
  for(const b of by('storyNav').querySelectorAll('[data-view]')){
-  const id=b.dataset.view,title=id==='ScratchVoices'?'Casting':id==='StoryMap'?'Storyboard':id==='Lookbook'?'Style':id==='Story'?'Outline':id;
+  const id=b.dataset.view,title=id==='ScratchVoices'?'Casting':id==='StoryMap'?'Storyboard':id==='Lookbook'?'Style':id==='Story'?'Outline':id==='Screenplay'?'Script':id;
   const span=b.querySelector('span');span.textContent=title;
   b.setAttribute('aria-label',title);b.setAttribute('aria-description',labels[id]+(id==='ScratchVoices'?' — Make':id==='Voices'?' — Edit':''));
  }

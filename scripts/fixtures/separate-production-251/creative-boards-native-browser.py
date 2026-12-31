@@ -16,7 +16,9 @@ with sync_playwright() as p:
   click_nav('#ppStudioBody [data-page="Library"]');f.locator('#page section article').filter(has_text='Fictional fictional-film').get_by_role('button',name='Resume story',exact=True).click()
   sr=f.locator('#ppSeparateWorkspace');sr.wait_for();nav=f.locator('#ppWorkspaceBody');create=nav.locator('[data-pp-nav-group="Create"]');
   if not create.is_visible() and f.locator('#toggle').is_visible():f.locator('#toggle').click()
+  assert create.inner_text().strip().startswith('Screenplay');assert nav.locator('[data-view="StoryMap"]').inner_text().strip()=='Storyboard'
   if create.get_attribute('aria-expanded')!='true':create.click()
+  assert nav.locator('#ppPhase0 button').all_inner_texts()==['Terminology','Outline','Structure','Treatment','Script'],nav.locator('#ppPhase0 button').all_inner_texts();
   click_nav('[data-view="Story"]');board=sr.locator('[data-pp-source-board="Story"]');board.get_by_text('Accepted source R1',exact=False).wait_for(timeout=15000)
   cards=board.locator('[data-scene-id]');assert cards.count()>1;scene=cards.last.get_attribute('data-scene-id');cards.last.click();assert board.locator('[aria-pressed=true]').get_attribute('data-scene-id')==scene
   

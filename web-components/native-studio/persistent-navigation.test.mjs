@@ -56,7 +56,7 @@ test('305 integrated native rail shares existing icon geometry and compact respo
  test('3.1.32 labels are distinct while the existing sidebar IDs stay stable',()=>{
  const first=html.slice(html.indexOf('<nav id="nav"'),html.indexOf('</nav></aside>'));
  assert.match(first,/data-pp-nav-group="Control"[^>]*><span>Oversight<small/);
- assert.match(html,/ir\(e==="Quality Control"\?"Control":e\)/);
+ assert.match(html,/ir\(e==="Quality Control"\?"Control":e==="Create"\?"Screenplay":e\)/);
  assert.deepEqual(studioDesignGroups.find(([g])=>g==='Quality Control')[1],['ControlShots','ControlCamera']);
  assert.deepEqual(studioDesignGroups.find(([g])=>g==='Edit')[1],['Editor','Voices','ControlGrade']);
  assert.match(html,/ScratchVoices:'<circle cx="12" cy="7" r="3"\/>/);
