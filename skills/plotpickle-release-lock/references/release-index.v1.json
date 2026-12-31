@@ -1,6 +1,6 @@
 {
   "schema": "plotpickle.engineering.release-index.v1",
-  "currentVersion": "3.1.30",
+  "currentVersion": "3.1.31",
   "storagePolicy": {
     "customArchivesPerRelease": 0,
     "bundlePrivateProjectAssets": false,
@@ -4279,6 +4279,93 @@
         }
       },
       "recordDigest": "9fd2fa0f231c23292e3bd199d2db7e29bba91d0660b3e064e29701b6b743df39"
+    },
+    {
+      "surfaceLockRefs": [
+        "PP-SKIN-V2-HOME-LOCK-2026-12-11-02",
+        "PP-SKIN-V1-STORYBOARD-APPROVAL-2026-11-09-01"
+      ],
+      "patternRefs": [
+        "skills/plotpickle-release-lock/references/system-health.md",
+        "skills/plotpickle-skin-v1/SKILL.md",
+        "skills/plotpickle-studio/references/native-studio-v3.md",
+        "skills/plotpickle-studio-design/references/loaded-story-design.md",
+        "web-components/native-studio/story-intake.mjs",
+        "web-components/native-studio/library-display-preferences.mjs",
+        "web-components/native-studio/studio-design-overlay.mjs",
+        "web-components/native-studio/integrated-learn-overlay.mjs",
+        "web-components/native-studio/learn-action.mjs",
+        "web-components/native-studio/knowledge-retrieval.mjs",
+        "web-components/native-studio/control-shell.mjs",
+        "web-components/native-studio/persistent-navigation.mjs",
+        "web-components/native-studio/control-graph.mjs",
+        "web-components/native-studio/screenplay-scoreboard.mjs",
+        "web-components/native-studio/screenplay-scoreboard-data.mjs",
+        "web-components/native-studio/native-sound-handoff.mjs",
+        "scripts/stage_chatgpt_sound_252.py",
+        "web-components/native-studio/knowledge-data.mjs",
+        "skills/plotpickle-creative/references/overnight-benchmark-2026-12-30.md",
+        "scripts/test_overnight_benchmark_20261230.mjs",
+        "web-components/native-studio/isolated-workspace-panel.mjs",
+        "web-components/native-studio/isolated-workspace-record.mjs",
+        "web-components/native-studio/wardrobe-native-overlay.mjs",
+        "scripts/test_workspace_gallery_322325_browser.py",
+        "web-components/native-studio/separate-voice-auditions.mjs",
+        "docs/developer-briefs/character-voice-casting-330.md",
+        "scripts/test_voice_330_browser.py",
+        "web-components/native-studio/storymap.mjs",
+        "config/surface-navigation.v2.json",
+        "docs/developer-briefs/casting-voices-332.md",
+        "scripts/test_navigation_332_browser.py",
+        "scripts/test_host_31130.mjs",
+        "docs/developer-briefs/outline-bible-335.md",
+        "scripts/test_outline_bible_335_browser.py",
+        "scripts/test_host_31131.mjs",
+        ".github/workflows/plotpickle-studio-download.yml"
+      ],
+      "inventionRefs": [],
+      "patentFilingRefs": [],
+      "version": "3.1.31",
+      "state": "LOCKED",
+      "checks": {
+        "unit": true,
+        "integration": true,
+        "preservation": true
+      },
+      "sourceFingerprint": "08c5b2b62a1f1a027e7e35dda3678c73d8ef9ec1ea036dc057e60bb7a560c11e",
+      "testedPanelSha256": "4caaf73f25468eb8be5d9877451a72041e5115f31cf30535917edb78a2b6676c",
+      "change": "#335: Create Outline retains Story storage and one shared saved Structure/Treatment beat map. Share Bible compiles current saved source evidence and historic authored Bible notes with explicit missing/review state, no writes on view. Posters moved to Assets; historical Control Delivery Export routes to canonical Share Export. Original source, approvals, casting/voice records and runtime production safeguards preserved.",
+      "ownerReleaseApproval": true,
+      "rollbackRef": "Exact immutable public v3.1.30-preview.1 four readback-verified assets; prior installed and verified hosted Studio/marketing 3.1.30 retained as rollback targets. Stable 3.0.0 unchanged.",
+      "deploymentVerified": false,
+      "evidence": "Owner explicitly selected Release 3.1.31 on Dec 30 2026 at 20:09 ET after final checks. Exact tested source 96dc4be2bb84e22323210d91338dad5cf7a41506; private runtime candidate ecf510cb607df42588a50fbd276810e933599c0e; staged integrated panel SHA-256 d85610019200c93366f8fdd33fc4e38abb171a7777b7a3ed82963a10be1fdcd1 matches signed-in private QA. 290 native/host/curriculum automated tests, 39 clean-kit tests, 30 Python verification suites/checks, 2 Library host and 3 cold-read tests passed. Synthetic FFmpeg join independently decoded 12600 frames at 24fps; production cap unchanged. Local actual integrated fictional browser verified exact menu hierarchy, shared saved beats, compiled Bible with original notes and missing/review status, Posters relocation, canonical Share Export, navigation draft preservation, source and historical fence unchanged, responsive widths 360/768/1200. Signed-in isolated private QA verified shared Outline and compiled source-pinned Bible, no saves, Assets Posters and four Delivery entries. Original recovery fence, 51 skills, 116 lessons, 17 topics, 84 studies, 340 records and graph retained. Independent-account installation, physical device and production deployment remain unverified.",
+      "acceptance": {
+        "browser": {
+          "status": "Unverified",
+          "expected": "3.1.31 production browser verified exact Outline, shared saved beat map and compiled Bible without writes."
+        },
+        "desktop": {
+          "status": "Unverified",
+          "expected": "3.1.31 installed native app; navigation and source-backed saved record identity."
+        },
+        "mobile": {
+          "status": "Unverified",
+          "expected": "Responsive Outline/Bible and route layouts; physical device separately verified."
+        },
+        "learn": {
+          "status": "Unverified",
+          "expected": "Preserve 84 studies, 116 lessons, 51 skills, 17 topics, 340 records and graph."
+        },
+        "distribution": {
+          "status": "Unverified",
+          "expected": "Merged exact source, immutable public tag, four readback-verified downloads, website and README; both CI routes."
+        },
+        "identity": {
+          "status": "Unverified",
+          "expected": "Same owner-approved app audience and exact source isolation; preserve original PPF, existing approvals, historical fence and private assets."
+        }
+      },
+      "recordDigest": "90379be3806be17657817e0fc2eade5963a1652e1c1fe036d5eea62c92a4705f"
     }
   ]
 }
