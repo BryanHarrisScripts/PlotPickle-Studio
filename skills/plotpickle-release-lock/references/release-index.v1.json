@@ -1,6 +1,6 @@
 {
   "schema": "plotpickle.engineering.release-index.v1",
-  "currentVersion": "3.1.32",
+  "currentVersion": "3.1.33",
   "storagePolicy": {
     "customArchivesPerRelease": 0,
     "bundlePrivateProjectAssets": false,
@@ -4456,6 +4456,102 @@
         }
       },
       "recordDigest": "6cbb185cbc4949699e1eb060bc478cf5eeb81926b5a025e1ce77e09515ed7b81"
+    },
+    {
+      "surfaceLockRefs": [
+        "PP-SKIN-V2-HOME-LOCK-2026-12-11-02",
+        "PP-SKIN-V1-STORYBOARD-APPROVAL-2026-11-09-01"
+      ],
+      "patternRefs": [
+        "skills/plotpickle-release-lock/references/system-health.md",
+        "skills/plotpickle-skin-v1/SKILL.md",
+        "skills/plotpickle-studio/references/native-studio-v3.md",
+        "skills/plotpickle-studio-design/references/loaded-story-design.md",
+        "web-components/native-studio/story-intake.mjs",
+        "web-components/native-studio/library-display-preferences.mjs",
+        "web-components/native-studio/studio-design-overlay.mjs",
+        "web-components/native-studio/integrated-learn-overlay.mjs",
+        "web-components/native-studio/learn-action.mjs",
+        "web-components/native-studio/knowledge-retrieval.mjs",
+        "web-components/native-studio/control-shell.mjs",
+        "web-components/native-studio/persistent-navigation.mjs",
+        "web-components/native-studio/control-graph.mjs",
+        "web-components/native-studio/screenplay-scoreboard.mjs",
+        "web-components/native-studio/screenplay-scoreboard-data.mjs",
+        "web-components/native-studio/native-sound-handoff.mjs",
+        "scripts/stage_chatgpt_sound_252.py",
+        "web-components/native-studio/knowledge-data.mjs",
+        "skills/plotpickle-creative/references/overnight-benchmark-2026-12-30.md",
+        "scripts/test_overnight_benchmark_20261230.mjs",
+        "web-components/native-studio/isolated-workspace-panel.mjs",
+        "web-components/native-studio/isolated-workspace-record.mjs",
+        "web-components/native-studio/wardrobe-native-overlay.mjs",
+        "scripts/test_workspace_gallery_322325_browser.py",
+        "web-components/native-studio/separate-voice-auditions.mjs",
+        "docs/developer-briefs/character-voice-casting-330.md",
+        "scripts/test_voice_330_browser.py",
+        "web-components/native-studio/storymap.mjs",
+        "config/surface-navigation.v2.json",
+        "docs/developer-briefs/casting-voices-332.md",
+        "scripts/test_navigation_332_browser.py",
+        "scripts/test_host_31130.mjs",
+        "docs/developer-briefs/outline-bible-335.md",
+        "scripts/test_outline_bible_335_browser.py",
+        "scripts/test_host_31131.mjs",
+        ".github/workflows/plotpickle-studio-download.yml",
+        "docs/developer-briefs/oversight-labels-337.md",
+        "scripts/test_oversight_labels_337_browser.py",
+        "scripts/test_host_31132.mjs",
+        "docs/behavioral-design-storytelling-reference.md",
+        "skills/plotpickle-creative/references/behavioral-design-storytelling-reference.md",
+        "scripts/test_workspace_navigation_339_browser.py",
+        "scripts/test_host_31133.mjs",
+        "web-components/native-studio/knowledge-retrieval.mjs",
+        "web-components/native-studio/control-graph.mjs"
+      ],
+      "inventionRefs": [],
+      "patentFilingRefs": [],
+      "version": "3.1.33",
+      "state": "LOCKED",
+      "checks": {
+        "unit": true,
+        "integration": true,
+        "preservation": true
+      },
+      "sourceFingerprint": "4bc3ec61fe9a601e220f9798ef087dba5f5686b366950ad5649ba6236ff05597",
+      "testedPanelSha256": "11c408a98fc9c9fc7531786488ac72e5dec90f5bd1fd1423ab7b9a2149206f75",
+      "change": "#339 Grade under Edit, Control Shots/Camera, AudioMix removed from navigation only, Casting person icon; #340 one contextual, optional reference and existing Graph/Learn retrieval. Exact original source, private approvals, audio and role boundaries retained.",
+      "ownerReleaseApproval": true,
+      "rollbackRef": "Immutable v3.1.32-preview.1 public archives independently SHA-256 verified, prior hosted Studio/marketing and installed package history retained. Stable 3.0.0 unchanged.",
+      "deploymentVerified": false,
+      "evidence": "Owner authorized both #339/#340 to release after tests on Dec 30 2026 22:09:56 ET. Exact tested source 2aa9f6a1c5b09c91471923b87d337cf1781ed5e6; remote tree 05718049978eb2adcfc333114ba49f3d6775d936 matches the local test tree. Source tests 212 passed, clean-kit 39, original curricular tests 26, 32 production craft tests, 13 packaged MCP tests, 2 corrected library host tests, synthetic 12600-frame FFmpeg decode/join exact, source/history fence and account separation verified. Both packaged and staged 112-file Site runtime passed 13 actual fictional MCP host tests. Original reference edition 1.2 exact SHA-256 6d7a92dac02ad36f142a7f139d11f2582e30ec2bef6b5c7d2fb11acf6ddde173; original curriculum 116 lessons, 51 skills, 17 topics, 84 studies, 340 catalogue records preserved. Browser test unavailable: cloud headless browser executable absent and cloud browser could not reach localhost; physical native acceptance pending. Production, distribution, physical devices, independent account and marketing synchronization remain unverified; do not roll out before remaining checks.",
+      "acceptance": {
+        "browser": {
+          "status": "Unverified",
+          "expected": "Actual 3.1.33 native browser displays Edit Editor/Voices/Grade, Control Shots/Camera, person Casting icon, and source-linked optional reference from Learn/Graph."
+        },
+        "desktop": {
+          "status": "Unverified",
+          "expected": "Signed-in desktop native Studio and installed plugin expose same version and navigation."
+        },
+        "mobile": {
+          "status": "Unverified",
+          "expected": "Responsive workspace and actual physical client acceptance independent."
+        },
+        "learn": {
+          "status": "Unverified",
+          "expected": "116 lessons, 51 skills, 17 topics, 84 studies and 340 catalogue records; one optional source-pinned reference and contextual discovery."
+        },
+        "distribution": {
+          "status": "Unverified",
+          "expected": "Exact tested source PR, immutable four assets, workflow checks, README, marketing site and installed plugin."
+        },
+        "identity": {
+          "status": "Unverified",
+          "expected": "Same app and audience; original projects and approved audition media unchanged, source and recovery fence preserved."
+        }
+      },
+      "recordDigest": "e8f8d3abcb1f2b5dd4bcc816609194aebb995cccf6eb3ac3d4c32a5b950b8b88"
     }
   ]
 }
