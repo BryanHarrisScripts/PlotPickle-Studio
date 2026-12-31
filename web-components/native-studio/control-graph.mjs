@@ -1,5 +1,7 @@
 /** Compact, shared production graph index for read-only native Control > Graph. */
+import {withDecisionReference} from './knowledge-retrieval.mjs';
 export function controlGraphProjection(graph) {
+  graph=withDecisionReference(graph);
   const src = s => s ? {path:s.path,locator:s.locator,sha256:s.sha256} : undefined;
   const coverage = graph.coverage || {};
   return {
@@ -87,7 +89,9 @@ export function mountControlGraph(root, graph, retrieve) {
     const prefix='https://github.com/BryanHarrisScripts/PlotPickle-Studio/blob/'+graph.commit+'/';
     const path=e('small',s.path+(s.locator?' · '+s.locator:''));
     append(p,path);
-    if(typeof url==='string'&&url.startsWith(prefix)&&graph.commit&&resolved?.sha256&&s.sha256===resolved.sha256){
+    const decisionUrl='https://github.com/BryanHarrisScripts/PlotPickle-Studio/blob/2a369efdec5637000cd94595026d413990d2c36f/docs/behavioral-design-storytelling-reference.md';
+    const optional=n.id==='optional-reference:behavioral-design-storytelling'&&n.type==='optional-reference'&&s.path==='docs/behavioral-design-storytelling-reference.md'&&url===decisionUrl;
+    if(typeof url==='string'&&(optional||url.startsWith(prefix)&&graph.commit)&&resolved?.sha256&&s.sha256===resolved.sha256){
       const link=e('a','Open source');link.href=url;link.target='_blank';link.rel='noopener noreferrer';append(p,e('br'),link);
     }
   };
@@ -95,6 +99,7 @@ export function mountControlGraph(root, graph, retrieve) {
     if(!n)return;
     detail.replaceChildren(e('h3',title(n)),e('p',[n.type,n.state||n.status].filter(Boolean).join(' · ')));
     if(n.summary)append(detail,e('p',n.summary));
+    if(n.type==='optional-reference')append(detail,e('p','Use selectively alongside source evidence and existing craft lessons. Not a required checklist, score or story change.'))
     if(Array.isArray(n.objectives)&&n.objectives.length){const list=e('ul');for(const objective of n.objectives)append(list,e('li',objective));append(detail,e('h3','Learning objectives'),list)}
     if(n.sourceScope)append(detail,e('p',n.sourceScope));
     if(n.practice)append(detail,e('p',Array.isArray(n.practice)?n.practice.join(' · '):String(n.practice)));

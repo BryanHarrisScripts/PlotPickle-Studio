@@ -40,3 +40,7 @@ The exact navigation in native-studio-v3.md supersedes 3.1.30 Create, Assets, Sh
 
 ## 3.1.32 owner-approved label-only amendment (#337)
 Display top-level Control as Oversight (Audit, Live Read, Graph, Production, Continuity, Delivery) and Workspace Quality Control as Control (Shots, Camera, Grade, AudioMix). Preserve the stable internal group IDs, all route aliases, source pins, data, capabilities and safeguards. Check the authenticated service and release health independently to verify the deployed version.
+
+### Owner-approved #339 — next navigation refinement
+
+Workspace Edit contains Editor, Voices, Grade in that order; Workspace Control contains Shots, Camera only. Casting retains its existing route and OpenAI Sound-only creation workflow, with a person icon in place of the microphone. AudioMix is no longer a standalone navigation item. Preserve its historical route, original functionality, stable identities and saved data; do not invent an additional navigation item. No other groups, surfaces, project data or capabilities change. The prior #337 top-level Oversight and stable group IDs remain authoritative.

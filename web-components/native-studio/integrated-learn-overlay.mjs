@@ -135,6 +135,9 @@ export function installIntegratedLearn(api){
      const link=item.type==='lesson'?'Lesson '+item.number:item.type;
      out.append(text('h4',link+' · '+item.title),text('p',item.reasons[0]?.reason||item.state),
        text('small',item.source.path+' · '+(item.source.locator||'')+' · '+item.source.sha256.slice(0,12)));
+     if(item.id==='optional-reference:behavioral-design-storytelling'&&item.type==='optional-reference'&&item.source.sha256==='6d7a92dac02ad36f142a7f139d11f2582e30ec2bef6b5c7d2fb11acf6ddde173'&&item.source.url==='https://github.com/BryanHarrisScripts/PlotPickle-Studio/blob/2a369efdec5637000cd94595026d413990d2c36f/docs/behavioral-design-storytelling-reference.md'){
+       const a=text('a','Read optional decision reference (Edition 1.2)');a.href=item.source.url;a.target='_blank';a.rel='noopener noreferrer';out.append(a);
+     }
     }
     if(!items.length)return;
     const draft=document.createElement('textarea');draft.readOnly=true;draft.rows=4;draft.style.width='100%';

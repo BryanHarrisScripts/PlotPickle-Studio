@@ -2,7 +2,8 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
-import {selectKnowledge,retrieveForStory} from './knowledge-retrieval.mjs';
+import {selectKnowledge,retrieveForStory,withDecisionReference,DECISION_REFERENCE_ID} from './knowledge-retrieval.mjs';
+import {learnAction} from './learn-action.mjs';
 import {readStoryGraph} from '../../skills/read-plotpickle-project/scripts/story-knowledge-graph.mjs';
 import g from './knowledge-data.mjs';
 const byid=new Map(g.nodes.map(x=>[x.id,x]));
@@ -44,4 +45,28 @@ test('Learn control text remains valid UTF-8 and shared source retains exact pro
  const raw=decode('./knowledge-data.mjs').slice('export default '.length);
  assert.equal(createHash('sha256').update(raw.trimEnd()+'\r\n').digest('hex'),'cc0a994a7503816ceb6b899f16fff08ff811e18e17b05d90ac04e8af5e2b5636');
  assert.doesNotMatch(raw,/libfile_|owner-private|chatgpt.com\/library/i);
+});
+
+test('#340 adds one source-pinned optional resource with discipline and canonical concept links, preserving prior graph',()=>{
+ const before=JSON.stringify(g);const h=withDecisionReference(g);
+ assert.equal(h.nodes.length,g.nodes.length+1);assert.equal(h.edges.length,g.edges.length+21);
+ assert.deepEqual(h.nodes.slice(0,g.nodes.length),g.nodes);assert.deepEqual(h.edges.slice(0,g.edges.length),g.edges);
+ assert.equal(withDecisionReference(h),h);
+ assert.equal(h.coverage.actual.lesson,g.coverage.actual.lesson);assert.equal(h.coverage.actual.skill,g.coverage.actual.skill);assert.equal(h.coverage.actual.concept,g.coverage.actual.concept);
+ const ref=h.nodes.find(n=>n.id===DECISION_REFERENCE_ID);
+ assert.equal(ref.source.sha256,createHash('sha256').update(readFileSync(new URL('../../skills/plotpickle-creative/references/behavioral-design-storytelling-reference.md',import.meta.url))).digest('hex'));
+ assert.equal(ref.source.sha256,h.sources[ref.source.path].sha256);
+ assert.match(h.sources[ref.source.path].url,/2a369efdec5637000cd94595026d413990d2c36f/);
+ for(const id of ['concept:workspace','concept:audience','concept:research','skill:plotpickle-writer','skill:plotpickle-cinematographer','skill:plotpickle-creative-editor','skill:plotpickle-creative-reviewer','skill:plotpickle-studio-design','skill:plotpickle-elara'])assert.ok(h.edges.some(e=>e.from===id&&e.to===DECISION_REFERENCE_ID));
+ assert.equal(JSON.stringify(g),before);
+});
+test('#340 actual Learn in Action tool discovers reference by UX, writing and learning phrases without mutating any story',async()=>{
+ for(const [query,stage] of [['progressive disclosure','Design'],['loss aversion','Develop'],['curiosity gap','Develop'],['peak-end rule','Edit'],['active recall','Develop'],['interleaving learning methods','Develop'],['decoy effect','Share'],['optional-reference:behavioral-design-storytelling','Develop']]){
+  const r=await learnAction({query,stage},()=>assert.fail('no source access'));
+  const refs=r.groups['optional-reference'];assert.equal(refs.length,1,query);assert.equal(refs[0].id,DECISION_REFERENCE_ID);assert.equal(refs[0].trace,'candidate-retrieved-not-applied');
+  assert.ok(r.concepts.length>0,query);assert.ok(r.groups.lesson.length>0,query);assert.deepEqual(r.trace.consulted,[]);assert.deepEqual(r.trace.applied,[]);assert.deepEqual(r.trace.reviewed,[]);
+ }
+ for(const query of ['character motivation','sound Foley ambience','zzqqqq unicorn-chess']){
+  const r=await learnAction({query,stage:'Develop'},()=>assert.fail('no source access'));assert.equal(r.groups['optional-reference'].length,0);
+ }
 });

@@ -21,8 +21,9 @@ const tick=()=>new Promise(resolve=>setImmediate(resolve));
 
 test('shared projection preserves relationships without private overlays or duplicated content',()=>{
  const p=controlGraphProjection({...graph,ownerEvidence:{secret:'never-copy'},nodes:graph.nodes.map(n=>({...n,ownerEvidence:{secret:'never-copy'}}))});
- assert.equal(p.nodes.length,graph.nodes.length);
- assert.equal(p.edges.length,graph.edges.length);
+ assert.equal(p.nodes.length,graph.nodes.length+1);
+ assert.deepEqual(p.edges.slice(0,graph.edges.length),graph.edges.map(e=>({from:e.from,to:e.to,type:e.type,status:e.status})));
+ assert.ok(p.edges.slice(graph.edges.length).every(e=>e.to==='optional-reference:behavioral-design-storytelling'));
  assert.equal(p.books.length,24);
  assert.equal(p.coverage.studyIndividual,52);
  assert.equal(p.coverage.studySynthesisOnly,32);
@@ -53,7 +54,7 @@ test('stringified mount opens read-only graph and authenticates retrieval eviden
  assert.ok(text(root).includes('32'));
  assert.ok(text(root).includes('81/84'));
  find(root,'Browse resources').events.click();
- assert.ok(text(root).includes('1523 resources'));
+ assert.ok(text(root).includes('1524 resources'));
  const query=descendants(root).find(x=>x.attributes['aria-label']==='Search graph resources');
  query.value='The Matrix';query.events.input();
  assert.ok(text(root).includes('The Matrix'));
@@ -71,4 +72,17 @@ test('packed shared graph is lossless, compact and does not duplicate private co
  assert.deepEqual(JSON.parse(JSON.stringify(unpackControlGraph(packed))),JSON.parse(JSON.stringify(projected)));
  assert.ok(JSON.stringify(packed).length<300000);
  assert.doesNotMatch(JSON.stringify(packed),/libfile_[a-f0-9]{32}|owner-private-enrichment/);
+});
+
+test('#340 mounted graph finds and opens single optional reference with exact verified source and linked disciplines',async()=>{
+ const root=doc.createElement('div');
+ const mount=Function('return ('+mountControlGraph.toString()+')')();
+ mount(root,unpackControlGraph(packControlGraph(controlGraphProjection(graph))),async args=>selectKnowledge(graph,args));
+ const input=descendants(root).find(x=>x.attributes['aria-label']==='Craft question');input.value='progressive disclosure';find(root,'Find references').events.click();await tick();
+ const candidate=find(root,'Behavioral design & dramatic choice — Edition 1.2 · optional-reference');assert.ok(candidate);
+ candidate.events.click();assert.ok(text(root).includes('Not a required checklist'));
+ const link=find(root,'Open source');assert.equal(link.href,'https://github.com/BryanHarrisScripts/PlotPickle-Studio/blob/2a369efdec5637000cd94595026d413990d2c36f/docs/behavioral-design-storytelling-reference.md');
+ assert.ok(text(root).includes('plotpickle-writer'));assert.ok(text(root).includes('Workspace'));
+ find(root,'Browse resources').events.click();const query=descendants(root).find(x=>x.attributes['aria-label']==='Search graph resources');query.value='Behavioral design';query.events.input();
+ assert.ok(text(root).includes('1 resources'));
 });
