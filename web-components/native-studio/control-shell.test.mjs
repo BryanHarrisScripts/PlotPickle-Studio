@@ -1,20 +1,15 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {controlGroups,controlIconPaths,installControl} from './control-shell.mjs';
+import {controlGroups,controlIconPaths,installControl,workspaceQuality,libraryVersion} from './control-shell.mjs';
 import {studioDesignGroups,studioDesignSubtitles} from './studio-design-overlay.mjs';
-test('301 exact independent route and subtitle inventory',()=>{
+test('332 exact independent route inventory; stable former IDs retained',()=>{
  const workspace=['StoryMap',...studioDesignGroups.flatMap(([,items])=>items)];
- assert.equal(workspace.join(' '),'StoryMap Story Structure Bible Treatment Screenplay Lookbook Characters Wardrobe World Storyboard ScratchVoices Motion Editor Voices Foley Music Posters Pitch Export');
- assert.equal(workspace.map(x=>studioDesignSubtitles[x]).join(' '),'Map Story Plot Bible Treat Play Palette Psyche Style World Frame Scratch Motion Cut Final Effects Groove Art Pitch Pack'.split(' ').map(x=>'Pickle'+x).join(' '));
+ assert.equal(workspace.join(' '),'StoryMap Story Bible Structure Treatment Screenplay Lookbook Characters Wardrobe World ScratchVoices Motion Foley Music Editor Voices ControlShots ControlCamera ControlGrade ControlAudioMix Posters Pitch Export');
  const controls=controlGroups.flatMap(([,items])=>items);
- assert.deepEqual(controlGroups.map(([name])=>name),['','Production','Continuity','Quality Control','Delivery']);
- assert.equal(controls.map(([n])=>n).join(' '),'Audit Graph Agents Approvals Budget Locks Alerts Versions Shots Camera Grade AudioMix Rights Provenance Captions Credits Export');
- assert.equal(controls.map(([,label])=>label).join(' '),'Check Graph Crew Gate Spend Lock Proof Track Grid Lens Grade Mix Clear Trace Caption Credit Ready'.split(' ').map(x=>'Pickle'+x).join(' '));
- assert.equal(new Set([...workspace,...controls.map(([n])=>'Control'+n)]).size,37);
- assert.equal(new Set([...Object.values(studioDesignSubtitles),...controls.map(([,l])=>l)]).size,37);
- for(const [,,purpose,details,boundary] of controls){assert.ok(purpose.length>20);assert.ok(details.length>30);assert.ok(boundary.length>20);}
- assert.deepEqual(controlGroups[0][1].map(x=>x[0]),["Audit","Graph"]);
- assert.deepEqual(controlGroups.find(([g])=>g==="Quality Control")[1].map(x=>x[0]),["Shots","Camera","Grade","AudioMix"]);
+ assert.deepEqual(controlGroups.map(([name])=>name),['','Production','Continuity','Delivery']);
+ assert.equal(controls.map(([n])=>n).join(' '),'Audit Agents Graph Approvals Budget Locks Alerts Rights Provenance Captions Credits Export');
+ assert.deepEqual(workspaceQuality.map(r=>r[0]),['Shots','Camera','Grade','AudioMix']);assert.equal(libraryVersion[0],'Versions');
+ for(const [,,purpose,details,boundary] of [...controls,...workspaceQuality,libraryVersion]){assert.ok(purpose.length>20);assert.ok(details.length>30);assert.ok(boundary.length>20);}
 });
 test('301 Control panel never invokes the host, storage, a job or external navigation',()=>{
  const src=installControl.toString();
@@ -34,8 +29,8 @@ test('301 Control panel never invokes the host, storage, a job or external navig
 });
 
 test('305 every Control route receives one unique decorative line icon',()=>{
- const routes=controlGroups.flatMap(([,items])=>items.map(([title])=>title));
- assert.deepEqual(Object.keys(controlIconPaths),routes);
+ const routes=[...controlGroups.flatMap(([,items])=>items),...workspaceQuality,libraryVersion].map(([title])=>title);
+ assert.deepEqual(new Set(Object.keys(controlIconPaths)),new Set(routes));
  assert.equal(new Set(Object.values(controlIconPaths)).size,17);
  for(const d of Object.values(controlIconPaths))assert.match(d,/^M[0-9 .a-zA-Z-]+$/);
  const src=installControl.toString();
@@ -43,13 +38,13 @@ test('305 every Control route receives one unique decorative line icon',()=>{
  assert.match(src,/'aria-hidden':'true',focusable:'false'/);
  assert.match(src,/stroke:'currentColor'/);
  assert.match(src,/class:'nav-icon'/);
- assert.match(src,/icons\[title\]/);
- assert.match(src,/b.append\(svg,text\('span',title\)\)/);
+ assert.match(src,/icons\[name\]/);
+ assert.match(src,/b.replaceChildren\(svg,text\('span',title\)\)/);
  assert.match(src,/b.setAttribute\('aria-label',title\)/);
 });
 
 test('307 truthful shared purpose and planned information; Graph and the optional Readers Panel are the only available Control integrations',()=>{
- const entries=controlGroups.flatMap(([,items])=>items);
+ const entries=[...controlGroups.flatMap(([,items])=>items),...workspaceQuality,libraryVersion];
  assert.equal(entries.length,17);
  assert.equal(new Set(entries.map(([name])=>name)).size,17);
  for(const [title,label,purpose,details,boundary] of entries){

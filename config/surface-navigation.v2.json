@@ -75,11 +75,11 @@
   "hostedStudioVersion": "2.1.6",
   "loadedStoryGroups": [
     {
-      "label": "Develop",
+      "label": "Create",
       "items": [
         "Story",
-        "Structure",
         "Bible",
+        "Structure",
         "Treatment",
         "Screenplay"
       ]
@@ -94,19 +94,28 @@
       ]
     },
     {
-      "label": "Make",
+      "label": "Assets",
       "items": [
         "ScratchVoices",
-        "Motion"
+        "Motion",
+        "Foley",
+        "Music"
       ]
     },
     {
       "label": "Edit",
       "items": [
         "Editor",
-        "Voices",
-        "Foley",
-        "Music"
+        "Voices"
+      ]
+    },
+    {
+      "label": "Quality Control",
+      "items": [
+        "ControlShots",
+        "ControlCamera",
+        "ControlGrade",
+        "ControlAudioMix"
       ]
     },
     {
@@ -141,5 +150,47 @@
     "Pitch": "PicklePitch",
     "Export": "PicklePack"
   },
-  "loadedWorkspaceDefault": "StoryMap"
+  "loadedWorkspaceDefault": "StoryMap",
+  "navAmendment332": {
+    "studio": [
+      "Home",
+      "Elara",
+      "Learn",
+      "Library",
+      "Plugins",
+      "Reports"
+    ],
+    "workspaceStandalone": "StoryMap",
+    "displayAliases": {
+      "StoryMap": "Storyboard",
+      "Lookbook": "Style",
+      "ScratchVoices": "Casting",
+      "ControlAgents": "Live Read"
+    },
+    "controlStandalone": [
+      "Audit",
+      "Agents",
+      "Graph"
+    ],
+    "controlGroups": {
+      "Production": [
+        "Approvals",
+        "Budget"
+      ],
+      "Continuity": [
+        "Locks",
+        "Alerts"
+      ],
+      "Delivery": [
+        "Rights",
+        "Provenance",
+        "Captions",
+        "Credits",
+        "Export"
+      ]
+    },
+    "libraryVersions": "ControlVersions",
+    "hiddenLegacyWorkspaceAlias": "Storyboard",
+    "homeStoryboardCard": "Existing shortcut to Workspace StoryMap or Library selection; no duplicate Studio rail entry"
+  }
 }

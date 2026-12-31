@@ -12,7 +12,7 @@ test('approved grouped navigation is exact; every old route survives and Home is
  assert.deepEqual(studioDesignGroups.map(([label,items])=>({label,items:items.filter(v=>v!=='Storyboard')})),config.loadedStoryGroups);
  const match=html.match(/Dh=Object\.freeze\((\[\[.*?\]\])\),cr=null/);assert.ok(match);assert.deepEqual(JSON.parse(match[1]),studioDesignGroups);
  const labels=studioDesignGroups.flatMap(([,a])=>a);assert.equal(labels.length,new Set(labels).size);
- assert.equal(labels.length,19);for(const s of ['Story','Structure','Bible','Treatment','Screenplay','Characters','Wardrobe','World','Storyboard','Motion','Posters','Editor','Voices','Foley','Music','Pitch'])assert.ok(labels.includes(s));
+ assert.equal(labels.length,22);for(const s of ['Story','Structure','Bible','Treatment','Screenplay','Characters','Wardrobe','World','Motion','Posters','Editor','Voices','Foley','Music','Pitch'])assert.ok(labels.includes(s));
  assert.match(html,/Nh=Object\.freeze\(\[\["Elara"/);assert.deepEqual(config.cards.map(c=>c.label),['Elara','Learn','Storyboard','Library','Plugins','Reports']);
  assert.match(html,/function Ns\(e\).*?Dh\.some/);assert.match(html,/Studio revision "\+J\.pin\.studioRevision/);
 });
@@ -37,6 +37,6 @@ test('all 20 loaded feature views have exact subtitles; global pages stay plain'
  assert.match(html,/if\(e==="Export \/ Package"\)e="Export"/);
  assert.match(html,/<h2>Export<\/h2>/);
  assert.match(html,/\['Story','Structure','Bible','Treatment','Screenplay'\]\.includes\(v\)\?v:'Writing Craft Lab'/);
- assert.deepEqual(studioDesignGroups.find(([g])=>g==='Design')[1],['Lookbook','Characters','Wardrobe','World','Storyboard']);
- assert.deepEqual(studioDesignGroups.find(([g])=>g==='Make')[1],['ScratchVoices','Motion']);
+ assert.deepEqual(studioDesignGroups.find(([g])=>g==='Design')[1],['Lookbook','Characters','Wardrobe','World']);
+ assert.deepEqual(studioDesignGroups.find(([g])=>g==='Assets')[1],['ScratchVoices','Motion','Foley','Music']);
 });

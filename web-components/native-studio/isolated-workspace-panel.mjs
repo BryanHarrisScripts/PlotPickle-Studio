@@ -7,6 +7,9 @@ export function installSeparateWorkspace(api,sections,mapFactory,books,castingDr
  const screen=$('ppSeparateWorkspace'),main=screen.parentElement;
  let selected=null,showing=false,busy=false,route='StoryMap',epoch=0,mapScope={},status='';
  const unresolved=new Map();
+ // Navigation-only unsaved draft memory, exact story and saved section revision.
+ const navigationDrafts=new Map();
+ const draftKey=(name,s)=>JSON.stringify([selected?.story.projectId,selected?.story.ppfSha256,name,s.revision]);
  const valid=r=>sections.includes(r)||r==='StoryMap'||['ScratchVoices','Motion','Editor','Voices','Foley','Music','Posters','Pitch','Export','ControlApprovals','ControlAudit'].includes(r);
  const sourcePin=()=>selected?{projectId:selected.story.projectId,sourceRevision:selected.story.sourceRevision,ppfSha256:selected.story.ppfSha256}:null;
  const pin=()=>selected?{...sourcePin(),title:selected.story.title,studioRevision:selected.creative.revision}:null;
@@ -49,7 +52,7 @@ export function installSeparateWorkspace(api,sections,mapFactory,books,castingDr
   dots();
  }
  function suspend(){resetDesignImages();showing=false;screen.hidden=true;main.classList.remove('pp-in-separate');if(selected)queueMicrotask(mark);}
- function clear(){epoch++;selected=null;busy=false;unresolved.clear();suspend();dots();}
+ function clear(){epoch++;navigationDrafts.clear();selected=null;busy=false;unresolved.clear();suspend();dots();}
  async function call(name,args){
   const h=api.host();if(!h?.callServerTool)throw Error('Private Studio connection unavailable.');
   const r=await h.callServerTool({name,arguments:args});if(r?.isError||!r?.structuredContent)throw Error(r?.content?.[0]?.text||'Separate story operation unavailable.');
@@ -80,7 +83,7 @@ export function installSeparateWorkspace(api,sections,mapFactory,books,castingDr
  async function mutation(section,operation,content,reason=null){
   if(busy||!selected)return;const p=sourcePin(),s=selected.creative.sections[section],token=++epoch;busy=true;
   const args={...p,section,operation,operationId:crypto.randomUUID(),expectedWorkspaceRevision:selected.creative.revision,expectedSectionRevision:s.revision,contentJson:operation==='stage'?JSON.stringify(content):null,contentSha256:operation==='stage'?null:s.contentSha256,reason,confirmed:true};
-  try{const d=await verify(await call('studio_edit_separate_story_section',args),p);if(token!==epoch)return;selected=d;unresolved.clear();status=operation==='stage'?'Draft saved and verified. Ready for review.':operation==='approve'?'Current exact revision approved and verified.':'Marked as needing work. Original source unchanged.';render();mark();}
+  try{const d=await verify(await call('studio_edit_separate_story_section',args),p);if(token!==epoch)return;navigationDrafts.delete(draftKey(section,s));selected=d;unresolved.clear();status=operation==='stage'?'Draft saved and verified. Ready for review.':operation==='approve'?'Current exact revision approved and verified.':'Marked as needing work. Original source unchanged.';render();mark();}
   catch(e){status=e.message;unresolved.set(section,'Requested change not verified. '+status);screen.querySelector('[data-separate-status]').textContent=status;screen.querySelector('.pp-section-review')?.replaceWith(statusIndicator(route));mark();screen.querySelectorAll('button').forEach(b=>{if(b.dataset.busyButton)b.disabled=false;});}
   finally{if(token===epoch)busy=false;}
  }
@@ -235,9 +238,9 @@ export function installSeparateWorkspace(api,sections,mapFactory,books,castingDr
   panel.append(evidence);technical(panel,'Source PPF revision '+selected.story.sourceRevision+'; section revision '+s.revision+'; content SHA-256 '+s.contentSha256+'; original passage IDs '+(content.evidenceIds??[]).join(', '));return panel;
  }
  function formSection(root,name,s){
-  const form=el('div'),state=s.content,contentIds=evidenceInput(form,state?.evidenceIds),fields=el('div');form.append(fields);form.append(contentIds.closest('details'));
-  let dirty=false;
-  const change=()=>{dirty=true;const approve=form.querySelector('[data-separate-approve]');if(approve)approve.disabled=true;const c=form.querySelector('[data-separate-confirm]');if(c)c.checked=false;};
+  const key=draftKey(name,s),cached=navigationDrafts.get(key),form=el('div'),state=cached??s.content,contentIds=evidenceInput(form,state?.evidenceIds),fields=el('div');form.append(fields);form.append(contentIds.closest('details'));
+  let dirty=!!cached;
+  const change=()=>{dirty=true;if(build)navigationDrafts.set(key,build());const approve=form.querySelector('[data-separate-approve]');if(approve)approve.disabled=true;const c=form.querySelector('[data-separate-confirm]');if(c)c.checked=false;};
   form.addEventListener('input',change);form.addEventListener('change',change);
   // Checkbox for approval does not mark the text dirty.
   let build,applyProposal;
@@ -296,6 +299,7 @@ export function installSeparateWorkspace(api,sections,mapFactory,books,castingDr
    footer.append(button('Mark saved section as needs work',()=>{if(reason.value.trim())void mutation(name,'needs-work',null,reason.value.trim());}));
    form.append(footer);
   }
+  if(cached)form.prepend(el('p','Unsaved local draft restored; Save is still required.'));
   root.append(form);
  }
  let map=null;
@@ -324,7 +328,7 @@ export function installSeparateWorkspace(api,sections,mapFactory,books,castingDr
  function render(){
   if(!selected||!showing)return;
   resetDesignImages();
-  const head=el('div'),headline=el('h1',selected.story.title+' · '+(route==='ControlApprovals'?'Approvals':route==='ControlAudit'?'Audit':route==='ScratchVoices'?'Voices':route==='StoryMap'?'Storyboard':route));
+  const head=el('div'),headline=el('h1',selected.story.title+' · '+(route==='ControlApprovals'?'Approvals':route==='ControlAudit'?'Audit':route==='ScratchVoices'?'Voices':route==='StoryMap'?'Storyboard':route==='Lookbook'?'Style':route));
   const banner=el('p','Independent new-story workspace · Original screenplay unchanged · Workspace revision '+selected.creative.revision);
   const state=el('p',status);state.dataset.separateStatus='';state.setAttribute('role','status');
   head.append(headline,banner,...(!route.startsWith('Control')?[statusIndicator(route)]:[]),state,button('Refresh saved workspace',refresh),button('Return to Library',()=>api.library()),button('Leave separate story',()=>{clear();api.library()}));
@@ -334,7 +338,7 @@ export function installSeparateWorkspace(api,sections,mapFactory,books,castingDr
   }else if(route==='ControlApprovals'||route==='ControlAudit'){
    root.append(el('h2','Current creative section evidence'));
    for(const name of sections){const s=selected.creative.sections[name],v=sectionState(name),b=button(name+' · '+v.label+(s.revision?' · revision '+s.revision:''),()=>show(name));root.append(b);}
-   root.append(el('p','Media, locks, rendering and delivery are not qualified by these creative approvals.'));
+   root.append(el('p','Media, locks, rendering and delivery are not qualified by these creative approvals.'));if(route==='ControlAudit')root.append(el('p','Agent/run oversight: no verified run inventory available in this host.'),button('Open Library version evidence',()=>api.library()));
   }else if(sections.includes(route)){
    const s=selected.creative.sections[route];root.append(el('p','Section revision '+s.revision));reviewSnapshot(root,s);formSection(root,route,s);
   }else if(['ScratchVoices','Voices'].includes(route)){
@@ -400,20 +404,17 @@ export function installSeparateWorkspace(api,sections,mapFactory,books,castingDr
    root.append(context,button('Prepare Sound audition request',()=>prepare()),draft,button('Copy verified draft',()=>prepare(false,true)),stageLabel,button('Stage in ChatGPT',()=>prepare(true)),el('h3','Listen / attach original audition'),player,play,stop,audioState,wavLabel,receiptLabel,consent,attach,notice);read();
   }else root.append(el('h2','Production step unavailable for this separate story'),el('p','The new-story creative workspace does not yet qualify media, generation, provider jobs, audio/video timeline or export. The old project is never used as a substitute.'));
  }
- // Existing Control and native global navigation must not route a separate
- // selection into the legacy workspace. Only the read-only shared Graph is
- // safe to show via the existing Control renderer; no production data queried.
+ // Separate stories retain the exact selected story when opening shared read-only
+ // graph/readers/QC/planned oversight; only Audit and Approvals use real section evidence.
  document.addEventListener('click',e=>{
   const b=e.target.closest?.('[data-control],[data-pp-nav-group="Control"]');
   if(!selected||!b)return;
   if(b.dataset.ppNavGroup==='Control'){e.preventDefault();e.stopImmediatePropagation();show('ControlAudit');return;}
   const control=b.dataset.control;
-  if(control==='ControlGraph'){suspend();return;}
-  e.preventDefault();e.stopImmediatePropagation();
-  if(control==='ControlApprovals'||control==='ControlAudit')show(control);
-  else {show('ControlAudit');status='This Control destination is not qualified for the separate story.';screen.querySelector('[data-separate-status]').textContent=status;}
+  if(control==='ControlApprovals'||control==='ControlAudit'){e.preventDefault();e.stopImmediatePropagation();show(control);return;}
+  suspend(); // Shared surfaces are read-only, never allowed to substitute a different story.
  },true);
- return {open,show,suspend,clear,mark,active:()=>!!selected,pin,refresh,busy:()=>busy};
+ return {open,show,suspend,clear,mark,active:()=>!!selected,pin,refresh,busy:()=>busy,overview:()=>selected?.workspace?.counts??null};
 }
 export const separateWorkspaceStyles='.work.pp-in-separate > :is(header,#page,#storyWorkspace,#ppControlScreen){display:none!important}#ppSeparateWorkspace{min-width:0;overflow-wrap:anywhere}#ppSeparateWorkspace textarea,#ppSeparateWorkspace input:not([type=checkbox]){display:block;width:100%;max-width:100%;background:var(--surface);color:var(--text);border:1px solid var(--line);padding:8px;border-radius:6px;font:inherit}#ppSeparateWorkspace label{display:block;margin:10px 0}#ppSeparateWorkspace button{margin:4px}#ppSeparateWorkspace pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:32rem;overflow:auto}#nav [data-view]{display:flex;align-items:center;gap:8px}#nav [data-separate-dot]{flex:none;width:9px;height:9px;border-radius:50%;margin-left:auto;display:inline-block}#nav [data-separate-dot=yellow]{background:#e2b83b}#nav [data-separate-dot=red]{background:#d45656}#ppSeparateWorkspace table{width:100%}.pp-section-review{display:flex;gap:8px;align-items:center}.pp-section-review [data-separate-dot]{display:inline-block;width:9px;height:9px;border-radius:50%;flex:none}.pp-section-review [data-separate-dot=yellow]{background:#e2b83b}.pp-section-review [data-separate-dot=red]{background:#d45656}.pp-design-gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px;margin:12px 0}.pp-design-gallery[hidden]{display:none}.pp-design-tile{display:flex;flex-direction:column;text-align:left;gap:5px;min-width:0;padding:8px;align-items:stretch;background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:8px}.pp-design-tile:focus-visible{outline:2px solid var(--accent)}.pp-design-thumb{display:grid;place-items:center;aspect-ratio:4/3;background:var(--panel);border:1px solid var(--line);font-size:1.8em;color:var(--dim);border-radius:4px}.pp-design-thumb img{width:100%;height:100%;max-height:180px;object-fit:contain;border-radius:4px}.pp-private-artwork img{display:block;width:100%;max-height:420px;object-fit:contain}.pp-private-artwork details{overflow-wrap:anywhere}.pp-design-tile small{font-size:.8em;color:var(--dim);white-space:normal}.pp-tile-status{font-size:.8em}.pp-tile-status:before{content:\"\";display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px}.pp-tile-status[data-review-state=yellow]:before{background:#e2b83b}.pp-tile-status[data-review-state=red]:before{background:#d45656}';
 

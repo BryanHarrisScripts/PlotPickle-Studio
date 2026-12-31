@@ -32,7 +32,7 @@ test('Continue Film only inside Editor, no automatic write or rendering on mount
  assert.match(html,/No automatic render or message send/);
  assert.match(html,/Registration is not approval or a timeline edit/);
  assert.match(html,/if\(view==='Editor'\)return film\.render/);
- assert.match(html,/Dh=Object\.freeze\(\[\["Develop".*?"Share",\["Posters","Pitch","Export"\]\]\]\)/);
+ assert.match(html,/Dh=Object\.freeze\(\[\["Create".*?"Share",\["Posters","Pitch","Export"\]\]\]\)/);
  const d={pin:{projectId:'fictional',ppfSha256:S,sourceRevision:0,studioRevision:7,title:'Paper Film'},timeline:{revision:2},clips:{video:[{engineShot:27}]}};
  let calls=0;const f=installContinueFilm({host:()=>{calls++;throw Error('no service call on render')},snapshot:()=>d,view:()=> 'Editor'},planFilmSegments);
  assert.equal(f.render(d,'Pitch'),'');assert.match(f.render(d,'Editor'),/Review next Block/);assert.match(f.render(d,'Editor'),/Block 2<\/option>/);assert.equal(calls,0);

@@ -7,10 +7,11 @@ import {buildPrivateExportZip} from './private-export-zip.mjs';
 import {installContinueFilm,planFilmSegments} from './continue-film-overlay.mjs';
 
 export const studioDesignGroups=Object.freeze([
- ['Develop',['Story','Structure','Bible','Treatment','Screenplay']],
- ['Design',['Lookbook','Characters','Wardrobe','World','Storyboard']],
- ['Make',['ScratchVoices','Motion']],
- ['Edit',['Editor','Voices','Foley','Music']],
+ ['Create',['Story','Bible','Structure','Treatment','Screenplay']],
+ ['Design',['Lookbook','Characters','Wardrobe','World']],
+ ['Assets',['ScratchVoices','Motion','Foley','Music']],
+ ['Edit',['Editor','Voices']],
+ ['Quality Control',['ControlShots','ControlCamera','ControlGrade','ControlAudioMix']],
  ['Share',['Posters','Pitch','Export']]
 ]);
 
@@ -301,7 +302,7 @@ export function augmentStudioDesignPanel(html){
  const replace=(a,b)=>{if(html.split(a).length!==2)throw Error('Studio Design anchor changed: '+a.slice(0,100));html=html.replace(a,()=>b)};
  // Workspace already labels the loaded sidebar. Keep the 18 feature routes intact.
  replace('F("#storyNav").innerHTML=Dh.map',`F("#storyNav").innerHTML='<div class="nav"><button data-view="StoryMap">'+eh("StoryMap")+'<span>StoryMap</span></button></div>'+Dh.map`);
- replace('Ar||!Dh.some','Ar||e!=="StoryMap"&&!Dh.some');
+ replace('Ar||!Dh.some','Ar||!["StoryMap","Storyboard"].includes(e)&&!Dh.some');
  replace('storyboard:{page:"Storyboard",view:"Story"},map:{page:"Storyboard",view:"Structure"}','storyboard:{page:"Storyboard",view:"StoryMap"},map:{page:"Storyboard",view:"StoryMap"}');
  replace('Ns("Story");return}br(Re)','Ns("StoryMap");return}br(Re)');
  replace('function Ve(){let e=ye();if(ue){',`function Ve(){let e=ye();if(ue){
@@ -391,7 +392,7 @@ export function augmentStudioDesignPanel(html){
  replace('J=r==="resume"?await Ae.resume(i):await Ae.open(i,{confirmed:!0}),Bt={kind:"real",...J.pin}','if(r==="resume"||r==="resume-saved"){await Ae.refresh();if(Ms!==ppResumeEpoch||!["Library","Storyboard"].includes(Re)||oe)return;const target=Ae.catalogue?.projects.find(p=>p.catalogId===i);if(!target||String(target.sourceRevision)!==e.dataset.prodSourceRevision||target.ppfSha256!==e.dataset.prodSourceSha)throw Error("Saved story changed or unavailable; refresh Library.");if(target.active)r="resume";else{await Ae.verify(i);if(Ms!==ppResumeEpoch||!["Library","Storyboard"].includes(Re)||oe)return;r="open";}}const ppCandidate=r==="resume"?await Ae.resume(i):await Ae.open(i,{confirmed:!0});if(Ms!==ppResumeEpoch||!["Library","Storyboard"].includes(Re)||oe)return;__ppNav.consume("StoryMap");J=ppCandidate,Bt={kind:"real",...J.pin}');
 
  replace('r==="resume"||r==="open"','r==="resume"||r==="open"||r==="resume-saved"');
- replace('function Ns(e){__ppReader.remember(null);','function Ns(e){if(e==="Export / Package")e="Export";__ppStudioDesign.closeDrawer();__ppReader.remember(null);');
+ replace('function Ns(e){__ppReader.remember(null);','function Ns(e){if(e==="Export / Package")e="Export";if(e==="Style")e="Lookbook";if(e==="Casting")e="ScratchVoices";__ppStudioDesign.closeDrawer();__ppReader.remember(null);');
  replace('+" \\xB7 PPF revision "+J.pin.sourceRevision+" \\xB7 "+J.pin.sourceUpdatedAt.slice(0,10)', '+" \\xB7 PPF revision "+J.pin.sourceRevision+" \\xB7 Studio revision "+J.pin.studioRevision+" \\xB7 "+J.pin.sourceUpdatedAt.slice(0,10)');
  // Reuse the existing bounded, exact-byte MP4 decoder when the ChatGPT host blocks native blob playback.
  replace('async function xg(e,t,r=()=>!0){','async function xg(e,t,r=()=>!0,onSegmentEnded=()=>{}){');
