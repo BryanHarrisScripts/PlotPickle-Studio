@@ -37,6 +37,35 @@ export function withDecisionReference(graph){
  return {...graph,nodes:[...graph.nodes,{...decisionReference,source:{...decisionSource}}],edges:[...graph.edges,...edges],
   sources:extraSources,coverage:{...graph.coverage,actual:{...graph.coverage.actual,'optional-reference':1},edgeCount:graph.edges.length+edges.length,sourceDocumentCount:Object.keys(extraSources).length}};
 }
+// #348: one additional optional context, not a lesson or a duplicated effect list.
+export const EDITORIAL_REFERENCE_ID='optional-reference:editorial-attention';
+const EDITORIAL_REFERENCE_PATH='docs/editorial-attention-reference.md';
+const EDITORIAL_REFERENCE_SHA='c8799a63edc4791433ecb3a81a63705499f84bd9c1fb9d8299caf71ee6171971';
+const EDITORIAL_REFERENCE_URL='https://github.com/BryanHarrisScripts/PlotPickle-Studio/blob/7c0727ae35320faf0aa2da863009e8dc44ecfe57/'+EDITORIAL_REFERENCE_PATH;
+const editorialSource={path:EDITORIAL_REFERENCE_PATH,sha256:EDITORIAL_REFERENCE_SHA,locator:'Editorial attention and expressive cuts - #348'};
+const editorialReference={id:EDITORIAL_REFERENCE_ID,type:'optional-reference',title:'Editorial attention and expressive cuts',state:'optional-contextual-reference',
+ summary:'Original contextual guidance for eye-trace, motivated holds and cuts, moving camera versus crop, graphic accents, accessible captions and short promotional loops versus film closure.',
+ evidenceScope:'Original teaching, not a checklist, fixed pacing prescription, audience prediction or evidence of actual rendering. Read the relevant section before applying.',
+ source:editorialSource};
+const editorialRoutes=[
+ ['concept:editing',['editorial attention','expressive cuts','eye trace','eye lock','attention at the join','spatial attention','motion graphic impact','screen punch','held thought','hold versus cut','zero dead air'],'Compare source-backed hold/cut and attention across the join; preserve continuity and pauses.'],
+ ['concept:audience',['promotional loop','endless loop','short form retention','film closure','earned ending'],'Consider distinct film payoff and promotional objectives without forcing retention.'],
+ ['concept:visual',['graphic easing','motion graphic easing','overshoot and settle','juicy pop','post crop versus camera move','physical push versus zoom','slow creep'],'Compare framing, optical movement and graphics with a simpler readable alternative.'],
+ ['concept:delivery',['caption emphasis','karaoke captions','expressive captions','accessible film captions','stylized promotional typography'],'Preserve faithful intelligible captions; optional graphic emphasis is a separate creative choice.'],
+ ['concept:sound',['picture and sound accent','impact accent'],'Separate visual emphasis and authorized sound perspective.'],
+ ['concept:pacing',['selective pause','purposeful silence versus dead air'],'Judge silence by dramatic function, not duration rules.']
+];
+export function withEditorialReference(graph){
+ if(!graph||graph.nodes.some(n=>n.id===EDITORIAL_REFERENCE_ID))return graph;
+ const ids=new Set(graph.nodes.map(n=>n.id)),edges=[];
+ for(const [from,,reason] of editorialRoutes)if(ids.has(from))edges.push({from,to:EDITORIAL_REFERENCE_ID,type:'OPTIONAL_CONTEXT_REFERENCE',status:'proposed-original-mapping',reason,source:{...editorialSource}});
+ for(const discipline of ['plotpickle-creative-editor','plotpickle-editor','plotpickle-cinematographer','plotpickle-writer','plotpickle-elara','plotpickle-creative']){const from='skill:'+discipline;if(ids.has(from))edges.push({from,to:EDITORIAL_REFERENCE_ID,type:'OPTIONAL_DISCIPLINE_REFERENCE',status:'proposed-original-mapping',reason:'Optional decision context; existing discipline remains authoritative.',source:{...editorialSource}})}
+ for(const from of ['lesson:hold-or-cut','lesson:dialogue-breath-test-lab','lesson:revision-loss-test-lab'])if(ids.has(from))edges.push({from,to:EDITORIAL_REFERENCE_ID,type:'OPTIONAL_CONTEXT_REFERENCE',status:'proposed-original-mapping',reason:'Existing lesson with optional original decision reference.',source:{...editorialSource}});
+ const extraSources={...graph.sources,[EDITORIAL_REFERENCE_PATH]:{sha256:EDITORIAL_REFERENCE_SHA,url:EDITORIAL_REFERENCE_URL}};
+ return {...graph,nodes:[...graph.nodes,{...editorialReference,source:{...editorialSource}}],edges:[...graph.edges,...edges],sources:extraSources,
+ coverage:{...graph.coverage,actual:{...graph.coverage.actual,'optional-reference':(graph.coverage.actual['optional-reference']??0)+1},edgeCount:graph.edges.length+edges.length,sourceDocumentCount:Object.keys(extraSources).length}};
+}
+export const withContextReferences=graph=>withEditorialReference(withDecisionReference(graph));
 const LIMITS={lesson:5,skill:4,study:3,case:3,practice:2,'optional-reference':1};
 const ROUTES=new Set(['RECOMMENDS_LESSON','RECOMMENDS_SKILL','CONCEPT_MATCH','ILLUSTRATES_CONCEPT']);
 function require(ok,msg){if(!ok)throw new Error(msg)}
@@ -45,9 +74,10 @@ export function selectKnowledge(graph,{query,stage=null,commit=null,limit=null}=
  require(!commit||commit===graph.commit,'STALE_GRAPH');
  require(typeof query==='string'&&query.trim()&&query.length<=600,'INVALID_QUERY');
  require(stage===null||['Design','Develop','Make','Edit','Share'].includes(stage),'INVALID_STAGE');
- graph=withDecisionReference(graph);
+ graph=withContextReferences(graph);
  const nq=normalize(query), byId=new Map(graph.nodes.map(x=>[x.id,x]));
  const relevant=decisionRoutes.map(([id,aliases,reason])=>({id,hits:aliases.filter(a=>includes(nq,a)),reason})).filter(x=>x.hits.length);
+ const editorialRelevant=editorialRoutes.map(([id,aliases,reason])=>({id,hits:aliases.filter(a=>includes(nq,a)),reason})).filter(x=>x.hits.length);
  const concepts=graph.nodes.filter(x=>x.type==='concept').map(node=>{
    const hits=node.aliases.filter(a=>includes(nq,a));
    if(!hits.length)return null;
@@ -57,7 +87,7 @@ export function selectKnowledge(graph,{query,stage=null,commit=null,limit=null}=
  }).filter(Boolean).sort(stable).slice(0,7);
  // If only an optional-reference phrase matched, expose its existing canonical concept links
  // as a fallback, without changing ranking of any prior matched concept/lesson.
- if(!concepts.length)for(const r of relevant.slice(0,7)){
+ if(!concepts.length)for(const r of [...relevant,...editorialRelevant].filter((r,i,a)=>a.findIndex(x=>x.id===r.id)===i).slice(0,7)){
    const node=byId.get(r.id);if(node)concepts.push({node,score:2,hits:r.hits});
  }
  const cm=new Map(concepts.map(x=>[x.node.id,x])), ranked=new Map();
@@ -92,6 +122,13 @@ export function selectKnowledge(graph,{query,stage=null,commit=null,limit=null}=
    prior.score+=relevant.reduce((sum,v)=>sum+v.hits.length*4,0);
    for(const r of relevant)prior.reasons.push({concept:byId.get(r.id)?.title||'Contextual lens',status:'optional-contextual-match',reason:r.reason,source:reference.source});
    ranked.set(reference.id,prior);
+ }
+ const editorial=byId.get(EDITORIAL_REFERENCE_ID);
+ if(editorial&&editorialRelevant.length&&editorial.source?.sha256===EDITORIAL_REFERENCE_SHA){
+   const prior=ranked.get(editorial.id)||{node:editorial,score:0,reasons:[]};
+   prior.score+=editorialRelevant.reduce((sum,v)=>sum+v.hits.length*4,0);
+   for(const r of editorialRelevant)prior.reasons.push({concept:byId.get(r.id)?.title||'Editorial context',status:'optional-contextual-match',reason:r.reason,source:editorial.source});
+   ranked.set(editorial.id,prior);
  }
  const max=Object.fromEntries(Object.entries(LIMITS).map(([k,v])=>[k,Math.min(v,Number.isSafeInteger(limit)&&limit>0?limit:v)]));
  const groups=Object.fromEntries(Object.keys(max).map(k=>[k,[]]));

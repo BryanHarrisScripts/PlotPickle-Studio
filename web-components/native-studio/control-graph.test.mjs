@@ -21,9 +21,9 @@ const tick=()=>new Promise(resolve=>setImmediate(resolve));
 
 test('shared projection preserves relationships without private overlays or duplicated content',()=>{
  const p=controlGraphProjection({...graph,ownerEvidence:{secret:'never-copy'},nodes:graph.nodes.map(n=>({...n,ownerEvidence:{secret:'never-copy'}}))});
- assert.equal(p.nodes.length,graph.nodes.length+1);
+ assert.equal(p.nodes.length,graph.nodes.length+2);
  assert.deepEqual(p.edges.slice(0,graph.edges.length),graph.edges.map(e=>({from:e.from,to:e.to,type:e.type,status:e.status})));
- assert.ok(p.edges.slice(graph.edges.length).every(e=>e.to==='optional-reference:behavioral-design-storytelling'));
+ assert.ok(p.edges.slice(graph.edges.length).every(e=>['optional-reference:behavioral-design-storytelling','optional-reference:editorial-attention'].includes(e.to)));
  assert.equal(p.books.length,24);
  assert.equal(p.coverage.studyIndividual,68);
  assert.equal(p.coverage.studySynthesisOnly,32);
@@ -54,7 +54,7 @@ test('stringified mount opens read-only graph and authenticates retrieval eviden
  assert.ok(text(root).includes('32'));
  assert.ok(text(root).includes('97/100'));
  find(root,'Browse resources').events.click();
- assert.ok(text(root).includes('1541 resources'));
+ assert.ok(text(root).includes('1542 resources'));
  const query=descendants(root).find(x=>x.attributes['aria-label']==='Search graph resources');
  query.value='The Matrix';query.events.input();
  assert.ok(text(root).includes('The Matrix'));
@@ -85,4 +85,14 @@ test('#340 mounted graph finds and opens single optional reference with exact ve
  assert.ok(text(root).includes('plotpickle-writer'));assert.ok(text(root).includes('Workspace'));
  find(root,'Browse resources').events.click();const query=descendants(root).find(x=>x.attributes['aria-label']==='Search graph resources');query.value='Behavioral design';query.events.input();
  assert.ok(text(root).includes('1 resources'));
+});
+
+test('#348 mounted graph resolves only the exact immutable optional source link',async()=>{
+ const root=doc.createElement('div'),p=controlGraphProjection(graph);
+ mountControlGraph(root,p,async args=>selectKnowledge(graph,args));
+ const q=descendants(root).find(x=>x.attributes['aria-label']==='Craft question');
+ q.value='eye trace';find(root,'Find references').events.click();await tick();
+ find(root,'Editorial attention and expressive cuts · optional-reference').events.click();
+ const a=descendants(root).find(x=>x.href?.endsWith('/docs/editorial-attention-reference.md'));
+ assert.equal(a?.href,'https://github.com/BryanHarrisScripts/PlotPickle-Studio/blob/7c0727ae35320faf0aa2da863009e8dc44ecfe57/docs/editorial-attention-reference.md');
 });

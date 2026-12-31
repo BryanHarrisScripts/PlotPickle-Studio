@@ -1,6 +1,6 @@
 {
   "schema": "plotpickle.engineering.release-index.v1",
-  "currentVersion": "3.1.35",
+  "currentVersion": "3.1.36",
   "storagePolicy": {
     "customArchivesPerRelease": 0,
     "bundlePrivateProjectAssets": false,
@@ -4751,6 +4751,112 @@
         }
       },
       "recordDigest": "41f2d0697f67781dd331ff5759714a92ca1d62d1e43c72bc67c12a0d9585c16a"
+    },
+    {
+      "surfaceLockRefs": [
+        "PP-SKIN-V2-HOME-LOCK-2026-12-11-02",
+        "PP-SKIN-V1-STORYBOARD-APPROVAL-2026-11-09-01"
+      ],
+      "patternRefs": [
+        "skills/plotpickle-release-lock/references/system-health.md",
+        "skills/plotpickle-skin-v1/SKILL.md",
+        "skills/plotpickle-studio/references/native-studio-v3.md",
+        "skills/plotpickle-studio-design/references/loaded-story-design.md",
+        "web-components/native-studio/story-intake.mjs",
+        "web-components/native-studio/library-display-preferences.mjs",
+        "web-components/native-studio/studio-design-overlay.mjs",
+        "web-components/native-studio/integrated-learn-overlay.mjs",
+        "web-components/native-studio/learn-action.mjs",
+        "web-components/native-studio/knowledge-retrieval.mjs",
+        "web-components/native-studio/control-shell.mjs",
+        "web-components/native-studio/persistent-navigation.mjs",
+        "web-components/native-studio/control-graph.mjs",
+        "web-components/native-studio/screenplay-scoreboard.mjs",
+        "web-components/native-studio/screenplay-scoreboard-data.mjs",
+        "web-components/native-studio/native-sound-handoff.mjs",
+        "scripts/stage_chatgpt_sound_252.py",
+        "web-components/native-studio/knowledge-data.mjs",
+        "skills/plotpickle-creative/references/overnight-benchmark-2026-12-30.md",
+        "scripts/test_overnight_benchmark_20261230.mjs",
+        "web-components/native-studio/isolated-workspace-panel.mjs",
+        "web-components/native-studio/isolated-workspace-record.mjs",
+        "web-components/native-studio/wardrobe-native-overlay.mjs",
+        "scripts/test_workspace_gallery_322325_browser.py",
+        "web-components/native-studio/separate-voice-auditions.mjs",
+        "docs/developer-briefs/character-voice-casting-330.md",
+        "scripts/test_voice_330_browser.py",
+        "web-components/native-studio/storymap.mjs",
+        "config/surface-navigation.v2.json",
+        "docs/developer-briefs/casting-voices-332.md",
+        "scripts/test_navigation_332_browser.py",
+        "scripts/test_host_31130.mjs",
+        "docs/developer-briefs/outline-bible-335.md",
+        "scripts/test_outline_bible_335_browser.py",
+        "scripts/test_host_31131.mjs",
+        ".github/workflows/plotpickle-studio-download.yml",
+        "docs/developer-briefs/oversight-labels-337.md",
+        "scripts/test_oversight_labels_337_browser.py",
+        "scripts/test_host_31132.mjs",
+        "docs/behavioral-design-storytelling-reference.md",
+        "skills/plotpickle-creative/references/behavioral-design-storytelling-reference.md",
+        "scripts/test_workspace_navigation_339_browser.py",
+        "scripts/test_host_31133.mjs",
+        "web-components/native-studio/knowledge-retrieval.mjs",
+        "web-components/native-studio/control-graph.mjs",
+        "docs/persuasion-and-dramatic-dialogue-reference.md",
+        "scripts/test_host_31134.mjs",
+        "skills/plotpickle-creative/references/overnight-benchmark-2026-12-31.md",
+        "web-components/native-studio/benchmark100-343.test.mjs",
+        "scripts/test_host_31135.mjs",
+        "docs/developer-briefs/editorial-attention-348.md",
+        "docs/editorial-attention-reference.md",
+        "scripts/test_editorial_attention_348_browser.py",
+        "web-components/native-studio/editorial-attention-348.test.mjs",
+        "scripts/test_host_31136.mjs"
+      ],
+      "inventionRefs": [],
+      "patentFilingRefs": [],
+      "version": "3.1.36",
+      "state": "LOCKED",
+      "checks": {
+        "unit": true,
+        "integration": true,
+        "preservation": true
+      },
+      "sourceFingerprint": "cad0399a2e1a2dd5e3eb4163377186154c0b16dc5046a4b31ee095b75dee29fe",
+      "testedPanelSha256": "06ea06db81596691425a0dbc5f51452e9bd46e3a37f30bf41df8a8a87a08b9e8",
+      "change": "#348 original editorial attention and expressive cut decision reference, existing Learn #97 and source-pinned contextual graph; Elara, Creative and Editor coaching. Six gaps refined; original 20 PickleCut decisions, 100 studies, 116 lessons, 17 topics, 51 skills, 35 concepts, 24 books and 340 catalogue records preserved. No rendering or new provider.",
+      "ownerReleaseApproval": true,
+      "rollbackRef": "Immutable v3.1.35-preview.1 exact four public assets verified against previous current release; source 83b75265361f8a01c5677a4a0ded1245b9288185; prior production Site and private plugin remain untouched by candidate. Stable 3.0.0 unchanged.",
+      "deploymentVerified": false,
+      "evidence": "Owner approved #348 after 185/185 source native tests; exact tested successor e161cee6e9875827bc9491d497802b8968b5dd4d; corrected exact source-link verification 186/186 native tests, 15/15 actual fictional hosted Worker tests, original packaged synthetic media and segment checks, 15 curriculum/graph sync checks and browser 360/768/1200 pass incl source link, no writes, source and legacy fence preserved. 100-study/score/archive and existing 20 PickleCut decisions unchanged. Original independent reference pin 7c0727ae35320faf0aa2da863009e8dc44ecfe57. Actual signed-in production/install, public distribution and independent account not yet verified.",
+      "acceptance": {
+        "browser": {
+          "status": "Unverified",
+          "expected": "Actual 3.1.36 native browser exact optional source link and original navigation."
+        },
+        "desktop": {
+          "status": "Unverified",
+          "expected": "Signed-in desktop native Studio and installed plugin expose same version and navigation."
+        },
+        "mobile": {
+          "status": "Unverified",
+          "expected": "Responsive workspace and actual physical client acceptance independent."
+        },
+        "learn": {
+          "status": "Unverified",
+          "expected": "One source-pinned optional editorial context and existing Learn #97; 100 original scores, 116 lessons, 17 topics, 51 skills, 35 concepts and twenty canonical PickleCut decisions preserved."
+        },
+        "distribution": {
+          "status": "Unverified",
+          "expected": "Exact tested source PR, immutable four assets, workflow checks, README, marketing site and installed plugin."
+        },
+        "identity": {
+          "status": "Unverified",
+          "expected": "Same app and audience; original projects and approved audition media unchanged, source and recovery fence preserved."
+        }
+      },
+      "recordDigest": "da9aacad7e3ffb27964388679b21db3857e4f47086e6419330d93fccb5533fc9"
     }
   ]
 }
