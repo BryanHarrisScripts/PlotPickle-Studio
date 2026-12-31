@@ -1,6 +1,6 @@
 // Runs inside the existing authenticated native panel; selects an exact separate
 // workspace locally. No unscoped legacy read/write calls are made by this controller.
-export function installSeparateWorkspace(api,sections,mapFactory,books,castingDraft,proposalFactory,mountOpeningReview){
+export function installSeparateWorkspace(api,sections,mapFactory,books,castingDraft,proposalFactory,mountOpeningReview,mountEditorTimeline){
  const $=id=>document.getElementById(id);
  const el=(tag,text)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;return n};
  const button=(t,fn)=>{const b=el('button',t);b.type='button';b.onclick=fn;return b};
@@ -405,8 +405,8 @@ r.onsubmit=async e=>{e.preventDefault();const m=e.submitter.value;if(f.disabled|
 loadProduction().then(d=>{if(!r.isConnected||!d)return;offer({...d,initialEditorReady:true});collapse();}).catch(e=>msg.textContent=e.message);
 }
  function separateSourcePlan(root,editor=false){
-  const card=el('section');card.className='card';card.dataset.ppSeparatePlanning='true';
-  card.append(el('h2',editor?'Editor · planned picture':'Original source planning - read-only'));
+  const card=el('section');card.className=editor?'card pe-card':'card';card.dataset.ppSeparatePlanning='true';
+  if(!editor)card.append(el('h2','Original source planning - read-only'));
   root.append(card);
   try{
    const w=selected.workspace,p=sourcePin(),source=w?.source,t=w?.timeline,lanes=['video','dialogue','action','foley','ambience','music'];
@@ -422,15 +422,14 @@ loadProduction().then(d=>{if(!r.isConnected||!d)return;offer({...d,initialEditor
    }
    const mapped=lines.filter(x=>x.block!==null&&x.mini!==null).length;
    const script=selected.creative.sections.Screenplay;
-   card.append(el('p',lines.length+' verified original passages; '+mapped+' mapped, '+(lines.length-mapped)+' unmapped. No new shot mapping is created.'));
-   card.append(el('p',script.content?'Screenplay '+script.revision+' ('+script.status+').':'No working screenplay.'));
+   const sourceInfo=el('div');sourceInfo.append(el('p',lines.length+' verified original passages; '+mapped+' mapped, '+(lines.length-mapped)+' unmapped. No new shot mapping is created.'),el('p',script.content?'Screenplay '+script.revision+' ('+script.status+').':'No working screenplay.'));
    if(editor){
     if(t?.fps!==24||!Array.isArray(w.shots)||w.shots.length!==0||!lanes.every(l=>t.tracks?.[l]===0&&Array.isArray(w.clips?.[l])&&w.clips[l].length===0)||t.attachedRender!==null)throw Error('Timeline not qualified');
-    const list=el('ul');list.dataset.ppEmptyTimeline='true';
-    for(const name of lanes)list.append(el('li',name[0].toUpperCase()+name.slice(1)+' - 0 verified clips'));
-    const note=el('p','Reopening accepted production timeline. No render is measured.');card.append(note,list,button('Open Storyboard',()=>show('StoryMap')));const updatePicture=d=>{if(!list.isConnected)return;if(!d){note.textContent='No accepted production picture. No film duration measured.';return;}const rows=d.production.inventory.filter(x=>x.frames!==null);list.replaceChildren(...lanes.map(n=>el('li',n[0].toUpperCase()+n.slice(1)+' - '+(n==='video'?rows.length:0)+' verified planned clips')));note.textContent=d.production.totalFrames+' planned frames · '+(d.production.totalFrames/24).toFixed(2)+' seconds at 24 fps. No render.';card.querySelector('[data-pp-picture-clips]')?.remove();const timeline=el('details');timeline.dataset.ppPictureClips='';timeline.append(el('summary','Planned picture clips ('+rows.length+')'));for(const x of rows){const row=button('B'+x.block+' / MB'+x.miniBlock+' / S'+x.shot+' · '+x.startFrame+'–'+(x.startFrame+x.frames)+'f',()=>{mapScope={block:x.block,miniBlock:x.miniBlock,shot:x.shot};openSelectedStill=true;show('Editor');});timeline.append(row);}list.after(timeline);mark();};loadProduction().then(updatePicture).catch(e=>{if(list.isConnected)note.textContent='Production evidence unavailable: '+e.message;});
-    separateProductionSource(card,script,updatePicture);
-   }
+    const view=el('div'),workshop=el('details'),body=el('div'),note=el('p','Reopening accepted production timeline.');card.append(view,note,workshop);workshop.append(el('summary','Storyboard stills and source acceptance'),body);body.append(sourceInfo);workshop.open=openSelectedStill;
+    const updatePicture=mountEditorTimeline(view,{call,block:mapScope.block,mini:mapScope.miniBlock,shot:mapScope.shot,review:x=>{mapScope={block:x.block,miniBlock:x.miniBlock,shot:x.shot};openSelectedStill=true;show('Editor');}});
+    updatePicture(null);const update=d=>{if(!view.isConnected)return;if(!d)workshop.open=true;note.textContent=d?'':'No accepted production picture. No film duration measured.';updatePicture(d);mark();};
+    loadProduction().then(update).catch(e=>{if(view.isConnected)note.textContent='Production evidence unavailable: '+e.message;});separateProductionSource(body,script,update);
+   }else card.append(sourceInfo);
    const sceneGroups=[];let group=null;
    for(const x of passages){
     const heading=x.type==='scene-heading';
@@ -454,6 +453,7 @@ loadProduction().then(d=>{if(!r.isConnected||!d)return;offer({...d,initialEditor
   const banner=el('p','Independent new-story workspace · Original screenplay unchanged · Workspace revision '+selected.creative.revision);
   const state=el('p',status);state.dataset.separateStatus='';state.setAttribute('role','status');
   head.append(headline,banner,...(!route.startsWith('Control')?[statusIndicator(route)]:[]),state,button('Refresh saved workspace',refresh),button('Return to Library',()=>api.library()),button('Leave separate story',()=>{clear();api.library()}));
+  if(route==='Editor'){head.className='pe-head';headline.textContent='Editor';const tools=el('details');tools.append(el('summary','Workspace and source details'),banner,state,...Array.from(head.querySelectorAll('button')));head.replaceChildren(el('small','WORKSPACE / EDIT'),headline,button('Open Storyboard',()=>show('StoryMap')),el('strong',selected.story.title+' · Draft picture'),tools);}
   const root=el('section');screen.replaceChildren(head,root);
   if(route==='StoryMap'){
    map=mapFactory(books,{current:snapshot,select:mapSelect,render,lesson});root.innerHTML=map.render(snapshot(),mapScope);map.mount(root,snapshot(),mapScope);root.prepend(button("Review storyboard stills",()=>{openSelectedStill=true;show("Editor")}));if(approved(selected.creative.sections.Screenplay)&&productionCache?.key!==productionKey()){loadProduction().then(()=>{if(root.isConnected&&route==='StoryMap'){render();mark();}}).catch(e=>{if(root.isConnected)root.prepend(el('p','Production evidence unavailable: '+e.message));});}const reviews=el('section');reviews.className='card';const pending=sections.filter(n=>sectionState(n).color==='yellow');const blocked=sections.filter(n=>sectionState(n).color==='red');if(pending.length){reviews.append(el('h2','Ready for review'));for(const n of pending){const item=button(displaySection(n)+' · revision '+selected.creative.sections[n].revision,()=>{show(n);const card=screen.querySelector('[data-pp-review-card]');if(card){if(card.parentElement.tagName==='DETAILS')card.parentElement.open=true;card.querySelector('h2')?.focus();}});item.title=sectionState(n).label;reviews.append(item);}}if(blocked.length){const more=el('details');more.append(el('summary','Needs work ('+blocked.length+')'));for(const n of blocked)more.append(button(displaySection(n)+' · '+sectionState(n).label,()=>show(n)));reviews.append(more);}if(pending.length||blocked.length)root.prepend(reviews);
@@ -466,7 +466,7 @@ loadProduction().then(d=>{if(!r.isConnected||!d)return;offer({...d,initialEditor
   }else if(sections.includes(route)){
    const s=selected.creative.sections[route];root.append(el('p','Section revision '+s.revision));if(['Story','Structure','Treatment','Screenplay'].includes(route))sourceBoard(root,route);if(route==='Storyboard')separateSourcePlan(root);reviewSnapshot(root,s);formSection(root,route,s);
   }else if(route==='Editor'){
-   separateSourcePlan(root,true);
+   separateSourcePlan(root,true);if(matchMedia('(max-width:640px)').matches&&$('toggle')?.getAttribute('aria-expanded')==='true')$('toggle').click();
   }else if(['ScratchVoices','Voices'].includes(route)){
    const casting=route==='ScratchVoices',profiles=selected.creative.sections.Characters.content?.profiles??[];
    if(!profiles.length){root.append(el('p','Save character profiles first.'),button('Open Characters',()=>show('Characters')));return;}

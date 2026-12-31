@@ -96,3 +96,14 @@ test('#348 mounted graph resolves only the exact immutable optional source link'
  const a=descendants(root).find(x=>x.href?.endsWith('/docs/editorial-attention-reference.md'));
  assert.equal(a?.href,'https://github.com/BryanHarrisScripts/PlotPickle-Studio/blob/7c0727ae35320faf0aa2da863009e8dc44ecfe57/docs/editorial-attention-reference.md');
 });
+
+test('3.1.49 prefix dictionary compaction preserves every existing Graph field and legacy decode',()=>{
+ const projected=controlGraphProjection(graph),packed=packControlGraph(projected);
+ assert.equal(packed.prefixes,true);let previous='';
+ const plain=packed.dict.map(v=>{if(Array.isArray(v))v=previous.slice(0,v[0])+v[1];if(typeof v==='string')previous=v;return v;});
+ assert.ok(JSON.stringify(plain).length-JSON.stringify(packed.dict).length>15000);
+ const canonical=v=>JSON.parse(JSON.stringify(v));
+ assert.deepEqual(canonical(unpackControlGraph(packed)),canonical(projected));
+ assert.deepEqual(canonical(unpackControlGraph({...packed,prefixes:false,dict:plain})),canonical(projected));
+ assert.throws(()=>unpackControlGraph({...packed,dict:[[999999,'x'],...packed.dict.slice(1)]}),/Malformed graph prefix/);
+});
