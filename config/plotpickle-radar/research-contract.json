@@ -137,7 +137,131 @@
       "evidenceLimit": "Preliminary documented concept, teaching, method and example signals; no runtime, dependency or adoption attestation.",
       "licenceGate": "known OSS signal; human review before reuse"
     },
-    "historyPolicy": "permanent-oss-identity-before-enrichment-selection-publication"
+    "historyPolicy": "permanent-oss-identity-before-enrichment-selection-publication",
+    "priorityResearch": {
+      "maxFindings": 3,
+      "scope": "Research-only gap review, separate from diagnostic discoveries; no padding or adoption.",
+      "excludeMetadataPhrases": [
+        "music generator",
+        "music generation",
+      "music synthesis",
+      "music model",
+      "ai music",
+      "text to speech model",
+      "tts model",
+      "tts generator",
+      "speech generator",
+      "voice generator",
+      "speech generation model",
+      "audio generation model",
+        "text to music",
+        "voice cloning",
+        "voice clone",
+        "tts engine",
+        "text to speech generator",
+        "voice synthesis model",
+        "speech synthesis model",
+        "paid api",
+        "suno",
+        "elevenlabs",
+        "comfyui",
+        "replicate api"
+      ],
+      "gaps": [
+        {
+          "id": "story",
+          "issue": "#250 / #251",
+          "label": "Story craft, dialogue and reader critique",
+          "phrases": [
+            "dialogue subtext",
+            "listener agency",
+            "dramatic dialogue",
+            "independent reader critique",
+            "blind reader feedback",
+            "screenplay case study",
+            "screenplay critique",
+            "dialogue analysis"
+          ],
+          "coverage": "100 original studies; 116 lessons; sixteen simulated reader lenses; optional persuasion and dialogue guidance.",
+          "potential": "Could add a specific contrasting scene or reader-evaluation method; compare before calling it new.",
+          "experiment": "Read the method, then blind-review two original Radio WFIN scene alternatives on intention, resistance, turn and consequence."
+        },
+        {
+          "id": "continuity",
+          "issue": "#251",
+          "label": "Continuity and coherent long-film qualification",
+          "phrases": [
+            "continuity checking",
+            "shot continuity",
+            "character continuity",
+            "scene continuity",
+            "timeline continuity",
+            "long form film",
+            "sequence continuity",
+            "frame accurate editing"
+          ],
+          "coverage": "Storyboard, reference locks, shot verification and editor; 30-minute coherence qualification remains open.",
+          "potential": "Could expose an end-to-end continuity or timeline defect beyond isolated clips.",
+          "experiment": "Use a two-scene fictional sequence; compare identity, wardrobe, action, time and source-locked edits without rendering the full film."
+        },
+        {
+          "id": "sound",
+          "issue": "#315 / #323",
+          "label": "Native OpenAI Sound quality and casting",
+          "phrases": [
+            "dialogue transcription alignment",
+            "word error rate",
+            "speech alignment",
+            "speaker consistency",
+            "voice consistency",
+            "audio synchronization",
+            "audio video sync",
+            "audio export validation",
+            "audio fidelity"
+          ],
+          "coverage": "ChatGPT Sound-only approved audition attachment and playback; exact dialogue, speaker continuity, sync and export still require QA.",
+          "potential": "Could provide a provider-neutral measurement or validation method, not a new generator.",
+          "experiment": "Use a synthetic transcript plus existing approved Sound fixture: check exact words, speaker identity, frame alignment and exported audio, never replace the voice."
+        },
+        {
+          "id": "design",
+          "issue": "#322",
+          "label": "Real design/media binding",
+          "phrases": [
+            "asset binding",
+            "media provenance",
+            "asset versioning",
+            "image asset linking",
+            "reference image management",
+            "character reference consistency"
+          ],
+          "coverage": "Design gallery shell and verified image attachment; actual cast/style/wardrobe/world binding remains to be completed.",
+          "potential": "Could improve source-to-gallery association or missing-reference diagnostics.",
+          "experiment": "With fictional portraits, verify correct character association, reload and mismatched-file rejection; no real project mutation."
+        },
+        {
+          "id": "direct",
+          "issue": "#325",
+          "label": "Direct Elara editing workflow",
+          "phrases": [
+            "editable structured output",
+            "structured field population",
+            "human reviewed draft",
+            "human in the loop editing",
+            "schema validated editing",
+            "reviewable draft",
+            "draft approval workflow"
+          ],
+          "coverage": "Source-scoped unsent Ask Elara prompts and explicit Save; direct response-to-field workflow remains open.",
+          "potential": "Could remove a manual transfer while retaining creator review and original fields.",
+          "experiment": "Fictional one-field draft with explicit review and save; reject an unrelated field and preserve earlier source."
+        }
+      ],
+      "parked": {
+        "issue": "#292",
+        "condition": "Interrupted save only if an actual workflow demonstrates need; legacy migration and speculative recovery remain parked."
+      }
+    }
   },
   "policy": {
     "unknownRights": "reference-only",
