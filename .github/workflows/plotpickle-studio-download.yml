@@ -21,14 +21,14 @@ on:
       - 'v*.*.*'
   workflow_dispatch:
     inputs:
-      verify_preview_308:
-        description: Verify the original 3.0.8 developer preview source and public download bytes
-        type: boolean
-        default: false
-      verify_preview_31111:
-        description: Verify the immutable 3.1.11 developer preview and all four public assets
-        type: boolean
-        default: false
+      verify_legacy_preview:
+        description: Verify either historical immutable developer preview and public download bytes
+        type: choice
+        default: none
+        options:
+          - none
+          - v3.0.8-preview.1
+          - v3.1.11-preview.1
       verify_preview_31112:
         description: Verify the immutable 3.1.12 developer preview and all four public assets
         type: boolean
@@ -135,7 +135,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ inputs.verify_preview_31135 && 'v3.1.35-preview.1' || inputs.verify_preview_31134 && 'v3.1.34-preview.1' || inputs.verify_preview_31133 && 'v3.1.33-preview.1' || inputs.verify_preview_31132 && 'v3.1.32-preview.1' || inputs.verify_preview_31131 && 'v3.1.31-preview.1' || inputs.verify_preview_31130 && 'v3.1.30-preview.1' || inputs.verify_preview_31129 && 'v3.1.29-preview.1' || inputs.verify_preview_31128 && 'v3.1.28-preview.1' || inputs.verify_preview_31127 && 'v3.1.27-preview.1' || inputs.verify_preview_31126 && 'v3.1.26-preview.1' || inputs.verify_preview_31125 && 'v3.1.25-preview.1' || inputs.verify_preview_31124 && 'v3.1.24-preview.1' || inputs.verify_preview_31123 && 'v3.1.23-preview.1' || inputs.verify_preview_31122 && 'v3.1.22-preview.1' || inputs.verify_preview_31121 && 'v3.1.21-preview.1' || inputs.verify_preview_31120 && 'v3.1.20-preview.1' || inputs.verify_preview_31119 && 'v3.1.19-preview.1' || inputs.verify_preview_31118 && 'v3.1.18-preview.1' || inputs.verify_preview_31117 && 'v3.1.17-preview.1' || inputs.verify_preview_31116 && 'v3.1.16-preview.1' || inputs.verify_preview_31115 && 'v3.1.15-preview.1' || inputs.verify_preview_31114 && 'v3.1.14-preview.1' || inputs.verify_preview_31113 && 'v3.1.13-preview.1' || inputs.verify_preview_31112 && 'v3.1.12-preview.1' || inputs.verify_preview_31111 && 'v3.1.11-preview.1' || inputs.verify_preview_308 && 'v3.0.8-preview.1' || github.sha }}
+          ref: ${{ inputs.verify_preview_31135 && 'v3.1.35-preview.1' || inputs.verify_preview_31134 && 'v3.1.34-preview.1' || inputs.verify_preview_31133 && 'v3.1.33-preview.1' || inputs.verify_preview_31132 && 'v3.1.32-preview.1' || inputs.verify_preview_31131 && 'v3.1.31-preview.1' || inputs.verify_preview_31130 && 'v3.1.30-preview.1' || inputs.verify_preview_31129 && 'v3.1.29-preview.1' || inputs.verify_preview_31128 && 'v3.1.28-preview.1' || inputs.verify_preview_31127 && 'v3.1.27-preview.1' || inputs.verify_preview_31126 && 'v3.1.26-preview.1' || inputs.verify_preview_31125 && 'v3.1.25-preview.1' || inputs.verify_preview_31124 && 'v3.1.24-preview.1' || inputs.verify_preview_31123 && 'v3.1.23-preview.1' || inputs.verify_preview_31122 && 'v3.1.22-preview.1' || inputs.verify_preview_31121 && 'v3.1.21-preview.1' || inputs.verify_preview_31120 && 'v3.1.20-preview.1' || inputs.verify_preview_31119 && 'v3.1.19-preview.1' || inputs.verify_preview_31118 && 'v3.1.18-preview.1' || inputs.verify_preview_31117 && 'v3.1.17-preview.1' || inputs.verify_preview_31116 && 'v3.1.16-preview.1' || inputs.verify_preview_31115 && 'v3.1.15-preview.1' || inputs.verify_preview_31114 && 'v3.1.14-preview.1' || inputs.verify_preview_31113 && 'v3.1.13-preview.1' || inputs.verify_preview_31112 && 'v3.1.12-preview.1' || (inputs.verify_legacy_preview == 'v3.1.11-preview.1') && 'v3.1.11-preview.1' || (inputs.verify_legacy_preview == 'v3.0.8-preview.1') && 'v3.0.8-preview.1' || github.sha }}
           fetch-depth: 64
           persist-credentials: false
       - name: Test the complete embedded curriculum
@@ -148,7 +148,7 @@ jobs:
         run: |
           python3 skills/plotpickle-release-lock/scripts/release_lock.py validate
           node --test scripts/screenplay-intelligence/*.test.mjs
-          if [[ "$GITHUB_REF_TYPE" != "tag" && "${{ inputs.verify_preview_308 }}" != "true" && "${{ inputs.verify_preview_31111 }}" != "true" && "${{ inputs.verify_preview_31112 }}" != "true" && "${{ inputs.verify_preview_31113 }}" != "true" && "${{ inputs.verify_preview_31114 }}" != "true" && "${{ inputs.verify_preview_31133 }}" != "true" && "${{ inputs.verify_preview_31132 }}" != "true" && "${{ inputs.verify_preview_31131 }}" != "true" && "${{ inputs.verify_preview_31130 }}" != "true" && "${{ inputs.verify_preview_31129 }}" != "true" && "${{ inputs.verify_preview_31128 }}" != "true" && "${{ inputs.verify_preview_31127 }}" != "true" && "${{ inputs.verify_preview_31126 }}" != "true" && "${{ inputs.verify_preview_31125 }}" != "true" && "${{ inputs.verify_preview_31124 }}" != "true" && "${{ inputs.verify_preview_31123 }}" != "true" && "${{ inputs.verify_preview_31122 }}" != "true" && "${{ inputs.verify_preview_31121 }}" != "true" && "${{ inputs.verify_preview_31120 }}" != "true" && "${{ inputs.verify_preview_31119 }}" != "true" && "${{ inputs.verify_preview_31118 }}" != "true" && "${{ inputs.verify_preview_31117 }}" != "true" && "${{ inputs.verify_preview_31116 }}" != "true" && "${{ inputs.verify_preview_31115 }}" != "true" ]] && [[ -f skills/plotpickle-creative/data/educational-screenplay-inventory.v1.json ]]; then
+          if [[ "$GITHUB_REF_TYPE" != "tag" && "${{ (inputs.verify_legacy_preview == 'v3.0.8-preview.1') }}" != "true" && "${{ (inputs.verify_legacy_preview == 'v3.1.11-preview.1') }}" != "true" && "${{ inputs.verify_preview_31112 }}" != "true" && "${{ inputs.verify_preview_31113 }}" != "true" && "${{ inputs.verify_preview_31114 }}" != "true" && "${{ inputs.verify_preview_31133 }}" != "true" && "${{ inputs.verify_preview_31132 }}" != "true" && "${{ inputs.verify_preview_31131 }}" != "true" && "${{ inputs.verify_preview_31130 }}" != "true" && "${{ inputs.verify_preview_31129 }}" != "true" && "${{ inputs.verify_preview_31128 }}" != "true" && "${{ inputs.verify_preview_31127 }}" != "true" && "${{ inputs.verify_preview_31126 }}" != "true" && "${{ inputs.verify_preview_31125 }}" != "true" && "${{ inputs.verify_preview_31124 }}" != "true" && "${{ inputs.verify_preview_31123 }}" != "true" && "${{ inputs.verify_preview_31122 }}" != "true" && "${{ inputs.verify_preview_31121 }}" != "true" && "${{ inputs.verify_preview_31120 }}" != "true" && "${{ inputs.verify_preview_31119 }}" != "true" && "${{ inputs.verify_preview_31118 }}" != "true" && "${{ inputs.verify_preview_31117 }}" != "true" && "${{ inputs.verify_preview_31116 }}" != "true" && "${{ inputs.verify_preview_31115 }}" != "true" ]] && [[ -f skills/plotpickle-creative/data/educational-screenplay-inventory.v1.json ]]; then
             index=skills/plotpickle-creative/data/educational-screenplay-inventory.v1.json
             pin=$(node -p "require('./$index').revision")
             staged=education/screenplay-inventory.v1.json
@@ -176,10 +176,10 @@ jobs:
             fi
           fi
       - name: Verify immutable 3.1.11 preview download
-        if: ${{ inputs.verify_preview_31111 || (github.ref_type == 'tag' && github.ref_name == 'v3.1.11-preview.1') }}
+        if: ${{ (inputs.verify_legacy_preview == 'v3.1.11-preview.1') || (github.ref_type == 'tag' && github.ref_name == 'v3.1.11-preview.1') }}
         run: |
           set -euo pipefail
-          test "${{ inputs.verify_preview_308 }}" != "true"
+          test "${{ (inputs.verify_legacy_preview == 'v3.0.8-preview.1') }}" != "true"
           # Verify the exact published preview without changing the release tag,
           # its assets, or the stable manifest-version guard.
           test "$(git rev-parse HEAD)" = "4a12a95e5fcd3859bc61ec8635606cd37588849c"
@@ -215,7 +215,7 @@ jobs:
         if: ${{ inputs.verify_preview_31112 || (github.ref_type == 'tag' && github.ref_name == 'v3.1.12-preview.1') }}
         run: |
           set -euo pipefail
-          test "${{ inputs.verify_preview_308 }}" != "true"
+          test "${{ (inputs.verify_legacy_preview == 'v3.0.8-preview.1') }}" != "true"
           # Verify the exact published preview without changing the release tag,
           # its assets, or the stable manifest-version guard.
           tag_ref="$(git ls-remote origin 'refs/tags/v3.1.12-preview.1' 'refs/tags/v3.1.12-preview.1^{}')"
@@ -254,7 +254,7 @@ jobs:
         if: ${{ inputs.verify_preview_31113 || (github.ref_type == 'tag' && github.ref_name == 'v3.1.13-preview.1') }}
         run: |
           set -euo pipefail
-          test "${{ inputs.verify_preview_308 }}" != "true"
+          test "${{ (inputs.verify_legacy_preview == 'v3.0.8-preview.1') }}" != "true"
           # Verify the exact published preview without changing the release tag,
           # its assets, or the stable manifest-version guard.
           tag_ref="$(git ls-remote origin 'refs/tags/v3.1.13-preview.1' 'refs/tags/v3.1.13-preview.1^{}')"
@@ -293,7 +293,7 @@ jobs:
         if: ${{ inputs.verify_preview_31114 || (github.ref_type == 'tag' && github.ref_name == 'v3.1.14-preview.1') }}
         run: |
           set -euo pipefail
-          test "${{ inputs.verify_preview_308 }}" != "true"
+          test "${{ (inputs.verify_legacy_preview == 'v3.0.8-preview.1') }}" != "true"
           # Verify the exact published preview without changing the release tag,
           # its assets, or the stable manifest-version guard.
           tag_ref="$(git ls-remote origin 'refs/tags/v3.1.14-preview.1' 'refs/tags/v3.1.14-preview.1^{}')"
@@ -693,7 +693,7 @@ jobs:
         if: ${{ inputs.verify_preview_31116 || (github.ref_type == 'tag' && github.ref_name == 'v3.1.16-preview.1') }}
         run: |
           set -euo pipefail
-          test "${{ inputs.verify_preview_308 }}" != "true"
+          test "${{ (inputs.verify_legacy_preview == 'v3.0.8-preview.1') }}" != "true"
           # Verify the exact published preview without changing the release tag,
           # its assets, or the stable manifest-version guard.
           tag_ref="$(git ls-remote origin 'refs/tags/v3.1.16-preview.1' 'refs/tags/v3.1.16-preview.1^{}')"
@@ -732,7 +732,7 @@ jobs:
         if: ${{ inputs.verify_preview_31115 || (github.ref_type == 'tag' && github.ref_name == 'v3.1.15-preview.1') }}
         run: |
           set -euo pipefail
-          test "${{ inputs.verify_preview_308 }}" != "true"
+          test "${{ (inputs.verify_legacy_preview == 'v3.0.8-preview.1') }}" != "true"
           # Verify the exact published preview without changing the release tag,
           # its assets, or the stable manifest-version guard.
           tag_ref="$(git ls-remote origin 'refs/tags/v3.1.15-preview.1' 'refs/tags/v3.1.15-preview.1^{}')"
@@ -768,9 +768,9 @@ jobs:
           print('3.1.15 immutable preview: four public digests and all three ZIP member-fingerprint checks passed.')
           PY
       - name: Verify the connection and build the ZIP
-        if: ${{ !inputs.verify_preview_31135 && !(github.ref_type == 'tag' && github.ref_name == 'v3.1.35-preview.1') && !inputs.verify_preview_31134 && !(github.ref_type == 'tag' && github.ref_name == 'v3.1.34-preview.1') && !inputs.verify_preview_31133 && !(github.ref_type == 'tag' && github.ref_name == 'v3.1.33-preview.1') && !inputs.verify_preview_31132 && !(github.ref_type == 'tag' && github.ref_name == 'v3.1.32-preview.1') && !inputs.verify_preview_31131 && !(github.ref_type == 'tag' && github.ref_name == 'v3.1.31-preview.1') && !inputs.verify_preview_31130 && !(github.ref_type == 'tag' && github.ref_name == 'v3.1.30-preview.1') && !inputs.verify_preview_31129 && !(github.ref_type == 'tag' && github.ref_name == 'v3.1.29-preview.1') && !inputs.verify_preview_31128 && !(github.ref_type == 'tag' && github.ref_name == 'v3.1.28-preview.1') && !inputs.verify_preview_31127 && !(github.ref_type == 'tag' && github.ref_name == 'v3.1.27-preview.1') && !inputs.verify_preview_31126 && !(github.ref_type == 'tag' && github.ref_name == 'v3.1.26-preview.1') && !inputs.verify_preview_31125 && !(github.ref_type == 'tag' && github.ref_name == 'v3.1.25-preview.1') && !inputs.verify_preview_31124 && !(github.ref_type == 'tag' && github.ref_name == 'v3.1.24-preview.1') && !inputs.verify_preview_31123 && !(github.ref_type == 'tag' && github.ref_name == 'v3.1.23-preview.1') && !inputs.verify_preview_31122 && !(github.ref_type == 'tag' && github.ref_name == 'v3.1.22-preview.1') && !inputs.verify_preview_31121 && !(github.ref_type == 'tag' && github.ref_name == 'v3.1.21-preview.1') && !inputs.verify_preview_31120 && !(github.ref_type == 'tag' && github.ref_name == 'v3.1.20-preview.1') && !inputs.verify_preview_31119 && !(github.ref_type == 'tag' && github.ref_name == 'v3.1.19-preview.1') && !inputs.verify_preview_31118 && !(github.ref_type == 'tag' && github.ref_name == 'v3.1.18-preview.1') && !inputs.verify_preview_31117 && !(github.ref_type == 'tag' && github.ref_name == 'v3.1.17-preview.1') && !inputs.verify_preview_31116 && !(github.ref_type == 'tag' && github.ref_name == 'v3.1.16-preview.1') && !inputs.verify_preview_31115 && !(github.ref_type == 'tag' && github.ref_name == 'v3.1.15-preview.1') && !inputs.verify_preview_31114 && !inputs.verify_preview_31113 && !inputs.verify_preview_31112 && !inputs.verify_preview_31111 && !(github.ref_type == 'tag' && (github.ref_name == 'v3.1.11-preview.1' || github.ref_name == 'v3.1.12-preview.1' || github.ref_name == 'v3.1.13-preview.1' || github.ref_name == 'v3.1.14-preview.1')) }}
+        if: ${{ !inputs.verify_preview_31135 && !(github.ref_type == 'tag' && github.ref_name == 'v3.1.35-preview.1') && !inputs.verify_preview_31134 && !(github.ref_type == 'tag' && github.ref_name == 'v3.1.34-preview.1') && !inputs.verify_preview_31133 && !(github.ref_type == 'tag' && github.ref_name == 'v3.1.33-preview.1') && !inputs.verify_preview_31132 && !(github.ref_type == 'tag' && github.ref_name == 'v3.1.32-preview.1') && !inputs.verify_preview_31131 && !(github.ref_type == 'tag' && github.ref_name == 'v3.1.31-preview.1') && !inputs.verify_preview_31130 && !(github.ref_type == 'tag' && github.ref_name == 'v3.1.30-preview.1') && !inputs.verify_preview_31129 && !(github.ref_type == 'tag' && github.ref_name == 'v3.1.29-preview.1') && !inputs.verify_preview_31128 && !(github.ref_type == 'tag' && github.ref_name == 'v3.1.28-preview.1') && !inputs.verify_preview_31127 && !(github.ref_type == 'tag' && github.ref_name == 'v3.1.27-preview.1') && !inputs.verify_preview_31126 && !(github.ref_type == 'tag' && github.ref_name == 'v3.1.26-preview.1') && !inputs.verify_preview_31125 && !(github.ref_type == 'tag' && github.ref_name == 'v3.1.25-preview.1') && !inputs.verify_preview_31124 && !(github.ref_type == 'tag' && github.ref_name == 'v3.1.24-preview.1') && !inputs.verify_preview_31123 && !(github.ref_type == 'tag' && github.ref_name == 'v3.1.23-preview.1') && !inputs.verify_preview_31122 && !(github.ref_type == 'tag' && github.ref_name == 'v3.1.22-preview.1') && !inputs.verify_preview_31121 && !(github.ref_type == 'tag' && github.ref_name == 'v3.1.21-preview.1') && !inputs.verify_preview_31120 && !(github.ref_type == 'tag' && github.ref_name == 'v3.1.20-preview.1') && !inputs.verify_preview_31119 && !(github.ref_type == 'tag' && github.ref_name == 'v3.1.19-preview.1') && !inputs.verify_preview_31118 && !(github.ref_type == 'tag' && github.ref_name == 'v3.1.18-preview.1') && !inputs.verify_preview_31117 && !(github.ref_type == 'tag' && github.ref_name == 'v3.1.17-preview.1') && !inputs.verify_preview_31116 && !(github.ref_type == 'tag' && github.ref_name == 'v3.1.16-preview.1') && !inputs.verify_preview_31115 && !(github.ref_type == 'tag' && github.ref_name == 'v3.1.15-preview.1') && !inputs.verify_preview_31114 && !inputs.verify_preview_31113 && !inputs.verify_preview_31112 && (inputs.verify_legacy_preview != 'v3.1.11-preview.1') && !(github.ref_type == 'tag' && (github.ref_name == 'v3.1.11-preview.1' || github.ref_name == 'v3.1.12-preview.1' || github.ref_name == 'v3.1.13-preview.1' || github.ref_name == 'v3.1.14-preview.1')) }}
         run: |
-          if [[ "${{ inputs.verify_preview_308 }}" == "true" || ( "$GITHUB_REF_TYPE" == "tag" && "$GITHUB_REF_NAME" == "v3.0.8-preview.1" ) ]]; then
+          if [[ "${{ (inputs.verify_legacy_preview == 'v3.0.8-preview.1') }}" == "true" || ( "$GITHUB_REF_TYPE" == "tag" && "$GITHUB_REF_NAME" == "v3.0.8-preview.1" ) ]]; then
             # Explicit historical preview only. Do not rewrite the release tag or
             # loosen the stable version guard. Rebuild portable ZIP from the tag.
             test "$(git rev-parse HEAD)" = "68536bc70440f9342a899765f12b13ced0a565b3"
