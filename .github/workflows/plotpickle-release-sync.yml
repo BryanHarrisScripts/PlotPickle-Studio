@@ -24,6 +24,7 @@ jobs:
           persist-credentials: false
       - name: Test release validation and the compact release ledger
         run: |
+          node --test web-components/native-studio/native-registration.test.mjs
           python3 scripts/test_surface_navigation.py
           python3 scripts/test_verify_release_sync.py
           python3 scripts/test_optional_plugin_status.py

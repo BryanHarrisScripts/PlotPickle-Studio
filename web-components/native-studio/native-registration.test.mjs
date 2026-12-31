@@ -71,10 +71,20 @@ test('discovery supplies both server identities and preserves unrelated capabili
 
 import panel from './native-panel.mjs';
 import {STUDIO_RELEASE} from './release.mjs';
-test('Permanent server brand, versioned launchers and internal Studio release agree',()=>{
+test('Launch names stay fixed while the panel and resources follow the release',()=>{
   const title='PlotPickle Studio '+STUDIO_RELEASE;
   assert.equal(registerNativeServer({},'initialize').serverInfo.title,'PlotPickle Studio');
-  for (const tool of [chatTool,globalTool]) assert.equal(tool.title,title);
+  assert.equal(registerNativeServer({},'initialize').serverInfo.version, STUDIO_RELEASE);
+  const resources=registerNativeResources([],env);
+  // The immutable 3.1.37 kit predates the hosted fix. Every later kit must ship it.
+  const expectedLaunchName=STUDIO_RELEASE==='3.1.37'?title:'PlotPickle Studio';
+  for (const tool of [chatTool,globalTool]) {
+    assert.equal(tool.title,expectedLaunchName,'Run node scripts/apply-stable-launch-name.mjs before staging the next release');
+    assert.equal(registerNativeTool({name:tool.name,title:'Old launch name'}).title,tool.title);
+    const uri=tool._meta.ui.resourceUri;
+    assert.ok(uri.endsWith('v'+STUDIO_RELEASE+'.html'));
+    assert.equal(resources.find(item=>item.uri===uri)?.name,title+(tool===globalTool?' Home':''));
+  }
   for (const html of ['<title>'+title+'</title>',
       '<section class="home-hero"><div class="kicker studio-version">'+title+'</div>',
       '<div class="kicker studio-version">Studio '+STUDIO_RELEASE+'</div>',
