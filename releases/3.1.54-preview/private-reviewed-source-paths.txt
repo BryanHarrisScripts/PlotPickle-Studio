@@ -1,0 +1,12 @@
+plugin.json
+.codex-plugin/plugin.json
+skills/plotpickle-editor/references/continue-film.md
+web-components/native-studio/native-launch.mjs
+web-components/native-studio/native-panel.mjs
+web-components/native-studio/native-registration.mjs
+web-components/native-studio/release.mjs
+web-components/native-studio/separate-opening-surface.mjs
+web-components/native-studio/separate-production-opening.mjs
+web-components/native-studio/separate-production-source.mjs
+releases/3.1.54-preview/cloud-setup.md
+scripts/fixtures/separate-production-251/precompose-native-panel.mjs
