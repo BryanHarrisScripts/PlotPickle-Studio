@@ -2,29 +2,29 @@
   "version": "3.1.57",
   "tag": "v3.1.57-preview.1",
   "scope": "hosted-studio-and-developer-preview",
-  "status": "tested",
+  "status": "approved",
   "stable": "3.0.0",
-  "ownerReleaseApproval": false,
-  "delegatedApproval": false,
+  "ownerReleaseApproval": true,
+  "delegatedApproval": true,
   "deploymentVerified": false,
   "independentAccountVerified": false,
   "stableReleaseVerified": false,
   "baseSha256": "66839fa595c162334d15b541d56c8093944db640f0e921c0c2f28d376d88316a",
   "assets": {
-    "PlotPickle-Studio-3.1.57-cloud-install-kit-preview.zip": "867dd1264834d5e2a919db35ce0a458e8e31c6e0b74fa0602d681048e6398d54",
-    "PlotPickle-Studio-3.1.57.zip": "3ad7c302d6ba45c7cc26c2f2ddb4441cf0e75fa042d8a586bcb8c7b2781c7144",
-    "SHA256SUMS-cloud-install-kit-preview.txt": "8c87648e6835e32e1be36fa12b359fe890dd7d9a5306c37260a755083de75c6f",
-    "SHA256SUMS.txt": "92e94e1935cb7684ac2beb73dd947cb70636753cf56c7a7b1e697044ae236802"
+    "PlotPickle-Studio-3.1.57-cloud-install-kit-preview.zip": "34f1d7eccb630b83c60c40b232324ac4abd8ecbf3e4056dc75dc78ae4e271772",
+    "PlotPickle-Studio-3.1.57.zip": "56f55061b5edea97430d4c70470295c1885249ea0e543c7784efb19891a00c64",
+    "SHA256SUMS-cloud-install-kit-preview.txt": "14d5db22dbe2512b23e132f86760b05e52d6671f98e4f564a731951c214db758",
+    "SHA256SUMS.txt": "b19b3d6504ed5a84c78813d20de6c42c8dad75c80a4a034fdae259197ff42d14"
   },
-  "approvedRecordDigest": "6f6feb3986c28eac5e6144eeef81e1dd20d7d6804092d7b8df5753dbe5b64246",
+  "approvedRecordDigest": "c6428540baa8443da1cadd9f201476bd1d11ef4a5a911e4871fc79d5319202ee",
   "testedSource": "2d9ae28a36b3427bacd77229261fdd22b1878f44",
   "testedPanelSha256": "b0b2839226332b328eacff0937ca9849764d9bc54e69646c45094f16cd2a19f0",
   "testedRuntimeSha256": "c971816d741ea84a73207e32f74c75308f4b050165791685bf5513b6d08e22fc",
   "sitePanelSha256": "10909f2f50be9609a8913122a2350d02930e100783a1a5b0b96d88f3891f2d3e",
   "siteRuntimeSha256": "43b3927a6be282579ce16e13a7904127d2b2f5b7c1004386fb327653faf8449e",
   "memberFingerprints": {
-    "PlotPickle-Studio-3.1.57-cloud-install-kit-preview.zip": "1fdd90a761321ecbc65feeaa4c082dfaf5636428c93d83e89fbfa85fb1160f4d",
-    "PlotPickle-Studio-3.1.57.zip": "4e3a7778d51e7f4a8e2643d17b3063b2b398aab0c4c527ea8a237fb5b7d0d026"
+    "PlotPickle-Studio-3.1.57-cloud-install-kit-preview.zip": "3e251f2b93551d0616f4f9f8b2c56e2a131f88976f293d5916431f87658c8bfc",
+    "PlotPickle-Studio-3.1.57.zip": "df94f4a48982090c0c9b294b8d5ab63ae6de204af4d533b751868c190cf2d720"
   },
-  "coordinatedRelease": "TESTED only. Owner-private synthetic hosted acceptance completed; exact 3.1.57 release remains blocked pending root lock and coordinated production checks. Existing 3.1.56 remains live."
+  "coordinatedRelease": "LOCKED candidate only, delegated approval conditional on exact final CI and production/device/distribution acceptance. 3.1.56 remains live."
 }
