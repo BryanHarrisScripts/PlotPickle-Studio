@@ -121,7 +121,13 @@ class SurfaceNavigationTest(unittest.TestCase):
         version = json.loads((ROOT / 'plugin.json').read_text(encoding='utf-8'))['version']
         version = self.distribution_version(version, readme)
         self.assertIn(f"**{version} developer preview**", readme)
-        if version == "3.1.56":
+        if version == "3.1.57":
+            # Exact prospective qualified preview is not a coordinated deployment.
+            self.assertIn("**PlotPickle Studio 3.1.56** is the last coordinated service, website and installed-plugin baseline.", readme)
+            self.assertIn("Production deployment, device acceptance and full release synchronization remain pending.", readme)
+            self.assertIn("prospective GitHub 3.1.57 prerelease files are separate", readme)
+            self.assertNotIn(f"**PlotPickle Studio {version}** is the current service version", readme)
+        elif version == "3.1.56":
             # The locked preview is not yet a coordinated deployment.
             self.assertIn("**PlotPickle Studio 3.1.55** is the last coordinated service, website and installed-plugin baseline.", readme)
             self.assertIn("Production deployment, device acceptance and full release synchronization remain pending.", readme)
