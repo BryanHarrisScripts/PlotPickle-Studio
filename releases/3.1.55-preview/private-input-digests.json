@@ -1,0 +1,24 @@
+{
+  "baseAssets": {
+    "PlotPickle-Studio-3.1.54-cloud-install-kit-preview.zip": "6c32c18469d837c00faa4296bab6ddfb79093da3ab7a9262e4767beb77b13aee",
+    "PlotPickle-Studio-3.1.54.zip": "a43a3b75d63cf918054a5fd17a1e70c7218245e64c3f03061265fb5ab2251580",
+    "SHA256SUMS-cloud-install-kit-preview.txt": "daf9fb28dcc2aa051978175fc05d85e7005549b13a3d998987dcd93e5a1f1967",
+    "SHA256SUMS.txt": "df73f383509d2d5fa6aa3781308a0440b2152ba6f046b7b017898d3e53942347"
+  },
+  "baseCommit": "4e55cf76761b2ccab4a8728697a27634b22d8abe",
+  "preservedEngineSha256": "9c7e8ce1246ab7a2f2cc441a0023e13c8301b9a35c8f2f48e8d41a7f2f12da81",
+  "schema": "plotpickle.preview-31155-approved-inputs.v1",
+  "sourceSha256": {
+    ".codex-plugin/plugin.json": "652171502a2e4219fb78803bf001780c71fb1585f8ead3d4d24f95cbd45e06f9",
+    "plugin.json": "b275e72435533e0fe641dfa5c2c47880e96a48b8d38ad1ed4b21a416daed7131",
+    "releases/3.1.55-preview/cloud-setup.md": "9e43490b1f517672eab02da8d36d121bbd35f804bd20a04fcc30640bf32837ba",
+    "scripts/fixtures/separate-production-251/precompose-native-panel.mjs": "38a82100adc5e286eb5fb9eaf615770e62461ced6ddb9785469c1e5658fd9986",
+    "skills/plotpickle-creative/references/action-lines-to-cinematic-decisions.md": "9de91e5887ae82ed21570b8c1ca15148e10c7b63414c13818557429ea0e141ee",
+    "web-components/native-studio/knowledge-retrieval.mjs": "fd7a461eb05eee06d54ae798cf8765c04a0e0050fc9693c53cfaf4ee665e35ea",
+    "web-components/native-studio/learn-action.mjs": "1d3cab51fa1e35da858515dd5afbccc7fdc77aef8a19d148830f04217f253013",
+    "web-components/native-studio/native-launch.mjs": "51310ad6fdaaca0174d92687e726974a0b2adf5d7ef7dcc733f5824576640bf5",
+    "web-components/native-studio/native-panel.mjs": "d544b8c7c2b04a6abe67eb94480afa3a8c782629a6fe6e947c0329bfe3ccccc4",
+    "web-components/native-studio/native-registration.mjs": "47720634a187761aa954fa52e45f7f8597fb06e6d0b58017710d16491cced149",
+    "web-components/native-studio/release.mjs": "32b3d18e268191683f1a648b4b811034431f7b1dfb264ea7a4d3375e4a21e151"
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "approvedInputsSha256": "97d70418f4f372061fcb74fb6e96193e322657bf17dd642832256e5e6040dd08",
+  "baseAssets": {
+    "PlotPickle-Studio-3.1.54-cloud-install-kit-preview.zip": "6c32c18469d837c00faa4296bab6ddfb79093da3ab7a9262e4767beb77b13aee",
+    "PlotPickle-Studio-3.1.54.zip": "a43a3b75d63cf918054a5fd17a1e70c7218245e64c3f03061265fb5ab2251580",
+    "SHA256SUMS-cloud-install-kit-preview.txt": "daf9fb28dcc2aa051978175fc05d85e7005549b13a3d998987dcd93e5a1f1967",
+    "SHA256SUMS.txt": "df73f383509d2d5fa6aa3781308a0440b2152ba6f046b7b017898d3e53942347"
+  },
+  "candidateAssets": {
+    "PlotPickle-Studio-3.1.55-cloud-install-kit-preview.zip": "7e6d5a9b801151308ae1cfd91b73e98e7fb5286f7cb1cfb441041f491af46fa2",
+    "PlotPickle-Studio-3.1.55.zip": "b3080603d2ae3ca7c4a4f4a928b865e4ccdfaa912440143f588a76de25a6689c"
+  },
+  "candidateOnly": true,
+  "changedCloudMembers": {
+    "README.md": "9e43490b1f517672eab02da8d36d121bbd35f804bd20a04fcc30640bf32837ba",
+    "intake.test.mjs": "5ae0dfab40ea85195dab6f3c6eb87f2eb665ffa15bdb7da92601e0a15bee91d5",
+    "learn.test.mjs": "c10720cde22311bf651a68c1e11ea3f7a2ef1d439a8918878e0656c446b62f2a",
+    "private-export-host.test.mjs": "b8789860f7eab9700e33e193859eeda3416523bfb32f22ac48c6276380d2d218",
+    "runtime/clean-worker.mjs": "57a91b0ffb7457c000d2c754d1c1b40ac48395b7832a0a6f512737f93404fc3a",
+    "runtime/native/knowledge-retrieval.mjs": "fd7a461eb05eee06d54ae798cf8765c04a0e0050fc9693c53cfaf4ee665e35ea",
+    "runtime/native/learn-action.mjs": "1d3cab51fa1e35da858515dd5afbccc7fdc77aef8a19d148830f04217f253013",
+    "runtime/native/native-launch.mjs": "51310ad6fdaaca0174d92687e726974a0b2adf5d7ef7dcc733f5824576640bf5",
+    "runtime/native/native-panel-preassembled.mjs": "2155369a78769f6639f8e9162ddbebaf898c2f065f260e7f4214e0b314c9fc85",
+    "runtime/native/native-panel.mjs": "0917d578cf8295f9328f1f88c540c99080491b7121beb12223c9fd969a7bd4e6",
+    "runtime/native/native-registration.mjs": "47720634a187761aa954fa52e45f7f8597fb06e6d0b58017710d16491cced149",
+    "runtime/release.mjs": "32b3d18e268191683f1a648b4b811034431f7b1dfb264ea7a4d3375e4a21e151",
+    "skills-overlay/skills/plotpickle-creative/references/action-lines-to-cinematic-decisions.md": "9de91e5887ae82ed21570b8c1ca15148e10c7b63414c13818557429ea0e141ee"
+  },
+  "changedPortableMembers": {
+    ".codex-plugin/plugin.json": "652171502a2e4219fb78803bf001780c71fb1585f8ead3d4d24f95cbd45e06f9",
+    "plugin.json": "b275e72435533e0fe641dfa5c2c47880e96a48b8d38ad1ed4b21a416daed7131",
+    "skills/plotpickle-creative/references/action-lines-to-cinematic-decisions.md": "9de91e5887ae82ed21570b8c1ca15148e10c7b63414c13818557429ea0e141ee"
+  },
+  "counts": {
+    "distinct": 339,
+    "lessons": 116,
+    "records": 340,
+    "skills": 51,
+    "sources": 162,
+    "studies": 100,
+    "topics": 17
+  },
+  "deploymentVerified": false,
+  "independentAccountVerified": false,
+  "precomposedPanel": {
+    "bytes": 3378026,
+    "exactRoundTrip": true,
+    "sha256": "a470204872ce632c06eb7a95bc0afa43a021d50785afedb588927ac966a06eaf"
+  },
+  "publicationVerified": false,
+  "sourceFingerprint": "cea6ade6758426983a3fd6fe690e6f07049203f9f7c09768749baf6bd0869077",
+  "testedPanelSha256": "0917d578cf8295f9328f1f88c540c99080491b7121beb12223c9fd969a7bd4e6",
+  "testedPanelSourceSha256": "d544b8c7c2b04a6abe67eb94480afa3a8c782629a6fe6e947c0329bfe3ccccc4",
+  "testedRuntimeSha256": "0465bfa8a6a921cf6eba7b34776355c5c83f7c9f5d0dd53f75aff256d4504799"
+}
