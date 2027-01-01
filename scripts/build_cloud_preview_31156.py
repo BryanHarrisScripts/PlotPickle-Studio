@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Isolated Picture + Script prerelease builder; no network/deploy/publication. 
+"""Isolated Picture + Script prerelease builder; no network/deploy/publication.
 Reconstruct exact 3.1.55 archives, preserve all previous members, and allow
 only the two accepted UI modules plus version aliases/ledger/README updates.
 A TESTED row produces candidate-only packages; LOCKED gate is required for release.
