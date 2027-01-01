@@ -67,8 +67,9 @@ export function withEditorialReference(graph){
 }
 export const CINEMATIC_REFERENCE_ID='optional-reference:action-lines-to-cinematic-decisions';
 const cinematicPath='skills/plotpickle-creative/references/action-lines-to-cinematic-decisions.md';
-const cinematicSource={path:cinematicPath,sha256:'2b99503f11aacbdaaa456ec434c06fcfd87fb7dfa5a8ef17f80ba171b8e985c4',locator:'Original practice: The evening announcement',sourceCommit:'fe8ca811a6163707965bfa5f4b0f76f275c19906',url:null};
+const cinematicSource={path:cinematicPath,sha256:'ce51a5d7d1b18c1f3ad33ce8dcf93a244a7de0cdf4ca8d8492c0292faa15b825',locator:'Original practice: The evening announcement',sourceCommit:'69b03ec76cef37296ec880da027f97040ad26b32',url:null};
 const cinematicRoutes=[
+ ['concept:continuity',['wrist elbow shoulder','wrist to elbow to shoulder','hand ownership continuity','hand belongs to character','reaching hand continuity','sleeve and prop continuity'],'Follow the character and visible or reasonably inferred joint/prop continuity; keep the action and identity legible without invented hidden anatomy.'],
  ['concept:perspective',['withheld vantage','withheld viewpoint'],'Separate scripted vantage from inferred meaning and proposed framing.'],
  ['concept:visual',['practical light reveals information','motivated light as evidence','prop legibility','explanatory lettering','colored reel identification','unreadable denomination'],'Use established visual evidence, compare reversible prop emphasis, and preserve required readable clues.'],
  ['concept:dialogue',['deliberately direct dialogue','receiver s consequential choice','public announcement heard differently'],'Compare direct and indirect speech by the choice and cost it produces.'],
@@ -77,7 +78,7 @@ const cinematicRoutes=[
  ['concept:motion',['motion intent versus result','normal speed motion check'],'Separate required source action and flexible treatment; verify actual normal-speed evidence.'],
  ['concept:visual',['original look transfer','look across person prop environment'],'Test original look continuity alongside identity, not fixed tonal proportions.']
 ];
-const cinematicReference={id:CINEMATIC_REFERENCE_ID,type:'optional-reference',title:'From action lines to a cinematic decision',state:'optional-contextual-reference',summary:'Original optional guidance connecting scripted facts, reasonable inference and proposed filmmaking decisions; purposeful directness, receiver agency, practical light, withheld vantage, recording evidence, prop legibility and visual identity without explanatory lettering.',evidenceScope:'Original optional reference; read the bundled source. No automatic generation, edit, scoring or publication.',source:cinematicSource};
+const cinematicReference={id:CINEMATIC_REFERENCE_ID,type:'optional-reference',title:'From action lines to a cinematic decision',state:'optional-contextual-reference',summary:'Original optional guidance connecting scripted facts, reasonable inference and proposed filmmaking decisions; purposeful directness, receiver agency, practical light, withheld vantage, recording evidence, prop legibility, visual identity without explanatory lettering and person/hand action continuity.',evidenceScope:'Original optional reference; read the bundled source. No automatic generation, edit, scoring or publication.',source:cinematicSource};
 export function withCinematicReference(graph){
  if(!graph||graph.nodes.some(n=>n.id===CINEMATIC_REFERENCE_ID))return graph;
  const ids=new Set(graph.nodes.map(n=>n.id)),edges=[];
@@ -90,6 +91,28 @@ export function withCinematicReference(graph){
  return {...graph,nodes:[...graph.nodes,{...cinematicReference,source:{...cinematicSource}}],edges:[...graph.edges,...edges],sources,coverage:{...graph.coverage,actual:{...graph.coverage.actual,'optional-reference':(graph.coverage.actual['optional-reference']??0)+1},edgeCount:graph.edges.length+edges.length,sourceDocumentCount:Object.keys(sources).length}};
 }
 export const withContextReferences=graph=>withEditorialReference(withDecisionReference(graph));
+
+export const OPENING_TITLE_REFERENCE_ID='optional-reference:opening-titles-and-musical-identity';
+const titlePath='skills/plotpickle-creative/references/opening-titles-and-musical-identity.md';
+const titleSource={path:titlePath,sha256:'6276728a73d85885121e2697728eff01d3e9227244e67981bf81e7a2c36c4503',locator:'Opening titles and musical identity',sourceCommit:'69b03ec76cef37296ec880da027f97040ad26b32',url:null};
+const titleRoutes=[
+ ['concept:visual',['opening titles','opening title design','main title','title design','opening credits','integrated opening credits','main title montage','title card typography','title safe margins','opening title material detail','title sequence mechanical motif','opening title macro detail','opening title layered silhouette','opening title integrated wordmark'],'Compare the cold open, integrated title, card and montage; preserve readable original type, meaningful object detail and visual identity.'],
+ ['concept:sound',['musical identity','title score','opening title music','title musical motif','music in opening credits','musical phrase title reveal'],'Compare authorized musical presence, identity and perspective; protect dialogue and consider silence.'],
+ ['concept:editing',['opening title transition','title reveal timing','graphic reveal musical phrase','opening title spatial journey','title sequence visual journey','opening title geography'],'Compare timing, purposeful movement and spatial narrative transitions in the actual opening; no automatic replacement.'],
+ ['concept:pacing',['cold open versus title card'],'Compare the first dramatic beat and title placement without a fixed duration.'],
+ ['concept:delivery',['opening title readability'],'Test actual wording, credits, readability and safe margins at intended delivery size.']
+];
+const titleReference={id:OPENING_TITLE_REFERENCE_ID,type:'optional-reference',title:'Opening titles and musical identity',state:'optional-contextual-reference',summary:'Original contextual opening-title, material detail and thematic movement, spatial journey, visual motif, readable typography, authorized musical identity, score perspective, timing and silence; compare an optional non-destructive alternate in context.',evidenceScope:'Optional original creative reference, not a lesson, checklist, score or instruction to generate music or change an approved opening.',source:titleSource};
+export function withOpeningTitleReference(graph){
+ if(!graph||graph.nodes.some(n=>n.id===OPENING_TITLE_REFERENCE_ID))return graph;
+ const ids=new Set(graph.nodes.map(n=>n.id)),edges=[];
+ const add=(from,type,reason)=>{if(ids.has(from))edges.push({from,to:OPENING_TITLE_REFERENCE_ID,type,status:'proposed-original-mapping',reason,source:{...titleSource}})};
+ for(const [id,,reason] of titleRoutes)add(id,'OPTIONAL_CONTEXT_REFERENCE',reason);
+ for(const name of ['plotpickle-director','plotpickle-cinematographer','plotpickle-creative-editor','plotpickle-editor','plotpickle-design','plotpickle-elara','plotpickle-creative-reviewer'])add('skill:'+name,'OPTIONAL_DISCIPLINE_REFERENCE','Optional original title and score decision context; existing discipline remains authoritative.');
+ const sources={...graph.sources,[titlePath]:{sha256:titleSource.sha256,url:titleSource.url}};
+ return {...graph,nodes:[...graph.nodes,{...titleReference,source:{...titleSource}}],edges:[...graph.edges,...edges],sources,coverage:{...graph.coverage,actual:{...graph.coverage.actual,'optional-reference':(graph.coverage.actual['optional-reference']??0)+1},edgeCount:graph.edges.length+edges.length,sourceDocumentCount:Object.keys(sources).length}};
+}
+export const withCreativeReferenceContext=graph=>withOpeningTitleReference(withCinematicReference(withContextReferences(graph)));
 const LIMITS={lesson:5,skill:4,study:3,case:3,practice:2,'optional-reference':1};
 const ROUTES=new Set(['RECOMMENDS_LESSON','RECOMMENDS_SKILL','CONCEPT_MATCH','ILLUSTRATES_CONCEPT']);
 function require(ok,msg){if(!ok)throw new Error(msg)}
@@ -98,11 +121,12 @@ export function selectKnowledge(graph,{query,stage=null,commit=null,limit=null}=
  require(!commit||commit===graph.commit,'STALE_GRAPH');
  require(typeof query==='string'&&query.trim()&&query.length<=600,'INVALID_QUERY');
  require(stage===null||['Design','Develop','Make','Edit','Share'].includes(stage),'INVALID_STAGE');
- graph=withCinematicReference(withContextReferences(graph));
+ graph=withCreativeReferenceContext(graph);
  const nq=normalize(query), byId=new Map(graph.nodes.map(x=>[x.id,x]));
  const relevant=decisionRoutes.map(([id,aliases,reason])=>({id,hits:aliases.filter(a=>includes(nq,a)),reason})).filter(x=>x.hits.length);
  const editorialRelevant=editorialRoutes.map(([id,aliases,reason])=>({id,hits:aliases.filter(a=>includes(nq,a)),reason})).filter(x=>x.hits.length);
  const cinematicRelevant=cinematicRoutes.map(([id,aliases,reason])=>({id,hits:aliases.filter(a=>includes(nq,a)),reason})).filter(x=>x.hits.length);
+ const titleRelevant=titleRoutes.map(([id,aliases,reason])=>({id,hits:aliases.filter(a=>includes(nq,a)),reason})).filter(x=>x.hits.length);
  const concepts=graph.nodes.filter(x=>x.type==='concept').map(node=>{
    const hits=node.aliases.filter(a=>includes(nq,a));
    if(!hits.length)return null;
@@ -112,7 +136,7 @@ export function selectKnowledge(graph,{query,stage=null,commit=null,limit=null}=
  }).filter(Boolean).sort(stable).slice(0,7);
  // If only an optional-reference phrase matched, expose its existing canonical concept links
  // as a fallback, without changing ranking of any prior matched concept/lesson.
- if(!concepts.length)for(const r of [...relevant,...editorialRelevant,...cinematicRelevant].filter((r,i,a)=>a.findIndex(x=>x.id===r.id)===i).slice(0,7)){
+ if(!concepts.length)for(const r of [...relevant,...editorialRelevant,...cinematicRelevant,...titleRelevant].filter((r,i,a)=>a.findIndex(x=>x.id===r.id)===i).slice(0,7)){
    const node=byId.get(r.id);if(node)concepts.push({node,score:2,hits:r.hits});
  }
  const cm=new Map(concepts.map(x=>[x.node.id,x])), ranked=new Map();
@@ -161,6 +185,13 @@ export function selectKnowledge(graph,{query,stage=null,commit=null,limit=null}=
    prior.score+=cinematicRelevant.reduce((sum,v)=>sum+v.hits.length*4,0);
    for(const r of cinematicRelevant)prior.reasons.push({concept:byId.get(r.id)?.title||'Cinematic decision context',status:'optional-contextual-match',reason:r.reason,source:cinematic.source});
    ranked.set(cinematic.id,prior);
+ }
+ const openingTitle=byId.get(OPENING_TITLE_REFERENCE_ID);
+ if(openingTitle&&titleRelevant.length&&openingTitle.source?.sha256===titleSource.sha256){
+   const prior=ranked.get(openingTitle.id)||{node:openingTitle,score:0,reasons:[]};
+   prior.score+=titleRelevant.reduce((sum,v)=>sum+v.hits.length*4,0);
+   for(const r of titleRelevant)prior.reasons.push({concept:byId.get(r.id)?.title||'Opening title decision context',status:'optional-contextual-match',reason:r.reason,source:openingTitle.source});
+   ranked.set(openingTitle.id,prior);
  }
  const max=Object.fromEntries(Object.entries(LIMITS).map(([k,v])=>[k,Math.min(v,Number.isSafeInteger(limit)&&limit>0?limit:v)]));
  const groups=Object.fromEntries(Object.keys(max).map(k=>[k,[]]));

@@ -22,14 +22,14 @@ const tick=()=>new Promise(resolve=>setImmediate(resolve));
 
 test('shared projection preserves relationships without private overlays or duplicated content',()=>{
  const p=controlGraphProjection({...graph,ownerEvidence:{secret:'never-copy'},nodes:graph.nodes.map(n=>({...n,ownerEvidence:{secret:'never-copy'}}))});
- assert.equal(p.nodes.length,graph.nodes.length+2);
+ assert.equal(p.nodes.length,graph.nodes.length+4);
  assert.deepEqual(p.edges.slice(0,graph.edges.length),graph.edges.map(e=>({from:e.from,to:e.to,type:e.type,status:e.status})));
- assert.ok(p.edges.slice(graph.edges.length).every(e=>['optional-reference:behavioral-design-storytelling','optional-reference:editorial-attention'].includes(e.to)));
+ assert.ok(p.edges.slice(graph.edges.length).every(e=>['optional-reference:behavioral-design-storytelling','optional-reference:editorial-attention','optional-reference:action-lines-to-cinematic-decisions','optional-reference:opening-titles-and-musical-identity'].includes(e.to)));
  assert.equal(p.books.length,24);
  assert.equal(p.coverage.studyIndividual,68);
  assert.equal(p.coverage.studySynthesisOnly,32);
  const json=JSON.stringify(p);
- assert.ok(json.length<800000);
+ assert.ok(json.length<810000);
  assert.ok(!json.includes('never-copy'));
  assert.ok(!('summary' in p.nodes.find(n=>n.type==='lesson')));
  assert.ok(controlGraphStyles.includes('--accent,#b69bd9'));
@@ -55,7 +55,7 @@ test('stringified mount opens read-only graph and authenticates retrieval eviden
  assert.ok(text(root).includes('32'));
  assert.ok(text(root).includes('97/100'));
  find(root,'Browse resources').events.click();
- assert.ok(text(root).includes('1542 resources'));
+ assert.ok(text(root).includes('1544 resources'));
  const query=descendants(root).find(x=>x.attributes['aria-label']==='Search graph resources');
  query.value='The Matrix';query.events.input();
  assert.ok(text(root).includes('The Matrix'));
@@ -108,10 +108,32 @@ test('3.1.49 prefix dictionary compaction preserves every existing Graph field a
  assert.deepEqual(canonical(unpackControlGraph({...packed,prefixes:false,dict:plain})),canonical(projected));
  assert.throws(()=>unpackControlGraph({...packed,dict:[[999999,'x'],...packed.dict.slice(1)]}),/Malformed graph prefix/);
 });
-test('3.1.52 sorted dictionary exactly preserves previous canonical graph and row order',()=>{
+test('Sorted dictionary exactly preserves private title-reference graph and row order',()=>{
  const packed=packControlGraph(controlGraphProjection(graph)),decoded=JSON.stringify(unpackControlGraph(packed));
- assert.equal(Buffer.byteLength(decoded),796967);
- assert.equal(createHash('sha256').update(decoded).digest('hex'),'1a575048b60e91cd6df04d5b4258092c1ac59934d8b834560b5711381de960e8');
- assert.equal(unpackControlGraph(packed).nodes.length,1542);assert.equal(unpackControlGraph(packed).edges.length,3512);assert.equal(Object.keys(unpackControlGraph(packed).sources).length,158);
+ assert.equal(Buffer.byteLength(decoded),805520);
+ assert.equal(createHash('sha256').update(decoded).digest('hex'),'ad79e3189a47a06c2c5efedaf33dbd4baa4d1d4680b37db650a3fa43475df3f1');
+ assert.equal(unpackControlGraph(packed).nodes.length,1544);assert.equal(unpackControlGraph(packed).edges.length,3555);assert.equal(Object.keys(unpackControlGraph(packed).sources).length,160);
  assert.ok(Buffer.byteLength(JSON.stringify(packed))<145000);
+});
+
+test('private opening title query mounts exact local source, no fabricated public link',async()=>{
+ const root=doc.createElement('div'),p=controlGraphProjection(graph);
+ mountControlGraph(root,p,async args=>selectKnowledge(graph,args));
+ const q=descendants(root).find(x=>x.attributes['aria-label']==='Craft question');
+ q.value='opening titles';find(root,'Find references').events.click();await tick();
+ const result=descendants(root).find(x=>x.textContent?.startsWith('Opening titles and musical identity')&&x.textContent?.includes('optional-reference'));
+ assert.ok(result);result.events.click();
+ assert.ok(text(root).includes('opening-titles-and-musical-identity.md'));
+ assert.ok(text(root).includes('Not a required checklist'));
+ assert.ok(!descendants(root).some(x=>x.href?.includes('opening-titles-and-musical-identity.md')));
+});
+
+test('existing cinematic reference mounts exact optional anatomy and prior prop context, no fabricated public link',async()=>{
+ const root=doc.createElement('div'),p=controlGraphProjection(graph);
+ mountControlGraph(root,p,async args=>selectKnowledge(graph,args));
+ for(const query of ['wrist elbow shoulder','colored reel identification']){
+  const q=descendants(root).find(x=>x.attributes['aria-label']==='Craft question');q.value=query;find(root,'Find references').events.click();await tick();
+  const result=descendants(root).find(x=>x.textContent?.startsWith('From action lines to a cinematic decision')&&x.textContent?.includes('optional-reference'));assert.ok(result);result.events.click();
+  assert.ok(text(root).includes('action-lines-to-cinematic-decisions.md'));assert.ok(text(root).includes('Not a required checklist'));assert.ok(!descendants(root).some(x=>x.href?.includes('action-lines-to-cinematic-decisions.md')));
+ }
 });
