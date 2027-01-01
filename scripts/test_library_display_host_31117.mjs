@@ -38,10 +38,10 @@ test('real registered worker uses authenticated private tools, denies untrusted 
  for(const m of integrated.matchAll(/<script(?:[^>]*)>([\s\S]*?)<\/script>/g))if(m[1].trim())new Script(m[1]);
  for(const marker of ['__ppLibrary.options(e,Re)','__ppLibrary.mount(t,e,Ae?.catalogue)','studio_native_update_library_preference','data-pp-library-filter'])assert.ok(integrated.includes(marker),marker);
  const {STUDIO_RELEASE}=await load('runtime/release.mjs');
- if(['3.1.30','3.1.31','3.1.32','3.1.33','3.1.34','3.1.35','3.1.36','3.1.37','3.1.38','3.1.39','3.1.40','3.1.41','3.1.42','3.1.43','3.1.44','3.1.45','3.1.46','3.1.47','3.1.48','3.1.49','3.1.50','3.1.51','3.1.52','3.1.53','3.1.54'].includes(STUDIO_RELEASE)){
+ if(['3.1.30','3.1.31','3.1.32','3.1.33','3.1.34','3.1.35','3.1.36','3.1.37','3.1.38','3.1.39','3.1.40','3.1.41','3.1.42','3.1.43','3.1.44','3.1.45','3.1.46','3.1.47','3.1.48','3.1.49','3.1.50','3.1.51','3.1.52','3.1.53','3.1.54','3.1.55'].includes(STUDIO_RELEASE)){
   const match=integrated.match(/Dh=Object\.freeze\((\[\[.*?\]\])\),cr=null/);assert.ok(match);
   assert.deepEqual(JSON.parse(match[1]).map(([g])=>g),['Create','Design','Assets','Edit','Quality Control','Share']);
-  if(['3.1.33','3.1.34','3.1.35','3.1.36','3.1.37','3.1.38','3.1.39','3.1.40','3.1.41','3.1.42','3.1.43','3.1.44','3.1.45','3.1.46','3.1.47','3.1.48','3.1.49','3.1.50','3.1.51','3.1.52','3.1.53','3.1.54'].includes(STUDIO_RELEASE)){const groups=Object.fromEntries(JSON.parse(match[1]));assert.deepEqual(groups.Edit,['Editor','Voices','ControlGrade']);assert.deepEqual(groups['Quality Control'],['ControlShots','ControlCamera']);}
+  if(['3.1.33','3.1.34','3.1.35','3.1.36','3.1.37','3.1.38','3.1.39','3.1.40','3.1.41','3.1.42','3.1.43','3.1.44','3.1.45','3.1.46','3.1.47','3.1.48','3.1.49','3.1.50','3.1.51','3.1.52','3.1.53','3.1.54','3.1.55'].includes(STUDIO_RELEASE)){const groups=Object.fromEntries(JSON.parse(match[1]));assert.deepEqual(groups.Edit,['Editor','Voices','ControlGrade']);assert.deepEqual(groups['Quality Control'],['ControlShots','ControlCamera']);}
  }else assert.match(integrated,/Dh=Object\.freeze\(\[\["Develop".*?\["Design"/);
 });
 

@@ -121,12 +121,12 @@ class SurfaceNavigationTest(unittest.TestCase):
         version = json.loads((ROOT / 'plugin.json').read_text(encoding='utf-8'))['version']
         version = self.distribution_version(version, readme)
         self.assertIn(f"**{version} developer preview**", readme)
-        if version == "3.1.54":
+        if version == "3.1.55":
             # A qualified owner-only runtime rollout is intentionally distinct from
             # coordinated public/device acceptance. Do not assert a false live version.
-            self.assertIn("**PlotPickle Studio 3.1.53** is the last coordinated service, website and installed-plugin baseline.", readme)
+            self.assertIn("**PlotPickle Studio 3.1.54** is the last coordinated service, website and installed-plugin baseline.", readme)
             self.assertIn("Device acceptance and full release synchronization remain pending.", readme)
-            self.assertIn("GitHub 3.1.54 prerelease files are separate", readme)
+            self.assertIn("GitHub 3.1.55 prerelease files are separate", readme)
             self.assertNotIn(f"**PlotPickle Studio {version}** is the current service version", readme)
         else:
             self.assertIn(f"**PlotPickle Studio {version}** is the current service version", readme)
