@@ -1,0 +1,27 @@
+{
+  "baseAssets": {
+    "PlotPickle-Studio-3.1.51-cloud-install-kit-preview.zip": "4d51f4299b7c014359d79b1bdd278016bd4112af945764c43709de6dba00e51f",
+    "PlotPickle-Studio-3.1.51.zip": "d58105555907bb3f18584a8e21b4a243cca751e29b890151194c532771ca87e8",
+    "SHA256SUMS-cloud-install-kit-preview.txt": "926e0660dcf106b643b76e17a223d46d55831f5faa3a9a461a167a37684d25f6",
+    "SHA256SUMS.txt": "4abc2b09fe161db000e8d327ba07550fc38ff4be7f31f1b3c1a81dd5a3bdab9f"
+  },
+  "baseCommit": "cf6d05e359a3969e202805831d6a382800aeb742",
+  "preservedEngineSha256": "9c7e8ce1246ab7a2f2cc441a0023e13c8301b9a35c8f2f48e8d41a7f2f12da81",
+  "schema": "plotpickle.preview-31152-approved-inputs.v1",
+  "sourceSha256": {
+    ".codex-plugin/plugin.json": "2cfbb995d7d0d593466784500ce8693fc96010907b7bd3744173c3039f1d1f1f",
+    "plugin.json": "f60a7635a65f71b088d7398a19e87750d7b8edda585e2271f8f82d730a5f39ef",
+    "releases/3.1.52-preview/cloud-setup.md": "6fa3660dfeaacf29af3f32918a3314ae1b362e7a153db8c5545382ef7bfe3475",
+    "skills/plotpickle-editor/references/continue-film.md": "d457cf639dc952c8783f3a07337242b331488cdc01f519f75010d270dd4d26b6",
+    "web-components/native-studio/control-graph.mjs": "5023ca1100cfef106dec63cbab9aa3d8df7a09242a6eafb066d52513d14228e8",
+    "web-components/native-studio/editor-timeline.mjs": "46226bcd6473862c693e35576f9dd33f7fbc0d85f4f5a68ad6a9cce011dd9746",
+    "web-components/native-studio/isolated-workspace-panel.mjs": "b52e75b116e7e50d43edf6b50456362ab818ad3d976f1d1bf3229768d81ce566",
+    "web-components/native-studio/native-launch.mjs": "5a23fbe02bdf5952dc1ff4e78d0900d85be681e9d51b3820a164a0d1ad399525",
+    "web-components/native-studio/native-panel.mjs": "6a7a756601730ff698f63febcc68192095b0bf2403359b855f4a49fa1cc04d89",
+    "web-components/native-studio/native-registration.mjs": "bcdef5c5c7a375f7d275d3ed386c9860adddd6c3fbbb0d922a20e9c6812c012f",
+    "web-components/native-studio/persistent-navigation.mjs": "a724c846d73841a5b945aef8d90258e889b644114b95c17b995d212cb05d8a25",
+    "web-components/native-studio/release.mjs": "96ba09650b936151aed66c59bcc334a62cde27b896066b7fb268d8d0f9c6fe28",
+    "web-components/native-studio/separate-production-capacity.mjs": "766c1d1623b5e3b21e66511bbefc573cd99f926e46fcea42a6dac9cf09e92c83",
+    "web-components/native-studio/separate-production-source.mjs": "ae3fc02267685c5fad35773b7ec5f73f5d4ec8ed5e318882707c1ddc3034f6a8"
+  }
+}
