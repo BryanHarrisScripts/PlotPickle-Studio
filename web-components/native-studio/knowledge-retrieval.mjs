@@ -67,17 +67,17 @@ export function withEditorialReference(graph){
 }
 export const CINEMATIC_REFERENCE_ID='optional-reference:action-lines-to-cinematic-decisions';
 const cinematicPath='skills/plotpickle-creative/references/action-lines-to-cinematic-decisions.md';
-const cinematicSource={path:cinematicPath,sha256:'9de91e5887ae82ed21570b8c1ca15148e10c7b63414c13818557429ea0e141ee',locator:'Original practice: The evening announcement',sourceCommit:'b8ba580d8b707bb42e3983871ba8db64ca3cf0ab',url:'https://github.com/BryanHarrisScripts/PlotPickle-Studio/blob/b8ba580d8b707bb42e3983871ba8db64ca3cf0ab/skills/plotpickle-creative/references/action-lines-to-cinematic-decisions.md'};
+const cinematicSource={path:cinematicPath,sha256:'2b99503f11aacbdaaa456ec434c06fcfd87fb7dfa5a8ef17f80ba171b8e985c4',locator:'Original practice: The evening announcement',sourceCommit:'fe8ca811a6163707965bfa5f4b0f76f275c19906',url:null};
 const cinematicRoutes=[
  ['concept:perspective',['withheld vantage','withheld viewpoint'],'Separate scripted vantage from inferred meaning and proposed framing.'],
- ['concept:visual',['practical light reveals information','motivated light as evidence'],'Use established practical light and compare a reversible visual treatment.'],
+ ['concept:visual',['practical light reveals information','motivated light as evidence','prop legibility','explanatory lettering','colored reel identification','unreadable denomination'],'Use established visual evidence, compare reversible prop emphasis, and preserve required readable clues.'],
  ['concept:dialogue',['deliberately direct dialogue','receiver s consequential choice','public announcement heard differently'],'Compare direct and indirect speech by the choice and cost it produces.'],
  ['concept:sound',['recorded evidence continuity','exact replay','recording as evidence'],'Pin the recorded source and distinguish trace, listener interpretation, claim and corroboration.'],
  ['concept:editing',['listener hold versus speaker cut','isolated editorial passes','listen without picture mute picture'],'Compare a held receiver and motivated cut; verify actual playback separately.'],
  ['concept:motion',['motion intent versus result','normal speed motion check'],'Separate required source action and flexible treatment; verify actual normal-speed evidence.'],
  ['concept:visual',['original look transfer','look across person prop environment'],'Test original look continuity alongside identity, not fixed tonal proportions.']
 ];
-const cinematicReference={id:CINEMATIC_REFERENCE_ID,type:'optional-reference',title:'From action lines to a cinematic decision',state:'optional-contextual-reference',summary:'Original optional guidance connecting scripted facts, reasonable inference and proposed filmmaking decisions; purposeful directness, receiver agency, practical light, withheld vantage, and recording evidence.',evidenceScope:'Original optional reference; read the bundled source. No automatic generation, edit, scoring or publication.',source:cinematicSource};
+const cinematicReference={id:CINEMATIC_REFERENCE_ID,type:'optional-reference',title:'From action lines to a cinematic decision',state:'optional-contextual-reference',summary:'Original optional guidance connecting scripted facts, reasonable inference and proposed filmmaking decisions; purposeful directness, receiver agency, practical light, withheld vantage, recording evidence, prop legibility and visual identity without explanatory lettering.',evidenceScope:'Original optional reference; read the bundled source. No automatic generation, edit, scoring or publication.',source:cinematicSource};
 export function withCinematicReference(graph){
  if(!graph||graph.nodes.some(n=>n.id===CINEMATIC_REFERENCE_ID))return graph;
  const ids=new Set(graph.nodes.map(n=>n.id)),edges=[];
@@ -85,7 +85,7 @@ export function withCinematicReference(graph){
  for(const [id,,reason] of cinematicRoutes)add(id,'OPTIONAL_CONTEXT_REFERENCE',reason);
  for(const name of ['plotpickle-writer','plotpickle-director','plotpickle-cinematographer','plotpickle-continuity','plotpickle-creative-editor','plotpickle-creative-reviewer','plotpickle-elara','plotpickle-design','plotpickle-editor'])add('skill:'+name,'OPTIONAL_DISCIPLINE_REFERENCE','Optional original decision context; existing discipline remains authoritative.');
  for(const id of ['mood-colour-visual-language','dialogue-action','dialogue-subtext','dialogue-speech-silence-action','essentials-screen-evidence','screenplay-reveals-and-causality','plan-the-move','precision-inference-lab','screen-evidence-lab','dialogue-breath-test-lab','stage-the-shot-check-the-clip','revision-loss-test-lab','early-visual-development','hold-or-cut'])add('lesson:'+id,'OPTIONAL_CONTEXT_REFERENCE','Existing lesson with optional source-linked original decision example.');
- // Immutable published source was independently byte-verified.
+ // Exact private candidate source was independently byte-verified; no published URL until release.
  const sources={...graph.sources,[cinematicPath]:{sha256:cinematicSource.sha256,url:cinematicSource.url}};
  return {...graph,nodes:[...graph.nodes,{...cinematicReference,source:{...cinematicSource}}],edges:[...graph.edges,...edges],sources,coverage:{...graph.coverage,actual:{...graph.coverage.actual,'optional-reference':(graph.coverage.actual['optional-reference']??0)+1},edgeCount:graph.edges.length+edges.length,sourceDocumentCount:Object.keys(sources).length}};
 }
