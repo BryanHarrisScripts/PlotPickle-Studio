@@ -39,6 +39,18 @@ with sync_playwright() as pw:
   assert ed.locator('.pe-clip[aria-pressed=true]').get_attribute('data-start')=='360'
   assert ed.locator('.pe-details').count()==0  # no duplicate panel
   assert ed.locator('.pe-det details').count()==3 and ed.locator('.pe-det details[open]').count()==0
+  ticks=ed.locator('.pe-tick')
+  def no_tick_overlap():
+   return ticks.evaluate_all("ns=>ns.every((n,i)=>!i||ns[i-1].getBoundingClientRect().right<=n.getBoundingClientRect().left+1)")
+  assert no_tick_overlap(),(w,'initial ruler overlap')
+  if w==1440:
+   desktop_count=ticks.count();chosen=ed.locator('.pe-clip[aria-pressed=true]');chosen.focus()
+   page.set_viewport_size({'width':360,'height':960});expect(ticks).to_have_count(3,timeout=10000)
+   assert no_tick_overlap() and chosen.get_attribute('data-start')=='360' and chosen.evaluate('(n)=>n===document.activeElement')
+   assert ed.locator('canvas').is_visible() and f.locator('html').evaluate('(n)=>n.scrollWidth<=n.clientWidth+1')
+   page.set_viewport_size({'width':1440,'height':1080});expect(ticks).to_have_count(desktop_count,timeout=10000)
+   assert no_tick_overlap() and chosen.evaluate('(n)=>n===document.activeElement')
+   print('PASS automatic desktop→360→desktop ruler recompute, no overlapping tick labels, focus/selection/original retained',flush=True)
   bounds=ed.locator('.pe-clip').evaluate_all("(ns)=>ns.map(n=>n.getBoundingClientRect().width)")
   assert abs(bounds[4]/bounds[3]-240/192)<.1,(w,bounds)
   assert f.locator('html').evaluate('(n)=>n.scrollWidth<=n.clientWidth+1'),(w,'overflow')
