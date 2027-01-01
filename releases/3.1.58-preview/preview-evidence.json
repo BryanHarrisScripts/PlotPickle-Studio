@@ -1,0 +1,30 @@
+{
+  "version": "3.1.58",
+  "tag": "v3.1.58-preview.1",
+  "scope": "hosted-studio-and-developer-preview",
+  "status": "approved",
+  "stable": "3.0.0",
+  "ownerReleaseApproval": true,
+  "delegatedApproval": true,
+  "deploymentVerified": false,
+  "independentAccountVerified": false,
+  "stableReleaseVerified": false,
+  "baseSha256": "34f1d7eccb630b83c60c40b232324ac4abd8ecbf3e4056dc75dc78ae4e271772",
+  "assets": {
+    "PlotPickle-Studio-3.1.58-cloud-install-kit-preview.zip": "2ce1ba54d0f05261b9d8a7fc395c1f2964e9e64fa8ec3e8039dafd99db04862b",
+    "PlotPickle-Studio-3.1.58.zip": "2142dec5d4e7e408b31176278af53d2dacf7209e0f8cf8a203789828e3caf830",
+    "SHA256SUMS-cloud-install-kit-preview.txt": "9468643e4d3a3fbdb0d61025b04de3218ac43b5b4c4ab245475aa16aaea21f68",
+    "SHA256SUMS.txt": "8d13b7c327376a245955f9c2f218a368187f3ecc37697e8905ab1d371235b652"
+  },
+  "approvedRecordDigest": "ef91bba5c7d1a857d1dbf55d7f5a6ce7ffe55ebe239e7b284494d3a48cd231bd",
+  "testedSource": "d43554de9d7fd4f252d99fa19fd5232325b41e9d",
+  "testedPanelSha256": "c6c7e4e6ff4e0fee6b6876a25f5eb067a956b166a41437e7d146b241fecd59c4",
+  "testedRuntimeSha256": "90555bc464f5199558646dfd91f2512b6a27842d40e71ebc7f2dc05b447a1e91",
+  "sitePanelSha256": "89c464b33fa2a463539ad796407faa5e3ba1392f4cabac4bd1d1b0732c2197fa",
+  "siteRuntimeSha256": "e9e3ec9131d0fb2988940e5b260447f516b827c5ffb15f112d5a66c7ca77936c",
+  "memberFingerprints": {
+    "PlotPickle-Studio-3.1.58-cloud-install-kit-preview.zip": "d671963489a0e3e4386d2f0bc8edff1bc72499476bc8927cd382f5258de38c49",
+    "PlotPickle-Studio-3.1.58.zip": "fc67ab6fc0ea383d1ac0ba347c4b8eb54bce62cf2ac883fc63522f617bc18c8c"
+  },
+  "coordinatedRelease": "LOCKED candidate only, delegated approval conditional on exact final CI, root review, and production/device/distribution acceptance. 3.1.57 remains live. Application UI including independent post-CAS proof 424.421s; supplemental independent model audit 294.471s; total 735.946s. No under-10-minute claim for full audit."
+}
