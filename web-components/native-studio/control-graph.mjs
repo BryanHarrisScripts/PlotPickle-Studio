@@ -21,6 +21,8 @@ export function packControlGraph(projected){
  const nodes=projected.nodes.map(n=>[...fields.map(k=>intern(n[k])),...(n.source?[intern(n.source.path),intern(n.source.locator),intern(n.source.sha256)]:[absent,absent,absent])]);
  const edges=projected.edges.map(e=>['from','to','type','status'].map(k=>intern(e[k])));
  const sources=Object.entries(projected.sources).map(([k,v])=>[intern(k),intern(v.sha256),intern(v.url)]);
+ // Sort interned strings for better prefix compression; remap indices, never row order or values.
+ const order=dict.map((value,i)=>({value,i})).sort((a,b)=>Number(typeof a.value==='string')-Number(typeof b.value==='string')||(typeof a.value==='string'?(a.value<b.value?-1:a.value>b.value?1:0):a.i-b.i)),remap=new Map(order.map((v,i)=>[v.i,i]));dict.splice(0,dict.length,...order.map(x=>x.value));for(const rows of [nodes,edges,sources])for(const row of rows)for(let i=0;i<row.length;i++)if(row[i]!==none&&row[i]!==absent)row[i]=remap.get(row[i]);
  const width=Math.max(8,Math.ceil(Math.log2(dict.length+2))),mask=(1<<width)-1;
  const encode=rows=>{let bytes='',acc=0,bits=0;for(const row of rows)for(const n of row){acc=(acc<<width)|(n===none?mask:n===absent?mask-1:n);bits+=width;while(bits>=8){bits-=8;bytes+=String.fromCharCode((acc>>>bits)&255);}}if(bits)bytes+=String.fromCharCode((acc<<(8-bits))&255);return btoa(bytes)};
  // Front-code only consecutive string prefixes; dictionary indices and decoded values are identical.

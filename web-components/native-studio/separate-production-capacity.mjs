@@ -29,7 +29,7 @@ export const capacityTools=[
  tool('studio_read_separate_audio_chunk','Reopen exact source-linked audio range',{...aud,...range})
 ];
 export const capacityNames=new Set(capacityTools.map(t=>t.name));
-const CHUNK=262144,MAX_SEGMENT=12*1024*1024,MAX_AUDIO=9*1024*1024,meta={contentType:'application/json',cacheControl:'private, no-store'};
+const CHUNK=262144,MAX_SEGMENT=12*1024*1024,MAX_AUDIO=8*1024*1024,meta={contentType:'application/json',cacheControl:'private, no-store'};
 function encode(b){let s='';for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode(...b.subarray(i,i+8192));return btoa(s)}
 function decode(s,max){fail(typeof s==='string'&&s.length<=Math.ceil(max/3)*4&&s.length%4===0&&/^[A-Za-z0-9+/]*={0,2}$/.test(s),'Exact bounded original base64 required');const b=Uint8Array.from(atob(s),x=>x.charCodeAt(0));fail(b.length>0&&b.length<=max&&encode(b)===s,'Noncanonical original bytes');return b}
 function valid(v,p){if(p.const!==undefined)return v===p.const;if(p.enum)return p.enum.includes(v);if(p.type==='object')return v&&typeof v==='object'&&!Array.isArray(v)&&(p.additionalProperties!==false||Object.keys(v).every(k=>Object.hasOwn(p.properties,k)))&&(p.required??[]).every(k=>Object.hasOwn(v,k))&&Object.entries(v).every(([k,x])=>p.properties[k]&&valid(x,p.properties[k]));if(p.type==='array')return Array.isArray(v)&&v.length<=(p.maxItems??Infinity)&&v.every(x=>valid(x,p.items));if(p.type==='string')return typeof v==='string'&&v.length>=(p.minLength??0)&&v.length<=(p.maxLength??Infinity)&&(!p.pattern||new RegExp(p.pattern).test(v));if(p.type==='number'||p.type==='integer')return Number.isFinite(v)&&(p.type!=='integer'||Number.isSafeInteger(v))&&v>=(p.minimum??-Infinity)&&v<=(p.maximum??Infinity);return p.type==='boolean'&&typeof v==='boolean'}
