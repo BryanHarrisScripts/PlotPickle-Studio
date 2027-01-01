@@ -4,6 +4,7 @@ No provider, project, approval or native PPF writes. Existing 3.0.16 join unchan
 """
 import argparse
 import hashlib
+from fractions import Fraction
 import json
 import os
 import pathlib
@@ -65,6 +66,20 @@ def audio_raw(path,frames,write_to=None):
     require(n%4==0 and exact<=n<=exact+2048*4,"Decoded audio extent differs")
     return {"exactSamples":exact//4,"rawDecodedSamples":n//4,"trimmedPaddingSamples":(n-exact)//4}
 
+def verify_presentation_timestamps(path,frames,audio):
+    """Prove zero-origin 24fps presentation and exact audio origin/extent."""
+    streams=probe(path);v=[s for s in streams if s["codec_type"]=="video"];a=[s for s in streams if s["codec_type"]=="audio"]
+    require(len(v)==1 and v[0]["r_frame_rate"]=="24/1","Joined video stream differs")
+    base=Fraction(v[0]["time_base"]);step=Fraction(1,24)/base
+    require(step.denominator==1 and int(v[0]["start_pts"])==0 and int(v[0]["duration_ts"])==frames*step,"Joined video timestamp origin or extent differs")
+    step=int(step)
+    packets=json.loads(run(["ffprobe","-v","error","-select_streams","v:0","-show_packets","-show_entries","packet=pts,duration","-of","json",str(path)]))["packets"]
+    require(len(packets)==frames and all(int(x["duration"])==step for x in packets) and sorted(int(x["pts"]) for x in packets)==list(range(0,frames*step,step)),"Joined video presentation timestamps differ")
+    if audio:
+        require(len(a)==1 and a[0]["time_base"]=="1/48000" and int(a[0]["start_pts"])==0 and int(a[0]["duration_ts"])==frames*2000,"Joined audio timestamp origin or extent differs")
+    else:require(not a,"Silent joined output contains audio")
+    return {"presentationTimestampsVerified":True,"videoStartPts":0,"videoTimeBase":str(base),"framePtsStep":step,"lastVideoPts":(frames-1)*step,"audioStartPts":0 if audio else None}
+
 def validate_plan(plan):
     require(plan.get("schema")=="plotpickle.film-join-plan.v1" and plan.get("fps")==24 and type(plan.get("totalFrames")) is int and 1<=plan["totalFrames"]<=MAX_FRAMES,"Explicit private 30-minute QA plan required")
     require(plan.get("audio") in ("verified-audio-mix-48k","silent","silent-reference; unbound cues are markers"),"Unsupported audio plan")
@@ -105,18 +120,19 @@ def join(plan,directory,output):
         listing=work/"concat.txt"
         listing.write_text("".join("file '"+str(f).replace("'","'\\''")+"'\n" for f in files),encoding="utf-8")
         draft=work/"joined.mp4"
-        cmd=["ffmpeg","-v","error","-xerror","-nostdin","-y","-f","concat","-safe","0","-i",str(listing)]
+        cmd=["ffmpeg","-v","error","-xerror","-nostdin","-y","-copyts","-f","concat","-safe","0","-i",str(listing)]
         if audio:cmd+=["-f","s16le","-ar","48000","-ac","2","-i",str(pcm),"-map","0:v:0","-map","1:a:0","-c:v","copy","-c:a","aac","-b:a","192k"]
         else:cmd+=["-map","0:v:0","-c:v","copy","-an"]
         run(cmd+["-movflags","+faststart",str(draft)])
         got=hashlib.sha256();require(update_frame_digest(draft,got)==total and got.digest()==expected.digest(),"Joined decoded frame order or count differs")
         evidence=audio_raw(draft,total) if audio else None
+        timestamps=verify_presentation_timestamps(draft,total,audio)
         actual_peak=sum(x.stat().st_size for x in [pcm,listing,draft])
         with draft.open("rb+") as f:os.fsync(f.fileno())
         # Atomic no-clobber link in the selected output filesystem. No final file on failure.
         os.link(draft,output)
         require(sha(output)==sha(draft),"Final output readback differs")
-        return {"schema":"plotpickle.film-join-receipt.v1","source":plan["source"],"segments":[{"index":r["index"],"sha256":r["sha256"],"frames":r["frames"]} for r in rows],"frames":total,"fps":24,"pictureFramesIdentical":True,"orderedDecodedFrameSha256":got.hexdigest(),"fullDecode":True,"decoder":"ffmpeg","audioSampleCountPerChannel":evidence["exactSamples"] if audio else 0,"audioDecodeEvidence":evidence,"width":plan["width"],"height":plan["height"],"sha256":sha(output),"bytes":output.stat().st_size,"editorialDraftOnly":True,"nativePpfModified":False,"measuredScratchFilesBytes":actual_peak,"estimatedScratchPeakBytes":estimated_peak,"availableBeforeBytes":free,"boundedFrameDigest":True,"qaMaxFrames":MAX_FRAMES}
+        return {"schema":"plotpickle.film-join-receipt.v1","source":plan["source"],"segments":[{"index":r["index"],"sha256":r["sha256"],"frames":r["frames"]} for r in rows],"frames":total,"fps":24,"pictureFramesIdentical":True,**timestamps,"orderedDecodedFrameSha256":got.hexdigest(),"fullDecode":True,"decoder":"ffmpeg","audioSampleCountPerChannel":evidence["exactSamples"] if audio else 0,"audioDecodeEvidence":evidence,"width":plan["width"],"height":plan["height"],"sha256":sha(output),"bytes":output.stat().st_size,"editorialDraftOnly":True,"nativePpfModified":False,"measuredScratchFilesBytes":actual_peak,"estimatedScratchPeakBytes":estimated_peak,"availableBeforeBytes":free,"boundedFrameDigest":True,"qaMaxFrames":MAX_FRAMES}
 
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__);p.add_argument("plan",type=pathlib.Path);p.add_argument("segments",type=pathlib.Path);p.add_argument("output",type=pathlib.Path);a=p.parse_args()

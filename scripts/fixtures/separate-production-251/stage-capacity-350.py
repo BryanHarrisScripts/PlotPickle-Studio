@@ -14,6 +14,7 @@ def stage(root,base,out):
             a=b"import {readLibraryReferences,libraryReferenceImport} from './library-references.mjs';";assert src.count(a)==1;src=src.replace(a,b"import {readLibraryReferences} from '../library-references.mjs';")
             a=b"  if(url.pathname==='/studio/library-playback-import')return playbackImportRoute(request,env);if(url.pathname==='/studio/library-reference-import')return libraryReferenceImport(request,env);\n";assert src.count(a)==1;src=src.replace(a,b'')
         (runtime/'native'/name).write_bytes(src)
+    skill='skills/plotpickle-editor/scripts/join_film_segments_317.py';(out/'skills-overlay'/skill).write_bytes((root/skill).read_bytes().replace(b'\r\n',b'\n'))
     filehash=lambda x:hashlib.sha256(x.read_bytes()).hexdigest()
     manifest={x.relative_to(out).as_posix():filehash(x) for x in sorted(out.rglob('*')) if x.is_file() and x.name!='FILE-SHA256.json'}
     (out/'FILE-SHA256.json').write_bytes((json.dumps(manifest,sort_keys=True,indent=2)+'\n').encode())
