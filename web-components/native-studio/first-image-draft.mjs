@@ -145,7 +145,7 @@ async function batchManifest(request,env,args,io,state){
  const passages=doc.sourceEvidence?.screenplay?.passages??[],addresses=new Set(),rows=[];
  let last=0;
  for(const r of args.rows){
-  if(!exact(r,batchRowProps)||!integer(r.block,1,24)||!integer(r.miniBlock,1,4)||!integer(r.shot,1,25)||!hashPattern.test(r.sha256)||!['image/png','image/webp'].includes(r.mime)||!integer(r.bytes,1,6291456)||typeof r.label!=='string'||!r.label.trim()||r.label.length>160||typeof r.libraryFileId!=='string'||!r.libraryFileId.trim()||r.libraryFileId.length>200||!Array.isArray(r.passageIds)||!r.passageIds.length||r.passageIds.length>20||new Set(r.passageIds).size!==r.passageIds.length)throw Error('Invalid exact image manifest row');
+  if(!exact(r,batchRowProps)||!integer(r.block,1,24)||!integer(r.miniBlock,1,4)||!integer(r.shot,1,25)||!hashPattern.test(r.sha256)||!['image/png','image/webp'].includes(r.mime)||!integer(r.bytes,1,6291456)||typeof r.label!=='string'||!r.label.trim()||r.label.length>160||typeof r.libraryFileId!=='string'||(!r.libraryFileId.trim()&&!(env.PLOTPICKLE_SEPARATE_BATCH===true&&r.libraryFileId===''))||r.libraryFileId.length>200||!Array.isArray(r.passageIds)||!r.passageIds.length||r.passageIds.length>20||new Set(r.passageIds).size!==r.passageIds.length)throw Error('Invalid exact image manifest row');
   const address=rowAddress(r),global=(r.block-1)*100+(r.miniBlock-1)*25+r.shot;
   if(addresses.has(address)||global<=last)throw Error('Manifest must be in increasing unique picture order');addresses.add(address);last=global;
   for(const id of r.passageIds)if(passages.filter(x=>x.id===id&&typeof x.text==='string'&&x.blockNumber===r.block&&x.miniBlockNumber===r.miniBlock).length!==1)throw Error('Passage is not uniquely in selected Mini-Block: '+address);
@@ -234,23 +234,55 @@ async function imageBatchCall(name,request,env,args,io){
  if(name!=='studio_commit_image_batch')throw Error('Unknown image batch action');
  if(remaining.length)throw Error('Batch not fully staged; resume missing originals: '+remaining.map(x=>x.address).join(', '));
  if(await io.hashBytes(new TextEncoder().encode(state.sourceDocument))!==args.ppfSha256)throw Error('Exact source bytes changed');
- const doc=JSON.parse(state.sourceDocument),passages=doc.sourceEvidence?.screenplay?.passages??[],next=structuredClone(state),now=new Date().toISOString(),added=[];
  for(const [i,row] of manifest.rows.entries()){
   const rec=staged[i];if(rec.index!==i)throw Error('Ordered receipt mismatch');
-  const matches=next.shots.filter(x=>rowAddress(x.address??{})===rowAddress(row));
-  if(row.existingId){if(matches.length!==1||matches[0].workingCopyId!==row.existingId||matches[0].sha256!==row.sha256||matches[0].bytes!==row.bytes||!same(matches[0].passageIds,row.passageIds))throw Error('Existing registration changed');verifyWorkingCopyRecord(state,matches[0],doc);continue;}
-  if(matches.length)throw Error('Address already registered');
-  const record={id:crypto.randomUUID(),projectId:args.projectId,sourceRevision:args.sourceRevision,ppfSha256:args.ppfSha256,block:row.block,miniBlock:row.miniBlock,shot:row.shot,passageIds:row.passageIds,sha256:row.sha256,label:row.label,mime:row.mime,bytes:row.bytes,width:rec.width,height:rec.height,decode:rec.decoder,fullDecodeVerified:true,kind:'studio-working-copy-image',nativePpfRegistered:false,humanApproved:false,locked:false,at:now,libraryFileId:row.libraryFileId};
-  const shot={origin:'studio-working-copy',workingCopyId:record.id,shot:(row.block-1)*100+(row.miniBlock-1)*25+row.shot,address:{block:row.block,miniBlock:row.miniBlock,shot:row.shot},label:row.label,sha256:row.sha256,mime:row.mime,width:rec.width,height:rec.height,bytes:row.bytes,passageIds:row.passageIds,script:row.passageIds.map(id=>passages.find(x=>x.id===id).text).join('\n'),mediaVerified:true,ppfSaved:false,ppfLocked:false,nativePpfSaveVerified:false,nativePpfLockVerified:false,humanApproved:'Not approved',humanApprovalVerified:false,verification:'Batch-staged full decode and independently reopened SHA; exact storage version checked at commit'};
-  (next.firstImageDrafts??=[]).push(record);next.shots.push(shot);added.push(record.id);
+  // The private scoped native-picker batch requires a fresh full original proof,
+  // not only the receipt's immutable object version. One row at a time.
+  if(env.PLOTPICKLE_SEPARATE_BATCH===true){const stored=await readBatchObject(env,io.mediaKey(request,row.sha256)),prefix='data:'+row.mime+';base64,';
+   if(!stored||stored.obj.etag!==rec.etag||stored.value.sha256!==row.sha256||!stored.value.dataUrl?.startsWith(prefix))throw Error('Exact original changed before batch commit');
+   const proof=await decode(request,env,{...row,base64:stored.value.dataUrl.slice(prefix.length)},io);
+   if(proof.bytes.length!==row.bytes||proof.width!==rec.width||proof.height!==rec.height)throw Error('Exact original decode changed before batch commit');}
+
  }
- next.revision=state.revision+1;
- next.lastImageBatch={batchId,revision:next.revision,registered:manifest.rows.length,newPictures:added.length,existingPictures:manifest.rows.length-added.length,stagedOriginalsReadbackVerified:staged.length,storageVersionsChecked:true,nativePpfModified:false,newlyLockedShots:0,timelineModified:false};
- next.audit=[...(state.audit??[]),{operation:'register-image-batch',at:now,...next.lastImageBatch}];
+ const doc=JSON.parse(state.sourceDocument),next=composeExactBatchRegistration(state,args,manifest,staged,new Date().toISOString(),manifest.rows.map(()=>crypto.randomUUID()));
  if(!await env.BUCKET.put(io.keyFor(request),JSON.stringify(next),{onlyIf:{etagMatches:etag},httpMetadata:{contentType:'application/json'}}))throw Error('Studio revision conflict; manifest and staged bytes retained, no registration confirmed');
  const reopened=(await io.readState(request,env)).state;
  if(reopened.revision!==next.revision||!same(reopened.lastImageBatch,next.lastImageBatch)||!same(reopened.firstImageDrafts,next.firstImageDrafts)||reopened.sourceDocument!==state.sourceDocument||!same(reopened.reviews,state.reviews)||!same(reopened.timeline,state.timeline)||!same(reopened.shots.map(x=>({origin:x.origin,workingCopyId:x.workingCopyId,sha256:x.sha256})),next.shots.map(x=>({origin:x.origin,workingCopyId:x.workingCopyId,sha256:x.sha256}))))throw Error('Batch state readback differs');
  for(const row of manifest.rows){const shot=reopened.shots.find(s=>rowAddress(s.address??{})===rowAddress(row));verifyWorkingCopyRecord(reopened,shot,doc);}
  await io.catalogSnapshot(request,env,reopened);
  return {batchId,receipt:{...reopened.lastImageBatch,readbackVerified:true},alreadyCommitted:false,registered:manifest.rows.length};
+}
+
+export function composeExactBatchRegistration(state,args,manifest,staged,at,ids){
+ if(!Array.isArray(ids)||ids.length!==manifest.rows.length||ids.some(x=>typeof x!=='string')||typeof at!=='string'||staged.length!==manifest.rows.length)throw Error('Exact deterministic batch composition required');
+ const batchId=args.batchId;
+ const doc=JSON.parse(state.sourceDocument),passages=doc.sourceEvidence?.screenplay?.passages??[],next=structuredClone(state),now=at,added=[];
+ for(const [i,row] of manifest.rows.entries()){
+  const rec=staged[i];if(rec.index!==i)throw Error('Ordered receipt mismatch');
+  const matches=next.shots.filter(x=>rowAddress(x.address??{})===rowAddress(row));
+  if(row.existingId){if(matches.length!==1||matches[0].workingCopyId!==row.existingId||matches[0].sha256!==row.sha256||matches[0].bytes!==row.bytes||!same(matches[0].passageIds,row.passageIds))throw Error('Existing registration changed');verifyWorkingCopyRecord(state,matches[0],doc);continue;}
+  if(matches.length)throw Error('Address already registered');
+  const record={id:ids[i],projectId:args.projectId,sourceRevision:args.sourceRevision,ppfSha256:args.ppfSha256,block:row.block,miniBlock:row.miniBlock,shot:row.shot,passageIds:row.passageIds,sha256:row.sha256,label:row.label,mime:row.mime,bytes:row.bytes,width:rec.width,height:rec.height,decode:rec.decoder,fullDecodeVerified:true,kind:'studio-working-copy-image',nativePpfRegistered:false,humanApproved:false,locked:false,at:now,...(row.libraryFileId?{libraryFileId:row.libraryFileId}:{originalPicker:'native-file'})};
+  const shot={origin:'studio-working-copy',workingCopyId:record.id,shot:(row.block-1)*100+(row.miniBlock-1)*25+row.shot,address:{block:row.block,miniBlock:row.miniBlock,shot:row.shot},label:row.label,sha256:row.sha256,mime:row.mime,width:rec.width,height:rec.height,bytes:row.bytes,passageIds:row.passageIds,script:row.passageIds.map(id=>passages.find(x=>x.id===id).text).join('\n'),mediaVerified:true,ppfSaved:false,ppfLocked:false,nativePpfSaveVerified:false,nativePpfLockVerified:false,humanApproved:'Not approved',humanApprovalVerified:false,verification:'Batch-staged full decode and independently reopened SHA; exact storage version checked at commit'};
+  (next.firstImageDrafts??=[]).push(record);next.shots.push(shot);added.push(record.id);
+ }
+ next.revision=state.revision+1;
+ next.lastImageBatch={batchId,revision:next.revision,registered:manifest.rows.length,newPictures:added.length,existingPictures:manifest.rows.length-added.length,stagedOriginalsReadbackVerified:staged.length,storageVersionsChecked:true,nativePpfModified:false,newlyLockedShots:0,timelineModified:false};
+ next.audit=[...(state.audit??[]),{operation:'register-image-batch',at:now,...next.lastImageBatch}];
+ return next;
+}
+
+// Server-only deterministic precomposition; no registry or approval write.
+export async function prepareExactBatchRegistration(request,env,args,io,at,ids){
+ if(env.PLOTPICKLE_SEPARATE_BATCH!==true)throw Error('Private exact batch composition required');
+ const {state,etag}=await io.readState(request,env);requireBatchSource(state,args);
+ const manifest=await loadConfirmedBatch(request,env,args,io);
+ if(manifest.rows.length<1||manifest.rows.length>20||manifest.rows.some(r=>r.existingId||r.mime!=='image/png'))throw Error('Exact new PNG batch required');
+ if(await io.hashBytes(new TextEncoder().encode(state.sourceDocument))!==args.ppfSha256)throw Error('Exact source bytes changed');
+ const staged=[];
+ // Read bounded receipt groups. The separate job re-verifies every SHA/byte before commit.
+ for(let i=0;i<manifest.rows.length;i+=4)staged.push(...await Promise.all(manifest.rows.slice(i,i+4).map((_,j)=>batchStorageReceipt(request,env,args,io,manifest,i+j))));
+ if(staged.some(x=>!x))throw Error('Exact approved batch incomplete');
+ const next=composeExactBatchRegistration(state,args,manifest,staged,at,ids);
+ return {base:state,stateEtag:etag,next,manifest,staged};
 }
