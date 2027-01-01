@@ -1,7 +1,7 @@
-// PlotPickle 3.1.49 viewer registration. Installed ChatGPT clients can keep the
+// PlotPickle 3.1.50 viewer registration. Installed ChatGPT clients can keep the
 // v2 Home and v1 editor descriptors after refreshing tools. Retain their exact
 // resource identities until these clients have migrated to the native URIs.
-const studioVersion = '3.1.49';
+const studioVersion = '3.1.50';
 const brand = 'PlotPickle Studio';
 const studioTitle = brand+' '+studioVersion;
 const mimeType = 'text/html;profile=mcp-app';
@@ -9,10 +9,10 @@ const domain = '__PP_SITE_ORIGIN__';
 const priorThread = 'ui://plotpickle/native-studio/v3.html';
 const priorHome = 'ui://plotpickle/native-studio/home-v3.html';
 // Change both advertised resource paths when the bundled UI changes.
-const thread = 'ui://plotpickle/native-studio/v3.1.49.html';
-const globalHome = 'ui://plotpickle/native-studio/home-v3.1.49.html';
-const versionedThreadAliases = ['3.0.5','3.0.6','3.0.7','3.0.8','3.0.9','3.0.10','3.0.11','3.0.12','3.0.13','3.0.14','3.0.15','3.0.16','3.0.17','3.0.18','3.1.0','3.1.1','3.1.2','3.1.3','3.1.4','3.1.5','3.1.6','3.1.7','3.1.8','3.1.9','3.1.10','3.1.11','3.1.12','3.1.13','3.1.14','3.1.15','3.1.16','3.1.17','3.1.18','3.1.19','3.1.20','3.1.21','3.1.22','3.1.23','3.1.24','3.1.25','3.1.26','3.1.27','3.1.28','3.1.29','3.1.30','3.1.31','3.1.32','3.1.33','3.1.34','3.1.35','3.1.36','3.1.37','3.1.38','3.1.39','3.1.40','3.1.41','3.1.42','3.1.43','3.1.44','3.1.45','3.1.46','3.1.47','3.1.48'].map(v=>'ui://plotpickle/native-studio/v'+v+'.html');
-const versionedHomeAliases = ['3.0.5','3.0.6','3.0.7','3.0.8','3.0.9','3.0.10','3.0.11','3.0.12','3.0.13','3.0.14','3.0.15','3.0.16','3.0.17','3.0.18','3.1.0','3.1.1','3.1.2','3.1.3','3.1.4','3.1.5','3.1.6','3.1.7','3.1.8','3.1.9','3.1.10','3.1.11','3.1.12','3.1.13','3.1.14','3.1.15','3.1.16','3.1.17','3.1.18','3.1.19','3.1.20','3.1.21','3.1.22','3.1.23','3.1.24','3.1.25','3.1.26','3.1.27','3.1.28','3.1.29','3.1.30','3.1.31','3.1.32','3.1.33','3.1.34','3.1.35','3.1.36','3.1.37','3.1.38','3.1.39','3.1.40','3.1.41','3.1.42','3.1.43','3.1.44','3.1.45','3.1.46','3.1.47','3.1.48'].map(v=>'ui://plotpickle/native-studio/home-v'+v+'.html');
+const thread = 'ui://plotpickle/native-studio/v3.1.50.html';
+const globalHome = 'ui://plotpickle/native-studio/home-v3.1.50.html';
+const versionedThreadAliases = ['3.0.5','3.0.6','3.0.7','3.0.8','3.0.9','3.0.10','3.0.11','3.0.12','3.0.13','3.0.14','3.0.15','3.0.16','3.0.17','3.0.18','3.1.0','3.1.1','3.1.2','3.1.3','3.1.4','3.1.5','3.1.6','3.1.7','3.1.8','3.1.9','3.1.10','3.1.11','3.1.12','3.1.13','3.1.14','3.1.15','3.1.16','3.1.17','3.1.18','3.1.19','3.1.20','3.1.21','3.1.22','3.1.23','3.1.24','3.1.25','3.1.26','3.1.27','3.1.28','3.1.29','3.1.30','3.1.31','3.1.32','3.1.33','3.1.34','3.1.35','3.1.36','3.1.37','3.1.38','3.1.39','3.1.40','3.1.41','3.1.42','3.1.43','3.1.44','3.1.45','3.1.46','3.1.47','3.1.48','3.1.49'].map(v=>'ui://plotpickle/native-studio/v'+v+'.html');
+const versionedHomeAliases = ['3.0.5','3.0.6','3.0.7','3.0.8','3.0.9','3.0.10','3.0.11','3.0.12','3.0.13','3.0.14','3.0.15','3.0.16','3.0.17','3.0.18','3.1.0','3.1.1','3.1.2','3.1.3','3.1.4','3.1.5','3.1.6','3.1.7','3.1.8','3.1.9','3.1.10','3.1.11','3.1.12','3.1.13','3.1.14','3.1.15','3.1.16','3.1.17','3.1.18','3.1.19','3.1.20','3.1.21','3.1.22','3.1.23','3.1.24','3.1.25','3.1.26','3.1.27','3.1.28','3.1.29','3.1.30','3.1.31','3.1.32','3.1.33','3.1.34','3.1.35','3.1.36','3.1.37','3.1.38','3.1.39','3.1.40','3.1.41','3.1.42','3.1.43','3.1.44','3.1.45','3.1.46','3.1.47','3.1.48','3.1.49'].map(v=>'ui://plotpickle/native-studio/home-v'+v+'.html');
 const cachedHome = 'ui://plotpickle/studio/home/v2.html';
 const cachedSidebar = 'ui://plotpickle/studio/sidebar-home/v2.html';
 const cachedEditor = 'ui://plotpickle/studio/review-editor/v1.html';
