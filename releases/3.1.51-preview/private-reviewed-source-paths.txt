@@ -1,0 +1,17 @@
+plugin.json
+.codex-plugin/plugin.json
+releases/3.1.51-preview/cloud-setup.md
+skills/plotpickle-editor/references/continue-film.md
+skills/plotpickle-editor/scripts/join_film_segments_317.py
+web-components/native-studio/native-launch.mjs
+web-components/native-studio/native-panel.mjs
+web-components/native-studio/native-registration.mjs
+web-components/native-studio/release.mjs
+web-components/native-studio/production-native-worker.mjs
+web-components/native-studio/separate-production-opening.mjs
+web-components/native-studio/separate-production-source.mjs
+web-components/native-studio/separate-production-capacity.mjs
+web-components/native-studio/editor-timeline.mjs
+web-components/native-studio/separate-opening-surface.mjs
+web-components/native-studio/isolated-workspace-panel.mjs
+web-components/native-studio/persistent-navigation.mjs
