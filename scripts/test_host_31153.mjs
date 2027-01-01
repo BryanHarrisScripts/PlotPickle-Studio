@@ -96,7 +96,7 @@ test('all three additions in actual existing hosted lessons and native review, n
  const visual=await lesson('visual-storytelling','early-visual-development');
  const s=visual.sections.find(s=>s.heading==='Optional Cinematic Look Lab: Select, adapt and preserve');
  assert.equal(s.points.length,33);
- assert.equal(s.paragraphs.filter(x=>x.startsWith('PickleLens composition practice â€” ')).length,5);
+ assert.equal(s.paragraphs.filter(x=>x.startsWith('PickleLens composition practice — ')).length,5);
  assert.ok(html.includes('Composition guides'));
  assert.ok(html.includes('pp-composition-stage'));
  assert.ok(html.includes("svg.removeAttribute('hidden')"));
