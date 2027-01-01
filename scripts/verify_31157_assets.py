@@ -37,6 +37,6 @@ def verify(directory,rebuild=False):
  assert sha(c['runtime/native/native-panel.mjs'])==record['testedPanelSha256']
  assert sha(''.join(sha(v)+'  '+k[len('runtime/'):]+'\n' for k,v in sorted(c.items()) if k.startswith('runtime/')).encode())==record['testedRuntimeSha256']
  assert len(p)==496 and len(c)==633
- return {'version':'3.1.57','independentlyVerified':True,'rebuild':rebuild,'assets':assets,'memberFingerprints':record['memberFingerprints'],'lockedRecordDigest':row['recordDigest'],'deploymentVerified':False}
+ return {'version':'3.1.57','independentlyVerified':True,'rebuild':rebuild,'assets':assets,'memberFingerprints':record['memberFingerprints'],'recordDigest':row['recordDigest'],'state':row['state'],'deploymentVerified':False}
 if __name__=='__main__':
  ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('directory',type=Path);ap.add_argument('--rebuild',action='store_true');a=ap.parse_args();print(json.dumps(verify(a.directory,a.rebuild),indent=2))
