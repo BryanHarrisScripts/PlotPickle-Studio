@@ -81,7 +81,7 @@ Studio also updates dialogue and long-form coaching, portable continuity checkpo
 
 **Source-linked creative views (#325).** Accepted screenplay scenes and exact passages connect Outline, Structure, Treatment, Script and Reports. Existing source map, manual drafts and explicit review safeguards remain. Unmapped notes never become invented source links, and applying a proposal changes only local unsaved draft.
 
-**PlotPickle Studio 3.1.57** is the last coordinated service, website and installed-plugin baseline. A [tested 3.1.58 developer preview](releases/3.1.58-preview/README.md) qualifies a bounded durable batch workflow with exact original and prior-media verification, atomic registration and lock/place, interrupted-transfer resume and independent post-commit readback. Actual private 20-file application acceptance took 7m04.421s; supplemental per-shot model audit brings total QA to 12m15.946s. Production deployment, device acceptance and full release synchronization remain pending. Use the authorized native app in ChatGPT. The [website](https://plotpickle.com/) remains at the prior coordinated 3.1.57 version; the prospective GitHub 3.1.58 prerelease files are separate, with links intended only for the exact published tag. Installing a portable package does not upgrade the remote service.
+**PlotPickle Studio 3.1.57** is the last coordinated service, website and installed-plugin baseline. A [locked 3.1.58 developer preview](releases/3.1.58-preview/README.md) qualifies a bounded durable batch workflow with exact original and prior-media verification, atomic registration and lock/place, interrupted-transfer resume and independent post-commit readback. Actual private 20-file application acceptance took 7m04.421s; supplemental per-shot model audit brings total QA to 12m15.946s. Production deployment, device acceptance and full release synchronization remain pending. Use the authorized native app in ChatGPT. The [website](https://plotpickle.com/) remains at the prior coordinated 3.1.57 version; the prospective GitHub 3.1.58 prerelease files are separate, with links intended only for the exact published tag. Installing a portable package does not upgrade the remote service.
 
 The [developer preview](#public-downloads) retains cinematic shot and sequence review and **Motion → Revise clip**, which prepares an editable prompt. You choose whether to send it. Downloading a ZIP does not update your existing private installation.
 
@@ -162,7 +162,7 @@ Each private story and its files belong to its creator. Keep the current PlotPic
 
 ## Public downloads
 
-**3.1.58 developer preview** (qualified TESTED private candidate; publication, deployment, device acceptance and coordinated website/install update pending) · [Release notes and all four assets](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/tag/v3.1.58-preview.1)
+**3.1.58 developer preview** (qualified LOCKED prerelease; publication, deployment, device acceptance and coordinated website/install update pending) · [Release notes and all four assets](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/tag/v3.1.58-preview.1)
 
 Choose **one** ZIP and its matching SHA-256 file. GitHub’s automatic source archives are for developers. They do not install Studio.
 
