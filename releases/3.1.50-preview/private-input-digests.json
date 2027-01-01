@@ -1,0 +1,29 @@
+{
+  "baseAssets": {
+    "PlotPickle-Studio-3.1.49-cloud-install-kit-preview.zip": "46017a29a1e6170cab65a7c08474a05c6ff475ed9203ea1ba2e21bc857a4f68b",
+    "PlotPickle-Studio-3.1.49.zip": "48708452bfc4d8023864db39adb4cb7120bbca48817fb1dfa2d5d0e4540fa989",
+    "SHA256SUMS-cloud-install-kit-preview.txt": "9b65e73e1171d880081a5bedfa6498a3418b6e258d588971d2f34f1d3dc5bf10",
+    "SHA256SUMS.txt": "20799b28f1d7be45c7344baeb145485578de55a4dd3791cd660da5cd719fc7f4"
+  },
+  "baseCommit": "a5ca079af985b76afe38540095e5814627baa78b",
+  "enginePatchSha256": "3fd2642896c90eabc2bf0de7f4f9f55c37dc0a3fc40ddca78047e2af6a3e5784",
+  "patchedEngineSha256": "31bf872094f404d9d15e25b91993bc0ef9e1e99573af6861fe01afddc4f3a0e0",
+  "schema": "plotpickle.preview-31150-approved-inputs.v1",
+  "sourceSha256": {
+    ".codex-plugin/plugin.json": "152bdd0fac5f5c5955c08a4236b30e5f261bba29d29319581cb0ac2cc8b3a001",
+    "plugin.json": "e9959696b3eb2635d6d1bacd4b67a6b6a07db3bf107f4fc0364e32919abf1ee2",
+    "releases/3.1.50-preview/cloud-setup.md": "969f2f3b3ff6cefe79ee211e189f8917c19cbb2e2ff74e2b92039e5f1afcd323",
+    "skills/plotpickle-editor/references/continue-film.md": "beb927aa26665ad04e5de086d086f4fbd3fe5ad79d3aed065e38abfbd711363f",
+    "skills/plotpickle-editor/scripts/join_film_segments_317.py": "9588ba6ea924a9c4942fae38ca93791b1912bf119a04a7f43f78f31df4cdc52c",
+    "web-components/native-studio/editor-timeline.mjs": "07dbc447f513480de537f23a47acd199c8e02e9c1a27344071711c9fe631d6ab",
+    "web-components/native-studio/native-launch.mjs": "046b46ab15f59090d350eb1acb4190806e675a38e079bde137ec22c862e80969",
+    "web-components/native-studio/native-panel.mjs": "607e353f6a42de93e777e480e19c0cf3e46547a1f431015d520e25264ec1a317",
+    "web-components/native-studio/native-registration.mjs": "5fadb7453c34ecf7de1cf6050f90b0113633f11b8efdf378ec1c332fab3e7940",
+    "web-components/native-studio/production-native-worker.mjs": "abcce7dfebde0c312d7a4cb729fd484e66dd80fea723044eb242ae4ad47ce99f",
+    "web-components/native-studio/release.mjs": "ec6e59f73bb451f02dd058148545fe8fd699c819dcfcd949603a0c99c8f8d65e",
+    "web-components/native-studio/separate-opening-surface.mjs": "3822bd6f7c77dbb44a140fb06140cd89c140fc55fe189b48ff50d61c398f68c8",
+    "web-components/native-studio/separate-production-capacity.mjs": "6b408371c2ad55be7f86b8ba6caa0298d45e31120f1198e664c637d40b985310",
+    "web-components/native-studio/separate-production-opening.mjs": "d2d70ef2c2dab1b62a147e540abd31565c9c6984efa6335cf1c49b0c6addf85d",
+    "web-components/native-studio/separate-production-source.mjs": "1bb856b5deaa812a0aab31bd0041c9db80d8555a6531e6caffb313dc4750f893"
+  }
+}

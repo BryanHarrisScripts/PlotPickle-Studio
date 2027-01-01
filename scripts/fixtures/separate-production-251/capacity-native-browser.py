@@ -27,5 +27,18 @@ with sync_playwright() as pw:
   expect(ed.get_by_text('24 source-pinned segments',exact=False)).to_contain_text('Not rendered',timeout=30000)
   ev=page.request.get(u+'/evidence').json();assert ev['unchanged'] and not ev['writes'] and 'studio_plan_separate_film_segments' in ev['calls']
   print('PASS',w,'native Library Resume -> Editor, 120 originals, 30m, audio, read-only segment preflight, unchanged',flush=True)
-  page.screenshot(path=str(Path(os.environ.get('PP350_CAPACITY_OUTPUT','.') )/('native-%d.png'%w)));page.close()
+  ticks=ed.locator('.pe-tick')
+  assert ticks.evaluate_all("ns=>ns.every((n,i)=>!i||ns[i-1].getBoundingClientRect().right<=n.getBoundingClientRect().left+1)")
+  page.screenshot(path=str(Path(os.environ.get('PP350_CAPACITY_OUTPUT','.') )/('native-%d.png'%w)))
+  if w==1440:
+   g=f.locator('[data-control="ControlGraph"]')
+   if not g.is_visible() and f.locator('[data-pp-nav-group="Control"]').is_visible():f.locator('[data-pp-nav-group="Control"]').click()
+   if not g.is_visible() and f.locator('[data-pp-nav-group="Oversight"]').is_visible():f.locator('[data-pp-nav-group="Oversight"]').click()
+   g.wait_for(timeout=10000);g.click()
+   f.get_by_role('tablist',name='Knowledge Graph views').wait_for(timeout=15000)
+   f.get_by_label('Craft question').fill('eye trace');f.get_by_label('Production stage').select_option('Edit');f.get_by_role('button',name='Find references',exact=True).click()
+   f.get_by_role('heading',name='Candidate references').wait_for(timeout=15000);assert f.get_by_text('Retrieved for consideration only.',exact=False).is_visible() and f.get_by_text('Editorial attention',exact=False).count()>0
+   assert page.request.get(u+'/evidence').json()['unchanged']
+   print('PASS actual native Graph retrieval exact editorial attention reference, zero source writes',flush=True)
+  page.close()
  b.close()

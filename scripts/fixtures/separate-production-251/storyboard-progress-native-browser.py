@@ -3,6 +3,12 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 url='http://127.0.0.1:'+sys.argv[1]; root=Path(sys.argv[2]); exe=sys.argv[3]
 def evidence():return json.load(urllib.request.urlopen(url+'/evidence'))
+def wait_rows(msg,label,count):
+ deadline=time.monotonic()+30
+ while time.monotonic()<deadline:
+  if msg.inner_text().count(label)==count:return
+  time.sleep(.05)
+ assert msg.inner_text().count(label)==count,(label,count,msg.inner_text())
 e=evidence(); scope=e['scope']; pin=e['pair']['acceptedPin']; ids=e['sourceIds']
 def png(n):
  w=h=930 if n in [4,23] else 128
@@ -34,9 +40,9 @@ with sync_playwright() as p:
  inp.set_input_files(files(bad,manifest(bad)));msg.get_by_text('Wrong original:',exact=False).wait_for(timeout=30000);assert go.is_disabled() and evidence()['writeCount']==before
  wrong=manifest(selection,screenplaySha256='0'*64);inp.set_input_files(files(selection,wrong));msg.get_by_text('Source, manifest or selection differs',exact=False).wait_for(timeout=30000);assert go.is_disabled() and evidence()['writeCount']==before
  dup=[dict(r) for r in selection];dup[-1]['shot']=dup[0]['shot'];inp.set_input_files([str(manifest(dup))]+[str(paths[r['shot']]) for r in selection]);msg.get_by_text('Invalid/duplicate row',exact=False).wait_for(timeout=30000);assert go.is_disabled() and evidence()['writeCount']==before
- inp.set_input_files(files(selection,manifest(selection)));msg.get_by_text('SHA matched',exact=False).wait_for(timeout=30000);assert msg.inner_text().count('SHA matched')==10
+ inp.set_input_files(files(selection,manifest(selection)));wait_rows(msg,'SHA matched',10);assert msg.inner_text().count('SHA matched')==10
  # 20 exact ones, fail deliberately after five registrations then resume same selection.
- rs=rows[3:23];inp.set_input_files(files(rs,manifest(rs)));msg.get_by_text('SHA matched',exact=False).wait_for(timeout=30000);assert msg.inner_text().count('SHA matched')==20
+ rs=rows[3:23];inp.set_input_files(files(rs,manifest(rs)));wait_rows(msg,'SHA matched',20);assert msg.inner_text().count('SHA matched')==20
  go.click();st.get_by_text('Fictional transfer interrupted',exact=False).wait_for(timeout=180000);assert msg.inner_text().count('Saved; verified, unlocked')==5
  go.click();st.get_by_text('Batch saved/skipped; no lock or placement.',exact=True).wait_for(timeout=240000);assert msg.inner_text().count('Verified; skipped')==5 and msg.inner_text().count('Saved; verified, unlocked')==15
  for n in [1,2,3,4,23]:

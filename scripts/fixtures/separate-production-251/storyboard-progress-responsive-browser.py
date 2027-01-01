@@ -1,6 +1,6 @@
 from playwright.sync_api import sync_playwright
 from pathlib import Path
-import sys,json
+import sys,json,time
 url='http://127.0.0.1:'+sys.argv[1];root=Path(sys.argv[2]);exe=sys.argv[3]
 with sync_playwright() as p:
  b=p.chromium.launch(executable_path=exe,headless=True)
@@ -20,7 +20,8 @@ with sync_playwright() as p:
   assert rec.locator('..').get_attribute('open') is None
   f.get_by_text('Batch import (up to 20)',exact=True).click()
   m=root/'fictional-approved-selection.json';j=json.loads(m.read_text(encoding='utf8'));paths=[str(m)]+[str(root/r['filename']) for r in j['rows']]
-  f.locator('#ppOpening-batch').set_input_files(paths);msg=f.locator('#ppOpening-batchRows');msg.get_by_text('Already saved; verify',exact=False).wait_for(timeout=30000)
+  f.locator('#ppOpening-batch').set_input_files(paths);msg=f.locator('#ppOpening-batchRows');deadline=time.monotonic()+30
+  while time.monotonic()<deadline and msg.inner_text().count('Already saved; verify')!=20:time.sleep(.05)
   assert msg.inner_text().count('Already saved; verify')==20
   f.locator('#ppOpening-batchImport:not([disabled])').wait_for(timeout=30000);assert '20/20 saved' in f.locator('#ppOpening-progress').inner_text()
   assert f.locator('#ppOpening-batchProof').locator('..').get_attribute('open') is None
