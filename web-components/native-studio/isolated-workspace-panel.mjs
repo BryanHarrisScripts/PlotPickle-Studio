@@ -18,7 +18,7 @@ export function installSeparateWorkspace(api,sections,mapFactory,books,castingDr
  function sectionState(name){
   const displayed=name;if(name==='StoryMap')name='Structure';
   const s=selected?.creative.sections[name];
-  if(name==='Editor')return {color:'red',label:productionCache?.data?.production?.videoClips?productionCache.data.production.videoClips+' planned picture clips; motion, audio and render not qualified.':'No verified separate production timeline. Read-only source planning is available.'};
+  if(name==='Editor')return {color:'red',label:productionCache?.data?.production?.videoClips?productionCache.data.production.videoClips+' planned picture clips; '+(productionCache.data.production.inventory?.some(x=>x.motion)?'motion originals present; full cut not rendered.':'motion, audio and render not qualified.'):'No verified separate production timeline. Read-only source planning is available.'};
   if(['ScratchVoices','Voices'].includes(name)){
    const roles=selected?.creative.sections.Characters.content?.profiles??[];
    if(!roles.length)return {color:'red',label:'Save the character profiles before voice casting.'};
@@ -426,7 +426,7 @@ loadProduction().then(d=>{if(!r.isConnected||!d)return;offer({...d,initialEditor
    if(editor){
     if(t?.fps!==24||!Array.isArray(w.shots)||w.shots.length!==0||!lanes.every(l=>t.tracks?.[l]===0&&Array.isArray(w.clips?.[l])&&w.clips[l].length===0)||t.attachedRender!==null)throw Error('Timeline not qualified');
     const view=el('div'),workshop=el('details'),body=el('div'),note=el('p','Reopening accepted production timeline.');card.append(view,note,workshop);workshop.append(el('summary','Storyboard stills and source acceptance'),body);body.append(sourceInfo);workshop.open=openSelectedStill;
-    const updatePicture=mountEditorTimeline(view,{call,block:mapScope.block,mini:mapScope.miniBlock,shot:mapScope.shot,review:x=>{mapScope={block:x.block,miniBlock:x.miniBlock,shot:x.shot};openSelectedStill=true;show('Editor');}});
+    const updatePicture=mountEditorTimeline(view,{call,block:mapScope.block,mini:mapScope.miniBlock,shot:mapScope.shot,refresh:x=>{productionCache=null;mapScope={block:x.block,miniBlock:x.miniBlock,shot:x.shot};show('Editor');},review:x=>{mapScope={block:x.block,miniBlock:x.miniBlock,shot:x.shot};openSelectedStill=true;show('Editor');}});
     updatePicture(null);const update=d=>{if(!view.isConnected)return;if(!d)workshop.open=true;note.textContent=d?'':'No accepted production picture. No film duration measured.';updatePicture(d);mark();};
     loadProduction().then(update).catch(e=>{if(view.isConnected)note.textContent='Production evidence unavailable: '+e.message;});separateProductionSource(body,script,update);
    }else card.append(sourceInfo);
