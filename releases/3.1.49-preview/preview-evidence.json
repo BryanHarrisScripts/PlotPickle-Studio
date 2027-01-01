@@ -1,0 +1,26 @@
+{
+  "version": "3.1.49",
+  "tag": "v3.1.49-preview.1",
+  "scope": "hosted-studio-and-developer-preview",
+  "status": "approved",
+  "stable": "3.0.0",
+  "ownerReleaseApproval": true,
+  "deploymentVerified": false,
+  "independentAccountVerified": false,
+  "stableReleaseVerified": false,
+  "baseSha256": "e9e1772bd6e547a75ca1c1e77b5182a677feb7344c9af3c9fe4952c24482beca",
+  "assets": {
+    "PlotPickle-Studio-3.1.49-cloud-install-kit-preview.zip": "46017a29a1e6170cab65a7c08474a05c6ff475ed9203ea1ba2e21bc857a4f68b",
+    "PlotPickle-Studio-3.1.49.zip": "48708452bfc4d8023864db39adb4cb7120bbca48817fb1dfa2d5d0e4540fa989",
+    "SHA256SUMS-cloud-install-kit-preview.txt": "9b65e73e1171d880081a5bedfa6498a3418b6e258d588971d2f34f1d3dc5bf10",
+    "SHA256SUMS.txt": "20799b28f1d7be45c7344baeb145485578de55a4dd3791cd660da5cd719fc7f4"
+  },
+  "approvedRecordDigest": "6d22a66c239621a1bf9d00e1575f32329c21a00a0007fc9c507076d015883886",
+  "testedSource": "67ce127c56c8de5e2f36f61afac1bbdfebb0c84f",
+  "testedPanelSha256": "03c069b06643f67a60e7751ef91e4dc1d98197d4b8f0e92ee0e2a33138f93667",
+  "testedRuntimeSha256": "d87ca25b6e97c534ba5f575d76e301b23322134aaae5a40d0f06a395c7bd5247",
+  "memberFingerprints": {
+    "PlotPickle-Studio-3.1.49-cloud-install-kit-preview.zip": "370b64b3db1230671164c2b7b1906cb9c232decf26a4b88f933979fc0dbb8ea6",
+    "PlotPickle-Studio-3.1.49.zip": "4ea9d4dc70b7e819ec119303dd2e20097ec2ce840a2a5f1141cff9ebe15c1552"
+  }
+}

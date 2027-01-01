@@ -23,10 +23,13 @@ export function packControlGraph(projected){
  const sources=Object.entries(projected.sources).map(([k,v])=>[intern(k),intern(v.sha256),intern(v.url)]);
  const width=Math.max(8,Math.ceil(Math.log2(dict.length+2))),mask=(1<<width)-1;
  const encode=rows=>{let bytes='',acc=0,bits=0;for(const row of rows)for(const n of row){acc=(acc<<width)|(n===none?mask:n===absent?mask-1:n);bits+=width;while(bits>=8){bits-=8;bytes+=String.fromCharCode((acc>>>bits)&255);}}if(bits)bytes+=String.fromCharCode((acc<<(8-bits))&255);return btoa(bytes)};
- return {schema:projected.schema,commit:projected.commit,coverage:projected.coverage,books:projected.books,width,nodes:encode(nodes),edges:encode(edges),sources:encode(sources),dict};
+ // Front-code only consecutive string prefixes; dictionary indices and decoded values are identical.
+ let previous='';const compact=dict.map(value=>{if(typeof value!=='string')return value;let n=0;while(n<previous.length&&previous[n]===value[n])n++;previous=value;return n>5?[n,value.slice(n)]:value;});
+ return {schema:projected.schema,commit:projected.commit,coverage:projected.coverage,books:projected.books,width,prefixes:true,nodes:encode(nodes),edges:encode(edges),sources:encode(sources),dict:compact};
 }
 export function unpackControlGraph(packed){
- const get=i=>i===65535?undefined:packed.dict[i];
+ let previous='';const dict=packed.prefixes?packed.dict.map(value=>{if(Array.isArray(value)){const [n,s]=value;if(value.length!==2||!Number.isInteger(n)||n<0||n>previous.length||typeof s!=='string')throw Error('Malformed graph prefix');value=previous.slice(0,n)+s;}if(typeof value==='string')previous=value;return value;}):packed.dict;
+ const get=i=>i===65535?undefined:dict[i];
  const fields=['id','type','title','number','act','state','status'];
  const decode=(keys,row)=>Object.fromEntries(keys.map((k,i)=>[k,get(row[i])]).filter(([,v])=>v!==undefined));
  const width=packed.width??16,mask=(1<<width)-1;
