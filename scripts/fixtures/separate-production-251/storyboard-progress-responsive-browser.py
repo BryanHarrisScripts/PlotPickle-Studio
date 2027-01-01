@@ -36,4 +36,3 @@ with sync_playwright() as p:
   page.screenshot(path=str(root/('storyboard-%d.png'%width)),full_page=True)
   print('PASS',width,'saved counts; next unfinished S04; exact prior lock and source; no writes; no width overflow',flush=True);page.close()
  b.close()
-

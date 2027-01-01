@@ -51,4 +51,3 @@ with sync_playwright() as p:
   else:assert 'Verified draft still' not in rec
  assert not errors,errors
  print('PASS 10-file and 20-file exact preview, wrong hash/source/duplicate zero writes, five-prefix interrupted, exact retry skip and 15 remaining; S01–03 independently unchanged and 20 unlocked. Full-size 2.6 MB originals S04 & S23.');browser.close()
-
