@@ -65,6 +65,30 @@ export function withEditorialReference(graph){
  return {...graph,nodes:[...graph.nodes,{...editorialReference,source:{...editorialSource}}],edges:[...graph.edges,...edges],sources:extraSources,
  coverage:{...graph.coverage,actual:{...graph.coverage.actual,'optional-reference':(graph.coverage.actual['optional-reference']??0)+1},edgeCount:graph.edges.length+edges.length,sourceDocumentCount:Object.keys(extraSources).length}};
 }
+export const CINEMATIC_REFERENCE_ID='optional-reference:action-lines-to-cinematic-decisions';
+const cinematicPath='skills/plotpickle-creative/references/action-lines-to-cinematic-decisions.md';
+const cinematicSource={path:cinematicPath,sha256:'9de91e5887ae82ed21570b8c1ca15148e10c7b63414c13818557429ea0e141ee',locator:'Original practice: The evening announcement',sourceCommit:'b8ba580d8b707bb42e3983871ba8db64ca3cf0ab'};
+const cinematicRoutes=[
+ ['concept:perspective',['withheld vantage','withheld viewpoint'],'Separate scripted vantage from inferred meaning and proposed framing.'],
+ ['concept:visual',['practical light reveals information','motivated light as evidence'],'Use established practical light and compare a reversible visual treatment.'],
+ ['concept:dialogue',['deliberately direct dialogue','receiver s consequential choice','public announcement heard differently'],'Compare direct and indirect speech by the choice and cost it produces.'],
+ ['concept:sound',['recorded evidence continuity','exact replay','recording as evidence'],'Pin the recorded source and distinguish trace, listener interpretation, claim and corroboration.'],
+ ['concept:editing',['listener hold versus speaker cut','isolated editorial passes','listen without picture mute picture'],'Compare a held receiver and motivated cut; verify actual playback separately.'],
+ ['concept:motion',['motion intent versus result','normal speed motion check'],'Separate required source action and flexible treatment; verify actual normal-speed evidence.'],
+ ['concept:visual',['original look transfer','look across person prop environment'],'Test original look continuity alongside identity, not fixed tonal proportions.']
+];
+const cinematicReference={id:CINEMATIC_REFERENCE_ID,type:'optional-reference',title:'From action lines to a cinematic decision',state:'optional-contextual-reference',summary:'Original optional guidance connecting scripted facts, reasonable inference and proposed filmmaking decisions; purposeful directness, receiver agency, practical light, withheld vantage, and recording evidence.',evidenceScope:'Original private candidate, not installed; read the bundled source. No automatic generation, edit, scoring or publication.',source:cinematicSource};
+export function withCinematicReference(graph){
+ if(!graph||graph.nodes.some(n=>n.id===CINEMATIC_REFERENCE_ID))return graph;
+ const ids=new Set(graph.nodes.map(n=>n.id)),edges=[];
+ const add=(from,type,reason)=>{if(ids.has(from))edges.push({from,to:CINEMATIC_REFERENCE_ID,type,status:'proposed-original-mapping',reason,source:{...cinematicSource}})};
+ for(const [id,,reason] of cinematicRoutes)add(id,'OPTIONAL_CONTEXT_REFERENCE',reason);
+ for(const name of ['plotpickle-writer','plotpickle-director','plotpickle-cinematographer','plotpickle-continuity','plotpickle-creative-editor','plotpickle-creative-reviewer','plotpickle-elara','plotpickle-design','plotpickle-editor'])add('skill:'+name,'OPTIONAL_DISCIPLINE_REFERENCE','Optional original decision context; existing discipline remains authoritative.');
+ for(const id of ['mood-colour-visual-language','dialogue-action','dialogue-subtext','dialogue-speech-silence-action','essentials-screen-evidence','screenplay-reveals-and-causality','plan-the-move','precision-inference-lab','screen-evidence-lab','dialogue-breath-test-lab','stage-the-shot-check-the-clip','revision-loss-test-lab','early-visual-development','hold-or-cut'])add('lesson:'+id,'OPTIONAL_CONTEXT_REFERENCE','Existing lesson with optional source-linked original decision example.');
+ // Private source commit is local-only. No public URL until the qualified release owns a verified published source.
+ const sources={...graph.sources,[cinematicPath]:{sha256:cinematicSource.sha256,url:null}};
+ return {...graph,nodes:[...graph.nodes,{...cinematicReference,source:{...cinematicSource}}],edges:[...graph.edges,...edges],sources,coverage:{...graph.coverage,actual:{...graph.coverage.actual,'optional-reference':(graph.coverage.actual['optional-reference']??0)+1},edgeCount:graph.edges.length+edges.length,sourceDocumentCount:Object.keys(sources).length}};
+}
 export const withContextReferences=graph=>withEditorialReference(withDecisionReference(graph));
 const LIMITS={lesson:5,skill:4,study:3,case:3,practice:2,'optional-reference':1};
 const ROUTES=new Set(['RECOMMENDS_LESSON','RECOMMENDS_SKILL','CONCEPT_MATCH','ILLUSTRATES_CONCEPT']);
@@ -74,10 +98,11 @@ export function selectKnowledge(graph,{query,stage=null,commit=null,limit=null}=
  require(!commit||commit===graph.commit,'STALE_GRAPH');
  require(typeof query==='string'&&query.trim()&&query.length<=600,'INVALID_QUERY');
  require(stage===null||['Design','Develop','Make','Edit','Share'].includes(stage),'INVALID_STAGE');
- graph=withContextReferences(graph);
+ graph=withCinematicReference(withContextReferences(graph));
  const nq=normalize(query), byId=new Map(graph.nodes.map(x=>[x.id,x]));
  const relevant=decisionRoutes.map(([id,aliases,reason])=>({id,hits:aliases.filter(a=>includes(nq,a)),reason})).filter(x=>x.hits.length);
  const editorialRelevant=editorialRoutes.map(([id,aliases,reason])=>({id,hits:aliases.filter(a=>includes(nq,a)),reason})).filter(x=>x.hits.length);
+ const cinematicRelevant=cinematicRoutes.map(([id,aliases,reason])=>({id,hits:aliases.filter(a=>includes(nq,a)),reason})).filter(x=>x.hits.length);
  const concepts=graph.nodes.filter(x=>x.type==='concept').map(node=>{
    const hits=node.aliases.filter(a=>includes(nq,a));
    if(!hits.length)return null;
@@ -87,7 +112,7 @@ export function selectKnowledge(graph,{query,stage=null,commit=null,limit=null}=
  }).filter(Boolean).sort(stable).slice(0,7);
  // If only an optional-reference phrase matched, expose its existing canonical concept links
  // as a fallback, without changing ranking of any prior matched concept/lesson.
- if(!concepts.length)for(const r of [...relevant,...editorialRelevant].filter((r,i,a)=>a.findIndex(x=>x.id===r.id)===i).slice(0,7)){
+ if(!concepts.length)for(const r of [...relevant,...editorialRelevant,...cinematicRelevant].filter((r,i,a)=>a.findIndex(x=>x.id===r.id)===i).slice(0,7)){
    const node=byId.get(r.id);if(node)concepts.push({node,score:2,hits:r.hits});
  }
  const cm=new Map(concepts.map(x=>[x.node.id,x])), ranked=new Map();
@@ -129,6 +154,13 @@ export function selectKnowledge(graph,{query,stage=null,commit=null,limit=null}=
    prior.score+=editorialRelevant.reduce((sum,v)=>sum+v.hits.length*4,0);
    for(const r of editorialRelevant)prior.reasons.push({concept:byId.get(r.id)?.title||'Editorial context',status:'optional-contextual-match',reason:r.reason,source:editorial.source});
    ranked.set(editorial.id,prior);
+ }
+ const cinematic=byId.get(CINEMATIC_REFERENCE_ID);
+ if(cinematic&&cinematicRelevant.length&&cinematic.source?.sha256===cinematicSource.sha256){
+   const prior=ranked.get(cinematic.id)||{node:cinematic,score:0,reasons:[]};
+   prior.score+=cinematicRelevant.reduce((sum,v)=>sum+v.hits.length*4,0);
+   for(const r of cinematicRelevant)prior.reasons.push({concept:byId.get(r.id)?.title||'Cinematic decision context',status:'optional-contextual-match',reason:r.reason,source:cinematic.source});
+   ranked.set(cinematic.id,prior);
  }
  const max=Object.fromEntries(Object.entries(LIMITS).map(([k,v])=>[k,Math.min(v,Number.isSafeInteger(limit)&&limit>0?limit:v)]));
  const groups=Object.fromEntries(Object.keys(max).map(k=>[k,[]]));
