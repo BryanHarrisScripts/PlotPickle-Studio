@@ -1,0 +1,30 @@
+{
+  "version": "3.1.58",
+  "tag": "v3.1.58-preview.1",
+  "scope": "hosted-studio-and-developer-preview",
+  "status": "tested",
+  "stable": "3.0.0",
+  "ownerReleaseApproval": false,
+  "delegatedApproval": false,
+  "deploymentVerified": false,
+  "independentAccountVerified": false,
+  "stableReleaseVerified": false,
+  "baseSha256": "34f1d7eccb630b83c60c40b232324ac4abd8ecbf3e4056dc75dc78ae4e271772",
+  "assets": {
+    "PlotPickle-Studio-3.1.58-cloud-install-kit-preview.zip": "826e7d3e5ad893a3ba1fc9553a9a133c9fa46921b2ee6ff6703fe229cccdce68",
+    "PlotPickle-Studio-3.1.58.zip": "8248975df14244020439aef34cf989efab88672dbf3c8db6c62afb88e1e21a7b",
+    "SHA256SUMS-cloud-install-kit-preview.txt": "84c52062e55b2c0f2fbf8894c0d16e0760f1e79462332453f2096b81fb759909",
+    "SHA256SUMS.txt": "ee43cf9f4846da4126713c9b7e8957d5c3cebfaa560c596b6882e9b026794b0d"
+  },
+  "approvedRecordDigest": "49a2c34ab659e4a57cf96c6acfe3894d59c1d6989fb540845f9c01fbb0191dd8",
+  "testedSource": "d43554de9d7fd4f252d99fa19fd5232325b41e9d",
+  "testedPanelSha256": "c6c7e4e6ff4e0fee6b6876a25f5eb067a956b166a41437e7d146b241fecd59c4",
+  "testedRuntimeSha256": "90555bc464f5199558646dfd91f2512b6a27842d40e71ebc7f2dc05b447a1e91",
+  "sitePanelSha256": "89c464b33fa2a463539ad796407faa5e3ba1392f4cabac4bd1d1b0732c2197fa",
+  "siteRuntimeSha256": "e9e3ec9131d0fb2988940e5b260447f516b827c5ffb15f112d5a66c7ca77936c",
+  "memberFingerprints": {
+    "PlotPickle-Studio-3.1.58-cloud-install-kit-preview.zip": "1ed28c40ebb6c61feab888d0697ec74e311720985aab10321d5e0aee4eb6dceb",
+    "PlotPickle-Studio-3.1.58.zip": "daa43c46707105a4e8abaed55ae10c896da7e5e5f20adf9da6b6278a112d2770"
+  },
+  "coordinatedRelease": "TESTED isolated candidate only. Owner-private hosted application acceptance 424.421 seconds; additional model audit 294.471 seconds; total including independent supplemental audit 735.946 seconds. Live 3.1.57 untouched; root approval, versioned exact CI, live deployment and independent distribution/device verification remain pending."
+}
