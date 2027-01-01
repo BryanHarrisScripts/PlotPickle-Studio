@@ -1,0 +1,25 @@
+{
+  "baseAssets": {
+    "PlotPickle-Studio-3.1.53-cloud-install-kit-preview.zip": "e5934d20d8a08820f00b97ab7e226d8a3c5d10b73ed07fa7f41f9e071ecbc270",
+    "PlotPickle-Studio-3.1.53.zip": "f093500181a84c10ff69536af70a94a99ada138f08d9301bc0e1ffb5b93ff79f",
+    "SHA256SUMS-cloud-install-kit-preview.txt": "3fac9fcf61c2e825bd1a990ef1b787cf1e7e3ccf9449994a110e8babd531ccf3",
+    "SHA256SUMS.txt": "b50f043e17581092dad629afdfacff0049fbd231a64eea64a39b210025c10c85"
+  },
+  "baseCommit": "2b1e91836594997e9e35eaa9632cb3266297e4db",
+  "preservedEngineSha256": "9c7e8ce1246ab7a2f2cc441a0023e13c8301b9a35c8f2f48e8d41a7f2f12da81",
+  "schema": "plotpickle.preview-31154-approved-inputs.v1",
+  "sourceSha256": {
+    ".codex-plugin/plugin.json": "aa6f32ca3f8e000564aa39404a4e6add994743aaffb7f3b7a5efe14b9a47ea03",
+    "plugin.json": "057d618ba4df3661094306f8b901a82f42855dcef54d4b328291368a753f708c",
+    "releases/3.1.54-preview/cloud-setup.md": "089a623c250ac22610f44a56c6767d651999dbc62028757ab8f90718ff9aaeef",
+    "scripts/fixtures/separate-production-251/precompose-native-panel.mjs": "38a82100adc5e286eb5fb9eaf615770e62461ced6ddb9785469c1e5658fd9986",
+    "skills/plotpickle-editor/references/continue-film.md": "9f0d41101fbe3eb8299283986e87e521cfe31238e29a9083b5f366c79cb4e16d",
+    "web-components/native-studio/native-launch.mjs": "361f3f7dd9577efe97a1d37442a18cb5e978fa004afa92f3d69fd6effcd7818f",
+    "web-components/native-studio/native-panel.mjs": "16ef4fb81a52a2b4a18fc8445884042c15c1f9b98fbb7a6efded1e3988e65029",
+    "web-components/native-studio/native-registration.mjs": "7a37d1d1c2186390cb79a194cf5731f8f2dff2fe0166eacae05fb9d78fa1677d",
+    "web-components/native-studio/release.mjs": "0849e468e67fda4d54102c11c98b4679216b35bcc443f31e9a74bed6b985f459",
+    "web-components/native-studio/separate-opening-surface.mjs": "aa6877ff17e1340b3f77bf053e40317b56b84a4b2dbb09a30e659c91f5bbf769",
+    "web-components/native-studio/separate-production-opening.mjs": "b7d501650a1705492e218d89e8924bb48b874789b288ba69aa743e6e6b8bc02f",
+    "web-components/native-studio/separate-production-source.mjs": "300ebf7f8a4e5265101b53d59ea82f839b6aab5921204ce7ba40342e4a9ddbdf"
+  }
+}
