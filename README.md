@@ -81,7 +81,7 @@ Studio also updates dialogue and long-form coaching, portable continuity checkpo
 
 **Source-linked creative views (#325).** Accepted screenplay scenes and exact passages connect Outline, Structure, Treatment, Script and Reports. Existing source map, manual drafts and explicit review safeguards remain. Unmapped notes never become invented source links, and applying a proposal changes only local unsaved draft.
 
-**PlotPickle Studio 3.1.53** is the current service version. Use the authorized native app in ChatGPT. The [website](https://plotpickle.com/) offers the published files. Installing a portable package does not upgrade the remote service.
+**PlotPickle Studio 3.1.53** is the last coordinated service, website and installed-plugin baseline. A [locked 3.1.54 developer preview](releases/3.1.54-preview/README.md) qualifies exact direct agent still operations for a controlled owner-only rollout. Device acceptance and full release synchronization remain pending. Use the authorized native app in ChatGPT. The [website](https://plotpickle.com/) offers the published files. Installing a portable package does not upgrade the remote service.
 
 The [developer preview](#public-downloads) retains cinematic shot and sequence review and **Motion → Revise clip**, which prepares an editable prompt. You choose whether to send it. Downloading a ZIP does not update your existing private installation.
 
