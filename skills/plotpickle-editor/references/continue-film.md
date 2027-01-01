@@ -35,6 +35,22 @@ On earlier hosts keep `studio_preview_cloud_scene_pass` and `studio_commit_cloud
 
 Use `studio_check_history_checkpoint` and a separate explicit creator confirmation before `studio_checkpoint_history` on the 100-entry guard. Preserve immutable exact history/account/source and CAS; do not silently prune, rewrite or undo unrelated picture inventory.
 
+## Separate-source sound review and placement
+In an accepted separate story's Editor choose a verified placed picture, then open
+**Source sound**. The source-only scope is read-only: use
+`studio_read_separate_audio_scope` to verify the exact accepted pin, current engine
+and timeline revisions, eligible saved/locked picture anchors, existing sound
+metadata and frame placements. Metadata alone is not original byte verification.
+
+Select the exact PCM WAV (8 MiB maximum) and matching true FFmpeg full-decode JSON
+receipt. Listen to the native original-only preview; explicitly Save the reviewed
+original, independently reopen exact bytes, then Approve & lock. Set the ambience,
+Foley or music lane, absolute start and duration in 24fps frames, source-in and gain;
+explicitly Place locked audio. Reopen saved originals for selected shot on recovery.
+An already-placed sound is not an automatic duplicate placement. No provider
+execution, source overwrite, picture change, full-cut playback or mixed render is
+claimed. If preview is unavailable, report it honestly; don't infer approval.
+
 ## Segment playback and cloud draft export
 Reopen `studio_prepare_render`, then `studio_plan_film_segment` for exact source/timeline/render fingerprint and integer frame intervals. Choose short/adaptive segments, respecting the current 12 MiB per MP4 attachment cap and independently verified bounded read ranges (up to 256 KiB). Render each exact segment only in authorized private media runtime; no additional generation, paid service or new soundtrack without approval. Verify real MP4 full decode, exact frames/24fps, SHA, audio timing and source/plan pin before `studio_attach_film_segment`. On playback independently reopen `studio_read_film_segment`, verify each range and full bytes, use native playback or existing bounded decoder; if the host restricts autoplay, press Play in the fallback review player at the loaded next segment. Report true playback failures, not just verified bytes.
 

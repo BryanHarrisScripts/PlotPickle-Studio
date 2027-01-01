@@ -1,4 +1,5 @@
 import {test} from 'node:test';
+import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
 import graph from './knowledge-data.mjs';
 import {selectKnowledge} from './knowledge-retrieval.mjs';
@@ -106,4 +107,11 @@ test('3.1.49 prefix dictionary compaction preserves every existing Graph field a
  assert.deepEqual(canonical(unpackControlGraph(packed)),canonical(projected));
  assert.deepEqual(canonical(unpackControlGraph({...packed,prefixes:false,dict:plain})),canonical(projected));
  assert.throws(()=>unpackControlGraph({...packed,dict:[[999999,'x'],...packed.dict.slice(1)]}),/Malformed graph prefix/);
+});
+test('3.1.52 sorted dictionary exactly preserves previous canonical graph and row order',()=>{
+ const packed=packControlGraph(controlGraphProjection(graph)),decoded=JSON.stringify(unpackControlGraph(packed));
+ assert.equal(Buffer.byteLength(decoded),796967);
+ assert.equal(createHash('sha256').update(decoded).digest('hex'),'1a575048b60e91cd6df04d5b4258092c1ac59934d8b834560b5711381de960e8');
+ assert.equal(unpackControlGraph(packed).nodes.length,1542);assert.equal(unpackControlGraph(packed).edges.length,3512);assert.equal(Object.keys(unpackControlGraph(packed).sources).length,158);
+ assert.ok(Buffer.byteLength(JSON.stringify(packed))<145000);
 });
