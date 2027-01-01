@@ -1,0 +1,22 @@
+import { readFile, writeFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import { pathToFileURL } from 'node:url';
+import { resolve, join } from 'node:path';
+const [rootPath, outputPath, mode] = process.argv.slice(2);
+if (!rootPath || !outputPath || (mode && mode !== '--verify')) throw Error('Usage: precompose-native-panel.mjs RUNTIME_ROOT OUTPUT_MODULE [--verify]');
+const root = resolve(rootPath), output = resolve(outputPath);
+const load = p => import(pathToFileURL(join(root, p)));
+const { default: nativePanel } = await load('native/native-panel.mjs');
+const { augmentNativePanel } = await load('native/wardrobe-native-overlay.mjs');
+const { augmentIntegratedLearnPanel } = await load('native/integrated-learn-overlay.mjs');
+const panel = augmentIntegratedLearnPanel(augmentNativePanel(nativePanel));
+const bytes = Buffer.from(panel, 'utf8');
+if (!panel.includes('data-native-mode="production"') || bytes.length > 3400000) throw Error('Native panel required and within 3.4 MB cap');
+const sha256 = createHash('sha256').update(bytes).digest('hex');
+const module = '// Generated losslessly by precompose-native-panel.mjs; SHA-256 '+sha256+' / '+bytes.length+' UTF-8 bytes.\nexport default '+JSON.stringify(panel)+';\n';
+if(mode==='--verify') {
+  if ((await readFile(output,'utf8'))!==module) throw Error('Generated panel differs from independently recomposed native UI');
+} else await writeFile(output,module,{flag:'wx',encoding:'utf8'});
+const { default: result } = await import(pathToFileURL(output));
+if (result !== panel || !Buffer.from(result,'utf8').equals(bytes)) throw Error('Generated module round-trip failed');
+console.log(JSON.stringify({bytes:bytes.length,sha256,exactRoundTrip:true}));
