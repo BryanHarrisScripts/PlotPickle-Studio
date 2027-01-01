@@ -361,11 +361,11 @@ jobs:
           test "$(git rev-parse HEAD)" = "$source"
           test "$(python3 -c 'import json; print(json.load(open("plugin.json"))["version"])')" = "3.1.58"
           python3 skills/plotpickle-release-lock/scripts/release_lock.py check --version 3.1.58
-          mkdir -p "$RUNNER_TEMP/published-31156" dist
-          for asset in PlotPickle-Studio-3.1.56.zip PlotPickle-Studio-3.1.56-cloud-install-kit-preview.zip SHA256SUMS.txt SHA256SUMS-cloud-install-kit-preview.txt; do
-            curl --fail --location --silent --show-error --retry 3 "https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/v3.1.56-preview.1/$asset" -o "$RUNNER_TEMP/published-31156/$asset"
+          mkdir -p "$RUNNER_TEMP/published-31157" dist
+          for asset in PlotPickle-Studio-3.1.57.zip PlotPickle-Studio-3.1.57-cloud-install-kit-preview.zip SHA256SUMS.txt SHA256SUMS-cloud-install-kit-preview.txt; do
+            curl --fail --location --silent --show-error --retry 3 "https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/v3.1.57-preview.1/$asset" -o "$RUNNER_TEMP/published-31157/$asset"
           done
-          python3 scripts/build_cloud_preview_31158.py --root "$PWD" --published "$RUNNER_TEMP/published-31156" --out "$RUNNER_TEMP/rebuilt-31158" --phase LOCKED
+          python3 scripts/build_cloud_preview_31158.py --root "$PWD" --published "$RUNNER_TEMP/published-31157" --out "$RUNNER_TEMP/rebuilt-31158" --phase LOCKED
           python3 scripts/verify_31158_assets.py --rebuild "$RUNNER_TEMP/rebuilt-31158" >> "$GITHUB_STEP_SUMMARY"
           for asset in PlotPickle-Studio-3.1.58.zip PlotPickle-Studio-3.1.58-cloud-install-kit-preview.zip SHA256SUMS.txt SHA256SUMS-cloud-install-kit-preview.txt; do
             curl --fail --location --silent --show-error --retry 3 "https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/download/v3.1.58-preview.1/$asset" -o "dist/$asset"
