@@ -21,3 +21,11 @@ If a recorded announcement returns later as evidence, pin the exact original wor
 Select only the lens relevant to the scene. Compare a held listener and a motivated cut or direct and indirect lines without silently revising canon. If actual media exists, check the meaningful action at normal playback; hold an output whose critical motion or sound is not legible. Preserve clear exposition, purposeful quiet and ordinary textures when they do dramatic work.
 
 Related Learn: #16, #65, #67, #69, #78, #83, #95, #103, #105, #107. Writer, Director, Cinematographer, Continuity, Creative Editor and Reviewer remain authoritative within their established scopes. Coaching only; no automatic edits, generation, Save, Lock, provider calls, scoring or publication.
+
+## Optional production decisions: preserve the story, compare the treatment
+
+Motion planning can distinguish hard facts (source action, identity, words, required story effect) from flexible performance and camera proposals. Check actual output at normal speed with a timestamped observation: match, drift or not observable. Hold a missing required action, identity or speech. A credible occlusion or reframing may be acceptable only when the required story evidence remains legible. Related Learn #95/#100/#107; Director and Reviewer.
+
+For an editorial comparison, first listen to the actual authorized dialogue and room tone without picture. Preserve the words, useful pauses and perspective. Separately mute the same cut and inspect attention, action and contribution of each join. Compare the combined version and exact, readable captions if present; an intentionally slow opening or quiet passage need not meet a universal hook duration. Related Learn #97/#107/#109; Editor and Grade.
+
+For an original visual look, test one deliberate palette and texture treatment across a person, a prop, an environment and adjacent same-character shots. Distinguish dominant tone from a meaningful accent, edge treatment, practical light and material texture from identity continuity. Match what should remain stable; let narrative changes alter the look when useful. No fixed colour percentages, copied frames or reproduced style guides. Related Learn #16/#17; Design and Grade.
