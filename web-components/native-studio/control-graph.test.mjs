@@ -111,7 +111,7 @@ test('3.1.49 prefix dictionary compaction preserves every existing Graph field a
 test('Sorted dictionary exactly preserves private title-reference graph and row order',()=>{
  const packed=packControlGraph(controlGraphProjection(graph)),decoded=JSON.stringify(unpackControlGraph(packed));
  assert.equal(Buffer.byteLength(decoded),805520);
- assert.equal(createHash('sha256').update(decoded).digest('hex'),'ad79e3189a47a06c2c5efedaf33dbd4baa4d1d4680b37db650a3fa43475df3f1');
+ assert.equal(createHash('sha256').update(decoded).digest('hex'),'155d94c5473d32f6c04986ba9b9170666fdaaeda60a231f267fdff754ca34a78');
  assert.equal(unpackControlGraph(packed).nodes.length,1544);assert.equal(unpackControlGraph(packed).edges.length,3555);assert.equal(Object.keys(unpackControlGraph(packed).sources).length,160);
  assert.ok(Buffer.byteLength(JSON.stringify(packed))<145000);
 });

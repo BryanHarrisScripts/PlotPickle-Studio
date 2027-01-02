@@ -67,7 +67,7 @@ export function withEditorialReference(graph){
 }
 export const CINEMATIC_REFERENCE_ID='optional-reference:action-lines-to-cinematic-decisions';
 const cinematicPath='skills/plotpickle-creative/references/action-lines-to-cinematic-decisions.md';
-const cinematicSource={path:cinematicPath,sha256:'ce51a5d7d1b18c1f3ad33ce8dcf93a244a7de0cdf4ca8d8492c0292faa15b825',locator:'Original practice: The evening announcement',sourceCommit:'69b03ec76cef37296ec880da027f97040ad26b32',url:null};
+const cinematicSource={path:cinematicPath,sha256:'4fede2d32c30cb1f309ae8365964831cf8c7210fa6e8d8192487effb0af4c84c',locator:'Original practice: The evening announcement',sourceCommit:'43edd1154d21ab6ba933f2c0d17f72c9b9c000d0',url:null};
 const cinematicRoutes=[
  ['concept:continuity',['wrist elbow shoulder','wrist to elbow to shoulder','hand ownership continuity','hand belongs to character','reaching hand continuity','sleeve and prop continuity'],'Follow the character and visible or reasonably inferred joint/prop continuity; keep the action and identity legible without invented hidden anatomy.'],
  ['concept:perspective',['withheld vantage','withheld viewpoint'],'Separate scripted vantage from inferred meaning and proposed framing.'],
@@ -78,7 +78,14 @@ const cinematicRoutes=[
  ['concept:motion',['motion intent versus result','normal speed motion check'],'Separate required source action and flexible treatment; verify actual normal-speed evidence.'],
  ['concept:visual',['original look transfer','look across person prop environment'],'Test original look continuity alongside identity, not fixed tonal proportions.']
 ];
-const cinematicReference={id:CINEMATIC_REFERENCE_ID,type:'optional-reference',title:'From action lines to a cinematic decision',state:'optional-contextual-reference',summary:'Original optional guidance connecting scripted facts, reasonable inference and proposed filmmaking decisions; purposeful directness, receiver agency, practical light, withheld vantage, recording evidence, prop legibility, visual identity without explanatory lettering and person/hand action continuity.',evidenceScope:'Original optional reference; read the bundled source. No automatic generation, edit, scoring or publication.',source:cinematicSource};
+// Narrow retrieval-only aliases: reuse existing cinematic reference and Graph relationships.
+const cinematicPerspectiveLocator='Optional perspective: what a listener is allowed to know';
+const cinematicPerspectiveRoutes=[
+ ['concept:perspective',['sound distance changes audience knowledge','recording viewpoint versus story truth','audience hears presence but not words'],'Distinguish real sound presence, intelligible words and audience access; preserve required evidence and avoid invented missing speech.',cinematicPerspectiveLocator],
+ ['concept:sound',['sound bridge private cost public praise','prelap exposes private effort'],'Compare a motivated private/public sound juxtaposition without inventing simultaneous events or shared character hearing.',cinematicPerspectiveLocator],
+ ['concept:dialogue',['direct dialogue boundary later violated','earned direct refusal after broken promise'],'An explicit earlier boundary can make a later direct refusal a consequential dramatic action; do not automatically rewrite direct dialogue.',cinematicPerspectiveLocator]
+];
+const cinematicReference={id:CINEMATIC_REFERENCE_ID,type:'optional-reference',title:'From action lines to a cinematic decision',state:'optional-contextual-reference',summary:'Original optional guidance connecting scripted facts, reasonable inference and proposed filmmaking decisions; purposeful directness, receiver agency, practical light, withheld vantage, recording evidence, prop legibility, visual identity without explanatory lettering person/hand action continuity, audience access to sound, motivated private/public sound bridges and earned direct refusal.',evidenceScope:'Original optional reference; read the bundled source. No automatic generation, edit, scoring or publication.',source:cinematicSource};
 export function withCinematicReference(graph){
  if(!graph||graph.nodes.some(n=>n.id===CINEMATIC_REFERENCE_ID))return graph;
  const ids=new Set(graph.nodes.map(n=>n.id)),edges=[];
@@ -125,7 +132,7 @@ export function selectKnowledge(graph,{query,stage=null,commit=null,limit=null}=
  const nq=normalize(query), byId=new Map(graph.nodes.map(x=>[x.id,x]));
  const relevant=decisionRoutes.map(([id,aliases,reason])=>({id,hits:aliases.filter(a=>includes(nq,a)),reason})).filter(x=>x.hits.length);
  const editorialRelevant=editorialRoutes.map(([id,aliases,reason])=>({id,hits:aliases.filter(a=>includes(nq,a)),reason})).filter(x=>x.hits.length);
- const cinematicRelevant=cinematicRoutes.map(([id,aliases,reason])=>({id,hits:aliases.filter(a=>includes(nq,a)),reason})).filter(x=>x.hits.length);
+ const cinematicRelevant=[...cinematicRoutes,...cinematicPerspectiveRoutes].map(([id,aliases,reason,locator])=>({id,hits:aliases.filter(a=>includes(nq,a)),reason,locator})).filter(x=>x.hits.length);
  const titleRelevant=titleRoutes.map(([id,aliases,reason])=>({id,hits:aliases.filter(a=>includes(nq,a)),reason})).filter(x=>x.hits.length);
  const concepts=graph.nodes.filter(x=>x.type==='concept').map(node=>{
    const hits=node.aliases.filter(a=>includes(nq,a));
@@ -183,7 +190,7 @@ export function selectKnowledge(graph,{query,stage=null,commit=null,limit=null}=
  if(cinematic&&cinematicRelevant.length&&cinematic.source?.sha256===cinematicSource.sha256){
    const prior=ranked.get(cinematic.id)||{node:cinematic,score:0,reasons:[]};
    prior.score+=cinematicRelevant.reduce((sum,v)=>sum+v.hits.length*4,0);
-   for(const r of cinematicRelevant)prior.reasons.push({concept:byId.get(r.id)?.title||'Cinematic decision context',status:'optional-contextual-match',reason:r.reason,source:cinematic.source});
+   for(const r of cinematicRelevant)prior.reasons.push({concept:byId.get(r.id)?.title||'Cinematic decision context',status:'optional-contextual-match',reason:r.reason,source:r.locator?{...cinematic.source,locator:r.locator}:cinematic.source});
    ranked.set(cinematic.id,prior);
  }
  const openingTitle=byId.get(OPENING_TITLE_REFERENCE_ID);
