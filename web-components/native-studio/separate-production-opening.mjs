@@ -50,7 +50,24 @@ export async function verifyOpeningState(state,b,call,slot=1,verifyPlan=true,str
 }
 export function openingReceipt(proof){return {production:proof.production,openingImage:proof.record?{id:proof.record.id,sha256:proof.record.sha256,bytes:proof.record.bytes,width:proof.record.width,height:proof.record.height,address:proof.address,workingCopySaved:true,workingCopyLocked:proof.locked,workingCopyLockEvidence:proof.lockEvidence??null,originalBytesVerified:true,nativePpfSaveVerified:false,nativePpfLockVerified:false}:null,openingClip:proof.clip,verifiedClips:proof.clip?1:0};}
 export async function handleSeparateOpening({name,args,b,bucket,prefix,verify,current,call,structuralPrepare=null}){
- if(stillRevisionNames.has(name)){const slot=globalShot(args),address=addressFor(slot),proof=await verifyOpeningState(current,b,call,slot);return handleStillRevision({name,args,b,bucket,prefix,verify,current,call,verifyOpeningState},proof,slot,address); }
+ if(stillRevisionNames.has(name)){
+  const slot=globalShot(args),address=addressFor(slot);
+  // History is immutable, source-scoped evidence, not a render of the current cut.
+  // Do not require contemporary audio approvals, mix/render plan, or other shots.
+  // The engine still checks exact selected source/current lock, both PNG originals,
+  // archived slot/history and archived PCM independently. No mutation reaches this branch.
+  let proof;
+  if(name==='studio_read_separate_still_revision_history'){
+   const selected=current.shots.filter(s=>s.shot===slot),clips=current.timeline.tracks.video.filter(c=>c.sourceShot?.shot===slot);
+   fail(selected.length===1&&clips.length===1&&eq(selected[0].address,address)&&eq(clips[0].sourceShot,{block:address.block,miniBlock:address.miniBlock,shot:slot,localShot:address.shot}),'Exact current historical slot required');
+   const doc=JSON.parse(b.acceptedSourceText),record=verifyWorkingCopyRecord(current,selected[0],doc);
+   if(slot>1)verifyScene(doc,record.passageIds);
+   const lock=await call('studio_verify_working_copy_lock',lockedBase(b,record.sha256,slot));
+   fail(lock.readbackVerified&&lock.locked===true&&lock.saved===true&&lock.nativePpfModified===false&&same(lock,b.acceptedPin)&&lock.shot===slot&&eq(lock.address,address)&&lock.mediaSha256===record.sha256&&lock.storage==='Studio working copy','Exact historical slot lock differs');
+   proof={record,locked:true,clip:clips[0]};
+  }else proof=await verifyOpeningState(current,b,call,slot);
+  return handleStillRevision({name,args,b,bucket,prefix,verify,current,call,verifyOpeningState},proof,slot,address);
+ }
  const tool=openingTools.find(t=>t.name===name),agent=agentNames.has(name),canonical=agentNames.get(name)??name;name=canonical;const slot=globalShot(args??{}),address=addressFor(slot);fail(tool&&(!agent||!Object.hasOwn(args??{},'previous'))&&exact(args,new Set([...tool.inputSchema.required,...Object.keys(addressFields).filter(k=>Object.hasOwn(args,k)),...(Object.hasOwn(args,'expectedTimelineRevision')?['expectedTimelineRevision']:[]),...((stageOrRegister(name)&&Object.hasOwn(args,'previous'))?['previous']:[])]))&&pin(args.acceptedPin)&&same(args.acceptedPin,b.acceptedPin)&&int(args.expectedEngineRevision)&&(!Object.hasOwn(args,'expectedTimelineRevision')||int(args.expectedTimelineRevision))&&hex(args.sha256)&&(!tool.annotations.readOnlyHint?args.confirmed===true:true),'Exact accepted source, image and creator scope required');
  const stage=name===openingTools[0].name,register=name===openingTools[1].name,approve=name===openingTools[2].name,plan=name===openingTools[3].name,read=name===openingTools[4].name;
  const repair=args.previous;if(Object.hasOwn(args,'previous'))fail(exact(repair,['id','sha256'])&&/^[a-f0-9-]{36}$/.test(repair.id)&&hex(repair.sha256)&&repair.sha256!==args.sha256,'Exact prior original required');const imagePrefix=prefix+(slot===1?'opening-image/v1/':'opening-image/v1/shot-'+slot+'/')+(repair?'repair/'+repair.id+'/'+args.sha256+'/':''),key=imagePrefix+'manifest.json',chunkKey=i=>imagePrefix+'chunks/'+i+'.json';
