@@ -81,7 +81,7 @@ Studio also updates dialogue and long-form coaching, portable continuity checkpo
 
 **Source-linked creative views (#325).** Accepted screenplay scenes and exact passages connect Outline, Structure, Treatment, Script and Reports. Existing source map, manual drafts and explicit review safeguards remain. Unmapped notes never become invented source links, and applying a proposal changes only local unsaved draft.
 
-**PlotPickle Studio 3.1.59** is the last coordinated service, website and installed-plugin baseline. A [locked 3.1.60 developer preview](releases/3.1.60-preview/README.md) corrects the bounded approved Fountain-to-FDX title-page draft/date validation while retaining exact source text, original paragraph mapping, revision and SHA verification, no-overwrite and previous media guards. The previous exact selected-original review, ambience binding and Learn references are preserved. Production deployment, device acceptance and full release synchronization remain pending. Use the authorized native app in ChatGPT. The [website](https://plotpickle.com/) remains at the prior coordinated 3.1.59 version; the prospective GitHub 3.1.60 prerelease files are separate, with links intended only for the exact published tag. Installing a portable package does not upgrade the remote service.
+**PlotPickle Studio 3.1.59** is the last coordinated service, website and installed-plugin baseline. A [tested 3.1.60 developer preview](releases/3.1.60-preview/README.md) corrects the bounded approved Fountain-to-FDX title-page draft/date validation while retaining exact source text, original paragraph mapping, revision and SHA verification, no-overwrite and previous media guards. The previous exact selected-original review, ambience binding and Learn references are preserved. Production deployment, device acceptance and full release synchronization remain pending. Use the authorized native app in ChatGPT. The [website](https://plotpickle.com/) remains at the prior coordinated 3.1.59 version; the prospective GitHub 3.1.60 prerelease files are separate, with links intended only for the exact published tag. Installing a portable package does not upgrade the remote service.
 
 The [developer preview](#public-downloads) retains cinematic shot and sequence review and **Motion → Revise clip**, which prepares an editable prompt. You choose whether to send it. Downloading a ZIP does not update your existing private installation.
 
@@ -162,7 +162,7 @@ Each private story and its files belong to its creator. Keep the current PlotPic
 
 ## Public downloads
 
-**3.1.60 developer preview** (qualified LOCKED prerelease; publication, deployment, device acceptance and coordinated website/install update pending) · [Release notes and all four assets](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/tag/v3.1.60-preview.1)
+**3.1.60 developer preview** (tested candidate; publication, deployment, device acceptance and coordinated website/install update pending) · [Release notes and all four assets](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/tag/v3.1.60-preview.1)
 
 Choose **one** ZIP and its matching SHA-256 file. GitHub’s automatic source archives are for developers. They do not install Studio.
 
