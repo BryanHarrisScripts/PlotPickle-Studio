@@ -1,0 +1,253 @@
+{
+  "schema": "plotpickle.learn-history-hash-manifest.v1",
+  "historicalCommit": "5da633eb1a0e3642470f57b626fab103030455fd",
+  "historicalTree": "ce29f842cbf7b6be404e0f976d811f5d51eaa057",
+  "canonicalization": "UTF-8 JSON.stringify recursively sorted object keys; arrays preserve exact order",
+  "topics": {
+    "character": {
+      "gitBlobSha1": "09d9f15a6f7fb218db432ed3fef2ff9c1564d2a0",
+      "sizeBytes": 164158,
+      "rawSha256": "65664f8684706ce1864dc49c304b111dfc91ced018e3d08370c53cf379ffb5b7",
+      "lessonCount": 11,
+      "sourceCount": 14,
+      "lessons": [
+        {
+          "id": "character-bible",
+          "sectionCount": 3,
+          "canonicalSha256": "501914c5e29f30105429a507ab06e3a34bd971670c9bb10f97888ee016b69240"
+        },
+        {
+          "id": "ai-revision-character-choice-arc",
+          "sectionCount": 5,
+          "canonicalSha256": "1ad3796adb946078f748bb685cf4fbc554a4fc0fda0c864529549f9eb96d17f9"
+        },
+        {
+          "id": "characters-engine",
+          "sectionCount": 4,
+          "canonicalSha256": "95fbdcee347fac57c740591c1d086e5a4dab2a2fbc6ce57dfd3260508952deb2"
+        },
+        {
+          "id": "characters-choice-proof",
+          "sectionCount": 4,
+          "canonicalSha256": "61093c3ed52e7d866e289c760225ad6ca0426d2d594f23fe5dc3392033a10cab"
+        },
+        {
+          "id": "characters-inner-journey",
+          "sectionCount": 3,
+          "canonicalSha256": "3010ea8fd7e469788324eac478d76cb34c837f1b6a45611af5f65c92ceabfc15"
+        },
+        {
+          "id": "characters-conflict",
+          "sectionCount": 3,
+          "canonicalSha256": "88e82df8c9f876db9d4b5eef59d8999c80d1b483cf92a585e1e085789c1ee216"
+        },
+        {
+          "id": "characters-opposition",
+          "sectionCount": 3,
+          "canonicalSha256": "9ffb86af8f6f86afba4c22289c107f74cc5597375631660ca3736b71bed05b50"
+        },
+        {
+          "id": "characters-relationships",
+          "sectionCount": 3,
+          "canonicalSha256": "50599b0948f662a6b969e1b24c7a26113c1ea935738ee901015ca7d27a979108"
+        },
+        {
+          "id": "characters-voiceprint",
+          "sectionCount": 3,
+          "canonicalSha256": "ce6e2c59fdab71eb3fb87f05099e8f62a876d61ebfe668fc46dbc71a53c93ca2"
+        },
+        {
+          "id": "characters-cast-system",
+          "sectionCount": 4,
+          "canonicalSha256": "157b5b28643625500e382cb05a8ff85772722cd79c484c012de7d332a8bc7961"
+        },
+        {
+          "id": "female-wardrobe-style-archetypes",
+          "sectionCount": 5,
+          "canonicalSha256": "4a71097d296bd3cb01448b5390d36d5b6d0e2717b1ee6dd369c20de509e880fe"
+        }
+      ]
+    },
+    "screenplay-study": {
+      "gitBlobSha1": "fbf3ca379533dbb20bb726c1665c2b0d8ba198b5",
+      "sizeBytes": 5866,
+      "rawSha256": "cf13cbb73301bbea4b7f6353de0d8e15958fbe30a35475af3babae0b292bb967",
+      "lessonCount": 3,
+      "sourceCount": 3,
+      "lessons": [
+        {
+          "id": "screenplay-visible-character",
+          "sectionCount": 2,
+          "canonicalSha256": "9547c96a6db599ca4fe068469d7390df9d23ab930a17ad719ee9af42becee49e"
+        },
+        {
+          "id": "screenplay-reveals-and-causality",
+          "sectionCount": 2,
+          "canonicalSha256": "a18336ea416d802db5737759f2ab79f34d6d6010783265ea952f02a008145db2"
+        },
+        {
+          "id": "screenplay-dialogue-and-control",
+          "sectionCount": 2,
+          "canonicalSha256": "9dda14dd0bc07dd09b31a9514be26be1440ac233f47225eeb0908fbee1cd2fb4"
+        }
+      ]
+    },
+    "theme": {
+      "gitBlobSha1": "050c8abf38012fe16bbe00a758446603cfa49a2a",
+      "sizeBytes": 31736,
+      "rawSha256": "189d426eb9f6040abda6af339a5ba17642962614cd91a41be6b1b7c6a3f40643",
+      "lessonCount": 5,
+      "sourceCount": 2,
+      "lessons": [
+        {
+          "id": "mood-colour-visual-language",
+          "sectionCount": 3,
+          "canonicalSha256": "07232b37a3b4421b5259ef8b617dc58e53ea8050fa3dd8e1d70b81b855229049"
+        },
+        {
+          "id": "ai-revision-theme-motif-foreshadowing",
+          "sectionCount": 5,
+          "canonicalSha256": "39ad924d4fbd24dee8e6a43ca476d5f8b405328db3d3fe7fd99feab1cea79971"
+        },
+        {
+          "id": "essentials-tone",
+          "sectionCount": 1,
+          "canonicalSha256": "11699a78d292a55cdbd33bdc9b7b407940173331df9e6174717c59b6913104e4"
+        },
+        {
+          "id": "essentials-theme",
+          "sectionCount": 2,
+          "canonicalSha256": "ae54e2b27f57d2bfcc39546e1f5ac843ad066bf9bd97ea108c5a530afe6fe993"
+        },
+        {
+          "id": "essentials-motif",
+          "sectionCount": 2,
+          "canonicalSha256": "9fa1b0db9d74a7663ad0adf55a24f0ea6bd7c65b348d26c81d5cbfae76490e40"
+        }
+      ]
+    },
+    "structure": {
+      "gitBlobSha1": "2d23a8fbe8531d4de626719a94c5721868289914",
+      "sizeBytes": 142973,
+      "rawSha256": "7f18f26c1278f9f4c52bb98035439616985de5fc798746109b139c8724f9fb4e",
+      "lessonCount": 13,
+      "sourceCount": 16,
+      "lessons": [
+        {
+          "id": "structures",
+          "sectionCount": 3,
+          "canonicalSha256": "43ec1375f4766d5a2f7395d2b2b16f14f94f8efcf266dcadb1cb198aa9567541"
+        },
+        {
+          "id": "24b-new-spin",
+          "sectionCount": 2,
+          "canonicalSha256": "d89dcb7fbac5aaeff9cba4dd4d2ac1805114c7619af8d743ad7ef6364f68eff7"
+        },
+        {
+          "id": "24b-structure-guide",
+          "sectionCount": 2,
+          "canonicalSha256": "3bf40e95781fc20f0d432eb0c14b0de3754f8361e2b2a9c4286b797603f2b1a1"
+        },
+        {
+          "id": "24b-structures-role",
+          "sectionCount": 2,
+          "canonicalSha256": "a678e9754f511eb2cc499246b138762cbd907f17ee2ed87544a1646df5c7d0bf"
+        },
+        {
+          "id": "24b-story-beats",
+          "sectionCount": 2,
+          "canonicalSha256": "0cc08b15c05456cdb7e4f9abe892da471cfc9f2e6d25bda7929d39235bd60ce7"
+        },
+        {
+          "id": "24b-principle-three",
+          "sectionCount": 3,
+          "canonicalSha256": "e8dabe88ff17a6fd4799c9fa8c2a89cc0a0e0192c3ab171aa5ad2ad3f6d6035b"
+        },
+        {
+          "id": "24b-dramatic-question",
+          "sectionCount": 2,
+          "canonicalSha256": "aa7ca13ec2dab6978842a74690030e0e0189896eb4143d0ce44c4cd8fc69c41e"
+        },
+        {
+          "id": "24b-structure-diversity",
+          "sectionCount": 2,
+          "canonicalSha256": "0ffe260b9898537113c70fa7f52bc94ad79aa72166470f0536997dcd4252a40b"
+        },
+        {
+          "id": "24b-reflection",
+          "sectionCount": 3,
+          "canonicalSha256": "7fd959621ef838423c401e56f246b8bfde1dcda88660f943907344516c775a30"
+        },
+        {
+          "id": "24b-dynamic-scenes",
+          "sectionCount": 4,
+          "canonicalSha256": "bb31771c92bf941a8662371be45d6f0b21ff46d9c0719e4534ad12b824607be7"
+        },
+        {
+          "id": "essentials-pacing",
+          "sectionCount": 1,
+          "canonicalSha256": "ece0f33467d6c4f49b2713fe274b83750ccafd8b5d9d269fd536e42de1a7b1a1"
+        },
+        {
+          "id": "same-words-different-story",
+          "sectionCount": 4,
+          "canonicalSha256": "8d2643254f093371709652539f6d769228240f70b2a2aa689487643d00876cae"
+        },
+        {
+          "id": "build-your-first-24-block-story",
+          "sectionCount": 22,
+          "canonicalSha256": "d077e96d70ecf481504dca23ad6561a53a33e93f4a1d9693f6003523e8894aa5"
+        }
+      ]
+    },
+    "writing-craft-lab": {
+      "gitBlobSha1": "9f24f844f434573fc9d9ef334632f79d320fadac",
+      "sizeBytes": 84854,
+      "rawSha256": "ee94c016781c6c2d46250f6ba3f3cf3004764dd521bdaffbd349e202adf30ae7",
+      "lessonCount": 8,
+      "sourceCount": 2,
+      "lessons": [
+        {
+          "id": "precision-inference-lab",
+          "sectionCount": 6,
+          "canonicalSha256": "7252d05801da692f5a8fb19302ceded24517510f0a7c2fcdfef7aa715a3d08eb"
+        },
+        {
+          "id": "reader-expectation-lab",
+          "sectionCount": 8,
+          "canonicalSha256": "d8edb8224caf143cdf95b888d0c86aa52d49a6bddd6a403ec8827bc5ae4c5730"
+        },
+        {
+          "id": "screen-evidence-lab",
+          "sectionCount": 10,
+          "canonicalSha256": "99b588c28cf5b1e6246fb68d0a39f9dcef3c5c8ec4f5721fb07382a2306198c5"
+        },
+        {
+          "id": "scene-hinge-lab",
+          "sectionCount": 5,
+          "canonicalSha256": "6c5836144ef410a92442b1edee74dba725b5f7c4e0a1adcb03c746567c68ef71"
+        },
+        {
+          "id": "dialogue-breath-test-lab",
+          "sectionCount": 7,
+          "canonicalSha256": "76f7828993bf296acc84ebe35b44e079f7d7cd8646f670cf0c95456921037ae5"
+        },
+        {
+          "id": "draft-momentum-lab",
+          "sectionCount": 6,
+          "canonicalSha256": "0e275d6c4488569ac57719b9014788f03fa6905d0fcc0a5de7978bd23d3ef653"
+        },
+        {
+          "id": "revision-loss-test-lab",
+          "sectionCount": 7,
+          "canonicalSha256": "691125de59841cd0d9ad8c567339a7c3724ed1b37d5690e08496a51bffff15da"
+        },
+        {
+          "id": "pitch-promise-lab",
+          "sectionCount": 12,
+          "canonicalSha256": "e5075e48964eb89d45cf42f0982c947fc78d2f96adcd8bb64f2747cc195d374b"
+        }
+      ]
+    }
+  }
+}
