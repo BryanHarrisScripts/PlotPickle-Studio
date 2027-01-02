@@ -25,7 +25,7 @@ test('cinematic reference adds an optional source only and preserves complete or
  assert.match(knowledgeTool.description,/action-lines-to-cinematic-decisions\.md/);
  for(const id of ['concept:sound','concept:perspective','concept:dialogue','lesson:screenplay-reveals-and-causality','lesson:dialogue-breath-test-lab','skill:plotpickle-continuity','skill:plotpickle-director','skill:plotpickle-creative-editor'])assert.ok(next.edges.some(e=>e.from===id&&e.to===CINEMATIC_REFERENCE_ID),id);
  const projected=controlGraphProjection(graph);
- assert.equal(projected.nodes.length,previous.nodes.length); assert.deepEqual(JSON.parse(JSON.stringify(unpackControlGraph(packControlGraph(projected)))),JSON.parse(JSON.stringify(projected)));
+ assert.equal(projected.nodes.length,previous.nodes.length+2); assert.equal(projected.nodes.find(x=>x.id===CINEMATIC_REFERENCE_ID).source.sha256,ref.source.sha256); assert.deepEqual(JSON.parse(JSON.stringify(unpackControlGraph(packControlGraph(projected)))),JSON.parse(JSON.stringify(projected)));
 });
 const nextSourceUrl=null;
 test('actual Learn in Action returns narrow original-reference candidates without project access',async()=>{
