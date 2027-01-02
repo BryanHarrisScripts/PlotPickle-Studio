@@ -51,7 +51,12 @@ def audit_candidate(root, artifacts, version):
         # A published prerelease is never the stable baseline. Preserve the
         # exact prior stable record and reject any unknown intervening state.
         historical = packages[-2]
-        if version == "3.0.5":
+        if version == "3.1.60":
+            require(historical.get("version") == "3.1.59" and historical.get("state") == "LOCKED", "previous coordinated preview is not locked")
+            stable = [row for row in packages[:-1] if row.get("version") == "3.0.0"]
+            require(len(stable) == 1 and stable[0].get("state") == "LOCKED", "stable 3.0.0 baseline differs")
+            historical = stable[0]
+        elif version == "3.0.5":
             require(len(packages) >= 3 and packages[-2].get("version") == "3.0.1"
                     and packages[-2].get("state") == "TESTED"
                     and packages[-3].get("version") == "3.0.0", "unexpected preview history")
@@ -120,6 +125,11 @@ def audit_candidate(root, artifacts, version):
             require(f"**{version} developer preview**" in readme and "stable public release remains 3.0.0" in readme
                     and "A fresh independent Plus-account cloud installation has NOT been verified" in readme,
                     "README must distinguish the preview from stable")
+        elif version == "3.1.60":
+            require(f"**Unpublished {version} candidate:**" in readme and not latest.get("ownerReleaseApproval")
+                    and "**PlotPickle Studio 3.1.59** is the last coordinated service" in readme
+                    and "prospective GitHub 3.1.60 prerelease files are separate" in readme,
+                    "unpublished source-validator candidate cannot imply release approval or coordination")
         else:
             require(f"**Unpublished {version} candidate:**" in readme,
                     "README must explicitly label the package candidate as unpublished")

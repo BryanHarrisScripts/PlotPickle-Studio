@@ -162,7 +162,7 @@ Each private story and its files belong to its creator. Keep the current PlotPic
 
 ## Public downloads
 
-**3.1.60 developer preview** (tested candidate; publication, deployment, device acceptance and coordinated website/install update pending) · [Release notes and all four assets](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/tag/v3.1.60-preview.1)
+**Unpublished 3.1.60 candidate:** **3.1.60 developer preview** (tested candidate; publication, deployment, device acceptance and coordinated website/install update pending) · [Release notes and all four assets](https://github.com/BryanHarrisScripts/PlotPickle-Studio/releases/tag/v3.1.60-preview.1)
 
 Choose **one** ZIP and its matching SHA-256 file. GitHub’s automatic source archives are for developers. They do not install Studio.
 
