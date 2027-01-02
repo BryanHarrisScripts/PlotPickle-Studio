@@ -1,0 +1,30 @@
+{
+  "version": "3.1.60",
+  "tag": "v3.1.60-preview.1",
+  "scope": "hosted-studio-and-developer-preview",
+  "status": "approved",
+  "stable": "3.0.0",
+  "ownerReleaseApproval": true,
+  "delegatedApproval": false,
+  "deploymentVerified": false,
+  "independentAccountVerified": false,
+  "stableReleaseVerified": false,
+  "baseSha256": "75408957441662a161f7669d3dc4e58c7ede1caad82dc58cf5cc1d88648ce8f6",
+  "assets": {
+    "PlotPickle-Studio-3.1.60-cloud-install-kit-preview.zip": "1168280372f2983f557f947494a19e520babac737cab6d0ba1cec02127ca107e",
+    "PlotPickle-Studio-3.1.60.zip": "a472bf09892210fe934e6aa792576ade45535c29469ffe29b5df175536d8186c",
+    "SHA256SUMS-cloud-install-kit-preview.txt": "953873975cbafcc8c7f4c3f6c5b0b84c6f0c3c79310caed4fb1cb1e8402fabaf",
+    "SHA256SUMS.txt": "35d9443fa14d4a3dad45b3c99573fd6e93f30cbbcbb13842ae10c9b4f0578e23"
+  },
+  "approvedRecordDigest": "9f0c795a2fd80368d4f48fe4c6a642676d433006c1a6aa5827e9ba8e36af5fd1",
+  "testedSource": "63a0cd51c5389e395c26d9e33d9d6ba6139d3b89",
+  "testedPanelSha256": "f935c006c1716f7af529a30c0dec08f55e7c78667d6d853913bbd3da51911492",
+  "testedRuntimeSha256": "b3904d28792c33e031f4090cd2bc3156c0a6fe9eb05c2c040b8ad92ce9a74193",
+  "sitePanelSha256": "b9c7819ae72861582da09f8d4249d4661145badfde0790a9c99cbbcaee1f7aad",
+  "siteRuntimeSha256": "3001e40dce2b1b36c32cd03ea65ec77d78ba1a5fe4e2478a80d9b8261a8c4fa4",
+  "memberFingerprints": {
+    "PlotPickle-Studio-3.1.60-cloud-install-kit-preview.zip": "25c12980041e90804870ba365ef50c191ee7abed6cb8fe7450cc205641c74311",
+    "PlotPickle-Studio-3.1.60.zip": "2de68e1648d1748a988525f5af1f44cbb6de5bfde77320e2e5c0c7d62156a540"
+  },
+  "coordinatedRelease": "Owner-authorized LOCKED candidate; exact hosted fictional Q62, versioned local native/cloud/source and complete offline suite passed; TESTED head 180e4dc17e2d627e2a9871d50fd53b2939adf95e all required GitHub checks passed. Final locked-head CI and coordinated production/device/distribution acceptance remain separate; no deployment."
+}

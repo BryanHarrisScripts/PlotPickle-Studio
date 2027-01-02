@@ -5,7 +5,7 @@ function storage(){let n=0;const rows=new Map(),writes=[];const bucket={async ge
 async function raw(s,name,args={},user=uid,method='tools/call'){const body=JSON.stringify({jsonrpc:'2.0',id:1,method,params:method==='tools/list'?{}:{name,arguments:args}}),headers={'content-type':'application/json'};if(user)headers['oai-authenticated-user-id']=user;const r=await worker.fetch(new Request('https://fixture.invalid/mcp',{method:'POST',headers,body}),{BUCKET:s.bucket});return (await r.json()).result;}
 async function call(s,n,a,u){const r=await raw(s,n,a,u);assert.ok(r?.structuredContent&&!r.isError,r?.content?.[0]?.text);return r.structuredContent;}
 const preview='studio_preview_separate_production_source',accept='studio_accept_separate_production_source',reopen='studio_read_separate_production_state';
-async function approved(s){const originalPin=pin(f.original),legacyPin=pin(f.legacy),otherPin=pin(f.other);await call(s,'studio_save_source_only_project',{...legacyPin,expectedRevision:0,sourceText:f.legacy,confirmed:true});await call(s,'studio_save_separate_story_intake',{...originalPin,sourceText:f.original,confirmed:true});await call(s,'studio_save_separate_story_intake',{...otherPin,sourceText:f.other,confirmed:true});let r=await call(s,'studio_read_separate_story_intake',originalPin);for(const operation of ['stage','approve']){const section=r.creative.sections.Screenplay;r=await call(s,'studio_edit_separate_story_section',{...originalPin,section:'Screenplay',operation,operationId:randomUUID(),expectedWorkspaceRevision:r.creative.revision,expectedSectionRevision:section.revision,contentJson:operation==='stage'?JSON.stringify({text:f.fountain,evidenceIds:['p1','p2']}):null,contentSha256:operation==='stage'?null:section.contentSha256,reason:null,confirmed:true});}const script=r.creative.sections.Screenplay;return {scope:{originalPin,expectedScreenplayRevision:script.revision,expectedScreenplaySha256:script.contentSha256},revision:r.creative.revision};}
+async function approved(s,fountain=f.fountain){const originalPin=pin(f.original),legacyPin=pin(f.legacy),otherPin=pin(f.other);await call(s,'studio_save_source_only_project',{...legacyPin,expectedRevision:0,sourceText:f.legacy,confirmed:true});await call(s,'studio_save_separate_story_intake',{...originalPin,sourceText:f.original,confirmed:true});await call(s,'studio_save_separate_story_intake',{...otherPin,sourceText:f.other,confirmed:true});let r=await call(s,'studio_read_separate_story_intake',originalPin);for(const operation of ['stage','approve']){const section=r.creative.sections.Screenplay;r=await call(s,'studio_edit_separate_story_section',{...originalPin,section:'Screenplay',operation,operationId:randomUUID(),expectedWorkspaceRevision:r.creative.revision,expectedSectionRevision:section.revision,contentJson:operation==='stage'?JSON.stringify({text:fountain,evidenceIds:['p1','p2']}):null,contentSha256:operation==='stage'?null:section.contentSha256,reason:null,confirmed:true});}const script=r.creative.sections.Screenplay;return {scope:{originalPin,expectedScreenplayRevision:script.revision,expectedScreenplaySha256:script.contentSha256},revision:r.creative.revision};}
 function comparablePair(six=false){const doc=JSON.parse(f.accepted);if(six)for(const p of doc.sourceEvidence.screenplay.passages.slice(1,3)){p.blockNumber=1;p.miniBlockNumber=1;}const fdx=f.fdx.replaceAll('Type="General" Alignment="Center"','Alignment="Center" Type="General"')+' '.repeat(83548-Buffer.byteLength(f.fdx));doc.assetRegistry.extensions.storyWorkflow.sourceDocument.sha256=sha(fdx);const compact=JSON.stringify(doc),ppf=compact+' '.repeat(815456-Buffer.byteLength(compact));assert.equal(Buffer.byteLength(ppf)+Buffer.byteLength(fdx),899004);return {acceptedPin:pin(ppf),acceptedSourceText:ppf,acceptedFdxText:fdx};}
 if(!process.argv.includes('--browser'))test('production tools expose no QA fixture; exact approved comparable-size pair; isolated CAS and independent readback',async()=>{const s=storage(),{scope,revision}=await approved(s),pair=comparablePair(),a={...scope,expectedWorkspaceRevision:revision,...pair};const old=JSON.stringify([...s.rows]),n=s.writes.length;const list=await raw(s,'',{},uid,'tools/list');assert.ok([preview,accept,reopen].every(n=>list.tools.some(t=>t.name===n)));assert.ok(!list.tools.some(t=>t.name.startsWith('qa251_')||t.name.startsWith('qa_accept_separate')));
  assert.ok((await raw(s,preview,a,'')).isError);assert.ok((await raw(s,preview,a,'synthetic-owner-b')).isError);assert.ok((await raw(s,accept,{...a,confirmed:false})).isError);assert.ok((await raw(s,accept,{...a,confirmed:true,expectedWorkspaceRevision:revision+1})).isError);assert.ok((await raw(s,preview,{...a,expectedScreenplaySha256:'a'.repeat(64)})).isError);assert.ok((await raw(s,preview,{...a,acceptedFdxText:a.acceptedFdxText+'x'})).isError);assert.ok((await raw(s,preview,{...a,acceptedSourceText:a.acceptedSourceText+' '.repeat(1200000)})).isError);const large=a.acceptedSourceText.trimEnd()+'\n'.repeat(1300000);assert.ok(Buffer.byteLength(large)+Buffer.byteLength(a.acceptedFdxText)<2000000);assert.ok((await raw(s,preview,{...a,acceptedSourceText:large,acceptedPin:pin(large)})).isError);assert.equal(s.writes.length,n);
@@ -144,4 +144,52 @@ if(!process.argv.includes('--browser'))test('direct still model aliases require 
  const parts=[];for(let offset=0;offset<bytes.length;offset+=262144){const r=await call(s,rd,{...a,offset,length:262144}),b=Buffer.from(r.base64,'base64');assert.equal(sha(b),r.rangeSha256);parts.push(b)}assert.ok(Buffer.concat(parts).equals(bytes));
  const locked=await call(s,lk,{...a,confirmed:true});assert.ok(locked.openingImage.workingCopyLocked&&!locked.openingClip);const b={...a,expectedEngineRevision:locked.engineRevision,expectedTimelineRevision:locked.timelineRevision,confirmed:true,durationFrames:120};await denied(pl,omit(b,'expectedTimelineRevision'));const placed=await call(s,pl,b);assert.equal(placed.openingClip.frames,120);assert.equal(placed.timelineRevision,locked.timelineRevision+1);assert.ok((await call(s,pl,b)).replayed);
  const final=await call(s,'open_separate_opening_still',target);assert.equal(final.openingImage.sha256,hash);assert.ok(final.openingImage.workingCopyLocked&&final.openingClip.planVerified);assert.equal((await call(s,'studio_get_state')).sourceDocument,f.legacy);
+});
+
+
+// Synthetic metadata-only source pairs use the actual importer-generated fixture
+// and Worker preview/accept/reopen route; body and canonical paragraph evidence
+// are not handwritten or altered to accommodate a new title-page display.
+if(!process.argv.includes('--browser'))test('explicit private proposal draft/date title page remains exact; preview denies tamper and accept is isolated',async()=>{
+ const header=(date,notes)=>f.fountain.replace(/^Draft date:.*$/m,'Draft date: '+date).replace(/^Notes:.*$/m,'Notes: '+notes);
+ const notes='Draft 04 - private proposed lantern revision; fictional detail retained in exact approved Notes.';
+ const pair=(draft,date,change=x=>x)=>{
+  const fdx=change(f.fdx.replace('Draft 03 - approved screenplay candidate',draft).replace('December 31, 2026',date));
+  const ppf=JSON.parse(f.accepted);ppf.assetRegistry.extensions.storyWorkflow.sourceDocument.sha256=sha(fdx);
+  const ppfText=JSON.stringify(ppf);return {acceptedPin:pin(ppfText),acceptedSourceText:ppfText,acceptedFdxText:fdx};
+ };
+ const s=storage(),{scope,revision}=await approved(s,header('1 January 2027',notes)),p=pair('Draft 04 - private proposed revision','January 1, 2027'),a={...scope,expectedWorkspaceRevision:revision,...p};
+ const old=JSON.stringify([...s.rows]),n=s.writes.length;
+ const deny=async(patch,why)=>{const result=await raw(s,preview,{...a,...patch});assert.ok(result.isError,why);assert.equal(s.writes.length,n,why);assert.equal(JSON.stringify([...s.rows]),old,why);};
+ await deny(pair('Draft 05 - private proposed revision','January 1, 2027'),'different draft label');
+ await deny(pair('Draft 04 - approved screenplay candidate','January 1, 2027'),'different draft status');
+ await deny(pair('Draft 04 - private proposed lantern revision','January 1, 2027'),'unrecognized display transform');
+ await deny(pair('Draft 04 - private proposed revision','January 2, 2027'),'different day');
+ await deny(pair('Draft 04 - private proposed revision','February 1, 2027'),'different month');
+ await deny(pair('Draft 04 - private proposed revision','January 1, 2028'),'different year');
+ await deny(pair('Draft 04 - private proposed revision','January 01, 2027',x=>x.replace('<Text>Fictional Writer</Text>','<Text>Different Writer</Text>')),'altered author');
+ await deny(pair('Draft 04 - private proposed revision','January 1, 2027',x=>x.replace('<Text>It shines.</Text>','<Text>It fails.</Text>')),'different body');
+ await deny({expectedScreenplaySha256:'a'.repeat(64)},'wrong approved hash');
+ await deny({expectedWorkspaceRevision:revision+1},'stale workspace revision');
+ await deny({acceptedPin:{...p.acceptedPin,ppfSha256:'b'.repeat(64)}},'wrong accepted hash');
+ const pv=await call(s,preview,a);assert.ok(pv.readOnly&&pv.readbackVerified&&!pv.initialEditorReady);assert.equal(pv.representation.approvedTextSha256,sha(header('1 January 2027',notes)));assert.equal(pv.representation.titlePageNotesTransformation,'raw Notes retained; shorter fixed draft display label');assert.equal(JSON.stringify([...s.rows]),old);
+ const accepted=await call(s,accept,{...a,confirmed:true});assert.ok(accepted.initialEditorReady&&!accepted.originalSourceModified&&!accepted.legacyProjectModified);const writes=s.writes.length;
+ const reopened=await call(s,reopen,scope);assert.ok(reopened.alreadyAccepted);assert.deepEqual(reopened.representation,accepted.representation);assert.equal(s.writes.length,writes);
+ const alternate=pair('Draft 04 - private proposed revision','January 01, 2027');const overwrite=await raw(s,accept,{...a,...alternate,confirmed:true});assert.ok(overwrite.isError,'already accepted different exact bytes cannot overwrite');assert.equal(s.writes.length,writes);
+ assert.equal(JSON.stringify([...s.rows].filter(([k])=>!k.startsWith('studio-separate-production/v1/'))),old);assert.equal((await call(s,'studio_get_state')).sourceDocument,f.legacy);
+});
+if(!process.argv.includes('--browser'))test('legacy representation and bounded future Notes/date transformations; invalid metadata fails closed',async()=>{
+ const {verifyApprovedFountainProjection}=await load('engine335/native/separate-production-fountain.mjs');
+ const header=(date,notes)=>f.fountain.replace(/^Draft date:.*$/m,'Draft date: '+date).replace(/^Notes:.*$/m,'Notes: '+notes);
+ const verify=(date,notes,label,display)=>{
+  const fdx=f.fdx.replace('Draft 03 - approved screenplay candidate',label).replace('December 31, 2026',display),ppf=JSON.parse(f.accepted);
+  ppf.assetRegistry.extensions.storyWorkflow.sourceDocument.sha256=sha(fdx);return verifyApprovedFountainProjection(header(date,notes),ppf,fdx);
+ };
+ const notes='Draft 09 - private proposed fictional revision; retained source Notes.',label='Draft 09 - private proposed revision';
+ for(const [date,display] of [['1 January 2027','January 1, 2027'],['01 January 2027','January 1, 2027'],['01 January 2027','January 01, 2027'],['29 February 2028','February 29, 2028'],['31 December 2027','December 31, 2027']]){
+  const r=await verify(date,notes,label,display);assert.equal(r.approvedTextSha256,sha(header(date,notes)));
+ }
+ for(const [date,display] of [['0 January 2027','January 0, 2027'],['001 January 2027','January 1, 2027'],['29 February 2027','February 29, 2027'],['31 April 2027','April 31, 2027'],['1 Jan 2027','January 1, 2027']])await assert.rejects(verify(date,notes,label,display),/draft date|Invalid approved/);
+ for(const bad of ['Draft 00 - private proposed fictional revision','Draft 9 - private proposed fictional revision','Draft 09 - arbitrary unrecognized label','Draft 09 - publicly released revision'])await assert.rejects(verify('1 January 2027',bad,label,'January 1, 2027'),/Notes transformation/);
+ const legacy=await verifyApprovedFountainProjection(f.fountain,JSON.parse(f.accepted),f.fdx);assert.equal(legacy.titlePageNotesTransformation,'raw Notes retained; shorter fixed draft display label');assert.equal(legacy.approvedTextSha256,sha(f.fountain));assert.equal(legacy.fdxSha256,sha(f.fdx));
 });

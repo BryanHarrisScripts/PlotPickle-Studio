@@ -121,7 +121,12 @@ class SurfaceNavigationTest(unittest.TestCase):
         version = json.loads((ROOT / 'plugin.json').read_text(encoding='utf-8'))['version']
         version = self.distribution_version(version, readme)
         self.assertIn(f"**{version} developer preview**", readme)
-        if version == "3.1.59":
+        if version == "3.1.60":
+            self.assertIn("**PlotPickle Studio 3.1.59** is the last coordinated service, website and installed-plugin baseline.", readme)
+            self.assertIn("Production deployment, device acceptance and full release synchronization remain pending.", readme)
+            self.assertIn("prospective GitHub 3.1.60 prerelease files are separate", readme)
+            self.assertNotIn(f"**PlotPickle Studio {version}** is the current service version", readme)
+        elif version == "3.1.59":
             self.assertIn("**PlotPickle Studio 3.1.58** is the last coordinated service, website and installed-plugin baseline.", readme)
             self.assertIn("Production deployment, device acceptance and full release synchronization remain pending.", readme)
             self.assertIn("prospective GitHub 3.1.59 prerelease files are separate", readme)
@@ -152,7 +157,10 @@ class SurfaceNavigationTest(unittest.TestCase):
             self.assertNotIn(f"**PlotPickle Studio {version}** is the current service version", readme)
         else:
             self.assertIn(f"**PlotPickle Studio {version}** is the current service version", readme)
-        self.assertNotIn(f"Unpublished {version}", readme)
+        if version == "3.1.60" and json.loads((ROOT / "skills/plotpickle-release-lock/references/release-index.v1.json").read_text(encoding="utf-8"))["releases"][-1]["state"] == "TESTED":
+            self.assertIn(f"**Unpublished {version} candidate:**", readme)
+        else:
+            self.assertNotIn(f"Unpublished {version}", readme)
         self.assertEqual(readme.count(f"/releases/download/v{version}"), 4)
         self.assertIn("/releases/tag/v3.0.14-preview.1", readme)
         self.assertNotIn("/releases/download/v3.0.14", readme)

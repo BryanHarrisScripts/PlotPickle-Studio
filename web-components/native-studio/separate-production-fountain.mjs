@@ -108,12 +108,23 @@ function canonicalProjection(rows){
 }
 export async function verifyApprovedFountainProjection(approvedText,ppf,fdxText){
  const fountain=projectFountain(approvedText),parsed=parseFdx(fdxText),fdx=parsed.paragraphs;
- const metadata=fountain.metadata,dm=metadata['Draft date'].match(/^(\d{2}) ([A-Z][a-z]+) (\d{4})$/),months=['January','February','March','April','May','June','July','August','September','October','November','December'];
+ const metadata=fountain.metadata,dm=metadata['Draft date'].match(/^(\d{1,2}) ([A-Z][a-z]+) (\d{4})$/),months=['January','February','March','April','May','June','July','August','September','October','November','December'];
  if(!dm||!months.includes(dm[2]))throw Error('Unsupported approved draft date format');
  const day=Number(dm[1]),year=Number(dm[3]),month=months.indexOf(dm[2]),leap=year%4===0&&(year%100!==0||year%400===0),limit=[31,leap?29:28,31,30,31,30,31,31,30,31,30,31][month];
  if(day<1||day>limit)throw Error('Invalid approved draft date');
- const displayDate=dm[2]+' '+dm[1]+', '+dm[3],expectedTitlePage=[metadata.Title,metadata.Credit,metadata.Author,'Draft 03 - approved screenplay candidate',displayDate];
- if(parsed.titlePage.some((v,i)=>v!==expectedTitlePage[i]))throw Error('FDX title page metadata differs from known transformation');
+ // The original verified Draft 03 representation predates explicit draft
+ // labels in Notes. Retain its exact display/receipt for existing bindings.
+ // For subsequent private proposals, derive the number only from the leading
+ // Notes clause; the approved raw Notes and all source hashes remain exact.
+ const notes=metadata.Notes,draft=notes.match(/^Draft (\d{2})(?: - |$)/);
+ let displayDraft='Draft 03 - approved screenplay candidate';
+ if(draft&&draft[1]!=='03'){
+  const proposal=notes.match(/^Draft (0[1-9]|[1-9][0-9]) - private proposed (?:[a-z]+(?:[- ][a-z]+)* )?revision(?:;|$)/);
+  if(!proposal||proposal[1]!==draft[1])throw Error('Unsupported approved draft Notes transformation');
+  displayDraft='Draft '+proposal[1]+' - private proposed revision';
+ }else if(!draft&&/^Draft\s/i.test(notes))throw Error('Unsupported approved draft Notes transformation');
+ const displayDates=[String(day),String(day).padStart(2,'0')].map(d=>dm[2]+' '+d+', '+dm[3]),expectedTitlePage=[metadata.Title,metadata.Credit,metadata.Author,displayDraft];
+ if(expectedTitlePage.some((v,i)=>parsed.titlePage[i]!==v)||!displayDates.includes(parsed.titlePage[4]))throw Error('FDX title page metadata differs from known transformation');
  if(fountain.title.toLowerCase()!==String(ppf.title??'').trim().toLowerCase())throw Error('Approved Fountain title differs from production PPF');
  const mismatch=fdx.findIndex((p,i)=>!equalFields(p,fountain.paragraphs[i]??{},['fdxType','text']));
  if(fdx.length!==fountain.paragraphs.length||mismatch!==-1)throw Error('Approved Fountain and exact FDX body paragraphs differ (expected '+fountain.paragraphs.length+', got '+fdx.length+', first differing ordinal '+(mismatch+1)+')');
